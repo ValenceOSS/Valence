@@ -1,7 +1,7 @@
-import { newestTitles } from '@ValenceServer/subtitles/newestTitles';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { FetchedSubtitleStore } from './createFetchedSubtitleStore';
-import type { SubtitleFinder } from './SubtitleFinder';
+import { newestTitles } from "@ValenceServer/subtitles/newestTitles";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { FetchedSubtitleStore } from "./createFetchedSubtitleStore";
+import type { SubtitleFinder } from "./SubtitleFinder";
 
 const MOST_A_ROUND = 40;
 
@@ -88,11 +88,11 @@ const createSubtitleSweep = ({
 
         const looked = await finder.fetchWanted(id, await ownLanguages(id));
 
-        if (looked.kind === 'off') {
+        if (looked.kind === "off") {
           break;
         }
 
-        fetched += looked.kind === 'looked' ? looked.added + looked.upgraded : 0;
+        fetched += looked.kind === "looked" ? looked.added + looked.upgraded : 0;
       }
 
       onProgress(ids.length, ids.length);

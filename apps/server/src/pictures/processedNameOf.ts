@@ -1,4 +1,4 @@
-import { extname } from 'node:path';
+import { extname } from "node:path";
 
 /**
  * The name a face's processed picture is kept under, beside the original it was made from: the

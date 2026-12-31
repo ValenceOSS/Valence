@@ -1,6 +1,6 @@
-import { DeviceProfileSchema } from '@ValenceContracts/schemas/DeviceProfile';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { CodecProbe } from '@ValenceClient/playback/CodecProbe';
+import { DeviceProfileSchema } from "@ValenceContracts/schemas/DeviceProfile";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { CodecProbe } from "@ValenceClient/playback/CodecProbe";
 
 type DetectDeviceProfileOptions = {
   isTypeSupported: CodecProbe;
@@ -18,51 +18,51 @@ type DetectDeviceProfileOptions = {
 const STEREO = 2;
 
 const VIDEO_PROBES = [
-  { codec: 'h264', mimeType: 'video/mp4; codecs="avc1.640028"' },
-  { codec: 'hevc', mimeType: 'video/mp4; codecs="hvc1.1.6.L120.B0"' },
-  { codec: 'av1', mimeType: 'video/mp4; codecs="av01.0.05M.08"' },
-  { codec: 'vp9', mimeType: 'video/mp4; codecs="vp09.00.10.08"' },
+  { codec: "h264", mimeType: 'video/mp4; codecs="avc1.640028"' },
+  { codec: "hevc", mimeType: 'video/mp4; codecs="hvc1.1.6.L120.B0"' },
+  { codec: "av1", mimeType: 'video/mp4; codecs="av01.0.05M.08"' },
+  { codec: "vp9", mimeType: 'video/mp4; codecs="vp09.00.10.08"' },
 ] as const;
 
 const TEN_BIT_VIDEO_PROBES = [
-  { codec: 'hevc', mimeType: 'video/mp4; codecs="hvc1.2.4.L120.B0"' },
-  { codec: 'av1', mimeType: 'video/mp4; codecs="av01.0.05M.10"' },
-  { codec: 'vp9', mimeType: 'video/mp4; codecs="vp09.02.10.10"' },
+  { codec: "hevc", mimeType: 'video/mp4; codecs="hvc1.2.4.L120.B0"' },
+  { codec: "av1", mimeType: 'video/mp4; codecs="av01.0.05M.10"' },
+  { codec: "vp9", mimeType: 'video/mp4; codecs="vp09.02.10.10"' },
 ] as const;
 
 const AUDIO_PROBES = [
-  { codec: 'aac', mimeType: 'audio/mp4; codecs="mp4a.40.2"' },
-  { codec: 'ac3', mimeType: 'audio/mp4; codecs="ac-3"' },
-  { codec: 'eac3', mimeType: 'audio/mp4; codecs="ec-3"' },
-  { codec: 'opus', mimeType: 'audio/mp4; codecs="opus"' },
-  { codec: 'flac', mimeType: 'audio/mp4; codecs="flac"' },
+  { codec: "aac", mimeType: 'audio/mp4; codecs="mp4a.40.2"' },
+  { codec: "ac3", mimeType: 'audio/mp4; codecs="ac-3"' },
+  { codec: "eac3", mimeType: 'audio/mp4; codecs="ec-3"' },
+  { codec: "opus", mimeType: 'audio/mp4; codecs="opus"' },
+  { codec: "flac", mimeType: 'audio/mp4; codecs="flac"' },
 ] as const;
 
-const DOLBY_CODECS = ['ac3', 'eac3'] as const;
+const DOLBY_CODECS = ["ac3", "eac3"] as const;
 
 const MATROSKA_PROBES = [
-  { codec: 'av1', mimeType: 'video/x-matroska; codecs="av01.0.05M.08"' },
-  { codec: 'vp9', mimeType: 'video/x-matroska; codecs="vp09.00.10.08"' },
-  { codec: 'vp8', mimeType: 'video/x-matroska; codecs="vp8"' },
-  { codec: 'h264', mimeType: 'video/x-matroska; codecs="avc1.640028"' },
+  { codec: "av1", mimeType: 'video/x-matroska; codecs="av01.0.05M.08"' },
+  { codec: "vp9", mimeType: 'video/x-matroska; codecs="vp09.00.10.08"' },
+  { codec: "vp8", mimeType: 'video/x-matroska; codecs="vp8"' },
+  { codec: "h264", mimeType: 'video/x-matroska; codecs="avc1.640028"' },
 ] as const;
 
 const MATROSKA_AUDIO_PROBES = [
-  { codec: 'opus', mimeType: 'video/x-matroska; codecs="opus"' },
-  { codec: 'vorbis', mimeType: 'video/x-matroska; codecs="vorbis"' },
-  { codec: 'aac', mimeType: 'video/x-matroska; codecs="mp4a.40.2"' },
-  { codec: 'flac', mimeType: 'video/x-matroska; codecs="flac"' },
+  { codec: "opus", mimeType: 'video/x-matroska; codecs="opus"' },
+  { codec: "vorbis", mimeType: 'video/x-matroska; codecs="vorbis"' },
+  { codec: "aac", mimeType: 'video/x-matroska; codecs="mp4a.40.2"' },
+  { codec: "flac", mimeType: 'video/x-matroska; codecs="flac"' },
 ] as const;
 
 const WEBM_PROBES = [
-  { codec: 'av1', mimeType: 'video/webm; codecs="av01.0.05M.08"' },
-  { codec: 'vp9', mimeType: 'video/webm; codecs="vp09.00.10.08"' },
-  { codec: 'vp8', mimeType: 'video/webm; codecs="vp8"' },
+  { codec: "av1", mimeType: 'video/webm; codecs="av01.0.05M.08"' },
+  { codec: "vp9", mimeType: 'video/webm; codecs="vp09.00.10.08"' },
+  { codec: "vp8", mimeType: 'video/webm; codecs="vp8"' },
 ] as const;
 
 const WEBM_AUDIO_PROBES = [
-  { codec: 'opus', mimeType: 'video/webm; codecs="opus"' },
-  { codec: 'vorbis', mimeType: 'video/webm; codecs="vorbis"' },
+  { codec: "opus", mimeType: 'video/webm; codecs="opus"' },
+  { codec: "vorbis", mimeType: 'video/webm; codecs="vorbis"' },
 ] as const;
 
 /**
@@ -85,8 +85,8 @@ const containersPlayedWhole = (
   canPlayFile: CodecProbe,
 ): { container: string; videoCodecs: string[]; audioCodecs: string[] }[] =>
   [
-    { container: 'mkv', video: MATROSKA_PROBES, audio: MATROSKA_AUDIO_PROBES },
-    { container: 'webm', video: WEBM_PROBES, audio: WEBM_AUDIO_PROBES },
+    { container: "mkv", video: MATROSKA_PROBES, audio: MATROSKA_AUDIO_PROBES },
+    { container: "webm", video: WEBM_PROBES, audio: WEBM_AUDIO_PROBES },
   ].flatMap(({ container, video, audio }) => {
     const videoCodecs = video
       .filter((probe) => canPlayFile(probe.mimeType))
@@ -123,7 +123,7 @@ const dolbyCanBeBelieved = (platform: string): boolean => !/linux|x11|cros/i.tes
 
 const HE_AAC_PROBES = ['audio/mp4; codecs="mp4a.40.5"', 'audio/mp4; codecs="mp4a.40.29"'] as const;
 
-const HE_AAC_PROFILE = 'HE-AAC';
+const HE_AAC_PROFILE = "HE-AAC";
 
 const H264_LEVEL_PROBES = [
   { level: 62, mimeType: 'video/mp4; codecs="avc1.64003e"' },
@@ -184,7 +184,7 @@ const unsupportedAudioProfilesFor = (
   audioCodecs: readonly string[],
   isTypeSupported: CodecProbe,
 ): string[] => {
-  if (!audioCodecs.includes('aac')) {
+  if (!audioCodecs.includes("aac")) {
     return [];
   }
 
@@ -255,8 +255,8 @@ const detectDeviceProfile = ({
     isTypeSupported(probe.mimeType),
   ).map((probe) => probe.codec);
 
-  const video = videoCodecs.length > 0 ? [...videoCodecs] : ['h264'];
-  const audio = audioCodecs.length > 0 ? [...audioCodecs] : ['aac'];
+  const video = videoCodecs.length > 0 ? [...videoCodecs] : ["h264"];
+  const audio = audioCodecs.length > 0 ? [...audioCodecs] : ["aac"];
 
   const h264Level = highestSupportedLevel(H264_LEVEL_PROBES, isTypeSupported);
   const hevcLevel = highestSupportedLevel(HEVC_LEVEL_PROBES, isTypeSupported);
@@ -268,8 +268,8 @@ const detectDeviceProfile = ({
     maxHeight: Math.max(screenHeight, 480),
     ...(maxBitrateKbps === undefined ? {} : { maxBitrateKbps }),
     maxAudioChannels: atLeastStereo(maxAudioChannels),
-    ...(audio.includes('eac3') ? { surroundAudioCodec: 'eac3' } : {}),
-    supportedVideoRanges: supportsHdr ? ['SDR', 'HDR10', 'HLG'] : ['SDR'],
+    ...(audio.includes("eac3") ? { surroundAudioCodec: "eac3" } : {}),
+    supportedVideoRanges: supportsHdr ? ["SDR", "HDR10", "HLG"] : ["SDR"],
     tenBitVideoCodecs,
     maxVideoLevels: {
       ...(h264Level === null ? {} : { h264: h264Level }),
@@ -278,17 +278,17 @@ const detectDeviceProfile = ({
     canPlayInterlaced: false,
     needsIdrKeyframes,
     unsupportedAudioProfiles: unsupportedAudioProfilesFor(audio, isTypeSupported),
-    supportedSubtitleFormats: ['webvtt'],
+    supportedSubtitleFormats: ["webvtt"],
     directPlayProfiles: [
       {
-        container: 'mp4',
+        container: "mp4",
         videoCodecs: video,
         audioCodecs: audio,
       },
       ...containersPlayedWhole(canPlayFile),
     ],
     transcodingProfiles: [
-      { container: 'mp4', videoCodec: 'h264', audioCodec: 'aac', protocol: 'hls' },
+      { container: "mp4", videoCodec: "h264", audioCodec: "aac", protocol: "hls" },
     ],
   });
 };

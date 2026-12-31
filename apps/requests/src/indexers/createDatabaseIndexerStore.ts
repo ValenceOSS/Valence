@@ -1,8 +1,8 @@
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { eq } from 'drizzle-orm';
-import { indexer } from '#dialect/Schema';
-import type { RequestsDatabase } from '#dialect/RequestsDatabase';
-import type { IndexerRecord, IndexerStore } from '@ValenceRequests/indexers/IndexerRecord';
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { eq } from "drizzle-orm";
+import { indexer } from "#dialect/Schema";
+import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import type { IndexerRecord, IndexerStore } from "@ValenceRequests/indexers/IndexerRecord";
 
 type IndexerRow = typeof indexer.$inferSelect;
 
@@ -16,6 +16,7 @@ type IndexerRow = typeof indexer.$inferSelect;
 const asRecord = (row: IndexerRow): IndexerRecord => ({
   ...row,
   lastFailedAt: row.lastFailedAt?.toISOString() ?? null,
+  restsUntil: row.restsUntil?.toISOString() ?? null,
   createdAt: row.createdAt.toISOString(),
   updatedAt: row.updatedAt.toISOString(),
 });
@@ -39,6 +40,7 @@ const createDatabaseIndexerStore = (db: RequestsDatabase): IndexerStore => ({
     await db.insert(indexer).values({
       ...record,
       lastFailedAt: record.lastFailedAt === null ? null : new Date(record.lastFailedAt),
+      restsUntil: record.restsUntil === null ? null : new Date(record.restsUntil),
       createdAt: new Date(record.createdAt),
       updatedAt: new Date(record.updatedAt),
     });
@@ -48,7 +50,7 @@ const createDatabaseIndexerStore = (db: RequestsDatabase): IndexerStore => ({
   },
 
   update: async (id, changes) => {
-    const { lastFailedAt, createdAt, updatedAt, ...rest } = changes;
+    const { lastFailedAt, restsUntil, createdAt, updatedAt, ...rest } = changes;
     await db
       .update(indexer)
       .set({
@@ -56,6 +58,9 @@ const createDatabaseIndexerStore = (db: RequestsDatabase): IndexerStore => ({
         ...(lastFailedAt === undefined
           ? {}
           : { lastFailedAt: lastFailedAt === null ? null : new Date(lastFailedAt) }),
+        ...(restsUntil === undefined
+          ? {}
+          : { restsUntil: restsUntil === null ? null : new Date(restsUntil) }),
         ...(createdAt === undefined ? {} : { createdAt: new Date(createdAt) }),
         ...(updatedAt === undefined ? {} : { updatedAt: new Date(updatedAt) }),
       })

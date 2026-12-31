@@ -1,4 +1,4 @@
-import { HOME_SECTIONS } from '@ValenceContracts/constants/HOME_SECTIONS';
+import { HOME_SECTIONS } from "@ValenceContracts/constants/HOME_SECTIONS";
 
 /**
  * Whether a name is one of the home page's sections that can be left off, such as music.

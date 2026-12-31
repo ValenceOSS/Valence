@@ -1,19 +1,19 @@
-import { ChevronLeft } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { describeCatalogueSearch } from '@ValenceClient/requests/describeCatalogueSearch';
-import { useDiscoverSearch } from '@ValenceClient/requests/useDiscoverSearch';
-import { ACatalogueCard } from '@ValenceMobile/components/ACatalogueCard/ACatalogueCard';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheDiscoverResultsProps } from './TheDiscoverResults.types';
-import { say } from '@ValenceI18n/say';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { ChevronLeft } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { describeCatalogueSearch } from "@ValenceClient/requests/describeCatalogueSearch";
+import { useDiscoverSearch } from "@ValenceClient/requests/useDiscoverSearch";
+import { ACatalogueCard } from "@ValenceMobile/components/ACatalogueCard/ACatalogueCard";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheDiscoverResultsProps } from "./TheDiscoverResults.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const styles = StyleSheet.create({
-  head: { alignItems: 'flex-start', gap: 8 },
+  head: { alignItems: "flex-start", gap: 8 },
 });
 
 /**
@@ -29,33 +29,31 @@ const styles = StyleSheet.create({
 const TheDiscoverResults = ({ asked, onAsk, onBack, onSeeAll }: TheDiscoverResultsProps) => {
   const colours = useTheColours();
   const found = useDiscoverSearch(asked);
-  const readsOn = useServerHas('requests.searchPages') === true;
+  const readsOn = useServerHas("requests.searchPages") === true;
   const shelves = [
     {
-      id: 'films',
-      title: say('common.films'),
+      id: "films",
+      title: t("common.films"),
       titles: found.films,
-      searching: { kind: 'film', query: asked } as const,
+      searching: { kind: "film", query: asked } as const,
     },
     {
-      id: 'shows',
-      title: say('common.shows'),
+      id: "shows",
+      title: t("common.shows"),
       titles: found.shows,
-      searching: { kind: 'series', query: asked } as const,
+      searching: { kind: "series", query: asked } as const,
     },
-    { id: 'artists', title: say('common.artists'), titles: found.artists, searching: null },
-    { id: 'books', title: say('common.books'), titles: found.books, searching: null },
+    { id: "artists", title: t("common.artists"), titles: found.artists, searching: null },
+    { id: "books", title: t("common.books"), titles: found.books, searching: null },
   ].filter((shelf) => shelf.titles.length > 0);
 
   return (
     <>
       <View style={styles.head}>
         <Button tone="quiet" icon={ChevronLeft} onPress={onBack}>
-          {say('common.backToLibraryResults')}
+          {t("common.backToLibraryResults")}
         </Button>
-        <Words size="heading">
-          {say('screens.requestsPage.resultsForQuery', { query: asked })}
-        </Words>
+        <Words size="heading">{t("screens.requestsPage.resultsForQuery", { query: asked })}</Words>
       </View>
 
       {found.isPending ? (
@@ -63,7 +61,7 @@ const TheDiscoverResults = ({ asked, onAsk, onBack, onSeeAll }: TheDiscoverResul
       ) : shelves.length === 0 ? (
         <Words tone="muted">
           {found.problem ??
-            say('screens.requestsPage.nothingInTheCataloguesMatches', { query: asked })}
+            t("screens.requestsPage.nothingInTheCataloguesMatches", { query: asked })}
         </Words>
       ) : (
         shelves.map((shelf) => (
@@ -88,6 +86,6 @@ const TheDiscoverResults = ({ asked, onAsk, onBack, onSeeAll }: TheDiscoverResul
   );
 };
 
-TheDiscoverResults.displayName = 'TheDiscoverResults';
+TheDiscoverResults.displayName = "TheDiscoverResults";
 
 export { TheDiscoverResults };

@@ -1,19 +1,19 @@
-import { and, eq, inArray, isNull, or } from 'drizzle-orm';
-import { z } from 'zod';
-import { library, mediaItem, series, titleEdit } from '#dialect/Schema';
-import { SUMMARY_COLUMNS } from '@ValenceServer/library/SUMMARY_COLUMNS';
-import { summaryOfRow } from '@ValenceServer/library/summaryOfRow';
-import type { ArtworkAddressOf } from '@ValenceServer/images/ArtworkAddressOf';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { heldOnThisServer } from '@ValenceServer/visibility/heldOnThisServer';
-import { findDuplicates } from '@ValenceServer/health/findDuplicates';
-import { sharpestStepOf } from '@ValenceCore/functions/sharpestStepOf';
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import { listedTitlesOf } from './listedTitlesOf';
-import { pageOfTitles } from './pageOfTitles';
-import { titlesAsked } from './titlesAsked';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { and, eq, inArray, isNull, or } from "drizzle-orm";
+import { z } from "zod";
+import { library, mediaItem, series, titleEdit } from "#dialect/Schema";
+import { SUMMARY_COLUMNS } from "@ValenceServer/library/SUMMARY_COLUMNS";
+import { summaryOfRow } from "@ValenceServer/library/summaryOfRow";
+import type { ArtworkAddressOf } from "@ValenceServer/images/ArtworkAddressOf";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
+import { findDuplicates } from "@ValenceServer/health/findDuplicates";
+import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import { listedTitlesOf } from "./listedTitlesOf";
+import { pageOfTitles } from "./pageOfTitles";
+import { titlesAsked } from "./titlesAsked";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type {
   LibraryProblems,
   TitleChoices,
@@ -23,8 +23,8 @@ import type {
   TitlePage,
   TitleValueField,
   TitleValues,
-} from '@ValenceContracts/schemas/TitleList';
-import type { ListedFile, ListedTitle } from './listedTitlesOf';
+} from "@ValenceContracts/schemas/TitleList";
+import type { ListedFile, ListedTitle } from "./listedTitlesOf";
 
 type TitleListDependencies = {
   certificationRegion?: () => Promise<string>;
@@ -32,7 +32,7 @@ type TitleListDependencies = {
   artworkAddressOf?: ArtworkAddressOf;
 };
 
-const WATCHED_KINDS = ['movies', 'shows', 'anime'];
+const WATCHED_KINDS = ["movies", "shows", "anime"];
 
 const WordsSchema = z.array(z.string()).catch([]);
 
@@ -80,7 +80,7 @@ const countsOf = (
 const createTitleListService = (
   db: AnyValenceDatabase,
   {
-    certificationRegion = () => Promise.resolve('GB'),
+    certificationRegion = () => Promise.resolve("GB"),
     now = () => new Date(),
     artworkAddressOf,
   }: TitleListDependencies = {},
@@ -145,7 +145,7 @@ const createTitleListService = (
         seriesKey,
         episodeTotal,
         catalogueEpisodeId,
-        hasOverview: overview !== null && overview.trim() !== '',
+        hasOverview: overview !== null && overview.trim() !== "",
         tags: WordsSchema.parse(tags ?? []),
         certification: CertificationsSchema.parse(certifications ?? {})[region] ?? null,
         hasSubtitles: StreamsSchema.parse(subtitleStreams).length > 0,
@@ -252,11 +252,11 @@ const createTitleListService = (
     return {
       filters: [
         {
-          kind: 'resolution',
+          kind: "resolution",
           values: countsOf(titles, (title) =>
-            title.files.map((file) => sharpestStepOf(file.summary)?.label ?? ''),
+            title.files.map((file) => sharpestStepOf(file.summary)?.label ?? ""),
           )
-            .filter((one) => one.value !== '')
+            .filter((one) => one.value !== "")
             .sort(
               (left, right) =>
                 QUALITY_STEPS.findIndex((step) => step.label === left.value) -
@@ -264,19 +264,19 @@ const createTitleListService = (
             ),
         },
         {
-          kind: 'range',
+          kind: "range",
           values: countsOf(titles, (title) => title.files.map((file) => file.summary.videoRange)),
         },
         {
-          kind: 'codec',
+          kind: "codec",
           values: countsOf(titles, (title) =>
             title.files.map((file) => file.summary.videoCodec.toLowerCase()),
           ),
         },
-        { kind: 'genre', values: countsOf(titles, (title) => [...title.genres]) },
-        { kind: 'tag', values: countsOf(titles, (title) => [...title.tags]) },
+        { kind: "genre", values: countsOf(titles, (title) => [...title.genres]) },
+        { kind: "tag", values: countsOf(titles, (title) => [...title.tags]) },
         {
-          kind: 'rating',
+          kind: "rating",
           values: countsOf(titles, (title) =>
             title.certification === null ? [] : [title.certification],
           ),
@@ -330,7 +330,7 @@ const createTitleListService = (
         : [
             {
               id,
-              libraryId: seriesOf[1] ?? '',
+              libraryId: seriesOf[1] ?? "",
               parentId: null,
               seriesId: seriesOf[2] ?? null,
               seriesTitle: seriesOf[2] ?? null,

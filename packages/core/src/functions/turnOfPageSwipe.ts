@@ -1,4 +1,4 @@
-import { PAGE_TURN } from '@ValenceCore/tokens/PAGE_TURN';
+import { PAGE_TURN } from "@ValenceCore/tokens/PAGE_TURN";
 
 /**
  * Whether a page let go of turns, and which way it was swiped: dragged far enough, or flung fast

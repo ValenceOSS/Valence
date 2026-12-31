@@ -1,4 +1,4 @@
-import { plainTextOf } from '@ValenceCore/functions/plainTextOf';
+import { plainTextOf } from "@ValenceCore/functions/plainTextOf";
 
 /**
  * Turns the text of an XML element into what it says: tags inside it dropped, entities spelled out
@@ -8,6 +8,6 @@ import { plainTextOf } from '@ValenceCore/functions/plainTextOf';
  * @param text - The element's contents, as written.
  * @returns What a reader would see.
  */
-const decodeXmlText = (text: string): string => plainTextOf(text).replace(/\s+/g, ' ').trim();
+const decodeXmlText = (text: string): string => plainTextOf(text).replace(/\s+/g, " ").trim();
 
 export { decodeXmlText };

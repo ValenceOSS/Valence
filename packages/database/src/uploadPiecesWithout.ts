@@ -1,1 +1,1 @@
-export { uploadPiecesWithout } from '#dialect/uploadPiecesWithout';
+export { uploadPiecesWithout } from "#dialect/uploadPiecesWithout";

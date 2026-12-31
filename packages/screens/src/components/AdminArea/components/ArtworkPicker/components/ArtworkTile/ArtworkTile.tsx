@@ -1,14 +1,14 @@
-import { Button } from '@ValenceUI/Button';
-import { Badge } from '@ValenceUI/Badge';
-import { Spinner } from '@ValenceUI/Spinner';
-import { cn } from '@ValenceUI/cn';
-import type { ArtworkTileProps } from './ArtworkTile.types';
-import { say } from '@ValenceI18n/say';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { ArtworkTileProps } from "./ArtworkTile.types";
+import { t } from "@ValenceI18n/t";
 
 const SHAPES = {
-  poster: 'aspect-[2/3]',
-  backdrop: 'aspect-video',
-  logo: 'aspect-video',
+  poster: "aspect-[2/3]",
+  backdrop: "aspect-video",
+  logo: "aspect-video",
 } as const;
 
 /**
@@ -35,23 +35,24 @@ const ArtworkTile = ({
   onChoose,
 }: ArtworkTileProps) => (
   <Button
-    variant="bare"
-    size="none"
-    label={label}
-    hasTooltip={false}
-    isActive={isChosen}
+    variant="plain"
+    size="xs"
+    aria-label={label}
+    tooltip={false}
+    pressed={isChosen || undefined}
+    morph={false}
     onClick={onChoose}
     className={cn(
-      'group relative block w-full overflow-hidden rounded-lg ring-1 ring-line',
-      'transition-shadow duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none',
-      isChosen ? 'ring-[3px] ring-primary' : 'hover-hover:hover:ring-[var(--surface-divider)]',
+      "group relative block h-auto w-full overflow-hidden rounded-lg p-0 ring-1 ring-line [&>.v-btn-text]:contents",
+      "transition-shadow duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none",
+      isChosen ? "ring-[3px] ring-accent" : "pointer-fine:hover:ring-border",
       SHAPES[kind],
-      kind === 'logo' || previewUrl === null ? 'bg-surface-raised' : 'bg-card',
+      kind === "logo" || previewUrl === null ? "bg-raised" : "bg-surface",
     )}
   >
     {previewUrl === null ? (
       <span className="flex h-full w-full items-center justify-center px-3 text-center text-sm font-medium text-text">
-        {say('screens.artworkPicker.artworkTile.theCataloguesPick')}
+        {t("screens.artworkPicker.artworkTile.theCataloguesPick")}
       </span>
     ) : (
       <img
@@ -60,26 +61,26 @@ const ArtworkTile = ({
         loading="lazy"
         draggable={false}
         className={cn(
-          'absolute inset-0 size-full',
-          kind === 'logo' ? 'object-contain p-4' : 'object-cover',
+          "absolute inset-0 size-full",
+          kind === "logo" ? "object-contain p-4" : "object-cover",
         )}
       />
     )}
 
     <span className="absolute bottom-2 start-2">
-      <Badge tone="solid" size="sm">
-        {isChosen ? say('screens.artworkPicker.artworkTile.chosen') : note}
+      <Badge tone="contrast" size="sm">
+        {isChosen ? t("screens.artworkPicker.artworkTile.chosen") : note}
       </Badge>
     </span>
 
     {isBusy ? (
       <span className="absolute inset-0 flex items-center justify-center bg-scrim">
-        <Spinner size="md" label={say('screens.artworkPicker.artworkTile.choosingThisPicture')} />
+        <Spinner size="md" label={t("screens.artworkPicker.artworkTile.choosingThisPicture")} />
       </span>
     ) : null}
   </Button>
 );
 
-ArtworkTile.displayName = 'ArtworkTile';
+ArtworkTile.displayName = "ArtworkTile";
 
 export { ArtworkTile };

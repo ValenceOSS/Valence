@@ -1,13 +1,13 @@
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { PageCurl } from '@ValenceUI/PageCurl';
-import { useCurlTurn } from '@ValenceUI/useCurlTurn';
-import { PAGE_TURN } from '@ValenceCore/tokens/PAGE_TURN';
-import { turnOfPageSwipe } from '@ValenceCore/functions/turnOfPageSwipe';
-import { isCurlPull } from '@ValenceCore/functions/isCurlPull';
-import { usePageDrag } from '@ValenceUI/usePageDrag';
-import type { CurlHold, CurlLeaf } from '@ValenceCore/functions/pageCurl.types';
-import type { SpreadStageProps } from './SpreadStage.types';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { PageCurl } from "@ValenceScreens/components/SpreadStage/components/PageCurl/PageCurl";
+import { useCurlTurn } from "@ValenceScreens/components/SpreadStage/useCurlTurn";
+import { PAGE_TURN } from "@ValenceCore/tokens/PAGE_TURN";
+import { turnOfPageSwipe } from "@ValenceCore/functions/turnOfPageSwipe";
+import { isCurlPull } from "@ValenceCore/functions/isCurlPull";
+import { usePageDrag } from "@ValenceScreens/components/SpreadStage/usePageDrag";
+import type { CurlHold, CurlLeaf } from "@ValenceCore/functions/pageCurl.types";
+import type { SpreadStageProps } from "./SpreadStage.types";
 
 const TURN_SECONDS = PAGE_TURN.curls.ms / 1000;
 
@@ -114,7 +114,7 @@ const SpreadStage = ({
 
   const leafNow = (): CurlLeaf => {
     const box = stage.current?.getBoundingClientRect();
-    const pages = [...(stage.current?.querySelectorAll('[data-reader-page]') ?? [])]
+    const pages = [...(stage.current?.querySelectorAll("[data-reader-page]") ?? [])]
       .map((page) => page.getBoundingClientRect())
       .filter((rect) => rect.width > 0 && rect.height > 0);
     const outer = pages.reduce<DOMRect | null>(
@@ -124,7 +124,7 @@ const SpreadStage = ({
           : best,
       null,
     );
-    const spine = isRightToLeft ? 'right' : 'left';
+    const spine = isRightToLeft ? "right" : "left";
 
     if (box === undefined || outer === null) {
       return {
@@ -167,7 +167,7 @@ const SpreadStage = ({
   };
 
   const surface = useCallback(
-    () => stage.current?.closest<HTMLElement>('[data-reader-surface]') ?? stage.current,
+    () => stage.current?.closest<HTMLElement>("[data-reader-surface]") ?? stage.current,
     [],
   );
 
@@ -285,7 +285,7 @@ const SpreadStage = ({
   const isPadded = (pages: readonly number[]): boolean =>
     isDoubled && pages.length === 1 && pages[0] !== spreads[0]?.[0];
 
-  const spreadOf = (pages: readonly number[], showing: 'all' | 'outer' | 'inner' = 'all') => {
+  const spreadOf = (pages: readonly number[], showing: "all" | "outer" | "inner" = "all") => {
     const [only] = pages;
     const filled: readonly (number | null)[] =
       isPadded(pages) && only !== undefined ? [only, null] : pages;
@@ -303,8 +303,8 @@ const SpreadStage = ({
           ) : (
             page(
               number,
-              showing === 'all' ||
-                (showing === 'outer' ? at === outer : at !== outer || laid.length === 1),
+              showing === "all" ||
+                (showing === "outer" ? at === outer : at !== outer || laid.length === 1),
             )
           ),
         )}
@@ -331,9 +331,9 @@ const SpreadStage = ({
         x={cornerX}
         y={cornerY}
         under={spreadOf(lower)}
-        {...(upper.length === 2 ? { rest: spreadOf(upper, 'inner') } : {})}
-        front={spreadOf(upper, 'outer')}
-        back={isPaired ? spreadOf(lower, 'inner') : spreadOf(upper, 'outer')}
+        {...(upper.length === 2 ? { rest: spreadOf(upper, "inner") } : {})}
+        front={spreadOf(upper, "outer")}
+        back={isPaired ? spreadOf(lower, "inner") : spreadOf(upper, "outer")}
         isBackFacing={isPaired}
       />
     );
@@ -350,6 +350,6 @@ const SpreadStage = ({
   );
 };
 
-SpreadStage.displayName = 'SpreadStage';
+SpreadStage.displayName = "SpreadStage";
 
 export { SpreadStage };

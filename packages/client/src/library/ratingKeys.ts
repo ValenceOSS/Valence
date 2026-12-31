@@ -1,4 +1,4 @@
-import type { RatingSubject } from '@ValenceClient/library/fetchRatings';
+import type { RatingSubject } from "@ValenceClient/library/fetchRatings";
 
 /**
  * Builds the key a rating is held under, keeping items, programmes and books apart so that two of
@@ -8,9 +8,9 @@ import type { RatingSubject } from '@ValenceClient/library/fetchRatings';
  * @returns The key it is held under.
  */
 const keyFor = (subject: RatingSubject): string =>
-  'mediaId' in subject
+  "mediaId" in subject
     ? `media:${subject.mediaId}`
-    : 'seriesId' in subject
+    : "seriesId" in subject
       ? `series:${subject.seriesId}`
       : `book:${subject.bookId}`;
 
@@ -30,6 +30,6 @@ const keyOf = (rating: {
     ? `media:${rating.mediaId}`
     : rating.seriesId !== null
       ? `series:${rating.seriesId}`
-      : `book:${rating.bookId ?? ''}`;
+      : `book:${rating.bookId ?? ""}`;
 
 export { keyFor, keyOf };

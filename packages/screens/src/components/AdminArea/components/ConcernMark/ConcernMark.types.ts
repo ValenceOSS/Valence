@@ -1,4 +1,4 @@
-import type { ConcernTone } from '@ValenceScreens/components/AdminArea/collectConcerns';
+import type { ConcernTone } from "@ValenceScreens/components/AdminArea/collectConcerns";
 
 type ConcernMarkProps = {
   tone: ConcernTone;

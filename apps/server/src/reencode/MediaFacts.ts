@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { AudioStreamSchema, SubtitleStreamSchema } from '@ValenceContracts/schemas/MediaItem';
+import { z } from "zod";
+import { AudioStreamSchema, SubtitleStreamSchema } from "@ValenceContracts/schemas/MediaItem";
 
 const MediaFactsSchema = z.object({
   sizeBytes: z.number().nonnegative(),

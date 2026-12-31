@@ -1,4 +1,4 @@
-import type { ImageSource } from 'expo-image';
+import type { ImageSource } from "expo-image";
 
 /**
  * Says where a picture is and, where there are any, the headers that sign the request for it.

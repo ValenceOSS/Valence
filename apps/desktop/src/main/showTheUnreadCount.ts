@@ -1,6 +1,6 @@
-import { app, nativeImage } from 'electron';
-import type { BrowserWindow } from 'electron';
-import { say } from '@ValenceI18n/say';
+import { app, nativeImage } from "electron";
+import type { BrowserWindow } from "electron";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Shows how many notifications are unread on Valence's icon: the dock's own badge on macOS and the
@@ -12,11 +12,11 @@ import { say } from '@ValenceI18n/say';
  * @param picture - The count as the window drew it, for Windows.
  */
 const showTheUnreadCount = (
-  window: Pick<BrowserWindow, 'isDestroyed' | 'setOverlayIcon'> | null,
+  window: Pick<BrowserWindow, "isDestroyed" | "setOverlayIcon"> | null,
   count: number,
   picture: string | null,
 ): void => {
-  if (process.platform !== 'win32') {
+  if (process.platform !== "win32") {
     app.setBadgeCount(count);
 
     return;
@@ -29,8 +29,8 @@ const showTheUnreadCount = (
   window.setOverlayIcon(
     count === 0 || picture === null ? null : nativeImage.createFromDataURL(picture),
     count === 0
-      ? ''
-      : say('desktop.main.showTheUnreadCount.countUnread', { count: count.toString() }),
+      ? ""
+      : t("desktop.main.showTheUnreadCount.countUnread", { count: count.toString() }),
   );
 };
 

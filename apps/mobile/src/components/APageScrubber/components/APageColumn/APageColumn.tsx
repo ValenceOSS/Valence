@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import type { ComponentRef } from 'react';
-import { Animated, Pressable, StyleSheet, View } from 'react-native';
-import type { ScrollView } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { say } from '@ValenceI18n/say';
-import type { APageColumnProps } from './APageColumn.types';
+import { useEffect, useRef, useState } from "react";
+import type { ComponentRef } from "react";
+import { Animated, Pressable, StyleSheet, View } from "react-native";
+import type { ScrollView } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { t } from "@ValenceI18n/t";
+import type { APageColumnProps } from "./APageColumn.types";
 
 const SWELL = 1.16;
 
@@ -15,11 +15,11 @@ const DIM = 0.12;
 
 const GAP = 8;
 
-const CAPSULE = 'rgba(28, 28, 30, 0.72)';
+const CAPSULE = "rgba(28, 28, 30, 0.72)";
 
 const styles = StyleSheet.create({
-  middle: { alignItems: 'center', justifyContent: 'center' },
-  picture: { borderRadius: 10, overflow: 'hidden' },
+  middle: { alignItems: "center", justifyContent: "center" },
+  picture: { borderRadius: 10, overflow: "hidden" },
 });
 
 /**
@@ -160,7 +160,7 @@ const APageColumn = ({
                 <Pressable
                   key={picture}
                   accessibilityRole="button"
-                  accessibilityLabel={say('common.pageValue', { value: (at + 1).toString() })}
+                  accessibilityLabel={t("common.pageValue", { value: (at + 1).toString() })}
                   style={[
                     styles.middle,
                     isAcross
@@ -184,7 +184,7 @@ const APageColumn = ({
                         opacity: scrolled.interpolate({
                           inputRange: near,
                           outputRange: [1 - 3 * DIM, 1 - DIM, 1, 1 - DIM, 1 - 3 * DIM],
-                          extrapolate: 'clamp',
+                          extrapolate: "clamp",
                         }),
                         transform: [
                           {
@@ -197,7 +197,7 @@ const APageColumn = ({
                                 SWELL - SHRINK,
                                 SWELL - SHRINK,
                               ],
-                              extrapolate: 'clamp',
+                              extrapolate: "clamp",
                             }),
                           },
                         ],
@@ -232,6 +232,6 @@ const APageColumn = ({
   );
 };
 
-APageColumn.displayName = 'APageColumn';
+APageColumn.displayName = "APageColumn";
 
 export { APageColumn };

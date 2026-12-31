@@ -1,8 +1,8 @@
-import type { Me } from '@ValenceContracts/functions/isMyAsk';
-import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayingAll } from '@ValenceI18n/sayingAll';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import type { Me } from "@ValenceContracts/functions/isMyAsk";
+import { nameOfAskerFor } from "@ValenceClient/requests/nameOfAskerFor";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Everybody who asked for something, named together, the first asker first.
@@ -11,7 +11,7 @@ import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
  * @returns Their names.
  */
 const namesOfAskers = (
-  request: Pick<MediaRequest, 'requestedBy' | 'alsoAskedBy'>,
+  request: Pick<MediaRequest, "requestedBy" | "alsoAskedBy">,
   me: Me | null = null,
 ): string => {
   const names: [string, ...string[]] = [
@@ -19,7 +19,7 @@ const namesOfAskers = (
     ...request.alsoAskedBy.map((asker) => nameOfAskerFor(asker, me)),
   ];
 
-  return sayAgain(sayingAll(names));
+  return translateMessage(toListMessage(names));
 };
 
 export { namesOfAskers };

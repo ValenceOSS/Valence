@@ -1,8 +1,8 @@
-import { Link } from '@tanstack/react-router';
-import type { AnchorHTMLAttributes } from 'react';
+import { Link } from "@tanstack/react-router";
+import type { AnchorHTMLAttributes } from "react";
 
 const LINK_CLASSES =
-  'font-semibold text-[var(--color-docs-text-accent)] underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent';
+  "font-semibold text-[var(--color-docs-text-accent)] underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent";
 
 /**
  * Draws a link written in a page: an address on this site goes through the router so it does not
@@ -12,7 +12,7 @@ const LINK_CLASSES =
  * @param children - What it says.
  */
 const DocLink = ({ href, children }: AnchorHTMLAttributes<HTMLAnchorElement>) => {
-  if (href === undefined || href.startsWith('#')) {
+  if (href === undefined || href.startsWith("#")) {
     return (
       <a href={href} className={LINK_CLASSES}>
         {children}
@@ -20,7 +20,7 @@ const DocLink = ({ href, children }: AnchorHTMLAttributes<HTMLAnchorElement>) =>
     );
   }
 
-  if (href.startsWith('/')) {
+  if (href.startsWith("/")) {
     return (
       <Link to={href} className={LINK_CLASSES}>
         {children}
@@ -35,6 +35,6 @@ const DocLink = ({ href, children }: AnchorHTMLAttributes<HTMLAnchorElement>) =>
   );
 };
 
-DocLink.displayName = 'DocLink';
+DocLink.displayName = "DocLink";
 
 export { DocLink };

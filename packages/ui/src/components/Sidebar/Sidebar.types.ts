@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { SidebarItem } from '@ValenceUI/SidebarGroup.types';
+import type { ReactNode } from "react";
+import type { SidebarItem } from "@ValenceUI/SidebarGroup.types";
 
 type SidebarGroupData = {
   id?: string;
@@ -9,8 +9,8 @@ type SidebarGroupData = {
   items: readonly SidebarItem[];
 };
 
-type SidebarVariant = 'flush' | 'floating';
-type SidebarCollapsedVariant = 'hidden' | 'rail';
+type SidebarVariant = "flush" | "floating";
+type SidebarCollapsedVariant = "hidden" | "rail";
 
 type SidebarProps = {
   label: string;

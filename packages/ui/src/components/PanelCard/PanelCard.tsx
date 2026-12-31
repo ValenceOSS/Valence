@@ -1,9 +1,9 @@
-import { useId } from 'react';
-import { motion } from 'motion/react';
-import { fadeVariants, stillTransition } from '@ValenceUI/animations/reveal';
-import { cn } from '@ValenceUI/cn';
-import { FreshnessNote } from '@ValenceUI/FreshnessNote';
-import type { PanelCardProps } from './PanelCard.types';
+import { useId } from "react";
+import { motion } from "motion/react";
+import { fadeVariants, stillTransition } from "@ValenceUI/animations/reveal";
+import { cn } from "@ValenceUI/cn";
+import { FreshnessNote } from "@ValenceUI/FreshnessNote";
+import type { PanelCardProps } from "./PanelCard.types";
 
 /**
  * One block of a panel — in the admin and account dialogs alike: a tinted shell carrying what the block is and what can be done to
@@ -49,30 +49,30 @@ const PanelCard = ({
 
   return (
     <motion.section
-      {...(title === undefined ? {} : { 'aria-labelledby': heading })}
+      {...(title === undefined ? {} : { "aria-labelledby": heading })}
       variants={fadeVariants}
       initial="hidden"
       animate="shown"
       transition={stillTransition}
       className={cn(
-        'valence-card-shell group/card flex flex-col',
-        isHighlighted && 'ring-1 ring-accent/40',
+        "valence-card-shell group/card flex flex-col",
+        isHighlighted && "ring-1 ring-accent/40",
         className,
       )}
     >
       {hasHeader ? (
-        <header className={cn('flex flex-col gap-2 pb-1', isCompact ? 'ps-2.5' : 'ps-3')}>
+        <header className={cn("flex flex-col gap-2 pb-1", isCompact ? "ps-2.5" : "ps-3")}>
           <div
             className={cn(
-              'flex flex-wrap items-center justify-between gap-2',
-              isCompact ? 'min-h-7' : 'min-h-8',
+              "flex flex-wrap items-center justify-between gap-2",
+              isCompact ? "min-h-7" : "min-h-8",
             )}
           >
             <h3
               id={heading}
               className={cn(
-                'min-w-0 flex-[1_1_auto] truncate font-medium text-[var(--card-title)]',
-                isCompact ? 'text-xs' : 'text-[0.8125rem]',
+                "min-w-0 flex-[1_1_auto] truncate font-medium text-[var(--card-title)]",
+                isCompact ? "text-xs" : "text-[0.8125rem]",
               )}
             >
               {title}
@@ -88,7 +88,7 @@ const PanelCard = ({
           </div>
 
           {below === undefined ? null : (
-            <div className={isCompact ? 'pe-2.5' : 'pe-3'}>{below}</div>
+            <div className={isCompact ? "pe-2.5" : "pe-3"}>{below}</div>
           )}
         </header>
       ) : null}
@@ -97,13 +97,13 @@ const PanelCard = ({
         className={
           hasFace
             ? cn(
-                'valence-card-face flex min-h-0 flex-1 flex-col overflow-clip',
-                'ring-1 ring-transparent transition-[box-shadow] duration-[var(--duration-base)] ease-[var(--ease-out)]',
-                'group-hover/card:shadow-[var(--shadow-lifted)] group-hover/card:ring-[var(--surface-divider)]',
-                'motion-reduce:transition-none',
-                isFlush ? '' : 'p-4',
+                "valence-card-face flex min-h-0 flex-1 flex-col overflow-clip",
+                "ring-1 ring-transparent transition-[box-shadow] duration-[var(--duration-base)] ease-[var(--ease-out)]",
+                "group-hover/card:shadow-[var(--shadow-lifted)] group-hover/card:ring-[var(--surface-divider)]",
+                "motion-reduce:transition-none",
+                isFlush ? "" : "p-4",
               )
-            : 'flex flex-1 flex-col gap-2'
+            : "flex flex-1 flex-col gap-2"
         }
       >
         {children}
@@ -112,6 +112,6 @@ const PanelCard = ({
   );
 };
 
-PanelCard.displayName = 'PanelCard';
+PanelCard.displayName = "PanelCard";
 
 export { PanelCard };

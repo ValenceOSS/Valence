@@ -1,6 +1,6 @@
-import { detectFromBrowser } from '@ValenceClient/playback/detectFromBrowser';
-import { theKindOfTv } from '@ValenceTv/platform/theKindOfTv';
-import type { theTvsProfile as onTheTelevision } from '@ValenceTv/playback/theTvsProfile';
+import { detectFromBrowser } from "@ValenceClient/playback/detectFromBrowser";
+import { theKindOfTv } from "@ValenceTv/platform/theKindOfTv";
+import type { theTvsProfile as onTheTelevision } from "@ValenceTv/playback/theTvsProfile";
 
 /**
  * What this television's browser plays without help, asked of the browser itself as the web app
@@ -9,6 +9,6 @@ import type { theTvsProfile as onTheTelevision } from '@ValenceTv/playback/theTv
  * @returns The profile.
  */
 const theTvsProfile: typeof onTheTelevision = () =>
-  detectFromBrowser(window, document.createElement('video'), theKindOfTv());
+  detectFromBrowser(window, document.createElement("video"), theKindOfTv());
 
 export { theTvsProfile };

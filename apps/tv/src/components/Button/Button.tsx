@@ -1,9 +1,10 @@
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { ButtonProps, ButtonSize, ButtonVariant } from './Button.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { ButtonProps, ButtonSize, ButtonVariant } from "./Button.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 type Look = {
   face: string;
@@ -14,27 +15,27 @@ type Look = {
 };
 
 const LOOKS: Record<ButtonVariant, Look> = {
-  primary: { face: '#ffffff', edge: 'transparent', ink: tokens.colours.onWhite },
-  confirm: { face: '#ffffff', edge: 'transparent', ink: tokens.colours.onWhite },
+  primary: { face: "#ffffff", edge: "transparent", ink: tokens.colours.onWhite },
+  confirm: { face: "#ffffff", edge: "transparent", ink: tokens.colours.onWhite },
   secondary: { face: tokens.colours.hover, edge: tokens.colours.line, ink: tokens.colours.text },
   glossy: { face: tokens.colours.hover, edge: tokens.colours.line, ink: tokens.colours.text },
   raised: { face: tokens.colours.raised, edge: tokens.colours.line, ink: tokens.colours.text },
-  soft: { face: tokens.colours.hover, edge: 'transparent', ink: tokens.colours.text },
-  ghost: { face: 'transparent', edge: 'transparent', ink: tokens.colours.text },
-  danger: { face: tokens.colours.danger, edge: 'transparent', ink: tokens.colours.onDanger },
+  soft: { face: tokens.colours.hover, edge: "transparent", ink: tokens.colours.text },
+  ghost: { face: "transparent", edge: "transparent", ink: tokens.colours.text },
+  danger: { face: tokens.colours.danger, edge: "transparent", ink: tokens.colours.onDanger },
   overlay: {
-    face: 'rgba(128,128,128,0.5)',
-    edge: 'rgba(255,255,255,0.1)',
+    face: "rgba(128,128,128,0.5)",
+    edge: "rgba(255,255,255,0.1)",
     ink: tokens.colours.onScrim,
   },
-  glass: { face: 'rgba(85,85,85,0.7)', edge: 'transparent', ink: tokens.colours.text },
+  glass: { face: "rgba(85,85,85,0.7)", edge: "transparent", ink: tokens.colours.text },
   subtle: {
-    face: 'transparent',
-    edge: 'transparent',
+    face: "transparent",
+    edge: "transparent",
     ink: tokens.colours.muted,
     focusedInk: tokens.colours.text,
   },
-  link: { face: 'transparent', edge: 'transparent', ink: tokens.colours.text, isUnderlined: true },
+  link: { face: "transparent", edge: "transparent", ink: tokens.colours.text, isUnderlined: true },
 };
 
 const RING_GAP = 4;
@@ -47,11 +48,11 @@ const ACROSS: Record<ButtonSize, number> = { md: 24, lg: 28, xl: 40, play: 40 };
 
 const GAPS: Record<ButtonSize, number> = { md: 16, lg: 16, xl: 20, play: 20 };
 
-const WEIGHTS: Record<ButtonSize, '500' | '600' | '700'> = {
-  md: '500',
-  lg: '500',
-  xl: '600',
-  play: '700',
+const WEIGHTS: Record<ButtonSize, "500" | "600" | "700"> = {
+  md: "500",
+  lg: "500",
+  xl: "600",
+  play: "700",
 };
 
 const ICON_TO_TEXT = 1.15;
@@ -70,14 +71,17 @@ const PLAY_ROUND = 23;
  * @param spokenLabel - What a screen reader reads out in place of its words, where they alone do not
  *   say which of several alike buttons it is.
  * @param detail - A second, quieter line, such as where a server is.
- * @param icon - What is drawn before the words, as the web's buttons lead with an icon.
+ * @param icon - What is drawn beside the words.
+ * @param isIconAfter - Whether the icon comes after the words rather than before, as the web draws
+ *   a button that does something more.
  * @param onPress - Told when it is pressed.
  * @param onFocus - Told when the remote lands on it.
  * @param onBlur - Told when the remote leaves it.
  * @param variant - Which of ValenceUI's variants it is.
  * @param size - How large; `play` is the web's play button, bolder and rounder.
  * @param isPill - Whether it is rounded fully, rather than at ValenceUI's corner.
- * @param isLoading - Whether it is busy, which also stops it being pressed.
+ * @param isLoading - Whether it is busy, a spinner over its words, which keep their room so it
+ *   stays the size it was, and which also stops it being pressed.
  * @param isDisabled - Whether it can be pressed.
  * @param isWide - Whether it fills its row.
  * @param minWidth - The narrowest it may be, for a play button that leads its row.
@@ -93,11 +97,12 @@ const Button = ({
   spokenLabel,
   detail,
   icon,
+  isIconAfter = false,
   onPress,
   onFocus,
   onBlur,
-  variant = 'primary',
-  size = 'lg',
+  variant = "primary",
+  size = "lg",
   isPill = false,
   isLoading = false,
   isDisabled = false,
@@ -126,10 +131,20 @@ const Button = ({
     >
       {(isFocused) => {
         const ink = isFocused ? (look.focusedInk ?? look.ink) : look.ink;
+        const drawnIcon =
+          icon === undefined ? null : (
+            <View style={isLoading && styles.hidden}>
+              <Icon
+                of={icon}
+                colour={ink}
+                size={iconSize ?? Math.round(TEXT[size] * ICON_TO_TEXT)}
+              />
+            </View>
+          );
         const corner =
           isPill || isIconOnly
             ? tokens.radii.round
-            : size === 'play'
+            : size === "play"
               ? PLAY_ROUND
               : tokens.radii.lg;
 
@@ -139,7 +154,7 @@ const Button = ({
               styles.ring,
               {
                 borderRadius: corner + RING_GAP + tokens.FOCUS_RING,
-                borderColor: isFocused && !isRingHidden ? tokens.colours.text : 'transparent',
+                borderColor: isFocused && !isRingHidden ? tokens.colours.text : "transparent",
               },
             ]}
           >
@@ -159,24 +174,17 @@ const Button = ({
                 isHeldOff && styles.heldOff,
               ]}
             >
-              {isLoading ? <ActivityIndicator color={ink} /> : null}
-
-              {icon === undefined || isLoading ? null : (
-                <Icon
-                  of={icon}
-                  colour={ink}
-                  size={iconSize ?? Math.round(TEXT[size] * ICON_TO_TEXT)}
-                />
-              )}
+              {isIconAfter ? null : drawnIcon}
 
               {isIconOnly ? null : (
-                <View style={styles.words}>
+                <View style={[styles.words, isLoading && styles.hidden]}>
                   <Text
                     style={[
                       {
                         fontFamily: FONT_FAMILIES.sans,
                         color: ink,
                         fontSize: TEXT[size],
+                        lineHeight: lineFor(TEXT[size]),
                         fontWeight: WEIGHTS[size],
                       },
                       look.isUnderlined === true && isFocused && styles.underlined,
@@ -190,6 +198,14 @@ const Button = ({
                   )}
                 </View>
               )}
+
+              {isIconAfter ? drawnIcon : null}
+
+              {isLoading ? (
+                <View pointerEvents="none" style={styles.spinning}>
+                  <ActivityIndicator color={ink} />
+                </View>
+              ) : null}
             </View>
           </View>
         );
@@ -198,10 +214,20 @@ const Button = ({
   );
 };
 
-Button.displayName = 'Button';
+Button.displayName = "Button";
 
 const styles = StyleSheet.create({
-  wide: { alignSelf: 'stretch' },
+  wide: { alignSelf: "stretch" },
+  hidden: { opacity: 0 },
+  spinning: {
+    alignItems: "center",
+    bottom: 0,
+    justifyContent: "center",
+    left: 0,
+    position: "absolute",
+    right: 0,
+    top: 0,
+  },
   ring: {
     borderWidth: tokens.FOCUS_RING,
     padding: RING_GAP,
@@ -209,14 +235,14 @@ const styles = StyleSheet.create({
   },
   face: {
     borderWidth: 2,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     paddingVertical: tokens.space.xs,
   },
   heldOff: { opacity: 0.5 },
-  words: { alignItems: 'center' },
-  underlined: { textDecorationLine: 'underline' },
+  words: { alignItems: "center" },
+  underlined: { textDecorationLine: "underline" },
   detail: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small, opacity: 0.7 },
 });
 

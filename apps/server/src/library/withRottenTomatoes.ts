@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { createExpiringCache } from '@ValenceServer/library/createExpiringCache';
-import type { MetadataProvider } from '@ValenceServer/library/MetadataProvider';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { say } from '@ValenceI18n/say';
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { createExpiringCache } from "@ValenceServer/library/createExpiringCache";
+import type { MetadataProvider } from "@ValenceServer/library/MetadataProvider";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { t } from "@ValenceI18n/t";
 
 const SCORE_KEPT_FOR_MS = 24 * 60 * 60 * 1000;
 
@@ -52,7 +52,7 @@ const scoreIn = (answer: JsonValue): number | null => {
   const parsed = OmdbAnswerSchema.safeParse(answer);
 
   const value = parsed.success
-    ? parsed.data.Ratings.find((rating) => rating.Source === 'Rotten Tomatoes')?.Value
+    ? parsed.data.Ratings.find((rating) => rating.Source === "Rotten Tomatoes")?.Value
     : undefined;
 
   const percentage = value === undefined ? Number.NaN : Number.parseInt(value, 10);
@@ -79,7 +79,7 @@ const withRottenTomatoes = (
   {
     readApiKey,
     fetchImpl = fetchFromOmdb,
-    baseUrl = 'https://www.omdbapi.com',
+    baseUrl = "https://www.omdbapi.com",
     onProblem,
   }: WithRottenTomatoesOptions,
 ): MetadataProvider => {
@@ -100,7 +100,7 @@ const withRottenTomatoes = (
 
       if (!answered.ok) {
         onProblem?.(
-          say('server.library.withRottenTomatoes.oMDbAnsweredImdbIdWithAnError', { imdbId }),
+          t("server.library.withRottenTomatoes.oMDbAnsweredImdbIdWithAnError", { imdbId }),
         );
 
         return null;
@@ -112,7 +112,7 @@ const withRottenTomatoes = (
 
       return score;
     } catch {
-      onProblem?.(say('server.library.withRottenTomatoes.oMDbCouldNotBeReachedFor', { imdbId }));
+      onProblem?.(t("server.library.withRottenTomatoes.oMDbCouldNotBeReachedFor", { imdbId }));
 
       return null;
     }
@@ -129,7 +129,7 @@ const withRottenTomatoes = (
 
       const key = await readApiKey();
 
-      if (key === '') {
+      if (key === "") {
         return found;
       }
 

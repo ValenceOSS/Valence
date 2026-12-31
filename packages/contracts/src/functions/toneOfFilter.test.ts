@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { PHOTO_FILTER_LOOKS } from '@ValenceContracts/constants/PHOTO_FILTER_LOOKS';
-import { toneOfFilter } from './toneOfFilter';
+import { describe, expect, it } from "vitest";
+import { PHOTO_FILTER_LOOKS } from "@ValenceContracts/constants/PHOTO_FILTER_LOOKS";
+import { toneOfFilter } from "./toneOfFilter";
 
-describe('toneOfFilter', () => {
-  it('leaves a picture with no filter as it is', () => {
+describe("toneOfFilter", () => {
+  it("leaves a picture with no filter as it is", () => {
     expect(toneOfFilter(undefined)).toEqual({
       saturate: 1,
       hueRotate: 0,
@@ -13,7 +13,7 @@ describe('toneOfFilter', () => {
     });
   });
 
-  it('draws a picture in the filter chosen for it', () => {
-    expect(toneOfFilter('psychedelic')).toBe(PHOTO_FILTER_LOOKS.psychedelic);
+  it("draws a picture in the filter chosen for it", () => {
+    expect(toneOfFilter("psychedelic")).toBe(PHOTO_FILTER_LOOKS.psychedelic);
   });
 });

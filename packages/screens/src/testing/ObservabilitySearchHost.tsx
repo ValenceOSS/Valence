@@ -1,6 +1,6 @@
-import { useObservabilitySearch } from '@ValenceScreens/admin/useObservabilitySearch';
-import type { ReactNode } from 'react';
-import type { ObservabilitySearch } from '@ValenceClient/admin/ObservabilitySearchSchema';
+import { useObservabilitySearch } from "@ValenceScreens/admin/useObservabilitySearch";
+import type { ReactNode } from "react";
+import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
 
 type ObservabilitySearchHostProps = {
   initial?: ObservabilitySearch;
@@ -29,6 +29,6 @@ const ObservabilitySearchHost = ({
   return <>{children(search, update)}</>;
 };
 
-ObservabilitySearchHost.displayName = 'ObservabilitySearchHost';
+ObservabilitySearchHost.displayName = "ObservabilitySearchHost";
 
 export { ObservabilitySearchHost };

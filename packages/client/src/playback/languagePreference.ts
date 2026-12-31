@@ -1,8 +1,8 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
-const SUBTITLES_KEY = 'valence.subtitleLanguage';
+const SUBTITLES_KEY = "valence.subtitleLanguage";
 
-const AUDIO_KEY = 'valence.audioLanguage';
+const AUDIO_KEY = "valence.audioLanguage";
 
 /**
  * The subtitle language this device last chose, carried to the next film or episode and kept across

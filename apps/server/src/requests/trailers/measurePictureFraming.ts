@@ -1,6 +1,6 @@
 /* oxlint-disable valence/no-hard-coded-strings -- ffmpeg's arguments and what it writes, read by the server rather than shown */
-import { execFile } from 'node:child_process';
-import type { PictureFraming } from './PictureFraming';
+import { execFile } from "node:child_process";
+import type { PictureFraming } from "./PictureFraming";
 
 const GIVES_UP_AFTER = 60_000;
 
@@ -56,9 +56,9 @@ const measurePictureFraming = async (
   run: (ffmpeg: string, args: readonly string[]) => Promise<string> = runFfmpeg,
 ): Promise<PictureFraming | null> => {
   const answer = await fetchPlaylist(url).catch(() => null);
-  const text = answer?.ok === true ? await answer.text() : '';
+  const text = answer?.ok === true ? await answer.text() : "";
   const variants = [...text.matchAll(A_VARIANT)]
-    .map(([, wide = '0', high = '0', address = '']) => ({
+    .map(([, wide = "0", high = "0", address = ""]) => ({
       wide: Number(wide),
       high: Number(high),
       address: address.trim(),
@@ -72,29 +72,29 @@ const measurePictureFraming = async (
   }
 
   const said = await run(ffmpeg, [
-    '-hide_banner',
-    '-nostats',
-    '-skip_frame',
-    'nokey',
-    '-i',
+    "-hide_banner",
+    "-nostats",
+    "-skip_frame",
+    "nokey",
+    "-i",
     new URL(chosen.address, url).href,
-    '-an',
-    '-vf',
-    'cropdetect=limit=24:round=2:reset=1',
-    '-f',
-    'null',
-    '-',
+    "-an",
+    "-vf",
+    "cropdetect=limit=24:round=2:reset=1",
+    "-f",
+    "null",
+    "-",
   ]);
   const counted = new Map<string, number>();
 
-  for (const [found, lit = '0', tall = '0'] of said.matchAll(CROPPED)) {
+  for (const [found, lit = "0", tall = "0"] of said.matchAll(CROPPED)) {
     if (Number(lit) >= chosen.wide * MOSTLY_DARK && Number(tall) >= chosen.high * MOSTLY_DARK) {
       counted.set(found, (counted.get(found) ?? 0) + 1);
     }
   }
 
   const [mostly] = [...counted].sort((one, other) => other[1] - one[1]).map(([found]) => found);
-  const [litWide, litHigh, left, top] = (mostly ?? '').replace('crop=', '').split(':').map(Number);
+  const [litWide, litHigh, left, top] = (mostly ?? "").replace("crop=", "").split(":").map(Number);
 
   if (
     litWide === undefined ||

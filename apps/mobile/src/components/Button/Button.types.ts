@@ -1,5 +1,5 @@
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
-import type { ReactNode } from 'react';
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
+import type { ReactNode } from "react";
 
 type PressedAt = {
   x: number;
@@ -16,7 +16,7 @@ type ButtonProps = {
   onPress?: (at: PressedAt) => void;
   onLongPress?: () => void;
   heldLabel?: string;
-  tone?: 'bold' | 'bright' | 'ghost' | 'quiet' | 'bare';
+  tone?: "bold" | "bright" | "ghost" | "quiet" | "bare";
   icon?: AGlyph;
   fills?: boolean;
   isWide?: boolean;
@@ -28,6 +28,7 @@ type ButtonProps = {
   dismissal?: Dismissal;
   isOnlyDrawn?: boolean;
   holdsStill?: boolean;
+  dims?: boolean;
 };
 
 export type { ButtonProps, Dismissal, PressedAt };

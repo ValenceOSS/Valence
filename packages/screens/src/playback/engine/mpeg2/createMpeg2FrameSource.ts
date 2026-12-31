@@ -1,6 +1,6 @@
-import { splitPictures } from './splitPictures';
-import type { EncodedPacket, EncodedPacketSink } from 'mediabunny';
-import type { Mpeg2Worker } from './createMpeg2Worker';
+import { splitPictures } from "./splitPictures";
+import type { EncodedPacket, EncodedPacketSink } from "mediabunny";
+import type { Mpeg2Worker } from "./createMpeg2Worker";
 
 const MICROSECONDS = 1_000_000;
 
@@ -78,8 +78,8 @@ const withoutLeadingBidirectional = (group: Uint8Array): Uint8Array => {
  * @returns Where its frames come from.
  */
 const createMpeg2FrameSource = (
-  sink: Pick<EncodedPacketSink, 'getKeyPacket' | 'getFirstKeyPacket' | 'packets'>,
-  decoder: Pick<Mpeg2Worker, 'decode' | 'reset'>,
+  sink: Pick<EncodedPacketSink, "getKeyPacket" | "getFirstKeyPacket" | "packets">,
+  decoder: Pick<Mpeg2Worker, "decode" | "reset">,
   colourSpace: VideoColorSpaceInit,
 ): { samples: (startTimestamp: number) => AsyncGenerator<Mpeg2Frame> } => ({
   samples: async function* (startTimestamp) {
@@ -123,7 +123,7 @@ const createMpeg2FrameSource = (
         const at = (decoded.count - kept + index) * size;
         const timestamp = times[index] ?? (times.at(-1) ?? 0) + lasts * (index - times.length + 1);
         const frame = new VideoFrame(decoded.frames.subarray(at, at + size), {
-          format: 'I420',
+          format: "I420",
           codedWidth: decoded.width,
           codedHeight: decoded.height,
           timestamp: Math.round(timestamp * MICROSECONDS),
@@ -141,7 +141,7 @@ const createMpeg2FrameSource = (
 
     try {
       for await (const packet of first === null ? [] : sink.packets(first)) {
-        if (packet.type === 'key' && pending.length > 0) {
+        if (packet.type === "key" && pending.length > 0) {
           unsent.push(...(await decodeGroup(pending.splice(0))));
 
           for (let decoded = unsent.shift(); decoded !== undefined; decoded = unsent.shift()) {

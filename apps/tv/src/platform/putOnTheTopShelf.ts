@@ -1,7 +1,7 @@
-import { requireOptionalNativeModule } from 'expo';
-import { shelfEntryOf } from '@ValenceTv/platform/shelfEntryOf';
-import { signedHeaders } from '@ValenceTv/platform/theSessionToken';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { requireOptionalNativeModule } from "expo";
+import { shelfEntryOf } from "@ValenceTv/platform/shelfEntryOf";
+import { signedHeaders } from "@ValenceTv/platform/theSessionToken";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const SHELVED = 10;
 
@@ -10,7 +10,7 @@ const shelf = requireOptionalNativeModule<{
     entries: { id: string; title: string; kind: string; imageUrl: string }[],
     headers: Record<string, string>,
   ) => Promise<void>;
-}>('ValenceTopShelf');
+}>("ValenceTopShelf");
 
 /**
  * Hands the television the titles to show above Valence in its top row: the newest to arrive, each

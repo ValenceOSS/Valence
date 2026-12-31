@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { AvatarSchema, ProfileColourSchema } from './ViewerProfile';
+import { z } from "zod";
+import { AvatarSchema, ProfileColourSchema } from "./ViewerProfile";
 
 const NAME_MAX = 40;
 

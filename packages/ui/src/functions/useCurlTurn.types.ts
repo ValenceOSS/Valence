@@ -1,5 +1,5 @@
-import type { MotionValue } from 'motion/react';
-import type { CurlHold, CurlLeaf } from '@ValenceCore/functions/pageCurl.types';
+import type { MotionValue } from "motion/react";
+import type { CurlHold, CurlLeaf } from "@ValenceCore/functions/pageCurl.types";
 
 type CurlTurn = {
   x: MotionValue<number>;

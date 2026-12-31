@@ -1,4 +1,4 @@
-import type { AnAsker } from '@ValenceMobile/hooks/useAskedBy';
+import type { AnAsker } from "@ValenceMobile/hooks/useAskedBy";
 
 type AWhoAskedMenuProps = {
   people: readonly AnAsker[];

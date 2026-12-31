@@ -1,7 +1,7 @@
-import { libraryKindsFor } from '@ValenceContracts/functions/libraryKindsFor';
-import { MEDIA_REQUEST_KINDS } from '@ValenceContracts/schemas/MediaRequest';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import { libraryKindsFor } from "@ValenceContracts/functions/libraryKindsFor";
+import { MEDIA_REQUEST_KINDS } from "@ValenceContracts/schemas/MediaRequest";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * The kinds of title that can be asked for on a server: each one a library of its kind takes
@@ -13,11 +13,11 @@ import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
  * @returns The kinds, in the order kinds are listed.
  */
 const requestableKindsOf = (
-  libraries: readonly Pick<Library, 'kind' | 'takesRequests'>[],
+  libraries: readonly Pick<Library, "kind" | "takesRequests">[],
 ): MediaRequestKind[] =>
   MEDIA_REQUEST_KINDS.filter(
     (kind) =>
-      kind !== 'song' &&
+      kind !== "song" &&
       libraries.some(
         (library) => libraryKindsFor(kind, true).includes(library.kind) && library.takesRequests,
       ),

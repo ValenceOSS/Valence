@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { StreamLimitSchema } from '@ValenceContracts/schemas/StreamLimit';
+import { z } from "zod";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { StreamLimitSchema } from "@ValenceContracts/schemas/StreamLimit";
 
 const AccountStreamLimitSchema = z.object({
   own: StreamLimitSchema,

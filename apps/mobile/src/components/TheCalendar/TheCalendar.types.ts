@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { APage } from '@ValenceMobile/components/SignedIn/SignedIn.types';
+import type { ReactNode } from "react";
+import type { APage } from "@ValenceMobile/components/SignedIn/SignedIn.types";
 
 type TheCalendarProps = {
   onOpen: (page: APage) => void;

@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
-import { chooseMotion, chosenMotion, whenMotionChanges } from '@ValenceClient/shell/motion';
-import type { Motion } from '@ValenceClient/shell/motion';
+import { useCallback, useEffect, useState } from "react";
+import { chooseMotion, chosenMotion, whenMotionChanges } from "@ValenceClient/shell/motion";
+import type { Motion } from "@ValenceClient/shell/motion";
 
 type MotionChoice = {
   motion: Motion;

@@ -1,9 +1,9 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
-import { chooseTheme } from '@ValenceClient/shell/theme';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { useIsDarkPage } from './useIsDarkPage';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
+import { chooseTheme } from "@ValenceClient/shell/theme";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { useIsDarkPage } from "./useIsDarkPage";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());
@@ -24,9 +24,9 @@ const aMachinePreferring = (isDark: boolean): { prefer: (dark: boolean) => void 
   const listeners = new Set<() => void>();
   let prefersDark = isDark;
 
-  vi.stubGlobal('matchMedia', (query: string) => ({
+  vi.stubGlobal("matchMedia", (query: string) => ({
     get matches() {
-      return prefersDark && query.includes('dark');
+      return prefersDark && query.includes("dark");
     },
     media: query,
     onchange: null,
@@ -52,29 +52,29 @@ const aMachinePreferring = (isDark: boolean): { prefer: (dark: boolean) => void 
   };
 };
 
-describe('useIsDarkPage', () => {
-  it('follows the theme as somebody changes it, rather than the one it first saw', () => {
-    chooseTheme('light');
+describe("useIsDarkPage", () => {
+  it("follows the theme as somebody changes it, rather than the one it first saw", () => {
+    chooseTheme("light");
 
     const { result } = renderHook(() => useIsDarkPage());
 
     expect(result.current).toBe(false);
 
     act(() => {
-      chooseTheme('dark');
+      chooseTheme("dark");
     });
 
     expect(result.current).toBe(true);
 
     act(() => {
-      chooseTheme('light');
+      chooseTheme("light");
     });
 
     expect(result.current).toBe(false);
   });
 
-  it('follows the machine as it changes, where nothing was chosen', () => {
-    chooseTheme('system');
+  it("follows the machine as it changes, where nothing was chosen", () => {
+    chooseTheme("system");
 
     const machine = aMachinePreferring(true);
     const { result } = renderHook(() => useIsDarkPage());

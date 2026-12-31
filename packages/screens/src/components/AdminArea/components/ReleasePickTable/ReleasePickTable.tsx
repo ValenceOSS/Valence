@@ -1,12 +1,12 @@
-import { useMemo } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { DataTable } from '@ValenceUI/DataTable';
-import { releaseColumns } from '@ValenceScreens/components/AdminArea/releaseColumns';
-import { IndexerReportList } from '@ValenceScreens/components/AdminArea/components/IndexerReportList/IndexerReportList';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
-import type { ReleasePickTableProps } from './ReleasePickTable.types';
-import { say } from '@ValenceI18n/say';
+import { useMemo } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { releaseColumns } from "@ValenceScreens/components/AdminArea/releaseColumns";
+import { IndexerReportList } from "@ValenceScreens/components/AdminArea/components/IndexerReportList/IndexerReportList";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
+import type { ReleasePickTableProps } from "./ReleasePickTable.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The releases found for something asked for, judged and best first, with what each indexer said,
@@ -42,8 +42,8 @@ const ReleasePickTable = ({
         ...(narrations === undefined ? {} : { narrations }),
       }),
       {
-        id: 'act',
-        header: '',
+        id: "act",
+        header: "",
         enableSorting: false,
         cell: ({ row }) => (
           <span className="flex justify-end gap-2">
@@ -56,21 +56,21 @@ const ReleasePickTable = ({
                   onPick(row.original, true);
                 }}
               >
-                {say('screens.adminArea.releasePickTable.downloadBoth')}
+                {t("screens.adminArea.releasePickTable.downloadBoth")}
               </Button>
             ) : null}
             <Button
               variant="secondary"
               size="xs"
               disabled={pickingId !== null}
-              isLoading={pickingId === row.original.id}
+              loading={pickingId === row.original.id}
               onClick={() => {
                 onPick(row.original, false);
               }}
             >
               {isHereAlready
-                ? say('screens.adminArea.releasePickTable.replaceIt')
-                : say('common.download')}
+                ? t("screens.adminArea.releasePickTable.replaceIt")
+                : t("common.download")}
             </Button>
           </span>
         ),
@@ -84,18 +84,18 @@ const ReleasePickTable = ({
       <IndexerReportList reports={found.indexers} />
 
       <DataTable
-        label={say('common.releasesFound')}
+        label={t("common.releasesFound")}
         columns={columns}
         rows={found.releases}
-        height="parent"
+        height="fill"
         className="min-h-0 flex-1"
         getRowId={(release) => release.id}
-        emptyMessage={emptyMessage}
+        empty={emptyMessage}
       />
     </div>
   );
 };
 
-ReleasePickTable.displayName = 'ReleasePickTable';
+ReleasePickTable.displayName = "ReleasePickTable";
 
 export { ReleasePickTable };

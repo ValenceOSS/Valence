@@ -1,13 +1,14 @@
-import { StyleSheet, View } from 'react-native';
-import { useThisAppIsTurnedOff } from '@ValenceClient/about/useThisAppIsTurnedOff';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { IfThisAppIsOnProps } from './IfThisAppIsOn.types';
-import { say } from '@ValenceI18n/say';
+import { Server } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { useThisAppIsTurnedOff } from "@ValenceClient/about/useThisAppIsTurnedOff";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { IfThisAppIsOnProps } from "./IfThisAppIsOn.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
-  whole: { alignItems: 'center', flex: 1, gap: 12, justifyContent: 'center', padding: 32 },
+  whole: { alignItems: "center", flex: 1, gap: 12, justifyContent: "center", padding: 32 },
 });
 
 /**
@@ -28,18 +29,18 @@ const IfThisAppIsOn = ({ children, onElsewhere }: IfThisAppIsOnProps) => {
   return (
     <View style={[styles.whole, { backgroundColor: colours.surface }]}>
       <Words size="title" isCentred>
-        {say('common.thisAppIsTurnedOffHere')}
+        {t("common.thisAppIsTurnedOffHere")}
       </Words>
       <Words tone="muted" isCentred>
-        {say('common.whoeverRunsThisServerHasTurned')}
+        {t("common.whoeverRunsThisServerHasTurned")}
       </Words>
-      <Button tone="quiet" onPress={onElsewhere}>
-        {say('common.useADifferentServer')}
+      <Button tone="quiet" icon={Server} onPress={onElsewhere}>
+        {t("common.changeServerButton")}
       </Button>
     </View>
   );
 };
 
-IfThisAppIsOn.displayName = 'IfThisAppIsOn';
+IfThisAppIsOn.displayName = "IfThisAppIsOn";
 
 export { IfThisAppIsOn };

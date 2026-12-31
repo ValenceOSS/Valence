@@ -1,5 +1,5 @@
-import type { WebhookAttempt, WebhookTarget } from './deliverWebhook';
-import type { WebhookOccurrence } from '@ValenceServer/events/EventBus';
+import type { WebhookAttempt, WebhookTarget } from "./deliverWebhook";
+import type { WebhookOccurrence } from "@ValenceServer/events/EventBus";
 import type {
   CustomWebhook,
   WebhookDelivery,
@@ -7,7 +7,7 @@ import type {
   WebhookFilters,
   WebhookPreset,
   WebhookSubscription,
-} from '@ValenceContracts/schemas/Webhook';
+} from "@ValenceContracts/schemas/Webhook";
 
 type NewWebhookSubscription = {
   name: string;

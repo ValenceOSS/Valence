@@ -1,6 +1,6 @@
-import { VIDEO_QUALITY_IDS } from '@ValenceContracts/schemas/QualityProfile';
-import type { ReleaseSource, Resolution } from '@ValenceContracts/schemas/ParsedRelease';
-import type { VideoQualityId } from '@ValenceContracts/schemas/QualityProfile';
+import { VIDEO_QUALITY_IDS } from "@ValenceContracts/schemas/QualityProfile";
+import type { ReleaseSource, Resolution } from "@ValenceContracts/schemas/ParsedRelease";
+import type { VideoQualityId } from "@ValenceContracts/schemas/QualityProfile";
 
 /**
  * The combined quality a video's source and resolution make, such as `webdl-1080p`; a recording
@@ -15,7 +15,7 @@ const videoQualityIdOf = (
   source: ReleaseSource | null,
   resolution: Resolution | null,
 ): VideoQualityId | null => {
-  if (source === 'telesync' || source === 'cam') {
+  if (source === "telesync" || source === "cam") {
     return source;
   }
 

@@ -1,19 +1,19 @@
-import { z } from 'zod';
-import { webAlbumTitleKey } from '@ValenceServer/music/web/webAlbumTitleKey';
-import { webNameKey } from '@ValenceServer/music/web/webNameKey';
-import { splitArtists } from '@ValenceServer/music/splitArtists';
-import { deezerPreviewUrl } from './deezerPreviewUrl';
-import type { CatalogueTrack } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { webAlbumTitleKey } from "@ValenceServer/music/web/webAlbumTitleKey";
+import { webNameKey } from "@ValenceServer/music/web/webNameKey";
+import { splitArtists } from "@ValenceServer/music/splitArtists";
+import { deezerPreviewUrl } from "./deezerPreviewUrl";
+import type { CatalogueTrack } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const MOST_BARCODES = 3;
 
-const AlbumSchema = z.object({ id: z.number().int().positive(), title: z.string().catch('') });
+const AlbumSchema = z.object({ id: z.number().int().positive(), title: z.string().catch("") });
 
 const FactsSchema = z.object({
   label: z.string().nullable().catch(null),
   genres: z
-    .object({ data: z.array(z.object({ name: z.string().catch('') })).catch([]) })
+    .object({ data: z.array(z.object({ name: z.string().catch("") })).catch([]) })
     .catch({ data: [] }),
 });
 
@@ -22,8 +22,8 @@ const SearchedSchema = z.object({
     .array(
       z.object({
         id: z.number().int().positive(),
-        title: z.string().catch(''),
-        artist: z.object({ name: z.string().catch('') }).catch({ name: '' }),
+        title: z.string().catch(""),
+        artist: z.object({ name: z.string().catch("") }).catch({ name: "" }),
       }),
     )
     .catch([]),
@@ -34,11 +34,11 @@ const TracksSchema = z.object({
     .array(
       z.object({
         id: z.number().int().positive(),
-        title: z.string().catch(''),
+        title: z.string().catch(""),
         duration: z.number().nonnegative().nullable().catch(null),
         track_position: z.number().int().nonnegative().catch(0),
         disk_number: z.number().int().positive().catch(1),
-        preview: z.string().catch(''),
+        preview: z.string().catch(""),
       }),
     )
     .catch([]),
@@ -64,7 +64,7 @@ const describeDeezerAlbum = async (
 ): Promise<DeezerAlbumDetail | null> => {
   const wanted = webAlbumTitleKey(album.title);
   const credited = new Set(
-    [album.artistName, ...splitArtists([album.artistName], 'ampersandsAndCommas').slice(0, 1)].map(
+    [album.artistName, ...splitArtists([album.artistName], "ampersandsAndCommas").slice(0, 1)].map(
       webNameKey,
     ),
   );
@@ -102,22 +102,22 @@ const describeDeezerAlbum = async (
   const listed = TracksSchema.safeParse(listedAnswer);
   const facts = FactsSchema.safeParse(factsAnswer);
   const tracks = listed.success ? listed.data.data : [];
-  const label = facts.success ? (facts.data.label?.trim() ?? '') : '';
+  const label = facts.success ? (facts.data.label?.trim() ?? "") : "";
 
   return tracks.length === 0
     ? null
     : {
         genres: facts.success
-          ? facts.data.genres.data.map((genre) => genre.name).filter((name) => name !== '')
+          ? facts.data.genres.data.map((genre) => genre.name).filter((name) => name !== "")
           : [],
-        label: label === '' ? null : label,
+        label: label === "" ? null : label,
         tracks: tracks
           .map((one, at) => ({
             disc: one.disk_number,
             number: one.track_position === 0 ? at + 1 : one.track_position,
             title: one.title,
             seconds: one.duration,
-            previewUrl: one.preview === '' ? null : deezerPreviewUrl(one.id),
+            previewUrl: one.preview === "" ? null : deezerPreviewUrl(one.id),
           }))
           .toSorted((left, right) => left.disc - right.disc || left.number - right.number),
       };

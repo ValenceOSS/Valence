@@ -1,33 +1,31 @@
-import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
-import { SpacedTime } from '@ValenceUI/SpacedTime';
-import { useQuery } from '@tanstack/react-query';
-import { PluginPanels } from '@ValenceScreens/components/PluginPanels/PluginPanels';
-import { ListPlus as ListPlusIcon, Record as RecordIcon } from '@keyline-icons/react';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Icon } from '@ValenceUI/Icon';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { albumArtworkUrl, artistBannerUrl, artistImageUrl } from '@ValenceClient/music/fetchMusic';
-import { useLoadedImage } from '@ValenceScreens/music/useLoadedImage';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { ExplicitMark } from '@ValenceScreens/components/ExplicitMark/ExplicitMark';
-import { CoverLanding } from '@ValenceScreens/components/CoverLanding/CoverLanding';
-import { CoverWaiting } from '@ValenceScreens/components/CoverWaiting/CoverWaiting';
-import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader';
-import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
-import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
-import { playlistGroupFor } from '@ValenceScreens/music/playlistGroupFor';
-import { DownloadToListen } from '@ValenceScreens/components/DownloadToListen/DownloadToListen';
-import type { AlbumViewProps } from './AlbumView.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { PlayAndShuffle } from "@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle";
+import { SpacedTime } from "@ValenceLabs/core/components/SpacedTime/SpacedTime";
+import { useQuery } from "@tanstack/react-query";
+import { PluginPanels } from "@ValenceScreens/components/PluginPanels/PluginPanels";
+import { ListPlus as ListPlusIcon, Record as RecordIcon } from "@keyline-icons/react";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { albumArtworkUrl, artistBannerUrl, artistImageUrl } from "@ValenceClient/music/fetchMusic";
+import { useLoadedImage } from "@ValenceScreens/music/useLoadedImage";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { ExplicitMark } from "@ValenceScreens/components/ExplicitMark/ExplicitMark";
+import { CoverLanding } from "@ValenceScreens/components/CoverLanding/CoverLanding";
+import { CoverWaiting } from "@ValenceScreens/components/CoverWaiting/CoverWaiting";
+import { MusicHeader } from "@ValenceScreens/components/MusicHeader/MusicHeader";
+import { TrackList } from "@ValenceScreens/components/TrackList/TrackList";
+import { useLightTheMusic } from "@ValenceScreens/music/useLightTheMusic";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
+import { playlistGroupFor } from "@ValenceScreens/music/playlistGroupFor";
+import { DownloadToListen } from "@ValenceScreens/components/DownloadToListen/DownloadToListen";
+import type { AlbumViewProps } from "./AlbumView.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * An album's page: its cover large, in front of its artist's banner or photograph where the library
@@ -53,9 +51,9 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
 
   if (asked.isError) {
     return (
-      <CouldNotRead
-        said={say('screens.musicPage.albumView.thisAlbumCouldNotBeRead')}
-        isTryingAgain={asked.isFetching}
+      <ErrorState
+        title={t("screens.musicPage.albumView.thisAlbumCouldNotBeRead")}
+        tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
         }}
@@ -67,21 +65,21 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
     return (
       <CoverWaiting
         names={[`album:${albumId}`]}
-        label={say('screens.musicPage.albumView.readingTheAlbum')}
+        label={t("screens.musicPage.albumView.readingTheAlbum")}
       />
     );
   }
 
   const { album, tracks } = detail;
-  const source = { kind: 'album' as const, id: album.id, name: album.title };
+  const source = { kind: "album" as const, id: album.id, name: album.title };
 
   return (
     <article className="flex flex-col">
       <MusicHeader
-        eyebrow={album.isCompilation ? say('common.compilation') : say('common.album')}
+        eyebrow={album.isCompilation ? t("common.compilation") : t("common.album")}
         title={album.title}
         backdrop={artistPicture ?? cover}
-        backdropLook={artistPicture === null ? 'melted' : 'behind'}
+        backdropLook={artistPicture === null ? "melted" : "behind"}
         artwork={
           <CoverLanding names={[`album:${albumId}`]} isFinal className="w-full">
             <MusicArtwork src={cover} label={album.title} className="w-full" />
@@ -90,22 +88,22 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
         details={
           <>
             <Button
-              variant="link"
-              size="none"
-              hasTooltip={false}
-              className="font-semibold text-text"
+              variant="plain"
+              morph={false}
+              tooltip={false}
+              className="h-auto p-0 [font-size:inherit] pointer-fine:hover:underline font-semibold text-text"
               onClick={() => {
                 open(
                   album.isCompilation
-                    ? { kind: 'compilations' }
-                    : { kind: 'artist', id: album.artist.id },
+                    ? { kind: "compilations" }
+                    : { kind: "artist", id: album.artist.id },
                 );
               }}
             >
               {album.artist.name}
             </Button>
             {album.year === null ? null : <span>· {album.year.toString()}</span>}
-            <span>· {sayCount('common.count.songs', album.trackCount)}</span>
+            <span>· {t("common.count.songs", { count: album.trackCount })}</span>
             <span>
               · <SpacedTime time={formatDuration(album.durationSeconds)} />
             </span>
@@ -118,13 +116,14 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
             <PlayAndShuffle
               tracks={tracks}
               source={source}
-              playLabel={say('common.play')}
-              shuffleLabel={say('common.shuffle')}
+              playLabel={t("common.play")}
+              shuffleLabel={t("common.shuffle")}
             />
             {tracks.length === 0 ? null : (
-              <ActionMenu
-                label={say('common.addToPlaylist')}
-                trigger={<Icon of={ListPlusIcon} size={22} />}
+              <GroupedMenu
+                label={t("common.addToPlaylist")}
+                icon={ListPlusIcon}
+                size="md"
                 groups={[
                   playlistGroupFor(
                     album.title,
@@ -141,7 +140,7 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
                 id={album.id}
                 title={album.title}
                 tracks={tracks}
-                toKeep={(quality) => ({ kind: 'album', detail: { album, tracks }, quality })}
+                toKeep={(quality) => ({ kind: "album", detail: { album, tracks }, quality })}
               />
             )}
           </>
@@ -150,9 +149,9 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
 
       <div className="min-w-0 pb-4">
         {tracks.length === 0 ? (
-          <NothingHere
-            of={RecordIcon}
-            title={say('screens.musicPage.albumView.nothingOnThisAlbumYouCan')}
+          <EmptyState
+            icon={RecordIcon}
+            title={t("screens.musicPage.albumView.nothingOnThisAlbumYouCan")}
           />
         ) : (
           <TrackList
@@ -168,7 +167,7 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
         )}
 
         {album.genres.length === 0 ? null : (
-          <p className="px-3 pt-6 text-xs text-text-muted">{album.genres.join(' · ')}</p>
+          <p className="px-3 pt-6 text-xs text-muted">{album.genres.join(" · ")}</p>
         )}
 
         <PluginPanels on="album" subjectId={albumId} className="px-3 pt-8" />
@@ -177,6 +176,6 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
   );
 };
 
-AlbumView.displayName = 'AlbumView';
+AlbumView.displayName = "AlbumView";
 
 export { AlbumView };

@@ -1,7 +1,7 @@
-import { memo } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { CoverGlowProps } from './CoverGlow.types';
+import { memo } from "react";
+import { StyleSheet, View } from "react-native";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { CoverGlowProps } from "./CoverGlow.types";
 
 /**
  * The ground behind what is playing in a television's browser: the plain canvas, where a television
@@ -13,7 +13,7 @@ const CoverGlowPlain = (_props: CoverGlowProps) => (
 
 const CoverGlow = memo(CoverGlowPlain);
 
-CoverGlow.displayName = 'CoverGlow';
+CoverGlow.displayName = "CoverGlow";
 
 const styles = StyleSheet.create({
   surface: { backgroundColor: tokens.colours.canvas, pointerEvents: 'none' },

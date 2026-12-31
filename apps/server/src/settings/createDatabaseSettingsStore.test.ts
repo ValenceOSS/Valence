@@ -1,12 +1,12 @@
-import { describe, expect, it, vi } from 'vitest';
-import { eq } from 'drizzle-orm';
-import { z } from 'zod';
-import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { serverSetting } from '#dialect/Schema';
-import { ServerSettingsSchema, SETTINGS_KEY } from './ServerSettings';
-import { createDatabaseSettingsStore } from './createDatabaseSettingsStore';
+import { describe, expect, it, vi } from "vitest";
+import { eq } from "drizzle-orm";
+import { z } from "zod";
+import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { serverSetting } from "#dialect/Schema";
+import { ServerSettingsSchema, SETTINGS_KEY } from "./ServerSettings";
+import { createDatabaseSettingsStore } from "./createDatabaseSettingsStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 
@@ -39,9 +39,9 @@ const storeRaw = async (db: Database, fields: Record<string, JsonValue>) => {
     .where(eq(serverSetting.key, SETTINGS_KEY));
 };
 
-describe('createDatabaseSettingsStore', () => {
+describe("createDatabaseSettingsStore", () => {
   it(
-    'answers the defaults until something is written',
+    "answers the defaults until something is written",
     async () => {
       const store = createDatabaseSettingsStore({
         db: await aMigratedDatabase(),
@@ -54,89 +54,89 @@ describe('createDatabaseSettingsStore', () => {
   );
 
   it(
-    'keeps one row, the first write making it and every later one changing it',
+    "keeps one row, the first write making it and every later one changing it",
     async () => {
       const db = await aMigratedDatabase();
       const store = createDatabaseSettingsStore({ db, defaults: DEFAULTS });
 
-      await store.write({ hardwareAccel: 'vaapi' });
-      await store.write({ omdbKey: 'key' });
+      await store.write({ hardwareAccel: "vaapi" });
+      await store.write({ omdbKey: "key" });
 
-      expect(await store.read()).toMatchObject({ hardwareAccel: 'vaapi', omdbKey: 'key' });
+      expect(await store.read()).toMatchObject({ hardwareAccel: "vaapi", omdbKey: "key" });
       expect(await db.select().from(serverSetting)).toHaveLength(1);
     },
     STARTING_POSTGRES_MS,
   );
 
   it(
-    'falls back one unreadable field at a time, saying which, and only once',
+    "falls back one unreadable field at a time, saying which, and only once",
     async () => {
       const db = await aMigratedDatabase();
       const onFellBack = vi.fn();
       const store = createDatabaseSettingsStore({ db, defaults: DEFAULTS, onFellBack });
 
-      await store.write({ omdbKey: 'kept', catalogueApiKey: 'also kept' });
+      await store.write({ omdbKey: "kept", catalogueApiKey: "also kept" });
       await storeRaw(db, { hardwareAccel: 42 });
 
       expect(await store.read()).toMatchObject({
-        omdbKey: 'kept',
-        catalogueApiKey: 'also kept',
+        omdbKey: "kept",
+        catalogueApiKey: "also kept",
         hardwareAccel: DEFAULTS.hardwareAccel,
       });
 
       await store.read();
 
       expect(onFellBack).toHaveBeenCalledOnce();
-      expect(onFellBack).toHaveBeenCalledWith(['hardwareAccel']);
+      expect(onFellBack).toHaveBeenCalledWith(["hardwareAccel"]);
     },
     STARTING_POSTGRES_MS,
   );
 
   it(
-    'keeps what was stored for an unreadable field, and a field it does not know, when saving',
+    "keeps what was stored for an unreadable field, and a field it does not know, when saving",
     async () => {
       const db = await aMigratedDatabase();
       const store = createDatabaseSettingsStore({ db, defaults: DEFAULTS });
 
-      await store.write({ omdbKey: 'kept' });
-      await storeRaw(db, { hardwareAccel: 42, fromANewerRelease: 'yes' });
-      await store.write({ catalogueApiKey: 'new' });
+      await store.write({ omdbKey: "kept" });
+      await storeRaw(db, { hardwareAccel: 42, fromANewerRelease: "yes" });
+      await store.write({ catalogueApiKey: "new" });
 
       expect(await rawOf(db)).toMatchObject({
-        omdbKey: 'kept',
-        catalogueApiKey: 'new',
+        omdbKey: "kept",
+        catalogueApiKey: "new",
         hardwareAccel: 42,
-        fromANewerRelease: 'yes',
+        fromANewerRelease: "yes",
       });
     },
     STARTING_POSTGRES_MS,
   );
 
   it(
-    'replaces an unreadable field once a save sets it',
+    "replaces an unreadable field once a save sets it",
     async () => {
       const db = await aMigratedDatabase();
       const store = createDatabaseSettingsStore({ db, defaults: DEFAULTS });
 
       await store.write({});
       await storeRaw(db, { hardwareAccel: 42 });
-      await store.write({ hardwareAccel: 'vaapi' });
+      await store.write({ hardwareAccel: "vaapi" });
 
-      expect(await rawOf(db)).toMatchObject({ hardwareAccel: 'vaapi' });
-      expect(await store.read()).toMatchObject({ hardwareAccel: 'vaapi' });
+      expect(await rawOf(db)).toMatchObject({ hardwareAccel: "vaapi" });
+      expect(await store.read()).toMatchObject({ hardwareAccel: "vaapi" });
     },
     STARTING_POSTGRES_MS,
   );
 
   it(
-    'lands both of two saves made at once',
+    "lands both of two saves made at once",
     async () => {
       const db = await aMigratedDatabase();
       const store = createDatabaseSettingsStore({ db, defaults: DEFAULTS });
 
-      await Promise.all([store.write({ omdbKey: 'one' }), store.write({ hardwareAccel: 'vaapi' })]);
+      await Promise.all([store.write({ omdbKey: "one" }), store.write({ hardwareAccel: "vaapi" })]);
 
-      expect(await store.read()).toMatchObject({ omdbKey: 'one', hardwareAccel: 'vaapi' });
+      expect(await store.read()).toMatchObject({ omdbKey: "one", hardwareAccel: "vaapi" });
     },
     STARTING_POSTGRES_MS,
   );

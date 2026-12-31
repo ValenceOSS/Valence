@@ -1,10 +1,10 @@
-import { StyleSheet, View } from 'react-native';
-import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import type { ALabelledToggleProps } from './ALabelledToggle.types';
+import { StyleSheet, View } from "react-native";
+import { Toggle } from "@ValenceMobile/components/Toggle/Toggle";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import type { ALabelledToggleProps } from "./ALabelledToggle.types";
 
 const styles = StyleSheet.create({
-  row: { alignItems: 'center', flexDirection: 'row', gap: 12, justifyContent: 'space-between' },
+  row: { alignItems: "center", flexDirection: "row", gap: 12, justifyContent: "space-between" },
   said: { flex: 1 },
 });
 
@@ -25,6 +25,6 @@ const ALabelledToggle = ({ label, isOn, onToggle, isDisabled = false }: ALabelle
   </View>
 );
 
-ALabelledToggle.displayName = 'ALabelledToggle';
+ALabelledToggle.displayName = "ALabelledToggle";
 
 export { ALabelledToggle };

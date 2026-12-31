@@ -1,13 +1,13 @@
-import { requireOptionalNativeModule } from 'expo';
-import GoogleCast from 'react-native-google-cast';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { speakerAudio } from '@ValenceMobile/audio/speakerAudio';
-import { castAudio } from '@ValenceMobile/music/castAudio';
-import { castableAudio } from '@ValenceMobile/music/castableAudio';
-import { say } from '@ValenceI18n/say';
-import type { CastSession } from 'react-native-google-cast';
-import type { NativeMusic } from '@ValenceMobile/music/NativeMusic.types';
-import type { CastableMusic } from './theCastableMusic.types';
+import { requireOptionalNativeModule } from "expo";
+import GoogleCast from "react-native-google-cast";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { speakerAudio } from "@ValenceMobile/audio/speakerAudio";
+import { castAudio } from "@ValenceMobile/music/castAudio";
+import { castableAudio } from "@ValenceMobile/music/castableAudio";
+import { t } from "@ValenceI18n/t";
+import type { CastSession } from "react-native-google-cast";
+import type { NativeMusic } from "@ValenceMobile/music/NativeMusic.types";
+import type { CastableMusic } from "./theCastableMusic.types";
 
 let made: CastableMusic | null = null;
 
@@ -30,20 +30,20 @@ const WANTED_FOR_MS = 60_000;
  * @returns The speaker.
  */
 const theCastableMusic = (
-  speaker: NativeMusic | null = requireOptionalNativeModule<NativeMusic>('ValenceMusic'),
+  speaker: NativeMusic | null = requireOptionalNativeModule<NativeMusic>("ValenceMusic"),
 ): CastableMusic => {
   if (made !== null) {
     return made;
   }
 
   if (speaker === null) {
-    throw new Error('This build of Valence cannot play music.');
+    throw new Error("This build of Valence cannot play music.");
   }
 
   const sessions = GoogleCast.getSessionManager();
   let wantedAt: number | null = null;
 
-  const castable = castableAudio(speakerAudio(speaker, 'music'), (client) =>
+  const castable = castableAudio(speakerAudio(speaker, "music"), (client) =>
     castAudio(client, {
       describe: (trackId) =>
         theMusicPlayer()
@@ -63,7 +63,7 @@ const theCastableMusic = (
       .then((device) => {
         castable.castTo(
           session.client,
-          device?.friendlyName ?? say('phone.aDevicesSheet.chromecast'),
+          device?.friendlyName ?? t("phone.aDevicesSheet.chromecast"),
         );
       });
   };

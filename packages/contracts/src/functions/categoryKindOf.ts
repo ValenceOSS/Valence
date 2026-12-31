@@ -1,5 +1,5 @@
-import type { DownloadCategories } from '@ValenceContracts/schemas/DownloadClient';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import type { DownloadCategories } from "@ValenceContracts/schemas/DownloadClient";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 /**
  * Which of a download client's categories a library's downloads go under: anime under the
@@ -10,6 +10,6 @@ import type { LibraryKind } from '@ValenceContracts/schemas/Library';
  * @returns The category's kind.
  */
 const categoryKindOf = (kind: LibraryKind): keyof DownloadCategories =>
-  kind === 'anime' ? 'shows' : kind === 'audiobooks' ? 'books' : kind;
+  kind === "anime" ? "shows" : kind === "audiobooks" ? "books" : kind;
 
 export { categoryKindOf };

@@ -6,9 +6,9 @@
  * @returns Its hue, saturation and brightness, or a plain red where the colour cannot be read.
  */
 const hsvOf = (hex: string): { hue: number; saturation: number; brightness: number } => {
-  const value = Number.parseInt(hex.replace('#', ''), 16);
+  const value = Number.parseInt(hex.replace("#", ""), 16);
 
-  if (Number.isNaN(value) || hex.replace('#', '').length !== 6) {
+  if (Number.isNaN(value) || hex.replace("#", "").length !== 6) {
     return { hue: 0, saturation: 1, brightness: 1 };
   }
 

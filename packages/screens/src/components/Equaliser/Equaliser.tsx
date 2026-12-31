@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { EQUALISER_BARS } from '@ValenceCore/tokens/EQUALISER_BARS';
-import type { EqualiserProps } from './Equaliser.types';
+import { useEffect, useRef } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { EQUALISER_BARS } from "@ValenceCore/tokens/EQUALISER_BARS";
+import type { EqualiserProps } from "./Equaliser.types";
 
 const BARS = EQUALISER_BARS;
 
@@ -34,14 +34,14 @@ const Equaliser = ({ label, isMoving = true, className }: EqualiserProps) => {
     const running = BARS.flatMap((bar, at) => {
       const element = barsRef.current[at];
 
-      if (element === null || element === undefined || typeof element.animate !== 'function') {
+      if (element === null || element === undefined || typeof element.animate !== "function") {
         return [];
       }
 
       return [
         element.animate(
           bar.heights.map((height) => ({ transform: `scaleY(${height.toString()})` })),
-          { duration: bar.milliseconds, iterations: Number.POSITIVE_INFINITY, easing: 'linear' },
+          { duration: bar.milliseconds, iterations: Number.POSITIVE_INFINITY, easing: "linear" },
         ),
       ];
     });
@@ -57,7 +57,7 @@ const Equaliser = ({ label, isMoving = true, className }: EqualiserProps) => {
     <span
       role="img"
       aria-label={label}
-      className={cn('inline-flex h-3.5 w-4 items-end justify-between', className)}
+      className={cn("inline-flex h-3.5 w-4 items-end justify-between", className)}
     >
       {BARS.map((bar, at) => (
         <span
@@ -73,6 +73,6 @@ const Equaliser = ({ label, isMoving = true, className }: EqualiserProps) => {
   );
 };
 
-Equaliser.displayName = 'Equaliser';
+Equaliser.displayName = "Equaliser";
 
 export { Equaliser };

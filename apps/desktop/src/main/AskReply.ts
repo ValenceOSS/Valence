@@ -1,6 +1,6 @@
-import { aPasskeyReply } from '@ValenceDesktop/main/aPasskeyReply';
-import { PasskeyAssertionSchema } from '@ValenceContracts/schemas/PasskeyAssertion';
-import type { z } from 'zod';
+import { aPasskeyReply } from "@ValenceDesktop/main/aPasskeyReply";
+import { PasskeyAssertionSchema } from "@ValenceContracts/schemas/PasskeyAssertion";
+import type { z } from "zod";
 
 const AskReplySchema = aPasskeyReply(PasskeyAssertionSchema);
 

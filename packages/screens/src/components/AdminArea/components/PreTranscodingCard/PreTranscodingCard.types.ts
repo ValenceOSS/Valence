@@ -1,4 +1,4 @@
-import type { Library } from '@ValenceContracts/schemas/Library';
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 type PreTranscodingCardProps = {
   libraries: readonly Library[];

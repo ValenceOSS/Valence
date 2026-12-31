@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import type { TitleScope } from '@ValenceClient/admin/fetchTitleMetadata';
-import type { TitleMetadata } from '@ValenceContracts/schemas/TitleEdit';
+import type { ReactNode } from "react";
+import type { TitleScope } from "@ValenceClient/admin/fetchTitleMetadata";
+import type { TitleMetadata } from "@ValenceContracts/schemas/TitleEdit";
 
 type TitleFormProps = {
   metadata: TitleMetadata;

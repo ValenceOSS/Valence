@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
-import { cn } from '@ValenceUI/cn';
-import type { TickMeterProps, TickMeterTone } from './TickMeter.types';
+import { useEffect, useState } from "react";
+import { cn } from "@ValenceUI/cn";
+import type { TickMeterProps, TickMeterTone } from "./TickMeter.types";
 
 const INKS: Record<TickMeterTone, string> = {
-  primary: 'var(--color-primary)',
-  warning: 'var(--color-warning)',
-  danger: 'var(--color-danger)',
+  primary: "var(--color-primary)",
+  warning: "var(--color-warning)",
+  danger: "var(--color-danger)",
 };
 
 const WAVE_MILLISECONDS = 180;
@@ -29,7 +29,7 @@ const MOST_STEP_MILLISECONDS = 18;
  * @param tone - The colour the lit ticks are drawn in.
  * @param className - Extra classes for the caller's own layout.
  */
-const TickMeter = ({ fraction, ticks = 24, tone = 'primary', className }: TickMeterProps) => {
+const TickMeter = ({ fraction, ticks = 24, tone = "primary", className }: TickMeterProps) => {
   const share = Math.min(1, Math.max(0, Number.isFinite(fraction) ? fraction : 0));
   const target = share === 0 ? 0 : Math.max(1, Math.round(share * ticks));
   const [{ lit, from }, setShown] = useState({ lit: 0, from: 0 });
@@ -51,7 +51,7 @@ const TickMeter = ({ fraction, ticks = 24, tone = 'primary', className }: TickMe
   );
 
   return (
-    <span aria-hidden className={cn('flex h-8 items-stretch gap-[3px]', className)}>
+    <span aria-hidden className={cn("flex h-8 items-stretch gap-[3px]", className)}>
       {Array.from({ length: ticks }, (_, at) => {
         const isLit = at < lit;
         const place = isFilling ? at - from : from - 1 - at;
@@ -68,12 +68,12 @@ const TickMeter = ({ fraction, ticks = 24, tone = 'primary', className }: TickMe
                 transitionDelay: `${waits}, ${waits}, 0ms`,
               }}
               className={cn(
-                'absolute inset-0 origin-bottom rounded-full',
-                'transition-[transform,opacity,background-color] [transition-duration:220ms,220ms,200ms] [transition-timing-function:var(--ease-out),var(--ease-out),ease]',
-                'motion-reduce:transition-[opacity,background-color] motion-reduce:![transition-delay:0ms]',
+                "absolute inset-0 origin-bottom rounded-full",
+                "transition-[transform,opacity,background-color] [transition-duration:220ms,220ms,200ms] [transition-timing-function:var(--ease-out),var(--ease-out),ease]",
+                "motion-reduce:transition-[opacity,background-color] motion-reduce:![transition-delay:0ms]",
                 isLit
-                  ? 'scale-y-100 opacity-100'
-                  : 'scale-y-[0.4] opacity-0 motion-reduce:scale-y-100',
+                  ? "scale-y-100 opacity-100"
+                  : "scale-y-[0.4] opacity-0 motion-reduce:scale-y-100",
               )}
             />
           </span>
@@ -83,6 +83,6 @@ const TickMeter = ({ fraction, ticks = 24, tone = 'primary', className }: TickMe
   );
 };
 
-TickMeter.displayName = 'TickMeter';
+TickMeter.displayName = "TickMeter";
 
 export { TickMeter };

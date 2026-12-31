@@ -1,12 +1,12 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { renderHook } from '@testing-library/react';
-import { useKeepsTheScreenOn } from './useKeepsTheScreenOn';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { renderHook } from "@testing-library/react";
+import { useKeepsTheScreenOn } from "./useKeepsTheScreenOn";
 
 const aLock = () => {
   const release = vi.fn(() => Promise.resolve());
   const request = vi.fn(() => Promise.resolve({ release }));
 
-  Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request } });
+  Object.defineProperty(navigator, "wakeLock", { configurable: true, value: { request } });
 
   return { request, release };
 };
@@ -17,24 +17,24 @@ const told = () => {
     heard.push(event instanceof CustomEvent && event.detail === true);
   };
 
-  document.addEventListener('valence:keep-the-screen-on', listener);
+  document.addEventListener("valence:keep-the-screen-on", listener);
 
   return heard;
 };
 
 afterEach(() => {
-  Reflect.deleteProperty(navigator, 'wakeLock');
+  Reflect.deleteProperty(navigator, "wakeLock");
 });
 
-describe('useKeepsTheScreenOn', () => {
-  it('holds a screen wake lock while it is on, and lets it go after', async () => {
+describe("useKeepsTheScreenOn", () => {
+  it("holds a screen wake lock while it is on, and lets it go after", async () => {
     const { request, release } = aLock();
     const { rerender } = renderHook(({ isOn }) => useKeepsTheScreenOn(isOn), {
       initialProps: { isOn: true },
     });
 
     await vi.waitFor(() => {
-      expect(request).toHaveBeenCalledWith('screen');
+      expect(request).toHaveBeenCalledWith("screen");
     });
 
     rerender({ isOn: false });
@@ -42,7 +42,7 @@ describe('useKeepsTheScreenOn', () => {
     expect(release).toHaveBeenCalledOnce();
   });
 
-  it('asks for nothing while it is off', () => {
+  it("asks for nothing while it is off", () => {
     const { request } = aLock();
 
     renderHook(() => useKeepsTheScreenOn(false));
@@ -50,7 +50,7 @@ describe('useKeepsTheScreenOn', () => {
     expect(request).not.toHaveBeenCalled();
   });
 
-  it('tells Valence’s own window, which holds the screen on where a browser will not', () => {
+  it("tells Valence’s own window, which holds the screen on where a browser will not", () => {
     const heard = told();
     const { unmount } = renderHook(() => useKeepsTheScreenOn(true));
 
@@ -59,18 +59,18 @@ describe('useKeepsTheScreenOn', () => {
     expect(heard).toEqual([true, false]);
   });
 
-  it('asks again when the page comes back into view', async () => {
+  it("asks again when the page comes back into view", async () => {
     const { request } = aLock();
 
     renderHook(() => useKeepsTheScreenOn(true));
-    document.dispatchEvent(new Event('visibilitychange'));
+    document.dispatchEvent(new Event("visibilitychange"));
 
     await vi.waitFor(() => {
       expect(request).toHaveBeenCalledTimes(2);
     });
   });
 
-  it('carries on where the browser has no wake lock', () => {
+  it("carries on where the browser has no wake lock", () => {
     expect(() => renderHook(() => useKeepsTheScreenOn(true))).not.toThrow();
   });
 });

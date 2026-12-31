@@ -1,4 +1,4 @@
-import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
+import type { UnreadableFile } from "@ValenceContracts/schemas/LibraryHealth";
 
 type ShelfItem = {
   id: string;
@@ -10,13 +10,14 @@ type ShelfItem = {
   sizeBytes: number | null;
   addedAt: string;
   onCorrect: (() => void) | null;
+  onEditChapters?: () => void;
   place: { shown: string; folder: string } | null;
   unreadable?: UnreadableFile;
   readAgain?: readonly string[];
   children?: ShelfItem[];
-  childrenAre?: 'files' | 'tracks';
+  childrenAre?: "files" | "tracks";
   number?: string;
-  match?: 'matched' | 'review' | 'unmatched';
+  match?: "matched" | "review" | "unmatched";
 };
 
 export type { ShelfItem };

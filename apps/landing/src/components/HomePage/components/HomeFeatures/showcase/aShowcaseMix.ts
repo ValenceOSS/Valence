@@ -1,5 +1,5 @@
-import type { MusicMixSummary } from '@ValenceContracts/schemas/MusicMix';
-import { SHOWCASE_ALBUMS } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_ALBUMS';
+import type { MusicMixSummary } from "@ValenceContracts/schemas/MusicMix";
+import { SHOWCASE_ALBUMS } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_ALBUMS";
 
 /**
  * A mix the landing's still server has made, its cover drawn from the albums it leans on.
@@ -11,7 +11,7 @@ import { SHOWCASE_ALBUMS } from '@ValenceLanding/components/HomePage/components/
  * @returns The mix.
  */
 const aShowcaseMix = (
-  kind: MusicMixSummary['kind'],
+  kind: MusicMixSummary["kind"],
   title: string,
   detail: string,
   albums: readonly number[],

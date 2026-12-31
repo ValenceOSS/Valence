@@ -1,5 +1,5 @@
-import { readFileSync, writeFileSync } from 'node:fs';
-import { signBytes } from '@ValenceSDK/package/signBytes';
+import { readFileSync, writeFileSync } from "node:fs";
+import { signBytes } from "@ValenceSDK/package/signBytes";
 
 /**
  * Signs a file with an Ed25519 private key, writing the signature beside it as `<file>.sig`.

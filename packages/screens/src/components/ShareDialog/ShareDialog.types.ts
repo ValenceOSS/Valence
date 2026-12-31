@@ -1,4 +1,4 @@
-import type { ShareSubject } from '@ValenceClient/sharing/newShareFor.types';
+import type { ShareSubject } from "@ValenceClient/sharing/newShareFor.types";
 
 type ShareDialogProps = {
   subject: ShareSubject | null;

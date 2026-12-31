@@ -1,8 +1,8 @@
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import sharp from 'sharp';
-import { z } from 'zod';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import sharp from "sharp";
+import { z } from "zod";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const EDGE = 600;
 
@@ -26,12 +26,12 @@ type CityPictures = {
  */
 const fileNameOf = (place: string): string | null => {
   const named = place
-    .toLocaleLowerCase('en')
-    .normalize('NFKD')
-    .replace(/[^\p{L}\p{N}]+/gu, '-')
-    .replace(/^-|-$/gu, '');
+    .toLocaleLowerCase("en")
+    .normalize("NFKD")
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-|-$/gu, "");
 
-  return named === '' ? null : named;
+  return named === "" ? null : named;
 };
 
 /**
@@ -50,7 +50,7 @@ const createCityPictures = ({
   onMissing = () => undefined,
 }: {
   directory: string;
-  web: Pick<MusicWeb, 'json' | 'bytes'>;
+  web: Pick<MusicWeb, "json" | "bytes">;
   onMade?: (place: string, address: string) => void;
   onMissing?: (place: string) => void;
 }): CityPictures => ({
@@ -72,7 +72,7 @@ const createCityPictures = ({
 
     const summary = SummarySchema.safeParse(
       await web.json(
-        `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(name.replaceAll(' ', '_'))}`,
+        `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(name.replaceAll(" ", "_"))}`,
       ),
     );
     const address = summary.success
@@ -88,7 +88,7 @@ const createCityPictures = ({
 
     const square = new Uint8Array(
       await sharp(photo)
-        .resize(EDGE, EDGE, { fit: 'cover' })
+        .resize(EDGE, EDGE, { fit: "cover" })
         .jpeg({ quality: 84 })
         .toBuffer()
         .catch(() => Buffer.alloc(0)),

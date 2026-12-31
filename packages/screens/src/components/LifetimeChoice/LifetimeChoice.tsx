@@ -1,9 +1,8 @@
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { FormField } from '@ValenceUI/FormField';
-import { SETUP_LINK_LIFETIMES } from '@ValenceContracts/schemas/SetupLink';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import type { LifetimeChoiceProps } from './LifetimeChoice.types';
+import { SegmentedRow } from "@ValenceUI/SegmentedRow";
+import { FormField } from "@ValenceUI/FormField";
+import { SETUP_LINK_LIFETIMES } from "@ValenceContracts/schemas/SetupLink";
+import { t } from "@ValenceI18n/t";
+import type { LifetimeChoiceProps } from "./LifetimeChoice.types";
 
 /**
  * Lets an administrator choose how long a setup link works for: a day, a week or a month.
@@ -15,12 +14,12 @@ import type { LifetimeChoiceProps } from './LifetimeChoice.types';
 const LifetimeChoice = ({ value, onChoose, isLabelHidden = false }: LifetimeChoiceProps) => {
   const choice = (
     <SegmentedRow
-      label={say('common.linkWorksFor')}
+      label={t("common.linkWorksFor")}
       size="sm"
       value={String(value)}
       items={SETUP_LINK_LIFETIMES.map((days) => ({
         id: String(days),
-        label: sayCount('common.count.days', days),
+        label: t("common.count.days", { count: days }),
       }))}
       onSelect={(id) => {
         const chosen = SETUP_LINK_LIFETIMES.find((days) => String(days) === id);
@@ -32,13 +31,9 @@ const LifetimeChoice = ({ value, onChoose, isLabelHidden = false }: LifetimeChoi
     />
   );
 
-  return isLabelHidden ? (
-    choice
-  ) : (
-    <FormField label={say('common.linkWorksFor')}>{choice}</FormField>
-  );
+  return isLabelHidden ? choice : <FormField label={t("common.linkWorksFor")}>{choice}</FormField>;
 };
 
-LifetimeChoice.displayName = 'LifetimeChoice';
+LifetimeChoice.displayName = "LifetimeChoice";
 
 export { LifetimeChoice };

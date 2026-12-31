@@ -1,7 +1,6 @@
-import { Rail } from '@ValenceUI/Rail';
-import { RevealItem } from '@ValenceUI/RevealItem';
-import { AskableMusicTile } from '@ValenceScreens/components/RequestsPage/components/AskableMusicTile/AskableMusicTile';
-import type { AskableMusicShelfProps } from './AskableMusicShelf.types';
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { AskableMusicTile } from "@ValenceScreens/components/RequestsPage/components/AskableMusicTile/AskableMusicTile";
+import type { AskableMusicShelfProps } from "./AskableMusicShelf.types";
 
 /**
  * One shelf of albums or artists to ask for, drawn as covers and faces rather than as posters.
@@ -10,15 +9,13 @@ import type { AskableMusicShelfProps } from './AskableMusicShelf.types';
  * @param onAsk - Called with the album or artist to open, as its address names it.
  */
 const AskableMusicShelf = ({ shelf, onAsk }: AskableMusicShelfProps) => (
-  <Rail title={shelf.title} sizesCards cards="library">
-    {shelf.titles.map((title, at) => (
-      <RevealItem key={title.id} index={at} className="shrink-0 snap-start">
-        <AskableMusicTile title={title} onAsk={onAsk} />
-      </RevealItem>
+  <Rail title={shelf.title} cards="person">
+    {shelf.titles.map((title) => (
+      <AskableMusicTile key={title.id} title={title} onAsk={onAsk} />
     ))}
   </Rail>
 );
 
-AskableMusicShelf.displayName = 'AskableMusicShelf';
+AskableMusicShelf.displayName = "AskableMusicShelf";
 
 export { AskableMusicShelf };

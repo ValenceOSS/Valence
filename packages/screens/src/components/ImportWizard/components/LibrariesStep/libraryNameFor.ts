@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from "@ValenceI18n/t";
 
 /**
  * What to call the Valence library made for one folder of a library on the old server: its own
@@ -12,7 +12,7 @@ import { say } from '@ValenceI18n/say';
 const libraryNameFor = (name: string, index: number, count: number): string =>
   count <= 1
     ? name
-    : say('screens.importWizard.libraryNameFor.nameNumber', {
+    : t("screens.importWizard.libraryNameFor.nameNumber", {
         name,
         number: (index + 1).toString(),
       });

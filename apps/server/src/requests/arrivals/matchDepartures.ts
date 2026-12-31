@@ -1,16 +1,16 @@
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import { heldNowAs } from '@ValenceServer/requests/arrivals/heldNowAs';
-import { songKeyOf } from '@ValenceServer/requests/catalogue/songKeyOf';
-import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/CatalogueLookup';
-import type { HeldKind } from '@ValenceServer/requests/arrivals/HeldKind';
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import { heldNowAs } from "@ValenceServer/requests/arrivals/heldNowAs";
+import { songKeyOf } from "@ValenceServer/requests/catalogue/songKeyOf";
+import type { CatalogueLookup } from "@ValenceServer/requests/catalogue/CatalogueLookup";
+import type { HeldKind } from "@ValenceServer/requests/arrivals/HeldKind";
 
 type Departure = { request: MediaRequest; mediaId: string | null };
 
 type MatchDeparturesOptions = {
   requests: readonly MediaRequest[];
   held: (kind: HeldKind, mediaIds: readonly string[]) => Promise<ReadonlySet<string>>;
-  lookup: Pick<CatalogueLookup, 'films' | 'series' | 'albums' | 'songs'>;
+  lookup: Pick<CatalogueLookup, "films" | "series" | "albums" | "songs">;
 };
 
 /**
@@ -21,15 +21,15 @@ type MatchDeparturesOptions = {
  *   itself rather than by its album.
  */
 const heldKindOf = (request: MediaRequest): HeldKind | null => {
-  if (request.kind === 'song') {
+  if (request.kind === "song") {
     return null;
   }
 
   if (isMusicRequest(request.kind)) {
-    return 'album';
+    return "album";
   }
 
-  return request.kind === 'film' || request.kind === 'series' ? request.kind : null;
+  return request.kind === "film" || request.kind === "series" ? request.kind : null;
 };
 
 /**
@@ -71,7 +71,7 @@ const matchDepartures = async ({
     ),
   );
   const songs = requests.flatMap((request) =>
-    request.kind !== 'song' ||
+    request.kind !== "song" ||
     request.mediaId === null ||
     request.song === null ||
     request.song === undefined

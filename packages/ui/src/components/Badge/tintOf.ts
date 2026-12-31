@@ -7,7 +7,7 @@
  * @returns The wash, as an `rgba()` colour.
  */
 const tintOf = (colour: string, opacity: number): string => {
-  const digits = colour.replace('#', '');
+  const digits = colour.replace("#", "");
 
   if (!/^[0-9a-fA-F]{6}$/u.test(digits)) {
     return colour;

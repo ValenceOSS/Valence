@@ -1,7 +1,7 @@
-import { useCallback, useRef } from 'react';
-import { useRemote } from '@ValenceTv/remote/useRemote';
-import type { HWEvent, View } from 'react-native';
-import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
+import { useCallback, useRef } from "react";
+import { useRemote } from "@ValenceTv/remote/useRemote";
+import type { HWEvent, View } from "react-native";
+import { giveFocusTo } from "@ValenceTv/navigation/giveFocusTo";
 
 const SAME_PRESS_MS = 150;
 
@@ -22,7 +22,7 @@ const SAME_PRESS_MS = 150;
  * @returns What to call as the remote arrives on the edge, and as it leaves.
  */
 const useHandOff = (
-  heading: 'up' | 'down',
+  heading: "up" | "down",
   target: View | null,
 ): { arrive: () => void; leave: () => void } => {
   const isOnEdge = useRef(false);

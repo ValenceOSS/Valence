@@ -1,43 +1,43 @@
-import { Podcast } from '@keyline-icons/react-native';
+import { Podcast } from "@keyline-icons/react-native";
 import {
   FastForward as FastForwardFilled,
   Pause as PauseFilled,
   Play as PlayFilled,
   Rewind as RewindFilled,
-} from '@keyline-icons/react-native/fill';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
-import { LISTENING_CHOICES } from '@ValenceClient/books/LISTENING_CHOICES';
-import { AMoodBackground } from '@ValenceMobile/components/AMoodBackground/AMoodBackground';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { AVolumeSlider } from '@ValenceMobile/components/AVolumeSlider/AVolumeSlider';
-import { AirPlayButton } from '@ValenceMobile/components/AirPlayButton/AirPlayButton';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { ThePlaceInTheSong } from '@ValenceMobile/components/TheMusicPlayer/components/ThePlaceInTheSong/ThePlaceInTheSong';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
-import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheEpisodePlayerProps } from './TheEpisodePlayer.types';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react-native/fill";
+import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { LISTENING_CHOICES } from "@ValenceClient/books/LISTENING_CHOICES";
+import { AMoodBackground } from "@ValenceMobile/components/AMoodBackground/AMoodBackground";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { AVolumeSlider } from "@ValenceMobile/components/AVolumeSlider/AVolumeSlider";
+import { AirPlayButton } from "@ValenceMobile/components/AirPlayButton/AirPlayButton";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { ThePlaceInTheSong } from "@ValenceMobile/components/TheMusicPlayer/components/ThePlaceInTheSong/ThePlaceInTheSong";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
+import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheEpisodePlayerProps } from "./TheEpisodePlayer.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
-  controls: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-evenly' },
+  controls: { alignItems: "center", flexDirection: "row", justifyContent: "space-evenly" },
   cover: {
-    alignItems: 'center',
-    alignSelf: 'center',
+    alignItems: "center",
+    alignSelf: "center",
     borderRadius: 12,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
   },
-  fills: { height: '100%', width: '100%' },
+  fills: { height: "100%", width: "100%" },
   foot: { gap: 14 },
-  extras: { alignItems: 'center', flexDirection: 'row', justifyContent: 'center' },
+  extras: { alignItems: "center", flexDirection: "row", justifyContent: "center" },
   reach: { padding: 10 },
   said: { gap: 2 },
-  top: { flex: 1, gap: 20, justifyContent: 'center' },
+  top: { flex: 1, gap: 20, justifyContent: "center" },
 });
 
 /**
@@ -56,7 +56,7 @@ const TheEpisodePlayer = ({ shown, onBack }: TheEpisodePlayerProps) => {
   const artwork = shown.artworkUrl ?? null;
   const lights = usePictureLights(artwork);
   const isLive = shown.live !== undefined && shown.live !== null;
-  const side = width - SCREEN_EDGE * 2;
+  const side = width - SCREEN_EDGE_DRAWN * 2;
 
   return (
     <Screen onBack={onBack} goesBackDown behind={<AMoodBackground palette={lights} />}>
@@ -79,7 +79,7 @@ const TheEpisodePlayer = ({ shown, onBack }: TheEpisodePlayerProps) => {
             {shown.title}
           </Words>
           <Words tone="muted" lines={1}>
-            {shown.artists.map((artist) => artist.name).join(', ')}
+            {shown.artists.map((artist) => artist.name).join(", ")}
           </Words>
         </View>
       </View>
@@ -87,7 +87,7 @@ const TheEpisodePlayer = ({ shown, onBack }: TheEpisodePlayerProps) => {
       <View style={styles.foot}>
         {isLive ? (
           <Words size="small" tone="accent" isStrong isCentred>
-            {say('common.live')}
+            {t("common.live")}
           </Words>
         ) : (
           <ThePlaceInTheSong
@@ -102,7 +102,7 @@ const TheEpisodePlayer = ({ shown, onBack }: TheEpisodePlayerProps) => {
           {isLive ? null : (
             <Button
               tone="bare"
-              label={say('common.backBackSecondsSeconds', {
+              label={t("common.backBackSecondsSeconds", {
                 backSeconds: LISTENING_CHOICES.backSeconds.toString(),
               })}
               onPress={() => {
@@ -117,7 +117,7 @@ const TheEpisodePlayer = ({ shown, onBack }: TheEpisodePlayerProps) => {
 
           <Button
             tone="bare"
-            label={shown.isPlaying ? say('common.pause') : say('common.play')}
+            label={shown.isPlaying ? t("common.pause") : t("common.play")}
             onPress={() => {
               player.toggle();
             }}
@@ -134,7 +134,7 @@ const TheEpisodePlayer = ({ shown, onBack }: TheEpisodePlayerProps) => {
           {isLive ? null : (
             <Button
               tone="bare"
-              label={say('common.onForwardSecondsSeconds', {
+              label={t("common.onForwardSecondsSeconds", {
                 forwardSeconds: LISTENING_CHOICES.forwardSeconds.toString(),
               })}
               onPress={() => {
@@ -163,6 +163,6 @@ const TheEpisodePlayer = ({ shown, onBack }: TheEpisodePlayerProps) => {
   );
 };
 
-TheEpisodePlayer.displayName = 'TheEpisodePlayer';
+TheEpisodePlayer.displayName = "TheEpisodePlayer";
 
 export { TheEpisodePlayer };

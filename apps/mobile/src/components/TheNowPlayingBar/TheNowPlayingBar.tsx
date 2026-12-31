@@ -1,45 +1,45 @@
-import { BookOpen, LaptopSmartphone, Volume } from '@keyline-icons/react-native';
+import { BookOpen, LaptopSmartphone, Volume } from "@keyline-icons/react-native";
+import { useThePhonesMusicPlayer } from "@ValenceMobile/hooks/useThePhonesMusicPlayer";
+import { useThePhonesAudiobookPlayer } from "@ValenceMobile/hooks/useThePhonesAudiobookPlayer";
 import {
   FastForward as FastForwardFilled,
   Pause as PauseFilled,
   Play as PlayFilled,
   LaptopSmartphone as LaptopSmartphoneFilled,
-} from '@keyline-icons/react-native/fill';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, PanResponder, Platform, StyleSheet, View } from 'react-native';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import * as Haptics from 'expo-haptics';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { LISTENING_CHOICES } from '@ValenceClient/books/LISTENING_CHOICES';
-import { useWhatIsHeard } from '@ValenceClient/books/useWhatIsHeard';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { AGlass } from '@ValenceMobile/components/AGlass/AGlass';
-import { ADevicesSheet } from '@ValenceMobile/components/ADevicesSheet/ADevicesSheet';
-import { ABookProgress } from './components/ABookProgress/ABookProgress';
-import { ASongProgress } from './components/ASongProgress/ASongProgress';
-import { AMarquee } from '@ValenceMobile/components/AMarquee/AMarquee';
-import { ASwipedTitle } from './components/ASwipedTitle/ASwipedTitle';
-import { AFadingCover } from './components/AFadingCover/AFadingCover';
-import { currentOf, nextIn, previousIn } from '@ValenceClient/music/playQueue';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import { tintOf } from '@ValenceMobile/theme/tintOf';
-import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import { thePhonesAudiobookPlayer } from '@ValenceMobile/books/thePhonesAudiobookPlayer';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
-import { useTheBook } from '@ValenceMobile/hooks/useTheBook';
-import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import type { TheNowPlayingBarProps } from './TheNowPlayingBar.types';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react-native/fill";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Animated, PanResponder, Platform, StyleSheet, View } from "react-native";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import * as Haptics from "expo-haptics";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { LISTENING_CHOICES } from "@ValenceClient/books/LISTENING_CHOICES";
+import { useWhatIsHeard } from "@ValenceClient/books/useWhatIsHeard";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { AGlass } from "@ValenceMobile/components/AGlass/AGlass";
+import { ADevicesSheet } from "@ValenceMobile/components/ADevicesSheet/ADevicesSheet";
+import { ABookProgress } from "./components/ABookProgress/ABookProgress";
+import { ASongProgress } from "./components/ASongProgress/ASongProgress";
+import { AMarquee } from "@ValenceMobile/components/AMarquee/AMarquee";
+import { ASwipedTitle } from "./components/ASwipedTitle/ASwipedTitle";
+import { AFadingCover } from "./components/AFadingCover/AFadingCover";
+import { currentOf, nextIn, previousIn } from "@ValenceClient/music/playQueue";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import { tintOf } from "@ValenceMobile/theme/tintOf";
+import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useWhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
+import { useTheBook } from "@ValenceMobile/hooks/useTheBook";
+import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import type { TheNowPlayingBarProps } from "./TheNowPlayingBar.types";
+import { t } from "@ValenceI18n/t";
 
 const ART = 42;
 
@@ -67,27 +67,27 @@ const BACK = { ...SPRINGS.liquid, toValue: 0, useNativeDriver: true } as const;
 
 const styles = StyleSheet.create({
   art: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: ART_ROUND,
     height: ART,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
     width: ART,
   },
   cover: { width: ART / 1.5 },
   button: { padding: 8 },
-  fills: { height: '100%', width: '100%' },
+  fills: { height: "100%", width: "100%" },
   opens: { flex: 1 },
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 12,
     height: HIGH,
     paddingHorizontal: 10,
   },
   flush: { paddingHorizontal: 0 },
   room: { height: HIGH },
-  device: { alignItems: 'center', flexDirection: 'row', gap: 4 },
+  device: { alignItems: "center", flexDirection: "row", gap: 4 },
   said: { flex: 1, gap: 1 },
 });
 
@@ -112,7 +112,9 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
   const colours = useTheColours();
   const { player, state } = useTheMusic();
   const book = useTheBook();
-  const heard = useWhatIsHeard(thePhonesAudiobookPlayer(), thePhonesMusicPlayer());
+  const bookPlayer = useThePhonesAudiobookPlayer();
+  const musicPlayer = useThePhonesMusicPlayer();
+  const heard = useWhatIsHeard(bookPlayer, musicPlayer);
   const shown = useWhatIsPlaying(state);
   const isPlaying = shown?.isPlaying ?? state.isPlaying;
   const track = state.current;
@@ -121,18 +123,18 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
   const after = moved === null ? null : currentOf(moved);
   const before = queue === null || queue.at === 0 ? null : currentOf(previousIn(queue));
   const [stripWidth, setStripWidth] = useState(0);
-  const [swiped] = useState(() => new Set<'now'>());
+  const [swiped] = useState(() => new Set<"now">());
   const trackId = track?.id ?? null;
   const lastTrack = useRef(trackId);
   const tint = tintOf(
     usePictureLights(
       track !== null && track.album.hasArtwork
-        ? onThisServer(albumArtworkUrl(track.album.id, 'small'))
+        ? onThisServer(albumArtworkUrl(track.album.id, "small"))
         : null,
     ),
   );
   const listening = book.state.book;
-  const isBook = heard === 'book' && listening !== null;
+  const isBook = heard === "book" && listening !== null;
   const isStill = usePrefersStillness();
   const isPaused = isBook
     ? !book.state.isPlaying
@@ -142,7 +144,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
   const [latest] = useState(
     () =>
       new Map<
-        'now',
+        "now",
         {
           isPaused: boolean;
           isBook: boolean;
@@ -157,10 +159,10 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
       >(),
   );
   const [shift] = useState(() => new Animated.Value(0));
-  const [way] = useState(() => new Map<'now', 'skip' | 'dismiss'>());
+  const [way] = useState(() => new Map<"now", "skip" | "dismiss">());
 
   useEffect(() => {
-    latest.set('now', {
+    latest.set("now", {
       isPaused,
       isBook,
       isStill,
@@ -190,8 +192,8 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
 
     lastTrack.current = trackId;
 
-    if (swiped.has('now') || isStill || stripWidth === 0) {
-      swiped.delete('now');
+    if (swiped.has("now") || isStill || stripWidth === 0) {
+      swiped.delete("now");
       shift.setValue(0);
 
       return;
@@ -204,19 +206,19 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
   const [swipe] = useState(() =>
     PanResponder.create({
       onMoveShouldSetPanResponderCapture: (_, gesture) => {
-        const now = latest.get('now');
+        const now = latest.get("now");
         const isSideways =
           Math.abs(gesture.dx) > 10 && Math.abs(gesture.dx) > Math.abs(gesture.dy) * 2;
         const isDown = gesture.dy > 10 && gesture.dy > Math.abs(gesture.dx) * 2;
 
         if (isSideways && now?.isBook === false) {
-          way.set('now', 'skip');
+          way.set("now", "skip");
 
           return true;
         }
 
         if (isDown && now?.isPaused === true) {
-          way.set('now', 'dismiss');
+          way.set("now", "dismiss");
 
           return true;
         }
@@ -225,20 +227,20 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
       },
       onPanResponderTerminationRequest: () => false,
       onPanResponderMove: (_, gesture) => {
-        if (way.get('now') === 'skip') {
+        if (way.get("now") === "skip") {
           shift.setValue(gesture.dx);
         } else {
           slid.setValue(Math.max(0, gesture.dy));
         }
       },
       onPanResponderRelease: (_, gesture) => {
-        const now = latest.get('now');
+        const now = latest.get("now");
 
         if (now === undefined) {
           return;
         }
 
-        if (way.get('now') === 'skip') {
+        if (way.get("now") === "skip") {
           const toward =
             gesture.dx < -TURNS_PAST || gesture.vx < -TURNS_FASTER_THAN
               ? -1
@@ -276,11 +278,11 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
             easing: EASINGS.out,
             useNativeDriver: true,
           }).start(() => {
-            swiped.add('now');
+            swiped.add("now");
             moveOn();
             setTimeout(() => {
-              if (swiped.has('now')) {
-                swiped.delete('now');
+              if (swiped.has("now")) {
+                swiped.delete("now");
                 Animated.spring(shift, {
                   ...SPRINGS.liquid,
                   toValue: 0,
@@ -323,7 +325,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
       opacity: slid.interpolate({
         inputRange: [0, GOES_OFF_BY],
         outputRange: [1, 0],
-        extrapolate: 'clamp',
+        extrapolate: "clamp",
       }),
       transform: [{ translateY: slid }],
     }),
@@ -342,9 +344,9 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
         <View style={styles.opens}>
           <Button
             tone="bare"
-            label={say('common.openThePlayer')}
+            label={t("common.openThePlayer")}
             onPress={() => {
-              onOpen('book');
+              onOpen("book");
             }}
           >
             <View style={[styles.row, styles.flush]}>
@@ -362,7 +364,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
               <View style={styles.said}>
                 <Words lines={1}>{listening.title}</Words>
                 <Words size="small" tone="muted" lines={1}>
-                  {listening.authors?.join(', ') ?? ''}
+                  {listening.authors?.join(", ") ?? ""}
                 </Words>
                 <ABookProgress />
               </View>
@@ -372,7 +374,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
 
         <Button
           tone="bare"
-          label={book.state.isPlaying ? say('common.pause') : say('common.play')}
+          label={book.state.isPlaying ? t("common.pause") : t("common.play")}
           onPress={() => {
             book.player.toggle();
           }}
@@ -388,7 +390,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
 
         <Button
           tone="bare"
-          label={say('common.onForwardSecondsSeconds', {
+          label={t("common.onForwardSecondsSeconds", {
             forwardSeconds: LISTENING_CHOICES.forwardSeconds.toString(),
           })}
           onPress={() => {
@@ -411,7 +413,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
    * @returns How it is written.
    */
   const wordsOf = (song: MusicTrack) => {
-    const artists = song.artists.map((artist) => artist.name).join(', ');
+    const artists = song.artists.map((artist) => artist.name).join(", ");
 
     return state.remote === null ? (
       <>
@@ -428,7 +430,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
       <AMarquee key={`both-${song.id}`}>
         <Words lines={1}>
           {song.title}
-          <Words tone="muted">{say('phone.theNowPlayingBar.byArtists', { artists })}</Words>
+          <Words tone="muted">{t("phone.theNowPlayingBar.byArtists", { artists })}</Words>
         </Words>
       </AMarquee>
     );
@@ -442,9 +444,9 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
         <View style={styles.opens}>
           <Button
             tone="bare"
-            label={say('common.openThePlayer')}
+            label={t("common.openThePlayer")}
             onPress={() => {
-              onOpen('music');
+              onOpen("music");
             }}
           >
             <View style={[styles.row, styles.flush]}>
@@ -457,7 +459,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
                   <Words lines={1}>{shown.title}</Words>
                 </AMarquee>
                 <Words size="small" tone="muted" lines={1}>
-                  {shown.artists.map((artist) => artist.name).join(', ')}
+                  {shown.artists.map((artist) => artist.name).join(", ")}
                 </Words>
                 {shown.live === undefined || shown.live === null ? <ASongProgress /> : null}
               </View>
@@ -467,7 +469,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
 
         <Button
           tone="bare"
-          label={isPlaying ? say('common.pause') : say('common.play')}
+          label={isPlaying ? t("common.pause") : t("common.play")}
           onPress={() => player.toggle()}
         >
           <View style={styles.button}>
@@ -484,15 +486,15 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
         roundness={ROUND}
         {...(tint === null
           ? {}
-          : { tint: Platform.OS === 'ios' ? withAlpha(tint, 0.55) : withAlpha(tint, 0.96) })}
+          : { tint: Platform.OS === "ios" ? withAlpha(tint, 0.55) : withAlpha(tint, 0.96) })}
       />
 
       <View style={styles.opens}>
         <Button
           tone="bare"
-          label={say('common.openThePlayer')}
+          label={t("common.openThePlayer")}
           onPress={() => {
-            onOpen('music');
+            onOpen("music");
           }}
         >
           <View style={[styles.row, styles.flush]}>
@@ -526,7 +528,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
 
       <Button
         tone="bare"
-        label={say('common.playOnAnotherDevice')}
+        label={t("common.playOnAnotherDevice")}
         onPress={() => {
           setIsChoosingDevice(true);
         }}
@@ -549,7 +551,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
 
       <Button
         tone="bare"
-        label={isPlaying ? say('common.pause') : say('common.play')}
+        label={isPlaying ? t("common.pause") : t("common.play")}
         onPress={() => player.toggle()}
       >
         <View style={styles.button}>
@@ -560,6 +562,6 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
   );
 };
 
-TheNowPlayingBar.displayName = 'TheNowPlayingBar';
+TheNowPlayingBar.displayName = "TheNowPlayingBar";
 
 export { TheNowPlayingBar };

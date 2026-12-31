@@ -1,13 +1,13 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const listOf = z
   .string()
   .optional()
   .transform((joined) =>
-    (joined ?? '')
+    (joined ?? "")
       .split(/[,|]/u)
       .map((one) => one.trim())
-      .filter((one) => one !== ''),
+      .filter((one) => one !== ""),
   );
 
 const whole = z.coerce.number().int().nonnegative().optional().catch(undefined);
@@ -15,7 +15,7 @@ const whole = z.coerce.number().int().nonnegative().optional().catch(undefined);
 const yes = z
   .string()
   .optional()
-  .transform((said) => (said === undefined ? undefined : said.toLowerCase() === 'true'));
+  .transform((said) => (said === undefined ? undefined : said.toLowerCase() === "true"));
 
 const AuthenticateByNameSchema = z.object({
   username: z.string().trim().min(1).max(320),

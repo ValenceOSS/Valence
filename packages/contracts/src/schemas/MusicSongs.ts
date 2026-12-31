@@ -1,19 +1,19 @@
-import { z } from 'zod';
-import { MUSIC_SONG_SORTS } from '@ValenceContracts/constants/MUSIC_SONG_SORTS';
-import { MusicTrackSchema } from './Music';
+import { z } from "zod";
+import { MUSIC_SONG_SORTS } from "@ValenceContracts/constants/MUSIC_SONG_SORTS";
+import { MusicTrackSchema } from "./Music";
 
 const MusicSongSortSchema = z.enum(MUSIC_SONG_SORTS);
 
 const MusicSongsQuerySchema = z.object({
-  sort: MusicSongSortSchema.default('title'),
-  order: z.enum(['asc', 'desc']).default('asc'),
+  sort: MusicSongSortSchema.default("title"),
+  order: z.enum(["asc", "desc"]).default("asc"),
   q: z.string().trim().max(200).optional(),
   genre: z.string().max(200).optional(),
   liked: z
-    .enum(['true', 'false'])
-    .transform((value) => value === 'true')
+    .enum(["true", "false"])
+    .transform((value) => value === "true")
     .optional(),
-  quality: z.enum(['lossless', 'lossy']).optional(),
+  quality: z.enum(["lossless", "lossy"]).optional(),
   offset: z.coerce.number().int().nonnegative().default(0),
   limit: z.coerce.number().int().positive().max(200).default(100),
 });

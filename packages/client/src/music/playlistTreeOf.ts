@@ -1,6 +1,6 @@
-import type { PlaylistFolders } from '@ValenceContracts/schemas/PlaylistFolder';
-import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
-import type { PlaylistTree, PlaylistTreeFolder } from '@ValenceClient/music/PlaylistTree';
+import type { PlaylistFolders } from "@ValenceContracts/schemas/PlaylistFolder";
+import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
+import type { PlaylistTree, PlaylistTreeFolder } from "@ValenceClient/music/PlaylistTree";
 
 /**
  * Arranges a profile's playlists in its folders: each folder holding the folders inside it, by

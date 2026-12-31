@@ -1,5 +1,5 @@
-import type { MusicArtist } from '@ValenceContracts/schemas/Music';
-import { SHOWCASE_ALBUMS } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_ALBUMS';
+import type { MusicArtist } from "@ValenceContracts/schemas/Music";
+import { SHOWCASE_ALBUMS } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_ALBUMS";
 
 const SHOWCASE_ARTISTS: readonly MusicArtist[] = [
   ...new Map(SHOWCASE_ALBUMS.map((album) => [album.artist.id, album])).values(),

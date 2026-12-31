@@ -1,6 +1,6 @@
-import { describeAdvisory } from '@ValenceClient/library/describeAdvisory';
-import type { Advisory } from '@ValenceContracts/schemas/Advisory';
-import { say } from '@ValenceI18n/say';
+import { describeAdvisory } from "@ValenceClient/library/describeAdvisory";
+import type { Advisory } from "@ValenceContracts/schemas/Advisory";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says in one line what a title contains, the way streaming services show it beneath the rating:
@@ -12,8 +12,8 @@ import { say } from '@ValenceI18n/say';
 const sayContains = (advisories: readonly Advisory[] | null | undefined): string | null =>
   advisories === null || advisories === undefined || advisories.length === 0
     ? null
-    : say('client.library.describeAdvisory.contains', {
-        advisories: new Intl.ListFormat(undefined, { style: 'long', type: 'conjunction' }).format(
+    : t("client.library.describeAdvisory.contains", {
+        advisories: new Intl.ListFormat(undefined, { style: "long", type: "conjunction" }).format(
           advisories
             .map(describeAdvisory)
             .map((named) => `${named.charAt(0).toLocaleLowerCase()}${named.slice(1)}`),

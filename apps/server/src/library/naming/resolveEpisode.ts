@@ -1,6 +1,6 @@
-import { VIDEO_EXTENSIONS } from './VIDEO_EXTENSIONS';
-import { parseEpisodePath } from './parseEpisodePath';
-import type { EpisodePath, EpisodePathOptions } from './EpisodePath.types';
+import { VIDEO_EXTENSIONS } from "./VIDEO_EXTENSIONS";
+import { parseEpisodePath } from "./parseEpisodePath";
+import type { EpisodePath, EpisodePathOptions } from "./EpisodePath.types";
 
 /**
  * Reads the episode a video file is, where it is a video file and names one.
@@ -10,8 +10,8 @@ import type { EpisodePath, EpisodePathOptions } from './EpisodePath.types';
  * @returns What it names, or null where it is not a video or names no episode.
  */
 const resolveEpisode = (path: string, options: EpisodePathOptions = {}): EpisodePath | null => {
-  const fileName = path.slice(path.lastIndexOf('/') + 1);
-  const extension = fileName.includes('.') ? fileName.slice(fileName.lastIndexOf('.') + 1) : '';
+  const fileName = path.slice(path.lastIndexOf("/") + 1);
+  const extension = fileName.includes(".") ? fileName.slice(fileName.lastIndexOf(".") + 1) : "";
 
   if (options.isDirectory !== true && !VIDEO_EXTENSIONS.has(extension.toLowerCase())) {
     return null;

@@ -1,5 +1,5 @@
-import type { StyleProp, ViewStyle } from 'react-native';
-import type { MusicItemKind } from '@ValenceTv/music/MusicItem';
+import type { StyleProp, ViewStyle } from "react-native";
+import type { MusicItemKind } from "@ValenceTv/music/MusicItem";
 
 type MusicCoverProps = {
   kind: MusicItemKind;

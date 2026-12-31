@@ -1,7 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { readFileSync } from "node:fs";
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const FixtureSchema = z.record(z.string(), JsonValueSchema);
 
@@ -16,7 +16,7 @@ const arrFixture = (name: string): Record<string, { body: JsonValue }> =>
   Object.fromEntries(
     Object.entries(
       FixtureSchema.parse(
-        JSON.parse(readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url), 'utf8')),
+        JSON.parse(readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url), "utf8")),
       ),
     ).map(([asked, body]) => [asked, { body }]),
   );

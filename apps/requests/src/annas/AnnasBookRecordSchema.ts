@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const AnnasBookRecordSchema = z.object({
   md5: z.string(),

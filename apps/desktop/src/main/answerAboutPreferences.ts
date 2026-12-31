@@ -1,6 +1,6 @@
-import { ipcMain } from 'electron';
-import { thePreferenceFile } from '@ValenceDesktop/main/thePreferenceFile';
-import { FORGET_ONE, READ_EVERYTHING, WRITE_ONE } from '@ValenceDesktop/main/preferenceChannels';
+import { ipcMain } from "electron";
+import { thePreferenceFile } from "@ValenceDesktop/main/thePreferenceFile";
+import { FORGET_ONE, READ_EVERYTHING, WRITE_ONE } from "@ValenceDesktop/main/preferenceChannels";
 
 /**
  * Lets the window read and change what the machine remembers.
@@ -23,14 +23,14 @@ const answerAboutPreferences = (afterWrite: (key: string) => void): void => {
   });
 
   ipcMain.on(WRITE_ONE, (_event, key: string, value: string) => {
-    if (typeof key === 'string' && typeof value === 'string') {
+    if (typeof key === "string" && typeof value === "string") {
       file.write(key, value);
       afterWrite(key);
     }
   });
 
   ipcMain.on(FORGET_ONE, (_event, key: string) => {
-    if (typeof key === 'string') {
+    if (typeof key === "string") {
       file.forget(key);
       afterWrite(key);
     }

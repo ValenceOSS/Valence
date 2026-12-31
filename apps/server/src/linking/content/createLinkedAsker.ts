@@ -1,9 +1,9 @@
-import { readLinkedAddress } from '@ValenceServer/linking/catalogue/readLinkedAddress';
-import { signAsPerson } from '@ValenceServer/linking/signAsPerson';
-import type { LinkService } from '@ValenceServer/linking/LinkService';
-import type { LinkSharingStore } from '@ValenceServer/linking/LinkSharingStore';
-import type { PeerClient } from '@ValenceServer/linking/createPeerClient';
-import type { PersonScope } from './createPersonScope';
+import { readLinkedAddress } from "@ValenceServer/linking/catalogue/readLinkedAddress";
+import { signAsPerson } from "@ValenceServer/linking/signAsPerson";
+import type { LinkService } from "@ValenceServer/linking/LinkService";
+import type { LinkSharingStore } from "@ValenceServer/linking/LinkSharingStore";
+import type { PeerClient } from "@ValenceServer/linking/createPeerClient";
+import type { PersonScope } from "./createPersonScope";
 
 type Asking = { method?: string; headers?: Headers; body?: ArrayBuffer };
 
@@ -32,14 +32,14 @@ const createLinkedAsker = ({
 }) => {
   const ask = async (serverId: string, route: string, asking: Asking = {}) => {
     const signed = await signAsPerson(linking, sharing, serverId, await people.current(), {
-      method: asking.method ?? 'GET',
+      method: asking.method ?? "GET",
       route,
     });
 
     return signed === null
       ? null
       : peers.passThrough(signed.address, signed.token, route, {
-          method: asking.method ?? 'GET',
+          method: asking.method ?? "GET",
           headers: asking.headers ?? new Headers(),
           ...(asking.body === undefined ? {} : { body: asking.body }),
         });

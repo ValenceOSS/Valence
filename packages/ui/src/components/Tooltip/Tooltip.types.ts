@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import type { ReactElement } from "react";
 
 type ControlProperties = Record<string, string | number | boolean | object | null | undefined>;
 
@@ -7,7 +7,7 @@ type TooltipProps = {
   detail?: string | undefined;
   keys?: readonly string[];
   children: ReactElement<ControlProperties>;
-  side?: 'top' | 'bottom' | 'left' | 'right';
+  side?: "top" | "bottom" | "left" | "right";
   isDisabled?: boolean;
   isOpen?: boolean;
   delayMilliseconds?: number;

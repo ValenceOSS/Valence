@@ -1,7 +1,7 @@
-import { saying } from '@ValenceI18n/saying';
-import { readBookFormat } from '@ValenceCore/releases/readBookFormat';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { readBookFormat } from "@ValenceCore/releases/readBookFormat";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
 
 const PREFERRED: Readonly<Record<string, { pattern: RegExp; points: number }>> = {
   EPUB: { pattern: /\bepub\b/i, points: 30 },
@@ -11,9 +11,9 @@ const PREFERRED: Readonly<Record<string, { pattern: RegExp; points: number }>> =
   MP3: { pattern: /\bmp3\b/i, points: 10 },
 };
 
-const EBOOK_ORDER = ['EPUB', 'AZW3', 'MOBI'];
+const EBOOK_ORDER = ["EPUB", "AZW3", "MOBI"];
 
-const AUDIOBOOK_ORDER = ['M4B', 'MP3'];
+const AUDIOBOOK_ORDER = ["M4B", "MP3"];
 
 const RETAIL = { pattern: /\bretail\b/i, points: 10 };
 
@@ -59,16 +59,16 @@ const PLAYED =
  * @returns Its score, why, and anything that refuses it.
  */
 const judgeBookFormat = (
-  release: Pick<Release, 'title' | 'categories'> & Partial<Pick<Release, 'sizeBytes'>>,
-): { score: number; rejections: Said[]; reasons: Said[] } => {
+  release: Pick<Release, "title" | "categories"> & Partial<Pick<Release, "sizeBytes">>,
+): { score: number; rejections: Message[]; reasons: Message[] } => {
   const format = readBookFormat(release);
-  const order = format === 'audiobook' ? AUDIOBOOK_ORDER : EBOOK_ORDER;
+  const order = format === "audiobook" ? AUDIOBOOK_ORDER : EBOOK_ORDER;
   const named = order.find((name) => PREFERRED[name]?.pattern.test(release.title) === true);
   const points = named === undefined ? 0 : (PREFERRED[named]?.points ?? 0);
-  const isRetail = format === 'ebook' && RETAIL.pattern.test(release.title);
-  const isScanned = format === 'ebook' && SCANNED.test(release.title);
-  const isAbridged = format === 'audiobook' && ABRIDGED.test(release.title);
-  const isAdapted = format === 'audiobook' && ADAPTED.test(release.title);
+  const isRetail = format === "ebook" && RETAIL.pattern.test(release.title);
+  const isScanned = format === "ebook" && SCANNED.test(release.title);
+  const isAbridged = format === "audiobook" && ABRIDGED.test(release.title);
+  const isAdapted = format === "audiobook" && ADAPTED.test(release.title);
   const isFiledIn = (ranges: readonly { from: number; to: number }[]) =>
     release.categories.some((category) =>
       ranges.some((range) => category >= range.from && category <= range.to),
@@ -82,27 +82,27 @@ const judgeBookFormat = (
   return {
     score: points + (isRetail ? RETAIL.points : 0) - (isScanned ? RETAIL.points : 0),
     rejections: [
-      ...(isAbridged ? [saying('requests.profiles.judgeBookFormat.itIsAbridged')] : []),
-      ...(isAdapted ? [saying('requests.profiles.judgeBookFormat.itIsAnAdaptation')] : []),
-      ...(isWatched ? [saying('requests.profiles.judgeBookFormat.itIsAFilmOrProgramme')] : []),
-      ...(isPlayed ? [saying('requests.profiles.judgeBookFormat.itIsAGame')] : []),
+      ...(isAbridged ? [toMessage("requests.profiles.judgeBookFormat.itIsAbridged")] : []),
+      ...(isAdapted ? [toMessage("requests.profiles.judgeBookFormat.itIsAnAdaptation")] : []),
+      ...(isWatched ? [toMessage("requests.profiles.judgeBookFormat.itIsAFilmOrProgramme")] : []),
+      ...(isPlayed ? [toMessage("requests.profiles.judgeBookFormat.itIsAGame")] : []),
     ],
     reasons: [
       ...(named === undefined
         ? []
         : [
-            saying(
-              format === 'audiobook'
-                ? 'requests.profiles.judgeBookFormat.formatPreferredForAudiobooks'
-                : 'requests.profiles.judgeBookFormat.formatPreferredForEbooks',
+            toMessage(
+              format === "audiobook"
+                ? "requests.profiles.judgeBookFormat.formatPreferredForAudiobooks"
+                : "requests.profiles.judgeBookFormat.formatPreferredForEbooks",
               { format: named, points },
             ),
           ]),
       ...(isRetail
-        ? [saying('requests.profiles.judgeBookFormat.retail', { points: RETAIL.points })]
+        ? [toMessage("requests.profiles.judgeBookFormat.retail", { points: RETAIL.points })]
         : []),
       ...(isScanned
-        ? [saying('requests.profiles.judgeBookFormat.scanned', { points: RETAIL.points })]
+        ? [toMessage("requests.profiles.judgeBookFormat.scanned", { points: RETAIL.points })]
         : []),
     ],
   };

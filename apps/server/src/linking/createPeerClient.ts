@@ -1,22 +1,22 @@
-import { boundedAnswer } from '@ValenceServer/linking/boundedAnswer';
-import { createPeerFetch } from '@ValenceServer/linking/createPeerFetch';
-import type { Resolve } from '@ValenceServer/live/isPublicWebAddress';
-import { z } from 'zod';
-import { PairAnswerSchema, ServerIdentitySchema } from '@ValenceContracts/schemas/LinkedServer';
+import { boundedAnswer } from "@ValenceServer/linking/boundedAnswer";
+import { createPeerFetch } from "@ValenceServer/linking/createPeerFetch";
+import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
+import { z } from "zod";
+import { PairAnswerSchema, ServerIdentitySchema } from "@ValenceContracts/schemas/LinkedServer";
 import {
   FederationActivityListSchema,
   SharedLibrariesSchema,
-} from '@ValenceContracts/schemas/LinkSharing';
-import { FEDERATION_PATH } from './FEDERATION_PATH';
-import type { FederationActivity, SharedLibrary } from '@ValenceContracts/schemas/LinkSharing';
-import { CataloguePageSchema } from './catalogue/CataloguePageSchema';
-import type { ServerPicture } from './createServerPictures';
-import type { CataloguePage } from './catalogue/CataloguePageSchema';
+} from "@ValenceContracts/schemas/LinkSharing";
+import { FEDERATION_PATH } from "./FEDERATION_PATH";
+import type { FederationActivity, SharedLibrary } from "@ValenceContracts/schemas/LinkSharing";
+import { CataloguePageSchema } from "./catalogue/CataloguePageSchema";
+import type { ServerPicture } from "./createServerPictures";
+import type { CataloguePage } from "./catalogue/CataloguePageSchema";
 import type {
   PairAnswer,
   PairRequest,
   ServerIdentity,
-} from '@ValenceContracts/schemas/LinkedServer';
+} from "@ValenceContracts/schemas/LinkedServer";
 
 const WAITS_MS = 8000;
 
@@ -25,9 +25,9 @@ const ANSWERS_WITHIN_MS = 60_000;
 const PairRefusalSchema = z.object({ code: z.string() });
 
 type PeerAnswer<Answer> =
-  | { kind: 'answered'; answer: Answer }
-  | { kind: 'refused'; code: string }
-  | { kind: 'unreachable' };
+  | { kind: "answered"; answer: Answer }
+  | { kind: "refused"; code: string }
+  | { kind: "unreachable" };
 
 type PeerClient = {
   identityAt: (address: string) => Promise<ServerIdentity | null>;
@@ -95,8 +95,8 @@ const createPeerClient = (
       const response = await peerFetch(`${address}${FEDERATION_PATH}${path}`, {
         ...init,
         headers: {
-          accept: 'application/json',
-          'content-type': 'application/json',
+          accept: "application/json",
+          "content-type": "application/json",
           ...init.headers,
         },
         signal: AbortSignal.timeout(WAITS_MS),
@@ -107,24 +107,24 @@ const createPeerClient = (
         const refusal = PairRefusalSchema.safeParse(body);
 
         return {
-          kind: 'refused',
+          kind: "refused",
           code: refusal.success ? refusal.data.code : `${response.status}`,
         };
       }
 
       const read = schema.safeParse(body);
 
-      return read.success ? { kind: 'answered', answer: read.data } : { kind: 'unreachable' };
+      return read.success ? { kind: "answered", answer: read.data } : { kind: "unreachable" };
     } catch {
-      return { kind: 'unreachable' };
+      return { kind: "unreachable" };
     }
   };
 
   return {
     identityAt: async (address) => {
-      const answered = await send(address, '/server', { method: 'GET' }, ServerIdentitySchema);
+      const answered = await send(address, "/server", { method: "GET" }, ServerIdentitySchema);
 
-      return answered.kind === 'answered' ? answered.answer : null;
+      return answered.kind === "answered" ? answered.answer : null;
     },
     pictureAt: async (address) => {
       try {
@@ -135,7 +135,7 @@ const createPeerClient = (
         return response.ok
           ? {
               body: new Uint8Array(await boundedAnswer(response, mostBytes).arrayBuffer()),
-              contentType: response.headers.get('content-type') ?? '',
+              contentType: response.headers.get("content-type") ?? "",
             }
           : null;
       } catch {
@@ -143,39 +143,39 @@ const createPeerClient = (
       }
     },
     pair: (address, request) =>
-      send(address, '/pair', { method: 'POST', body: JSON.stringify(request) }, PairAnswerSchema),
+      send(address, "/pair", { method: "POST", body: JSON.stringify(request) }, PairAnswerSchema),
     pairingState: (address, pairingId, token) =>
       send(
         address,
         `/pair/${encodeURIComponent(pairingId)}`,
-        { method: 'GET', headers: { authorization: `Bearer ${token}` } },
+        { method: "GET", headers: { authorization: `Bearer ${token}` } },
         PairAnswerSchema,
       ),
     tellUnlinked: async (address, token) => {
       const answered = await send(
         address,
-        '/unlink',
-        { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: '{}' },
+        "/unlink",
+        { method: "POST", headers: { authorization: `Bearer ${token}` }, body: "{}" },
         z.object({ isUnlinked: z.boolean() }),
       );
 
-      return answered.kind === 'answered';
+      return answered.kind === "answered";
     },
     tellChanged: async (address, token) => {
       const answered = await send(
         address,
-        '/changed',
-        { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: '{}' },
+        "/changed",
+        { method: "POST", headers: { authorization: `Bearer ${token}` }, body: "{}" },
         z.object({ isHeard: z.boolean() }),
       );
 
-      return answered.kind === 'answered';
+      return answered.kind === "answered";
     },
     libraries: async (address, token) => {
       const answered = await send(
         address,
-        '/libraries',
-        { method: 'GET', headers: { authorization: `Bearer ${token}` } },
+        "/libraries",
+        { method: "GET", headers: { authorization: `Bearer ${token}` } },
         SharedLibrariesSchema,
       );
 
@@ -184,26 +184,26 @@ const createPeerClient = (
     activity: async (address, token, since) => {
       const answered = await send(
         address,
-        `/activity${since === undefined ? '' : `?since=${encodeURIComponent(since.toISOString())}`}`,
-        { method: 'GET', headers: { authorization: `Bearer ${token}` } },
+        `/activity${since === undefined ? "" : `?since=${encodeURIComponent(since.toISOString())}`}`,
+        { method: "GET", headers: { authorization: `Bearer ${token}` } },
         FederationActivityListSchema,
       );
 
-      return answered.kind === 'answered'
-        ? { kind: 'answered', answer: answered.answer.entries }
+      return answered.kind === "answered"
+        ? { kind: "answered", answer: answered.answer.entries }
         : answered;
     },
     catalogue: (address, token, libraryId, after) =>
       send(
         address,
-        `/catalogue/${encodeURIComponent(libraryId)}${after === null ? '' : `?after=${encodeURIComponent(after)}`}`,
-        { method: 'GET', headers: { authorization: `Bearer ${token}` } },
+        `/catalogue/${encodeURIComponent(libraryId)}${after === null ? "" : `?after=${encodeURIComponent(after)}`}`,
+        { method: "GET", headers: { authorization: `Bearer ${token}` } },
         CataloguePageSchema,
       ),
     passThrough: async (address, token, route, init) => {
       const headers = new Headers(init.headers);
 
-      headers.set('authorization', `Bearer ${token}`);
+      headers.set("authorization", `Bearer ${token}`);
 
       const giveUp = new AbortController();
       const waiting = setTimeout(() => {

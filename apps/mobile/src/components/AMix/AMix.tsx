@@ -1,27 +1,26 @@
-import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
-import { Sparkles } from '@keyline-icons/react-native';
-import { useQuery } from '@tanstack/react-query';
-import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
-import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
-import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
-import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
-import { namedLinks } from '@ValenceMobile/music/namedLinks';
-import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
+import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
+import { useThePhonesMusicPlayer } from "@ValenceMobile/hooks/useThePhonesMusicPlayer";
+import { Sparkles } from "@keyline-icons/react-native";
+import { useQuery } from "@tanstack/react-query";
+import { useRereadAfterSongRequest } from "@ValenceClient/requests/useRereadAfterSongRequest";
+import { useMayRequestMusic } from "@ValenceClient/requests/useMayRequestMusic";
+import { requestTheSongOf } from "@ValenceNative/requests/requestTheSongOf";
+import { useMayRequestSongs } from "@ValenceClient/requests/useMayRequestSongs";
+import { useStopsPreviewsOnLeaving } from "@ValenceClient/music/useStopsPreviewsOnLeaving";
+import { namedLinks } from "@ValenceMobile/music/namedLinks";
+import type { ATrackListMissingSong } from "@ValenceMobile/components/ATrackList/ATrackList.types";
 
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { AMusicHead } from '@ValenceMobile/components/AMusicHead/AMusicHead';
-import { AMusicScreen } from '@ValenceMobile/components/AMusicScreen/AMusicScreen';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import { ATrackList } from '@ValenceMobile/components/ATrackList/ATrackList';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
-import type { AMixProps } from './AMix.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { AMusicHead } from "@ValenceMobile/components/AMusicHead/AMusicHead";
+import { AMusicScreen } from "@ValenceMobile/components/AMusicScreen/AMusicScreen";
+import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
+import { ATrackList } from "@ValenceMobile/components/ATrackList/ATrackList";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ScreenRows } from "@ValenceMobile/components/Screen/Screen.types";
+import type { AMixProps } from "./AMix.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 /**
  * One of the mixes Valence makes for a profile, as the liked songs are drawn: its cover of the
@@ -44,7 +43,7 @@ const AMix = ({ mixId, onAlbum, onArtist, onAskAbout, onPlaylist, onBack }: AMix
   const read = useQuery(musicQueries.mix(mixId));
 
   useStopsPreviewsOnLeaving();
-  const player = thePhonesMusicPlayer();
+  const player = useThePhonesMusicPlayer();
   const mix = read.data;
   const tracks = mix?.tracks ?? [];
   const covers = mix?.coverAlbumIds ?? [];
@@ -60,12 +59,12 @@ const AMix = ({ mixId, onAlbum, onArtist, onAskAbout, onPlaylist, onBack }: AMix
   if (mix === undefined) {
     return (
       <Screen centres onBack={onBack}>
-        <ANothingHere of={Sparkles} title={say('error.music.thereIsNoSuchMixToday')} />
+        <ANothingHere of={Sparkles} title={t("error.music.thereIsNoSuchMixToday")} />
       </Screen>
     );
   }
 
-  const source = { kind: 'tracks' as const, id: mix.id, name: mix.title, isMix: true };
+  const source = { kind: "tracks" as const, id: mix.id, name: mix.title, isMix: true };
   const missing: ATrackListMissingSong[] = mix.suggested.map((song, at) => ({
     key: `suggested-${at.toString()}`,
     before: song.before,
@@ -108,14 +107,14 @@ const AMix = ({ mixId, onAlbum, onArtist, onAskAbout, onPlaylist, onBack }: AMix
           rows={rows}
         >
           <AMusicHead
-            kind={say('common.mixByValence')}
+            kind={t("common.mixByValence")}
             detail={[
               mix.detail,
-              sayCount('common.count.songs', tracks.length),
+              t("common.count.songs", { count: tracks.length }),
               ...(missing.length === 0
                 ? []
-                : [sayCount('common.count.songsNotInYourLibrary', missing.length)]),
-            ].join(' · ')}
+                : [t("common.count.songsNotInYourLibrary", { count: missing.length })]),
+            ].join(" · ")}
             canPlay={tracks.length > 0}
             onPlay={() => {
               player.play(tracks, 0, { source });
@@ -133,6 +132,6 @@ const AMix = ({ mixId, onAlbum, onArtist, onAskAbout, onPlaylist, onBack }: AMix
   );
 };
 
-AMix.displayName = 'AMix';
+AMix.displayName = "AMix";
 
 export { AMix };

@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { linkingQueries } from '@ValenceClient/query/linkingQueries';
+import { useQuery } from "@tanstack/react-query";
+import { linkingQueries } from "@ValenceClient/query/linkingQueries";
 
 /**
  * Whether this server is linked with any other, so settings about linked servers are only offered

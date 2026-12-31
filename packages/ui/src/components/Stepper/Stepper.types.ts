@@ -4,7 +4,7 @@ type StepperStep = {
   detail?: string;
 };
 
-type StepperShape = 'fits' | 'list' | 'bar';
+type StepperShape = "fits" | "list" | "bar";
 
 type StepperProps = {
   label: string;

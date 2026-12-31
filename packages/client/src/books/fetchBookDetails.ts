@@ -1,6 +1,6 @@
-import { BookAboutSchema } from '@ValenceContracts/schemas/BookAbout';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import type { BookAbout } from '@ValenceContracts/schemas/BookAbout';
+import { BookAboutSchema } from "@ValenceContracts/schemas/BookAbout";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import type { BookAbout } from "@ValenceContracts/schemas/BookAbout";
 
 type BookDetailsAsk =
   | { bookId: string }
@@ -18,12 +18,12 @@ type BookDetailsAsk =
 const fetchBookDetails = (ask: BookDetailsAsk): Promise<BookAbout | null> =>
   readFromServer(
     `/api/book-details?${new URLSearchParams(
-      'bookId' in ask
+      "bookId" in ask
         ? { bookId: ask.bookId }
         : {
             title: ask.title,
             ...(ask.author === null ? {} : { author: ask.author }),
-            heard: ask.isHeard ? 'true' : 'false',
+            heard: ask.isHeard ? "true" : "false",
           },
     ).toString()}`,
     BookAboutSchema.nullable(),

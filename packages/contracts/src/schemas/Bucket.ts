@@ -1,7 +1,7 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- rclone's own names for the services, never shown
-const BUCKET_PROVIDERS = ['AWS', 'Cloudflare', 'Minio', 'Wasabi', 'Other'] as const;
+const BUCKET_PROVIDERS = ["AWS", "Cloudflare", "Minio", "Wasabi", "Other"] as const;
 
 const BucketProviderSchema = z.enum(BUCKET_PROVIDERS);
 
@@ -19,11 +19,11 @@ const StoredBucketSchema = z.object({
 
 const StoredBucketsSchema = z.array(StoredBucketSchema);
 
-const BucketStateSchema = z.discriminatedUnion('state', [
-  z.object({ state: z.literal('mounted') }),
-  z.object({ state: z.literal('mounting') }),
-  z.object({ state: z.literal('failed'), reason: z.string() }),
-  z.object({ state: z.literal('unavailable') }),
+const BucketStateSchema = z.discriminatedUnion("state", [
+  z.object({ state: z.literal("mounted") }),
+  z.object({ state: z.literal("mounting") }),
+  z.object({ state: z.literal("failed"), reason: z.string() }),
+  z.object({ state: z.literal("unavailable") }),
 ]);
 
 const BucketSchema = StoredBucketSchema.omit({ secretAccessKey: true }).extend({
@@ -34,12 +34,12 @@ const BucketSchema = StoredBucketSchema.omit({ secretAccessKey: true }).extend({
 const BucketListSchema = z.object({ buckets: z.array(BucketSchema), canMount: z.boolean() });
 
 const BucketChangeSchema = StoredBucketSchema.omit({ id: true, secretAccessKey: true }).extend({
-  secretAccessKey: z.string().max(1000).default(''),
+  secretAccessKey: z.string().max(1000).default(""),
 });
 
-const BucketTestSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('reached'), folders: z.array(z.string()) }),
-  z.object({ kind: z.literal('refused'), reason: z.string() }),
+const BucketTestSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("reached"), folders: z.array(z.string()) }),
+  z.object({ kind: z.literal("refused"), reason: z.string() }),
 ]);
 
 type Bucket = z.infer<typeof BucketSchema>;

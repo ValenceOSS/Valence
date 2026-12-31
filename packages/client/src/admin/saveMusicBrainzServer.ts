@@ -1,7 +1,7 @@
-import { say } from '@ValenceI18n/say';
-import { readRefusal } from '@ValenceClient/admin/readRefusal';
-import type { Refusal } from '@ValenceClient/admin/readRefusal';
-import type { MusicBrainzServerChange } from '@ValenceContracts/schemas/MusicBrainzServer';
+import { t } from "@ValenceI18n/t";
+import { readRefusal } from "@ValenceClient/admin/readRefusal";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
+import type { MusicBrainzServerChange } from "@ValenceContracts/schemas/MusicBrainzServer";
 
 /**
  * Saves which MusicBrainz server music is looked up on, and whether musicbrainz.org is asked when
@@ -12,15 +12,15 @@ import type { MusicBrainzServerChange } from '@ValenceContracts/schemas/MusicBra
  * @returns Why it was not saved, or nothing where it was.
  */
 const saveMusicBrainzServer = async (musicBrainz: MusicBrainzServerChange): Promise<Refusal> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ musicBrainz }),
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 

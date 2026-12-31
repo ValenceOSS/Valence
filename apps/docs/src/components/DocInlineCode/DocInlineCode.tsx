@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from 'react';
+import type { HTMLAttributes } from "react";
 
 /**
  * Draws a piece of code inside a sentence as a soft chip, and leaves the code inside a block to the
@@ -16,6 +16,6 @@ const DocInlineCode = ({ className, children }: HTMLAttributes<HTMLElement>) =>
     <code className={className}>{children}</code>
   );
 
-DocInlineCode.displayName = 'DocInlineCode';
+DocInlineCode.displayName = "DocInlineCode";
 
 export { DocInlineCode };

@@ -1,22 +1,22 @@
-import { waitFor } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-import { renderHookInACache } from '@ValenceClient/testing/renderHookInACache';
-import { aFakeMusicPlayer } from '@ValenceClient/testing/aFakeMusicPlayer';
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
+import { waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
+import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import { useWhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
 
 const devices = vi.hoisted(() => ({ fetchMusicDevices: vi.fn() }));
 
-vi.mock('@ValenceClient/music/musicDevices', () => devices);
+vi.mock("@ValenceClient/music/musicDevices", () => devices);
 
-describe('useWhatIsPlaying', () => {
-  it('shows nothing where nothing is playing', () => {
+describe("useWhatIsPlaying", () => {
+  it("shows nothing where nothing is playing", () => {
     const { result } = renderHookInACache(() => useWhatIsPlaying(aFakeMusicPlayer().player.read()));
 
     expect(result.current).toBeNull();
   });
 
-  it('shows the song this device is playing', () => {
+  it("shows the song this device is playing", () => {
     const state = aFakeMusicPlayer({
       current: aTrack(1),
       isPlaying: true,
@@ -26,22 +26,22 @@ describe('useWhatIsPlaying', () => {
     const { result } = renderHookInACache(() => useWhatIsPlaying(state));
 
     expect(result.current).toMatchObject({
-      title: 'Track 1',
+      title: "Track 1",
       positionSeconds: 30,
       isPlaying: true,
       remote: null,
     });
   });
 
-  it('shows what another device says it is playing, moved on by the time since', async () => {
+  it("shows what another device says it is playing, moved on by the time since", async () => {
     devices.fetchMusicDevices.mockResolvedValue([
       {
-        clientId: 'phone',
-        label: 'iPhone',
+        clientId: "phone",
+        label: "iPhone",
         nowPlaying: {
           trackId: aTrack(2).id,
-          title: 'Track 2',
-          artists: ['Sleep Token'],
+          title: "Track 2",
+          artists: ["Sleep Token"],
           albumId: aTrack(2).album.id,
           hasArtwork: true,
           positionSeconds: 10,
@@ -55,17 +55,17 @@ describe('useWhatIsPlaying', () => {
 
     const state = aFakeMusicPlayer({
       current: aTrack(1),
-      remote: { clientId: 'phone', label: 'iPhone' },
+      remote: { clientId: "phone", label: "iPhone" },
     }).player.read();
 
     const { result } = renderHookInACache(() => useWhatIsPlaying(state, () => 6000));
 
     await waitFor(() => {
       expect(result.current).toMatchObject({
-        title: 'Track 2',
+        title: "Track 2",
         positionSeconds: 15,
         isPlaying: true,
-        remote: { clientId: 'phone', label: 'iPhone' },
+        remote: { clientId: "phone", label: "iPhone" },
       });
     });
   });

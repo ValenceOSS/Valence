@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const TRANSCODE_DEVICE_VENDORS = ['nvidia', 'amd', 'intel', 'apple', 'other'] as const;
+const TRANSCODE_DEVICE_VENDORS = ["nvidia", "amd", "intel", "apple", "other"] as const;
 
 const TranscodeDeviceVendorSchema = z.enum(TRANSCODE_DEVICE_VENDORS);
 

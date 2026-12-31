@@ -1,13 +1,13 @@
-import { useEffect, useRef } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { sendWatchedOffline } from '@ValenceClient/offline/watchedOffline';
-import { sendListenedOffline } from '@ValenceClient/offline/listenedOffline';
-import { getRealtimeClient } from '@ValenceClient/realtime/getRealtimeClient';
-import { whicheverAnswers } from '@ValenceMobile/platform/whicheverAnswers';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
+import { useEffect, useRef } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { sendWatchedOffline } from "@ValenceClient/offline/watchedOffline";
+import { sendListenedOffline } from "@ValenceClient/offline/listenedOffline";
+import { getRealtimeClient } from "@ValenceClient/realtime/getRealtimeClient";
+import { whicheverAnswers } from "@ValenceMobile/platform/whicheverAnswers";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
 
-const ANSWERS = ['phone', 'server-answers'] as const;
+const ANSWERS = ["phone", "server-answers"] as const;
 
 const WHILE_AWAY = 4000;
 
@@ -28,7 +28,7 @@ const WHILE_HERE = 30000;
  * @returns Where the server is, whether it has gone quiet, and a way to ask it now.
  */
 const useTheServer = (
-  pickingUp: 'elsewhere' | 'here' | 'besideTheSocket' = 'elsewhere',
+  pickingUp: "elsewhere" | "here" | "besideTheSocket" = "elsewhere",
 ): { address: string | null; isAway: boolean; tryNow: () => void } => {
   const cache = useQueryClient();
   const watcher = useWatchingProfile();
@@ -43,11 +43,11 @@ const useTheServer = (
   const isAway = answers.data === false;
 
   useEffect(() => {
-    if (pickingUp !== 'elsewhere' && wasAway.current && !isAway && answers.data === true) {
+    if (pickingUp !== "elsewhere" && wasAway.current && !isAway && answers.data === true) {
       void sendWatchedOffline(watcher);
       void sendListenedOffline(watcher);
 
-      if (pickingUp === 'here' || !getRealtimeClient().isLive()) {
+      if (pickingUp === "here" || !getRealtimeClient().isLive()) {
         void cache.invalidateQueries({ predicate: (query) => query.queryKey[0] !== ANSWERS[0] });
       }
     }

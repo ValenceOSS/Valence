@@ -1,16 +1,16 @@
-import { BlockList, isIP } from 'node:net';
+import { BlockList, isIP } from "node:net";
 
 const HOME_NETWORKS = new BlockList();
 
 for (const [address, prefix] of [
-  ['10.0.0.0', 8],
-  ['172.16.0.0', 12],
-  ['192.168.0.0', 16],
+  ["10.0.0.0", 8],
+  ["172.16.0.0", 12],
+  ["192.168.0.0", 16],
 ] as const) {
-  HOME_NETWORKS.addSubnet(address, prefix, 'ipv4');
+  HOME_NETWORKS.addSubnet(address, prefix, "ipv4");
 }
 
-HOME_NETWORKS.addSubnet('fc00::', 7, 'ipv6');
+HOME_NETWORKS.addSubnet("fc00::", 7, "ipv6");
 
 const MAPPED_IPV4 = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i;
 
@@ -31,7 +31,7 @@ const isPrivateNetworkAddress = (address: string): boolean => {
 
   const family = isIP(address);
 
-  return family !== 0 && HOME_NETWORKS.check(address, family === 4 ? 'ipv4' : 'ipv6');
+  return family !== 0 && HOME_NETWORKS.check(address, family === 4 ? "ipv4" : "ipv6");
 };
 
 export { isPrivateNetworkAddress };

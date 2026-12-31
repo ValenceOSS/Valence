@@ -1,6 +1,6 @@
-import Conf from 'conf';
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import Conf from "conf";
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 
 let opened: Conf<Record<string, string>> | null = null;
 
@@ -27,7 +27,7 @@ const keepWhatIsIn = (store: object): void => {
   kept.clear();
 
   for (const [key, value] of Object.entries(read.success ? read.data : {})) {
-    if (typeof value === 'string') {
+    if (typeof value === "string") {
       kept.set(key, value);
     }
   }
@@ -58,8 +58,8 @@ const keepWhatIsIn = (store: object): void => {
 const thePreferenceFile = (): PreferenceFile => {
   if (opened === null) {
     opened = new Conf<Record<string, string>>({
-      projectName: 'valence',
-      configName: 'preferences',
+      projectName: "valence",
+      configName: "preferences",
       accessPropertiesByDotNotation: false,
       watch: true,
     });

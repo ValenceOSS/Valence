@@ -1,12 +1,12 @@
-import { folderOfSeriesKey } from '@ValenceServer/library/folderOfSeriesKey';
-import { bookHasSomethingStillThere } from '@ValenceServer/visibility/bookHasSomethingStillThere';
-import { heldOnThisServer } from '@ValenceServer/visibility/heldOnThisServer';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { and, eq, isNull, or } from 'drizzle-orm';
-import { book, library, mediaItem, musicAlbum, musicTrack, series } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { TitleFile, TitleFiles } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import { folderOfSeriesKey } from "@ValenceServer/library/folderOfSeriesKey";
+import { bookHasSomethingStillThere } from "@ValenceServer/visibility/bookHasSomethingStillThere";
+import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { and, eq, isNull, or } from "drizzle-orm";
+import { book, library, mediaItem, musicAlbum, musicTrack, series } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { TitleFile, TitleFiles } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 const NOTHING_HELD: TitleFiles = { folder: null, files: [] };
 
@@ -33,12 +33,12 @@ const createDatabaseTitleFiles =
       videoCodec: mediaItem.videoCodec,
       addedAt: mediaItem.addedAt,
     };
-    const asFile = (row: Omit<TitleFile, 'addedAt'> & { addedAt: Date | null }): TitleFile => ({
+    const asFile = (row: Omit<TitleFile, "addedAt"> & { addedAt: Date | null }): TitleFile => ({
       ...row,
       addedAt: row.addedAt === null ? null : row.addedAt.toISOString(),
     });
 
-    if (kind === 'film') {
+    if (kind === "film") {
       const rows = await db
         .select(columns)
         .from(mediaItem)
@@ -56,7 +56,7 @@ const createDatabaseTitleFiles =
       return { folder: null, files: rows.map(asFile) };
     }
 
-    if (kind === 'series') {
+    if (kind === "series") {
       const rows = await db
         .select({ ...columns, key: series.key })
         .from(mediaItem)
@@ -79,7 +79,7 @@ const createDatabaseTitleFiles =
       };
     }
 
-    if (kind === 'album') {
+    if (kind === "album") {
       const rows = await db
         .select({ ...columns, disc: musicTrack.discNumber, track: musicTrack.trackNumber })
         .from(mediaItem)
@@ -97,7 +97,7 @@ const createDatabaseTitleFiles =
           ),
         );
       const first = rows[0]?.path;
-      const cut = first === undefined ? -1 : first.lastIndexOf('/');
+      const cut = first === undefined ? -1 : first.lastIndexOf("/");
 
       return {
         folder: first === undefined || cut <= 0 ? null : first.slice(0, cut),
@@ -107,7 +107,7 @@ const createDatabaseTitleFiles =
       };
     }
 
-    if (kind === 'book') {
+    if (kind === "book") {
       const rows = await db
         .select({ id: book.id, path: book.path, addedAt: book.addedAt })
         .from(book)

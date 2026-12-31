@@ -1,12 +1,12 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createPeerClient } from './createPeerClient';
+import { describe, expect, it, vi } from "vitest";
+import { createPeerClient } from "./createPeerClient";
 
 const IDENTITY = {
-  name: 'Anime',
-  colour: '#3a8ee8',
-  protocols: ['valence-link/1'],
-  publicKey: { kty: 'OKP', crv: 'Ed25519', x: 'AAAA' } as const,
-  fingerprint: 'abcd',
+  name: "Anime",
+  colour: "#3a8ee8",
+  protocols: ["valence-link/1"],
+  publicKey: { kty: "OKP", crv: "Ed25519", x: "AAAA" } as const,
+  fingerprint: "abcd",
 };
 
 /**
@@ -19,50 +19,50 @@ const IDENTITY = {
 const answering = (status: number, body: object) =>
   vi.fn<typeof fetch>(() => Promise.resolve(Response.json(body, { status })));
 
-describe('createPeerClient', () => {
-  it('asks a server who it is at its federation address', async () => {
+describe("createPeerClient", () => {
+  it("asks a server who it is at its federation address", async () => {
     const fetcher = answering(200, IDENTITY);
 
-    expect(await createPeerClient(fetcher).identityAt('https://anime.example')).toEqual({
+    expect(await createPeerClient(fetcher).identityAt("https://anime.example")).toEqual({
       ...IDENTITY,
       pictureAt: null,
     });
     expect(fetcher).toHaveBeenCalledWith(
-      'https://anime.example/api/federation/v1/server',
-      expect.objectContaining({ method: 'GET' }),
+      "https://anime.example/api/federation/v1/server",
+      expect.objectContaining({ method: "GET" }),
     );
   });
 
-  it('believes nothing that is not what it should be', async () => {
+  it("believes nothing that is not what it should be", async () => {
     expect(
-      await createPeerClient(answering(200, { name: 'nope' })).identityAt('https://a.example'),
+      await createPeerClient(answering(200, { name: "nope" })).identityAt("https://a.example"),
     ).toBeNull();
   });
 
-  it('passes on the code of a refusal', async () => {
+  it("passes on the code of a refusal", async () => {
     const answered = await createPeerClient(
-      answering(400, { error: 'Used', code: 'error.linking.thatInviteHasBeenUsed', values: {} }),
-    ).pair('https://anime.example', {
-      code: 'x'.repeat(20),
+      answering(400, { error: "Used", code: "error.linking.thatInviteHasBeenUsed", values: {} }),
+    ).pair("https://anime.example", {
+      code: "x".repeat(20),
       server: {
-        name: 'Films',
-        colour: '#3a8ee8',
-        address: 'https://films.example',
+        name: "Films",
+        colour: "#3a8ee8",
+        address: "https://films.example",
         publicKey: IDENTITY.publicKey,
       },
     });
 
-    expect(answered).toEqual({ kind: 'refused', code: 'error.linking.thatInviteHasBeenUsed' });
+    expect(answered).toEqual({ kind: "refused", code: "error.linking.thatInviteHasBeenUsed" });
   });
 
-  it('says a server is unreachable rather than failing', async () => {
-    const fetcher = vi.fn<typeof fetch>(() => Promise.reject(new Error('ECONNREFUSED')));
+  it("says a server is unreachable rather than failing", async () => {
+    const fetcher = vi.fn<typeof fetch>(() => Promise.reject(new Error("ECONNREFUSED")));
 
-    expect(await createPeerClient(fetcher).identityAt('https://anime.example')).toBeNull();
-    expect(await createPeerClient(fetcher).tellUnlinked('https://anime.example', 't')).toBe(false);
+    expect(await createPeerClient(fetcher).identityAt("https://anime.example")).toBeNull();
+    expect(await createPeerClient(fetcher).tellUnlinked("https://anime.example", "t")).toBe(false);
   });
 
-  it('gives up on a server that answers without end, rather than holding all of it', async () => {
+  it("gives up on a server that answers without end, rather than holding all of it", async () => {
     let pulled = 0;
     const endless = vi.fn<typeof fetch>(() =>
       Promise.resolve(
@@ -80,57 +80,57 @@ describe('createPeerClient', () => {
     expect(
       await createPeerClient(
         endless,
-        () => Promise.resolve(['192.168.1.20']),
+        () => Promise.resolve(["192.168.1.20"]),
         1024 * 1024,
-      ).identityAt('http://anime.lan'),
+      ).identityAt("http://anime.lan"),
     ).toBeNull();
     expect(pulled).toBeLessThan(10);
   });
 
-  it('signs the questions that need it', async () => {
+  it("signs the questions that need it", async () => {
     const fetcher = answering(200, {
-      pairingId: '00000000-0000-4000-8000-000000000001',
-      state: 'linked',
+      pairingId: "00000000-0000-4000-8000-000000000001",
+      state: "linked",
     });
 
     await createPeerClient(fetcher).pairingState(
-      'https://anime.example',
-      '00000000-0000-4000-8000-000000000001',
-      'a-token',
+      "https://anime.example",
+      "00000000-0000-4000-8000-000000000001",
+      "a-token",
     );
 
     expect(fetcher.mock.calls[0]?.[0]).toBe(
-      'https://anime.example/api/federation/v1/pair/00000000-0000-4000-8000-000000000001',
+      "https://anime.example/api/federation/v1/pair/00000000-0000-4000-8000-000000000001",
     );
-    expect(fetcher.mock.calls[0]?.[1]?.headers).toMatchObject({ authorization: 'Bearer a-token' });
+    expect(fetcher.mock.calls[0]?.[1]?.headers).toMatchObject({ authorization: "Bearer a-token" });
   });
 
-  it('reads what another server shares with this one, signed', async () => {
-    const films = { id: '00000000-0000-4000-8000-000000000001', name: 'Films', kind: 'movies' };
+  it("reads what another server shares with this one, signed", async () => {
+    const films = { id: "00000000-0000-4000-8000-000000000001", name: "Films", kind: "movies" };
     const fetcher = answering(200, { libraries: [films], allowsDownloads: true });
 
-    expect(await createPeerClient(fetcher).libraries('https://anime.example', 'a-token')).toEqual({
-      kind: 'answered',
+    expect(await createPeerClient(fetcher).libraries("https://anime.example", "a-token")).toEqual({
+      kind: "answered",
       answer: { libraries: [films], allowsDownloads: true, takesRequests: false },
     });
-    expect(fetcher.mock.calls[0]?.[0]).toBe('https://anime.example/api/federation/v1/libraries');
-    expect(fetcher.mock.calls[0]?.[1]?.headers).toMatchObject({ authorization: 'Bearer a-token' });
+    expect(fetcher.mock.calls[0]?.[0]).toBe("https://anime.example/api/federation/v1/libraries");
+    expect(fetcher.mock.calls[0]?.[1]?.headers).toMatchObject({ authorization: "Bearer a-token" });
   });
 
-  it('reads another server’s record of this one’s people since a moment, or why it would not', async () => {
+  it("reads another server’s record of this one’s people since a moment, or why it would not", async () => {
     const fetcher = answering(200, { entries: [] });
-    const since = new Date('2026-10-02T12:00:00.000Z');
+    const since = new Date("2026-10-02T12:00:00.000Z");
 
     expect(
-      await createPeerClient(fetcher).activity('https://anime.example', 'a-token', since),
-    ).toEqual({ kind: 'answered', answer: [] });
+      await createPeerClient(fetcher).activity("https://anime.example", "a-token", since),
+    ).toEqual({ kind: "answered", answer: [] });
     expect(fetcher.mock.calls[0]?.[0]).toBe(
-      'https://anime.example/api/federation/v1/activity?since=2026-10-02T12%3A00%3A00.000Z',
+      "https://anime.example/api/federation/v1/activity?since=2026-10-02T12%3A00%3A00.000Z",
     );
     expect(
       await createPeerClient(
-        answering(403, { error: 'No.', code: 'error.linking.x', values: {} }),
-      ).activity('https://anime.example', 'a-token'),
-    ).toEqual({ kind: 'refused', code: 'error.linking.x' });
+        answering(403, { error: "No.", code: "error.linking.x", values: {} }),
+      ).activity("https://anime.example", "a-token"),
+    ).toEqual({ kind: "refused", code: "error.linking.x" });
   });
 });

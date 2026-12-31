@@ -1,13 +1,13 @@
-import { StyleSheet, View } from 'react-native';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { APluginSurface } from '@ValenceMobile/components/APluginSurface/APluginSurface';
-import { ANoticeBlock } from '@ValenceMobile/components/APluginSurface/components/ANoticeBlock/ANoticeBlock';
-import { usePluginSurface } from '@ValenceClient/plugins/usePluginSurface';
-import { PHONE_SURFACE_HOST } from '@ValenceMobile/plugins/PHONE_SURFACE_HOST';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { APluginPanelProps } from './APluginPanel.types';
-import { say } from '@ValenceI18n/say';
+import { StyleSheet, View } from "react-native";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { APluginSurface } from "@ValenceMobile/components/APluginSurface/APluginSurface";
+import { ANoticeBlock } from "@ValenceMobile/components/APluginSurface/components/ANoticeBlock/ANoticeBlock";
+import { usePluginSurface } from "@ValenceClient/plugins/usePluginSurface";
+import { PHONE_SURFACE_HOST } from "@ValenceMobile/plugins/PHONE_SURFACE_HOST";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { APluginPanelProps } from "./APluginPanel.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   panel: { borderRadius: 16, borderWidth: 1, gap: 12, padding: 16 },
@@ -38,7 +38,7 @@ const APluginPanel = ({
 }: APluginPanelProps) => {
   const colours = useTheColours();
   const panel = usePluginSurface(
-    { kind: 'panel', pluginId, panelId, on, subjectId },
+    { kind: "panel", pluginId, panelId, on, subjectId },
     PHONE_SURFACE_HOST,
   );
 
@@ -51,7 +51,7 @@ const APluginPanel = ({
       <View style={styles.title}>
         <Words isStrong>{title}</Words>
         <Words size="small" tone="muted">
-          {say('common.fromPluginName', { pluginName })}
+          {t("common.fromPluginName", { pluginName })}
         </Words>
       </View>
 
@@ -68,6 +68,6 @@ const APluginPanel = ({
   );
 };
 
-APluginPanel.displayName = 'APluginPanel';
+APluginPanel.displayName = "APluginPanel";
 
 export { APluginPanel };

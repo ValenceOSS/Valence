@@ -1,4 +1,4 @@
-import { crc32 } from 'node:zlib';
+import { crc32 } from "node:zlib";
 
 const LOCAL = 0x04_03_4b_50;
 
@@ -18,8 +18,8 @@ const aStoredZip = (files: Readonly<Record<string, string>>): Buffer => {
   let offset = 0;
 
   for (const [name, text] of Object.entries(files)) {
-    const named = Buffer.from(name, 'utf8');
-    const data = Buffer.from(text, 'utf8');
+    const named = Buffer.from(name, "utf8");
+    const data = Buffer.from(text, "utf8");
     const crc = crc32(data);
     const local = Buffer.alloc(30);
 

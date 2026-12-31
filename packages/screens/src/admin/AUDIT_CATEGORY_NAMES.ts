@@ -1,22 +1,22 @@
-import type { AuditCategory } from '@ValenceContracts/schemas/Audit';
-import { say } from '@ValenceI18n/say';
+import type { AuditCategory } from "@ValenceContracts/schemas/Audit";
+import { t } from "@ValenceI18n/t";
 
 const AUDIT_CATEGORY_NAMES: Readonly<Record<AuditCategory, string>> = {
-  auth: say('screens.admin.auditCategoryNames.auth'),
-  account: say('common.accounts'),
-  profile: say('common.profiles'),
-  role: say('common.roles'),
-  library: say('common.libraries'),
-  media: say('screens.adminArea.cataloguePanel.titles'),
-  files: say('common.files'),
-  request: say('common.requests'),
-  share: say('common.sharedLinks'),
-  stream: say('screens.admin.auditCategoryNames.stream'),
-  job: say('common.jobs'),
-  settings: say('common.settings'),
-  plugin: say('common.plugins'),
-  webhook: say('common.webhooks'),
-  backup: say('screens.adminArea.adminSections.backups'),
+  auth: t("screens.admin.auditCategoryNames.auth"),
+  account: t("common.accounts"),
+  profile: t("common.profiles"),
+  role: t("common.roles"),
+  library: t("common.libraries"),
+  media: t("screens.adminArea.cataloguePanel.titles"),
+  files: t("common.files"),
+  request: t("common.requests"),
+  share: t("common.sharedLinks"),
+  stream: t("screens.admin.auditCategoryNames.stream"),
+  job: t("common.jobs"),
+  settings: t("common.settings"),
+  plugin: t("common.plugins"),
+  webhook: t("common.webhooks"),
+  backup: t("screens.adminArea.adminSections.backups"),
 };
 
 export { AUDIT_CATEGORY_NAMES };

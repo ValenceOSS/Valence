@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { stripIcyTitles } from './stripIcyTitles';
+import { describe, expect, it, vi } from "vitest";
+import { stripIcyTitles } from "./stripIcyTitles";
 
 const metadata = (said: string): number[] => {
   const bytes = [...new TextEncoder().encode(said)];
@@ -31,8 +31,8 @@ const through = async (
   return passed;
 };
 
-describe('stripIcyTitles', () => {
-  it('passes the sound through and tells each title the station sends between it', async () => {
+describe("stripIcyTitles", () => {
+  it("passes the sound through and tells each title the station sends between it", async () => {
     const onTitle = vi.fn();
     const sound = [1, 2, 3, 4];
     const bytes = [
@@ -53,6 +53,6 @@ describe('stripIcyTitles', () => {
     const passed = await through([bytes.slice(0, 6), bytes.slice(6)], 4, onTitle);
 
     expect(passed).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-    expect(onTitle.mock.calls).toEqual([['Artist - Song'], [null]]);
+    expect(onTitle.mock.calls).toEqual([["Artist - Song"], [null]]);
   });
 });

@@ -1,4 +1,4 @@
-import { z } from '@hono/zod-openapi';
+import { z } from "@hono/zod-openapi";
 
 const PlaybackHealthSchema = z.object({
   positionSeconds: z.number().nonnegative(),

@@ -1,7 +1,7 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { OrphanOutcomeSchema } from '@ValenceContracts/schemas/OrphanedEdits';
-import type { AttachOrphanRequest, OrphanOutcome } from '@ValenceContracts/schemas/OrphanedEdits';
-import { say } from '@ValenceI18n/say';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { OrphanOutcomeSchema } from "@ValenceContracts/schemas/OrphanedEdits";
+import type { AttachOrphanRequest, OrphanOutcome } from "@ValenceContracts/schemas/OrphanedEdits";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Moves the edits of a title that has gone onto one still there.
@@ -13,9 +13,9 @@ import { say } from '@ValenceI18n/say';
 const attachOrphanedEdits = async (request: AttachOrphanRequest): Promise<OrphanOutcome> =>
   OrphanOutcomeSchema.parse(
     await changeOnServer(
-      '/api/admin/titles/orphans/attach',
-      { method: 'POST', json: request },
-      say('client.admin.fetchCorrections.thatCouldNotBeChanged'),
+      "/api/admin/titles/orphans/attach",
+      { method: "POST", json: request },
+      t("client.admin.fetchCorrections.thatCouldNotBeChanged"),
     ),
   );
 

@@ -10,7 +10,7 @@ type PlaceRolesOptions = {
   actorHighestPosition: number | null;
 };
 
-type PlaceRolesRefusal = 'stale' | 'outranked';
+type PlaceRolesRefusal = "stale" | "outranked";
 
 /**
  * Works out the rank each role takes from a new order, highest first, refusing an order that is not
@@ -32,7 +32,7 @@ const placeRoles = ({
     new Set(ids).size !== ids.length ||
     ids.some((id) => !known.has(id))
   ) {
-    return 'stale';
+    return "stale";
   }
 
   const isFixed = (role: PlacedRole) =>
@@ -40,7 +40,7 @@ const placeRoles = ({
   const fixed = roles.filter(isFixed);
 
   if (fixed.some((role, at) => roles[at]?.id !== role.id || ids[at] !== role.id)) {
-    return 'outranked';
+    return "outranked";
   }
 
   const moving = ids.slice(fixed.length);

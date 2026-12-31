@@ -1,12 +1,12 @@
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
-import { sectionsForAnArtist } from '@ValenceMobile/carPlay/sectionsForAnArtist';
-import { sourceOfKeptMusic } from '@ValenceClient/downloads/sourceOfKeptMusic';
-import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import type { QueryClient } from '@tanstack/react-query';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { NativeCarPlay } from '@ValenceMobile/carPlay/NativeCarPlay.types';
-import { say } from '@ValenceI18n/say';
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
+import { sectionsForAnArtist } from "@ValenceMobile/carPlay/sectionsForAnArtist";
+import { sourceOfKeptMusic } from "@ValenceClient/downloads/sourceOfKeptMusic";
+import { theKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import type { QueryClient } from "@tanstack/react-query";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import type { NativeCarPlay } from "@ValenceMobile/carPlay/NativeCarPlay.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Plays some tracks from the first, and shows the car's Now Playing screen over its lists.
@@ -20,7 +20,7 @@ const playInTheCar = (
   car: NativeCarPlay,
   tracks: readonly MusicTrack[],
   startAt: number,
-  options: Parameters<ReturnType<typeof thePhonesMusicPlayer>['play']>[2],
+  options: Parameters<ReturnType<typeof thePhonesMusicPlayer>["play"]>[2],
 ) => {
   if (tracks.length === 0) {
     return;
@@ -39,9 +39,9 @@ const playInTheCar = (
  * @param cache - Where the phone keeps what it has read, and reads what it has not.
  */
 const playFromTheCar = async (id: string, car: NativeCarPlay, cache: QueryClient) => {
-  const [kind, first, second] = id.split(':');
+  const [kind, first, second] = id.split(":");
 
-  if (kind === 'kept') {
+  if (kind === "kept") {
     const kept = theKeptListening()
       .shelf()
       .kept.find((one) => one.kind === first && one.id === second);
@@ -53,11 +53,11 @@ const playFromTheCar = async (id: string, car: NativeCarPlay, cache: QueryClient
     return;
   }
 
-  if (kind === 'liked') {
+  if (kind === "liked") {
     const tracks = await cache.fetchQuery(musicQueries.liked());
 
     playInTheCar(car, tracks, 0, {
-      source: { kind: 'liked', id: null, name: say('common.likedSongs') },
+      source: { kind: "liked", id: null, name: t("common.likedSongs") },
     });
     return;
   }
@@ -66,21 +66,21 @@ const playFromTheCar = async (id: string, car: NativeCarPlay, cache: QueryClient
     return;
   }
 
-  if (kind === 'album') {
+  if (kind === "album") {
     const { album, tracks } = await cache.fetchQuery(musicQueries.album(first));
 
-    playInTheCar(car, tracks, 0, { source: { kind: 'album', id: album.id, name: album.title } });
+    playInTheCar(car, tracks, 0, { source: { kind: "album", id: album.id, name: album.title } });
     return;
   }
 
-  if (kind === 'playlist') {
+  if (kind === "playlist") {
     const { playlist, entries } = await cache.fetchQuery(musicQueries.playlist(first));
     const tracks = entries.flatMap((entry) =>
       entry.item === null || entry.item.track === null ? [] : [entry.item.track],
     );
 
     playInTheCar(car, tracks, 0, {
-      source: { kind: 'playlist', id: playlist.id, name: playlist.name },
+      source: { kind: "playlist", id: playlist.id, name: playlist.name },
       isOrdered: playlist.isOrdered,
     });
     return;
@@ -88,14 +88,14 @@ const playFromTheCar = async (id: string, car: NativeCarPlay, cache: QueryClient
 
   const detail = await cache.fetchQuery(musicQueries.artist(first));
 
-  if (kind === 'artist') {
+  if (kind === "artist") {
     car.push(detail.artist.name, sectionsForAnArtist(detail));
     return;
   }
 
-  if (kind === 'song') {
+  if (kind === "song") {
     playInTheCar(car, detail.popular, Number(second ?? 0), {
-      source: { kind: 'artist', id: detail.artist.id, name: detail.artist.name },
+      source: { kind: "artist", id: detail.artist.id, name: detail.artist.name },
     });
   }
 };

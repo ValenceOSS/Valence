@@ -1,19 +1,19 @@
-import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import { MediaOriginSchema } from '@ValenceContracts/schemas/MediaOrigin';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { MediaOriginSchema } from "@ValenceContracts/schemas/MediaOrigin";
 
 const FILE_STATUSES = [
-  'inLibrary',
-  'unmatched',
-  'extra',
-  'leftOut',
-  'sample',
-  'skipped',
-  'unreadable',
-  'notReadYet',
-  'sidecar',
-  'orphaned',
-  'notAVideo',
+  "inLibrary",
+  "unmatched",
+  "extra",
+  "leftOut",
+  "sample",
+  "skipped",
+  "unreadable",
+  "notReadYet",
+  "sidecar",
+  "orphaned",
+  "notAVideo",
 ] as const;
 
 const LibraryEntrySchema = z.object({
@@ -27,12 +27,12 @@ const LibraryEntrySchema = z.object({
     .string()
     .nullish()
     .describe(
-      'The book or audiobook this file is, or is a part of, in a library of either. Absent elsewhere, and from a server older than knowing.',
+      "The book or audiobook this file is, or is a part of, in a library of either. Absent elsewhere, and from a server older than knowing.",
     ),
   title: z.string().nullish(),
   titleId: z.string().nullish(),
   status: z.enum(FILE_STATUSES).nullish(),
-  reason: SaidSchema.nullish(),
+  reason: MessageSchema.nullish(),
   belongsTo: z.string().nullish(),
   origin: MediaOriginSchema.nullish(),
 });

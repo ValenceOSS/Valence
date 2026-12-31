@@ -1,4 +1,4 @@
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 
 type CatalogueCardProps = {
   title: CatalogueTitle;

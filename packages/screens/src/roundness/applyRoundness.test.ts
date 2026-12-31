@@ -1,28 +1,28 @@
-import { describe, expect, it } from 'vitest';
-import { applyRoundness } from './applyRoundness';
+import { describe, expect, it } from "vitest";
+import { applyRoundness } from "./applyRoundness";
 
-describe('applyRoundness', () => {
-  it('writes the scale of the level onto the element', () => {
-    const root = document.createElement('div');
+describe("applyRoundness", () => {
+  it("writes the scale of the level onto the element", () => {
+    const root = document.createElement("div");
 
-    applyRoundness('round', root);
+    applyRoundness("round", root);
 
-    expect(root.style.getPropertyValue('--radius-scale')).toBe('2.2');
+    expect(root.style.getPropertyValue("--radius-scale")).toBe("2.2");
   });
 
-  it('writes no rounding at all for the sharpest level', () => {
-    const root = document.createElement('div');
+  it("writes no rounding at all for the sharpest level", () => {
+    const root = document.createElement("div");
 
-    applyRoundness('sharp', root);
+    applyRoundness("sharp", root);
 
-    expect(root.style.getPropertyValue('--radius-scale')).toBe('0');
+    expect(root.style.getPropertyValue("--radius-scale")).toBe("0");
   });
 
-  it('writes the stock scale for the default level', () => {
-    const root = document.createElement('div');
+  it("writes the stock scale for the default level", () => {
+    const root = document.createElement("div");
 
-    applyRoundness('default', root);
+    applyRoundness("default", root);
 
-    expect(root.style.getPropertyValue('--radius-scale')).toBe('1.6');
+    expect(root.style.getPropertyValue("--radius-scale")).toBe("1.6");
   });
 });

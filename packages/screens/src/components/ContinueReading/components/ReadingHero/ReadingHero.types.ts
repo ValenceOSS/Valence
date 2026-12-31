@@ -1,4 +1,4 @@
-import type { Book, BookReading } from '@ValenceContracts/schemas/Book';
+import type { Book, BookReading } from "@ValenceContracts/schemas/Book";
 
 type ReadingHeroProps = {
   reading: BookReading;

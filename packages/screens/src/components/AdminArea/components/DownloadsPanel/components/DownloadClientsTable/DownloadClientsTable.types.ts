@@ -1,5 +1,5 @@
-import type { DownloadClient } from '@ValenceContracts/schemas/DownloadClient';
-import type { DownloadClientState } from '@ValenceContracts/schemas/DownloadQueue';
+import type { DownloadClient } from "@ValenceContracts/schemas/DownloadClient";
+import type { DownloadClientState } from "@ValenceContracts/schemas/DownloadQueue";
 
 type DownloadClientsTableProps = {
   clients: readonly DownloadClient[];

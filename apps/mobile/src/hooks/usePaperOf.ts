@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { requireOptionalNativeModule } from 'expo';
-import { z } from 'zod';
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
+import { useEffect, useState } from "react";
+import { requireOptionalNativeModule } from "expo";
+import { z } from "zod";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
 
 type EdgeReader = {
   readEdge?: (url: string, cookie: string | null) => Promise<string | null>;
@@ -28,7 +28,7 @@ const paperOf = (url: string): Promise<string | null> => {
     return known;
   }
 
-  const reader = requireOptionalNativeModule<EdgeReader>('ValenceLights');
+  const reader = requireOptionalNativeModule<EdgeReader>("ValenceLights");
   const readEdge = reader?.readEdge;
   const reading =
     readEdge === undefined

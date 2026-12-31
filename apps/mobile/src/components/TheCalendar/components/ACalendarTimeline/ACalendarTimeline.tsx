@@ -1,15 +1,15 @@
-import { useRef } from 'react';
-import type { ComponentRef } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { nameTheShortMonth } from '@ValenceClient/calendar/nameTheShortMonth';
-import { nameTheWeekday } from '@ValenceClient/calendar/nameTheWeekday';
-import { timelineDaysOf } from '@ValenceClient/calendar/timelineDaysOf';
-import { timelineRowsOf } from '@ValenceClient/calendar/timelineRowsOf';
-import type { ACalendarTimelineProps } from './ACalendarTimeline.types';
+import { useRef } from "react";
+import type { ComponentRef } from "react";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { nameTheShortMonth } from "@ValenceClient/calendar/nameTheShortMonth";
+import { nameTheWeekday } from "@ValenceClient/calendar/nameTheWeekday";
+import { timelineDaysOf } from "@ValenceClient/calendar/timelineDaysOf";
+import { timelineRowsOf } from "@ValenceClient/calendar/timelineRowsOf";
+import type { ACalendarTimelineProps } from "./ACalendarTimeline.types";
 
 const DAY_WIDE = 46;
 
@@ -21,42 +21,42 @@ const styles = StyleSheet.create({
   bar: {
     borderRadius: 10,
     height: ROW_TALL - 12,
-    justifyContent: 'center',
+    justifyContent: "center",
     paddingHorizontal: 10,
-    position: 'absolute',
+    position: "absolute",
   },
   barTitle: { fontFamily: FONTS.sans.bold, fontSize: 13 },
   day: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 10,
     paddingVertical: 4,
-    position: 'absolute',
+    position: "absolute",
     top: 22,
     width: DAY_WIDE - 6,
   },
-  dayNumber: { fontFamily: FONTS.sans.bold, fontSize: 14, fontVariant: ['tabular-nums'] },
+  dayNumber: { fontFamily: FONTS.sans.bold, fontSize: 14, fontVariant: ["tabular-nums"] },
   month: {
     fontFamily: FONTS.sans.bold,
     fontSize: 10,
     letterSpacing: 0.8,
-    position: 'absolute',
-    textTransform: 'uppercase',
+    position: "absolute",
+    textTransform: "uppercase",
     top: 2,
   },
   today: {
     borderLeftWidth: 1,
-    borderStyle: 'dashed',
+    borderStyle: "dashed",
     bottom: 0,
-    position: 'absolute',
+    position: "absolute",
     top: HEAD_TALL,
   },
   weekday: {
     fontFamily: FONTS.sans.semibold,
     fontSize: 10,
     letterSpacing: 0.6,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
   },
-  whole: { borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  whole: { borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, overflow: "hidden" },
 });
 
 /**
@@ -111,7 +111,7 @@ const ACalendarTimeline = ({ day, today, entries, onOpen }: ACalendarTimelinePro
                   backgroundColor: withAlpha(colours.text, 0.05),
                   bottom: 0,
                   left: todayAt * DAY_WIDE,
-                  position: 'absolute',
+                  position: "absolute",
                   top: HEAD_TALL - 4,
                   width: DAY_WIDE,
                 }}
@@ -129,7 +129,7 @@ const ACalendarTimeline = ({ day, today, entries, onOpen }: ACalendarTimelinePro
           )}
 
           {days.map((date, at) =>
-            at === 0 || date.endsWith('-01') ? (
+            at === 0 || date.endsWith("-01") ? (
               <Text
                 key={`month:${date}`}
                 style={[styles.month, { color: colours.textMuted, left: at * DAY_WIDE + 8 }]}
@@ -205,6 +205,6 @@ const ACalendarTimeline = ({ day, today, entries, onOpen }: ACalendarTimelinePro
   );
 };
 
-ACalendarTimeline.displayName = 'ACalendarTimeline';
+ACalendarTimeline.displayName = "ACalendarTimeline";
 
 export { ACalendarTimeline };

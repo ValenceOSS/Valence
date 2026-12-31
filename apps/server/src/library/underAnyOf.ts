@@ -1,4 +1,4 @@
-import { sep } from 'node:path';
+import { sep } from "node:path";
 
 /**
  * Builds a check for whether a path is one of a set of roots or lies inside one, the same answer

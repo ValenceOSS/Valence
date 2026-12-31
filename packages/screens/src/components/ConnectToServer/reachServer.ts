@@ -9,7 +9,7 @@
  */
 const reachServer = async (address: string): Promise<boolean> => {
   const answered = await fetch(`${address}/api/health`, {
-    headers: { accept: 'application/json' },
+    headers: { accept: "application/json" },
   }).catch(() => null);
 
   return answered !== null && answered.ok;

@@ -1,36 +1,36 @@
-import { musicProfileOf } from '@ValenceContracts/functions/musicProfileOf';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { musicProfileOf } from "@ValenceContracts/functions/musicProfileOf";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
 import type {
   ArrImportApplied,
   ArrImportOrder,
   ArrImportPlan,
   ArrLibrarySetting,
-} from '@ValenceContracts/schemas/ArrImport';
-import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
-import type { ArrAppRecord } from '@ValenceRequests/arrApps/ArrAppRecord';
-import type { ArrAppService } from '@ValenceRequests/arrApps/createArrAppService';
-import type { ProwlarrSync } from '@ValenceRequests/arrApps/createProwlarrSync';
-import type { DownloadClientService } from '@ValenceRequests/downloads/createDownloadClientService';
-import type { IndexerService } from '@ValenceRequests/indexers/createIndexerService';
-import type { ProfileService } from '@ValenceRequests/profiles/createProfileService';
-import type { ArrSetup, SourceRead } from '@ValenceRequests/arrImport/ArrSetup';
-import { isWithin } from '@ValenceRequests/arrImport/isWithin';
-import { planArrImport } from '@ValenceRequests/arrImport/planArrImport';
-import type { ArrImportWork } from '@ValenceRequests/arrImport/planArrImport';
-import { profileSourceOf } from '@ValenceRequests/arrImport/profileSourceOf';
-import { readArrImport } from '@ValenceRequests/arrImport/readArrImport';
-import type { ArrImportConnect } from '@ValenceRequests/arrImport/readArrImport';
-import { sameAddress } from '@ValenceRequests/arrImport/sameAddress';
-import { wantedOf } from '@ValenceRequests/arrImport/wantedOf';
+} from "@ValenceContracts/schemas/ArrImport";
+import { ArrAppFailure } from "@ValenceRequests/arrApps/ArrAppFailure";
+import type { ArrAppRecord } from "@ValenceRequests/arrApps/ArrAppRecord";
+import type { ArrAppService } from "@ValenceRequests/arrApps/createArrAppService";
+import type { ProwlarrSync } from "@ValenceRequests/arrApps/createProwlarrSync";
+import type { DownloadClientService } from "@ValenceRequests/downloads/createDownloadClientService";
+import type { IndexerService } from "@ValenceRequests/indexers/createIndexerService";
+import type { ProfileService } from "@ValenceRequests/profiles/createProfileService";
+import type { ArrSetup, SourceRead } from "@ValenceRequests/arrImport/ArrSetup";
+import { isWithin } from "@ValenceRequests/arrImport/isWithin";
+import { planArrImport } from "@ValenceRequests/arrImport/planArrImport";
+import type { ArrImportWork } from "@ValenceRequests/arrImport/planArrImport";
+import { profileSourceOf } from "@ValenceRequests/arrImport/profileSourceOf";
+import { readArrImport } from "@ValenceRequests/arrImport/readArrImport";
+import type { ArrImportConnect } from "@ValenceRequests/arrImport/readArrImport";
+import { sameAddress } from "@ValenceRequests/arrImport/sameAddress";
+import { wantedOf } from "@ValenceRequests/arrImport/wantedOf";
 
 type CreateArrImportServiceOptions = {
   connect: ArrImportConnect;
-  clients: Pick<DownloadClientService, 'records' | 'add' | 'change'>;
-  indexers: Pick<IndexerService, 'list' | 'add' | 'change'>;
-  profiles: Pick<ProfileService, 'list' | 'add'>;
-  apps: Pick<ArrAppService, 'records' | 'add' | 'change'>;
-  prowlarr: Pick<ProwlarrSync, 'sync'>;
+  clients: Pick<DownloadClientService, "records" | "add" | "change">;
+  indexers: Pick<IndexerService, "list" | "add" | "change">;
+  profiles: Pick<ProfileService, "list" | "add">;
+  apps: Pick<ArrAppService, "records" | "add" | "change">;
+  prowlarr: Pick<ProwlarrSync, "sync">;
 };
 
 /**
@@ -77,7 +77,7 @@ const createArrImportService = ({
 
   const connected = async (
     source: SourceRead,
-    kind: ArrAppRecord['kind'],
+    kind: ArrAppRecord["kind"],
     paths: { remotePath: string; localPath: string },
   ): Promise<{ record: ArrAppRecord; isNew: boolean } | null> => {
     const kept = (await apps.records()).find(
@@ -109,17 +109,17 @@ const createArrImportService = ({
 
     apply: async (order: ArrImportOrder): Promise<ArrImportApplied> => {
       const done = await work(order);
-      const problems: Said[] = done.read.sources.flatMap((source) =>
+      const problems: Message[] = done.read.sources.flatMap((source) =>
         source.problem === null
           ? []
           : [
-              saying('requests.arrImport.nameCouldNotBeReadProblem', {
+              toMessage("requests.arrImport.nameCouldNotBeReadProblem", {
                 name: source.name,
                 problem: source.problem,
               }),
             ],
       );
-      const applied: Omit<ArrImportApplied, 'libraries' | 'wanted' | 'problems'> = {
+      const applied: Omit<ArrImportApplied, "libraries" | "wanted" | "problems"> = {
         clients: { added: 0, kept: 0 },
         indexers: { added: 0, kept: 0 },
         profiles: { added: 0, kept: 0 },
@@ -138,16 +138,16 @@ const createArrImportService = ({
           continue;
         }
 
-        const password = draft.password ?? '';
-        const apiKey = draft.apiKey ?? '';
+        const password = draft.password ?? "";
+        const apiKey = draft.apiKey ?? "";
 
         if (
-          (password !== '' && password !== existing.password) ||
-          (apiKey !== '' && apiKey !== existing.apiKey)
+          (password !== "" && password !== existing.password) ||
+          (apiKey !== "" && apiKey !== existing.apiKey)
         ) {
           await clients.change(existing.id, {
-            ...(password === '' ? {} : { password }),
-            ...(apiKey === '' ? {} : { apiKey }),
+            ...(password === "" ? {} : { password }),
+            ...(apiKey === "" ? {} : { apiKey }),
           });
         }
 
@@ -162,9 +162,9 @@ const createArrImportService = ({
         if (existing === null) {
           const added = await indexers.add(draft);
 
-          if ('refused' in added) {
+          if ("refused" in added) {
             problems.push(
-              saying('requests.arrImport.nameCouldNotBeAddedProblem', {
+              toMessage("requests.arrImport.nameCouldNotBeAddedProblem", {
                 name: report.name,
                 problem: added.refused,
               }),
@@ -176,8 +176,8 @@ const createArrImportService = ({
           continue;
         }
 
-        if ((draft.apiKey ?? '') !== '') {
-          await indexers.change(existing.id, { apiKey: draft.apiKey ?? '' });
+        if ((draft.apiKey ?? "") !== "") {
+          await indexers.change(existing.id, { apiKey: draft.apiKey ?? "" });
         }
 
         applied.indexers.kept += 1;
@@ -187,13 +187,13 @@ const createArrImportService = ({
       let music = musicProfileOf(await profiles.list());
 
       for (const { draft, existing, report } of done.profiles) {
-        if (existing === null && draft.kind === 'music' && music !== null) {
+        if (existing === null && draft.kind === "music" && music !== null) {
           profileIds.set(report.key, music.id);
           applied.profiles.kept += 1;
         } else if (existing === null) {
           const added = await profiles.add(draft);
 
-          music = music ?? (added.kind === 'music' ? added : null);
+          music = music ?? (added.kind === "music" ? added : null);
           profileIds.set(report.key, added.id);
           applied.profiles.added += 1;
         } else {
@@ -211,9 +211,9 @@ const createArrImportService = ({
       };
 
       if (done.read.prowlarr !== null) {
-        const app = await connected(done.read.prowlarr.source, 'prowlarr', {
-          remotePath: '',
-          localPath: '',
+        const app = await connected(done.read.prowlarr.source, "prowlarr", {
+          remotePath: "",
+          localPath: "",
         });
 
         if (app !== null) {
@@ -226,7 +226,7 @@ const createArrImportService = ({
               throw error;
             }
 
-            problems.push(error.said);
+            problems.push(error.translatable);
           }
         }
       }
@@ -235,14 +235,14 @@ const createArrImportService = ({
       const handedTo = new Map<ArrSetup, ArrAppRecord | null>();
 
       for (const library of done.libraries) {
-        const choice = order.choices[library.report.libraryId] ?? 'handOff';
+        const choice = order.choices[library.report.libraryId] ?? "handOff";
         const libraryId = library.report.libraryId;
 
-        if (choice === 'leave') {
+        if (choice === "leave") {
           continue;
         }
 
-        if (choice === 'takeOver') {
+        if (choice === "takeOver") {
           libraries.push({
             libraryId,
             choice,
@@ -258,8 +258,8 @@ const createArrImportService = ({
         if (!handedTo.has(library.setup)) {
           const mapping = order.pathMappings.find((one) => isWithin(library.rootFolder, one.from));
           const app = await connected(library.setup.source, library.setup.kind, {
-            remotePath: mapping?.from ?? '',
-            localPath: mapping?.to ?? '',
+            remotePath: mapping?.from ?? "",
+            localPath: mapping?.to ?? "",
           });
 
           if (app !== null) {
@@ -271,9 +271,9 @@ const createArrImportService = ({
 
         const app = handedTo.get(library.setup) ?? null;
 
-        if (app === null || library.arrProfileId === null || library.rootFolder === '') {
+        if (app === null || library.arrProfileId === null || library.rootFolder === "") {
           problems.push(
-            saying('requests.arrImport.libraryCouldNotBeHandedToApp', {
+            toMessage("requests.arrImport.libraryCouldNotBeHandedToApp", {
               library: library.report.libraryName,
               app: library.setup.source.name,
             }),

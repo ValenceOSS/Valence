@@ -1,20 +1,20 @@
-import { FileSystemUploadType, uploadAsync } from 'expo-file-system/legacy';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
-import { say } from '@ValenceI18n/say';
+import { FileSystemUploadType, uploadAsync } from "expo-file-system/legacy";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
+import { t } from "@ValenceI18n/t";
 
 const KINDS: Record<string, string> = {
-  avif: 'image/avif',
-  gif: 'image/gif',
-  heic: 'image/heic',
-  jpeg: 'image/jpeg',
-  jpg: 'image/jpeg',
-  png: 'image/png',
-  webp: 'image/webp',
+  avif: "image/avif",
+  gif: "image/gif",
+  heic: "image/heic",
+  jpeg: "image/jpeg",
+  jpg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
 };
 
-const NOT_SENT = say('phone.platform.sendAPhoto.thatPhotoCouldNotBeSent');
+const NOT_SENT = t("phone.platform.sendAPhoto.thatPhotoCouldNotBeSent");
 
 /**
  * Sends a photo on this phone to the server straight from its file, rather than reading it into
@@ -37,13 +37,13 @@ const sendAPhoto = async (
   }
 
   const cookie = await theCookiesThisPhoneHolds(address);
-  const kind = KINDS[file.split('.').pop()?.toLowerCase() ?? ''] ?? 'image/jpeg';
+  const kind = KINDS[file.split(".").pop()?.toLowerCase() ?? ""] ?? "image/jpeg";
   const sent = await uploadAsync(`${address}${path}`, file, {
-    httpMethod: 'PUT',
+    httpMethod: "PUT",
     uploadType: FileSystemUploadType.BINARY_CONTENT,
     headers: {
       ...headers,
-      'content-type': kind,
+      "content-type": kind,
       origin: address,
       ...(cookie === null ? {} : { cookie }),
     },

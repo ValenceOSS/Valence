@@ -1,5 +1,5 @@
-import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
-import { spacedName } from '@ValenceCore/releases/spacedName';
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
+import { spacedName } from "@ValenceCore/releases/spacedName";
 
 const HEARING_IMPAIRED = /(?:^|[\s\-[(])(?:hi|sdh|cc)(?=$|[\s\-\])])/i;
 
@@ -14,7 +14,7 @@ const HEARING_IMPAIRED = /(?:^|[\s\-[(])(?:hi|sdh|cc)(?=$|[\s\-\])])/i;
 const namesHearingImpaired = (name: string): boolean => {
   const spaced = spacedName(name);
   const { title } = parseReleaseName(name);
-  const at = title === '' ? -1 : spaced.toLowerCase().indexOf(title.toLowerCase());
+  const at = title === "" ? -1 : spaced.toLowerCase().indexOf(title.toLowerCase());
 
   return HEARING_IMPAIRED.test(at === -1 ? spaced : spaced.slice(at + title.length));
 };

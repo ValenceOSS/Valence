@@ -1,11 +1,11 @@
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Button } from '@ValenceUI/Button';
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { describeLogLevel } from '@ValenceScreens/admin/describeLogLevel';
-import { LOG_LEVELS } from '@ValenceContracts/schemas/Log';
-import type { LevelTogglesProps } from './LevelToggles.types';
-import { say } from '@ValenceI18n/say';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { describeLogLevel } from "@ValenceScreens/admin/describeLogLevel";
+import { LOG_LEVELS } from "@ValenceContracts/schemas/Log";
+import type { LevelTogglesProps } from "./LevelToggles.types";
+import { t } from "@ValenceI18n/t";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 
 /**
  * Says how many events of each level there were over the stretch of time being looked at, and lets
@@ -37,7 +37,7 @@ const LevelToggles = ({ histogram, levels, isReading, onToggle }: LevelTogglesPr
       aria-busy={isReading}
       className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
     >
-      <p className="text-sm text-text-muted">
+      <p className="text-sm text-muted">
         <Sentence
           counted="screens.observabilityPage.logExplorer.levelToggles.countEvents"
           count={events}
@@ -52,7 +52,7 @@ const LevelToggles = ({ histogram, levels, isReading, onToggle }: LevelTogglesPr
       </p>
 
       <ul
-        aria-label={say('screens.logExplorer.levelToggles.levels')}
+        aria-label={t("screens.logExplorer.levelToggles.levels")}
         className="flex flex-wrap items-center justify-end gap-1"
       >
         {totals.map(({ level, count }) => {
@@ -62,8 +62,8 @@ const LevelToggles = ({ histogram, levels, isReading, onToggle }: LevelTogglesPr
           return (
             <li key={level}>
               <Button
-                variant={isOn ? 'secondary' : 'ghost'}
-                isActive={isOn}
+                variant={isOn ? "secondary" : "ghost"}
+                pressed={isOn}
                 size="xs"
                 disabled={isOn && levels.length === 1}
                 onClick={() => {
@@ -73,10 +73,10 @@ const LevelToggles = ({ histogram, levels, isReading, onToggle }: LevelTogglesPr
                 <span
                   aria-hidden
                   className="size-2 rounded-full"
-                  style={{ background: isOn ? look.colour : 'var(--surface-active)' }}
+                  style={{ background: isOn ? look.colour : "var(--color-muted)" }}
                 />
                 {look.label}
-                <span className="tabular-nums text-text-muted">
+                <span className="tabular-nums text-muted">
                   <FormattedNumber value={count} />
                 </span>
               </Button>
@@ -88,6 +88,6 @@ const LevelToggles = ({ histogram, levels, isReading, onToggle }: LevelTogglesPr
   );
 };
 
-LevelToggles.displayName = 'LevelToggles';
+LevelToggles.displayName = "LevelToggles";
 
 export { LevelToggles };

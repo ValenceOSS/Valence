@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { HouseholdSchema } from './Household';
-import { SetupStateSchema } from './SetupLink';
-import { ViewerProfileSchema } from './ViewerProfile';
+import { z } from "zod";
+import { HouseholdSchema } from "./Household";
+import { SetupStateSchema } from "./SetupLink";
+import { ViewerProfileSchema } from "./ViewerProfile";
 
 const AccountSetupSchema = z.object({
   state: SetupStateSchema,
@@ -24,7 +24,7 @@ const AccountSchema = z.object({
   roles: z.array(z.string()),
   canSignIn: z.boolean().default(true),
   lastSignedInAt: z.string().nullable().default(null),
-  setup: AccountSetupSchema.default({ state: 'none', expiresAt: null }),
+  setup: AccountSetupSchema.default({ state: "none", expiresAt: null }),
 });
 
 const DiscordIdSchema = z
@@ -35,11 +35,13 @@ const DiscordIdSchema = z
 const AccountListSchema = z.object({
   accounts: z.array(AccountSchema),
   canEmailSetupLinks: z.boolean().default(false),
+  outOfReach: z.array(z.string()).default([]),
 });
 
 type Account = z.infer<typeof AccountSchema>;
+type AccountList = z.infer<typeof AccountListSchema>;
 type AccountSetup = z.infer<typeof AccountSetupSchema>;
 
-export type { Account, AccountSetup };
+export type { Account, AccountList, AccountSetup };
 
 export { AccountListSchema, AccountSchema, AccountSetupSchema, DiscordIdSchema };

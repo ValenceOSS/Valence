@@ -1,6 +1,6 @@
-import { basename } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { dialectOfUrl } from './dialectOfUrl';
+import { basename } from "node:path";
+import { fileURLToPath } from "node:url";
+import { dialectOfUrl } from "./dialectOfUrl";
 
 /**
  * Works out which build a launcher starts: the entry point it was itself built as, such as
@@ -12,6 +12,6 @@ import { dialectOfUrl } from './dialectOfUrl';
  * @returns The build to import, beside the launcher.
  */
 const launchPath = (launcher: string, databaseUrl: string): string =>
-  `./${basename(fileURLToPath(launcher), '.js')}.${dialectOfUrl(databaseUrl)}.js`;
+  `./${basename(fileURLToPath(launcher), ".js")}.${dialectOfUrl(databaseUrl)}.js`;
 
 export { launchPath };

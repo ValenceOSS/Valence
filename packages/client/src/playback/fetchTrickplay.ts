@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const TrickplaySchema = z.object({
   id: z.string(),
@@ -40,13 +40,13 @@ const readTimestamp = (value: string): number | null => {
     return null;
   }
 
-  const [, hours = '0', minutes = '0', seconds = '0', milliseconds = '0'] = match;
+  const [, hours = "0", minutes = "0", seconds = "0", milliseconds = "0"] = match;
 
   return (
     Number(hours) * 3600 +
     Number(minutes) * 60 +
     Number(seconds) +
-    Number(milliseconds.padEnd(3, '0')) / 1000
+    Number(milliseconds.padEnd(3, "0")) / 1000
   );
 };
 
@@ -60,13 +60,13 @@ const readTimestamp = (value: string): number | null => {
 const readRectangle = (
   payload: string,
 ): { name: string; x: number; y: number; width: number; height: number } | null => {
-  const [name = '', fragment] = payload.trim().split('#xywh=');
+  const [name = "", fragment] = payload.trim().split("#xywh=");
 
   if (fragment === undefined) {
     return null;
   }
 
-  const parts = fragment.split(',').map(Number);
+  const parts = fragment.split(",").map(Number);
 
   if (parts.length !== 4 || parts.some((part) => !Number.isFinite(part))) {
     return null;
@@ -89,13 +89,13 @@ const ABSOLUTE = /^([a-z][a-z0-9+.-]*:)?\/\//iu;
  * @returns Where the sheet is served.
  */
 const sheetAddress = (name: string, indexUrl: string): string => {
-  if (ABSOLUTE.test(name) || name.startsWith('/')) {
+  if (ABSOLUTE.test(name) || name.startsWith("/")) {
     return name;
   }
 
-  const [path = ''] = indexUrl.split(/[?#]/u);
+  const [path = ""] = indexUrl.split(/[?#]/u);
 
-  return `${path.slice(0, path.lastIndexOf('/') + 1)}${name}`;
+  return `${path.slice(0, path.lastIndexOf("/") + 1)}${name}`;
 };
 
 /**
@@ -111,14 +111,14 @@ const parseTrickplayIndex = (vtt: string, indexUrl: string): Thumbnail[] => {
   const lines = vtt.split(/\r?\n/);
 
   for (const [index, line] of lines.entries()) {
-    if (!line.includes('-->')) {
+    if (!line.includes("-->")) {
       continue;
     }
 
-    const [from = '', to = ''] = line.split('-->');
+    const [from = "", to = ""] = line.split("-->");
     const startSeconds = readTimestamp(from);
     const endSeconds = readTimestamp(to);
-    const rectangle = readRectangle(lines[index + 1] ?? '');
+    const rectangle = readRectangle(lines[index + 1] ?? "");
 
     if (startSeconds === null || endSeconds === null || rectangle === null) {
       continue;
@@ -168,7 +168,7 @@ const thumbnailAt = (thumbnails: Thumbnail[], seconds: number): Thumbnail | null
 const fetchTrickplay = async (mediaId: string): Promise<Trickplay | null> => {
   try {
     const response = await fetch(`/api/playback/${mediaId}/trickplay`, {
-      method: 'POST',
+      method: "POST",
     });
 
     if (!response.ok) {

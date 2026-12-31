@@ -1,4 +1,4 @@
-import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
+import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
 
 type MyPlaylists = {
   mine: PlaylistSummary[];

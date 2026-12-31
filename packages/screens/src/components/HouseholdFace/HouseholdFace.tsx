@@ -1,6 +1,6 @@
-import { accountAvatarUrl, householdAvatarUrl } from '@ValenceContracts/schemas/Household';
-import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
-import type { HouseholdFaceProps } from './HouseholdFace.types';
+import { accountAvatarUrl, householdAvatarUrl } from "@ValenceContracts/schemas/Household";
+import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
+import type { HouseholdFaceProps } from "./HouseholdFace.types";
 
 /**
  * Draws what a household looks like — its picture, its drawn avatar, or its initial.
@@ -14,7 +14,7 @@ const HouseholdFace = ({
   household,
   accountId,
   pending = null,
-  shape = 'circle',
+  shape = "circle",
   isLifted = false,
   className,
 }: HouseholdFaceProps) => (
@@ -34,6 +34,6 @@ const HouseholdFace = ({
   />
 );
 
-HouseholdFace.displayName = 'HouseholdFace';
+HouseholdFace.displayName = "HouseholdFace";
 
 export { HouseholdFace };

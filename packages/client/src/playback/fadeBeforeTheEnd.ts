@@ -1,4 +1,4 @@
-import { hasReachedTheEnd } from '@ValenceClient/playback/hasReachedTheEnd';
+import { hasReachedTheEnd } from "@ValenceClient/playback/hasReachedTheEnd";
 
 const FADE_SECONDS = 1.5;
 

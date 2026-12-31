@@ -1,5 +1,5 @@
 type Drawing = {
-  getExtension: (name: 'WEBGL_lose_context') => { loseContext: () => void } | null;
+  getExtension: (name: "WEBGL_lose_context") => { loseContext: () => void } | null;
 } | null;
 
 /**
@@ -11,9 +11,9 @@ type Drawing = {
  * @returns Whether shaders can be drawn.
  */
 const canDrawShaders = (
-  ask: () => Drawing = () => document.createElement('canvas').getContext('webgl2'),
+  ask: () => Drawing = () => document.createElement("canvas").getContext("webgl2"),
 ): boolean => {
-  if (typeof document === 'undefined') {
+  if (typeof document === "undefined") {
     return false;
   }
 
@@ -23,7 +23,7 @@ const canDrawShaders = (
     return false;
   }
 
-  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
 
   return true;
 };

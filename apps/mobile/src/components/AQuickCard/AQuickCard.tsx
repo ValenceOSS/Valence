@@ -1,10 +1,11 @@
-import { StyleSheet, View } from 'react-native';
-import { AMusicArt } from '@ValenceMobile/components/AMusicArt/AMusicArt';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AQuickCardProps } from './AQuickCard.types';
+import { StyleSheet, View } from "react-native";
+import { AMusicArt } from "@ValenceMobile/components/AMusicArt/AMusicArt";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import type { AQuickCardProps } from "./AQuickCard.types";
 
 const HIGH = 56;
 
@@ -12,19 +13,19 @@ const ROUND = 12;
 
 const styles = StyleSheet.create({
   art: {
-    alignItems: 'center',
+    alignItems: "center",
     height: HIGH,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
     width: HIGH,
   },
   card: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: ROUND,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 10,
     height: HIGH,
-    overflow: 'hidden',
+    overflow: "hidden",
     paddingRight: 10,
   },
   said: { flex: 1 },
@@ -67,7 +68,9 @@ const AQuickCard = ({
             styles.art,
             {
               backgroundColor: colours.surfaceRaised,
-              ...(isRound ? { borderRadius: HIGH / 2, transform: [{ scale: 0.86 }] } : {}),
+              ...(isRound
+                ? { borderRadius: (HIGH / 2) * DRAWN_LARGER, transform: [{ scale: 0.86 }] }
+                : {}),
             },
           ]}
         >
@@ -88,6 +91,6 @@ const AQuickCard = ({
   );
 };
 
-AQuickCard.displayName = 'AQuickCard';
+AQuickCard.displayName = "AQuickCard";
 
 export { AQuickCard };

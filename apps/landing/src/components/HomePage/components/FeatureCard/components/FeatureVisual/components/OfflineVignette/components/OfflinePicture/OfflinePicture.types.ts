@@ -1,4 +1,4 @@
-import type { DownloadQuality } from '@ValenceContracts/schemas/Download';
+import type { DownloadQuality } from "@ValenceContracts/schemas/Download";
 
 type OfflinePictureProps = {
   chosen?: DownloadQuality;

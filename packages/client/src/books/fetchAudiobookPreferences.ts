@@ -1,10 +1,10 @@
-import { AudiobookPreferencesSchema } from '@ValenceContracts/schemas/AudiobookPreferences';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
+import { AudiobookPreferencesSchema } from "@ValenceContracts/schemas/AudiobookPreferences";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
 import type {
   AudiobookFollow,
   AudiobookHidden,
   AudiobookPreferences,
-} from '@ValenceContracts/schemas/AudiobookPreferences';
+} from "@ValenceContracts/schemas/AudiobookPreferences";
 
 /**
  * The series and authors this profile follows, and what it does not want suggested.
@@ -12,7 +12,7 @@ import type {
  * @returns The preferences.
  */
 const fetchAudiobookPreferences = (): Promise<AudiobookPreferences> =>
-  readFromServer('/api/books/discover/preferences', AudiobookPreferencesSchema);
+  readFromServer("/api/books/discover/preferences", AudiobookPreferencesSchema);
 
 /**
  * Sends one change to what this profile follows or has hidden.
@@ -22,13 +22,13 @@ const fetchAudiobookPreferences = (): Promise<AudiobookPreferences> =>
  * @param body - What, where anything.
  * @returns Whether it was saved.
  */
-const change = async (path: string, method: 'PUT' | 'DELETE', body?: object): Promise<boolean> => {
+const change = async (path: string, method: "PUT" | "DELETE", body?: object): Promise<boolean> => {
   const response = await fetch(path, {
     method,
-    credentials: 'same-origin',
+    credentials: "same-origin",
     ...(body === undefined
       ? {}
-      : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+      : { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -43,10 +43,10 @@ const change = async (path: string, method: 'PUT' | 'DELETE', body?: object): Pr
  */
 const followAudiobooks = (follow: AudiobookFollow, isFollowed: boolean): Promise<boolean> =>
   isFollowed
-    ? change('/api/books/discover/follows', 'PUT', follow)
+    ? change("/api/books/discover/follows", "PUT", follow)
     : change(
         `/api/books/discover/follows/${follow.kind}/${encodeURIComponent(follow.key)}`,
-        'DELETE',
+        "DELETE",
       );
 
 /**
@@ -59,10 +59,10 @@ const followAudiobooks = (follow: AudiobookFollow, isFollowed: boolean): Promise
  */
 const hideAudiobooks = (hidden: AudiobookHidden, isHidden: boolean): Promise<boolean> =>
   isHidden
-    ? change('/api/books/discover/hidden', 'PUT', hidden)
+    ? change("/api/books/discover/hidden", "PUT", hidden)
     : change(
         `/api/books/discover/hidden/${hidden.kind}/${encodeURIComponent(hidden.key)}`,
-        'DELETE',
+        "DELETE",
       );
 
 export { fetchAudiobookPreferences, followAudiobooks, hideAudiobooks };

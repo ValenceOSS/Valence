@@ -1,8 +1,8 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { theServerReach } from './theServerReach';
-import type { ServerReach } from './theServerReach';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { theServerReach } from "./theServerReach";
+import type { ServerReach } from "./theServerReach";
 
-const WHERE = 'https://valence.test';
+const WHERE = "https://valence.test";
 
 let reach: ServerReach | null = null;
 
@@ -14,15 +14,15 @@ const answering = (answers: (() => Promise<Response>)[]): typeof globalThis.fetc
 
     asked += 1;
 
-    return answer === undefined ? Promise.reject(new Error('nothing')) : answer();
+    return answer === undefined ? Promise.reject(new Error("nothing")) : answer();
   };
 
   return fetching;
 };
 
-const refused = (): Promise<Response> => Promise.reject(new Error('unreachable'));
+const refused = (): Promise<Response> => Promise.reject(new Error("unreachable"));
 
-const answered = (): Promise<Response> => Promise.resolve(new Response('ok'));
+const answered = (): Promise<Response> => Promise.resolve(new Response("ok"));
 
 const soon = async (howLong = 40): Promise<void> => {
   await new Promise((carryOn) => setTimeout(carryOn, howLong));
@@ -33,14 +33,14 @@ afterEach(() => {
   reach = null;
 });
 
-describe('theServerReach', () => {
-  it('assumes the server is there until something says otherwise', () => {
+describe("theServerReach", () => {
+  it("assumes the server is there until something says otherwise", () => {
     reach = theServerReach({ where: () => WHERE, fetching: answering([refused]), every: 10 });
 
     expect(reach.isReachable()).toBe(true);
   });
 
-  it('says so when a request could not reach it', () => {
+  it("says so when a request could not reach it", () => {
     reach = theServerReach({ where: () => WHERE, fetching: answering([refused]), every: 10_000 });
 
     reach.noteMissed();
@@ -48,7 +48,7 @@ describe('theServerReach', () => {
     expect(reach.isReachable()).toBe(false);
   });
 
-  it('tells whoever is listening, once, rather than on every failed request', () => {
+  it("tells whoever is listening, once, rather than on every failed request", () => {
     reach = theServerReach({ where: () => WHERE, fetching: answering([refused]), every: 10_000 });
 
     const told: boolean[] = [];
@@ -62,7 +62,7 @@ describe('theServerReach', () => {
     expect(told).toEqual([false]);
   });
 
-  it('keeps asking while it is out of reach, because nothing else will', async () => {
+  it("keeps asking while it is out of reach, because nothing else will", async () => {
     let asked = 0;
 
     const counting: typeof globalThis.fetch = () => {
@@ -83,7 +83,7 @@ describe('theServerReach', () => {
     );
   });
 
-  it('comes back on its own when the server answers again', async () => {
+  it("comes back on its own when the server answers again", async () => {
     reach = theServerReach({
       where: () => WHERE,
       fetching: answering([refused, answered]),
@@ -106,7 +106,7 @@ describe('theServerReach', () => {
     expect(reach.isReachable()).toBe(true);
   });
 
-  it('stops asking once it is back', async () => {
+  it("stops asking once it is back", async () => {
     let asked = 0;
 
     const counting: typeof globalThis.fetch = () => {
@@ -133,7 +133,7 @@ describe('theServerReach', () => {
     expect(asked).toBe(byThen);
   });
 
-  it('does not go looking for a server that was never chosen', async () => {
+  it("does not go looking for a server that was never chosen", async () => {
     let asked = 0;
 
     const counting: typeof globalThis.fetch = () => {
@@ -142,7 +142,7 @@ describe('theServerReach', () => {
       return answered();
     };
 
-    reach = theServerReach({ where: () => '', fetching: counting, every: 5 });
+    reach = theServerReach({ where: () => "", fetching: counting, every: 5 });
 
     reach.noteMissed();
     await soon(30);
@@ -151,7 +151,7 @@ describe('theServerReach', () => {
     expect(reach.isReachable()).toBe(false);
   });
 
-  it('treats a server that answered badly as a server that answered', () => {
+  it("treats a server that answered badly as a server that answered", () => {
     reach = theServerReach({ where: () => WHERE, fetching: answering([answered]), every: 10_000 });
 
     reach.noteMissed();
@@ -160,11 +160,11 @@ describe('theServerReach', () => {
     expect(reach.isReachable()).toBe(true);
   });
 
-  it('counts a server that takes a connection and says nothing as gone', async () => {
+  it("counts a server that takes a connection and says nothing as gone", async () => {
     const silent: typeof globalThis.fetch = (_where, how) =>
       new Promise((_answer, fail) => {
-        how?.signal?.addEventListener('abort', () => {
-          fail(new Error('gave up'));
+        how?.signal?.addEventListener("abort", () => {
+          fail(new Error("gave up"));
         });
       });
 
@@ -180,7 +180,7 @@ describe('theServerReach', () => {
     );
   });
 
-  it('leaves a server that answers the check alone, however slow the request that asked', async () => {
+  it("leaves a server that answers the check alone, however slow the request that asked", async () => {
     reach = theServerReach({
       where: () => WHERE,
       fetching: answering([answered]),
@@ -194,7 +194,7 @@ describe('theServerReach', () => {
     expect(reach.isReachable()).toBe(true);
   });
 
-  it('keeps asking past a check that never came back', async () => {
+  it("keeps asking past a check that never came back", async () => {
     let asked = 0;
 
     const silentThenBack: typeof globalThis.fetch = (_where, how) => {
@@ -202,8 +202,8 @@ describe('theServerReach', () => {
 
       return asked === 1
         ? new Promise((_answer, fail) => {
-            how?.signal?.addEventListener('abort', () => {
-              fail(new Error('gave up'));
+            how?.signal?.addEventListener("abort", () => {
+              fail(new Error("gave up"));
             });
           })
         : answered();
@@ -226,11 +226,11 @@ describe('theServerReach', () => {
     );
   });
 
-  it('sets aside a check overtaken by a request that was answered while it was out', async () => {
+  it("sets aside a check overtaken by a request that was answered while it was out", async () => {
     const silent: typeof globalThis.fetch = (_where, how) =>
       new Promise((_answer, fail) => {
-        how?.signal?.addEventListener('abort', () => {
-          fail(new Error('gave up'));
+        how?.signal?.addEventListener("abort", () => {
+          fail(new Error("gave up"));
         });
       });
 
@@ -243,20 +243,20 @@ describe('theServerReach', () => {
     expect(reach.isReachable()).toBe(true);
   });
 
-  it('sets aside a check of a server that is no longer the one chosen', async () => {
+  it("sets aside a check of a server that is no longer the one chosen", async () => {
     let where = WHERE;
 
     const silent: typeof globalThis.fetch = (_where, how) =>
       new Promise((_answer, fail) => {
-        how?.signal?.addEventListener('abort', () => {
-          fail(new Error('gave up'));
+        how?.signal?.addEventListener("abort", () => {
+          fail(new Error("gave up"));
         });
       });
 
     reach = theServerReach({ where: () => where, fetching: silent, every: 10_000, within: 20 });
 
     reach.checkNow();
-    where = 'https://another.test';
+    where = "https://another.test";
     await soon(60);
 
     expect(reach.isReachable()).toBe(true);

@@ -1,0 +1,13 @@
+@keyframes v-skeleton-shine {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@keyframes v-skeleton-breathe {
+  50% {
+    opacity: 0.6;
+  }
+}

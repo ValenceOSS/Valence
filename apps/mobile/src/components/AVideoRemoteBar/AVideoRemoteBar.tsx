@@ -1,32 +1,32 @@
-import { useEffect, useState } from 'react';
-import { Animated, LayoutAnimation, PanResponder, Platform, StyleSheet, View } from 'react-native';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import * as Haptics from 'expo-haptics';
-import { Tv } from '@keyline-icons/react-native';
-import { Pause as PauseFilled, Play as PlayFilled } from '@keyline-icons/react-native/fill';
-import { useWhatIsHeard } from '@ValenceClient/books/useWhatIsHeard';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { dismissDevice } from '@ValenceClient/video/controlledDevice';
-import { useVideoRemote } from '@ValenceClient/video/useVideoRemote';
-import { thePhonesAudiobookPlayer } from '@ValenceMobile/books/thePhonesAudiobookPlayer';
-import { AGlass } from '@ValenceMobile/components/AGlass/AGlass';
-import { AMiniProgress } from '@ValenceMobile/components/AMiniProgress/AMiniProgress';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
-import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import { tintOf } from '@ValenceMobile/theme/tintOf';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import type { ControlledDevice } from '@ValenceClient/video/controlledDevice';
-import type { VideoNowWatching } from '@ValenceContracts/schemas/VideoRemote';
-import type { AVideoRemoteBarProps } from './AVideoRemoteBar.types';
-import { say } from '@ValenceI18n/say';
+import { useEffect, useState } from "react";
+import { useThePhonesMusicPlayer } from "@ValenceMobile/hooks/useThePhonesMusicPlayer";
+import { useThePhonesAudiobookPlayer } from "@ValenceMobile/hooks/useThePhonesAudiobookPlayer";
+import { Animated, LayoutAnimation, PanResponder, Platform, StyleSheet, View } from "react-native";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import * as Haptics from "expo-haptics";
+import { Tv } from "@keyline-icons/react-native";
+import { Pause as PauseFilled, Play as PlayFilled } from "@keyline-icons/react-native/fill";
+import { useWhatIsHeard } from "@ValenceClient/books/useWhatIsHeard";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { dismissDevice } from "@ValenceClient/video/controlledDevice";
+import { useVideoRemote } from "@ValenceClient/video/useVideoRemote";
+import { AGlass } from "@ValenceMobile/components/AGlass/AGlass";
+import { AMiniProgress } from "@ValenceMobile/components/AMiniProgress/AMiniProgress";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import { tintOf } from "@ValenceMobile/theme/tintOf";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import type { ControlledDevice } from "@ValenceClient/video/controlledDevice";
+import type { VideoNowWatching } from "@ValenceContracts/schemas/VideoRemote";
+import type { AVideoRemoteBarProps } from "./AVideoRemoteBar.types";
+import { t } from "@ValenceI18n/t";
 
 const ARRIVES = {
   duration: 320,
@@ -51,26 +51,26 @@ const ART_HIGH = 42;
 
 const styles = StyleSheet.create({
   art: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 8,
     height: ART_HIGH,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
     width: ART_HIGH / 1.5,
   },
-  bar: { alignItems: 'center', flexDirection: 'row', gap: 12, height: 60, paddingHorizontal: 10 },
+  bar: { alignItems: "center", flexDirection: "row", gap: 12, height: 60, paddingHorizontal: 10 },
   button: { padding: 8 },
-  device: { alignItems: 'center', flexDirection: 'row', gap: 4 },
-  fills: { height: '100%', width: '100%' },
-  over: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  device: { alignItems: "center", flexDirection: "row", gap: 4 },
+  fills: { height: "100%", width: "100%" },
+  over: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
   opens: { flex: 1 },
-  pill: { alignSelf: 'center', paddingHorizontal: 14, paddingVertical: 7 },
-  pillSaid: { alignItems: 'center', flexDirection: 'row', gap: 6 },
+  pill: { alignSelf: "center", paddingHorizontal: 14, paddingVertical: 7 },
+  pillSaid: { alignItems: "center", flexDirection: "row", gap: 6 },
   said: { flex: 1, gap: 1 },
-  what: { alignItems: 'center', flexDirection: 'row', gap: 12 },
+  what: { alignItems: "center", flexDirection: "row", gap: 12 },
 });
 
-type Shape = 'bar' | 'pill';
+type Shape = "bar" | "pill";
 
 type Kept = { device: ControlledDevice; watching: VideoNowWatching | null };
 
@@ -81,26 +81,30 @@ type Kept = { device: ControlledDevice; watching: VideoNowWatching | null };
  * controls nothing.
  *
  * What the phone itself is playing comes first, so while music or a book has the bar beneath, this
- * shrinks to a pill naming the television, which still opens the remote. It eases in and out, and
+ * shrinks to a pill naming the television, which still opens the remote; beside the tabs it has a
+ * place of its own and stays whole. It eases in and out, and
  * changes between the two, rather than jumping. Swiping it down puts the remote away without
  * stopping the film, and the television is then left alone until it has properly stopped; a screen
  * reader offers the same as an action.
  *
  * @param onOpen - Told to open the whole remote.
+ * @param isBeside - Whether it sits beside the tabs rather than above them.
  */
-const AVideoRemoteBar = ({ onOpen }: AVideoRemoteBarProps) => {
+const AVideoRemoteBar = ({ onOpen, isBeside = false }: AVideoRemoteBarProps) => {
   const colours = useTheColours();
   const isStill = usePrefersStillness();
   const { device, watching, positionSeconds, send } = useVideoRemote();
-  const heard = useWhatIsHeard(thePhonesAudiobookPlayer(), thePhonesMusicPlayer());
-  const shape: Shape | null = device === null ? null : heard === null ? 'bar' : 'pill';
+  const bookPlayer = useThePhonesAudiobookPlayer();
+  const musicPlayer = useThePhonesMusicPlayer();
+  const heard = useWhatIsHeard(bookPlayer, musicPlayer);
+  const shape: Shape | null = device === null ? null : heard === null || isBeside ? "bar" : "pill";
   const [drawn, setDrawn] = useState<Shape | null>(shape);
   const [kept, setKept] = useState<Kept | null>(device === null ? null : { device, watching });
   const [slid] = useState(() => new Animated.Value(0));
-  const [latest] = useState(() => new Map<'now', { clientId: string | null; isStill: boolean }>());
+  const [latest] = useState(() => new Map<"now", { clientId: string | null; isStill: boolean }>());
 
   useEffect(() => {
-    latest.set('now', { clientId: device?.clientId ?? null, isStill });
+    latest.set("now", { clientId: device?.clientId ?? null, isStill });
   });
 
   useEffect(() => {
@@ -137,7 +141,7 @@ const AVideoRemoteBar = ({ onOpen }: AVideoRemoteBarProps) => {
         Animated.spring(slid, { ...SPRINGS.liquid, toValue: 0, useNativeDriver: true }).start();
       },
       onPanResponderRelease: (_, gesture) => {
-        const now = latest.get('now');
+        const now = latest.get("now");
         const clientId = now?.clientId ?? null;
 
         if (
@@ -179,7 +183,7 @@ const AVideoRemoteBar = ({ onOpen }: AVideoRemoteBarProps) => {
     showing === null || showing.watching === null
       ? null
       : onThisServer(
-          artworkUrl(showing.watching.mediaId, 'poster', { isOfTitle: true, size: 'small' }),
+          artworkUrl(showing.watching.mediaId, "poster", { isOfTitle: true, size: "small" }),
         );
   const tint = tintOf(usePictureLights(poster));
 
@@ -189,7 +193,7 @@ const AVideoRemoteBar = ({ onOpen }: AVideoRemoteBarProps) => {
 
   const isPlaying = showing.watching?.isPlaying ?? false;
   const dismissal = {
-    label: say('screens.videoRemoteBar.hideTheRemote'),
+    label: t("screens.videoRemoteBar.hideTheRemote"),
     onDismiss: () => {
       dismissDevice(showing.device.clientId);
     },
@@ -197,10 +201,10 @@ const AVideoRemoteBar = ({ onOpen }: AVideoRemoteBarProps) => {
   const opacity = slid.interpolate({
     inputRange: [0, SLIDES_OFF_BY],
     outputRange: [1, 0],
-    extrapolate: 'clamp',
+    extrapolate: "clamp",
   });
 
-  if (drawn === 'pill') {
+  if (drawn === "pill") {
     return (
       <Animated.View
         {...swipe.panHandlers}
@@ -209,7 +213,7 @@ const AVideoRemoteBar = ({ onOpen }: AVideoRemoteBarProps) => {
         <AGlass roundness={999} />
         <Button
           tone="bare"
-          label={say('screens.videoRemoteBar.openTheRemoteForLabel', {
+          label={t("screens.videoRemoteBar.openTheRemoteForLabel", {
             label: showing.device.label,
           })}
           dismissal={dismissal}
@@ -235,13 +239,13 @@ const AVideoRemoteBar = ({ onOpen }: AVideoRemoteBarProps) => {
         roundness={16}
         {...(tint === null
           ? {}
-          : { tint: Platform.OS === 'ios' ? withAlpha(tint, 0.55) : withAlpha(tint, 0.96) })}
+          : { tint: Platform.OS === "ios" ? withAlpha(tint, 0.55) : withAlpha(tint, 0.96) })}
       />
 
       <View style={styles.opens}>
         <Button
           tone="bare"
-          label={say('screens.videoRemoteBar.openTheRemoteForLabel', {
+          label={t("screens.videoRemoteBar.openTheRemoteForLabel", {
             label: showing.device.label,
           })}
           dismissal={dismissal}
@@ -257,7 +261,7 @@ const AVideoRemoteBar = ({ onOpen }: AVideoRemoteBarProps) => {
               )}
             </View>
             <View style={styles.said}>
-              <Words lines={1}>{showing.watching?.title ?? say('common.starting')}</Words>
+              <Words lines={1}>{showing.watching?.title ?? t("common.starting")}</Words>
               <View style={styles.device}>
                 <Icon of={Tv} size={14} colour={colours.accent} />
                 <Words size="small" tone="accent" lines={1}>
@@ -274,10 +278,10 @@ const AVideoRemoteBar = ({ onOpen }: AVideoRemoteBarProps) => {
       </View>
       <Button
         tone="bare"
-        label={isPlaying ? say('common.pause') : say('common.play')}
+        label={isPlaying ? t("common.pause") : t("common.play")}
         isDisabled={showing.watching === null}
         onPress={() => {
-          send({ kind: isPlaying ? 'pause' : 'resume' });
+          send({ kind: isPlaying ? "pause" : "resume" });
         }}
       >
         <View style={styles.button}>
@@ -288,6 +292,6 @@ const AVideoRemoteBar = ({ onOpen }: AVideoRemoteBarProps) => {
   );
 };
 
-AVideoRemoteBar.displayName = 'AVideoRemoteBar';
+AVideoRemoteBar.displayName = "AVideoRemoteBar";
 
 export { AVideoRemoteBar };

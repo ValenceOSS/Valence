@@ -1,8 +1,8 @@
-import { Fragment } from 'react';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { cn } from '@ValenceUI/cn';
-import { splitElapsed } from '@ValenceClient/admin/splitElapsed';
-import type { ElapsedTimeProps } from './ElapsedTime.types';
+import { Fragment } from "react";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { splitElapsed } from "@ValenceClient/admin/splitElapsed";
+import type { ElapsedTimeProps } from "./ElapsedTime.types";
 
 /**
  * How long something took, or has been going, drawn with each of its numbers rolling to its new
@@ -12,10 +12,10 @@ import type { ElapsedTimeProps } from './ElapsedTime.types';
  * @param className - Extra classes for the caller's own layout.
  */
 const ElapsedTime = ({ ms, className }: ElapsedTimeProps) => (
-  <span className={cn('whitespace-nowrap', className)}>
+  <span className={cn("whitespace-nowrap", className)}>
     {splitElapsed(ms).map((part, at) => (
       <Fragment key={part.unit}>
-        {at === 0 ? '' : ' '}
+        {at === 0 ? "" : " "}
         <FormattedNumber
           value={part.value}
           suffix={` ${part.unit}`}
@@ -26,6 +26,6 @@ const ElapsedTime = ({ ms, className }: ElapsedTimeProps) => (
   </span>
 );
 
-ElapsedTime.displayName = 'ElapsedTime';
+ElapsedTime.displayName = "ElapsedTime";
 
 export { ElapsedTime };

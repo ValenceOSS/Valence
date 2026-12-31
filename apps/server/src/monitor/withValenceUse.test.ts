@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { z } from 'zod';
-import { withValenceUse } from './withValenceUse';
+import { describe, expect, it } from "vitest";
+import { z } from "zod";
+import { withValenceUse } from "./withValenceUse";
 
 const ReadingSchema = z.object({
   resources: z.object({
@@ -13,8 +13,8 @@ const ReadingSchema = z.object({
 
 const NOTHING = { requests: null, apiCpuPercent: null, streamedBytesPerSecond: null };
 
-describe('withValenceUse', () => {
-  it('says what this process is holding and using, which the media service cannot see', () => {
+describe("withValenceUse", () => {
+  it("says what this process is holding and using, which the media service cannot see", () => {
     const reading = ReadingSchema.parse(
       withValenceUse(
         { resources: { serviceMemoryBytes: 16 } },
@@ -28,7 +28,7 @@ describe('withValenceUse', () => {
     expect(reading.resources.requestsCpuPercent).toBeNull();
   });
 
-  it('says what the requests service costs, browser and all, which lives in a container of its own', () => {
+  it("says what the requests service costs, browser and all, which lives in a container of its own", () => {
     const reading = ReadingSchema.parse(
       withValenceUse(
         { resources: { serviceMemoryBytes: 16 } },
@@ -44,7 +44,7 @@ describe('withValenceUse', () => {
     expect(reading.resources.requestsCpuPercent).toBe(80);
   });
 
-  it('says how fast viewers are being sent what they watch, and nothing before it is known', () => {
+  it("says how fast viewers are being sent what they watch, and nothing before it is known", () => {
     const StreamedSchema = z.object({
       resources: z.object({ streamedBytesPerSecond: z.number().nullable() }),
     });
@@ -63,17 +63,17 @@ describe('withValenceUse', () => {
     ).toBeNull();
   });
 
-  it('leaves everything else in the reading alone', () => {
+  it("leaves everything else in the reading alone", () => {
     expect(withValenceUse({ sessions: 2, resources: { cpuCount: 4 } }, NOTHING)).toMatchObject({
       sessions: 2,
       resources: { cpuCount: 4 },
     });
   });
 
-  it('hands back what it was given when the service said something else', () => {
+  it("hands back what it was given when the service said something else", () => {
     expect(withValenceUse({ reachable: false }, NOTHING)).toEqual({ reachable: false });
     expect(withValenceUse(null, NOTHING)).toBeNull();
     expect(withValenceUse([1, 2], NOTHING)).toEqual([1, 2]);
-    expect(withValenceUse({ resources: 'none' }, NOTHING)).toEqual({ resources: 'none' });
+    expect(withValenceUse({ resources: "none" }, NOTHING)).toEqual({ resources: "none" });
   });
 });

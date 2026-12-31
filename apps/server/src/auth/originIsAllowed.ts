@@ -10,13 +10,13 @@
  * @returns The origin to echo back, or nothing where it may not read the answer.
  */
 const originIsAllowed = (origin: string | undefined, trusted: readonly string[]): string | null => {
-  if (origin === undefined || origin === '') {
+  if (origin === undefined || origin === "") {
     return null;
   }
 
-  const allowed = trusted.map((one) => one.replace(/\/+$/, ''));
+  const allowed = trusted.map((one) => one.replace(/\/+$/, ""));
 
-  return allowed.includes(origin.replace(/\/+$/, '')) ? origin : null;
+  return allowed.includes(origin.replace(/\/+$/, "")) ? origin : null;
 };
 
 export { originIsAllowed };

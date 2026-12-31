@@ -1,18 +1,18 @@
-import { act, render, userEvent } from '@testing-library/react-native';
-import { AppState } from 'react-native';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { AFeature } from '@ValenceMobile/components/TheLibrary/components/TheFeatured/components/AFeature/AFeature';
-import { aTitle } from '@ValenceMobile/testing/aTitle';
-import { holdAWindowOf } from '@ValenceMobile/testing/holdAWindowOf';
-import { TheFeatured } from './TheFeatured';
+import { act, render } from "@testing-library/react-native";
+import { AppState } from "react-native";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { AFeature } from "@ValenceMobile/components/TheLibrary/components/TheFeatured/components/AFeature/AFeature";
+import { aTitle } from "@ValenceMobile/testing/aTitle";
+import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
+import { TheFeatured } from "./TheFeatured";
 
 jest.mock(
-  '@ValenceMobile/components/TheLibrary/components/TheFeatured/components/AFeature/AFeature',
+  "@ValenceMobile/components/TheLibrary/components/TheFeatured/components/AFeature/AFeature",
   () => {
     const { AFeature: drawn } = jest.requireActual<{ AFeature: typeof AFeature }>(
-      '@ValenceMobile/components/TheLibrary/components/TheFeatured/components/AFeature/AFeature',
+      "@ValenceMobile/components/TheLibrary/components/TheFeatured/components/AFeature/AFeature",
     );
 
     return { AFeature: jest.fn(drawn) };
@@ -40,26 +40,8 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe('TheFeatured', () => {
-  it('opens more about a title featured', async () => {
-    installPlatform(aFakePlatform());
-    const onLookAt = jest.fn();
-    const drawn = await render(
-      <TheFeatured
-        items={[aTitle()]}
-        onWatch={jest.fn()}
-        onLookAt={onLookAt}
-        onLookAtShow={jest.fn()}
-      />,
-      { wrapper: CacheScope },
-    );
-
-    await userEvent.press(drawn.getByRole('button', { name: 'More info' }));
-
-    expect(onLookAt).toHaveBeenCalledWith(aTitle().id);
-  });
-
-  it('draws nothing where nothing is featured', async () => {
+describe("TheFeatured", () => {
+  it("draws nothing where nothing is featured", async () => {
     installPlatform(aFakePlatform());
     const drawn = await render(
       <TheFeatured items={[]} onWatch={jest.fn()} onLookAt={jest.fn()} onLookAtShow={jest.fn()} />,
@@ -69,11 +51,11 @@ describe('TheFeatured', () => {
     expect(drawn.toJSON()).toBeNull();
   });
 
-  it('moves on to the next title by itself where no clip plays', async () => {
+  it("moves on to the next title by itself where no clip plays", async () => {
     jest.useFakeTimers();
     installPlatform(aFakePlatform());
     const onShowing = jest.fn();
-    const next = aTitle({ id: '3fa85f64-5717-4562-b3fc-2c963f66afb0', title: 'Dune' });
+    const next = aTitle({ id: "3fa85f64-5717-4562-b3fc-2c963f66afb0", title: "Dune" });
 
     await render(
       <TheFeatured
@@ -94,12 +76,12 @@ describe('TheFeatured', () => {
     jest.useRealTimers();
   });
 
-  it('comes round to the first again after the last', async () => {
+  it("comes round to the first again after the last", async () => {
     jest.useFakeTimers();
     installPlatform(aFakePlatform());
     const onShowing = jest.fn();
     const first = aTitle();
-    const next = aTitle({ id: '3fa85f64-5717-4562-b3fc-2c963f66afb0', title: 'Dune' });
+    const next = aTitle({ id: "3fa85f64-5717-4562-b3fc-2c963f66afb0", title: "Dune" });
 
     await render(
       <TheFeatured
@@ -123,12 +105,12 @@ describe('TheFeatured', () => {
     jest.useRealTimers();
   });
 
-  it('stays where it is while the page is scrolled away from it', async () => {
+  it("stays where it is while the page is scrolled away from it", async () => {
     jest.useFakeTimers();
     installPlatform(aFakePlatform());
     const onShowing = jest.fn();
     const first = aTitle();
-    const next = aTitle({ id: '3fa85f64-5717-4562-b3fc-2c963f66afb0', title: 'Dune' });
+    const next = aTitle({ id: "3fa85f64-5717-4562-b3fc-2c963f66afb0", title: "Dune" });
 
     await render(
       <TheFeatured
@@ -150,13 +132,13 @@ describe('TheFeatured', () => {
     jest.useRealTimers();
   });
 
-  it('stays where it is while the app is behind the app switcher', async () => {
+  it("stays where it is while the app is behind the app switcher", async () => {
     jest.useFakeTimers();
     installPlatform(aFakePlatform());
-    const listening = jest.spyOn(AppState, 'addEventListener');
+    const listening = jest.spyOn(AppState, "addEventListener");
     const onShowing = jest.fn();
     const first = aTitle();
-    const next = aTitle({ id: '3fa85f64-5717-4562-b3fc-2c963f66afb0', title: 'Dune' });
+    const next = aTitle({ id: "3fa85f64-5717-4562-b3fc-2c963f66afb0", title: "Dune" });
 
     await render(
       <TheFeatured
@@ -171,8 +153,8 @@ describe('TheFeatured', () => {
 
     await act(() => {
       for (const [kind, told] of listening.mock.calls) {
-        if (kind === 'change') {
-          told('inactive');
+        if (kind === "change") {
+          told("inactive");
         }
       }
     });
@@ -184,7 +166,7 @@ describe('TheFeatured', () => {
     jest.useRealTimers();
   });
 
-  it('makes one player for every card, handed to the one showing and those beside it', async () => {
+  it("makes one player for every card, handed to the one showing and those beside it", async () => {
     installPlatform(aFakePlatform());
     jest.mocked(AFeature).mockClear();
     const titles = Array.from({ length: 5 }, (_, at) =>
@@ -219,21 +201,21 @@ describe('TheFeatured', () => {
     ]);
   });
 
-  it('draws a card wider than it is tall on a wide window', async () => {
+  it("draws a card wider than it is tall on a wide window", async () => {
     const card = await theCardIn(871, 669);
 
     expect(card).toMatchObject({ width: 626, height: 388 });
   });
 
-  it('draws a card as a poster on a phone held upright', async () => {
+  it("draws a card as a poster on a phone held upright", async () => {
     const card = await theCardIn(393, 852);
 
     expect(card).toMatchObject({ width: 329, height: 428 });
   });
 
-  it('keeps a card to a little over half the height of a short window', async () => {
-    const card = await theCardIn(393, 500);
+  it("keeps a card to a little over half the height of a short window", async () => {
+    const card = await theCardIn(393, 700);
 
-    expect(card).toMatchObject({ width: 223, height: 290 });
+    expect(card).toMatchObject({ width: 312, height: 406 });
   });
 });

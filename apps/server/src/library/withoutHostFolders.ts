@@ -1,4 +1,4 @@
-import type { Library } from '@ValenceContracts/schemas/Library';
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 /**
  * A library as somebody who may not change libraries is shown it, without the folders it reads
@@ -11,7 +11,7 @@ import type { Library } from '@ValenceContracts/schemas/Library';
 const withoutHostFolders = (entry: Library): Library => {
   const { writesNfo: _writesNfo, ...kept } = entry;
 
-  return { ...kept, path: '/', requestPath: null, requestProfileId: null, filesAtOnce: null };
+  return { ...kept, path: "/", requestPath: null, requestProfileId: null, filesAtOnce: null };
 };
 
 export { withoutHostFolders };

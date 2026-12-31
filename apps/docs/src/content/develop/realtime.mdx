@@ -123,9 +123,9 @@ Reach narrows who among the subscribers gets the event. It never widens it. A co
 The registry exposes `publish(topic, payload, reach)`. Everything in `Main.ts` goes through it.
 
 ```ts
-realtime.publish('media', { added: result.added }, { kind: 'everyone' });
+realtime.publish("media", { added: result.added }, { kind: "everyone" });
 
-realtime.publish('profile', { changed: true }, { kind: 'accounts', accountIds: [userId] });
+realtime.publish("profile", { changed: true }, { kind: "accounts", accountIds: [userId] });
 ```
 
 Some feeds cost something to produce, so a producer can ask to be told when its first listener arrives and its last leaves with `realtime.onHeard(topic, listen)`. The downloads feed uses it: the server only asks the requests service to stream the queue while an administrator is subscribed.
@@ -149,12 +149,12 @@ To add a topic, add its name to `VIEWER_TOPICS` or `ADMIN_TOPICS` in `Realtime.t
 A component subscribes to a topic and gets back a function that stops listening.
 
 ```tsx
-import { useEffect } from 'react';
-import { getRealtimeClient } from '@ValenceClient/realtime/getRealtimeClient';
+import { useEffect } from "react";
+import { getRealtimeClient } from "@ValenceClient/realtime/getRealtimeClient";
 
 const useWhenMediaChanges = (onChange: () => void): void => {
   useEffect(() => {
-    const stop = getRealtimeClient().subscribe('media', onChange);
+    const stop = getRealtimeClient().subscribe("media", onChange);
 
     return stop;
   }, [onChange]);

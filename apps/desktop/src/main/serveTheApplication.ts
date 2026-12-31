@@ -1,18 +1,18 @@
-import { join } from 'node:path';
-import { readFile } from 'node:fs/promises';
-import { app, net, protocol } from 'electron';
-import { theServerAddress } from '@ValenceDesktop/main/theServerAddress';
-import { aHeldFile } from '@ValenceDesktop/main/aHeldFile';
-import { stitchTheRest } from '@ValenceDesktop/main/stitchTheRest';
-import { VIDEO_HOSTS } from '@ValenceDesktop/main/nameValenceToTheVideoHost';
-import type { ServerReach } from '@ValenceDesktop/main/theServerReach';
-import { CLIENT_KIND_HEADER } from '@ValenceContracts/constants/CLIENT_KIND_HEADER';
-import { DEVICE_HEADER } from '@ValenceContracts/constants/DEVICE_HEADER';
-import { say } from '@ValenceI18n/say';
+import { join } from "node:path";
+import { readFile } from "node:fs/promises";
+import { app, net, protocol } from "electron";
+import { theServerAddress } from "@ValenceDesktop/main/theServerAddress";
+import { aHeldFile } from "@ValenceDesktop/main/aHeldFile";
+import { stitchTheRest } from "@ValenceDesktop/main/stitchTheRest";
+import { VIDEO_HOSTS } from "@ValenceDesktop/main/nameValenceToTheVideoHost";
+import type { ServerReach } from "@ValenceDesktop/main/theServerReach";
+import { CLIENT_KIND_HEADER } from "@ValenceContracts/constants/CLIENT_KIND_HEADER";
+import { DEVICE_HEADER } from "@ValenceContracts/constants/DEVICE_HEADER";
+import { t } from "@ValenceI18n/t";
 
-const SCHEME = 'valence';
+const SCHEME = "valence";
 
-const HOST = 'app';
+const HOST = "app";
 
 const ORIGIN = `${SCHEME}://${HOST}`;
 
@@ -22,7 +22,7 @@ const SLOW_ANSWER_MS = 10_000;
 
 const OPEN_ENDED = /^bytes=(\d+)-$/;
 
-const CARRIED = ['accept', 'content-type', 'range', 'authorization', DEVICE_HEADER];
+const CARRIED = ["accept", "content-type", "range", "authorization", DEVICE_HEADER];
 
 /**
  * Writes the policy a page of this client is held to, allowing these sources of script beyond its own.
@@ -37,17 +37,17 @@ const CARRIED = ['accept', 'content-type', 'range', 'authorization', DEVICE_HEAD
 const policyAllowing = (scripts: readonly string[]): string =>
   [
     "default-src 'self'",
-    ["script-src 'self' 'wasm-unsafe-eval'", ...scripts].join(' '),
+    ["script-src 'self' 'wasm-unsafe-eval'", ...scripts].join(" "),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "media-src 'self' blob: https:",
     "font-src 'self' data:",
     "connect-src 'self' ws: wss: https:",
     "object-src 'none'",
-    ['frame-src', ...VIDEO_HOSTS.map((host) => `https://${host}`)].join(' '),
+    ["frame-src", ...VIDEO_HOSTS.map((host) => `https://${host}`)].join(" "),
     "base-uri 'self'",
     "form-action 'none'",
-  ].join('; ');
+  ].join("; ");
 
 const CAST_SENDER = `${SCHEME}://www.gstatic.com`;
 
@@ -56,16 +56,16 @@ const POLICY = policyAllowing([CAST_SENDER]);
 const DEVELOPMENT_POLICY = policyAllowing([CAST_SENDER, "'unsafe-inline'"]);
 
 const TYPES = new Map([
-  ['html', 'text/html'],
-  ['js', 'text/javascript'],
-  ['mjs', 'text/javascript'],
-  ['css', 'text/css'],
-  ['json', 'application/json'],
-  ['svg', 'image/svg+xml'],
-  ['png', 'image/png'],
-  ['jpg', 'image/jpeg'],
-  ['woff', 'font/woff'],
-  ['woff2', 'font/woff2'],
+  ["html", "text/html"],
+  ["js", "text/javascript"],
+  ["mjs", "text/javascript"],
+  ["css", "text/css"],
+  ["json", "application/json"],
+  ["svg", "image/svg+xml"],
+  ["png", "image/png"],
+  ["jpg", "image/jpeg"],
+  ["woff", "font/woff"],
+  ["woff2", "font/woff2"],
 ]);
 
 /**
@@ -167,9 +167,9 @@ const untilLetGo = (answer: Response, letGo: () => void): Response => {
   const reader = answer.body.getReader();
   const headers = new Headers(answer.headers);
 
-  if (headers.has('content-encoding')) {
-    headers.delete('content-encoding');
-    headers.delete('content-length');
+  if (headers.has("content-encoding")) {
+    headers.delete("content-encoding");
+    headers.delete("content-length");
   }
 
   const body = new ReadableStream<Uint8Array>({
@@ -216,13 +216,13 @@ const untilLetGo = (answer: Response, letGo: () => void): Response => {
  */
 const askingAs = (from: Headers, origin: string): Record<string, string> => {
   const carried = worthCarrying(from);
-  const range = aSliceOf(carried['range']);
+  const range = aSliceOf(carried["range"]);
 
   return {
     ...carried,
     ...(range === undefined ? {} : { range }),
     origin,
-    [CLIENT_KIND_HEADER]: 'desktop',
+    [CLIENT_KIND_HEADER]: "desktop",
   };
 };
 
@@ -247,7 +247,7 @@ const askingAs = (from: Headers, origin: string): Record<string, string> => {
 const said = (status: number, error: string): Response =>
   new Response(JSON.stringify({ error }), {
     status,
-    headers: { 'content-type': 'application/json' },
+    headers: { "content-type": "application/json" },
   });
 
 /**
@@ -270,7 +270,7 @@ const said = (status: number, error: string): Response =>
  */
 const aPage = (page: Buffer): Response =>
   new Response(new Uint8Array(page), {
-    headers: { 'content-type': 'text/html', 'content-security-policy': POLICY },
+    headers: { "content-type": "text/html", "content-security-policy": POLICY },
   });
 
 /**
@@ -288,18 +288,18 @@ const aPage = (page: Buffer): Response =>
  * @returns The same answer, carrying the policy where it is a page.
  */
 const underThePolicy = (answer: Response): Response => {
-  if (!(answer.headers.get('content-type') ?? '').startsWith('text/html')) {
+  if (!(answer.headers.get("content-type") ?? "").startsWith("text/html")) {
     return answer;
   }
 
   const headers = new Headers(answer.headers);
 
-  if (headers.has('content-encoding')) {
-    headers.delete('content-encoding');
-    headers.delete('content-length');
+  if (headers.has("content-encoding")) {
+    headers.delete("content-encoding");
+    headers.delete("content-length");
   }
 
-  headers.set('content-security-policy', DEVELOPMENT_POLICY);
+  headers.set("content-security-policy", DEVELOPMENT_POLICY);
 
   return new Response(answer.body, {
     status: answer.status,
@@ -339,14 +339,14 @@ const underThePolicy = (answer: Response): Response => {
  * them first costs nothing and works.
  */
 const serveTheApplication = (reach: ServerReach, heldFolder: string): void => {
-  const roots = join(app.getAppPath(), 'dist');
+  const roots = join(app.getAppPath(), "dist");
 
   protocol.handle(SCHEME, async (request) => {
     const asked = new URL(request.url);
     const server = theServerAddress();
 
-    if (asked.pathname.startsWith('/held/')) {
-      return await aHeldFile(heldFolder, asked.pathname, request.headers.get('range'));
+    if (asked.pathname.startsWith("/held/")) {
+      return await aHeldFile(heldFolder, asked.pathname, request.headers.get("range"));
     }
 
     if (asked.host !== HOST) {
@@ -361,14 +361,14 @@ const serveTheApplication = (reach: ServerReach, heldFolder: string): void => {
       } catch {
         return said(
           502,
-          say('desktop.main.theApplication.hostCouldNotBeReached', { host: asked.host }),
+          t("desktop.main.theApplication.hostCouldNotBeReached", { host: asked.host }),
         );
       }
     }
 
-    if (asked.pathname.startsWith('/api/')) {
-      if (server === '') {
-        return said(503, say('common.noValenceHasBeenChosenYet'));
+    if (asked.pathname.startsWith("/api/")) {
+      if (server === "") {
+        return said(503, t("common.noValenceHasBeenChosenYet"));
       }
 
       const onward = new URL(asked.pathname + asked.search, server);
@@ -377,7 +377,7 @@ const serveTheApplication = (reach: ServerReach, heldFolder: string): void => {
 
       const upstream = new AbortController();
 
-      request.signal.addEventListener('abort', () => {
+      request.signal.addEventListener("abort", () => {
         upstream.abort();
       });
 
@@ -389,7 +389,7 @@ const serveTheApplication = (reach: ServerReach, heldFolder: string): void => {
           signal: upstream.signal,
           headers: askingAs(request.headers, onward.origin),
           ...(sent === null || sent.byteLength === 0 ? {} : { body: sent }),
-          credentials: 'include',
+          credentials: "include",
         });
 
         clearTimeout(slow);
@@ -398,7 +398,7 @@ const serveTheApplication = (reach: ServerReach, heldFolder: string): void => {
         const letGo = (): void => {
           upstream.abort();
         };
-        const stitched = OPEN_ENDED.test(request.headers.get('range') ?? '')
+        const stitched = OPEN_ENDED.test(request.headers.get("range") ?? "")
           ? stitchTheRest(
               answer,
               (start) =>
@@ -408,7 +408,7 @@ const serveTheApplication = (reach: ServerReach, heldFolder: string): void => {
                     ...askingAs(request.headers, onward.origin),
                     range: `bytes=${start.toString()}-${(start + SLICE_BYTES - 1).toString()}`,
                   },
-                  credentials: 'include',
+                  credentials: "include",
                 }),
               letGo,
             )
@@ -419,18 +419,18 @@ const serveTheApplication = (reach: ServerReach, heldFolder: string): void => {
         clearTimeout(slow);
 
         if (upstream.signal.aborted) {
-          return said(499, say('desktop.main.theApplication.thePageStoppedWaiting'));
+          return said(499, t("desktop.main.theApplication.thePageStoppedWaiting"));
         }
 
         reach.noteMissed();
 
-        return said(503, say('desktop.main.theApplication.valenceCouldNotBeReachedAt', { server }));
+        return said(503, t("desktop.main.theApplication.valenceCouldNotBeReachedAt", { server }));
       }
     }
 
-    const served = process.env['ELECTRON_RENDERER_URL'];
+    const served = process.env["ELECTRON_RENDERER_URL"];
 
-    if (served !== undefined && served !== '') {
+    if (served !== undefined && served !== "") {
       const onward = new URL(asked.pathname + asked.search, served).toString();
 
       try {
@@ -442,27 +442,24 @@ const serveTheApplication = (reach: ServerReach, heldFolder: string): void => {
           }),
         );
       } catch {
-        return said(
-          502,
-          say('desktop.main.theApplication.thisClientsOwnPagesCouldNot', { served }),
-        );
+        return said(502, t("desktop.main.theApplication.thisClientsOwnPagesCouldNot", { served }));
       }
     }
 
-    const name = asked.pathname === '/' ? 'index.html' : asked.pathname.slice(1);
+    const name = asked.pathname === "/" ? "index.html" : asked.pathname.slice(1);
     const held = await readFile(join(roots, name)).catch(() => null);
 
     if (held === null) {
-      const page = await readFile(join(roots, 'index.html'));
+      const page = await readFile(join(roots, "index.html"));
 
       return aPage(page);
     }
 
-    const kind = TYPES.get(name.slice(name.lastIndexOf('.') + 1)) ?? 'application/octet-stream';
+    const kind = TYPES.get(name.slice(name.lastIndexOf(".") + 1)) ?? "application/octet-stream";
 
-    return kind === 'text/html'
+    return kind === "text/html"
       ? aPage(held)
-      : new Response(held, { headers: { 'content-type': kind } });
+      : new Response(held, { headers: { "content-type": kind } });
   });
 };
 

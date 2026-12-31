@@ -1,21 +1,21 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { SIDE_PANEL } from '@ValenceMobile/components/ASidePanel/SIDE_PANEL';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import type { APanelButtonProps } from './APanelButton.types';
+import { StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { SIDE_PANEL } from "@ValenceMobile/components/ASidePanel/SIDE_PANEL";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import type { APanelButtonProps } from "./APanelButton.types";
 
 const styles = StyleSheet.create({
   disabled: { opacity: 0.4 },
   pill: {
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    alignItems: "center",
+    alignSelf: "flex-start",
+    backgroundColor: "rgba(255, 255, 255, 0.12)",
     borderRadius: 999,
     paddingHorizontal: 14,
     paddingVertical: 8,
   },
   strong: { backgroundColor: SIDE_PANEL.colours.text },
-  strongWord: { color: '#000000' },
+  strongWord: { color: "#000000" },
   word: { color: SIDE_PANEL.colours.text, fontFamily: FONTS.sans.semibold, fontSize: 14 },
 });
 
@@ -43,6 +43,6 @@ const APanelButton = ({
   </Button>
 );
 
-APanelButton.displayName = 'APanelButton';
+APanelButton.displayName = "APanelButton";
 
 export { APanelButton };

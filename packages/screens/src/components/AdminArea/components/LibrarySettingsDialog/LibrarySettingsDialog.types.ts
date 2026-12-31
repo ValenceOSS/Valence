@@ -1,6 +1,6 @@
-import type { ArrApp } from '@ValenceContracts/schemas/ArrApp';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
+import type { ArrApp } from "@ValenceContracts/schemas/ArrApp";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 
 type LibrarySettingsDialogProps = {
   profiles?: readonly QualityProfile[];

@@ -1,40 +1,38 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import Reanimated, { FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
-import { describeTheBuild } from '@ValenceClient/about/describeTheBuild';
-import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
-import { ALoginMark } from '@ValenceMobile/components/ALoginMark/ALoginMark';
-import { useIsTheFirstMark } from '@ValenceMobile/components/ACarriedMark/useIsTheFirstMark';
-import { AMoodBackground } from '@ValenceMobile/components/AMoodBackground/AMoodBackground';
-import { ARising } from '@ValenceMobile/components/ARising/ARising';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { AServerChoice } from '@ValenceMobile/components/WhereIsYourValence/components/AServerChoice/AServerChoice';
-import { recentServerAddresses } from '@ValenceClient/session/serverAddress';
-import { useServerBrands } from '@ValenceClient/session/useServerBrands';
-import { useServerBackdrops } from '@ValenceClient/session/useServerBackdrops';
-import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
-import { nameTheChosenServer } from '@ValenceClient/session/nameTheChosenServer';
-import { useNearbyValences } from '@ValenceMobile/hooks/useNearbyValences';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { theAddressesToTry } from '@ValenceMobile/platform/theAddressesToTry';
-import { whicheverAnswers } from '@ValenceMobile/platform/whicheverAnswers';
-import type { WhereIsYourValenceProps } from './WhereIsYourValence.types';
-import { say } from '@ValenceI18n/say';
+import { Plus } from "@keyline-icons/react-native";
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import Reanimated, { FadeInDown, FadeOut, LinearTransition } from "react-native-reanimated";
+import { describeTheBuild } from "@ValenceClient/about/describeTheBuild";
+import { theBuildInfo } from "@ValenceClient/about/theBuildInfo";
+import { ACarriedMark } from "@ValenceMobile/components/ACarriedMark/ACarriedMark";
+import { AWayInLights } from "@ValenceMobile/components/AWayInLights/AWayInLights";
+import { ARising } from "@ValenceMobile/components/ARising/ARising";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { AServerChoice } from "@ValenceMobile/components/WhereIsYourValence/components/AServerChoice/AServerChoice";
+import { recentServerAddresses } from "@ValenceClient/session/serverAddress";
+import { useServerBrands } from "@ValenceClient/session/useServerBrands";
+import { useServerBackdrops } from "@ValenceClient/session/useServerBackdrops";
+import { nameWithoutItsPort } from "@ValenceClient/session/nameWithoutItsPort";
+import { nameTheChosenServer } from "@ValenceClient/session/nameTheChosenServer";
+import { useNearbyValences } from "@ValenceMobile/hooks/useNearbyValences";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { theAddressesToTry } from "@ValenceClient/session/theAddressesToTry";
+import { whicheverAnswers } from "@ValenceMobile/platform/whicheverAnswers";
+import type { WhereIsYourValenceProps } from "./WhereIsYourValence.types";
+import { t } from "@ValenceI18n/t";
 
 const SETTLES = LinearTransition.springify();
 
-const NOT_THERE = say('phone.whereIsYourValence.nothingAnsweredAtThatAddress');
+const NOT_THERE = t("phone.whereIsYourValence.nothingAnsweredAtThatAddress");
 
 const MARK_HIGH = 40;
 
-const INTRODUCED_AFTER = 1100;
-
 const styles = StyleSheet.create({
-  asking: { alignSelf: 'stretch', gap: 14 },
-  said: { alignItems: 'center', gap: 8 },
-  whole: { alignItems: 'center', gap: 28 },
+  asking: { alignSelf: "stretch", gap: 14 },
+  said: { alignItems: "center", gap: 8 },
+  whole: { alignItems: "center", gap: 28 },
 });
 
 /**
@@ -60,14 +58,12 @@ const styles = StyleSheet.create({
  * @param refusal - Why the last address did not answer, where one did not.
  */
 const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProps) => {
-  const [typed, setTyped] = useState('');
+  const [typed, setTyped] = useState("");
   const [isTrying, setIsTrying] = useState(false);
   const [nothingThere, setNothingThere] = useState<string | null>(null);
   const [isTyping, setIsTyping] = useState(false);
   const build = describeTheBuild(theBuildInfo(), null);
   const nearby = useNearbyValences();
-  const isFirst = useIsTheFirstMark();
-  const after = isFirst ? INTRODUCED_AFTER : 0;
   const [recent] = useState(recentServerAddresses);
   const offered = new Set(nearby.map((one) => one.address));
   const usedBefore = recent.filter((address) => !offered.has(address));
@@ -107,7 +103,9 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
     <Screen
       scrolls
       centres
-      behind={<AMoodBackground />}
+      isNarrow
+      holdsStillWhileItFits
+      behind={<AWayInLights profile={null} />}
       {...(build === null
         ? {}
         : {
@@ -119,21 +117,21 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
           })}
     >
       <Reanimated.View style={styles.whole} layout={SETTLES}>
-        <ALoginMark high={MARK_HIGH} isIntroducing={isFirst} settlesAfter={INTRODUCED_AFTER} />
+        <ACarriedMark high={MARK_HIGH} />
 
-        <ARising after={after} turn={1}>
+        <ARising turn={1}>
           <View style={styles.said}>
             <Words size="title" isCentred>
-              {say('phone.whereIsYourValence.whereIsYourValence')}
+              {t("phone.whereIsYourValence.whereIsYourValence")}
             </Words>
           </View>
         </ARising>
 
         {nearby.length === 0 ? null : (
-          <ARising after={after} turn={2} stretches>
+          <ARising turn={2} stretches>
             <View style={styles.asking}>
               <Words size="small" tone="muted">
-                {say('common.foundOnYourNetwork')}
+                {t("common.foundOnYourNetwork")}
               </Words>
 
               {nearby.map((found) => (
@@ -151,10 +149,10 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
         )}
 
         {usedBefore.length === 0 ? null : (
-          <ARising after={after} turn={3} stretches>
+          <ARising turn={3} stretches>
             <View style={styles.asking}>
               <Words size="small" tone="muted">
-                {say('common.recentlyUsed')}
+                {t("common.recentlyUsed")}
               </Words>
 
               {usedBefore.map((address) => (
@@ -162,8 +160,8 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
                   key={address}
                   name={
                     names.has(address)
-                      ? (names.get(address) ?? say('common.valence'))
-                      : address.replace(/^https?:\/\//u, '')
+                      ? (names.get(address) ?? t("common.valence"))
+                      : address.replace(/^https?:\/\//u, "")
                   }
                   address={address}
                   logo={brands.get(address)?.logo ?? null}
@@ -178,8 +176,8 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
           </ARising>
         )}
 
-        <ARising after={after} turn={4} stretches>
-          {isTyping || !hasChoices || typed !== '' || nothingThere !== null || refusal !== null ? (
+        <ARising turn={4} stretches>
+          {isTyping || !hasChoices || typed !== "" || nothingThere !== null || refusal !== null ? (
             <Reanimated.View
               key="box"
               style={styles.asking}
@@ -187,7 +185,7 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
               exiting={FadeOut}
             >
               <TextField
-                label={say('common.serverAddress')}
+                label={t("common.serverAddress")}
                 value={typed}
                 onValueChange={(value) => {
                   setTyped(value);
@@ -196,7 +194,7 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
                 placeholder="valence.example.com"
                 keyboard="url"
                 hasFocusOnMount={isTyping}
-                hint={say('common.theAddressYouWouldOpenIn')}
+                hint={t("common.theAddressYouWouldOpenIn")}
                 onSubmit={() => {
                   tryIt();
                 }}
@@ -209,23 +207,24 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
               <Button
                 tone="bold"
                 isBusy={isTrying}
-                isDisabled={typed.trim() === ''}
+                isDisabled={typed.trim() === ""}
                 onPress={() => {
                   tryIt();
                 }}
               >
-                {say('common.connect')}
+                {t("common.connect")}
               </Button>
             </Reanimated.View>
           ) : (
             <Reanimated.View key="another" exiting={FadeOut}>
               <Button
-                tone="quiet"
+                tone="ghost"
+                icon={Plus}
                 onPress={() => {
                   setIsTyping(true);
                 }}
               >
-                {say('common.anotherAddress')}
+                {t("common.anotherAddress")}
               </Button>
             </Reanimated.View>
           )}
@@ -235,6 +234,6 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
   );
 };
 
-WhereIsYourValence.displayName = 'WhereIsYourValence';
+WhereIsYourValence.displayName = "WhereIsYourValence";
 
 export { WhereIsYourValence };

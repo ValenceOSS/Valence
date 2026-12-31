@@ -1,7 +1,7 @@
-import type { ArrAppChoices, FulfillingArrAppKind } from '@ValenceContracts/schemas/ArrApp';
-import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
-import { ArrNamedListSchema } from '@ValenceRequests/arrApps/schemas/ArrNamedListSchema';
-import { ArrRootFoldersSchema } from '@ValenceRequests/arrApps/schemas/ArrRootFoldersSchema';
+import type { ArrAppChoices, FulfillingArrAppKind } from "@ValenceContracts/schemas/ArrApp";
+import type { ArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import { ArrNamedListSchema } from "@ValenceRequests/arrApps/schemas/ArrNamedListSchema";
+import { ArrRootFoldersSchema } from "@ValenceRequests/arrApps/schemas/ArrRootFoldersSchema";
 
 /**
  * What a library handed to an app may choose from in it: its root folders, its quality profiles,
@@ -12,13 +12,13 @@ import { ArrRootFoldersSchema } from '@ValenceRequests/arrApps/schemas/ArrRootFo
  * @returns The choices.
  */
 const readArrChoices = async (
-  caller: Pick<ArrCaller, 'read'>,
+  caller: Pick<ArrCaller, "read">,
   kind: FulfillingArrAppKind,
 ): Promise<ArrAppChoices> => {
   const [rootFolders, qualityProfiles, metadataProfiles] = await Promise.all([
-    caller.read('/rootfolder', ArrRootFoldersSchema),
-    caller.read('/qualityprofile', ArrNamedListSchema),
-    kind === 'lidarr' ? caller.read('/metadataprofile', ArrNamedListSchema) : Promise.resolve([]),
+    caller.read("/rootfolder", ArrRootFoldersSchema),
+    caller.read("/qualityprofile", ArrNamedListSchema),
+    kind === "lidarr" ? caller.read("/metadataprofile", ArrNamedListSchema) : Promise.resolve([]),
   ]);
 
   return {

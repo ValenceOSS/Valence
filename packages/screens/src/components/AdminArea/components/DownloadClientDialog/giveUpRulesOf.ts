@@ -1,18 +1,18 @@
-import { PROTOCOL_OF_CLIENT } from '@ValenceContracts/schemas/DownloadClient';
+import { PROTOCOL_OF_CLIENT } from "@ValenceContracts/schemas/DownloadClient";
 import type {
   DownloadClientKind,
   DownloadClientPlugin,
-} from '@ValenceContracts/schemas/DownloadClient';
-import type { GiveUpRules } from '@ValenceContracts/schemas/GiveUpRules';
+} from "@ValenceContracts/schemas/DownloadClient";
+import type { GiveUpRules } from "@ValenceContracts/schemas/GiveUpRules";
 
 const TORRENT_RULES = [
-  'metadataMinutes',
-  'stalledMinutes',
-  'slowMinutes',
-  'refusesUnknownFiles',
+  "metadataMinutes",
+  "stalledMinutes",
+  "slowMinutes",
+  "refusesUnknownFiles",
 ] as const;
 
-const OTHER_RULES = ['slowMinutes'] as const;
+const OTHER_RULES = ["slowMinutes"] as const;
 
 /**
  * The rules a client's downloads can be given up by. Only a torrent waits for its metadata, stalls
@@ -25,9 +25,9 @@ const OTHER_RULES = ['slowMinutes'] as const;
  */
 const giveUpRulesOf = (
   kind: DownloadClientKind,
-  plugin: Pick<DownloadClientPlugin, 'protocol'> | null,
+  plugin: Pick<DownloadClientPlugin, "protocol"> | null,
 ): readonly (keyof GiveUpRules)[] =>
-  (kind === 'plugin' ? plugin?.protocol : PROTOCOL_OF_CLIENT[kind]) === 'torrent'
+  (kind === "plugin" ? plugin?.protocol : PROTOCOL_OF_CLIENT[kind]) === "torrent"
     ? TORRENT_RULES
     : OTHER_RULES;
 

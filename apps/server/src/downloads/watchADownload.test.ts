@@ -1,24 +1,24 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { describe, expect, it, vi } from 'vitest';
-import { watchADownload } from './watchADownload';
-import type { Download } from '@ValenceContracts/schemas/Download';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { describe, expect, it, vi } from "vitest";
+import { watchADownload } from "./watchADownload";
+import type { Download } from "@ValenceContracts/schemas/Download";
 
 const PREPARING: Download = {
-  id: '9c858901-8a57-4791-81fe-4c455b099bc9',
-  mediaId: '9c858901-8a57-4791-81fe-4c455b099bd0',
+  id: "9c858901-8a57-4791-81fe-4c455b099bc9",
+  mediaId: "9c858901-8a57-4791-81fe-4c455b099bd0",
   seriesId: null,
   seriesTitle: null,
-  title: 'Arrival',
-  quality: 'original',
+  title: "Arrival",
+  quality: "original",
   audioLanguages: [],
-  state: 'preparing',
+  state: "preparing",
   progress: 0.4,
   bytesPerSecond: null,
   secondsLeft: null,
   sizeBytes: null,
   failure: null,
   askedFrom: null,
-  askedAt: '2026-09-25T00:00:00.000Z',
+  askedAt: "2026-09-25T00:00:00.000Z",
   readyAt: null,
 };
 
@@ -41,42 +41,42 @@ const watching = (seen: (Download | null)[]) => {
   return { ended, report };
 };
 
-describe('watchADownload', () => {
-  it('reports how far along it is until it is ready', async () => {
+describe("watchADownload", () => {
+  it("reports how far along it is until it is ready", async () => {
     const { ended, report } = watching([
       PREPARING,
       { ...PREPARING, progress: 0.7 },
-      { ...PREPARING, state: 'ready', progress: 1 },
+      { ...PREPARING, state: "ready", progress: 1 },
     ]);
 
     await expect(ended).resolves.toBeUndefined();
     expect(report.mock.calls).toEqual([
-      [40, 'Arrival'],
-      [70, 'Arrival'],
+      [40, "Arrival"],
+      [70, "Arrival"],
       [100, null],
     ]);
   });
 
-  it('fails the job with the reason the download failed', async () => {
+  it("fails the job with the reason the download failed", async () => {
     const { ended } = watching([
       {
         ...PREPARING,
-        state: 'failed',
-        failure: sayVerbatim('The media service could not prepare it.'),
+        state: "failed",
+        failure: verbatimMessage("The media service could not prepare it."),
       },
     ]);
 
-    await expect(ended).rejects.toThrow('The media service could not prepare it.');
+    await expect(ended).rejects.toThrow("The media service could not prepare it.");
   });
 
-  it('fails the job when the download is thrown away part way through', async () => {
+  it("fails the job when the download is thrown away part way through", async () => {
     const { ended } = watching([PREPARING, null]);
 
-    await expect(ended).rejects.toThrow('thrown away');
+    await expect(ended).rejects.toThrow("thrown away");
   });
 
-  it('ends without failing when somebody pauses it', async () => {
-    const { ended } = watching([{ ...PREPARING, state: 'paused' }]);
+  it("ends without failing when somebody pauses it", async () => {
+    const { ended } = watching([{ ...PREPARING, state: "paused" }]);
 
     await expect(ended).resolves.toBeUndefined();
   });

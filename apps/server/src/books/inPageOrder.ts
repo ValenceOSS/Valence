@@ -13,6 +13,6 @@
  * @returns The same names, in reading order.
  */
 const inPageOrder = (names: readonly string[]): string[] =>
-  [...names].sort((one, other) => one.localeCompare(other, 'en', { numeric: true }));
+  [...names].sort((one, other) => one.localeCompare(other, "en", { numeric: true }));
 
 export { inPageOrder };

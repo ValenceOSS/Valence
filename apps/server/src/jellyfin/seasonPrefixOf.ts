@@ -1,4 +1,4 @@
-import { syntheticJellyfinId } from '@ValenceServer/jellyfin/syntheticJellyfinId';
+import { syntheticJellyfinId } from "@ValenceServer/jellyfin/syntheticJellyfinId";
 
 const SEASON_PREFIX_DIGITS = 28;
 
@@ -10,6 +10,6 @@ const SEASON_PREFIX_DIGITS = 28;
  * @returns Twenty-eight hexadecimal digits.
  */
 const seasonPrefixOf = (showKey: string): string =>
-  syntheticJellyfinId('season', showKey).slice(0, SEASON_PREFIX_DIGITS);
+  syntheticJellyfinId("season", showKey).slice(0, SEASON_PREFIX_DIGITS);
 
 export { SEASON_PREFIX_DIGITS, seasonPrefixOf };

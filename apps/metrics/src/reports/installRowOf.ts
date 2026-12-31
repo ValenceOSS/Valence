@@ -1,7 +1,7 @@
-import type { TelemetryReport } from '@ValenceContracts/schemas/TelemetryReport';
-import type { installs } from '@ValenceMetrics/db/Schema';
+import type { TelemetryReport } from "@ValenceContracts/schemas/TelemetryReport";
+import type { installs } from "@ValenceMetrics/db/Schema";
 
-type InstallRow = Omit<typeof installs.$inferInsert, 'firstSeen' | 'lastSeen'>;
+type InstallRow = Omit<typeof installs.$inferInsert, "firstSeen" | "lastSeen">;
 
 /**
  * Lays a report out as the columns an install is grouped by, beside the whole report as it came.

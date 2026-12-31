@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { ImageX as ImageXIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import type { MediaPosterProps } from './MediaPoster.types';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { ImageX as ImageXIcon } from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { MediaPosterProps } from "./MediaPoster.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A title's poster or cover at the size of a row in a list, read from the server's own copy. Where
@@ -21,8 +21,8 @@ const MediaPoster = ({ src, isSquare = false, isWide = false, className }: Media
   return (
     <span
       className={cn(
-        'relative flex w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[var(--surface-hover)]',
-        isSquare ? 'aspect-square' : isWide ? 'aspect-video' : 'aspect-[2/3]',
+        "relative flex w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-wash",
+        isSquare ? "aspect-square" : isWide ? "aspect-video" : "aspect-[2/3]",
         className,
       )}
     >
@@ -31,7 +31,7 @@ const MediaPoster = ({ src, isSquare = false, isWide = false, className }: Media
           of={ImageXIcon}
           size={14}
           tone="muted"
-          label={say('screens.mediaPanel.mediaPoster.noArtwork')}
+          label={t("screens.mediaPanel.mediaPoster.noArtwork")}
         />
       ) : (
         <img
@@ -48,6 +48,6 @@ const MediaPoster = ({ src, isSquare = false, isWide = false, className }: Media
   );
 };
 
-MediaPoster.displayName = 'MediaPoster';
+MediaPoster.displayName = "MediaPoster";
 
 export { MediaPoster };

@@ -1,15 +1,15 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { Star } from '@keyline-icons/react-native/fill';
-import { ChannelLogo } from '@ValenceTv/components/ChannelLogo/ChannelLogo';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { Shade } from '@ValenceTv/components/Shade/Shade';
-import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
-import { groupRecordingsByDay } from '@ValenceClient/live/groupRecordingsByDay';
-import { liveClockTime } from '@ValenceClient/live/liveClockTime';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { NowAndNextProps } from './NowAndNext.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { Star } from "@keyline-icons/react-native/fill";
+import { ChannelLogo } from "@ValenceTv/components/ChannelLogo/ChannelLogo";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { Shade } from "@ValenceTv/components/Shade/Shade";
+import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
+import { groupRecordingsByDay } from "@ValenceClient/live/groupRecordingsByDay";
+import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { NowAndNextProps } from "./NowAndNext.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const LOGO = { width: 144, height: 88 };
 
@@ -48,7 +48,7 @@ const NowAndNext = ({
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
       <Shade
-        colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.92)']}
+        colors={["rgba(0,0,0,0)", "rgba(0,0,0,0)", "rgba(0,0,0,0.92)"]}
         locations={[0, 0.45, 1]}
         flat="rgba(0,0,0,0.5)"
         style={StyleSheet.absoluteFill}
@@ -56,10 +56,10 @@ const NowAndNext = ({
 
       <Text style={styles.hint}>
         {recording !== null
-          ? say('tv.livePlayer.moveThroughItOrGoBackToLive')
+          ? t("tv.livePlayer.moveThroughItOrGoBackToLive")
           : channel.archiveDays === null
-            ? say('tv.livePlayer.changeChannelHint')
-            : say('tv.livePlayer.changeChannelOrListEarlier')}
+            ? t("tv.livePlayer.changeChannelHint")
+            : t("tv.livePlayer.changeChannelOrListEarlier")}
       </Text>
 
       <View style={styles.panel}>
@@ -85,7 +85,7 @@ const NowAndNext = ({
           {problem === null ? (
             <>
               <Text numberOfLines={1} style={styles.title}>
-                {shown?.title ?? say('screens.liveTvPage.liveNowNoGuide')}
+                {shown?.title ?? t("screens.liveTvPage.liveNowNoGuide")}
               </Text>
 
               {shown === null || through === null ? null : (
@@ -101,8 +101,8 @@ const NowAndNext = ({
 
               {recording === null ? null : (
                 <Text numberOfLines={1} style={styles.next}>
-                  {say('screens.liveTvPage.dayStartToEnd', {
-                    day: groupRecordingsByDay([recording.item], now)[0]?.day ?? '',
+                  {t("screens.liveTvPage.dayStartToEnd", {
+                    day: groupRecordingsByDay([recording.item], now)[0]?.day ?? "",
                     start: liveClockTime(recording.item.startsAt),
                     end: liveClockTime(recording.item.endsAt),
                   })}
@@ -111,7 +111,7 @@ const NowAndNext = ({
 
               {upNext === null || recording !== null ? null : (
                 <Text numberOfLines={1} style={styles.next}>
-                  {say('screens.liveTvPage.nextTimeTitle', {
+                  {t("screens.liveTvPage.nextTimeTitle", {
                     time: liveClockTime(upNext.startsAt),
                     title: upNext.title,
                   })}
@@ -127,61 +127,61 @@ const NowAndNext = ({
   );
 };
 
-NowAndNext.displayName = 'NowAndNext';
+NowAndNext.displayName = "NowAndNext";
 
 const styles = StyleSheet.create({
   hint: {
     fontFamily: FONT_FAMILIES.sans,
-    position: 'absolute',
+    position: "absolute",
     top: tokens.space.xl,
     right: tokens.space.edge,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
   },
   panel: {
-    position: 'absolute',
+    position: "absolute",
     left: tokens.space.edge,
     right: tokens.space.edge,
     bottom: tokens.space.xl,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.lg,
   },
   words: { flex: 1, gap: tokens.space.xs },
-  channelLine: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.sm },
+  channelLine: { flexDirection: "row", alignItems: "center", gap: tokens.space.sm },
   number: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   channel: {
     fontFamily: FONT_FAMILIES.sans,
     flexShrink: 1,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
-    fontWeight: '700',
+    fontWeight: "700",
   },
-  timeLine: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.sm },
+  timeLine: { flexDirection: "row", alignItems: "center", gap: tokens.space.sm },
   time: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
   },
   track: {
     flex: 1,
-    flexDirection: 'row',
+    flexDirection: "row",
     height: 6,
-    overflow: 'hidden',
+    overflow: "hidden",
     borderRadius: 3,
-    backgroundColor: 'rgba(255,255,255,0.25)',
+    backgroundColor: "rgba(255,255,255,0.25)",
   },
   through: { backgroundColor: tokens.colours.text },
   next: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });
 

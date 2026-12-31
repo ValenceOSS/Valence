@@ -1,12 +1,15 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchSegments } from '@ValenceClient/playback/fetchSegments';
-import { fetchChapters } from '@ValenceClient/playback/fetchChapters';
-import { fetchTrickplay } from '@ValenceClient/playback/fetchTrickplay';
-import { fetchSubtitleTracks } from '@ValenceClient/playback/fetchSubtitles';
-import { fetchSubtitleCues, subtitleCuesUrl } from '@ValenceClient/playback/fetchSubtitleCues';
-import { fetchPlainSubtitleCues } from '@ValenceClient/playback/fetchPlainSubtitleCues';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchSegments } from "@ValenceClient/playback/fetchSegments";
+import { fetchChapters } from "@ValenceClient/playback/fetchChapters";
+import { fetchOnScreen } from "@ValenceClient/playback/fetchOnScreen";
+import { fetchTrickplay } from "@ValenceClient/playback/fetchTrickplay";
+import { fetchSubtitleTracks } from "@ValenceClient/playback/fetchSubtitles";
+import { fetchSubtitleCues, subtitleCuesUrl } from "@ValenceClient/playback/fetchSubtitleCues";
+import { fetchPlainSubtitleCues } from "@ValenceClient/playback/fetchPlainSubtitleCues";
 
-const PLAYBACK = ['playback'] as const;
+const PLAYBACK = ["playback"] as const;
+
+const STAYS_FRESH_MS = 10 * 60 * 1000;
 
 const FIRST_WAIT_MS = 500;
 
@@ -31,21 +34,33 @@ const waitBeforeAskingAgain = (attempt: number): number =>
  */
 const segments = (mediaId: string) =>
   queryOptions({
-    queryKey: [...PLAYBACK, 'segments', mediaId],
+    queryKey: [...PLAYBACK, "segments", mediaId],
     queryFn: () => fetchSegments(mediaId),
   });
 
 /**
- * The chapters a title's file marks, for naming them along its timeline.
+ * The chapters a title is played with, for naming them along its timeline.
  *
  * @param mediaId - The title.
  * @returns The query.
  */
 const chapters = (mediaId: string) =>
   queryOptions({
-    queryKey: [...PLAYBACK, 'chapters', mediaId],
+    queryKey: [...PLAYBACK, "chapters", mediaId],
     queryFn: () => fetchChapters(mediaId),
-    staleTime: Infinity,
+  });
+
+/**
+ * Who appears in a title and which songs play in it, for saying who is on screen.
+ *
+ * @param mediaId - The title.
+ * @returns The query.
+ */
+const onScreen = (mediaId: string) =>
+  queryOptions({
+    queryKey: [...PLAYBACK, "onScreen", mediaId],
+    queryFn: () => fetchOnScreen(mediaId),
+    staleTime: STAYS_FRESH_MS,
   });
 
 /**
@@ -56,7 +71,7 @@ const chapters = (mediaId: string) =>
  */
 const subtitleTracks = (mediaId: string) =>
   queryOptions({
-    queryKey: [...PLAYBACK, 'subtitles', mediaId],
+    queryKey: [...PLAYBACK, "subtitles", mediaId],
     queryFn: () => fetchSubtitleTracks(mediaId),
   });
 
@@ -71,7 +86,7 @@ const subtitleTracks = (mediaId: string) =>
  */
 const styledCues = (mediaId: string, trackId: string) =>
   queryOptions({
-    queryKey: [...PLAYBACK, 'cues', 'styled', mediaId, trackId],
+    queryKey: [...PLAYBACK, "cues", "styled", mediaId, trackId],
     queryFn: ({ signal }) => fetchSubtitleCues(subtitleCuesUrl(mediaId, trackId), signal),
     staleTime: Infinity,
     retry: true,
@@ -88,7 +103,7 @@ const styledCues = (mediaId: string, trackId: string) =>
  */
 const plainCues = (mediaId: string, trackId: string) =>
   queryOptions({
-    queryKey: [...PLAYBACK, 'cues', 'plain', mediaId, trackId],
+    queryKey: [...PLAYBACK, "cues", "plain", mediaId, trackId],
     queryFn: ({ signal }) => fetchPlainSubtitleCues(mediaId, trackId, signal),
     staleTime: Infinity,
     retry: true,
@@ -103,7 +118,7 @@ const plainCues = (mediaId: string, trackId: string) =>
  */
 const trickplay = (mediaId: string) =>
   queryOptions({
-    queryKey: [...PLAYBACK, 'trickplay', mediaId],
+    queryKey: [...PLAYBACK, "trickplay", mediaId],
     queryFn: () => fetchTrickplay(mediaId),
     staleTime: Infinity,
   });
@@ -111,6 +126,7 @@ const trickplay = (mediaId: string) =>
 const playbackQueries = {
   segments,
   chapters,
+  onScreen,
   subtitleTracks,
   styledCues,
   plainCues,

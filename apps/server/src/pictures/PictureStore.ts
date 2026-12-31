@@ -1,4 +1,4 @@
-import type { PictureFault } from '@ValenceServer/profiles/whatIsWrongWithThePicture';
+import type { PictureFault } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
 
 type Picture = {
   body: Uint8Array;

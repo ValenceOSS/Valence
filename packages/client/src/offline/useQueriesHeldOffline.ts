@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
-import { onlineManager } from '@tanstack/react-query';
-import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
+import { useEffect } from "react";
+import { onlineManager } from "@tanstack/react-query";
+import { useOfflineMode } from "@ValenceClient/offline/useOfflineMode";
 
 /**
  * Holds every query and change meant for the server while this client is offline, whether it was

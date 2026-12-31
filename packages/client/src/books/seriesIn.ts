@@ -1,7 +1,7 @@
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { BookSeries } from '@ValenceClient/books/gatherSeries';
-import { inSeriesOrder } from '@ValenceClient/books/inSeriesOrder';
-import { seriesKeyOf } from '@ValenceClient/books/seriesKeyOf';
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { BookSeries } from "@ValenceClient/books/gatherSeries";
+import { inSeriesOrder } from "@ValenceClient/books/inSeriesOrder";
+import { seriesKeyOf } from "@ValenceClient/books/seriesKeyOf";
 
 /**
  * Every series the books given are part of, a series of one included, each holding its books in
@@ -23,7 +23,7 @@ const seriesIn = (books: readonly Book[]): BookSeries[] => {
   }
 
   return [...together.values()].map((series) => ({
-    name: series[0]?.series?.name ?? '',
+    name: series[0]?.series?.name ?? "",
     books: inSeriesOrder(series),
   }));
 };

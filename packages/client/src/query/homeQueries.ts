@@ -1,7 +1,7 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchHomePreferences } from '@ValenceClient/home/fetchHomePreferences';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchHomePreferences } from "@ValenceClient/home/fetchHomePreferences";
 
-const HOME = ['home'] as const;
+const HOME = ["home"] as const;
 
 /**
  * What this profile keeps off its home page.
@@ -11,7 +11,7 @@ const HOME = ['home'] as const;
  */
 const preferences = (isWanted = true) =>
   queryOptions({
-    queryKey: [...HOME, 'preferences'],
+    queryKey: [...HOME, "preferences"],
     queryFn: fetchHomePreferences,
     enabled: isWanted,
   });

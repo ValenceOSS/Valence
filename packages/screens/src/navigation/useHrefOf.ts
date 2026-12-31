@@ -1,6 +1,6 @@
-import { useContext } from 'react';
-import { HrefOf } from '@ValenceScreens/navigation/HrefOf';
-import type { Place } from '@ValenceClient/navigation/readLocation';
+import { useContext } from "react";
+import { HrefOf } from "@ValenceScreens/navigation/HrefOf";
+import type { Place } from "@ValenceClient/navigation/readLocation";
 
 /**
  * How to write the address a move would lead to, so whatever goes somewhere can be a real link a

@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import type { DownloadedSubtitle } from './DownloadedSubtitle';
-import { OPEN_SUBTITLES_AGENT } from './OPEN_SUBTITLES_AGENT';
-import { OPEN_SUBTITLES_API } from './OPEN_SUBTITLES_API';
-import { readBodyUpTo } from '@ValenceCore/network/readBodyUpTo';
+import { z } from "zod";
+import type { DownloadedSubtitle } from "./DownloadedSubtitle";
+import { OPEN_SUBTITLES_AGENT } from "./OPEN_SUBTITLES_AGENT";
+import { OPEN_SUBTITLES_API } from "./OPEN_SUBTITLES_API";
+import { readBodyUpTo } from "@ValenceCore/network/readBodyUpTo";
 
 const MOST_SUBTITLE_BYTES = 5 * 1024 * 1024;
 
@@ -29,15 +29,15 @@ const fetchOpenSubtitle = async (
   fetchImpl: typeof fetch = fetch,
 ): Promise<DownloadedSubtitle | null> => {
   const headers: Record<string, string> = {
-    'Api-Key': account.key,
-    'User-Agent': OPEN_SUBTITLES_AGENT,
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
+    "Api-Key": account.key,
+    "User-Agent": OPEN_SUBTITLES_AGENT,
+    Accept: "application/json",
+    "Content-Type": "application/json",
   };
 
-  if (account.username !== '' && account.password !== '') {
+  if (account.username !== "" && account.password !== "") {
     const signedIn = await fetchImpl(`${OPEN_SUBTITLES_API}/login`, {
-      method: 'POST',
+      method: "POST",
       headers,
       body: JSON.stringify({ username: account.username, password: account.password }),
       signal: AbortSignal.timeout(15_000),
@@ -51,7 +51,7 @@ const fetchOpenSubtitle = async (
   }
 
   const asked = await fetchImpl(`${OPEN_SUBTITLES_API}/download`, {
-    method: 'POST',
+    method: "POST",
     headers,
     body: JSON.stringify({ file_id: Number(fileId) }),
     signal: AbortSignal.timeout(15_000),
@@ -68,7 +68,7 @@ const fetchOpenSubtitle = async (
 
   const bytes = file?.ok === true ? await readBodyUpTo(file, MOST_SUBTITLE_BYTES) : null;
 
-  return bytes === null ? null : { kind: 'downloaded', bytes, extension: 'srt' };
+  return bytes === null ? null : { kind: "downloaded", bytes, extension: "srt" };
 };
 
 export type { OpenSubtitlesAccount };

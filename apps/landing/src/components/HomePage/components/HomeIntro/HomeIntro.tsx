@@ -1,24 +1,26 @@
-import { useNavigate } from '@tanstack/react-router';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { Smartphone as SmartphoneIcon } from '@keyline-icons/react';
-import { revealTransition, revealVariants, staggerVariants } from '@ValenceUI/animations/reveal';
-import { BrandGlyph } from '@ValenceUI/BrandGlyph';
-import { Doodle } from '@ValenceUI/Doodle';
-import { BubbleWord } from '@ValenceLanding/components/HomePage/components/HomeIntro/components/BubbleWord/BubbleWord';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { TooltipScope } from '@ValenceUI/TooltipScope';
-import { DOCS_URL } from '@ValenceLanding/content/DOCS_URL';
-import { DocsGlyph } from '@ValenceUI/DocsGlyph';
-import { DownloadGlyph } from '@ValenceUI/DownloadGlyph';
-import type { HomeIntroProps } from './HomeIntro.types';
+import { useNavigate } from "@tanstack/react-router";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { Smartphone as SmartphoneIcon } from "@keyline-icons/react";
+import { revealTransition, revealVariants, staggerVariants } from "@ValenceUI/animations/reveal";
+import { BrandGlyph } from "@ValenceUI/BrandGlyph";
+import { Doodle } from "@ValenceUI/Doodle";
+import { BubbleWord } from "@ValenceLanding/components/HomePage/components/HomeIntro/components/BubbleWord/BubbleWord";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { TooltipScope } from "@ValenceUI/TooltipScope";
+import { cn } from "@ValenceUI/cn";
+import { ON_BLUE } from "@ValenceLanding/tokens/ON_BLUE";
+import { DOCS_URL } from "@ValenceLanding/content/DOCS_URL";
+import { DocsGlyph } from "@ValenceUI/DocsGlyph";
+import { DownloadGlyph } from "@ValenceUI/DownloadGlyph";
+import type { HomeIntroProps } from "./HomeIntro.types";
 
 const PLATFORMS = [
-  { id: 'mac', name: 'macOS', mark: 'apple' },
-  { id: 'windows', name: 'Windows', mark: 'windows' },
-  { id: 'linux', name: 'Linux', mark: 'linux' },
-  { id: 'iphone', name: 'iPhone & iPad', icon: SmartphoneIcon },
-  { id: 'android', name: 'Android', mark: 'android' },
+  { id: "mac", name: "macOS", mark: "apple" },
+  { id: "windows", name: "Windows", mark: "windows" },
+  { id: "linux", name: "Linux", mark: "linux" },
+  { id: "iphone", name: "iPhone & iPad", icon: SmartphoneIcon },
+  { id: "android", name: "Android", mark: "android" },
 ] as const;
 
 /**
@@ -34,23 +36,23 @@ const HomeIntro = ({ isShown }: HomeIntroProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const isStill = prefersReducedMotion === true;
   const rise = revealVariants(prefersReducedMotion);
-  const settle = revealTransition(prefersReducedMotion, 'heavy');
+  const settle = revealTransition(prefersReducedMotion, "heavy");
   const navigate = useNavigate();
 
   return (
     <motion.section
       aria-label="Valence"
       variants={staggerVariants}
-      initial={isStill ? false : 'hidden'}
-      animate={isShown ? 'shown' : 'hidden'}
-      className="flex flex-col items-center px-6 text-center [--color-text:var(--color-on-scrim)]"
+      initial={isStill ? false : "hidden"}
+      animate={isShown ? "shown" : "hidden"}
+      className={cn(ON_BLUE, "flex flex-col items-center px-6 text-center")}
     >
       <motion.div variants={rise} transition={settle} className="relative">
         <h1
           aria-label="Stream everything you own."
           className="max-w-[16ch] text-balance font-sans text-[clamp(2.25rem,5vw,4.75rem)] font-semibold leading-[0.88] tracking-[-0.03em] text-text"
         >
-          <BubbleWord word="Stream" from={0} isShown={isShown} />{' '}
+          <BubbleWord word="Stream" from={0} isShown={isShown} />{" "}
           <span className="relative inline-block text-text/60">
             <BubbleWord word="everything" from={6} isShown={isShown} />
             <Doodle
@@ -65,8 +67,8 @@ const HomeIntro = ({ isShown }: HomeIntroProps) => {
             >
               Open sourced, always will be!
             </span>
-          </span>{' '}
-          <BubbleWord word="you" from={16} isShown={isShown} />{' '}
+          </span>{" "}
+          <BubbleWord word="you" from={16} isShown={isShown} />{" "}
           <BubbleWord word="own." from={19} isShown={isShown} />
         </h1>
       </motion.div>
@@ -90,7 +92,7 @@ const HomeIntro = ({ isShown }: HomeIntroProps) => {
           size="lg"
           className="group"
           onClick={() => {
-            void navigate({ to: '/downloads' });
+            void navigate({ to: "/downloads" });
           }}
         >
           <DownloadGlyph />
@@ -127,7 +129,7 @@ const HomeIntro = ({ isShown }: HomeIntroProps) => {
                   void navigate({ href: `/downloads?for=${platform.id}` });
                 }}
               >
-                {'mark' in platform ? (
+                {"mark" in platform ? (
                   <BrandGlyph of={platform.mark} size={20} />
                 ) : (
                   <Icon of={platform.icon} size={20} />
@@ -141,6 +143,6 @@ const HomeIntro = ({ isShown }: HomeIntroProps) => {
   );
 };
 
-HomeIntro.displayName = 'HomeIntro';
+HomeIntro.displayName = "HomeIntro";
 
 export { HomeIntro };

@@ -1,5 +1,5 @@
-import { findNodeHandle } from 'react-native';
-import type { View } from 'react-native';
+import { findNodeHandle } from "react-native";
+import type { View } from "react-native";
 
 /**
  * The number the television's native views know a view by, for a native view that has to point at

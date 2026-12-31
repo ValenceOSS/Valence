@@ -1,6 +1,6 @@
-import type { Language } from '@ValenceI18n/LANGUAGES';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
-import { languageToSpeak } from './languageToSpeak';
+import type { Language } from "@ValenceI18n/LANGUAGES";
+import { switchLanguage } from "@ValenceI18n/switchLanguage";
+import { languageToSpeak } from "./languageToSpeak";
 
 /**
  * Gets this device speaking its language before anything is drawn: picks the language, fetches its
@@ -16,18 +16,18 @@ const startSpeaking = async (
 ): Promise<Language> => {
   const language = languageToSpeak(wanted);
 
-  if (language === 'en') {
+  if (language === "en") {
     return language;
   }
 
   try {
-    speakLanguage(language, await loadWords(language));
+    switchLanguage(language, await loadWords(language));
 
     return language;
   } catch {
-    speakLanguage('en');
+    switchLanguage("en");
 
-    return 'en';
+    return "en";
   }
 };
 

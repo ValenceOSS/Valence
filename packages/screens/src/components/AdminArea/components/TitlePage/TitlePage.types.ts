@@ -1,4 +1,4 @@
-import type { ArtworkSubject } from '@ValenceScreens/components/AdminArea/components/ArtworkPicker/ArtworkPicker.types';
+import type { ArtworkSubject } from "@ValenceScreens/components/AdminArea/components/ArtworkPicker/ArtworkPicker.types";
 type TitlePageProps = {
   titleKey: string;
   onBack: () => void;

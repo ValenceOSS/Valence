@@ -1,22 +1,22 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Link2Off as UnlinkFilledIcon } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { Icon } from '@ValenceUI/Icon';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { notify } from '@ValenceUI/notify';
-import { ServerCallingCard } from '@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/ServerCallingCard/ServerCallingCard';
-import { LinkedServerDetail } from '@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/LinkedServerDetail';
-import { unlinkServer } from '@ValenceClient/admin/unlinkServer';
-import { saidWhen } from '@ValenceClient/format/saidWhen';
-import { LINK_STATE_NAMES } from '@ValenceClient/linking/LINK_STATE_NAMES';
-import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { say } from '@ValenceI18n/say';
-import type { LinkedServerPageProps } from './LinkedServerPage.types';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Link2Off as UnlinkFilledIcon } from "@keyline-icons/react/fill";
+import { ActionMenu } from "@ValenceUI/ActionMenu";
+import { Badge } from "@ValenceUI/Badge";
+import { Button } from "@ValenceUI/Button";
+import { ConfirmDialog } from "@ValenceUI/ConfirmDialog";
+import { Icon } from "@ValenceUI/Icon";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { notify } from "@ValenceUI/notify";
+import { ServerCallingCard } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/ServerCallingCard/ServerCallingCard";
+import { LinkedServerDetail } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/LinkedServerDetail";
+import { unlinkServer } from "@ValenceClient/admin/unlinkServer";
+import { saidWhen } from "@ValenceClient/format/saidWhen";
+import { LINK_STATE_NAMES } from "@ValenceClient/linking/LINK_STATE_NAMES";
+import { serverPictureUrl } from "@ValenceClient/linking/serverPictureUrl";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { t } from "@ValenceI18n/t";
+import type { LinkedServerPageProps } from "./LinkedServerPage.types";
 
 /**
  * One linked server on a page of its own: who it is and how the link stands, with unlinking in a
@@ -33,11 +33,11 @@ const LinkedServerPage = ({ server, thisServer, onBack }: LinkedServerPageProps)
   return (
     <div className="flex flex-col gap-4">
       <PanelCard
-        title={say('screens.adminArea.linkedServersPanel.linkedServer')}
+        title={t("screens.adminArea.linkedServersPanel.linkedServer")}
         isFlush
         actions={
           <Button variant="ghost" size="sm" onClick={onBack}>
-            {say('screens.adminArea.linkedServersPanel.backToLinkedServers')}
+            {t("screens.adminArea.linkedServersPanel.backToLinkedServers")}
           </Button>
         }
       >
@@ -54,8 +54,8 @@ const LinkedServerPage = ({ server, thisServer, onBack }: LinkedServerPageProps)
               </Badge>
               {server.lastSeenAt === null ? null : (
                 <span>
-                  {say('screens.adminArea.linkedServersPanel.lastHeardFromWhen', {
-                    when: saidWhen(server.lastSeenAt) ?? '',
+                  {t("screens.adminArea.linkedServersPanel.lastHeardFromWhen", {
+                    when: saidWhen(server.lastSeenAt) ?? "",
                   })}
                 </span>
               )}
@@ -63,13 +63,13 @@ const LinkedServerPage = ({ server, thisServer, onBack }: LinkedServerPageProps)
           }
         >
           <ActionMenu
-            label={say('common.actionsForName', { name: server.name })}
+            label={t("common.actionsForName", { name: server.name })}
             groups={[
               {
                 items: [
                   {
-                    id: 'unlink',
-                    label: say('screens.adminArea.linkedServersPanel.unlink'),
+                    id: "unlink",
+                    label: t("screens.adminArea.linkedServersPanel.unlink"),
                     icon: <Icon of={UnlinkFilledIcon} size={15} />,
                     isDestructive: true,
                     onChoose: () => {
@@ -86,9 +86,9 @@ const LinkedServerPage = ({ server, thisServer, onBack }: LinkedServerPageProps)
       <LinkedServerDetail server={server} thisServer={thisServer} />
 
       <ConfirmDialog
-        title={say('screens.adminArea.linkedServersPanel.unlinkNameAsk', { name: server.name })}
-        detail={say('screens.adminArea.linkedServersPanel.neitherServerReachesTheOther')}
-        confirmLabel={say('screens.adminArea.linkedServersPanel.unlink')}
+        title={t("screens.adminArea.linkedServersPanel.unlinkNameAsk", { name: server.name })}
+        detail={t("screens.adminArea.linkedServersPanel.neitherServerReachesTheOther")}
+        confirmLabel={t("screens.adminArea.linkedServersPanel.unlink")}
         isDestructive
         isOpen={isUnlinking}
         onClose={() => {
@@ -98,7 +98,7 @@ const LinkedServerPage = ({ server, thisServer, onBack }: LinkedServerPageProps)
           void unlinkServer(server.id).then(async (refusal) => {
             if (refusal === null) {
               notify.worked(
-                say('screens.adminArea.linkedServersPanel.unlinkedName', { name: server.name }),
+                t("screens.adminArea.linkedServersPanel.unlinkedName", { name: server.name }),
               );
               onBack();
             } else {
@@ -114,6 +114,6 @@ const LinkedServerPage = ({ server, thisServer, onBack }: LinkedServerPageProps)
   );
 };
 
-LinkedServerPage.displayName = 'LinkedServerPage';
+LinkedServerPage.displayName = "LinkedServerPage";
 
 export { LinkedServerPage };

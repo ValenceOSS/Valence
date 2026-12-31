@@ -1,4 +1,4 @@
-import type { WhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
+import type { WhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
 
 type TheEpisodePlayerProps = {
   shown: WhatIsPlaying;

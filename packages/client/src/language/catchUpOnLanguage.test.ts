@@ -1,18 +1,18 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { say } from '@ValenceI18n/say';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
-import { SPOKEN } from '@ValenceI18n/SPOKEN';
-import { aStillPlatform } from '@ValenceClient/platform/aStillPlatform';
-import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
-import { catchUpOnLanguage } from './catchUpOnLanguage';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { t } from "@ValenceI18n/t";
+import { switchLanguage } from "@ValenceI18n/switchLanguage";
+import { currentLanguage } from "@ValenceI18n/currentLanguage";
+import { aStillPlatform } from "@ValenceClient/platform/aStillPlatform";
+import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
+import { catchUpOnLanguage } from "./catchUpOnLanguage";
 
 beforeEach(() => {
   installPlatform(aStillPlatform());
-  vi.stubGlobal('navigator', { languages: ['en-GB'] });
+  vi.stubGlobal("navigator", { languages: ["en-GB"] });
 });
 
 afterEach(() => {
-  speakLanguage('en');
+  switchLanguage("en");
   forgetPlatform();
   vi.unstubAllGlobals();
 });
@@ -28,25 +28,25 @@ const aServer = (server: string | null, words: Record<string, string>) =>
   vi.fn((address: string) =>
     Promise.resolve(
       new Response(
-        JSON.stringify(address.endsWith('/api/language') ? { server, profile: null } : words),
+        JSON.stringify(address.endsWith("/api/language") ? { server, profile: null } : words),
       ),
     ),
   );
 
-describe('catchUpOnLanguage', () => {
-  it('speaks the language the server chose, fetching its words', async () => {
-    vi.stubGlobal('fetch', aServer('de', { 'common.cancel': 'Abbrechen' }));
+describe("catchUpOnLanguage", () => {
+  it("speaks the language the server chose, fetching its words", async () => {
+    vi.stubGlobal("fetch", aServer("de", { "common.cancel": "Abbrechen" }));
 
-    expect(await catchUpOnLanguage()).toBe('de');
-    expect(say('common.cancel')).toBe('Abbrechen');
+    expect(await catchUpOnLanguage()).toBe("de");
+    expect(t("common.cancel")).toBe("Abbrechen");
   });
 
-  it('goes back to English where the server chose it', async () => {
-    speakLanguage('de', { 'common.cancel': 'Abbrechen' });
-    vi.stubGlobal('fetch', aServer('en', {}));
+  it("goes back to English where the server chose it", async () => {
+    switchLanguage("de", { "common.cancel": "Abbrechen" });
+    vi.stubGlobal("fetch", aServer("en", {}));
 
-    expect(await catchUpOnLanguage()).toBe('en');
-    expect(SPOKEN.language).toBe('en');
-    expect(say('common.cancel')).toBe('Cancel');
+    expect(await catchUpOnLanguage()).toBe("en");
+    expect(currentLanguage()).toBe("en");
+    expect(t("common.cancel")).toBe("Cancel");
   });
 });

@@ -1,10 +1,10 @@
-import { createExpiringCache } from '@ValenceServer/library/createExpiringCache';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { z } from 'zod';
-import type { DiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
-import { troubleWatch } from './troubleWatch';
-import type { Watched } from './createTroubleWatch';
-import type { TroubleReason } from './SourceTrouble';
+import { createExpiringCache } from "@ValenceServer/library/createExpiringCache";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { z } from "zod";
+import type { DiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
+import { troubleWatch } from "./troubleWatch";
+import type { Watched } from "./createTroubleWatch";
+import type { TroubleReason } from "./SourceTrouble";
 
 type AnswerKeeper<Answer> = {
   keep: (key: string, read: () => Promise<Answer>) => Promise<Answer>;
@@ -23,7 +23,7 @@ type AnswerKeeperOptions<Answer> = {
 
 const TROUBLE_LASTS_MS = 60_000;
 
-const PASSING: ReadonlySet<TroubleReason> = new Set(['rateLimited', 'faulty', 'unreachable']);
+const PASSING: ReadonlySet<TroubleReason> = new Set(["rateLimited", "faulty", "unreachable"]);
 
 /**
  * Keeps what a site answered for a while, so the same question is asked once — and keeps what was

@@ -1,12 +1,12 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import type { DownloadCardProps } from './DownloadCard.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import type { DownloadCardProps } from "./DownloadCard.types";
 
 const TONES = {
-  back: 'bg-[var(--home-back)]',
-  grey: 'bg-[var(--home-features)]',
+  back: "bg-[var(--home-back)]",
+  grey: "bg-[var(--home-features)]",
   light:
-    'bg-[var(--home-light)] text-[var(--home-ink)] [--color-border:color-mix(in_oklab,var(--home-ink)_16%,transparent)] [--color-text-muted:color-mix(in_oklab,var(--home-ink)_62%,transparent)] [--color-text:var(--home-ink)] [--surface-active:color-mix(in_oklab,var(--home-ink)_14%,transparent)] [--surface-hover:color-mix(in_oklab,var(--home-ink)_7%,transparent)] [--surface-line:color-mix(in_oklab,var(--home-ink)_16%,transparent)]',
+    "bg-[var(--home-light)] text-[var(--home-ink)] [--color-border:color-mix(in_oklab,var(--home-ink)_16%,transparent)] [--color-text-muted:color-mix(in_oklab,var(--home-ink)_62%,transparent)] [--color-text:var(--home-ink)] [--surface-active:color-mix(in_oklab,var(--home-ink)_14%,transparent)] [--surface-hover:color-mix(in_oklab,var(--home-ink)_7%,transparent)] [--surface-line:color-mix(in_oklab,var(--home-ink)_16%,transparent)]",
 } as const;
 
 /**
@@ -23,18 +23,18 @@ const DownloadCard = ({
   title,
   description,
   mark,
-  tone = 'back',
+  tone = "back",
   aside,
   children,
 }: DownloadCardProps) => {
   const isStill = useReducedMotionConfig() === true;
 
   return (
-    <article aria-label={title} className={cn('text-text', TONES[tone])}>
+    <article aria-label={title} className={cn("text-text", TONES[tone])}>
       <motion.div
         initial={isStill ? false : { opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
+        viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
         className="flex flex-col gap-8 p-6 sm:p-8"
       >
@@ -55,6 +55,6 @@ const DownloadCard = ({
   );
 };
 
-DownloadCard.displayName = 'DownloadCard';
+DownloadCard.displayName = "DownloadCard";
 
 export { DownloadCard };

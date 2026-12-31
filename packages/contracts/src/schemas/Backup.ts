@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const BACKUP_KINDS = ['beforeUpgrade', 'byHand', 'onSchedule'] as const;
+const BACKUP_KINDS = ["beforeUpgrade", "byHand", "onSchedule"] as const;
 
 const BackupKindSchema = z.enum(BACKUP_KINDS);
 

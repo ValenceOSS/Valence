@@ -1,4 +1,4 @@
-import type { LyricStanding } from '@ValenceClient/music/lyricStanding.types';
+import type { LyricStanding } from "@ValenceClient/music/lyricStanding.types";
 
 type ALyricLineProps = {
   words: string;

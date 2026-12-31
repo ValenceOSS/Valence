@@ -1,7 +1,7 @@
-import { StyleSheet } from 'react-native';
-import { mixColours } from '@ValenceCore/functions/mixColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ViewStyle } from 'react-native';
+import { StyleSheet } from "react-native";
+import { mixColours } from "@ValenceCore/functions/mixColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ViewStyle } from "react-native";
 
 /**
  * How the reader's floating bars stand off the page: on a light page, a shade darker than the paper
@@ -19,7 +19,7 @@ const readerBarLook = (paper: string, ink: string, isDark: boolean): ViewStyle =
         backgroundColor: mixColours(paper, ink, 0.1),
         borderColor: withAlpha(ink, 0.08),
         borderWidth: StyleSheet.hairlineWidth,
-        shadowColor: '#000000',
+        shadowColor: "#000000",
         shadowOffset: { height: 4, width: 0 },
         shadowOpacity: 0.45,
         shadowRadius: 14,
@@ -28,7 +28,7 @@ const readerBarLook = (paper: string, ink: string, isDark: boolean): ViewStyle =
         backgroundColor: mixColours(paper, ink, 0.14),
         borderColor: withAlpha(ink, 0.14),
         borderWidth: StyleSheet.hairlineWidth,
-        shadowColor: '#000000',
+        shadowColor: "#000000",
         shadowOffset: { height: 6, width: 0 },
         shadowOpacity: 0.16,
         shadowRadius: 16,

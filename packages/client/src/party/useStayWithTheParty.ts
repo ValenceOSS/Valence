@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
-import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
+import { useEffect, useRef } from "react";
+import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
 
 type StayWithTheParty = {
-  watchParty: Pick<WatchPartyState, 'party' | 'leave'>;
+  watchParty: Pick<WatchPartyState, "party" | "leave">;
   invitedTo: string | null;
   mediaId: string;
   onMovedTo: (mediaId: string) => void;
@@ -23,7 +23,7 @@ type StayWithTheParty = {
  *   watching, and what to do when the party moves on.
  */
 const useStayWithTheParty = ({ watchParty, invitedTo, mediaId, onMovedTo }: StayWithTheParty) => {
-  const partyMediaId = watchParty.party?.kind === 'watch' ? watchParty.party.mediaId : null;
+  const partyMediaId = watchParty.party?.kind === "watch" ? watchParty.party.mediaId : null;
   const isJoining = invitedTo !== null && watchParty.party?.id !== invitedTo;
   const seen = useRef<{ mediaId: string | null; partyMediaId: string | null }>({
     mediaId: null,

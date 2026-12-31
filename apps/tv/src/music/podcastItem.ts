@@ -1,5 +1,5 @@
-import type { PodcastShow } from '@ValenceContracts/schemas/Podcast';
-import type { MusicItem } from '@ValenceTv/music/MusicItem';
+import type { PodcastShow } from "@ValenceContracts/schemas/Podcast";
+import type { MusicItem } from "@ValenceTv/music/MusicItem";
 
 /**
  * A podcast as a tile on a shelf of what somebody listens to: its artwork and who makes it, opening
@@ -10,10 +10,10 @@ import type { MusicItem } from '@ValenceTv/music/MusicItem';
  * @returns The tile's item.
  */
 const podcastItem = (show: PodcastShow, onOpen: (showKey: string) => void): MusicItem => ({
-  kind: 'podcast',
+  kind: "podcast",
   id: show.key,
   title: show.title,
-  detail: show.author ?? '',
+  detail: show.author ?? "",
   art: show.artworkUrl,
   view: null,
   act: () => {

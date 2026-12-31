@@ -1,4 +1,4 @@
-import type { SubtitleCue } from '@ValenceClient/playback/fetchSubtitleCues';
+import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
 
 /**
  * The lines that belong on screen at a moment.

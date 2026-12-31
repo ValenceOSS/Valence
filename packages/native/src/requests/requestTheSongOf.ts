@@ -1,8 +1,8 @@
-import { requestSongAlone } from '@ValenceNative/requests/requestSongAlone';
-import { requestTheAlbumOf } from '@ValenceNative/requests/requestTheAlbumOf';
-import type { ChooseOne } from '@ValenceNative/requests/ChooseOne';
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
-import { say } from '@ValenceI18n/say';
+import { requestSongAlone } from "@ValenceNative/requests/requestSongAlone";
+import { requestTheAlbumOf } from "@ValenceNative/requests/requestTheAlbumOf";
+import type { ChooseOne } from "@ValenceNative/requests/ChooseOne";
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Requests a song not in the library, as the web's dialog for it does: where the server can fetch a
@@ -33,9 +33,9 @@ const requestTheSongOf = (
 
   choose(
     {
-      title: say('common.requestThisSong'),
-      message: say('common.titleByArtistIsMissing', { title: song.title, artist: song.artist }),
-      options: [say('common.thisSong'), say('common.wholeAlbum'), say('common.cancel')],
+      title: t("common.requestThisSong"),
+      message: t("common.titleByArtistIsMissing", { title: song.title, artist: song.artist }),
+      options: [t("common.thisSong"), t("common.wholeAlbum"), t("common.cancel")],
       cancelButtonIndex: 2,
     },
     (picked) => {

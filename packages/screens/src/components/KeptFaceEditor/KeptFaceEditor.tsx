@@ -1,7 +1,7 @@
-import { notify } from '@ValenceUI/notify';
-import { FaceEditor } from '@ValenceScreens/components/FaceEditor/FaceEditor';
-import { useKeepFace } from '@ValenceScreens/profiles/useKeepFace';
-import type { KeptFaceEditorProps } from './KeptFaceEditor.types';
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { FaceEditor } from "@ValenceScreens/components/FaceEditor/FaceEditor";
+import { useKeepFace } from "@ValenceScreens/profiles/useKeepFace";
+import type { KeptFaceEditorProps } from "./KeptFaceEditor.types";
 
 /**
  * The picture editor for the profile watching, keeping the face the moment it is used and saying so
@@ -21,7 +21,11 @@ const KeptFaceEditor = ({ profile, isOpen, onClose, onSending, onKept }: KeptFac
       isOpen={isOpen}
       onClose={onClose}
       profile={profile}
-      start={{ avatar: profile.avatar, photo: null, colour: profile.colour }}
+      start={{
+        avatar: profile.avatar,
+        photo: null,
+        colour: profile.colour,
+      }}
       onUse={(choice) => {
         onClose();
         onSending(choice.photo);
@@ -32,7 +36,7 @@ const KeptFaceEditor = ({ profile, isOpen, onClose, onSending, onKept }: KeptFac
           if (refused === null) {
             onKept?.();
           } else {
-            notify.failed(refused);
+            failed(refused);
           }
         });
       }}
@@ -40,6 +44,6 @@ const KeptFaceEditor = ({ profile, isOpen, onClose, onSending, onKept }: KeptFac
   );
 };
 
-KeptFaceEditor.displayName = 'KeptFaceEditor';
+KeptFaceEditor.displayName = "KeptFaceEditor";
 
 export { KeptFaceEditor };

@@ -1,5 +1,5 @@
-import { frameWindow } from '@ValenceCore/pictures/frameWindow';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
+import { frameWindow } from "@ValenceCore/pictures/frameWindow";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**
  * The part of a picture its frame chose, in whole pixels that stay inside it, ready to be cut out.

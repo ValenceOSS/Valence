@@ -1,33 +1,33 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Jellyfin's own query values and item kinds, which its server matches on and no person reads */
-import { z } from 'zod';
-import { saying } from '@ValenceI18n/saying';
-import { DeviceProfileSchema } from '@ValenceContracts/schemas/DeviceProfile';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { isJellyfinVideoView } from '@ValenceClient/jellyfin/isJellyfinVideoView';
-import { jellyfinProfileOfDevice } from '@ValenceClient/jellyfin/jellyfinProfileOfDevice';
-import { libraryOfJellyfinView } from '@ValenceClient/jellyfin/libraryOfJellyfinView';
-import { mediaDetailOfJellyfinItem } from '@ValenceClient/jellyfin/mediaDetailOfJellyfinItem';
-import { mediaSummaryOfJellyfinItem } from '@ValenceClient/jellyfin/mediaSummaryOfJellyfinItem';
-import { profileOfJellyfinUser } from '@ValenceClient/jellyfin/profileOfJellyfinUser';
-import { progressOfJellyfinItem } from '@ValenceClient/jellyfin/progressOfJellyfinItem';
-import { sessionOfJellyfinUser } from '@ValenceClient/jellyfin/sessionOfJellyfinUser';
-import { showDetailOfJellyfin } from '@ValenceClient/jellyfin/showDetailOfJellyfin';
-import { showSummaryOfJellyfinSeries } from '@ValenceClient/jellyfin/showSummaryOfJellyfinSeries';
-import { startedSessionOfJellyfin } from '@ValenceClient/jellyfin/startedSessionOfJellyfin';
-import { TICKS_PER_SECOND } from '@ValenceClient/jellyfin/secondsOfJellyfinTicks';
+import { z } from "zod";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { DeviceProfileSchema } from "@ValenceContracts/schemas/DeviceProfile";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { isJellyfinVideoView } from "@ValenceClient/jellyfin/isJellyfinVideoView";
+import { jellyfinProfileOfDevice } from "@ValenceClient/jellyfin/jellyfinProfileOfDevice";
+import { libraryOfJellyfinView } from "@ValenceClient/jellyfin/libraryOfJellyfinView";
+import { mediaDetailOfJellyfinItem } from "@ValenceClient/jellyfin/mediaDetailOfJellyfinItem";
+import { mediaSummaryOfJellyfinItem } from "@ValenceClient/jellyfin/mediaSummaryOfJellyfinItem";
+import { profileOfJellyfinUser } from "@ValenceClient/jellyfin/profileOfJellyfinUser";
+import { progressOfJellyfinItem } from "@ValenceClient/jellyfin/progressOfJellyfinItem";
+import { sessionOfJellyfinUser } from "@ValenceClient/jellyfin/sessionOfJellyfinUser";
+import { showDetailOfJellyfin } from "@ValenceClient/jellyfin/showDetailOfJellyfin";
+import { showSummaryOfJellyfinSeries } from "@ValenceClient/jellyfin/showSummaryOfJellyfinSeries";
+import { startedSessionOfJellyfin } from "@ValenceClient/jellyfin/startedSessionOfJellyfin";
+import { TICKS_PER_SECOND } from "@ValenceClient/jellyfin/secondsOfJellyfinTicks";
 import {
   JellyfinAuthenticationSchema,
   JellyfinItemSchema,
   JellyfinItemsSchema,
   JellyfinPlaybackInfoSchema,
   JellyfinUserSchema,
-} from '@ValenceClient/jellyfin/JellyfinSchemas';
-import type { JellyfinIdBook } from '@ValenceClient/jellyfin/createJellyfinIdBook';
-import type { JellyfinItem } from '@ValenceClient/jellyfin/JellyfinSchemas';
-import type { JellyfinLink } from '@ValenceClient/jellyfin/JellyfinLink';
-import type { jellyfinLinks } from '@ValenceClient/jellyfin/jellyfinLinks';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+} from "@ValenceClient/jellyfin/JellyfinSchemas";
+import type { JellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import type { JellyfinItem } from "@ValenceClient/jellyfin/JellyfinSchemas";
+import type { JellyfinLink } from "@ValenceClient/jellyfin/JellyfinLink";
+import type { jellyfinLinks } from "@ValenceClient/jellyfin/jellyfinLinks";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 type JellyfinDevice = { app: string; device: string; deviceId: string; version: string };
 
@@ -42,11 +42,11 @@ type Asked = { method: string; url: URL; body: JsonValue | null };
 
 type Playing = { itemId: string; mediaSourceId: string; positionTicks: number };
 
-const FIELDS = 'DateCreated,Genres,Overview,ProviderIds,MediaSources,ChildCount,RecursiveItemCount';
+const FIELDS = "DateCreated,Genres,Overview,ProviderIds,MediaSources,ChildCount,RecursiveItemCount";
 
 const MOST_AT_ONCE = 500;
 
-const FEATURES = ['server.reportsFeatures', 'profiles.chosenPerSession', 'library.upNext'];
+const FEATURES = ["server.reportsFeatures", "profiles.chosenPerSession", "library.upNext"];
 
 const SignInSchema = z.object({
   email: z.string().optional(),
@@ -68,10 +68,10 @@ const StartSchema = z.object({
 });
 
 const SORTS: Readonly<Record<string, { by: string; order: string }>> = {
-  title: { by: 'SortName', order: 'Ascending' },
-  newest: { by: 'DateCreated', order: 'Descending' },
-  rated: { by: 'CommunityRating', order: 'Descending' },
-  yourRating: { by: 'CommunityRating', order: 'Descending' },
+  title: { by: "SortName", order: "Ascending" },
+  newest: { by: "DateCreated", order: "Descending" },
+  rated: { by: "CommunityRating", order: "Descending" },
+  yourRating: { by: "CommunityRating", order: "Descending" },
 };
 
 /**
@@ -84,7 +84,7 @@ const SORTS: Readonly<Record<string, { by: string; order: string }>> = {
 const answered = (value: object | null, status = 200): Response =>
   new Response(status === 204 ? null : JSON.stringify(value), {
     status,
-    headers: { 'content-type': 'application/json' },
+    headers: { "content-type": "application/json" },
   });
 
 /**
@@ -94,7 +94,7 @@ const answered = (value: object | null, status = 200): Response =>
  * @returns The refusal.
  */
 const refused = (status = 404): Response => {
-  const said = saying('client.jellyfin.aJellyfinServerDoesNotDoThat');
+  const said = toMessage("client.jellyfin.aJellyfinServerDoesNotDoThat");
 
   return answered({ error: said.message, code: said.code, values: {} }, status);
 };
@@ -124,7 +124,7 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
       ...(link.token === null ? [] : [`Token="${link.token}"`]),
     ];
 
-    return `MediaBrowser ${fields.join(', ')}`;
+    return `MediaBrowser ${fields.join(", ")}`;
   };
 
   const ask = (
@@ -133,11 +133,11 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
     init: { method?: string; body?: object } = {},
   ): Promise<Response> =>
     send(`${link.address}${path}`, {
-      method: init.method ?? 'GET',
+      method: init.method ?? "GET",
       headers: {
         authorization: authorization(link),
-        accept: 'application/json',
-        ...(init.body === undefined ? {} : { 'content-type': 'application/json' }),
+        accept: "application/json",
+        ...(init.body === undefined ? {} : { "content-type": "application/json" }),
       },
       ...(init.body === undefined ? {} : { body: JSON.stringify(init.body) }),
     });
@@ -165,7 +165,7 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
   const contextOf = (link: JellyfinLink) => ({ address: link.address, book });
 
   const views = async (link: JellyfinLink): Promise<JellyfinItem[]> =>
-    (await read(link, `/UserViews?userId=${link.userId ?? ''}`, JellyfinItemsSchema))?.Items.filter(
+    (await read(link, `/UserViews?userId=${link.userId ?? ""}`, JellyfinItemsSchema))?.Items.filter(
       isJellyfinVideoView,
     ) ?? [];
 
@@ -176,7 +176,7 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
     (
       await read(
         link,
-        `/Items?${new URLSearchParams({ userId: link.userId ?? '', Fields: FIELDS, ...query }).toString()}`,
+        `/Items?${new URLSearchParams({ userId: link.userId ?? "", Fields: FIELDS, ...query }).toString()}`,
         JellyfinItemsSchema,
       )
     )?.Items ?? [];
@@ -186,7 +186,7 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
     const ancestors =
       (await read(
         link,
-        `/Items/${jellyfinId}/Ancestors?userId=${link.userId ?? ''}`,
+        `/Items/${jellyfinId}/Ancestors?userId=${link.userId ?? ""}`,
         z.array(JellyfinItemSchema),
       )) ?? [];
     const library = ancestors.find((one) => known.includes(one.Id));
@@ -200,12 +200,12 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
     url: URL,
   ): Promise<{ items: MediaSummary[]; total: number }> => {
     const viewsHere = await views(link);
-    const sort = SORTS[url.searchParams.get('order') ?? 'title'] ?? SORTS['title'];
-    const search = url.searchParams.get('search');
-    const ids = url.searchParams.get('ids');
-    const limit = Number(url.searchParams.get('limit') ?? MOST_AT_ONCE);
-    const offset = Number(url.searchParams.get('offset') ?? 0);
-    const kind = url.searchParams.get('kind');
+    const sort = SORTS[url.searchParams.get("order") ?? "title"] ?? SORTS["title"];
+    const search = url.searchParams.get("search");
+    const ids = url.searchParams.get("ids");
+    const limit = Number(url.searchParams.get("limit") ?? MOST_AT_ONCE);
+    const offset = Number(url.searchParams.get("offset") ?? 0);
+    const kind = url.searchParams.get("kind");
     const found = (
       await Promise.all(
         libraryIds.map(async (libraryId) => {
@@ -215,27 +215,27 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
             return [];
           }
 
-          const isFilms = view.CollectionType === 'movies';
+          const isFilms = view.CollectionType === "movies";
 
-          if ((kind === 'films' && !isFilms) || (kind === 'shows' && isFilms)) {
+          if ((kind === "films" && !isFilms) || (kind === "shows" && isFilms)) {
             return [];
           }
 
           const listed = await items(link, {
             ParentId: view.Id,
-            Recursive: 'true',
-            IncludeItemTypes: isFilms ? 'Movie' : 'Episode',
-            SortBy: sort?.by ?? 'SortName',
-            SortOrder: sort?.order ?? 'Ascending',
+            Recursive: "true",
+            IncludeItemTypes: isFilms ? "Movie" : "Episode",
+            SortBy: sort?.by ?? "SortName",
+            SortOrder: sort?.order ?? "Ascending",
             Limit: MOST_AT_ONCE.toString(),
-            ...(search === null || search === '' ? {} : { SearchTerm: search }),
-            ...(ids === null || ids === ''
+            ...(search === null || search === "" ? {} : { SearchTerm: search }),
+            ...(ids === null || ids === ""
               ? {}
               : {
                   Ids: ids
-                    .split(',')
+                    .split(",")
                     .map((one) => book.jellyfinIdOf(one))
-                    .join(','),
+                    .join(","),
                 }),
           });
 
@@ -251,16 +251,16 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
     const asked = SignInSchema.safeParse(body);
 
     if (!asked.success) {
-      return answered({ code: 'INVALID_EMAIL_OR_PASSWORD', message: '' }, 400);
+      return answered({ code: "INVALID_EMAIL_OR_PASSWORD", message: "" }, 400);
     }
 
-    const signedIn = await read(link, '/Users/AuthenticateByName', JellyfinAuthenticationSchema, {
-      method: 'POST',
-      body: { Username: asked.data.username ?? asked.data.email ?? '', Pw: asked.data.password },
+    const signedIn = await read(link, "/Users/AuthenticateByName", JellyfinAuthenticationSchema, {
+      method: "POST",
+      body: { Username: asked.data.username ?? asked.data.email ?? "", Pw: asked.data.password },
     });
 
     if (signedIn === null) {
-      return answered({ code: 'INVALID_EMAIL_OR_PASSWORD', message: '' }, 401);
+      return answered({ code: "INVALID_EMAIL_OR_PASSWORD", message: "" }, 401);
     }
 
     links.keep({
@@ -277,7 +277,7 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
   };
 
   const me = (link: JellyfinLink) =>
-    link.token === null ? Promise.resolve(null) : read(link, '/Users/Me', JellyfinUserSchema);
+    link.token === null ? Promise.resolve(null) : read(link, "/Users/Me", JellyfinUserSchema);
 
   const startPlayback = async (
     link: JellyfinLink,
@@ -293,10 +293,10 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
     const jellyfinId = book.jellyfinIdOf(mediaId);
     const info = await read(
       link,
-      `/Items/${jellyfinId}/PlaybackInfo?userId=${link.userId ?? ''}`,
+      `/Items/${jellyfinId}/PlaybackInfo?userId=${link.userId ?? ""}`,
       JellyfinPlaybackInfoSchema,
       {
-        method: 'POST',
+        method: "POST",
         body: {
           DeviceProfile: jellyfinProfileOfDevice(asked.data.deviceProfile),
           StartTimeTicks: Math.round((asked.data.startSeconds ?? 0) * TICKS_PER_SECOND),
@@ -323,8 +323,8 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
     const positionTicks = Math.round((asked.data.startSeconds ?? 0) * TICKS_PER_SECOND);
 
     playing.set(playSessionId, { itemId: jellyfinId, mediaSourceId: source.Id, positionTicks });
-    await ask(link, '/Sessions/Playing', {
-      method: 'POST',
+    await ask(link, "/Sessions/Playing", {
+      method: "POST",
       body: {
         ItemId: jellyfinId,
         MediaSourceId: source.Id,
@@ -361,14 +361,14 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
       }
     }
 
-    await ask(link, `/UserItems/${jellyfinId}/UserData?userId=${link.userId ?? ''}`, {
-      method: 'POST',
+    await ask(link, `/UserItems/${jellyfinId}/UserData?userId=${link.userId ?? ""}`, {
+      method: "POST",
       body: { PlaybackPositionTicks: report.data.isFinished === true ? 0 : positionTicks },
     });
 
     if (report.data.isFinished === true) {
-      await ask(link, `/UserPlayedItems/${jellyfinId}?userId=${link.userId ?? ''}`, {
-        method: 'POST',
+      await ask(link, `/UserPlayedItems/${jellyfinId}?userId=${link.userId ?? ""}`, {
+        method: "POST",
       });
     }
 
@@ -380,30 +380,30 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
     const at = (pattern: RegExp) => pattern.exec(path);
     const signedIn = link.token !== null && link.userId !== null;
 
-    if (method === 'GET' && path === '/api/health') {
-      return answered({ status: 'ok', transcoderReachable: true });
+    if (method === "GET" && path === "/api/health") {
+      return answered({ status: "ok", transcoderReachable: true });
     }
 
-    if (method === 'GET' && path === '/api/about') {
+    if (method === "GET" && path === "/api/about") {
       return answered({ features: FEATURES });
     }
 
-    if (method === 'GET' && path === '/api/setup/status') {
+    if (method === "GET" && path === "/api/setup/status") {
       return answered({
         isComplete: true,
         isFlowOpen: false,
         detectedOrigin: link.address,
-        isSecureContext: link.address.startsWith('https:'),
+        isSecureContext: link.address.startsWith("https:"),
         suggestedTrustedOrigins: [],
         isTelemetryOffByEnvironment: true,
       });
     }
 
-    if (method === 'POST' && /^\/api\/auth\/sign-in\/(email|username)$/u.test(path)) {
+    if (method === "POST" && /^\/api\/auth\/sign-in\/(email|username)$/u.test(path)) {
       return signIn(link, body);
     }
 
-    if (method === 'GET' && path === '/api/auth/get-session') {
+    if (method === "GET" && path === "/api/auth/get-session") {
       const user = await me(link);
 
       if (user === null) {
@@ -413,9 +413,9 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
       return answered(sessionOfJellyfinUser(user, book));
     }
 
-    if (method === 'POST' && path === '/api/auth/sign-out') {
+    if (method === "POST" && path === "/api/auth/sign-out") {
       if (link.token !== null) {
-        await ask(link, '/Sessions/Logout', { method: 'POST' }).catch(() => null);
+        await ask(link, "/Sessions/Logout", { method: "POST" }).catch(() => null);
       }
 
       links.keep({ ...link, token: null, userId: null, userName: null, isAdministrator: false });
@@ -427,7 +427,7 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
       return refused(401);
     }
 
-    if (method === 'GET' && path === '/api/profiles') {
+    if (method === "GET" && path === "/api/profiles") {
       const user = await me(link);
       const profile = user === null ? null : profileOfJellyfinUser(user, book);
 
@@ -439,47 +439,47 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
 
     const choosing = at(/^\/api\/profiles\/([^/]+)\/choose$/u);
 
-    if (method === 'POST' && choosing !== null) {
+    if (method === "POST" && choosing !== null) {
       const user = await me(link);
 
       return user === null ? refused(404) : answered(profileOfJellyfinUser(user, book));
     }
 
-    if (method === 'GET' && path === '/api/account/permissions') {
+    if (method === "GET" && path === "/api/account/permissions") {
       return answered({ permissions: [], newerPermissions: [], isAdministrator: false });
     }
 
-    if (method === 'GET' && path === '/api/libraries') {
+    if (method === "GET" && path === "/api/libraries") {
       return answered((await views(link)).map((view) => libraryOfJellyfinView(view, book)));
     }
 
-    if (method === 'GET' && path === '/api/library-facets') {
+    if (method === "GET" && path === "/api/library-facets") {
       return answered({ genres: [], decades: [], maxRating: 10 });
     }
 
     const inLibrary = at(/^\/api\/libraries\/([^/]+)\/items$/u);
 
-    if (method === 'GET' && inLibrary !== null) {
-      return answered(await listIn(link, [inLibrary[1] ?? ''], url));
+    if (method === "GET" && inLibrary !== null) {
+      return answered(await listIn(link, [inLibrary[1] ?? ""], url));
     }
 
-    if (method === 'GET' && path === '/api/library-items') {
-      const libraryIds = (url.searchParams.get('libraryIds') ?? '')
-        .split(',')
-        .filter((one) => one !== '');
+    if (method === "GET" && path === "/api/library-items") {
+      const libraryIds = (url.searchParams.get("libraryIds") ?? "")
+        .split(",")
+        .filter((one) => one !== "");
 
       return answered(await listIn(link, libraryIds, url));
     }
 
     const shows = at(/^\/api\/libraries\/([^/]+)\/shows$/u);
 
-    if (method === 'GET' && shows !== null) {
-      const libraryId = shows[1] ?? '';
+    if (method === "GET" && shows !== null) {
+      const libraryId = shows[1] ?? "";
       const series = await items(link, {
         ParentId: book.jellyfinIdOf(libraryId),
-        Recursive: 'true',
-        IncludeItemTypes: 'Series',
-        SortBy: 'SortName',
+        Recursive: "true",
+        IncludeItemTypes: "Series",
+        SortBy: "SortName",
       });
 
       return answered({
@@ -489,17 +489,17 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
 
     const show = at(/^\/api\/libraries\/([^/]+)\/shows\/([^/]+)$/u);
 
-    if (method === 'GET' && show !== null) {
-      const libraryId = show[1] ?? '';
-      const seriesId = book.jellyfinIdOf(show[2] ?? '');
+    if (method === "GET" && show !== null) {
+      const libraryId = show[1] ?? "";
+      const seriesId = book.jellyfinIdOf(show[2] ?? "");
       const series = await read(
         link,
-        `/Users/${link.userId ?? ''}/Items/${seriesId}`,
+        `/Users/${link.userId ?? ""}/Items/${seriesId}`,
         JellyfinItemSchema,
       );
       const episodes = await read(
         link,
-        `/Shows/${seriesId}/Episodes?${new URLSearchParams({ userId: link.userId ?? '', Fields: FIELDS }).toString()}`,
+        `/Shows/${seriesId}/Episodes?${new URLSearchParams({ userId: link.userId ?? "", Fields: FIELDS }).toString()}`,
         JellyfinItemsSchema,
       );
 
@@ -510,11 +510,11 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
 
     const media = at(/^\/api\/media\/([^/]+)$/u);
 
-    if (method === 'GET' && media !== null) {
-      const jellyfinId = book.jellyfinIdOf(media[1] ?? '');
+    if (method === "GET" && media !== null) {
+      const jellyfinId = book.jellyfinIdOf(media[1] ?? "");
       const item = await read(
         link,
-        `/Users/${link.userId ?? ''}/Items/${jellyfinId}`,
+        `/Users/${link.userId ?? ""}/Items/${jellyfinId}`,
         JellyfinItemSchema,
       );
       const libraryId = item === null ? null : await libraryOf(link, jellyfinId);
@@ -524,13 +524,13 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
         : answered(mediaDetailOfJellyfinItem(item, libraryId, contextOf(link)));
     }
 
-    if (method === 'GET' && path === '/api/up-next') {
-      const viewsHere = (await views(link)).filter((view) => view.CollectionType === 'tvshows');
+    if (method === "GET" && path === "/api/up-next") {
+      const viewsHere = (await views(link)).filter((view) => view.CollectionType === "tvshows");
       const episodes = await Promise.all(
         viewsHere.map(async (view) => {
           const next = await read(
             link,
-            `/Shows/NextUp?${new URLSearchParams({ userId: link.userId ?? '', ParentId: view.Id, Fields: FIELDS }).toString()}`,
+            `/Shows/NextUp?${new URLSearchParams({ userId: link.userId ?? "", ParentId: view.Id, Fields: FIELDS }).toString()}`,
             JellyfinItemsSchema,
           );
 
@@ -544,22 +544,22 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
       return answered({ episodes: episodes.flat() });
     }
 
-    if (method === 'GET' && path === '/api/coming-up') {
+    if (method === "GET" && path === "/api/coming-up") {
       return answered({ shows: [] });
     }
 
-    if (method === 'GET' && path === '/api/progress') {
+    if (method === "GET" && path === "/api/progress") {
       const [started, finished] = await Promise.all([
         items(link, {
-          Recursive: 'true',
-          IncludeItemTypes: 'Movie,Episode',
-          Filters: 'IsResumable',
+          Recursive: "true",
+          IncludeItemTypes: "Movie,Episode",
+          Filters: "IsResumable",
           Limit: MOST_AT_ONCE.toString(),
         }),
         items(link, {
-          Recursive: 'true',
-          IncludeItemTypes: 'Movie,Episode',
-          Filters: 'IsPlayed',
+          Recursive: "true",
+          IncludeItemTypes: "Movie,Episode",
+          Filters: "IsPlayed",
           Limit: MOST_AT_ONCE.toString(),
         }),
       ]);
@@ -573,29 +573,29 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
 
     const progress = at(/^\/api\/media\/([^/]+)\/progress$/u);
 
-    if (method === 'PUT' && progress !== null) {
-      return recordProgress(link, progress[1] ?? '', body);
+    if (method === "PUT" && progress !== null) {
+      return recordProgress(link, progress[1] ?? "", body);
     }
 
-    if (method === 'DELETE' && progress !== null) {
-      const jellyfinId = book.jellyfinIdOf(progress[1] ?? '');
+    if (method === "DELETE" && progress !== null) {
+      const jellyfinId = book.jellyfinIdOf(progress[1] ?? "");
 
-      await ask(link, `/UserPlayedItems/${jellyfinId}?userId=${link.userId ?? ''}`, {
-        method: 'DELETE',
+      await ask(link, `/UserPlayedItems/${jellyfinId}?userId=${link.userId ?? ""}`, {
+        method: "DELETE",
       });
-      await ask(link, `/UserItems/${jellyfinId}/UserData?userId=${link.userId ?? ''}`, {
-        method: 'POST',
+      await ask(link, `/UserItems/${jellyfinId}/UserData?userId=${link.userId ?? ""}`, {
+        method: "POST",
         body: { PlaybackPositionTicks: 0 },
       });
 
       return answered(null, 204);
     }
 
-    if (method === 'GET' && path === '/api/favourites') {
+    if (method === "GET" && path === "/api/favourites") {
       const kept = await items(link, {
-        Recursive: 'true',
-        IncludeItemTypes: 'Movie,Episode',
-        Filters: 'IsFavorite',
+        Recursive: "true",
+        IncludeItemTypes: "Movie,Episode",
+        Filters: "IsFavorite",
         Limit: MOST_AT_ONCE.toString(),
       });
 
@@ -610,12 +610,12 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
 
     const favourite = at(/^\/api\/media\/([^/]+)\/favourite$/u);
 
-    if ((method === 'PUT' || method === 'DELETE') && favourite !== null) {
+    if ((method === "PUT" || method === "DELETE") && favourite !== null) {
       await ask(
         link,
-        `/UserFavoriteItems/${book.jellyfinIdOf(favourite[1] ?? '')}?userId=${link.userId ?? ''}`,
+        `/UserFavoriteItems/${book.jellyfinIdOf(favourite[1] ?? "")}?userId=${link.userId ?? ""}`,
         {
-          method: method === 'PUT' ? 'POST' : 'DELETE',
+          method: method === "PUT" ? "POST" : "DELETE",
         },
       );
 
@@ -624,20 +624,20 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
 
     const starting = at(/^\/api\/playback\/([^/]+)\/session$/u);
 
-    if (method === 'POST' && starting !== null && starting[1] !== 'session') {
-      return startPlayback(link, starting[1] ?? '', body);
+    if (method === "POST" && starting !== null && starting[1] !== "session") {
+      return startPlayback(link, starting[1] ?? "", body);
     }
 
     const stopping = at(/^\/api\/playback\/session\/([^/]+)$/u);
 
-    if (method === 'DELETE' && stopping !== null) {
-      const sessionId = stopping[1] ?? '';
+    if (method === "DELETE" && stopping !== null) {
+      const sessionId = stopping[1] ?? "";
       const play = playing.get(sessionId);
 
       if (play !== undefined) {
         playing.delete(sessionId);
-        await ask(link, '/Sessions/Playing/Stopped', {
-          method: 'POST',
+        await ask(link, "/Sessions/Playing/Stopped", {
+          method: "POST",
           body: {
             ItemId: play.itemId,
             MediaSourceId: play.mediaSourceId,
@@ -651,7 +651,7 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
     }
 
     if (
-      method === 'POST' &&
+      method === "POST" &&
       /^\/api\/playback\/(session\/[^/]+\/(heartbeat|begin)|problems)$/u.test(path)
     ) {
       return answered(null, 204);
@@ -663,11 +663,11 @@ const createJellyfinAnswers = ({ links, book, send, device }: JellyfinAnswering)
   return {
     answer: async (link: JellyfinLink, request: Request): Promise<Response> => {
       const text =
-        request.method === 'GET' || request.method === 'HEAD' ? '' : await request.text();
+        request.method === "GET" || request.method === "HEAD" ? "" : await request.text();
       let body: JsonValue | null = null;
 
       try {
-        body = text === '' ? null : JsonValueSchema.parse(JSON.parse(text));
+        body = text === "" ? null : JsonValueSchema.parse(JSON.parse(text));
       } catch {
         body = null;
       }

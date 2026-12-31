@@ -4,14 +4,28 @@ description: How Valence is tested, from co-located Vitest suites and in-memory 
 order: 5
 ---
 
-Every function and every component in Valence has a test, written with Vitest, or with `jest-expo` in the phone and TV apps and `packages/native`, and kept beside the code it covers. Rust is tested with `cargo test`. This page explains the conventions, the helpers that make tests cheap to write, the coverage floors CI holds you to and how to run a single package or file.
+Every behaviour in Valence has a test, written with Vitest, or with `jest-expo` in the phone and TV apps and `packages/native`, and kept beside the code it is about. Rust is tested with `cargo test`. This page explains the conventions, the helpers that make tests cheap to write, the coverage floors and how to run a single package or file.
+
+## What deserves a test
+
+A test earns its place by failing when Valence stops doing something somebody relies on. Write one for:
+
+- what a person can do, and what they then see, once, at the component that owns the flow
+- a decision, such as what is shown when something is empty, offline, refused, or served by an older server
+- errors, permissions and privacy
+- what a client sends and a server answers
+- parsing, formatting, ordering, matching and negotiation
+- accessibility somebody relies on: a name that is worked out, focus, announcements, reduced motion
+- a bug that was fixed
+
+Do not write one to check that a prop, a class, a child or fixed words reach the page, that a component renders, what a type, lint rule or library already guarantees, or what another test already proves. A component whose behaviour is proved by its parent's test needs no file of its own.
 
 ## Ground rules
 
 - Tests are co-located. `formatDuration.ts` has `formatDuration.test.ts` next to it, and `MediaCard.tsx` has `MediaCard.test.tsx`.
 - Components are tested with Vitest and React Testing Library. Query by role and accessible name, not by test id or class. If a component is hard to query by role, that is usually an accessibility defect in the component, not a testing problem.
 - The coding rules apply to tests as well. `any`, `unknown` and `as` are banned in test files too, and only the colour rule is relaxed for them. See [Coding standard](/develop/coding-standard).
-- Coverage thresholds are enforced in CI and are never lowered to make a build pass. Raising them is a pull request of its own.
+- Coverage thresholds are a floor that catches tests being lost, not a target. They are never lowered to make a build pass, and changing one is a pull request of its own.
 - Tests that need media fixtures skip with a message naming the command that builds the missing tier. They never silently pass.
 - Nothing in a unit test talks to a real network, a database server or a real FFmpeg. A test that needs a real database opens PGlite, Postgres in memory. It can be run again on MySQL and MariaDB by hand, as [Tests on MySQL and MariaDB](#tests-on-mysql-and-mariadb) describes. The rest live in the Rust integration tests and the media pipeline workflow.
 
@@ -52,39 +66,44 @@ The screens suite is large and runs jsdom. If a different test fails on each run
 
 ## Coverage thresholds
 
-Each package sets its own thresholds in its `vitest.config.ts`. Lines, functions, branches and statements are measured.
+Each package that has thresholds sets them in its `vitest.config.ts`. Lines, functions, branches and statements are measured.
 
-| Package                                                      | Lines | Functions | Branches | Statements | Environment |
-| ------------------------------------------------------------ | ----- | --------- | -------- | ---------- | ----------- |
-| `@valence/contracts`, `@valence/core`, `@valence/plugin-sdk` | 90    | 90        | 90       | 90         | node        |
-| `@valence/client`                                            | 90    | 90        | 90       | 90         | jsdom       |
-| `@valence/server`                                            | 90    | 90        | 90       | 90         | node        |
-| `@valence/requests`                                          | 90    | 90        | 90       | 90         | node        |
-| `@valence/ui`                                                | 90    | 90        | 83       | 90         | jsdom       |
-| `@valence/screens`                                           | 90    | 83        | 84       | 90         | jsdom       |
-| `@valence/web`                                               | 90    | 83        | 84       | 90         | jsdom       |
-| `@valence/desktop`                                           | 90    | 83        | 84       | 90         | jsdom       |
-| `@valence/landing`, `@valence/docs`                          | 90    | 90        | 83       | 90         | jsdom       |
+| Package                                                                           | Lines | Functions | Branches | Statements | Environment |
+| --------------------------------------------------------------------------------- | ----- | --------- | -------- | ---------- | ----------- |
+| `@valence/contracts`, `@valence/core`, `@valence/database`, `@valence/plugin-sdk` | 90    | 90        | 90       | 90         | node        |
+| `@valence/i18n`                                                                   | 90    | 90        | 88       | 90         | node        |
+| `@valence/requests`                                                               | 90    | 90        | 84       | 90         | node        |
+| `@valence/server`                                                                 | 88    | 86        | 79       | 88         | node        |
+| `@valence/client`                                                                 | 90    | 85        | 88       | 90         | jsdom       |
+| `@valence/screens`                                                                | 84    | 77        | 78       | 84         | jsdom       |
+| `@valence/ui`                                                                     | 83    | 83        | 74       | 82         | jsdom       |
+| `@valence/labs-core`                                                              | 90    | 90        | 85       | 90         | jsdom       |
+| `@valence/labs-graphs`                                                            | 82    | 81        | 76       | 83         | jsdom       |
+| `@valence/labs-screens`                                                           | 72    | 75        | 90       | 73         | jsdom       |
+| `@valence/web`                                                                    | 90    | 74        | 84       | 90         | jsdom       |
+| `@valence/desktop`                                                                | 90    | 83        | 81       | 90         | jsdom       |
+| `@valence/docs`, `@valence/metrics`                                               | 90    | 90        | 83       | 90         | jsdom       |
+| `@valence/landing`                                                                | 76    | 53        | 73       | 76         | jsdom       |
 
-The server excludes `src/db/postgres/Schema.ts` and `src/jobs/createInertJobQueue.ts` from coverage, and the requests service excludes its `Schema.ts` and `Main.ts`. Everything else counts. A drop below a threshold fails the package's test job.
+The server excludes `src/db/postgres/Schema.ts` and `src/jobs/createInertJobQueue.ts` from coverage, and the requests service excludes its `Schema.ts` and `Main.ts`. Everything else counts. A drop below a threshold fails the package's test job in CI, except for the server and screens: their tests are split across jobs that each see only part of the coverage, so run those with `--coverage` yourself. The phone and TV apps report coverage but have no thresholds.
 
 ## Testing components
 
 Component tests render with Testing Library and query the way a person would.
 
 ```tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { Button } from './Button';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { Button } from "./Button";
 
-describe('Button', () => {
-  it('calls onClick when pressed', async () => {
+describe("Button", () => {
+  it("calls onClick when pressed", async () => {
     const onClick = vi.fn();
     const user = userEvent.setup();
     render(<Button onClick={onClick}>Play</Button>);
 
-    await user.click(screen.getByRole('button', { name: 'Play' }));
+    await user.click(screen.getByRole("button", { name: "Play" }));
 
     expect(onClick).toHaveBeenCalledOnce();
   });
@@ -118,19 +137,19 @@ Test the client without a socket. `createRealtimeClient` takes its `connect`, `s
 The server is built for tests. `createApp` takes every service as an argument, and each service has an in-memory twin named `createMemory...` beside its real, database backed one. A test builds an application over memory services and drives it with `app.request`, so it runs the real routes, validation, session gate and permission checks with no Postgres.
 
 ```ts
-import { describe, expect, it } from 'vitest';
-import { createApp } from './App';
-import { createMemoryAuth } from './auth/createMemoryAuth';
-import { createMemoryLibraryService } from '@ValenceServer/library/createMemoryLibraryService';
-import { createMemoryWatchProgressService } from '@ValenceServer/progress/createMemoryWatchProgressService';
-import { createMemoryFavouriteService } from '@ValenceServer/favourites/createMemoryFavouriteService';
-import { createMemoryRatingService } from '@ValenceServer/ratings/createMemoryRatingService';
-import { createMemorySegmentService } from '@ValenceServer/segments/createMemorySegmentService';
-import { createMemorySubtitleService } from '@ValenceServer/subtitles/createMemorySubtitleService';
-import { createMemoryPlaybackService } from '@ValenceServer/playback/createMemoryPlaybackService';
+import { describe, expect, it } from "vitest";
+import { createApp } from "./App";
+import { createMemoryAuth } from "./auth/createMemoryAuth";
+import { createMemoryLibraryService } from "@ValenceServer/library/createMemoryLibraryService";
+import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
+import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
+import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
+import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
+import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
+import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
 
-describe('createApp', () => {
-  it('reports ok when the media service answers', async () => {
+describe("createApp", () => {
+  it("reports ok when the media service answers", async () => {
     const { auth, settings } = createMemoryAuth();
     const app = createApp({
       auth,
@@ -147,16 +166,16 @@ describe('createApp', () => {
       isTranscoderReachable: () => Promise.resolve(true),
     });
 
-    const response = await app.request('/api/health');
+    const response = await app.request("/api/health");
 
-    expect(await response.json()).toMatchObject({ status: 'ok', transcoderReachable: true });
+    expect(await response.json()).toMatchObject({ status: "ok", transcoderReachable: true });
   });
 });
 ```
 
 For routes behind the session gate, `signedInApp` in `apps/server/src/auth/signUpForTest.ts` wraps an app so every request carries a real session cookie: the account is made in-process, as an administrator would add it, and then signed in through the real sign-in endpoint. Pass it the `auth` the app was built with. Pass `isAdministrator` together with the memory store to promote the account when a route needs more than being signed in.
 
-The memory family covers auth, permissions, libraries, books, downloads, favourites, hiding, history, household, jobs, notifications, playback, profiles, progress, ratings, re-encoding, segments, settings, sharing, splash screens, subtitles and webhooks. When you add a service, add its in-memory twin and test both against the same expectations.
+The memory family covers auth, permissions, libraries, books, downloads, favourites, hiding, history, household, jobs, notifications, playback, profiles, progress, ratings, re-encoding, segments, settings, sharing, splash screens, subtitles and webhooks. When you add a service, add its in-memory twin, and test the real one. A twin stands in for a service in other tests and has none of its own.
 
 The same construction writes the API document. `writeOpenApiDocument.ts` builds an app over memory services and requests `/api/openapi.json`, which is how the docs site gets its reference with no database.
 
@@ -165,18 +184,18 @@ The same construction writes the API document. `writeOpenApiDocument.ts` builds 
 Some faults are in the text of a query rather than in anything the database does with it. For those, build the query and read its SQL with Drizzle's `toSQL()`, which never touches the connection. A `pg` pool only connects at its first query, so pointing one at an unreachable address is safe.
 
 ```ts
-import { eq } from 'drizzle-orm';
-import { describe, expect, it } from 'vitest';
-import { createDatabase } from '#dialect/createDatabase';
-import { share } from '#dialect/Schema';
+import { eq } from "drizzle-orm";
+import { describe, expect, it } from "vitest";
+import { createDatabase } from "#dialect/createDatabase";
+import { share } from "#dialect/Schema";
 
-const NOWHERE = 'postgres://nobody@localhost:1/none';
+const NOWHERE = "postgres://nobody@localhost:1/none";
 
-describe('the share listing', () => {
-  it('asks for the share by id', () => {
+describe("the share listing", () => {
+  it("asks for the share by id", () => {
     const { db } = createDatabase(NOWHERE);
 
-    const asked = db.select().from(share).where(eq(share.createdBy, 'ada')).toSQL().sql;
+    const asked = db.select().from(share).where(eq(share.createdBy, "ada")).toSQL().sql;
 
     expect(asked).toContain('"share"."createdBy"');
   });
@@ -274,7 +293,7 @@ The jsdom suites of `@valence/screens`, `@valence/ui`, `@valence/client` and `@v
 ## Writing a good test here
 
 - Name the behaviour, not the function: `it('does not call onClick when disabled')`.
-- Assert one thing per test, and put the setup a reader needs inside the test.
+- Follow one flow per test, asserting what matters along it rather than one test per assertion, and put the setup a reader needs inside the test.
 - Prefer real objects and in-memory twins over mocks. A mock proves you called what you said you would call.
 - Test the failure the code exists to prevent. Many tests here name the incident that motivated them.
 - Parse untrusted responses with a Zod schema in the test too, rather than casting.

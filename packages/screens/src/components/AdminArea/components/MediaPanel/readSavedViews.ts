@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { TITLE_SHOWS, TITLE_SORTS } from '@ValenceContracts/schemas/TitleList';
-import type { SavedView } from './SavedView.types';
+import { z } from "zod";
+import { TITLE_SHOWS, TITLE_SORTS } from "@ValenceContracts/schemas/TitleList";
+import type { SavedView } from "./SavedView.types";
 
-const STORAGE_KEY = 'valence.mediaSavedViews';
+const STORAGE_KEY = "valence.mediaSavedViews";
 
 const SavedViewsSchema = z
   .array(

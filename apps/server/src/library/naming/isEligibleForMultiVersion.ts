@@ -1,4 +1,4 @@
-import { cleanString } from './cleanString';
+import { cleanString } from "./cleanString";
 
 /**
  * Whether a file in a film's folder can be one version of that film, by Jellyfin's rule: its name
@@ -19,10 +19,10 @@ const isEligibleForMultiVersion = (folderName: string, fileStem: string): boolea
   const cleaned = (cleanString(rest) ?? rest).trim();
 
   return (
-    cleaned === '' ||
-    cleaned.startsWith('-') ||
-    cleaned.startsWith('_') ||
-    cleaned.startsWith('.') ||
+    cleaned === "" ||
+    cleaned.startsWith("-") ||
+    cleaned.startsWith("_") ||
+    cleaned.startsWith(".") ||
     /^\[[^\]]*\]/u.test(cleaned)
   );
 };

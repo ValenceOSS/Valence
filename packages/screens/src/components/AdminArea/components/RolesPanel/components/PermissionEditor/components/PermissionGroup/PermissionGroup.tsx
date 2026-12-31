@@ -1,5 +1,5 @@
-import type { PermissionGroupProps } from './PermissionGroup.types';
-import { say } from '@ValenceI18n/say';
+import type { PermissionGroupProps } from "./PermissionGroup.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One group of permissions as a card of its own, named above with how many of them the role holds,
@@ -15,7 +15,7 @@ const PermissionGroup = ({ heading, heldCount, totalCount, children }: Permissio
     <header className="flex items-baseline justify-between gap-3 px-1">
       <h4 className="text-sm font-medium text-text-muted">{heading}</h4>
       <span className="text-xs tabular-nums text-text-muted">
-        {say('common.doneOfTotal', {
+        {t("common.doneOfTotal", {
           done: heldCount.toString(),
           total: totalCount.toString(),
         })}
@@ -28,6 +28,6 @@ const PermissionGroup = ({ heading, heldCount, totalCount, children }: Permissio
   </section>
 );
 
-PermissionGroup.displayName = 'PermissionGroup';
+PermissionGroup.displayName = "PermissionGroup";
 
 export { PermissionGroup };

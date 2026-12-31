@@ -1,7 +1,7 @@
-import { readdir } from 'node:fs/promises';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { notAllowedTo } from './notAllowedTo';
+import { readdir } from "node:fs/promises";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { notAllowedTo } from "./notAllowedTo";
 
 /**
  * Says why a scan could not look inside a folder, trying it once more to find out: this server is
@@ -10,23 +10,23 @@ import { notAllowedTo } from './notAllowedTo';
  * @param path - The folder.
  * @returns Why nothing in it was read.
  */
-const folderProblemOf = async (path: string): Promise<Said> => {
+const folderProblemOf = async (path: string): Promise<Message> => {
   const code = await readdir(path).then(
     () => null,
     (error: NodeJS.ErrnoException) => error.code ?? error.message,
   );
 
   if (code === null) {
-    return saying('server.library.unreadable.folderTooDeep');
+    return toMessage("server.library.unreadable.folderTooDeep");
   }
 
-  if (code === 'EACCES' || code === 'EPERM') {
-    return notAllowedTo('folder');
+  if (code === "EACCES" || code === "EPERM") {
+    return notAllowedTo("folder");
   }
 
-  return code === 'ENOENT'
-    ? saying('server.library.unreadable.folderIsGone')
-    : saying('server.library.unreadable.folderFailed', { detail: code });
+  return code === "ENOENT"
+    ? toMessage("server.library.unreadable.folderIsGone")
+    : toMessage("server.library.unreadable.folderFailed", { detail: code });
 };
 
 export { folderProblemOf };

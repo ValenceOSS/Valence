@@ -1,7 +1,7 @@
-import { ArrowUpRight as ArrowUpRightIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { Link } from '@ValenceUI/Link';
-import type { OpenOnSiteProps } from './OpenOnSite.types';
+import { ArrowUpRight as ArrowUpRightIcon } from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import type { OpenOnSiteProps } from "./OpenOnSite.types";
 
 /**
  * A small arrow that opens the page of one of a title's ids on the site it belongs to, small enough
@@ -15,12 +15,12 @@ const OpenOnSite = ({ href, label }: OpenOnSiteProps) => (
     href={href}
     look="bare"
     label={label}
-    className="flex size-6 items-center justify-center rounded-md text-text-muted transition-colors duration-[var(--duration-fast)] hover:bg-[var(--surface-active)] hover:text-text motion-reduce:transition-none"
+    className="flex size-6 items-center justify-center rounded-md text-muted transition-colors duration-[var(--duration-fast)] pointer-fine:hover:bg-wash pointer-fine:hover:text-text motion-reduce:transition-none"
   >
     <Icon of={ArrowUpRightIcon} size={14} />
   </Link>
 );
 
-OpenOnSite.displayName = 'OpenOnSite';
+OpenOnSite.displayName = "OpenOnSite";
 
 export { OpenOnSite };

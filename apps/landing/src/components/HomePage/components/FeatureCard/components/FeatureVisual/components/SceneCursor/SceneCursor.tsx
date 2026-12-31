@@ -3,12 +3,12 @@ import {
   CursorClick as CursorClickIcon,
   HandClosed as HandClosedIcon,
   HandOpen as HandOpenIcon,
-} from '@keyline-icons/react/fill';
-import { Easing, interpolate, useCurrentFrame } from 'remotion';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { POINTER_LOOK } from '@ValenceLanding/components/SiteCursor/POINTER_LOOK';
-import type { SceneCursorProps } from './SceneCursor.types';
+} from "@keyline-icons/react/fill";
+import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
+import { POINTER_LOOK } from "@ValenceLanding/components/SiteCursor/POINTER_LOOK";
+import type { SceneCursorProps } from "./SceneCursor.types";
 
 const PRESS_FRAMES = 7;
 
@@ -21,7 +21,7 @@ const PRESS_FRAMES = 7;
  * @param path - Where it is at which frame, and where it presses.
  * @param look - An arrow for pressing things, or a hand that closes on what it drags.
  */
-const SceneCursor = ({ path, look = 'pointer' }: SceneCursorProps) => {
+const SceneCursor = ({ path, look = "pointer" }: SceneCursorProps) => {
   const frame = useCurrentFrame();
   const frames = path.map((stop) => stop.at);
   const easing = Easing.inOut((at) => Easing.cubic(at));
@@ -31,8 +31,8 @@ const SceneCursor = ({ path, look = 'pointer' }: SceneCursorProps) => {
     path.map((stop) => stop.x),
     {
       easing,
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
     },
   );
   const y = interpolate(
@@ -41,8 +41,8 @@ const SceneCursor = ({ path, look = 'pointer' }: SceneCursorProps) => {
     path.map((stop) => stop.y),
     {
       easing,
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
     },
   );
   const isPressing = path.some(
@@ -54,20 +54,20 @@ const SceneCursor = ({ path, look = 'pointer' }: SceneCursorProps) => {
 
   return (
     <span
-      className={cn('pointer-events-none absolute z-20', POINTER_LOOK)}
+      className={cn("pointer-events-none absolute z-20", POINTER_LOOK)}
       style={{
         left: `${x.toString()}%`,
         top: `${y.toString()}%`,
         transform:
-          look === 'drag'
-            ? `translate(-50%, -50%) scale(${isPressing ? '0.92' : '1'})`
-            : `scale(${isPressing ? '0.88' : '1'})`,
-        transformOrigin: look === 'drag' ? 'center' : 'top left',
+          look === "drag"
+            ? `translate(-50%, -50%) scale(${isPressing ? "0.92" : "1"})`
+            : `scale(${isPressing ? "0.88" : "1"})`,
+        transformOrigin: look === "drag" ? "center" : "top left",
       }}
     >
       <Icon
         of={
-          look === 'drag'
+          look === "drag"
             ? isPressing
               ? HandClosedIcon
               : HandOpenIcon
@@ -81,6 +81,6 @@ const SceneCursor = ({ path, look = 'pointer' }: SceneCursorProps) => {
   );
 };
 
-SceneCursor.displayName = 'SceneCursor';
+SceneCursor.displayName = "SceneCursor";
 
 export { SceneCursor };

@@ -1,5 +1,5 @@
-import { StyleSheet } from 'react-native';
-import type { Animated } from 'react-native';
+import { StyleSheet } from "react-native";
+import type { Animated } from "react-native";
 
 const WIDER_BY = 140 / 132;
 
@@ -19,7 +19,7 @@ const layersStylesOf = (width: number, height: number, layers: readonly Animated
   const wide = high * WIDER_BY;
 
   return {
-    box: { width, height, alignItems: 'center', justifyContent: 'center' } as const,
+    box: { width, height, alignItems: "center", justifyContent: "center" } as const,
     frame: { width: wide, height: high },
     layers: layers.map((fall) => [
       StyleSheet.absoluteFill,

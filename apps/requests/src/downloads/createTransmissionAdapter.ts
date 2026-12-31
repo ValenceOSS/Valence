@@ -1,19 +1,19 @@
-import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { createClientCaller } from '@ValenceRequests/downloads/createClientCaller';
-import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
+import { isSingleMagnetLink } from "@ValenceRequests/indexers/isSingleMagnetLink";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { createClientCaller } from "@ValenceRequests/downloads/createClientCaller";
+import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
 import type {
   ClientFetch,
   ClientItem,
   ClientSettings,
   DownloadClientAdapter,
-} from '@ValenceRequests/downloads/DownloadClientAdapter';
-import type { TorrentLayout } from '@ValenceRequests/downloads/TorrentLayout';
-import type { QueuedDownloadState } from '@ValenceContracts/schemas/DownloadQueue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { saying } from '@ValenceI18n/saying';
+} from "@ValenceRequests/downloads/DownloadClientAdapter";
+import type { TorrentLayout } from "@ValenceRequests/downloads/TorrentLayout";
+import type { QueuedDownloadState } from "@ValenceContracts/schemas/DownloadQueue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const AnswerSchema = z.object({
   result: z.string(),
@@ -27,7 +27,7 @@ const TorrentSchema = z.object({
   name: z.string(),
   status: z.number().int(),
   error: z.number().int().default(0),
-  errorString: z.string().default(''),
+  errorString: z.string().default(""),
   percentDone: z.number(),
   metadataPercentComplete: z.number().default(1),
   sizeWhenDone: z.number(),
@@ -38,7 +38,7 @@ const TorrentSchema = z.object({
   peersSendingToUs: z.number().int(),
   peersGettingFromUs: z.number().int(),
   labels: z.array(z.string()).default([]),
-  downloadDir: z.string().default(''),
+  downloadDir: z.string().default(""),
   uploadedEver: z.number().optional(),
   secondsSeeding: z.number().optional(),
 });
@@ -58,24 +58,24 @@ const LayoutSchema = z.array(
 const StatsSchema = z.object({ downloadSpeed: z.number(), uploadSpeed: z.number() });
 
 const FIELDS = [
-  'hashString',
-  'name',
-  'status',
-  'error',
-  'errorString',
-  'percentDone',
-  'metadataPercentComplete',
-  'sizeWhenDone',
-  'leftUntilDone',
-  'rateDownload',
-  'rateUpload',
-  'eta',
-  'peersSendingToUs',
-  'peersGettingFromUs',
-  'labels',
-  'downloadDir',
-  'uploadedEver',
-  'secondsSeeding',
+  "hashString",
+  "name",
+  "status",
+  "error",
+  "errorString",
+  "percentDone",
+  "metadataPercentComplete",
+  "sizeWhenDone",
+  "leftUntilDone",
+  "rateDownload",
+  "rateUpload",
+  "eta",
+  "peersSendingToUs",
+  "peersGettingFromUs",
+  "labels",
+  "downloadDir",
+  "uploadedEver",
+  "secondsSeeding",
 ];
 
 const LOCAL_ERROR = 3;
@@ -88,13 +88,13 @@ const LOCAL_ERROR = 3;
  * @returns The RPC address.
  */
 const rpcAddressOf = (url: string): string => {
-  const base = url.replace(/\/+$/, '');
+  const base = url.replace(/\/+$/, "");
 
-  if (base.endsWith('/rpc')) {
+  if (base.endsWith("/rpc")) {
     return base;
   }
 
-  return base.endsWith('/web') ? base.replace(/\/web$/, '/rpc') : `${base}/transmission/rpc`;
+  return base.endsWith("/web") ? base.replace(/\/web$/, "/rpc") : `${base}/transmission/rpc`;
 };
 
 /**
@@ -107,29 +107,29 @@ const rpcAddressOf = (url: string): string => {
  */
 const stateOf = (torrent: z.infer<typeof TorrentSchema>): QueuedDownloadState => {
   if (torrent.error === LOCAL_ERROR) {
-    return 'failed';
+    return "failed";
   }
 
   if (torrent.percentDone >= 1 && (torrent.status === 0 || torrent.status >= 5)) {
-    return 'done';
+    return "done";
   }
 
   switch (torrent.status) {
     case 0:
-      return 'paused';
+      return "paused";
     case 1:
     case 2:
-      return 'processing';
+      return "processing";
     case 4:
       if (torrent.metadataPercentComplete < 1) {
-        return 'metadata';
+        return "metadata";
       }
 
       return torrent.rateDownload === 0 && torrent.peersSendingToUs === 0
-        ? 'stalled'
-        : 'downloading';
+        ? "stalled"
+        : "downloading";
     default:
-      return 'queued';
+      return "queued";
   }
 };
 
@@ -147,21 +147,23 @@ const readTorrent = (torrent: z.infer<typeof TorrentSchema>): ClientItem => {
     title: torrent.name,
     state,
     problem:
-      torrent.error === 0 || torrent.errorString === '' ? null : sayVerbatim(torrent.errorString),
+      torrent.error === 0 || torrent.errorString === ""
+        ? null
+        : verbatimMessage(torrent.errorString),
     progress: Math.min(Math.max(torrent.percentDone, 0), 1),
-    sizeBytes: state === 'metadata' ? null : torrent.sizeWhenDone,
+    sizeBytes: state === "metadata" ? null : torrent.sizeWhenDone,
     doneBytes: torrent.sizeWhenDone - torrent.leftUntilDone,
     downloadBytesPerSecond: torrent.rateDownload,
     uploadBytesPerSecond: torrent.rateUpload,
-    secondsLeft: state === 'downloading' && torrent.eta >= 0 ? torrent.eta : null,
+    secondsLeft: state === "downloading" && torrent.eta >= 0 ? torrent.eta : null,
     seeds: torrent.peersSendingToUs,
     peers: torrent.peersGettingFromUs,
     uploadedBytes: torrent.uploadedEver ?? null,
     seedingSeconds: torrent.secondsSeeding ?? null,
     path:
-      torrent.downloadDir === ''
+      torrent.downloadDir === ""
         ? null
-        : `${torrent.downloadDir.replace(/\/+$/, '')}/${torrent.name}`,
+        : `${torrent.downloadDir.replace(/\/+$/, "")}/${torrent.name}`,
   };
 };
 
@@ -180,19 +182,19 @@ const createTransmissionAdapter = (
 ): DownloadClientAdapter => {
   const call = createClientCaller(fetch, settings.name);
   const address = rpcAddressOf(settings.url);
-  let sessionId = '';
+  let sessionId = "";
 
   const rpc = async (method: string, parameters: Record<string, JsonValue> = {}) => {
     const send = () =>
       call(address, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'content-type': 'application/json',
-          'x-transmission-session-id': sessionId,
-          ...(settings.username === ''
+          "content-type": "application/json",
+          "x-transmission-session-id": sessionId,
+          ...(settings.username === ""
             ? {}
             : {
-                authorization: `Basic ${Buffer.from(`${settings.username}:${settings.password}`).toString('base64')}`,
+                authorization: `Basic ${Buffer.from(`${settings.username}:${settings.password}`).toString("base64")}`,
               }),
         },
         body: JSON.stringify({ method, arguments: parameters }),
@@ -201,20 +203,20 @@ const createTransmissionAdapter = (
     let response = await send();
 
     if (response.status === 409) {
-      sessionId = response.headers.get('x-transmission-session-id') ?? '';
+      sessionId = response.headers.get("x-transmission-session-id") ?? "";
       response = await send();
     }
 
     if (response.status === 401) {
       throw new DownloadClientFailure(
-        saying('common.nameRefusedTheUsernameOrPassword', { name: settings.name }),
-        'DownloadClientLoginRefused',
+        toMessage("common.nameRefusedTheUsernameOrPassword", { name: settings.name }),
+        "DownloadClientLoginRefused",
       );
     }
 
     if (!response.ok) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.clientAnsweredStatus', {
+        toMessage("requests.downloads.clientAnsweredStatus", {
           name: settings.name,
           status: response.status,
         }),
@@ -223,9 +225,9 @@ const createTransmissionAdapter = (
 
     const answer = AnswerSchema.parse(await response.json());
 
-    if (answer.result !== 'success') {
+    if (answer.result !== "success") {
       throw new DownloadClientFailure(
-        saying('requests.downloads.clientSaid', { name: settings.name, said: answer.result }),
+        toMessage("requests.downloads.clientSaid", { name: settings.name, said: answer.result }),
       );
     }
 
@@ -236,51 +238,51 @@ const createTransmissionAdapter = (
 
   return {
     version: async () =>
-      z.string().parse((await rpc('session-get', { fields: ['version'] }))['version']),
+      z.string().parse((await rpc("session-get", { fields: ["version"] }))["version"]),
 
     add: async (file, _title, category) => {
-      if (file.kind === 'link') {
+      if (file.kind === "link") {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNoDirectDownloads', { name: settings.name }),
+          toMessage("common.nameTakesNoDirectDownloads", { name: settings.name }),
         );
       }
 
-      if (file.kind === 'torrent' && file.onlyFile !== undefined) {
+      if (file.kind === "torrent" && file.onlyFile !== undefined) {
         throw new DownloadClientFailure(
-          saying('common.nameCannotFetchOneFileOfATorrent', { name: settings.name }),
+          toMessage("common.nameCannotFetchOneFileOfATorrent", { name: settings.name }),
         );
       }
 
-      if (file.kind === 'nzb') {
+      if (file.kind === "nzb") {
         throw new DownloadClientFailure(
-          saying('common.nameTakesTorrentsNotNZBs', { name: settings.name }),
+          toMessage("common.nameTakesTorrentsNotNZBs", { name: settings.name }),
         );
       }
 
-      if (file.kind === 'found') {
+      if (file.kind === "found") {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNoSoulseekReleases', { name: settings.name }),
+          toMessage("common.nameTakesNoSoulseekReleases", { name: settings.name }),
         );
       }
 
-      if (file.kind === 'magnet' && !isSingleMagnetLink(file.url)) {
+      if (file.kind === "magnet" && !isSingleMagnetLink(file.url)) {
         throw new DownloadClientFailure(
-          saying('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),
+          toMessage("requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent"),
         );
       }
 
       const added = await rpc(
-        'torrent-add',
-        file.kind === 'magnet'
+        "torrent-add",
+        file.kind === "magnet"
           ? { filename: file.url }
-          : { metainfo: Buffer.from(file.bytes).toString('base64') },
+          : { metainfo: Buffer.from(file.bytes).toString("base64") },
       );
       const { hashString } = AddedSchema.parse(
-        added['torrent-added'] ?? added['torrent-duplicate'],
+        added["torrent-added"] ?? added["torrent-duplicate"],
       );
       const hash = hashString.toLowerCase();
 
-      await rpc('torrent-set', { ...each(hash), labels: [category] });
+      await rpc("torrent-set", { ...each(hash), labels: [category] });
 
       return hash;
     },
@@ -288,12 +290,12 @@ const createTransmissionAdapter = (
     list: async () =>
       z
         .array(TorrentSchema)
-        .parse((await rpc('torrent-get', { fields: FIELDS }))['torrents'])
+        .parse((await rpc("torrent-get", { fields: FIELDS }))["torrents"])
         .filter((torrent) => torrent.labels.some((label) => settings.categories.includes(label)))
         .map(readTorrent),
 
     speeds: async () => {
-      const stats = StatsSchema.parse(await rpc('session-stats'));
+      const stats = StatsSchema.parse(await rpc("session-stats"));
 
       return {
         downloadBytesPerSecond: stats.downloadSpeed,
@@ -302,24 +304,24 @@ const createTransmissionAdapter = (
     },
 
     pause: async (hash) => {
-      await rpc('torrent-stop', each(hash));
+      await rpc("torrent-stop", each(hash));
     },
 
     resume: async (hash) => {
-      await rpc('torrent-start', each(hash));
+      await rpc("torrent-start", each(hash));
     },
 
     recheck: async (hash) => {
-      await rpc('torrent-verify', each(hash));
+      await rpc("torrent-verify", each(hash));
     },
 
     remove: async (hash, deleteData) => {
-      await rpc('torrent-remove', { ...each(hash), 'delete-local-data': deleteData });
+      await rpc("torrent-remove", { ...each(hash), "delete-local-data": deleteData });
     },
 
     files: async (hash) => {
       const found = FilesSchema.parse(
-        (await rpc('torrent-get', { ...each(hash), fields: ['files'] }))['torrents'],
+        (await rpc("torrent-get", { ...each(hash), fields: ["files"] }))["torrents"],
       );
       const files = found[0]?.files ?? [];
 
@@ -328,8 +330,8 @@ const createTransmissionAdapter = (
 
     layout: async (hash) => {
       const [found] = LayoutSchema.parse(
-        (await rpc('torrent-get', { ...each(hash), fields: ['files', 'wanted', 'pieceSize'] }))[
-          'torrents'
+        (await rpc("torrent-get", { ...each(hash), fields: ["files", "wanted", "pieceSize"] }))[
+          "torrents"
         ],
       );
 
@@ -337,7 +339,7 @@ const createTransmissionAdapter = (
         return null;
       }
 
-      const files: TorrentLayout['files'] = [];
+      const files: TorrentLayout["files"] = [];
       let offsetBytes = 0;
 
       for (const [at, file] of found.files.entries()) {
@@ -358,7 +360,7 @@ const createTransmissionAdapter = (
         return;
       }
 
-      await rpc('torrent-set', { ...each(hash), 'files-unwanted': [...indices] });
+      await rpc("torrent-set", { ...each(hash), "files-unwanted": [...indices] });
     },
 
     want: async (hash, indices) => {
@@ -366,7 +368,7 @@ const createTransmissionAdapter = (
         return;
       }
 
-      await rpc('torrent-set', { ...each(hash), 'files-wanted': [...indices] });
+      await rpc("torrent-set", { ...each(hash), "files-wanted": [...indices] });
     },
   };
 };

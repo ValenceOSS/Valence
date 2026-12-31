@@ -1,4 +1,4 @@
-import type { NewWebhook, Refusal } from '@ValenceClient/admin/fetchWebhooks';
+import type { NewWebhook, Refusal } from "@ValenceClient/admin/fetchWebhooks";
 
 type NewWebhookDialogProps = {
   isOpen: boolean;

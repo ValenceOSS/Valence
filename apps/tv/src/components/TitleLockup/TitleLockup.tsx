@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
-import { titleLogoUrl } from '@ValenceClient/library/titleLogoUrl';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { TitleLockupProps } from './TitleLockup.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useState } from "react";
+import { StyleSheet, Text } from "react-native";
+import { titleLogoUrl } from "@ValenceClient/library/titleLogoUrl";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { TitleLockupProps } from "./TitleLockup.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const LOGO = { width: 640, height: 200 };
 
@@ -42,7 +42,7 @@ const TitleLockup = ({
     <Artwork
       path={path}
       fit="contain"
-      anchor={isSeated ? 'bottomLeft' : 'left'}
+      anchor={isSeated ? "bottomLeft" : "left"}
       style={[LOGO, styles.logo]}
       onMissing={() => {
         setHasNoLogo(true);
@@ -51,15 +51,15 @@ const TitleLockup = ({
   );
 };
 
-TitleLockup.displayName = 'TitleLockup';
+TitleLockup.displayName = "TitleLockup";
 
 const styles = StyleSheet.create({
-  logo: { backgroundColor: 'transparent' },
+  logo: { backgroundColor: "transparent" },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
-    fontWeight: '800',
+    fontWeight: "800",
   },
 });
 

@@ -1,12 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CROSSFADE_MILLISECONDS, revealTheme } from './revealTheme';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { CROSSFADE_MILLISECONDS, revealTheme } from "./revealTheme";
 
 /**
  * Says whether the machine has been asked for less movement.
  */
 const machineAsksForStillness = (isAsking: boolean): void => {
-  vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: isAsking && query.includes('reduce'),
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: isAsking && query.includes("reduce"),
     media: query,
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
@@ -17,7 +17,7 @@ const machineAsksForStillness = (isAsking: boolean): void => {
   }));
 };
 
-const isEasing = (): boolean => document.documentElement.hasAttribute('data-theme-shift');
+const isEasing = (): boolean => document.documentElement.hasAttribute("data-theme-shift");
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -27,12 +27,12 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
-  delete document.documentElement.dataset['themeShift'];
-  delete document.documentElement.dataset['motion'];
+  delete document.documentElement.dataset["themeShift"];
+  delete document.documentElement.dataset["motion"];
 });
 
-describe('revealTheme', () => {
-  it('changes the theme', () => {
+describe("revealTheme", () => {
+  it("changes the theme", () => {
     const apply = vi.fn();
 
     revealTheme(apply);
@@ -40,7 +40,7 @@ describe('revealTheme', () => {
     expect(apply).toHaveBeenCalledTimes(1);
   });
 
-  it('marks the page while the colours ease, and takes the mark off after', () => {
+  it("marks the page while the colours ease, and takes the mark off after", () => {
     revealTheme(vi.fn());
 
     expect(isEasing()).toBe(true);
@@ -50,10 +50,10 @@ describe('revealTheme', () => {
     expect(isEasing()).toBe(false);
   });
 
-  it('never photographs the page, so whatever is playing keeps playing', () => {
+  it("never photographs the page, so whatever is playing keeps playing", () => {
     const photograph = vi.fn();
 
-    Object.defineProperty(document, 'startViewTransition', {
+    Object.defineProperty(document, "startViewTransition", {
       configurable: true,
       writable: true,
       value: photograph,
@@ -63,10 +63,10 @@ describe('revealTheme', () => {
 
     expect(photograph).not.toHaveBeenCalled();
 
-    Reflect.deleteProperty(document, 'startViewTransition');
+    Reflect.deleteProperty(document, "startViewTransition");
   });
 
-  it('changes it outright for somebody whose machine asks for less movement', () => {
+  it("changes it outright for somebody whose machine asks for less movement", () => {
     machineAsksForStillness(true);
 
     const apply = vi.fn();
@@ -77,17 +77,17 @@ describe('revealTheme', () => {
     expect(isEasing()).toBe(false);
   });
 
-  it('changes it outright where less movement was chosen here', () => {
-    document.documentElement.dataset['motion'] = 'reduced';
+  it("changes it outright where less movement was chosen here", () => {
+    document.documentElement.dataset["motion"] = "reduced";
 
     revealTheme(vi.fn());
 
     expect(isEasing()).toBe(false);
   });
 
-  it('eases it anyway where movement was chosen here, whatever the machine asks for', () => {
+  it("eases it anyway where movement was chosen here, whatever the machine asks for", () => {
     machineAsksForStillness(true);
-    document.documentElement.dataset['motion'] = 'full';
+    document.documentElement.dataset["motion"] = "full";
 
     revealTheme(vi.fn());
 

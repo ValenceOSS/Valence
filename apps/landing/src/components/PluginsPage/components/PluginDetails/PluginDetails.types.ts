@@ -1,4 +1,4 @@
-import type { CatalogueEntry } from '@ValenceSDK/package/CatalogueSchema';
+import type { CatalogueEntry } from "@ValenceSDK/package/CatalogueSchema";
 
 type PluginDetailsProps = {
   plugin: CatalogueEntry;

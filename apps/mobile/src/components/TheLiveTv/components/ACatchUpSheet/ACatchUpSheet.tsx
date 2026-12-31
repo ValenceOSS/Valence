@@ -1,23 +1,23 @@
-import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
-import { groupRecordingsByDay } from '@ValenceClient/live/groupRecordingsByDay';
-import { liveClockTime } from '@ValenceClient/live/liveClockTime';
-import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { say } from '@ValenceI18n/say';
-import type { ACatchUpSheetProps } from './ACatchUpSheet.types';
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
+import { groupRecordingsByDay } from "@ValenceClient/live/groupRecordingsByDay";
+import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import { liveQueries } from "@ValenceClient/query/liveQueries";
+import { t } from "@ValenceI18n/t";
+import type { ACatchUpSheetProps } from "./ACatchUpSheet.types";
 
 const styles = StyleSheet.create({
   days: { gap: 20, paddingBottom: 8 },
   row: { gap: 2, minHeight: 50, paddingHorizontal: 16, paddingVertical: 11 },
-  waiting: { alignItems: 'center', paddingVertical: 24 },
+  waiting: { alignItems: "center", paddingVertical: 24 },
 });
 
 /**
@@ -40,7 +40,7 @@ const ACatchUpSheet = ({ channel, now, onPlay, onClose }: ACatchUpSheetProps) =>
   }
 
   const recordings = useQuery({
-    ...liveQueries.recordings(shown?.id ?? ''),
+    ...liveQueries.recordings(shown?.id ?? ""),
     enabled: shown !== null,
   });
   const days = groupRecordingsByDay(recordings.data ?? [], now);
@@ -50,8 +50,8 @@ const ACatchUpSheet = ({ channel, now, onPlay, onClose }: ACatchUpSheetProps) =>
       isOpen={channel !== null}
       title={
         shown === null
-          ? say('screens.liveTvPage.catchUp')
-          : say('screens.liveTvPage.nameCatchUp', { name: channelTagsOf(shown.name).name })
+          ? t("screens.liveTvPage.catchUp")
+          : t("screens.liveTvPage.nameCatchUp", { name: channelTagsOf(shown.name).name })
       }
       onClose={onClose}
     >
@@ -60,9 +60,9 @@ const ACatchUpSheet = ({ channel, now, onPlay, onClose }: ACatchUpSheetProps) =>
           <ASpinner colour={colours.textMuted} />
         </View>
       ) : recordings.isError ? (
-        <Words tone="muted">{say('common.thatCouldNotBeRead')}</Words>
+        <Words tone="muted">{t("common.thatCouldNotBeRead")}</Words>
       ) : days.length === 0 ? (
-        <Words tone="muted">{say('screens.liveTvPage.nothingToCatchUpOnYet')}</Words>
+        <Words tone="muted">{t("screens.liveTvPage.nothingToCatchUpOnYet")}</Words>
       ) : (
         <View style={styles.days}>
           {days.map((day) => (
@@ -99,6 +99,6 @@ const ACatchUpSheet = ({ channel, now, onPlay, onClose }: ACatchUpSheetProps) =>
   );
 };
 
-ACatchUpSheet.displayName = 'ACatchUpSheet';
+ACatchUpSheet.displayName = "ACatchUpSheet";
 
 export { ACatchUpSheet };

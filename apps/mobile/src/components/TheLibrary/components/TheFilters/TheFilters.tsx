@@ -1,25 +1,25 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { ArrowDownWideNarrow } from '@keyline-icons/react-native';
-import { BrowseOrderSchema } from '@ValenceClient/library/BrowseOrder';
-import { nameBrowseOrder } from '@ValenceClient/library/nameBrowseOrder';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
-import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import type { TheFiltersProps } from './TheFilters.types';
-import { say } from '@ValenceI18n/say';
-import { AChoiceMenu } from '@ValenceMobile/components/AChoiceMenu/AChoiceMenu';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { ArrowDownWideNarrow } from "@keyline-icons/react-native";
+import { BrowseOrderSchema } from "@ValenceClient/library/BrowseOrder";
+import { nameBrowseOrder } from "@ValenceClient/library/nameBrowseOrder";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
+import { Toggle } from "@ValenceMobile/components/Toggle/Toggle";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import type { TheFiltersProps } from "./TheFilters.types";
+import { t } from "@ValenceI18n/t";
+import { AChoiceMenu } from "@ValenceMobile/components/AChoiceMenu/AChoiceMenu";
 
 const styles = StyleSheet.create({
   group: { gap: 8 },
-  head: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
-  opening: { alignItems: 'center', flexDirection: 'row', gap: 4 },
+  head: { alignItems: "center", flexDirection: "row", justifyContent: "space-between" },
+  opening: { alignItems: "center", flexDirection: "row", gap: 4 },
   switchRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 12,
-    justifyContent: 'space-between',
+    justifyContent: "space-between",
   },
   whole: { gap: 14 },
 });
@@ -47,8 +47,8 @@ const TheFilters = ({
   arrangement,
   onArrange,
 }: TheFiltersProps) => {
-  const [open, setOpen] = useState<'filters' | 'order' | null>(null);
-  const toggle = (which: 'filters' | 'order') => {
+  const [open, setOpen] = useState<"filters" | "order" | null>(null);
+  const toggle = (which: "filters" | "order") => {
     setOpen((was) => (was === which ? null : which));
   };
 
@@ -58,23 +58,23 @@ const TheFilters = ({
         <View style={styles.opening}>
           <Button
             tone="quiet"
-            isChosen={open === 'filters'}
+            isChosen={open === "filters"}
             onPress={() => {
-              toggle('filters');
+              toggle("filters");
             }}
           >
             {selected.size === 0
-              ? say('common.filters')
-              : say('phone.theLibrary.theFilters.filtersSize', { size: selected.size.toString() })}
+              ? t("common.filters")
+              : t("phone.theLibrary.theFilters.filtersSize", { size: selected.size.toString() })}
           </Button>
 
           <Button
             tone="quiet"
             icon={ArrowDownWideNarrow}
-            isChosen={open === 'order'}
-            label={[say('common.order'), nameBrowseOrder(arrangement.order)].join(', ')}
+            isChosen={open === "order"}
+            label={[t("common.order"), nameBrowseOrder(arrangement.order)].join(", ")}
             onPress={() => {
-              toggle('order');
+              toggle("order");
             }}
           >
             {nameBrowseOrder(arrangement.order)}
@@ -83,15 +83,15 @@ const TheFilters = ({
 
         {selected.size === 0 ? null : (
           <Button tone="quiet" onPress={onClear}>
-            {say('common.clear')}
+            {t("common.clear")}
           </Button>
         )}
       </View>
 
-      {open === 'order' ? (
+      {open === "order" ? (
         <>
           <AChoiceMenu
-            label={say('common.order')}
+            label={t("common.order")}
             items={BrowseOrderSchema.options.map((order) => ({
               id: order,
               label: nameBrowseOrder(order),
@@ -107,10 +107,10 @@ const TheFilters = ({
           />
 
           <View style={styles.switchRow}>
-            <Words>{say('common.onlyWhatYouHaveNotWatched')}</Words>
+            <Words>{t("common.onlyWhatYouHaveNotWatched")}</Words>
 
             <Toggle
-              label={say('common.onlyWhatYouHaveNotWatched')}
+              label={t("common.onlyWhatYouHaveNotWatched")}
               isOn={arrangement.isHidingWatched}
               onToggle={(isHidingWatched) => {
                 onArrange({ ...arrangement, isHidingWatched });
@@ -120,7 +120,7 @@ const TheFilters = ({
         </>
       ) : null}
 
-      {open === 'filters'
+      {open === "filters"
         ? groups.map((group) => {
             const ids = new Set(group.options.map((option) => option.id));
             const chosen = [...selected].find((id) => ids.has(id)) ?? null;
@@ -149,6 +149,6 @@ const TheFilters = ({
   );
 };
 
-TheFilters.displayName = 'TheFilters';
+TheFilters.displayName = "TheFilters";
 
 export { TheFilters };

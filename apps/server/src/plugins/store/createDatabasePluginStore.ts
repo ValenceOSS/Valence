@@ -1,12 +1,13 @@
-import { and, asc, count, eq, like, ne, notInArray, sql } from 'drizzle-orm';
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { PluginTrustSchema } from '@ValenceContracts/schemas/Plugin';
-import { PluginManifestSchema } from '@ValenceSDK/manifest/PluginManifestSchema';
+import { and, asc, count, eq, like, ne, notInArray, sql } from "drizzle-orm";
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { PluginTrustSchema } from "@ValenceContracts/schemas/Plugin";
+import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
 import {
   pluginConnection,
   pluginCredential,
   pluginHomeRow,
+  pluginKeptFromChild,
   pluginHook,
   pluginInstallation,
   pluginPrevious,
@@ -15,18 +16,18 @@ import {
   pluginSecret,
   pluginStorage,
   rolePermission,
-} from '#dialect/Schema';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
-import { upsert } from '@ValenceDatabase/upsert';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+} from "#dialect/Schema";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
+import { upsert } from "@ValenceDatabase/upsert";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type {
   ConnectionRecord,
   CredentialRecord,
   InstalledRecord,
   PluginStore,
-} from './PluginStore';
+} from "./PluginStore";
 
 const SettingsSchema = z.record(z.string(), z.union([z.string(), z.boolean(), z.number()]));
 
@@ -287,7 +288,7 @@ const createDatabasePluginStore = (db: AnyValenceDatabase): PluginStore => {
               key: pluginPreviousStorage.key,
               value: pluginPreviousStorage.value,
               bytes: pluginPreviousStorage.bytes,
-              updatedAt: sql<Date>`CURRENT_TIMESTAMP`.as('updatedAt'),
+              updatedAt: sql<Date>`CURRENT_TIMESTAMP`.as("updatedAt"),
             })
             .from(pluginPreviousStorage)
             .where(eq(pluginPreviousStorage.pluginId, id)),
@@ -551,6 +552,32 @@ const createDatabasePluginStore = (db: AnyValenceDatabase): PluginStore => {
           asc(pluginHomeRow.pluginId),
           asc(pluginHomeRow.rowId),
         ),
+    keptFromChild: async (profileId) =>
+      (
+        await db
+          .select({ pluginId: pluginKeptFromChild.pluginId })
+          .from(pluginKeptFromChild)
+          .where(eq(pluginKeptFromChild.profileId, profileId))
+      ).map((row) => row.pluginId),
+    keepFromChild: async (pluginId, profileId, isKept) => {
+      if (isKept) {
+        await insertUnlessPresent(db, pluginKeptFromChild, {
+          values: [{ pluginId, profileId }],
+          target: [pluginKeptFromChild.pluginId, pluginKeptFromChild.profileId],
+        });
+
+        return;
+      }
+
+      await db
+        .delete(pluginKeptFromChild)
+        .where(
+          and(
+            eq(pluginKeptFromChild.pluginId, pluginId),
+            eq(pluginKeptFromChild.profileId, profileId),
+          ),
+        );
+    },
     profilesOf: async (pluginId) => {
       const used = await db
         .select({ profileId: pluginProfile.profileId })

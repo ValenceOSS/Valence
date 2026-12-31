@@ -1,5 +1,5 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import type { JobRunIssue } from '@ValenceContracts/schemas/JobRun';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import type { JobRunIssue } from "@ValenceContracts/schemas/JobRun";
 
 /**
  * Writes out everything that went wrong in a run as plain text, the run's own failure first and then
@@ -12,7 +12,7 @@ import type { JobRunIssue } from '@ValenceContracts/schemas/JobRun';
 const describeRunIssues = (failure: string | null, issues: readonly JobRunIssue[]): string =>
   [
     ...(failure === null ? [] : [failure]),
-    ...issues.map((issue) => `${issue.path}: ${sayAgain(issue.reason)}`),
-  ].join('\n');
+    ...issues.map((issue) => `${issue.path}: ${translateMessage(issue.reason)}`),
+  ].join("\n");
 
 export { describeRunIssues };

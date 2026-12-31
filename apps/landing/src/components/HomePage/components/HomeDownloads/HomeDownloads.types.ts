@@ -1,4 +1,4 @@
-import type { Platform } from '@ValenceLanding/content/downloads/Platform';
+import type { Platform } from "@ValenceLanding/content/downloads/Platform";
 
 type HomeDownloadsProps = {
   heading?: string;

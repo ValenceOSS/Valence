@@ -1,11 +1,11 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { BulkTitleEditOutcomeSchema } from '@ValenceContracts/schemas/BulkTitleEdit';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { BulkTitleEditOutcomeSchema } from "@ValenceContracts/schemas/BulkTitleEdit";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type {
   BulkTitleEditOutcome,
   BulkTitleEditRequest,
-} from '@ValenceContracts/schemas/BulkTitleEdit';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceContracts/schemas/BulkTitleEdit";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Makes one change to the metadata of many titles, kept as one change set.
@@ -18,9 +18,9 @@ import { say } from '@ValenceI18n/say';
 const editTitlesTogether = async (request: BulkTitleEditRequest): Promise<BulkTitleEditOutcome> =>
   BulkTitleEditOutcomeSchema.parse(
     await changeOnServer(
-      '/api/admin/titles/bulk',
-      { method: 'POST', json: JsonValueSchema.parse(request) },
-      say('client.admin.fetchCorrections.thatCouldNotBeChanged'),
+      "/api/admin/titles/bulk",
+      { method: "POST", json: JsonValueSchema.parse(request) },
+      t("client.admin.fetchCorrections.thatCouldNotBeChanged"),
     ),
   );
 

@@ -1,10 +1,10 @@
-import { OpenAPIHono } from '@hono/zod-openapi';
-import { describe, expect, it } from 'vitest';
-import { createMemorySettingsStore } from '@ValenceServer/settings/createMemorySettingsStore';
-import { ServerSettingsSchema } from '@ValenceServer/settings/ServerSettings';
-import { createMemoryProfileService } from '@ValenceServer/profiles/createMemoryProfileService';
-import type { Acting } from '@ValenceServer/profiles/acting/Acting';
-import { serveLanguage } from './serveLanguage';
+import { OpenAPIHono } from "@hono/zod-openapi";
+import { describe, expect, it } from "vitest";
+import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
+import { ServerSettingsSchema } from "@ValenceServer/settings/ServerSettings";
+import { createMemoryProfileService } from "@ValenceServer/profiles/createMemoryProfileService";
+import type { Acting } from "@ValenceServer/profiles/acting/Acting";
+import { serveLanguage } from "./serveLanguage";
 
 /**
  * A server whose administrator chose a language, with one account whose profile chose another.
@@ -19,19 +19,19 @@ const aServer = async (signedIn: boolean): Promise<OpenAPIHono> => {
       trustedOrigins: [],
       cookieSecure: false,
       setupCompletedAt: null,
-      language: 'de',
+      language: "de",
     }),
   );
   const profiles = createMemoryProfileService();
-  const profile = await profiles.ensureDefault('a1', 'Ada');
+  const profile = await profiles.ensureDefault("a1", "Ada");
 
-  await profiles.rename('a1', profile.id, { name: 'Ada', colour: profile.colour, language: 'ja' });
+  await profiles.rename("a1", profile.id, { name: "Ada", colour: profile.colour, language: "ja" });
 
   const acting: Acting = {
-    account: { id: 'a1', name: 'Ada', email: 'ada@example.com' },
-    sessionId: 's1',
+    account: { id: "a1", name: "Ada", email: "ada@example.com" },
+    sessionId: "s1",
     isViaKey: false,
-    profile: { id: profile.id, name: 'Ada', isOwner: true, mayRequest: true },
+    profile: { id: profile.id, name: "Ada", isOwner: true, mayRequest: true },
     mustChoose: false,
   };
 
@@ -44,18 +44,18 @@ const aServer = async (signedIn: boolean): Promise<OpenAPIHono> => {
   return app;
 };
 
-describe('serveLanguage', () => {
-  it('tells somebody not signed in the server’s language alone', async () => {
-    const answer = await (await aServer(false)).request('/api/language');
+describe("serveLanguage", () => {
+  it("tells somebody not signed in the server’s language alone", async () => {
+    const answer = await (await aServer(false)).request("/api/language");
 
     expect(answer.status).toBe(200);
-    expect(await answer.json()).toEqual({ server: 'de', profile: null });
+    expect(await answer.json()).toEqual({ server: "de", profile: null });
   });
 
-  it('tells the profile watching its own language beside the server’s', async () => {
-    const answer = await (await aServer(true)).request('/api/language');
+  it("tells the profile watching its own language beside the server’s", async () => {
+    const answer = await (await aServer(true)).request("/api/language");
 
-    expect(await answer.json()).toEqual({ server: 'de', profile: 'ja' });
-    expect(answer.headers.get('Cache-Control')).toBe('private, no-store');
+    expect(await answer.json()).toEqual({ server: "de", profile: "ja" });
+    expect(answer.headers.get("Cache-Control")).toBe("private, no-store");
   });
 });

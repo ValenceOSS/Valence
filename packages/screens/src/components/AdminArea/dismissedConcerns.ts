@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const STORAGE_KEY = 'valence.dismissedConcerns';
+const STORAGE_KEY = "valence.dismissedConcerns";
 
 const DismissedSchema = z.array(z.string()).max(200);
 
@@ -13,7 +13,7 @@ const DismissedSchema = z.array(z.string()).max(200);
 const readDismissedConcerns = (): string[] => {
   try {
     const kept = DismissedSchema.safeParse(
-      JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '[]'),
+      JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]"),
     );
 
     return kept.success ? kept.data : [];

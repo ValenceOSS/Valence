@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 import {
   addNotificationResponseReceivedListener,
   clearLastNotificationResponse,
   getLastNotificationResponse,
-} from 'expo-notifications';
-import type { NotificationResponse } from 'expo-notifications';
-import { z } from 'zod';
+} from "expo-notifications";
+import type { NotificationResponse } from "expo-notifications";
+import { z } from "zod";
 
 const CarryingALinkSchema = z
   .object({ link: z.string().min(1).optional() })

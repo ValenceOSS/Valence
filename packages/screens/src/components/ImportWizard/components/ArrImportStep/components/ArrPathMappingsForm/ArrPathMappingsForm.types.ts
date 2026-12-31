@@ -1,4 +1,4 @@
-import type { ArrPathMapping } from '@ValenceContracts/schemas/ArrImport';
+import type { ArrPathMapping } from "@ValenceContracts/schemas/ArrImport";
 
 type ArrPathMappingsFormProps = {
   mappings: readonly ArrPathMapping[];

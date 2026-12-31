@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 
 const ArrFieldsSchema = z
   .array(z.object({ name: z.string(), value: JsonValueSchema.optional() }))

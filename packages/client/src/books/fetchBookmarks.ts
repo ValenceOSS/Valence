@@ -1,8 +1,8 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { BookmarkListSchema } from '@ValenceContracts/schemas/Book';
-import type { Bookmark, SaveBookmark } from '@ValenceContracts/schemas/Book';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { BookmarkListSchema } from "@ValenceContracts/schemas/Book";
+import type { Bookmark, SaveBookmark } from "@ValenceContracts/schemas/Book";
 
-type BookmarkAnswer = 'done' | 'refused' | 'unreachable';
+type BookmarkAnswer = "done" | "refused" | "unreachable";
 
 /**
  * The places this profile has marked in a book.
@@ -22,10 +22,10 @@ const fetchBookmarks = async (bookId: string): Promise<Bookmark[]> =>
  */
 const answerOf = (response: Response | null): BookmarkAnswer => {
   if (response === null || response.status >= 500 || response.status === 401) {
-    return 'unreachable';
+    return "unreachable";
   }
 
-  return response.ok ? 'done' : 'refused';
+  return response.ok ? "done" : "refused";
 };
 
 /**
@@ -46,8 +46,8 @@ const saveBookmark = async (bookmark: Bookmark): Promise<BookmarkAnswer> => {
 
   return answerOf(
     await fetch(`/api/books/${bookmark.bookId}/bookmarks/${bookmark.id}`, {
-      method: 'PUT',
-      headers: { 'content-type': 'application/json' },
+      method: "PUT",
+      headers: { "content-type": "application/json" },
       body: JSON.stringify(marked),
     }).catch(() => null),
   );
@@ -62,7 +62,7 @@ const saveBookmark = async (bookmark: Bookmark): Promise<BookmarkAnswer> => {
  */
 const forgetBookmark = async (bookId: string, bookmarkId: string): Promise<BookmarkAnswer> =>
   answerOf(
-    await fetch(`/api/books/${bookId}/bookmarks/${bookmarkId}`, { method: 'DELETE' }).catch(
+    await fetch(`/api/books/${bookId}/bookmarks/${bookmarkId}`, { method: "DELETE" }).catch(
       () => null,
     ),
   );

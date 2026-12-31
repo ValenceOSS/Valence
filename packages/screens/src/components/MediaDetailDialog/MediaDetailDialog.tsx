@@ -1,15 +1,17 @@
-import { Icon } from '@ValenceUI/Icon';
-import { showIdOf } from '@ValenceClient/library/showIdOf';
-import { Link } from '@ValenceUI/Link';
-import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
-import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { titleLogoUrl } from '@ValenceClient/library/titleLogoUrl';
-import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { showIdOf } from "@ValenceClient/library/showIdOf";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { useHrefOf } from "@ValenceScreens/navigation/useHrefOf";
+import { NOTHING_OPEN } from "@ValenceScreens/navigation/NOTHING_OPEN";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { titleLogoUrl } from "@ValenceClient/library/titleLogoUrl";
+import { TitleLogo } from "@ValenceScreens/components/TitleLogo/TitleLogo";
 import {
   CircleCheck as CircleCheckIcon,
   Download as DownloadIcon,
   EyeOff as EyeOffIcon,
+  Heart as HeartIcon,
   Info as InfoIcon,
   Layers as LayersIcon,
   Share as ShareIcon,
@@ -18,82 +20,83 @@ import {
   UserCheck as UserCheckIcon,
   Users as UsersIcon,
   X as XIcon,
-} from '@keyline-icons/react';
+} from "@keyline-icons/react";
 import {
   CircleCheck as CircleCheckFilledIcon,
+  Heart as HeartFilledIcon,
   Play as PlayFilledIcon,
-} from '@keyline-icons/react/fill';
-import { useEffect, useRef, useState } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { SplitButton } from '@ValenceUI/SplitButton';
-import { describePicture } from '@ValenceClient/library/describePicture';
-import { useFilmCopies } from '@ValenceScreens/library/useFilmCopies';
-import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
-import { OriginMark } from '@ValenceUI/OriginMark';
-import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
-import { downloadQueries } from '@ValenceClient/query/downloadQueries';
-import { Spinner } from '@ValenceUI/Spinner';
-import { DownloadDialog } from '@ValenceScreens/components/DownloadDialog/DownloadDialog';
-import { useHasScrolledPast } from '@ValenceUI/useHasScrolledPast';
-import { ScrolledTitle } from '@ValenceScreens/components/ScrolledTitle/ScrolledTitle';
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { Rail } from '@ValenceUI/Rail';
-import { PlayWithRestart } from '@ValenceScreens/components/PlayWithRestart/PlayWithRestart';
-import { PLAY_FACE } from '@ValenceUI/tokens/PLAY_FACE';
-import { WatchedBar } from '@ValenceUI/WatchedBar';
-import { ArtworkCloseButton } from '@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton';
-import { TintedGround } from '@ValenceScreens/components/TintedGround/TintedGround';
-import { useArtworkTint } from '@ValenceScreens/library/useArtworkTint';
-import { ArtworkBackButton } from '@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton';
-import { TitleHero } from '@ValenceScreens/components/TitleHero/TitleHero';
-import { RoundActions } from '@ValenceScreens/components/RoundActions/RoundActions';
-import type { RoundAction } from '@ValenceScreens/components/RoundActions/RoundActions.types';
-import { DialogArrival } from '@ValenceScreens/components/DialogArrival/DialogArrival';
-import { DialogSections } from '@ValenceScreens/components/DialogSections/DialogSections';
-import { DialogHeadline } from '@ValenceScreens/components/DialogHeadline/DialogHeadline';
-import { DialogHeadlinePart } from '@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart';
-import { editionOptionsOf } from '@ValenceClient/library/editionOptionsOf';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { useQuery } from '@tanstack/react-query';
-import { useHeldWhileLeaving } from '@ValenceClient/shell/useHeldWhileLeaving';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { MediaPreview } from '@ValenceScreens/components/MediaPreview/MediaPreview';
-import { MediaFacts } from '@ValenceScreens/components/MediaFacts/MediaFacts';
-import { TitleBadges } from '@ValenceScreens/components/TitleBadges/TitleBadges';
-import { PluginPanels } from '@ValenceScreens/components/PluginPanels/PluginPanels';
-import { scrollToTopOf } from '@ValenceScreens/navigation/scrollToTopOf';
-import { TitleDetails } from '@ValenceScreens/components/TitleDetails/TitleDetails';
-import { RatingPanel } from '@ValenceScreens/components/RatingPanel/RatingPanel';
-import { EmbeddedVideo } from '@ValenceUI/EmbeddedVideo';
-import { catalogueTrailerUrl } from '@ValenceScreens/library/catalogueTrailerUrl';
-import { CastGrid } from '@ValenceScreens/components/CastGrid/CastGrid';
-import { EXTRA_KIND_LABELS } from '@ValenceContracts/schemas/Library';
-import { KeepHeart } from '@ValenceScreens/components/KeepHeart/KeepHeart';
-import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
-import { SeasonMate } from '@ValenceScreens/components/SeasonMate/SeasonMate';
-import { PartOfCollections } from '@ValenceScreens/components/PartOfCollections/PartOfCollections';
-import { AddToCollectionDialog } from '@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog';
-import { subjectOfMedia } from '@ValenceClient/collections/subjectOfMedia';
-import { Callout } from '@ValenceUI/Callout';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { usePreferredCopy } from '@ValenceClient/linking/usePreferredCopy';
-import { whichCopyToPlay } from '@ValenceClient/linking/whichCopyToPlay';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { MediaDetailDialogProps } from './MediaDetailDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayingAll } from '@ValenceI18n/sayingAll';
-import { LikeThisShelf } from '@ValenceScreens/components/LikeThisShelf/LikeThisShelf';
+} from "@keyline-icons/react/fill";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { AvatarGroup } from "@ValenceLabs/core/components/AvatarGroup/AvatarGroup";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonContainer } from "@ValenceLabs/core/components/ButtonContainer/ButtonContainer";
+import { ButtonSplit } from "@ValenceLabs/core/components/ButtonSplit/ButtonSplit";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { EmbeddedVideo } from "@ValenceLabs/core/components/EmbeddedVideo/EmbeddedVideo";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { MediaTile } from "@ValenceLabs/core/components/MediaTile/MediaTile";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { describePicture } from "@ValenceClient/library/describePicture";
+import { useFilmCopies } from "@ValenceScreens/library/useFilmCopies";
+import { useCardOrigin } from "@ValenceScreens/linking/useCardOrigin";
+import { canKeepFiles } from "@ValenceClient/downloads/canKeepFiles";
+import { downloadQueries } from "@ValenceClient/query/downloadQueries";
+import { DownloadDialog } from "@ValenceScreens/components/DownloadDialog/DownloadDialog";
+import { useHasScrolledPast } from "@ValenceLabs/core/functions/useHasScrolledPast";
+import { ScrolledTitle } from "@ValenceScreens/components/ScrolledTitle/ScrolledTitle";
+import { PlayWithRestart } from "@ValenceScreens/components/PlayWithRestart/PlayWithRestart";
+import { ArtworkCloseButton } from "@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton";
+import { TintedGround } from "@ValenceScreens/components/TintedGround/TintedGround";
+import { useArtworkTint } from "@ValenceScreens/library/useArtworkTint";
+import { ArtworkBackButton } from "@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton";
+import { TitleHero } from "@ValenceScreens/components/TitleHero/TitleHero";
+import { RoundActions } from "@ValenceScreens/components/RoundActions/RoundActions";
+import type { RoundAction } from "@ValenceScreens/components/RoundActions/RoundActions.types";
+import { DialogArrival } from "@ValenceScreens/components/DialogArrival/DialogArrival";
+import { DialogSections } from "@ValenceScreens/components/DialogSections/DialogSections";
+import { DialogHeadline } from "@ValenceScreens/components/DialogHeadline/DialogHeadline";
+import { DialogHeadlinePart } from "@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart";
+import { editionOptionsOf } from "@ValenceClient/library/editionOptionsOf";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { useQuery } from "@tanstack/react-query";
+import { useHeldWhileLeaving } from "@ValenceClient/shell/useHeldWhileLeaving";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { MediaPreview } from "@ValenceScreens/components/MediaPreview/MediaPreview";
+import { MediaFacts } from "@ValenceScreens/components/MediaFacts/MediaFacts";
+import { TitleBadges } from "@ValenceScreens/components/TitleBadges/TitleBadges";
+import { PluginPanels } from "@ValenceScreens/components/PluginPanels/PluginPanels";
+import { scrollToTopOf } from "@ValenceScreens/navigation/scrollToTopOf";
+import { TitleDetails } from "@ValenceScreens/components/TitleDetails/TitleDetails";
+import { RatingPanel } from "@ValenceScreens/components/RatingPanel/RatingPanel";
+import { catalogueTrailerUrl } from "@ValenceScreens/library/catalogueTrailerUrl";
+import { CastGrid } from "@ValenceScreens/components/CastGrid/CastGrid";
+import { EXTRA_KIND_LABELS } from "@ValenceContracts/schemas/Library";
+import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
+import { SeasonMate } from "@ValenceScreens/components/SeasonMate/SeasonMate";
+import { PartOfCollections } from "@ValenceScreens/components/PartOfCollections/PartOfCollections";
+import { AddToCollectionDialog } from "@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog";
+import { subjectOfMedia } from "@ValenceClient/collections/subjectOfMedia";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { usePreferredCopy } from "@ValenceClient/linking/usePreferredCopy";
+import { whichCopyToPlay } from "@ValenceClient/linking/whichCopyToPlay";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { MediaDetailDialogProps } from "./MediaDetailDialog.types";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
+import { LikeThisShelf } from "@ValenceScreens/components/LikeThisShelf/LikeThisShelf";
 
 const CAST_PLACEHOLDERS = 5;
 
-const LOGO_BOX = 'max-h-[20svh] w-auto max-w-[min(70vw,30rem)] object-contain object-left';
+const LOGO_BOX = "max-h-[20svh] w-auto max-w-[min(70vw,30rem)] object-contain object-left";
 
 /**
  * Everything known about one item, for deciding whether to watch it: what it is about, who is in it,
@@ -168,11 +171,13 @@ const MediaDetailDialog = ({
 
   const tint = useArtworkTint(
     media !== null && media.hasBackdrop
-      ? artworkUrl(media.id, 'backdrop', { size: 'small' })
+      ? artworkUrl(media.id, "backdrop", { size: "small" })
       : null,
   );
 
-  const prepared = useQuery({ ...downloadQueries.all(), enabled: canKeepFiles() });
+  const isKids = useIsWatchingKids();
+  const mayKeepFiles = canKeepFiles() && !isKids;
+  const prepared = useQuery({ ...downloadQueries.all(), enabled: mayKeepFiles });
 
   const prefersReducedMotion = useReducedMotionConfig();
 
@@ -194,7 +199,7 @@ const MediaDetailDialog = ({
     };
   }, [media, prefersReducedMotion]);
 
-  const siblingKey = siblings.map((sibling) => sibling.id).join(',');
+  const siblingKey = siblings.map((sibling) => sibling.id).join(",");
   const shown = media ?? lastShown;
   const isAFilm =
     shown !== null &&
@@ -204,22 +209,22 @@ const MediaDetailDialog = ({
   const isLettered = shown?.hasLogo === true && unlettered !== shown.id;
 
   const preparing = (prepared.data ?? []).find(
-    (one) => one.mediaId === shown?.id && one.state !== 'ready' && one.state !== 'failed',
+    (one) => one.mediaId === shown?.id && one.state !== "ready" && one.state !== "failed",
   );
 
   const percent = `${Math.round((preparing?.progress ?? 0) * 100).toString()}%`;
   const shownResume = useHeldWhileLeaving(resumeSeconds, media !== null);
   const shownSiblings = useHeldWhileLeaving(siblings, media !== null, siblingKey);
   const originOf = useOriginOf();
-  const extras = detail?.extras ?? [];
-  const trailer = extras.find((one) => one.extraKind === 'trailer') ?? null;
+  const extras = (detail?.extras ?? []).filter((one) => !isKids || one.extraKind !== "trailer");
+  const trailer = extras.find((one) => one.extraKind === "trailer") ?? null;
   const trailerKey = trailer === null ? (detail?.trailerKey ?? null) : null;
-  const hasTrailer = trailer !== null || trailerKey !== null;
+  const hasTrailer = !isKids && (trailer !== null || trailerKey !== null);
   const versions = detail?.versions ?? [];
   const filmCopies = useFilmCopies(media === null ? null : shown);
   const cardOrigin = useCardOrigin();
-  const [firstServer = '', ...otherServers] = filmCopies.map(
-    (copy) => copy.server ?? say('common.thisServer'),
+  const [firstServer = "", ...otherServers] = filmCopies.map(
+    (copy) => copy.server ?? t("common.thisServer"),
   );
   const preferred = usePreferredCopy(shown, versions);
 
@@ -245,10 +250,10 @@ const MediaDetailDialog = ({
     ...editionOptionsOf(shown, detail?.versionLabel ?? null, versions),
     ...otherCopies.map((copy) => ({
       id: copy.media.id,
-      label: copy.server ?? say('common.thisServer'),
+      label: copy.server ?? t("common.thisServer"),
       detail: [describePicture(copy.media), formatDuration(copy.media.durationSeconds)]
         .filter((part) => part !== null)
-        .join(' · '),
+        .join(" · "),
     })),
   ];
 
@@ -276,43 +281,39 @@ const MediaDetailDialog = ({
     .filter((mark, at, every) => every.findIndex((other) => other.label === mark.label) === at);
   const season = metadata?.seasonNumber ?? null;
   const genres = metadata?.genres ?? [];
-  const cast = metadata?.cast ?? [];
+  const cast = isKids ? [] : (metadata?.cast ?? []);
   const overview =
-    typeof metadata?.overview === 'string' && metadata.overview !== '' ? metadata.overview : null;
+    typeof metadata?.overview === "string" && metadata.overview !== "" ? metadata.overview : null;
 
+  const fromSays =
+    filmCopies.length > 1
+      ? t("common.fromName", {
+          name: translateMessage(toListMessage([firstServer, ...otherServers])),
+        })
+      : origin === null
+        ? t("common.alsoOnNames", { names: alsoOn.join(", ") })
+        : t("common.fromName", { name: origin.name });
   const resumes =
     chosenCopy === null && (chosenVersion === null || isTheSameTitle) ? shownResume : undefined;
   const startsFrom = resumes ?? 0;
   const playSays =
     resumes !== undefined
-      ? say('screens.mediaDetailDialog.resumeFromShownResume', {
+      ? t("screens.mediaDetailDialog.resumeFromShownResume", {
           shownResume: formatDuration(resumes),
         })
       : chosenCopy !== null && chosenCopy.server !== null
-        ? say('common.playName', { name: chosenCopy.server })
+        ? t("common.playName", { name: chosenCopy.server })
         : chosenVersion === null
-          ? say('common.play')
+          ? t("common.play")
           : chosenVersion.versionLabel === null || chosenVersion.versionLabel === undefined
-            ? say('screens.mediaDetailDialog.playThisEdition')
-            : say('common.playName', { name: chosenVersion.versionLabel });
+            ? t("screens.mediaDetailDialog.playThisEdition")
+            : t("common.playName", { name: chosenVersion.versionLabel });
 
   const watchedShare =
     resumes === undefined || shown.durationSeconds <= 0 ? null : resumes / shown.durationSeconds;
-  const playFaceOf = (
-    <>
-      <Icon of={PlayFilledIcon} size={18} />
-      {playSays}
-      {watchedShare === null ? null : (
-        <WatchedBar
-          watched={watchedShare}
-          className="mx-0 w-10 shrink-0 rounded-[2px] bg-on-white/20 [&>span]:rounded-[2px] [&>span]:bg-on-white"
-        />
-      )}
-    </>
-  );
-
   const play = (
     <PlayWithRestart
+      size="pill"
       {...(shownResume === undefined
         ? {}
         : {
@@ -322,39 +323,52 @@ const MediaDetailDialog = ({
           })}
     >
       {choices.length > 1 ? (
-        <SplitButton
-          size="play"
-          choiceLabel={
-            otherCopies.length > 0
-              ? say('common.playFrom')
-              : say('screens.mediaDetailDialog.whichEditionToPlay')
-          }
-          choiceName={
-            otherCopies.length > 0
-              ? say('common.playFrom')
-              : say('screens.mediaDetailDialog.editions')
-          }
+        <Button
+          variant="primary"
+          size="lg"
+          morph={false}
+          icon={PlayFilledIcon}
+          {...(watchedShare === null ? {} : { progress: watchedShare })}
           onClick={() => {
             onPlay(chosen, startsFrom);
           }}
-          options={choices}
-          selectedId={chosen.id}
-          onSelect={(id) => {
-            setVersion(id);
-          }}
         >
-          {playFaceOf}
-        </SplitButton>
+          <ButtonContainer>
+            {playSays}
+            <ButtonSplit
+              label={
+                otherCopies.length > 0
+                  ? t("common.playFrom")
+                  : t("screens.mediaDetailDialog.whichEditionToPlay")
+              }
+            >
+              <DropdownRadioGroup
+                value={chosen.id}
+                onValueChange={(id: string) => {
+                  setVersion(id);
+                }}
+              >
+                {choices.map((choice) => (
+                  <DropdownRadioItem key={choice.id} value={choice.id} closeOnClick>
+                    {choice.detail === "" ? choice.label : `${choice.label} · ${choice.detail}`}
+                  </DropdownRadioItem>
+                ))}
+              </DropdownRadioGroup>
+            </ButtonSplit>
+          </ButtonContainer>
+        </Button>
       ) : (
         <Button
-          variant="confirm"
-          size="none"
-          className={PLAY_FACE}
+          variant="primary"
+          size="lg"
+          morph={false}
+          icon={PlayFilledIcon}
+          {...(watchedShare === null ? {} : { progress: watchedShare })}
           onClick={() => {
             onPlay(shown, shownResume ?? 0);
           }}
         >
-          {playFaceOf}
+          {playSays}
         </Button>
       )}
     </PlayWithRestart>
@@ -365,10 +379,10 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'favourite',
-            label: isKept ? say('screens.bookDialog.stopKeeping') : say('screens.bookDialog.keep'),
+            id: "favourite",
+            label: isKept ? t("screens.bookDialog.stopKeeping") : t("screens.bookDialog.keep"),
             isChosen: isKept,
-            icon: <KeepHeart isKept={isKept} size={20} />,
+            icon: isKept ? HeartFilledIcon : HeartIcon,
             onChoose: () => {
               onToggleKept(shown);
             },
@@ -378,29 +392,25 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'watched',
-            label: isWatched ? say('common.markAsUnwatched') : say('common.markAsWatched'),
+            id: "watched",
+            label: isWatched ? t("common.markAsUnwatched") : t("common.markAsWatched"),
             isChosen: isWatched,
-            icon: <Icon of={isWatched ? CircleCheckFilledIcon : CircleCheckIcon} size={20} />,
+            icon: isWatched ? CircleCheckFilledIcon : CircleCheckIcon,
             onChoose: () => {
               onMarkWatched(shown, !isWatched);
             },
           },
         ]),
-    ...(canKeepFiles()
+    ...(mayKeepFiles
       ? [
           {
-            id: 'download',
+            id: "download",
             label:
               preparing === undefined
-                ? say('common.download')
-                : say('screens.mediaDetailDialog.preparingPercent', { percent }),
-            icon:
-              preparing === undefined ? (
-                <Icon of={DownloadIcon} size={20} />
-              ) : (
-                <Spinner size="sm" label={say('screens.mediaDetailDialog.preparing')} />
-              ),
+                ? t("common.download")
+                : t("screens.mediaDetailDialog.preparingPercent", { percent }),
+            icon: DownloadIcon,
+            isBusy: preparing !== undefined,
             onChoose: () => {
               setIsDownloading(true);
             },
@@ -411,9 +421,9 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'share',
-            label: say('common.share'),
-            icon: <Icon of={ShareIcon} size={20} />,
+            id: "share",
+            label: t("common.share"),
+            icon: ShareIcon,
             onChoose: () => {
               onShare(shown);
             },
@@ -423,9 +433,9 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'play-on',
-            label: say('common.playOnTV'),
-            icon: <Icon of={TvIcon} size={18} />,
+            id: "play-on",
+            label: t("common.playOnTV"),
+            icon: TvIcon,
             onChoose: () => {
               onPlayOn(chosen, startsFrom);
             },
@@ -435,9 +445,9 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'trailer',
-            label: say('common.watchTheTrailer'),
-            icon: <Icon of={SquarePlayIcon} size={18} />,
+            id: "trailer",
+            label: t("common.watchTheTrailer"),
+            icon: SquarePlayIcon,
             onChoose: () => {
               if (trailer === null) {
                 setIsWatchingTrailer(true);
@@ -453,20 +463,20 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'party',
-            label: say('screens.mediaDetailDialog.watchTogether'),
-            icon: <Icon of={UsersIcon} size={18} />,
+            id: "party",
+            label: t("screens.mediaDetailDialog.watchTogether"),
+            icon: UsersIcon,
             onChoose: () => {
               onStartParty(shown);
             },
           },
         ]),
-    ...(may('library.edit')
+    ...(may("library.edit")
       ? [
           {
-            id: 'collection',
-            label: say('common.addToACollection'),
-            icon: <Icon of={LayersIcon} size={18} />,
+            id: "collection",
+            label: t("common.addToACollection"),
+            icon: LayersIcon,
             onChoose: () => {
               setIsCollecting(true);
             },
@@ -477,9 +487,9 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'decide',
-            label: say('common.whoMayWatchThis'),
-            icon: <Icon of={UserCheckIcon} size={18} />,
+            id: "decide",
+            label: t("common.whoMayWatchThis"),
+            icon: UserCheckIcon,
             onChoose: () => {
               onDecideForSomebody(shown);
             },
@@ -489,9 +499,9 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'hide',
-            label: say('screens.mediaDetailDialog.hideThis'),
-            icon: <Icon of={EyeOffIcon} size={18} />,
+            id: "hide",
+            label: t("screens.mediaDetailDialog.hideThis"),
+            icon: EyeOffIcon,
             onChoose: () => {
               onHide(shown);
             },
@@ -500,11 +510,22 @@ const MediaDetailDialog = ({
   ];
 
   return (
-    <Dialog label={shown.title} isOpen={media !== null} onClose={onClose} size="stage" edge={tint}>
-      <DialogContent className="p-3 sm:p-4">
+    <Dialog
+      label={shown.title}
+      open={media !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+      size="stage"
+      className="[&_.v-dialog-scroll]:p-3 sm:[&_.v-dialog-scroll]:p-4"
+      edge={tint ?? undefined}
+    >
+      <DialogContent>
         <ScrolledTitle
           title={shown.title}
-          artwork={shown.hasPoster ? artworkUrl(shown.id, 'poster', { size: 'small' }) : null}
+          artwork={shown.hasPoster ? artworkUrl(shown.id, "poster", { size: "small" }) : null}
           detail={
             <>
               <MediaFacts media={shown} hasRuntime size="xs" tone="muted" />
@@ -515,14 +536,12 @@ const MediaDetailDialog = ({
           tint={tint}
         >
           <Button
-            isIconOnly
-            variant="confirm"
+            variant="primary"
             size="sm"
-            label={say('common.close')}
+            icon={XIcon}
+            label={t("common.close")}
             onClick={onClose}
-          >
-            <Icon of={XIcon} size={16} />
-          </Button>
+          />
         </ScrolledTitle>
 
         <TintedGround tint={tint}>
@@ -532,7 +551,7 @@ const MediaDetailDialog = ({
               preview={
                 <MediaPreview
                   mediaId={shown.id}
-                  backdropUrl={shown.hasBackdrop ? artworkUrl(shown.id, 'backdrop') : null}
+                  backdropUrl={shown.hasBackdrop ? artworkUrl(shown.id, "backdrop") : null}
                   durationSeconds={shown.durationSeconds}
                   hasSound
                   controlsAtTop
@@ -543,8 +562,8 @@ const MediaDetailDialog = ({
                       <ArtworkBackButton
                         label={
                           backLabel === undefined
-                            ? say('common.back')
-                            : say('common.backToName', { name: backLabel })
+                            ? t("common.back")
+                            : t("common.backToName", { name: backLabel })
                         }
                         onBack={onBack}
                       />
@@ -562,8 +581,8 @@ const MediaDetailDialog = ({
                   isTitle
                   className={
                     isLettered
-                      ? 'flex'
-                      : 'max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim'
+                      ? "flex"
+                      : "max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim"
                   }
                 >
                   {isLettered ? (
@@ -581,12 +600,11 @@ const MediaDetailDialog = ({
                 </DialogHeadlinePart>
 
                 <DialogHeadlinePart className="flex w-full flex-wrap items-center gap-3">
-                  <div className="w-full md:w-[21rem]">{play}</div>
+                  <div className="w-full md:w-[24rem]">{play}</div>
 
                   <RoundActions
-                    label={say('screens.mediaDetailDialog.moreToDoWithThis')}
+                    label={t("screens.mediaDetailDialog.moreToDoWithThis")}
                     actions={actions}
-                    isCompact
                     className="md:ms-auto"
                   />
                 </DialogHeadlinePart>
@@ -597,30 +615,28 @@ const MediaDetailDialog = ({
 
             <DialogHeadline className="grid gap-x-12 gap-y-5 px-1 pt-2 sm:px-2 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
               <div className="flex min-w-0 flex-col gap-4">
-                {(shown.seriesTitle ?? '').trim() === '' ||
+                {(shown.seriesTitle ?? "").trim() === "" ||
                 showIdOf(shown) === null ||
                 onOpenShow === undefined ? null : (
                   <DialogHeadlinePart as="span" className="-mb-3">
                     {hrefOf === null ? (
                       <Button
-                        variant="subtle"
-                        size="none"
-                        hasTooltip={false}
+                        variant="link"
+                        size="sm"
                         onClick={() => {
                           onOpenShow(shown);
                         }}
-                        className="text-sm font-medium"
                       >
                         {shown.seriesTitle}
                       </Button>
                     ) : (
                       <Link
-                        href={hrefOf({ ...NOTHING_OPEN, show: showIdOf(shown) ?? '' })}
+                        href={hrefOf({ ...NOTHING_OPEN, show: showIdOf(shown) ?? "" })}
                         look="bare"
                         onNavigate={() => {
                           onOpenShow(shown);
                         }}
-                        className="text-sm font-medium text-text-muted transition-colors hover:text-text"
+                        className="text-sm font-medium"
                       >
                         {shown.seriesTitle}
                       </Link>
@@ -647,15 +663,11 @@ const MediaDetailDialog = ({
 
                 <DialogHeadlinePart>
                   {isLoading ? (
-                    <div aria-hidden className="flex flex-col gap-2">
-                      <Skeleton className="h-4 w-full" />
-                      <Skeleton className="h-4 w-[92%]" />
-                      <Skeleton className="h-4 w-[70%]" />
-                    </div>
+                    <Skeleton shape="text" lines={3} />
                   ) : overview === null ? (
                     <p className="flex items-center gap-2 text-sm text-text-muted">
                       <Icon of={InfoIcon} size={16} />
-                      {say('screens.mediaDetailDialog.noSynopsisYetConfigureAMetadata')}
+                      {t("screens.mediaDetailDialog.noSynopsisYetConfigureAMetadata")}
                     </p>
                   ) : (
                     <p className="max-w-[65ch] text-base leading-relaxed text-text">{overview}</p>
@@ -666,45 +678,44 @@ const MediaDetailDialog = ({
               <DialogHeadlinePart className="flex flex-col gap-3 text-sm leading-relaxed">
                 {cast.length === 0 ? null : (
                   <p>
-                    <span className="text-text-muted">{say('common.cast')}: </span>
+                    <span className="text-text-muted">{t("common.cast")}: </span>
                     <span className="text-text">
                       {cast
                         .slice(0, 3)
                         .map((member) => member.name)
-                        .join(', ')}
+                        .join(", ")}
                     </span>
                   </p>
                 )}
 
                 {genres.length === 0 ? null : (
                   <p>
-                    <span className="text-text-muted">{say('common.genres')}: </span>
-                    <span className="text-text">{genres.join(', ')}</span>
+                    <span className="text-text-muted">{t("common.genres")}: </span>
+                    <span className="text-text">{genres.join(", ")}</span>
                   </p>
                 )}
 
                 {filmCopies.length < 2 && origin === null && alsoOn.length === 0 ? null : (
-                  <p className="flex items-center gap-2.5 text-text-muted">
+                  <div className="flex items-center gap-2.5 text-muted">
                     {fromMarks.length === 0 ? null : (
-                      <span className="flex shrink-0 -space-x-2">
+                      <AvatarGroup label={fromSays} size="xs" className="shrink-0">
                         {fromMarks.map((mark) => (
-                          <OriginMark key={mark.label} {...mark} />
+                          <Avatar
+                            key={mark.label}
+                            name={mark.label}
+                            initials={mark.initial}
+                            colour={mark.colour}
+                            src={mark.pictureUrl ?? null}
+                            size="xs"
+                          />
                         ))}
-                      </span>
+                      </AvatarGroup>
                     )}
-                    <span className="min-w-0">
-                      {filmCopies.length > 1
-                        ? say('common.fromName', {
-                            name: sayAgain(sayingAll([firstServer, ...otherServers])),
-                          })
-                        : origin === null
-                          ? say('common.alsoOnNames', { names: alsoOn.join(', ') })
-                          : say('common.fromName', { name: origin.name })}
-                    </span>
-                  </p>
+                    <span className="min-w-0">{fromSays}</span>
+                  </div>
                 )}
 
-                {onRate === undefined ? null : (
+                {onRate === undefined || isKids ? null : (
                   <RatingPanel
                     subject={{ mediaId: shown.id }}
                     title={shown.title}
@@ -719,89 +730,91 @@ const MediaDetailDialog = ({
 
             <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
               {origin === null || origin.isReachable ? null : (
-                <Callout
+                <Alert
                   tone="warning"
-                  title={say('common.nameCannotBeReachedRightNow', { name: origin.name })}
+                  title={t("common.nameCannotBeReachedRightNow", { name: origin.name })}
                 />
               )}
 
               {media !== null && asked.isError ? (
-                <CouldNotRead
-                  said={say('screens.mediaDetailDialog.theRestOfThisCouldNotBeRead')}
-                  isTryingAgain={asked.isFetching}
+                <ErrorState
+                  title={t("screens.mediaDetailDialog.theRestOfThisCouldNotBeRead")}
+                  size="compact"
+                  tryingAgain={asked.isFetching}
                   onTryAgain={() => {
                     void asked.refetch();
                   }}
                 />
               ) : null}
 
-              <TitleDetails
-                seriesTitle={metadata?.seriesTitle}
-                releaseDate={metadata?.releaseDate}
-                status={metadata?.status}
-                budget={metadata?.budget}
-                revenue={metadata?.revenue}
-                rottenTomatoes={metadata?.rottenTomatoes}
-              />
+              {isKids ? null : (
+                <TitleDetails
+                  seriesTitle={metadata?.seriesTitle}
+                  releaseDate={metadata?.releaseDate}
+                  status={metadata?.status}
+                  budget={metadata?.budget}
+                  revenue={metadata?.revenue}
+                  rottenTomatoes={metadata?.rottenTomatoes}
+                />
+              )}
 
               <PartOfCollections subject={media === null ? null : subjectOfMedia(shown)} />
 
               <PluginPanels on="title" subjectId={shown.id} />
 
-              <DialogSection
-                {...(isLoading || cast.length === 0 ? { heading: say('common.cast') } : {})}
-              >
-                {isLoading ? (
-                  <>
-                    <ul aria-hidden className="flex gap-4">
-                      {Array.from({ length: CAST_PLACEHOLDERS }, (_, index) => index).map(
-                        (index) => (
-                          <li
-                            key={index}
-                            className="flex min-w-0 flex-1 flex-col items-center gap-3"
-                          >
-                            <Skeleton className="aspect-[2/3] w-full" />
-                            <Skeleton className="h-3 w-16" />
-                            <Skeleton className="h-3 w-12" />
-                          </li>
-                        ),
-                      )}
-                    </ul>
-                  </>
-                ) : cast.length === 0 ? (
-                  <>
-                    <p className="flex items-center gap-2 text-sm text-text-muted">
-                      <Icon of={InfoIcon} size={16} />
-                      {say('screens.mediaDetailDialog.nobodyIsCreditedYetAMetadata')}
-                    </p>
-                  </>
-                ) : (
-                  <CastGrid
-                    members={cast}
-                    {...(onOpenPerson === undefined ? {} : { onOpenPerson })}
-                  />
-                )}
-              </DialogSection>
+              {isKids ? null : (
+                <DialogSection
+                  {...(isLoading || cast.length === 0 ? { heading: t("common.cast") } : {})}
+                >
+                  {isLoading ? (
+                    <>
+                      <div aria-hidden className="flex gap-4">
+                        {Array.from({ length: CAST_PLACEHOLDERS }, (_, index) => index).map(
+                          (index) => (
+                            <Skeleton key={index} shape="card" className="aspect-[2/3] flex-1" />
+                          ),
+                        )}
+                      </div>
+                    </>
+                  ) : cast.length === 0 ? (
+                    <>
+                      <p className="flex items-center gap-2 text-sm text-text-muted">
+                        <Icon of={InfoIcon} size={16} />
+                        {t("screens.mediaDetailDialog.nobodyIsCreditedYetAMetadata")}
+                      </p>
+                    </>
+                  ) : (
+                    <CastGrid
+                      members={cast}
+                      {...(onOpenPerson === undefined ? {} : { onOpenPerson })}
+                    />
+                  )}
+                </DialogSection>
+              )}
 
               {extras.length === 0 ? null : (
-                <Rail title={say('common.extras')} sizesCards hasArrows={false} className="px-0">
+                <Rail title={t("common.extras")} cards="wide">
                   {extras.map((extra) => (
-                    <li key={extra.id}>
-                      <MediaCard
-                        {...(extra.extraKind === null || extra.extraKind === undefined
-                          ? {}
-                          : { eyebrow: EXTRA_KIND_LABELS[extra.extraKind] })}
-                        title={extra.title}
-                        subtitle={<MediaFacts media={extra} hasRuntime />}
-                        shape="wide"
-                        {...(extra.hasBackdrop
-                          ? { imageUrl: artworkUrl(extra.id, 'backdrop', { size: 'medium' }) }
-                          : {})}
-                        onSelect={() => {
-                          onPlay(extra, 0);
-                        }}
-                      />
-                    </li>
+                    <MediaTile
+                      key={extra.id}
+                      shape="wide"
+                      title={extra.title}
+                      label={extra.title}
+                      subtitle={<MediaFacts media={extra} hasRuntime />}
+                      {...(extra.extraKind === null || extra.extraKind === undefined
+                        ? {}
+                        : {
+                            badges: [{ label: EXTRA_KIND_LABELS[extra.extraKind], tone: "quiet" }],
+                          })}
+                      picture={
+                        extra.hasBackdrop
+                          ? artworkUrl(extra.id, "backdrop", { size: "medium" })
+                          : null
+                      }
+                      onPress={() => {
+                        onPlay(extra, 0);
+                      }}
+                    />
                   ))}
                 </Rail>
               )}
@@ -811,25 +824,23 @@ const MediaDetailDialog = ({
                   <Rail
                     title={
                       season === null
-                        ? say('screens.mediaDetailDialog.moreFromThisSeries')
-                        : say('screens.mediaDetailDialog.moreFromSeasonSeason', {
+                        ? t("screens.mediaDetailDialog.moreFromThisSeries")
+                        : t("screens.mediaDetailDialog.moreFromSeasonSeason", {
                             season: season.toString(),
                           })
                     }
-                    hasArrows={false}
                     look="title"
-                    className="px-0"
+                    cards="wide"
                   >
                     {shownSiblings.map((sibling) => (
-                      <li key={sibling.id} className="flex">
-                        <SeasonMate
-                          episode={sibling}
-                          watched={watchedFractionFor?.(sibling.id)}
-                          onSelect={() => {
-                            onSelectSibling?.(sibling);
-                          }}
-                        />
-                      </li>
+                      <SeasonMate
+                        key={sibling.id}
+                        episode={sibling}
+                        watched={watchedFractionFor?.(sibling.id)}
+                        onSelect={() => {
+                          onSelectSibling?.(sibling);
+                        }}
+                      />
                     ))}
                   </Rail>
                 </DialogSection>
@@ -840,7 +851,7 @@ const MediaDetailDialog = ({
               (shown.extraKind ?? null) !== null ? null : (
                 <LikeThisShelf
                   mediaId={shown.id}
-                  kind={isAFilm ? 'film' : 'series'}
+                  kind={isAFilm ? "film" : "series"}
                   externalId={shown.externalId}
                   {...(onAsk === undefined ? {} : { onAsk })}
                   onPlay={onPlay}
@@ -861,17 +872,19 @@ const MediaDetailDialog = ({
       />
 
       <Dialog
-        label={say('common.titleTheTrailer', { title: shown.title })}
-        isOpen={isWatchingTrailer && trailerKey !== null}
+        label={t("common.titleTheTrailer", { title: shown.title })}
+        open={isWatchingTrailer && trailerKey !== null}
         className="sm:w-[min(64rem,94vw)]"
-        onClose={() => {
-          setIsWatchingTrailer(false);
+        onOpenChange={(open) => {
+          if (!open) {
+            setIsWatchingTrailer(false);
+          }
         }}
       >
-        <DialogContent className="p-0">
+        <DialogContent>
           {trailerKey === null ? null : (
             <EmbeddedVideo
-              label={say('common.titleTheTrailer', { title: shown.title })}
+              label={t("common.titleTheTrailer", { title: shown.title })}
               src={catalogueTrailerUrl(trailerKey)}
             />
           )}
@@ -889,6 +902,6 @@ const MediaDetailDialog = ({
   );
 };
 
-MediaDetailDialog.displayName = 'MediaDetailDialog';
+MediaDetailDialog.displayName = "MediaDetailDialog";
 
 export { MediaDetailDialog };

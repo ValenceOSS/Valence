@@ -1,5 +1,5 @@
-import type { FakeXtreamStream } from './fakeXtreamLineup';
-import { fakeProgrammeAt } from './fakeProgrammeAt';
+import type { FakeXtreamStream } from "./fakeXtreamLineup";
+import { fakeProgrammeAt } from "./fakeProgrammeAt";
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -15,10 +15,10 @@ const HOURS_AHEAD = 24;
  */
 const xmlOf = (text: string): string =>
   text
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 
 /**
  * Writes a moment the way XMLTV does, to the second in UTC.
@@ -27,7 +27,7 @@ const xmlOf = (text: string): string =>
  * @returns It, as `YYYYMMDDhhmmss +0000`.
  */
 const xmltvTimeOf = (at: Date): string =>
-  `${at.toISOString().replaceAll(/[-:T]/gu, '').slice(0, 14)} +0000`;
+  `${at.toISOString().replaceAll(/[-:T]/gu, "").slice(0, 14)} +0000`;
 
 /**
  * The guide a stand-in Xtream provider sends from xmltv.php, written a channel at a time so a lineup
@@ -39,7 +39,7 @@ const xmltvTimeOf = (at: Date): string =>
  * @yields The guide, in pieces.
  */
 function* fakeXtreamGuide(streams: readonly FakeXtreamStream[], now: Date): Generator<string> {
-  const guided = streams.filter((stream) => stream.epg_channel_id !== '');
+  const guided = streams.filter((stream) => stream.epg_channel_id !== "");
   const first = Math.floor(now.getTime() / HOUR_MS) - HOURS_BEHIND;
 
   yield '<?xml version="1.0" encoding="UTF-8"?>\n<tv generator-info-name="valence-fake-xtream">\n';
@@ -57,10 +57,10 @@ function* fakeXtreamGuide(streams: readonly FakeXtreamStream[], now: Date): Gene
       const { title, description } = fakeProgrammeAt(stream.name, first + at);
 
       return `  <programme start="${xmltvTimeOf(start)}" stop="${xmltvTimeOf(stop)}" channel="${id}"><title>${xmlOf(title)}</title><desc>${xmlOf(description)}</desc></programme>\n`;
-    }).join('');
+    }).join("");
   }
 
-  yield '</tv>\n';
+  yield "</tv>\n";
 }
 
 export { fakeXtreamGuide };

@@ -1,48 +1,47 @@
-import { StateWithReason } from '@ValenceScreens/components/AdminArea/components/StateWithReason/StateWithReason';
-import { DownloadProgress } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/DownloadProgress/DownloadProgress';
-import { useMemo } from 'react';
-import type { ReactNode } from 'react';
+import { StateWithReason } from "@ValenceScreens/components/AdminArea/components/StateWithReason/StateWithReason";
+import { DownloadProgress } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/DownloadProgress/DownloadProgress";
+import { useMemo } from "react";
+import type { ReactNode } from "react";
 import {
   Bin as BinFilledIcon,
   FolderArrowRight as FolderArrowRightFilledIcon,
   Folders as FoldersFilledIcon,
   Pause as PauseFilledIcon,
   Play as PlayFilledIcon,
-} from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
-import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
-import { describeDownloadState } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeDownloadState';
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import { progressToneOf } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/progressToneOf';
-import { speedsOf } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf';
-import { ReadoutLines } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/ReadoutLines/ReadoutLines';
-import { PAUSABLE_STATES } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/PAUSABLE_STATES';
-import { describeFinishTime } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeFinishTime';
-import { describeTimeLeft } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import { LIBRARY_KINDS } from '@ValenceContracts/schemas/Library';
-import { QUEUED_DOWNLOAD_STATES } from '@ValenceContracts/schemas/DownloadQueue';
-import type { QueuedDownload, QueuedDownloadState } from '@ValenceContracts/schemas/DownloadQueue';
-import type { DownloadQueueTableProps } from './DownloadQueueTable.types';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react/fill";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
+import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES";
+import { describeDownloadState } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeDownloadState";
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
+import { progressToneOf } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/progressToneOf";
+import { speedsOf } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf";
+import { ReadoutLines } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/ReadoutLines/ReadoutLines";
+import { PAUSABLE_STATES } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/PAUSABLE_STATES";
+import { describeFinishTime } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeFinishTime";
+import { describeTimeLeft } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import { LIBRARY_KINDS } from "@ValenceContracts/schemas/Library";
+import { QUEUED_DOWNLOAD_STATES } from "@ValenceContracts/schemas/DownloadQueue";
+import type { QueuedDownload, QueuedDownloadState } from "@ValenceContracts/schemas/DownloadQueue";
+import type { DownloadQueueTableProps } from "./DownloadQueueTable.types";
+import { t } from "@ValenceI18n/t";
 
 const STATE_NAMES: Readonly<Record<QueuedDownloadState, string>> = {
-  queued: say('common.queued'),
-  metadata: say('screens.downloadsPanel.describeDownloadState.fetchingMetadata'),
-  downloading: say('common.downloading'),
-  stalled: say('common.stalled'),
-  paused: say('common.paused'),
-  processing: say('screens.downloadsPanel.downloadQueueTable.states.processing'),
-  done: say('common.done'),
-  failed: say('common.failed'),
+  queued: t("common.queued"),
+  metadata: t("screens.downloadsPanel.describeDownloadState.fetchingMetadata"),
+  downloading: t("common.downloading"),
+  stalled: t("common.stalled"),
+  paused: t("common.paused"),
+  processing: t("screens.downloadsPanel.downloadQueueTable.states.processing"),
+  done: t("common.done"),
+  failed: t("common.failed"),
 };
 
 /**
@@ -59,7 +58,7 @@ const describeArrived = (download: QueuedDownload): ReactNode => {
     );
   }
 
-  return download.doneBytes === null || download.state === 'done' ? (
+  return download.doneBytes === null || download.state === "done" ? (
     <FormattedBytes bytes={download.sizeBytes} />
   ) : (
     <Sentence
@@ -119,17 +118,17 @@ const DownloadQueueTable = ({
         ? []
         : [
             {
-              id: 'chosen',
+              id: "chosen",
               header: ({ table }) => {
                 const shown = table.getFilteredRowModel().rows.map((row) => row.original.id);
                 const shownChosen = shown.filter((id) => chosen?.has(id) === true).length;
 
                 return (
                   <Checkbox
-                    label={say('screens.downloadsPanel.downloadQueueTable.chooseEveryDownload')}
-                    isLabelHidden
+                    label={t("screens.downloadsPanel.downloadQueueTable.chooseEveryDownload")}
+                    hideLabel
                     checked={shown.length > 0 && shownChosen === shown.length}
-                    isMixed={shownChosen > 0 && shownChosen < shown.length}
+                    indeterminate={shownChosen > 0 && shownChosen < shown.length}
                     onCheckedChange={(isChosen) => {
                       onChosenChange(isChosen ? new Set(shown) : new Set());
                     }}
@@ -137,13 +136,13 @@ const DownloadQueueTable = ({
                 );
               },
               enableSorting: false,
-              meta: { shrinks: true },
+              meta: { end: true },
               cell: ({ row }: { row: { original: QueuedDownload } }) => (
                 <Checkbox
-                  label={say('common.selectTitle', {
+                  label={t("common.selectTitle", {
                     title: row.original.title,
                   })}
-                  isLabelHidden
+                  hideLabel
                   checked={chosen?.has(row.original.id) === true}
                   onCheckedChange={(isChosen) => {
                     const next = new Set(chosen);
@@ -161,13 +160,13 @@ const DownloadQueueTable = ({
             } satisfies DataTableColumn<QueuedDownload>,
           ]),
       {
-        id: 'title',
-        header: say('common.release'),
+        id: "title",
+        header: t("common.release"),
         accessorFn: (download) => download.title,
         filterFn: (row, _columnId, filterValue) => row.original.libraryKind === filterValue,
         meta: {
           fills: true,
-          filterLabel: say('screens.downloadsPanel.downloadQueueTable.filterByType'),
+          filterLabel: t("screens.downloadsPanel.downloadQueueTable.filterByType"),
           filterOptions: LIBRARY_KINDS.filter((kind) =>
             downloads.some((download) => download.libraryKind === kind),
           ).map((kind) => ({ id: kind, label: LIBRARY_KIND_NAMES[kind].label })),
@@ -186,10 +185,10 @@ const DownloadQueueTable = ({
                   </span>
                 </Tooltip>
 
-                <span className="truncate text-xs text-text-muted">
+                <span className="truncate text-xs text-muted">
                   {[row.original.clientName, row.original.indexerName]
                     .filter((part) => part !== null)
-                    .join(' · ')}
+                    .join(" · ")}
                 </span>
               </span>
             </span>
@@ -197,11 +196,12 @@ const DownloadQueueTable = ({
         },
       },
       {
-        id: 'state',
-        header: say('common.status'),
+        id: "state",
+        header: t("common.status"),
         accessorFn: (download) => describeDownloadState(download).label,
         filterFn: (row, _columnId, filterValue) => row.original.state === filterValue,
         meta: {
+          filterLabel: t("screens.downloadsPanel.downloadQueueTable.filterByState"),
           filterOptions: QUEUED_DOWNLOAD_STATES.filter((state) =>
             downloads.some((download) => download.state === state),
           ).map((state) => ({ id: state, label: STATE_NAMES[state] })),
@@ -213,18 +213,18 @@ const DownloadQueueTable = ({
         },
       },
       {
-        id: 'progress',
-        header: say('common.progress'),
-        meta: { width: 'w-px' },
+        id: "progress",
+        header: t("common.progress"),
+        meta: { width: "w-px" },
         accessorFn: (download) => download.progress,
         cell: ({ row }) => {
-          if (row.original.filing === 'importing') {
+          if (row.original.filing === "importing") {
             const placing = row.original.filingProgress;
 
             return (
               <DownloadProgress
                 title={row.original.title}
-                label={say('screens.downloadsPanel.downloadQueueTable.importProgressForTitle', {
+                label={t("screens.downloadsPanel.downloadQueueTable.importProgressForTitle", {
                   title: row.original.title,
                 })}
                 progress={
@@ -261,8 +261,8 @@ const DownloadQueueTable = ({
               title={row.original.title}
               progress={row.original.progress}
               tone={progressToneOf(describeDownloadState(row.original).tone)}
-              isMeasuring={row.original.state === 'metadata'}
-              hasBar={row.original.state !== 'failed'}
+              isMeasuring={row.original.state === "metadata"}
+              hasBar={row.original.state !== "failed"}
             >
               {arrived}
             </DownloadProgress>
@@ -270,14 +270,14 @@ const DownloadQueueTable = ({
         },
       },
       {
-        id: 'speed',
+        id: "speed",
         meta: { hidesOnPhones: true },
-        header: say('common.speed'),
+        header: t("common.speed"),
         accessorFn: (download) => download.downloadBytesPerSecond ?? -1,
         cell: ({ row }) => (
           <ReadoutLines
             lines={
-              row.original.state === 'done'
+              row.original.state === "done"
                 ? []
                 : speedsOf(row.original.downloadBytesPerSecond, row.original.uploadBytesPerSecond)
             }
@@ -285,13 +285,13 @@ const DownloadQueueTable = ({
         ),
       },
       {
-        id: 'finishes',
+        id: "finishes",
         meta: { hidesOnPhones: true },
-        header: say('screens.downloadsPanel.downloadQueueTable.finishes'),
+        header: t("screens.downloadsPanel.downloadQueueTable.finishes"),
         accessorFn: (download) => download.secondsLeft ?? Number.MAX_SAFE_INTEGER,
         cell: ({ row }) =>
-          row.original.secondsLeft === null || row.original.state === 'done' ? (
-            <span className="text-sm text-text-muted">—</span>
+          row.original.secondsLeft === null || row.original.state === "done" ? (
+            <span className="text-sm text-muted">—</span>
           ) : (
             <ReadoutLines
               lines={[
@@ -308,9 +308,9 @@ const DownloadQueueTable = ({
           ),
       },
       {
-        id: 'peers',
+        id: "peers",
         meta: { hidesOnPhones: true },
-        header: say('common.peers'),
+        header: t("common.peers"),
         accessorFn: (download) => download.seeds ?? -1,
         cell: ({ row }) => (
           <ReadoutLines
@@ -334,42 +334,44 @@ const DownloadQueueTable = ({
         ),
       },
       {
-        id: 'act',
-        header: '',
+        id: "act",
+        header: "",
         enableSorting: false,
         cell: ({ row }) =>
           busyId === row.original.id || busyIds?.has(row.original.id) === true ? (
             <span className="flex justify-end">
               <Spinner
                 size="sm"
-                label={say('common.workingOnTitle', { title: row.original.title })}
+                label={t("common.workingOnTitle", { title: row.original.title })}
               />
             </span>
           ) : (
             <span className="flex justify-end">
-              <ActionMenu
-                label={say('common.actionsForTitle', { title: row.original.title })}
+              <GroupedMenu
+                variant="ghost"
+                size="sm"
+                label={t("common.actionsForTitle", { title: row.original.title })}
                 groups={[
                   {
                     items: [
                       ...(row.original.canPause && PAUSABLE_STATES.has(row.original.state)
                         ? [
                             {
-                              id: 'pause',
-                              label: say('common.pause'),
-                              icon: <Icon of={PauseFilledIcon} size={15} />,
+                              id: "pause",
+                              label: t("common.pause"),
+                              icon: PauseFilledIcon,
                               onChoose: () => {
                                 onPause(row.original);
                               },
                             },
                           ]
                         : []),
-                      ...(row.original.canPause && row.original.state === 'paused'
+                      ...(row.original.canPause && row.original.state === "paused"
                         ? [
                             {
-                              id: 'resume',
-                              label: say('common.resume'),
-                              icon: <Icon of={PlayFilledIcon} size={15} />,
+                              id: "resume",
+                              label: t("common.resume"),
+                              icon: PlayFilledIcon,
                               onChoose: () => {
                                 onResume(row.original);
                               },
@@ -377,9 +379,9 @@ const DownloadQueueTable = ({
                           ]
                         : []),
                       {
-                        id: 'remove',
-                        label: say('common.forget'),
-                        icon: <Icon of={BinFilledIcon} size={15} />,
+                        id: "remove",
+                        label: t("common.forget"),
+                        icon: BinFilledIcon,
                         isDestructive: true,
                         onChoose: () => {
                           onRemove(row.original);
@@ -389,17 +391,17 @@ const DownloadQueueTable = ({
                   },
                   {
                     items: row.original.isForRequest
-                      ? row.original.state === 'done' &&
+                      ? row.original.state === "done" &&
                         row.original.filedInto === null &&
-                        row.original.filing !== 'importing'
+                        row.original.filing !== "importing"
                         ? [
                             {
-                              id: 'import-now',
-                              label: say('screens.downloadsPanel.downloadQueueTable.importNow'),
-                              hint: say(
-                                'screens.downloadsPanel.downloadQueueTable.withoutWaitingForTheNextTry',
+                              id: "import-now",
+                              label: t("screens.downloadsPanel.downloadQueueTable.importNow"),
+                              detail: t(
+                                "screens.downloadsPanel.downloadQueueTable.withoutWaitingForTheNextTry",
                               ),
-                              icon: <Icon of={FolderArrowRightFilledIcon} size={15} />,
+                              icon: FolderArrowRightFilledIcon,
                               onChoose: () => {
                                 onFile(row.original);
                               },
@@ -410,22 +412,20 @@ const DownloadQueueTable = ({
                           .filter((library) => library.kind === row.original.libraryKind)
                           .map((library) => ({
                             id: `file-${library.id}`,
-                            label: say('screens.downloadsPanel.downloadQueueTable.fileIntoName', {
+                            label: t("screens.downloadsPanel.downloadQueueTable.fileIntoName", {
                               name: library.name,
                             }),
-                            hint:
-                              row.original.state !== 'done'
-                                ? say(
-                                    'screens.downloadsPanel.downloadQueueTable.onceItHasDownloaded',
-                                  )
+                            detail:
+                              row.original.state !== "done"
+                                ? t("screens.downloadsPanel.downloadQueueTable.onceItHasDownloaded")
                                 : row.original.filedInto === null
-                                  ? say(
-                                      'screens.downloadsPanel.downloadQueueTable.nowNamedFromTheRelease',
+                                  ? t(
+                                      "screens.downloadsPanel.downloadQueueTable.nowNamedFromTheRelease",
                                     )
-                                  : say(
-                                      'screens.downloadsPanel.downloadQueueTable.againBesideWhatWasFiledBefore',
+                                  : t(
+                                      "screens.downloadsPanel.downloadQueueTable.againBesideWhatWasFiledBefore",
                                     ),
-                            icon: <Icon of={FoldersFilledIcon} size={15} />,
+                            icon: FoldersFilledIcon,
                             onChoose: () => {
                               onFile(row.original, library.id);
                             },
@@ -453,23 +453,23 @@ const DownloadQueueTable = ({
 
   return (
     <DataTable
-      height={fillsScreen ? 'fills' : 'compact'}
-      label={say('common.downloads')}
+      height={fillsScreen ? "fill" : "compact"}
+      label={t("common.downloads")}
       columns={columns.filter(
         (column) =>
-          column.id !== 'peers' ||
+          column.id !== "peers" ||
           downloads.some((download) => download.seeds !== null || download.peers !== null),
       )}
       rows={[...downloads]}
       getRowId={(download) => download.id}
-      isVirtual
+      virtual
       pageSize={Math.max(downloads.length, 1)}
       {...(toolbar === undefined ? {} : { toolbar })}
-      emptyMessage={say('screens.downloadsPanel.downloadQueueTable.nothingHasBeenSentToA')}
+      empty={t("screens.downloadsPanel.downloadQueueTable.nothingHasBeenSentToA")}
     />
   );
 };
 
-DownloadQueueTable.displayName = 'DownloadQueueTable';
+DownloadQueueTable.displayName = "DownloadQueueTable";
 
 export { DownloadQueueTable };

@@ -1,6 +1,6 @@
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 
-type SegmentContainer = 'fmp4' | 'mpegts';
+type SegmentContainer = "fmp4" | "mpegts";
 
 /**
  * Decides what to wrap a client's segments in.
@@ -20,9 +20,9 @@ type SegmentContainer = 'fmp4' | 'mpegts';
  * @returns The container to ask the media service for.
  */
 const segmentContainerFor = (profile: DeviceProfile): SegmentContainer => {
-  const streamed = profile.transcodingProfiles.find((candidate) => candidate.protocol === 'hls');
+  const streamed = profile.transcodingProfiles.find((candidate) => candidate.protocol === "hls");
 
-  return streamed?.container === 'ts' ? 'mpegts' : 'fmp4';
+  return streamed?.container === "ts" ? "mpegts" : "fmp4";
 };
 
 export type { SegmentContainer };

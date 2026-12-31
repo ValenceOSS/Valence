@@ -1,35 +1,35 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, StyleSheet, Text, View } from 'react-native';
-import { useVideoPlayer, VideoView } from 'expo-video';
-import { useQuery } from '@tanstack/react-query';
-import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { useLiveWindow } from '@ValenceClient/live/useLiveWindow';
-import { favouritesFirst } from '@ValenceClient/live/favouritesFirst';
-import { onNowAndNext } from '@ValenceClient/live/onNowAndNext';
-import { watchLiveChannel } from '@ValenceClient/live/watchLiveChannel';
-import { watchLiveRecording } from '@ValenceClient/live/watchLiveRecording';
-import { liveLeftJustNow } from '@ValenceClient/live/liveLeftJustNow';
-import { rememberLiveLeft } from '@ValenceClient/live/rememberLiveLeft';
-import { onTheServer } from '@ValenceTv/platform/theServersOrigin';
-import { signedHeaders } from '@ValenceTv/platform/theSessionToken';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import { useRemote } from '@ValenceTv/remote/useRemote';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
-import type { LiveChannel, LiveLeaving, LiveRecording } from '@ValenceContracts/schemas/LiveTv';
-import { videoFill } from '@ValenceTv/theme/videoFill';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { NowAndNext } from '@ValenceTv/screens/LivePlayer/components/NowAndNext/NowAndNext';
-import { CatchUpPanel } from '@ValenceTv/screens/LivePlayer/components/CatchUpPanel/CatchUpPanel';
-import type { HWEvent } from 'react-native';
-import type { LivePlayerProps } from './LivePlayer.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
-import { recoverTheLiveStream } from '@ValenceClient/live/recoverTheLiveStream';
-import { LIVE_STALLS_AFTER_MS } from '@ValenceClient/live/LIVE_STALLS_AFTER_MS';
-import { seekInARecording } from '@ValenceClient/live/seekInARecording';
-import type { Recoveries } from '@ValenceClient/playback/recoverOrGiveUp';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ActivityIndicator, Animated, StyleSheet, Text, View } from "react-native";
+import { useVideoPlayer, VideoView } from "expo-video";
+import { useQuery } from "@tanstack/react-query";
+import { liveQueries } from "@ValenceClient/query/liveQueries";
+import { useLiveWindow } from "@ValenceClient/live/useLiveWindow";
+import { favouritesFirst } from "@ValenceClient/live/favouritesFirst";
+import { onNowAndNext } from "@ValenceClient/live/onNowAndNext";
+import { watchLiveChannel } from "@ValenceClient/live/watchLiveChannel";
+import { watchLiveRecording } from "@ValenceClient/live/watchLiveRecording";
+import { liveLeftJustNow } from "@ValenceClient/live/liveLeftJustNow";
+import { rememberLiveLeft } from "@ValenceClient/live/rememberLiveLeft";
+import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
+import { signedHeaders } from "@ValenceTv/platform/theSessionToken";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { useRemote } from "@ValenceTv/remote/useRemote";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
+import type { LiveChannel, LiveLeaving, LiveRecording } from "@ValenceContracts/schemas/LiveTv";
+import { videoFill } from "@ValenceTv/theme/videoFill";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { NowAndNext } from "@ValenceTv/screens/LivePlayer/components/NowAndNext/NowAndNext";
+import { CatchUpPanel } from "@ValenceTv/screens/LivePlayer/components/CatchUpPanel/CatchUpPanel";
+import type { HWEvent } from "react-native";
+import type { LivePlayerProps } from "./LivePlayer.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
+import { recoverTheLiveStream } from "@ValenceClient/live/recoverTheLiveStream";
+import { LIVE_STALLS_AFTER_MS } from "@ValenceClient/live/LIVE_STALLS_AFTER_MS";
+import { seekInARecording } from "@ValenceClient/live/seekInARecording";
+import type { Recoveries } from "@ValenceClient/playback/recoverOrGiveUp";
 
 const TUNES_AFTER_MS = 600;
 
@@ -41,7 +41,7 @@ const FADES_MS = 220;
 
 const STEP_SECONDS = 10;
 
-type Tuning = { kind: 'starting' } | { kind: 'playing' } | { kind: 'problem'; message: string };
+type Tuning = { kind: "starting" } | { kind: "playing" } | { kind: "problem"; message: string };
 
 type Tuned = { channelId: string; tuning: Tuning };
 
@@ -77,7 +77,7 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
   const channels = useMemo(() => favouritesFirst(guide.data?.channels ?? []), [guide.data]);
   const [showing, setShowing] = useState(channelId);
   const [tuned, setTuned] = useState(channelId);
-  const [state, setState] = useState<Tuned>({ channelId, tuning: { kind: 'starting' } });
+  const [state, setState] = useState<Tuned>({ channelId, tuning: { kind: "starting" } });
   const [isUp, setIsUp] = useState(true);
   const hides = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isStill = useKeepsStill();
@@ -148,8 +148,8 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
     };
   }, [touch]);
 
-  const tuning: Tuning = showing === state.channelId ? state.tuning : { kind: 'starting' };
-  const isHeld = isUp || tuning.kind !== 'playing';
+  const tuning: Tuning = showing === state.channelId ? state.tuning : { kind: "starting" };
+  const isHeld = isUp || tuning.kind !== "playing";
 
   useEffect(() => {
     Animated.timing(shown, {
@@ -196,7 +196,7 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
 
     resumeAt.current = caught?.channelId === lost ? player.currentTime : 0;
     loaded.current = null;
-    setState({ channelId: lost, tuning: { kind: 'starting' } });
+    setState({ channelId: lost, tuning: { kind: "starting" } });
     void player.replaceAsync(null);
     stopRecovering.current = recoverTheLiveStream({
       recoveries: recoveries.current,
@@ -210,8 +210,8 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
         setState({
           channelId: lost,
           tuning: {
-            kind: 'problem',
-            message: say('screens.liveTvPage.thatChannelCouldNotBePlayed'),
+            kind: "problem",
+            message: t("screens.liveTvPage.thatChannelCouldNotBePlayed"),
           },
         });
       },
@@ -220,16 +220,16 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
 
   const arrive = useCallback(() => {
     setState((was) =>
-      loaded.current === null || was.channelId !== loaded.current || was.tuning.kind === 'playing'
+      loaded.current === null || was.channelId !== loaded.current || was.tuning.kind === "playing"
         ? was
-        : { ...was, tuning: { kind: 'playing' } },
+        : { ...was, tuning: { kind: "playing" } },
     );
   }, []);
 
   useEffect(() => {
     let isGone = false;
 
-    setState({ channelId: tuned, tuning: { kind: 'starting' } });
+    setState({ channelId: tuned, tuning: { kind: "starting" } });
     loaded.current = null;
     player.pause();
     setPlayed(0);
@@ -253,7 +253,7 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
         : { channelId: tuned, startsAt: catching.startsAt, endsAt: catching.endsAt };
 
     const giveUp = (message: string) => {
-      setState({ channelId: tuned, tuning: { kind: 'problem', message } });
+      setState({ channelId: tuned, tuning: { kind: "problem", message } });
       void player.replaceAsync(null);
     };
 
@@ -270,13 +270,13 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
         const stream = sent.value;
 
         if (stream === null) {
-          giveUp(sent.refusal?.message ?? say('screens.liveTvPage.thatChannelCouldNotBePlayed'));
+          giveUp(sent.refusal?.message ?? t("screens.liveTvPage.thatChannelCouldNotBePlayed"));
 
           return;
         }
 
-        if ('embedUrl' in stream) {
-          giveUp(say('tv.livePlayer.playsOnAComputerOrPhone'));
+        if ("embedUrl" in stream) {
+          giveUp(t("tv.livePlayer.playsOnAComputerOrPhone"));
 
           return;
         }
@@ -285,7 +285,7 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
           .replaceAsync({
             uri: onTheServer(stream.manifestUrl),
             headers: signedHeaders(),
-            contentType: 'hls',
+            contentType: "hls",
           })
           .then(() => {
             if (isGone) {
@@ -300,29 +300,29 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
               resumeAt.current = 0;
             }
 
-            if (player.status === 'readyToPlay' || player.playing) {
+            if (player.status === "readyToPlay" || player.playing) {
               arrive();
             }
           })
           .catch(() => {
             if (!isGone) {
-              giveUp(say('screens.liveTvPage.thatChannelCouldNotBePlayed'));
+              giveUp(t("screens.liveTvPage.thatChannelCouldNotBePlayed"));
             }
           });
       })
       .catch(() => {
         if (!isGone) {
-          giveUp(say('screens.liveTvPage.thatChannelCouldNotBePlayed'));
+          giveUp(t("screens.liveTvPage.thatChannelCouldNotBePlayed"));
         }
       });
 
     const waited = setTimeout(() => {
       if (!isGone) {
         setState((was) =>
-          was.channelId === tuned && was.tuning.kind === 'starting'
+          was.channelId === tuned && was.tuning.kind === "starting"
             ? {
                 channelId: tuned,
-                tuning: { kind: 'problem', message: say('screens.liveTvPage.itSentNoPictures') },
+                tuning: { kind: "problem", message: t("screens.liveTvPage.itSentNoPictures") },
               }
             : was,
         );
@@ -339,30 +339,30 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
     const stall: { timer: ReturnType<typeof setTimeout> | null } = { timer: null };
 
     const listening = [
-      player.addListener('statusChange', ({ status }) => {
+      player.addListener("statusChange", ({ status }) => {
         if (stall.timer !== null) {
           clearTimeout(stall.timer);
           stall.timer = null;
         }
 
-        if (status === 'readyToPlay') {
+        if (status === "readyToPlay") {
           arrive();
         }
 
-        if (status === 'loading' && loaded.current !== null) {
+        if (status === "loading" && loaded.current !== null) {
           stall.timer = setTimeout(loseTheStream, LIVE_STALLS_AFTER_MS);
         }
 
-        if (status === 'error') {
+        if (status === "error") {
           loseTheStream();
         }
       }),
-      player.addListener('playingChange', ({ isPlaying }) => {
+      player.addListener("playingChange", ({ isPlaying }) => {
         if (isPlaying) {
           arrive();
         }
       }),
-      player.addListener('timeUpdate', ({ currentTime }) => {
+      player.addListener("timeUpdate", ({ currentTime }) => {
         setPlayed(currentTime);
       }),
     ];
@@ -410,7 +410,7 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
         runsFor: (Date.parse(recording.endsAt) - Date.parse(recording.startsAt)) / 1000,
       });
 
-      if (seek.kind === 'within') {
+      if (seek.kind === "within") {
         player.seekBy(seek.to - player.currentTime);
 
         return;
@@ -430,15 +430,15 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
       }
 
       switch (event.eventType) {
-        case 'up':
+        case "up":
           move(-1);
           touch();
           break;
-        case 'down':
+        case "down":
           move(1);
           touch();
           break;
-        case 'playPause':
+        case "playPause":
           if (player.playing) {
             player.pause();
           } else {
@@ -446,11 +446,11 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
           }
           touch();
           break;
-        case 'left':
+        case "left":
           skip(-STEP_SECONDS);
           touch();
           break;
-        case 'right':
+        case "right":
           if (recording !== null) {
             skip(STEP_SECONDS);
           } else if (channel !== null && channel.archiveDays !== null) {
@@ -458,7 +458,7 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
           }
           touch();
           break;
-        case 'select':
+        case "select":
           touch();
           break;
       }
@@ -493,7 +493,7 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
   useMenuButton(
     isCatchingUp
       ? stopCatchingUp
-      : isUp && tuning.kind === 'playing'
+      : isUp && tuning.kind === "playing"
         ? putAway
         : recording !== null
           ? backToLive
@@ -511,7 +511,7 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
       />
 
       <Focusable
-        label={channel === null ? say('common.liveTv') : channelTagsOf(channel.name).name}
+        label={channel === null ? t("common.liveTv") : channelTagsOf(channel.name).name}
         hasPreferredFocus
         scale={1}
         onPress={touch}
@@ -520,12 +520,12 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
         <View style={StyleSheet.absoluteFill} />
       </Focusable>
 
-      {tuning.kind === 'starting' ? (
+      {tuning.kind === "starting" ? (
         <View style={styles.middle} pointerEvents="none">
           <ActivityIndicator size="large" color={tokens.colours.text} />
           {channel === null ? null : (
             <Text style={styles.tuningIn}>
-              {say('screens.liveTvPage.tuningInName', { name: channelTagsOf(channel.name).name })}
+              {t("screens.liveTvPage.tuningInName", { name: channelTagsOf(channel.name).name })}
             </Text>
           )}
         </View>
@@ -538,7 +538,7 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
             onNow={onNow}
             upNext={upNext}
             now={now}
-            problem={tuning.kind === 'problem' ? tuning.message : null}
+            problem={tuning.kind === "problem" ? tuning.message : null}
             recording={
               recording === null ? null : { item: recording, played: startedFrom + played }
             }
@@ -563,21 +563,21 @@ const LivePlayer = ({ channelId, onLeave, onShowing, startsOn }: LivePlayerProps
   );
 };
 
-LivePlayer.displayName = 'LivePlayer';
+LivePlayer.displayName = "LivePlayer";
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#000000' },
+  screen: { flex: 1, backgroundColor: "#000000" },
   middle: {
     ...StyleSheet.absoluteFill,
-    alignItems: 'center',
+    alignItems: "center",
     gap: tokens.space.md,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   tuningIn: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });
 

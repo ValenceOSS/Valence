@@ -1,5 +1,5 @@
-import { discFolderOf } from '@ValenceServer/library/naming/discFolderOf';
-import type { Placement } from './Placement.types';
+import { discFolderOf } from "@ValenceServer/library/naming/discFolderOf";
+import type { Placement } from "./Placement.types";
 
 /**
  * Places a library's files as though each Blu-ray copied whole were one file named for the folder
@@ -20,7 +20,7 @@ const placedThroughDiscs = (
   const realOf = new Map<string, string>();
   const standIns = paths.map((path) => {
     const disc = discFolderOf(path);
-    const standIn = disc === null ? path : `${disc}${path.slice(path.lastIndexOf('.'))}`;
+    const standIn = disc === null ? path : `${disc}${path.slice(path.lastIndexOf("."))}`;
 
     if (standIn === path || taken.has(standIn) || realOf.has(standIn)) {
       return path;

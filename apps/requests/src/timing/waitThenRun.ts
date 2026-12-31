@@ -1,4 +1,4 @@
-import type { Schedule } from '@ValenceRequests/timing/Schedule';
+import type { Schedule } from "@ValenceRequests/timing/Schedule";
 
 /**
  * Waits with the clock this process has.

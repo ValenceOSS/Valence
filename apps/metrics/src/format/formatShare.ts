@@ -1,5 +1,5 @@
-const PERCENT = new Intl.NumberFormat('en-GB', {
-  style: 'percent',
+const PERCENT = new Intl.NumberFormat("en-GB", {
+  style: "percent",
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
@@ -12,6 +12,6 @@ const PERCENT = new Intl.NumberFormat('en-GB', {
  * @returns The percentage.
  */
 const formatShare = (share: number): string =>
-  share > 0 && share < 0.0005 ? '<0.1%' : PERCENT.format(share);
+  share > 0 && share < 0.0005 ? "<0.1%" : PERCENT.format(share);
 
 export { formatShare };

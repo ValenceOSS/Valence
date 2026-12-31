@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { CountMark } from '@ValenceUI/CountMark';
-import { FACE_PX, FANNED_LIFT_PX, placeFaces } from '@ValenceUI/placeFaces';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { useElementWidth } from '@ValenceUI/useElementWidth';
-import type { SharedTimelineProps } from './SharedTimeline.types';
-import { say } from '@ValenceI18n/say';
-import { sayList } from '@ValenceI18n/sayList';
+import { useState } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import { CountMark } from "@ValenceUI/CountMark";
+import { FACE_PX, FANNED_LIFT_PX, placeFaces } from "@ValenceUI/placeFaces";
+import { Tooltip } from "@ValenceUI/Tooltip";
+import { useElementWidth } from "@ValenceUI/useElementWidth";
+import type { SharedTimelineProps } from "./SharedTimeline.types";
+import { t } from "@ValenceI18n/t";
+import { formatList } from "@ValenceI18n/formatList";
 
 const SECONDS_BETWEEN_REPORTS = 1;
 
@@ -107,18 +107,18 @@ const SharedTimeline = ({
   };
   const glide = {
     duration: prefersReducedMotion === true ? 0 : SECONDS_BETWEEN_REPORTS,
-    ease: 'linear' as const,
+    ease: "linear" as const,
   };
   const rise =
     prefersReducedMotion === true
       ? { duration: 0 }
-      : { type: 'spring' as const, stiffness: 260, damping: 24 };
+      : { type: "spring" as const, stiffness: 260, damping: 24 };
 
   return (
-    <div role="group" aria-label={label} className={cn('flex flex-col gap-2', className)}>
+    <div role="group" aria-label={label} className={cn("flex flex-col gap-2", className)}>
       <div
         className="-mt-4 pt-16"
-        data-fanned={fanned ?? ''}
+        data-fanned={fanned ?? ""}
         onPointerMove={(event) => {
           fan(groupUnder(event.clientX, event.clientY));
         }}
@@ -138,10 +138,10 @@ const SharedTimeline = ({
 
             return (
               <motion.span
-                key={`${person.id}:${isMeasured ? 'placed' : 'unplaced'}`}
+                key={`${person.id}:${isMeasured ? "placed" : "unplaced"}`}
                 className={cn(
-                  'absolute bottom-3 -translate-x-1/2',
-                  place?.isFolded === true && 'pointer-events-none',
+                  "absolute bottom-3 -translate-x-1/2",
+                  place?.isFolded === true && "pointer-events-none",
                 )}
                 aria-hidden={place?.isFolded === true ? true : undefined}
                 style={{ zIndex: people.length - index }}
@@ -192,8 +192,8 @@ const SharedTimeline = ({
                 >
                   <CountMark
                     count={group.more}
-                    label={say('ui.sharedTimeline.alsoHere', {
-                      names: sayList(
+                    label={t("ui.sharedTimeline.alsoHere", {
+                      names: formatList(
                         group.folded.map(
                           (id) => people.find((person) => person.id === id)?.name ?? id,
                         ),
@@ -214,6 +214,6 @@ const SharedTimeline = ({
   );
 };
 
-SharedTimeline.displayName = 'SharedTimeline';
+SharedTimeline.displayName = "SharedTimeline";
 
 export { SharedTimeline };

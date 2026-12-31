@@ -1,30 +1,30 @@
-import { useMemo } from 'react';
-import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, StyleSheet, View } from 'react-native';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { describeReadingPlace } from '@ValenceClient/books/describeReadingPlace';
-import { readingFractionOf } from '@ValenceClient/books/readingFractionOf';
-import { nameTheNextEpisode } from '@ValenceClient/playback/nameTheNextEpisode';
-import { bookCoverUrl, forgetReading } from '@ValenceClient/books/fetchBooks';
-import { describeWhen } from '@ValenceClient/history/describeWhen';
-import { forgetHistory } from '@ValenceClient/history/fetchHistory';
-import { forgetTitleInPlace } from '@ValenceClient/history/forgetTitleInPlace';
-import { groupHistory } from '@ValenceClient/history/groupHistory';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { interleaveHistory } from '@ValenceClient/history/interleaveHistory';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { byMediaId } from '@ValenceClient/playback/watchProgress';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { AHistoryCard } from '@ValenceMobile/components/TheAccount/components/TheHistory/components/AHistoryCard/AHistoryCard';
-import type { TheHistoryProps } from './TheHistory.types';
-import type { BookReading } from '@ValenceContracts/schemas/Book';
-import { say } from '@ValenceI18n/say';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { useMemo } from "react";
+import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Alert, StyleSheet, View } from "react-native";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { describeReadingPlace } from "@ValenceClient/books/describeReadingPlace";
+import { readingFractionOf } from "@ValenceClient/books/readingFractionOf";
+import { nameTheNextEpisode } from "@ValenceClient/playback/nameTheNextEpisode";
+import { bookCoverUrl, forgetReading } from "@ValenceClient/books/fetchBooks";
+import { describeWhen } from "@ValenceClient/history/describeWhen";
+import { forgetHistory } from "@ValenceClient/history/fetchHistory";
+import { forgetTitleInPlace } from "@ValenceClient/history/forgetTitleInPlace";
+import { groupHistory } from "@ValenceClient/history/groupHistory";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { interleaveHistory } from "@ValenceClient/history/interleaveHistory";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { byMediaId } from "@ValenceClient/playback/watchProgress";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { AHistoryCard } from "@ValenceMobile/components/TheAccount/components/TheHistory/components/AHistoryCard/AHistoryCard";
+import type { TheHistoryProps } from "./TheHistory.types";
+import type { BookReading } from "@ValenceContracts/schemas/Book";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const styles = StyleSheet.create({ cards: { gap: 10 } });
 
@@ -58,7 +58,7 @@ const TheHistory = ({ onWatch, onRead }: TheHistoryProps) => {
       ),
     [titles, reading.data, history.hasNextPage],
   );
-  const canForgetTitle = useServerHas('history.forgetTitle') === true;
+  const canForgetTitle = useServerHas("history.forgetTitle") === true;
   const now = new Date();
 
   const reread = async () => {
@@ -85,17 +85,17 @@ const TheHistory = ({ onWatch, onRead }: TheHistoryProps) => {
 
   const forgetEverything = () => {
     Alert.alert(
-      say('phone.theAccount.theHistory.forgetEverythingYouHaveWatchedAnd'),
-      say('phone.theAccount.theHistory.yourHistoryIsClearedAndEvery'),
+      t("phone.theAccount.theHistory.forgetEverythingYouHaveWatchedAnd"),
+      t("phone.theAccount.theHistory.yourHistoryIsClearedAndEvery"),
       [
-        { text: say('common.keepIt'), style: 'cancel' },
+        { text: t("common.keepIt"), style: "cancel" },
         {
-          text: say('common.forgetEverything'),
-          style: 'destructive',
+          text: t("common.forgetEverything"),
+          style: "destructive",
           onPress: () => {
             void Promise.allSettled([forgetHistory(), forgetReading()]).then(([watched, read]) => {
-              if (watched.status === 'rejected' || read.status === 'rejected' || !read.value) {
-                Alert.alert(say('client.history.fetchHistory.yourHistoryCouldNotBeCleared'));
+              if (watched.status === "rejected" || read.status === "rejected" || !read.value) {
+                Alert.alert(t("client.history.fetchHistory.yourHistoryCouldNotBeCleared"));
               }
 
               return reread();
@@ -114,11 +114,11 @@ const TheHistory = ({ onWatch, onRead }: TheHistoryProps) => {
    */
   const askToForget = (name: string, forget: () => void) => {
     Alert.alert(
-      say('common.forgetTitle', { title: name }),
-      say('phone.theAccount.theHistory.itIsTakenOffYourHistory'),
+      t("common.forgetTitle", { title: name }),
+      t("phone.theAccount.theHistory.itIsTakenOffYourHistory"),
       [
-        { text: say('common.keepIt'), style: 'cancel' },
-        { text: say('common.forget'), style: 'destructive', onPress: forget },
+        { text: t("common.keepIt"), style: "cancel" },
+        { text: t("common.forget"), style: "destructive", onPress: forget },
       ],
     );
   };
@@ -129,19 +129,19 @@ const TheHistory = ({ onWatch, onRead }: TheHistoryProps) => {
 
   if (history.isError) {
     return (
-      <Words tone="danger">{say('phone.theAccount.theHistory.yourHistoryCouldNotBeRead')}</Words>
+      <Words tone="danger">{t("phone.theAccount.theHistory.yourHistoryCouldNotBeRead")}</Words>
     );
   }
 
   if (entries.length === 0) {
-    return <Words tone="muted">{say('phone.theAccount.theHistory.nothingWatchedOrReadYet')}</Words>;
+    return <Words tone="muted">{t("phone.theAccount.theHistory.nothingWatchedOrReadYet")}</Words>;
   }
 
   return (
     <>
       <View style={styles.cards}>
         {entries.map((entry) => {
-          if (entry.kind === 'reading') {
+          if (entry.kind === "reading") {
             const { book } = entry.reading;
             const name = book.title;
 
@@ -153,14 +153,12 @@ const TheHistory = ({ onWatch, onRead }: TheHistoryProps) => {
                 said={[
                   describeWhen(entry.at, now),
                   entry.reading.isFinished
-                    ? say('common.finished')
+                    ? t("common.finished")
                     : describeReadingPlace(entry.reading),
-                ].join(' · ')}
+                ].join(" · ")}
                 artwork={book.hasCover ? onThisServer(bookCoverUrl(book.id)) : null}
                 fraction={entry.reading.isFinished ? null : readingFractionOf(entry.reading)}
-                action={
-                  entry.reading.isFinished ? say('common.read') : say('common.continueReading')
-                }
+                action={entry.reading.isFinished ? t("common.read") : t("common.continueReading")}
                 onAction={() => {
                   onRead(book.id);
                 }}
@@ -174,7 +172,7 @@ const TheHistory = ({ onWatch, onRead }: TheHistoryProps) => {
           }
 
           const { viewing } = entry;
-          const name = viewing.seriesTitle ?? viewing.title ?? say('common.something');
+          const name = viewing.seriesTitle ?? viewing.title ?? t("common.something");
           const kept = progress.get(viewing.mediaItemId);
           const resumeAt = resumeFor(progress, viewing.mediaItemId);
 
@@ -193,20 +191,20 @@ const TheHistory = ({ onWatch, onRead }: TheHistoryProps) => {
               }
               said={[
                 describeWhen(entry.at, now),
-                say('common.durationWatched', {
+                t("common.durationWatched", {
                   duration: formatDuration(viewing.secondsWatched),
                 }),
-                viewing.isFinished ? say('common.finished') : null,
+                viewing.isFinished ? t("common.finished") : null,
               ]
                 .filter((part) => part !== null)
-                .join(' · ')}
+                .join(" · ")}
               artwork={onThisServer(`/api/media/${viewing.mediaItemId}/image/poster`)}
               fraction={
                 resumeAt === null || kept === undefined
                   ? null
                   : kept.positionSeconds / kept.durationSeconds
               }
-              action={resumeAt === null ? say('common.play') : say('common.resume')}
+              action={resumeAt === null ? t("common.play") : t("common.resume")}
               onAction={() => {
                 onWatch(viewing.mediaItemId, resumeAt ?? 0);
               }}
@@ -232,21 +230,21 @@ const TheHistory = ({ onWatch, onRead }: TheHistoryProps) => {
             void history.fetchNextPage();
           }}
         >
-          {say('common.showMore')}
+          {t("common.showMore")}
         </Button>
       ) : (
         <Words size="small" tone="muted">
-          {say('phone.theAccount.theHistory.viewingsAreForgottenAutomaticallyAfterA')}
+          {t("phone.theAccount.theHistory.viewingsAreForgottenAutomaticallyAfterA")}
         </Words>
       )}
 
       <Button tone="ghost" isWide isDestructive onPress={forgetEverything}>
-        {say('common.forgetEverything')}
+        {t("common.forgetEverything")}
       </Button>
     </>
   );
 };
 
-TheHistory.displayName = 'TheHistory';
+TheHistory.displayName = "TheHistory";
 
 export { TheHistory };

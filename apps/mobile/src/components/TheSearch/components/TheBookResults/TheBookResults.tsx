@@ -1,18 +1,18 @@
-import { SearchX } from '@keyline-icons/react-native';
-import { memo } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { SearchX } from "@keyline-icons/react-native";
+import { memo } from "react";
+import { useQuery } from "@tanstack/react-query";
 
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import { APoster } from '@ValenceMobile/components/APoster/APoster';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheBookResultsProps } from './TheBookResults.types';
-import { say } from '@ValenceI18n/say';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
+import { APoster } from "@ValenceMobile/components/APoster/APoster";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheBookResultsProps } from "./TheBookResults.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 /**
  * The books whose title or author matches what was typed, across every book library, as the web's
@@ -36,14 +36,14 @@ const TheBookResultsSection = ({ asked, isOnItsOwn, onBook }: TheBookResultsProp
     return isOnItsOwn ? (
       <ANothingHere
         of={SearchX}
-        title={say('common.nothingMatchesAsked', { asked })}
-        detail={say('common.tryFewerWords')}
+        title={t("common.nothingMatchesAsked", { asked })}
+        detail={t("common.tryFewerWords")}
       />
     ) : null;
   }
 
   return (
-    <AShelf title={say('common.books')}>
+    <AShelf title={t("common.books")}>
       {books.map((book) => (
         <Button
           key={book.id}
@@ -67,6 +67,6 @@ const TheBookResultsSection = ({ asked, isOnItsOwn, onBook }: TheBookResultsProp
 
 const TheBookResults = memo(TheBookResultsSection);
 
-TheBookResults.displayName = 'TheBookResults';
+TheBookResults.displayName = "TheBookResults";
 
 export { TheBookResults };

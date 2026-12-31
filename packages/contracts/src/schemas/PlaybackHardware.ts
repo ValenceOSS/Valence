@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const PlaybackHardwareSchema = z.object({
   deviceId: z.string(),

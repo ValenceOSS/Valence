@@ -27,15 +27,15 @@ const resolveSeriesKey = ({
   seriesFolder,
   seriesTitle,
 }: SeriesEvidence): string | null => {
-  if (seriesTitle === null || seriesTitle === '') {
+  if (seriesTitle === null || seriesTitle === "") {
     return null;
   }
 
-  if (seriesFolder !== null && seriesFolder !== '') {
+  if (seriesFolder !== null && seriesFolder !== "") {
     return `folder:${seriesFolder}`;
   }
 
-  if (externalId !== null && externalId !== '') {
+  if (externalId !== null && externalId !== "") {
     return `catalogue:${externalId}`;
   }
 

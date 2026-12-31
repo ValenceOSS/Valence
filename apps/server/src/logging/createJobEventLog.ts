@@ -1,12 +1,12 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import type { Logger } from './Logger';
-import { say } from '@ValenceI18n/say';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { t } from "@ValenceI18n/t";
+import type { Logger } from "./Logger";
 
 type JobEventLog = {
   started: (entry: { kind: string; jobId: string; subject: string | null }) => void;
   progress: (entry: {
     jobId: string;
-    phase: Said;
+    phase: Message;
     processed: number;
     total: number;
     item: string | null;
@@ -14,12 +14,12 @@ type JobEventLog = {
   finished: (entry: {
     kind: string;
     jobId: string;
-    reason: Said | null;
+    reason: Message | null;
     wasStopped?: boolean;
   }) => void;
 };
 
-type Run = { kind: string | null; startedAtMs: number; phase: Said | null; step: number };
+type Run = { kind: string | null; startedAtMs: number; phase: Message | null; step: number };
 
 const STEPS = 10;
 
@@ -53,7 +53,7 @@ const createJobEventLog = (
   return {
     started: ({ kind, jobId, subject }) => {
       runs.set(jobId, { kind, startedAtMs: nowMs(), phase: null, step: 0 });
-      log.info('jobs', `${labelFor(kind)} started${subject === null ? '' : ` on ${subject}`}`, {
+      log.info("jobs", `${labelFor(kind)} started${subject === null ? "" : ` on ${subject}`}`, {
         context: { jobId, jobKind: kind },
       });
     },
@@ -65,10 +65,10 @@ const createJobEventLog = (
 
       const context = run.kind === null ? { jobId } : { jobId, jobKind: run.kind };
       const name =
-        run.kind === null ? say('server.logging.jobEventLog.aBackgroundJob') : labelFor(run.kind);
+        run.kind === null ? t("server.logging.jobEventLog.aBackgroundJob") : labelFor(run.kind);
 
       if (item !== null) {
-        log.debug('jobs', `${phase.message}: ${item}`, { context });
+        log.debug("jobs", `${phase.message}: ${item}`, { context });
       }
 
       const step = total === 0 ? 0 : Math.floor((processed / total) * STEPS);
@@ -78,8 +78,8 @@ const createJobEventLog = (
         run.phase = phase;
         run.step = isNewPhase ? step : Math.max(run.step, step);
         log.info(
-          'jobs',
-          `${name}: ${phase.message} — ${processed.toLocaleString('en')} of ${total.toLocaleString('en')}`,
+          "jobs",
+          `${name}: ${phase.message} — ${processed.toLocaleString("en")} of ${total.toLocaleString("en")}`,
           { context },
         );
       }
@@ -88,17 +88,17 @@ const createJobEventLog = (
     finished: ({ kind, jobId, reason, wasStopped = false }) => {
       const run = runs.get(jobId);
       // oxlint-disable-next-line valence/no-hard-coded-strings -- part of a log line, which stays in English
-      const took = run === undefined ? '' : ` after ${seconds(nowMs() - run.startedAtMs)}`;
+      const took = run === undefined ? "" : ` after ${seconds(nowMs() - run.startedAtMs)}`;
       const context = { jobId, jobKind: kind };
 
       runs.delete(jobId);
 
       if (reason === null && wasStopped) {
-        log.info('jobs', `${labelFor(kind)} stopped${took}`, { context });
+        log.info("jobs", `${labelFor(kind)} stopped${took}`, { context });
       } else if (reason === null) {
-        log.info('jobs', `${labelFor(kind)} finished${took}`, { context });
+        log.info("jobs", `${labelFor(kind)} finished${took}`, { context });
       } else {
-        log.error('jobs', `${labelFor(kind)} failed${took}: ${reason.message}`, { context });
+        log.error("jobs", `${labelFor(kind)} failed${took}: ${reason.message}`, { context });
       }
     },
   };

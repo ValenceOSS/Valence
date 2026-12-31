@@ -1,12 +1,12 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { extname, join } from 'node:path';
-import { PICTURE_FOLDERS } from './PICTURE_FOLDERS';
-import { MOVING_FACE_TYPES } from './MOVING_FACE_TYPES';
-import { cropPicture } from './cropPicture';
-import { CROPS } from './CROPS';
-import { framedNameOf } from './framedNameOf';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import type { PictureTone } from '@ValenceCore/pictures/PictureTone';
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { extname, join } from "node:path";
+import { PICTURE_FOLDERS } from "./PICTURE_FOLDERS";
+import { MOVING_FACE_TYPES } from "./MOVING_FACE_TYPES";
+import { cropPicture } from "./cropPicture";
+import { CROPS } from "./CROPS";
+import { framedNameOf } from "./framedNameOf";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
 
 /**
  * Makes a face's framed picture again from its original, for a frame chosen after it was uploaded,

@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import { mirroredMusicBrainzAddress } from './mirroredMusicBrainzAddress';
+import { z } from "zod";
+import { mirroredMusicBrainzAddress } from "./mirroredMusicBrainzAddress";
 
-type MusicBrainzServerCheck = 'answers' | 'unreachable' | 'searchless';
+type MusicBrainzServerCheck = "answers" | "unreachable" | "searchless";
 
-const NIRVANA = '5b11f4ce-a62d-471e-81fc-a69a8278c7da';
+const NIRVANA = "5b11f4ce-a62d-471e-81fc-a69a8278c7da";
 
 const GIVES_UP_AFTER_MS = 8000;
 
@@ -34,7 +34,7 @@ const checkMusicBrainzServer = async (
     }
 
     const answer = await reach(url, {
-      headers: { accept: 'application/json', 'user-agent': userAgent },
+      headers: { accept: "application/json", "user-agent": userAgent },
       signal: AbortSignal.timeout(GIVES_UP_AFTER_MS),
     }).catch(() => null);
     return schema.safeParse(answer?.ok === true ? await answer.json().catch(() => null) : null)
@@ -42,12 +42,12 @@ const checkMusicBrainzServer = async (
   };
 
   if (!(await ask(`/ws/2/artist/${NIRVANA}?fmt=json`, LookedUpSchema))) {
-    return 'unreachable';
+    return "unreachable";
   }
 
-  return (await ask('/ws/2/artist/?query=nirvana&limit=1&fmt=json', SearchedSchema))
-    ? 'answers'
-    : 'searchless';
+  return (await ask("/ws/2/artist/?query=nirvana&limit=1&fmt=json", SearchedSchema))
+    ? "answers"
+    : "searchless";
 };
 
 export type { MusicBrainzServerCheck };

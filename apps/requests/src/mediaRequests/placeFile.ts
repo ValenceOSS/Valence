@@ -1,9 +1,9 @@
-import { copyFile, link, mkdir, rename, stat, unlink } from 'node:fs/promises';
-import { basename, dirname } from 'node:path';
-import { NotAllowedThere } from '@ValenceRequests/mediaRequests/NotAllowedThere';
-import { placing } from '@ValenceRequests/mediaRequests/placing';
-import type { FilingProgress } from '@ValenceContracts/schemas/DownloadQueue';
-import { say } from '@ValenceI18n/say';
+import { copyFile, link, mkdir, rename, stat, unlink } from "node:fs/promises";
+import { basename, dirname } from "node:path";
+import { NotAllowedThere } from "@ValenceRequests/mediaRequests/NotAllowedThere";
+import { placing } from "@ValenceRequests/mediaRequests/placing";
+import type { FilingProgress } from "@ValenceContracts/schemas/DownloadQueue";
+import { t } from "@ValenceI18n/t";
 
 type FileSystem = {
   copyFile: typeof copyFile;
@@ -26,7 +26,7 @@ const MEASURED_EVERY_MS = 1000;
  * @returns Whether it is one of them.
  */
 const isErrorOf = (error: Error, codes: readonly string[]): boolean =>
-  'code' in error && typeof error.code === 'string' && codes.includes(error.code);
+  "code" in error && typeof error.code === "string" && codes.includes(error.code);
 
 /**
  * Who this process is running as, in the terms PUID and PGID use.
@@ -35,8 +35,8 @@ const isErrorOf = (error: Error, codes: readonly string[]): boolean =>
  */
 const runningAs = (): string =>
   process.getuid === undefined || process.getgid === undefined
-    ? say('requests.mediaRequests.placeFile.thisUser')
-    : say('requests.mediaRequests.placeFile.userAndGroup', {
+    ? t("requests.mediaRequests.placeFile.thisUser")
+    : t("requests.mediaRequests.placeFile.userAndGroup", {
         user: process.getuid().toString(),
         group: process.getgid().toString(),
       });
@@ -55,7 +55,7 @@ const placeItThere = async (
   destination: string,
   isKeepingSource: boolean,
   files: FileSystem,
-): Promise<'linked' | 'copied' | 'moved' | 'already'> => {
+): Promise<"linked" | "copied" | "moved" | "already"> => {
   await files.mkdir(dirname(destination), { recursive: true });
 
   const [from, to] = await Promise.all([
@@ -63,7 +63,7 @@ const placeItThere = async (
     files.stat(destination).catch(() => null),
   ]);
   const report = placing.getStore();
-  const tell = (how: FilingProgress['how'], doneBytes: number) => {
+  const tell = (how: FilingProgress["how"], doneBytes: number) => {
     report?.({
       how,
       name: basename(destination),
@@ -72,7 +72,7 @@ const placeItThere = async (
       totalBytes: from.size,
     });
   };
-  const copying = async (how: FilingProgress['how']) => {
+  const copying = async (how: FilingProgress["how"]) => {
     let isWritten = false;
 
     tell(how, 0);
@@ -100,7 +100,7 @@ const placeItThere = async (
 
   if (to !== null) {
     if (to.ino === from.ino && to.dev === from.dev) {
-      return 'already';
+      return "already";
     }
 
     await files.unlink(destination);
@@ -108,34 +108,34 @@ const placeItThere = async (
 
   try {
     await files.link(source, destination);
-    tell('linking', from.size);
+    tell("linking", from.size);
 
-    return 'linked';
+    return "linked";
   } catch (error) {
-    if (!(error instanceof Error) || !isErrorOf(error, ['EXDEV', 'EPERM', 'ENOTSUP', 'EMLINK'])) {
+    if (!(error instanceof Error) || !isErrorOf(error, ["EXDEV", "EPERM", "ENOTSUP", "EMLINK"])) {
       throw error;
     }
   }
 
   if (isKeepingSource) {
-    await copying('copying');
+    await copying("copying");
 
-    return 'copied';
+    return "copied";
   }
 
   try {
     await files.rename(source, destination);
-    tell('moving', from.size);
+    tell("moving", from.size);
   } catch (error) {
-    if (!(error instanceof Error) || !isErrorOf(error, ['EXDEV'])) {
+    if (!(error instanceof Error) || !isErrorOf(error, ["EXDEV"])) {
       throw error;
     }
 
-    await copying('moving');
+    await copying("moving");
     await files.unlink(source);
   }
 
-  return 'moved';
+  return "moved";
 };
 
 /**
@@ -161,11 +161,11 @@ const placeFile = async (
   isKeepingSource: boolean,
   files: FileSystem = THIS_DISK,
   whoAmI: () => string = runningAs,
-): Promise<'linked' | 'copied' | 'moved' | 'already'> => {
+): Promise<"linked" | "copied" | "moved" | "already"> => {
   try {
     return await placeItThere(source, destination, isKeepingSource, files);
   } catch (error) {
-    if (error instanceof Error && isErrorOf(error, ['EACCES'])) {
+    if (error instanceof Error && isErrorOf(error, ["EACCES"])) {
       throw new NotAllowedThere(dirname(destination), whoAmI());
     }
 

@@ -9,15 +9,15 @@ import {
   reviewFrameRoute,
   sampleReencodeRoute,
   startReencodeRoute,
-} from '@ValenceServer/routes/ReencodeRoute';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
-import type { ReencodeService } from './ReencodeService';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/ReencodeRoute";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
+import type { ReencodeService } from "./ReencodeService";
+import { refuse } from "@ValenceI18n/refuse";
 
-const MAY_NOT = refuse('common.thatIsForAdministrators');
+const MAY_NOT = refuse("common.thatIsForAdministrators");
 
-const NO_SUCH = refuse('error.reencode.noSuchReEncode');
+const NO_SUCH = refuse("error.reencode.noSuchReEncode");
 
 type ReencodeRouteOptions = {
   reencodes: ReencodeService;
@@ -46,21 +46,21 @@ const registerReencodeRoutes = (
   { reencodes, requires, accountOf, onQueued }: ReencodeRouteOptions,
 ): void => {
   app.openapi(estimateReencodeRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'media.reencode'))) {
+    if (!(await requires(context.req.raw.headers, "media.reencode"))) {
       return context.json(MAY_NOT, 403);
     }
 
-    const { mediaIds, ...settings } = context.req.valid('json');
+    const { mediaIds, ...settings } = context.req.valid("json");
 
     return context.json(await reencodes.estimate(mediaIds, settings), 200);
   });
 
   app.openapi(startReencodeRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'media.reencode'))) {
+    if (!(await requires(context.req.raw.headers, "media.reencode"))) {
       return context.json(MAY_NOT, 403);
     }
 
-    const { mediaIds, ...settings } = context.req.valid('json');
+    const { mediaIds, ...settings } = context.req.valid("json");
     const started = await reencodes.start(
       mediaIds,
       settings,
@@ -75,7 +75,7 @@ const registerReencodeRoutes = (
   });
 
   app.openapi(listReencodesRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'media.reencode'))) {
+    if (!(await requires(context.req.raw.headers, "media.reencode"))) {
       return context.json(MAY_NOT, 403);
     }
 
@@ -83,21 +83,21 @@ const registerReencodeRoutes = (
   });
 
   app.openapi(cancelReencodeRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'media.reencode'))) {
+    if (!(await requires(context.req.raw.headers, "media.reencode"))) {
       return context.json(MAY_NOT, 403);
     }
 
-    const done = await reencodes.cancel(context.req.valid('param').id);
+    const done = await reencodes.cancel(context.req.valid("param").id);
 
     return done ? context.json({ done }, 200) : context.json(NO_SUCH, 404);
   });
 
   app.openapi(confirmReencodeRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'media.reencode'))) {
+    if (!(await requires(context.req.raw.headers, "media.reencode"))) {
       return context.json(MAY_NOT, 403);
     }
 
-    const done = await reencodes.confirm(context.req.valid('param').id);
+    const done = await reencodes.confirm(context.req.valid("param").id);
 
     if (done) {
       onQueued?.();
@@ -107,11 +107,11 @@ const registerReencodeRoutes = (
   });
 
   app.openapi(rejectReencodeRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'media.reencode'))) {
+    if (!(await requires(context.req.raw.headers, "media.reencode"))) {
       return context.json(MAY_NOT, 403);
     }
 
-    const done = await reencodes.reject(context.req.valid('param').id);
+    const done = await reencodes.reject(context.req.valid("param").id);
 
     if (done) {
       onQueued?.();
@@ -121,55 +121,55 @@ const registerReencodeRoutes = (
   });
 
   app.openapi(sampleReencodeRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'media.reencode'))) {
+    if (!(await requires(context.req.raw.headers, "media.reencode"))) {
       return context.json(MAY_NOT, 403);
     }
 
-    const done = await reencodes.sample(context.req.valid('param').id);
+    const done = await reencodes.sample(context.req.valid("param").id);
 
     return done ? context.json({ done }, 202) : context.json(NO_SUCH, 404);
   });
 
   app.openapi(reviewFrameRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'media.reencode'))) {
+    if (!(await requires(context.req.raw.headers, "media.reencode"))) {
       return context.json(MAY_NOT, 403);
     }
 
-    const { id } = context.req.valid('param');
-    const { side, seconds, width } = context.req.valid('query');
+    const { id } = context.req.valid("param");
+    const { side, seconds, width } = context.req.valid("query");
     const frame = await reencodes.frame(id, side, seconds, width);
 
     if (frame === null) {
-      return context.json(refuse('error.common.noFrameThere'), 404);
+      return context.json(refuse("error.common.noFrameThere"), 404);
     }
 
     return context.body(frame, 200, {
-      'content-type': 'image/jpeg',
-      'cache-control': 'private, max-age=60',
+      "content-type": "image/jpeg",
+      "cache-control": "private, max-age=60",
     });
   });
 
   app.openapi(listRenditionsRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'media.reencode'))) {
+    if (!(await requires(context.req.raw.headers, "media.reencode"))) {
       return context.json(MAY_NOT, 403);
     }
 
     return context.json(
-      { renditions: await reencodes.renditionsFor(context.req.valid('param').mediaId) },
+      { renditions: await reencodes.renditionsFor(context.req.valid("param").mediaId) },
       200,
     );
   });
 
   app.openapi(removeRenditionRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'media.reencode'))) {
+    if (!(await requires(context.req.raw.headers, "media.reencode"))) {
       return context.json(MAY_NOT, 403);
     }
 
-    const done = await reencodes.removeRendition(context.req.valid('param').id);
+    const done = await reencodes.removeRendition(context.req.valid("param").id);
 
     return done
       ? context.json({ done }, 200)
-      : context.json(refuse('error.reencode.noSuchRendition'), 404);
+      : context.json(refuse("error.reencode.noSuchRendition"), 404);
   });
 };
 

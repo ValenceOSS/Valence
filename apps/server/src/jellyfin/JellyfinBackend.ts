@@ -1,12 +1,12 @@
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { Library, MediaDetail, MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ShowDetail, ShowSummary } from '@ValenceContracts/schemas/Show';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
-import type { RefusalBody } from '@ValenceI18n/RefusalBody';
-import type { ListItemsOptions } from '@ValenceServer/library/LibraryService';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { JellyfinClient } from '@ValenceServer/jellyfin/JellyfinClient';
-import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { Library, MediaDetail, MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ShowDetail, ShowSummary } from "@ValenceContracts/schemas/Show";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
+import type { RefusalBody } from "@ValenceI18n/RefusalBody";
+import type { ListItemsOptions } from "@ValenceServer/library/LibraryService";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { JellyfinClient } from "@ValenceServer/jellyfin/JellyfinClient";
+import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
 
 type JellyfinOrigin = {
   url: string;
@@ -34,12 +34,12 @@ type JellyfinSignIn = {
 };
 
 type JellyfinRefused = {
-  kind: 'refused';
+  kind: "refused";
   status: 401 | 403 | 404 | 422 | 429 | 500;
   refusal: RefusalBody;
 };
 
-type JellyfinSignedIn = { kind: 'signedIn'; caller: JellyfinCaller } | JellyfinRefused;
+type JellyfinSignedIn = { kind: "signedIn"; caller: JellyfinCaller } | JellyfinRefused;
 
 type JellyfinPlaybackAsk = {
   deviceProfile: DeviceProfile;
@@ -49,8 +49,8 @@ type JellyfinPlaybackAsk = {
 };
 
 type JellyfinPlayback =
-  | { kind: 'direct'; sessionId: string }
-  | { kind: 'hls'; sessionId: string; ticket: string }
+  | { kind: "direct"; sessionId: string }
+  | { kind: "hls"; sessionId: string; ticket: string }
   | JellyfinRefused;
 
 type JellyfinImage = { body: ArrayBuffer | Uint8Array; contentType: string };

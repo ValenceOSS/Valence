@@ -1,6 +1,6 @@
-import { join } from 'node:path';
-import { migrate } from 'drizzle-orm/postgres-js/migrator';
-import { openDatabase } from './openDatabase';
+import { join } from "node:path";
+import { migrate } from "drizzle-orm/postgres-js/migrator";
+import { openDatabase } from "./openDatabase";
 
 /**
  * Brings the database up to date with every migration shipped beside the app, as it starts.
@@ -9,7 +9,7 @@ import { openDatabase } from './openDatabase';
  */
 const migrateDatabase = async (): Promise<void> => {
   await migrate(openDatabase(), {
-    migrationsFolder: process.env.METRICS_MIGRATIONS ?? join(process.cwd(), 'drizzle', 'postgres'),
+    migrationsFolder: process.env.METRICS_MIGRATIONS ?? join(process.cwd(), "drizzle", "postgres"),
   });
 };
 

@@ -1,30 +1,31 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { useState } from 'react';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { LIBRARY_PARTS_BY_KIND } from '@ValenceContracts/schemas/LibraryPart';
-import { readsAgainAfterClearing } from '@ValenceCore/functions/readsAgainAfterClearing';
-import { LibraryPicker } from '@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker';
-import { describeLibraryPart } from '@ValenceScreens/components/AdminArea/describeLibraryPart';
-import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
-import type { ClearLibraryPartsDialogProps } from './ClearLibraryPartsDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { useState } from "react";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { LIBRARY_PARTS_BY_KIND } from "@ValenceContracts/schemas/LibraryPart";
+import { readsAgainAfterClearing } from "@ValenceCore/functions/readsAgainAfterClearing";
+import { LibraryPicker } from "@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker";
+import { describeLibraryPart } from "@ValenceScreens/components/AdminArea/describeLibraryPart";
+import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
+import type { ClearLibraryPartsDialogProps } from "./ClearLibraryPartsDialog.types";
 
 const GROUPS: { name: string; parts: LibraryPart[] }[] = [
   {
-    name: say('screens.adminArea.clearLibraryPartsDialog.aboutEachTitle'),
-    parts: ['descriptions', 'cast', 'ageRatings', 'trailers'],
+    name: t("screens.adminArea.clearLibraryPartsDialog.aboutEachTitle"),
+    parts: ["descriptions", "cast", "ageRatings", "trailers"],
   },
-  { name: say('screens.adminArea.clearLibraryPartsDialog.pictures'), parts: ['artwork', 'logos'] },
+  { name: t("screens.adminArea.clearLibraryPartsDialog.pictures"), parts: ["artwork", "logos"] },
   {
-    name: say('screens.adminArea.clearLibraryPartsDialog.madeByValence'),
-    parts: ['previews', 'scrubPreviews', 'intros'],
+    name: t("screens.adminArea.clearLibraryPartsDialog.madeByValence"),
+    parts: ["previews", "scrubPreviews", "intros"],
   },
-  { name: say('common.music'), parts: ['albumCovers', 'artistPictures', 'lyrics', 'musicVideos'] },
+  { name: t("common.music"), parts: ["albumCovers", "artistPictures", "lyrics", "musicVideos"] },
 ];
 
 /**
@@ -68,81 +69,93 @@ const ClearLibraryPartsDialog = ({
 
   return (
     <Dialog
-      label={definition === null ? say('common.clearAndFetchAgain') : sayAgain(definition.label)}
-      isOpen={definition !== null}
-      onClose={onClose}
+      label={
+        definition === null ? t("common.clearAndFetchAgain") : translateMessage(definition.label)
+      }
+      open={definition !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
       {definition === null ? null : (
         <>
-          <DialogTitle
-            title={`${sayAgain(definition.label)}?`}
-            detail={say('common.descriptionThisCannotBeUndone', {
-              description: sayAgain(definition.description),
-            })}
-          />
+          <DialogHeader close closeLabel={t("common.close")}>
+            <DialogTitle>{`${translateMessage(definition.label)}?`}</DialogTitle>
+            <DialogSubtitle>
+              {t("common.descriptionThisCannotBeUndone", {
+                description: translateMessage(definition.description),
+              })}
+            </DialogSubtitle>
+          </DialogHeader>
 
-          <DialogContent className="flex flex-col gap-6">
-            <LibraryPicker libraries={libraries} chosen={chosen} onChange={setChosen} />
+          <DialogContent>
+            <div className="flex flex-col gap-6">
+              <LibraryPicker libraries={libraries} chosen={chosen} onChange={setChosen} />
 
-            <fieldset className="flex flex-col gap-5">
-              <legend className="mb-3 text-xs font-medium text-text-muted">
-                {say('screens.adminArea.clearLibraryPartsDialog.whatToClear')}
-              </legend>
+              <fieldset className="flex flex-col gap-5">
+                <legend className="mb-3 text-xs font-medium text-muted">
+                  {t("screens.adminArea.clearLibraryPartsDialog.whatToClear")}
+                </legend>
 
-              {offered.size === 0 ? (
-                <p className="text-sm text-text-muted">
-                  {picked.length === 0
-                    ? say('screens.adminArea.clearLibraryPartsDialog.chooseALibraryToSeeWhat')
-                    : say(
-                        'screens.adminArea.clearLibraryPartsDialog.nothingInTheseLibrariesIsFetched',
-                      )}
+                {offered.size === 0 ? (
+                  <p className="text-sm text-muted">
+                    {picked.length === 0
+                      ? t("screens.adminArea.clearLibraryPartsDialog.chooseALibraryToSeeWhat")
+                      : t(
+                          "screens.adminArea.clearLibraryPartsDialog.nothingInTheseLibrariesIsFetched",
+                        )}
+                  </p>
+                ) : null}
+
+                {GROUPS.filter((group) => group.parts.some((part) => offered.has(part))).map(
+                  (group) => (
+                    <div key={group.name} className="flex flex-col gap-3">
+                      <span className="text-sm font-medium text-text">{group.name}</span>
+
+                      {group.parts
+                        .filter((part) => offered.has(part))
+                        .map((part) => (
+                          <Checkbox
+                            key={part}
+                            {...describeLibraryPart(part)}
+                            checked={ticked.has(part)}
+                            onCheckedChange={(isChecked) => {
+                              const next = new Set(ticked);
+
+                              if (isChecked) {
+                                next.add(part);
+                              } else {
+                                next.delete(part);
+                              }
+
+                              setTicked(next);
+                            }}
+                          />
+                        ))}
+                    </div>
+                  ),
+                )}
+              </fieldset>
+
+              {readsAgainAfterClearing(parts) ? (
+                <p role="note" className="text-sm text-muted">
+                  {t("screens.adminArea.clearLibraryPartsDialog.gettingTheseBackMeansReadingEvery")}
                 </p>
               ) : null}
-
-              {GROUPS.filter((group) => group.parts.some((part) => offered.has(part))).map(
-                (group) => (
-                  <div key={group.name} className="flex flex-col gap-3">
-                    <span className="text-sm font-medium text-text">{group.name}</span>
-
-                    {group.parts
-                      .filter((part) => offered.has(part))
-                      .map((part) => (
-                        <Checkbox
-                          key={part}
-                          {...describeLibraryPart(part)}
-                          checked={ticked.has(part)}
-                          onCheckedChange={(isChecked) => {
-                            const next = new Set(ticked);
-
-                            if (isChecked) {
-                              next.add(part);
-                            } else {
-                              next.delete(part);
-                            }
-
-                            setTicked(next);
-                          }}
-                        />
-                      ))}
-                  </div>
-                ),
-              )}
-            </fieldset>
-
-            {readsAgainAfterClearing(parts) ? (
-              <p role="note" className="text-sm text-text-muted">
-                {say('screens.adminArea.clearLibraryPartsDialog.gettingTheseBackMeansReadingEvery')}
-              </p>
-            ) : null}
+            </div>
           </DialogContent>
 
           <DialogFooter
-            dismiss={{ onChoose: onClose }}
+            dismiss={{ label: t("common.cancel"), onChoose: onClose }}
             confirm={{
               label:
                 parts.length === 1
-                  ? say('screens.adminArea.clearLibraryPartsDialog.clear1Part')
-                  : sayCount('screens.adminArea.clearLibraryPartsDialog.clearParts', parts.length),
+                  ? t("screens.adminArea.clearLibraryPartsDialog.clear1Part")
+                  : t("screens.adminArea.clearLibraryPartsDialog.clearParts", {
+                      count: parts.length,
+                    }),
               onChoose: () => {
                 onClear(
                   definition.kind,
@@ -150,7 +163,7 @@ const ClearLibraryPartsDialog = ({
                   parts,
                 );
               },
-              isDisabled: picked.length === 0 || parts.length === 0,
+              disabled: picked.length === 0 || parts.length === 0,
             }}
           />
         </>
@@ -159,6 +172,6 @@ const ClearLibraryPartsDialog = ({
   );
 };
 
-ClearLibraryPartsDialog.displayName = 'ClearLibraryPartsDialog';
+ClearLibraryPartsDialog.displayName = "ClearLibraryPartsDialog";
 
 export { ClearLibraryPartsDialog };

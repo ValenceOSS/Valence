@@ -1,4 +1,4 @@
-import { originIsAllowed } from '@ValenceServer/auth/originIsAllowed';
+import { originIsAllowed } from "@ValenceServer/auth/originIsAllowed";
 
 type SocketOrigin = {
   origin: string | undefined;
@@ -21,16 +21,16 @@ type SocketOrigin = {
  * @returns Whether the socket may open.
  */
 const isASocketFromHere = ({ origin, host, forwardedHost, trusted }: SocketOrigin): boolean => {
-  if (origin === undefined || origin === '' || originIsAllowed(origin, trusted) !== null) {
+  if (origin === undefined || origin === "" || originIsAllowed(origin, trusted) !== null) {
     return true;
   }
 
-  const from = URL.canParse(origin) ? new URL(origin).host.toLowerCase() : '';
-  const here = [host, forwardedHost?.split(',')[0]]
-    .map((one) => one?.trim().toLowerCase() ?? '')
-    .filter((one) => one !== '');
+  const from = URL.canParse(origin) ? new URL(origin).host.toLowerCase() : "";
+  const here = [host, forwardedHost?.split(",")[0]]
+    .map((one) => one?.trim().toLowerCase() ?? "")
+    .filter((one) => one !== "");
 
-  return from !== '' && here.includes(from);
+  return from !== "" && here.includes(from);
 };
 
 export { isASocketFromHere };

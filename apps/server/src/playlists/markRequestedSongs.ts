@@ -1,6 +1,6 @@
-import { requestedSongsOf } from '@ValenceServer/playlists/requestedSongsOf';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { PlaylistEntry } from '@ValenceContracts/schemas/Playlist';
+import { requestedSongsOf } from "@ValenceServer/playlists/requestedSongsOf";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { PlaylistEntry } from "@ValenceContracts/schemas/Playlist";
 
 /**
  * A playlist's entries with each missing song that somebody has an open request for marked as
@@ -12,7 +12,7 @@ import type { PlaylistEntry } from '@ValenceContracts/schemas/Playlist';
  */
 const markRequestedSongs = (
   entries: readonly PlaylistEntry[],
-  requests: readonly Pick<MediaRequest, 'kind' | 'state' | 'title' | 'artistName'>[],
+  requests: readonly Pick<MediaRequest, "kind" | "state" | "title" | "artistName">[],
 ): PlaylistEntry[] => {
   const isRequested = requestedSongsOf(requests);
 

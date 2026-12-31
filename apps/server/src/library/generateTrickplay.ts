@@ -1,8 +1,8 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
-import { askUntilReady } from './askUntilReady';
-import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
-import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
+import { askUntilReady } from "./askUntilReady";
+import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
+import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 
 type TrickplayStore = {
   listOutstanding: (libraryId: string) => Promise<{ id: string; path: string }[]>;
@@ -26,7 +26,7 @@ type GenerateTrickplayOptions = {
   hardwareAccel?: string;
   keyframesOnly?: boolean;
   atOnce?: number;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
   onProgress?: (processed: number, total: number) => void;
   isCancelled?: () => boolean;
 };
@@ -85,7 +85,7 @@ const generateTrickplay = async ({
         inputPath: item.path,
         generation,
         ...trickplay,
-        ...(hardwareAccel === undefined || hardwareAccel === '' ? {} : { hardwareAccel }),
+        ...(hardwareAccel === undefined || hardwareAccel === "" ? {} : { hardwareAccel }),
         ...(keyframesOnly ? { keyframesOnly } : {}),
         wait: false,
         ...(correlationId === undefined ? {} : { correlationId }),

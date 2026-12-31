@@ -1,4 +1,4 @@
-import type { ShowDetail } from '@ValenceContracts/schemas/Show';
+import type { ShowDetail } from "@ValenceContracts/schemas/Show";
 
 /**
  * Whether the catalogue lists regular episodes of a show that have aired and that the library does
@@ -11,7 +11,7 @@ import type { ShowDetail } from '@ValenceContracts/schemas/Show';
  * @returns Whether anything aired is missing.
  */
 const isShowMissingEpisodes = (
-  show: Pick<ShowDetail, 'seasons' | 'shape'>,
+  show: Pick<ShowDetail, "seasons" | "shape">,
   today: string,
 ): boolean =>
   (show.shape ?? []).some((season) => {

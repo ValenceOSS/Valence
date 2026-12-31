@@ -1,4 +1,4 @@
-import { sizeOfBytes } from '@ValenceCore/functions/sizeOfBytes';
+import { sizeOfBytes } from "@ValenceCore/functions/sizeOfBytes";
 
 /**
  * Formats a number of bytes as a size somebody would say out loud, stepping up through B, KB, MB,

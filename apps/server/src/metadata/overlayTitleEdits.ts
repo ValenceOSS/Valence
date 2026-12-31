@@ -1,7 +1,7 @@
-import { TITLE_FIELD_SCHEMAS } from '@ValenceContracts/schemas/TitleEdit';
-import { columnOfField } from './columnOfField';
-import type { CastEntry, TitleField, TitleValue } from '@ValenceContracts/schemas/TitleEdit';
-import type { EditableColumns, EditScope } from './EditableColumns';
+import { TITLE_FIELD_SCHEMAS } from "@ValenceContracts/schemas/TitleEdit";
+import { columnOfField } from "./columnOfField";
+import type { CastEntry, TitleField, TitleValue } from "@ValenceContracts/schemas/TitleEdit";
+import type { EditableColumns, EditScope } from "./EditableColumns";
 
 type HeldEdit = { field: TitleField; value: TitleValue };
 
@@ -22,7 +22,7 @@ const yearOf = (day: string | null): number | null =>
  * @param value - The value.
  * @returns The text, or nothing.
  */
-const textOf = (value: TitleValue): string | null => (typeof value === 'string' ? value : null);
+const textOf = (value: TitleValue): string | null => (typeof value === "string" ? value : null);
 
 /**
  * Reads a value as a list of words, where it is one.
@@ -31,7 +31,7 @@ const textOf = (value: TitleValue): string | null => (typeof value === 'string' 
  * @returns The words, or nothing.
  */
 const wordsOf = (value: TitleValue): string[] | null =>
-  Array.isArray(value) ? value.filter((one) => typeof one === 'string') : null;
+  Array.isArray(value) ? value.filter((one) => typeof one === "string") : null;
 
 /**
  * Reads a value as a cast, where it is one.
@@ -40,7 +40,7 @@ const wordsOf = (value: TitleValue): string[] | null =>
  * @returns The cast, or nothing.
  */
 const castOf = (value: TitleValue): CastEntry[] | null =>
-  Array.isArray(value) ? value.filter((one) => typeof one !== 'string') : null;
+  Array.isArray(value) ? value.filter((one) => typeof one !== "string") : null;
 
 /**
  * Reads a value as a number, where it is one.
@@ -48,12 +48,12 @@ const castOf = (value: TitleValue): CastEntry[] | null =>
  * @param value - The value.
  * @returns The number, or nothing.
  */
-const numberOf = (value: TitleValue): number | null => (typeof value === 'number' ? value : null);
+const numberOf = (value: TitleValue): number | null => (typeof value === "number" ? value : null);
 
 const UNREAD_BY_SCANS: ReadonlySet<keyof EditableColumns> = new Set([
-  'addedAt',
-  'anilistId',
-  'malId',
+  "addedAt",
+  "anilistId",
+  "malId",
 ]);
 
 const WRITERS: {
@@ -74,7 +74,7 @@ const WRITERS: {
   certifications: (columns, value) => ({
     ...columns,
     certifications:
-      value !== null && typeof value === 'object' && !Array.isArray(value)
+      value !== null && typeof value === "object" && !Array.isArray(value)
         ? { ...columns.certifications, ...value }
         : columns.certifications,
   }),
@@ -118,7 +118,7 @@ const overlayTitleEdits = (
   let laid = columns;
   const catalogue: CatalogueValue[] = [];
 
-  for (const scope of ['film', 'show', 'episode'] as const) {
+  for (const scope of ["film", "show", "episode"] as const) {
     for (const edit of edits[scope] ?? []) {
       const column = columnOfField(scope, edit.field);
       const checked = TITLE_FIELD_SCHEMAS[edit.field].safeParse(edit.value);
@@ -137,7 +137,7 @@ const overlayTitleEdits = (
 
       laid = WRITERS[column](laid, checked.data);
 
-      if (column === 'releaseDate' && scope === 'film') {
+      if (column === "releaseDate" && scope === "film") {
         laid = { ...laid, year: yearOf(laid.releaseDate) ?? laid.year };
       }
     }

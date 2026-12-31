@@ -1,32 +1,32 @@
-import { Heart, MoreHorizontal } from '@keyline-icons/react-native';
-import { Heart as HeartFilled } from '@keyline-icons/react-native/fill';
-import { memo } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { ASplitButton } from '@ValenceMobile/components/ASplitButton/ASplitButton';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { AEqualiser } from '@ValenceMobile/components/AEqualiser/AEqualiser';
-import { asAClock } from '@ValenceMobile/components/Watching/asAClock';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ATrackRowProps } from './ATrackRow.types';
-import { say } from '@ValenceI18n/say';
+import { Heart, MoreHorizontal } from "@keyline-icons/react-native";
+import { Heart as HeartFilled } from "@keyline-icons/react-native/fill";
+import { memo } from "react";
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { ASplitButton } from "@ValenceMobile/components/ASplitButton/ASplitButton";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { AEqualiser } from "@ValenceMobile/components/AEqualiser/AEqualiser";
+import { asAClock } from "@ValenceMobile/components/Watching/asAClock";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ATrackRowProps } from "./ATrackRow.types";
+import { t } from "@ValenceI18n/t";
 
 const ART = 48;
 
 const styles = StyleSheet.create({
   over: {
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    alignItems: "center",
+    backgroundColor: "rgba(0, 0, 0, 0.45)",
     borderRadius: 6,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   art: { borderRadius: 6, height: ART, width: ART },
   explicit: { borderRadius: 3, borderWidth: 1, paddingHorizontal: 3 },
-  lead: { alignItems: 'center', justifyContent: 'center', minWidth: 24 },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 10 },
+  lead: { alignItems: "center", justifyContent: "center", minWidth: 24 },
+  row: { alignItems: "center", flexDirection: "row", gap: 12, paddingVertical: 10 },
   said: { flex: 1, gap: 2 },
-  side: { alignItems: 'center', flexDirection: 'row', gap: 6 },
+  side: { alignItems: "center", flexDirection: "row", gap: 6 },
 });
 
 /**
@@ -71,7 +71,7 @@ const OneTrack = ({
       <View style={styles.said}>
         <Button
           tone="bare"
-          label={say('common.playTitle', { title: track.title })}
+          label={t("common.playTitle", { title: track.title })}
           onPress={() => {
             onPlay(at);
           }}
@@ -81,13 +81,13 @@ const OneTrack = ({
               <View style={styles.lead}>
                 {isCurrent ? (
                   <AEqualiser
-                    label={say('common.playing')}
+                    label={t("common.playing")}
                     isMoving={isPlaying}
                     colour={colours.accent}
                   />
                 ) : (
                   <Words size="small" tone="muted">
-                    {number === null ? '' : number.toString()}
+                    {number === null ? "" : number.toString()}
                   </Words>
                 )}
               </View>
@@ -96,33 +96,29 @@ const OneTrack = ({
                 <ARemotePicture style={styles.art} uri={artwork} />
                 {isCurrent ? (
                   <View style={[StyleSheet.absoluteFill, styles.over]}>
-                    <AEqualiser
-                      label={say('common.playing')}
-                      isMoving={isPlaying}
-                      colour="#ffffff"
-                    />
+                    <AEqualiser label={t("common.playing")} isMoving={isPlaying} colour="#ffffff" />
                   </View>
                 ) : null}
               </View>
             )}
 
             <View style={styles.said}>
-              <Words lines={1} isStrong={isCurrent} {...(isCurrent ? { tone: 'accent' } : {})}>
+              <Words lines={1} isStrong={isCurrent} {...(isCurrent ? { tone: "accent" } : {})}>
                 {track.title}
               </Words>
               <View style={styles.side}>
                 {track.isExplicit ? (
                   <View style={[styles.explicit, { borderColor: colours.textMuted }]}>
                     <Words size="small" tone="muted" isStrong>
-                      {say('common.e')}
+                      {t("common.e")}
                     </Words>
                   </View>
                 ) : null}
                 <Words size="small" tone="muted" lines={1}>
                   {[
-                    track.artists.map((one) => one.name).join(', '),
+                    track.artists.map((one) => one.name).join(", "),
                     asAClock(track.durationSeconds),
-                  ].join(' · ')}
+                  ].join(" · ")}
                 </Words>
               </View>
             </View>
@@ -138,8 +134,8 @@ const OneTrack = ({
                 {
                   icon: isLiked ? HeartFilled : Heart,
                   label: isLiked
-                    ? say('common.unlikeTitle', { title: track.title })
-                    : say('common.likeTitle', { title: track.title }),
+                    ? t("common.unlikeTitle", { title: track.title })
+                    : t("common.likeTitle", { title: track.title }),
                   isChosen: isLiked,
                   onPress: () => {
                     onLike(at);
@@ -148,7 +144,7 @@ const OneTrack = ({
               ]),
           {
             icon: MoreHorizontal,
-            label: say('common.moreForTitle', { title: track.title }),
+            label: t("common.moreForTitle", { title: track.title }),
             menu: { title: track.title, items: menuOf(at) },
           },
         ]}
@@ -159,6 +155,6 @@ const OneTrack = ({
 
 const ATrackRow = memo(OneTrack);
 
-ATrackRow.displayName = 'ATrackRow';
+ATrackRow.displayName = "ATrackRow";
 
 export { ATrackRow };

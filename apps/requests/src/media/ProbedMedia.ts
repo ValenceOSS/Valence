@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const ProbedVideoSchema = z.object({
   codec: z.string(),

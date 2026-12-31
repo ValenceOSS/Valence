@@ -1,12 +1,12 @@
-import { contrastRatio } from './contrastRatio';
-import type { ThemeTokens } from './ThemeTokensSchema';
+import { contrastRatio } from "./contrastRatio";
+import type { ThemeTokens } from "./ThemeTokensSchema";
 
 const PAIRS = [
-  ['text', 'surface', 4.5],
-  ['text', 'surfaceRaised', 4.5],
-  ['textMuted', 'surface', 3],
-  ['accentContrast', 'accent', 4.5],
-  ['danger', 'surface', 3],
+  ["text", "surface", 4.5],
+  ["text", "surfaceRaised", 4.5],
+  ["textMuted", "surface", 3],
+  ["accentContrast", "accent", 4.5],
+  ["danger", "surface", 3],
 ] as const;
 
 /**

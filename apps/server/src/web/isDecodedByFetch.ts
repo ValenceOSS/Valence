@@ -1,4 +1,4 @@
-const DECODED = new Set(['gzip', 'x-gzip', 'deflate', 'br', 'zstd']);
+const DECODED = new Set(["gzip", "x-gzip", "deflate", "br", "zstd"]);
 
 const MOST_CODINGS = 5;
 
@@ -10,13 +10,13 @@ const MOST_CODINGS = 5;
  * @returns Whether the body arrives decoded, so the header and its length no longer describe it.
  */
 const isDecodedByFetch = (contentEncoding: string | null): boolean => {
-  if (contentEncoding === null || contentEncoding === '') {
+  if (contentEncoding === null || contentEncoding === "") {
     return false;
   }
 
   const codings = contentEncoding
     .toLowerCase()
-    .split(',')
+    .split(",")
     .map((coding) => coding.trim());
 
   return codings.length <= MOST_CODINGS && codings.every((coding) => DECODED.has(coding));

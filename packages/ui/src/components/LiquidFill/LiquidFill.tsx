@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { drawLiquid } from './drawLiquid';
-import { stepLiquid } from './stepLiquid';
-import type { LiquidFillProps, LiquidState } from './LiquidFill.types';
+import { useEffect, useRef } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import { drawLiquid } from "./drawLiquid";
+import { stepLiquid } from "./stepLiquid";
+import type { LiquidFillProps, LiquidState } from "./LiquidFill.types";
 
 const POINTS = 16;
 
@@ -46,7 +46,7 @@ const LiquidFill = ({ level, tone, className }: LiquidFillProps) => {
     targetRef.current = level;
 
     if (prefersReducedMotion) {
-      const context = canvas?.getContext('2d') ?? null;
+      const context = canvas?.getContext("2d") ?? null;
 
       if (canvas !== null && context !== null) {
         state.level = level;
@@ -69,13 +69,13 @@ const LiquidFill = ({ level, tone, className }: LiquidFillProps) => {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const context = canvas?.getContext('2d') ?? null;
+    const context = canvas?.getContext("2d") ?? null;
 
     if (canvas === null || context === null) {
       return;
     }
 
-    let colour = '';
+    let colour = "";
     let frame = 0;
     let handle = 0;
 
@@ -133,11 +133,11 @@ const LiquidFill = ({ level, tone, className }: LiquidFillProps) => {
     <canvas
       ref={canvasRef}
       aria-hidden
-      className={cn('pointer-events-none absolute inset-0 size-full', className)}
+      className={cn("pointer-events-none absolute inset-0 size-full", className)}
     />
   );
 };
 
-LiquidFill.displayName = 'LiquidFill';
+LiquidFill.displayName = "LiquidFill";
 
 export { LiquidFill };

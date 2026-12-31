@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { PluginRemovalSchema } from '@ValenceContracts/schemas/Plugin';
-import type { PluginRemoval } from '@ValenceContracts/schemas/Plugin';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { PluginRemovalSchema } from "@ValenceContracts/schemas/Plugin";
+import type { PluginRemoval } from "@ValenceContracts/schemas/Plugin";
 
 /**
  * What removing a plugin would take with it: what it kept, who connected accounts to it, and what it

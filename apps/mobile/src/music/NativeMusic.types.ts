@@ -1,4 +1,4 @@
-type Channel = 'music' | 'book' | 'preview';
+type Channel = "music" | "book" | "preview";
 
 type NativeMusic = {
   load: (channel: Channel, url: string, cookie: string | null) => void;
@@ -23,7 +23,7 @@ type NativeMusic = {
   ) => void;
   stop: (channel: Channel) => void;
   addListener: (
-    event: 'onAudio' | 'onRemote',
+    event: "onAudio" | "onRemote",
     listener: (said: object) => void,
   ) => { remove: () => void };
 };

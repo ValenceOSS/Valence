@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import type { BackdropScrimProps } from './BackdropScrim.types';
+import { cn } from "@ValenceUI/cn";
+import type { BackdropScrimProps } from "./BackdropScrim.types";
 
 /**
  * The darkening laid over the foot of a backdrop so that a title and its controls stay readable
@@ -37,13 +37,13 @@ const BackdropScrim = ({ className }: BackdropScrimProps) => (
   <div
     aria-hidden
     className={cn(
-      'pointer-events-none absolute inset-0',
-      'valence-artwork-scrim valence-artwork-scrim--foot',
+      "pointer-events-none absolute inset-0",
+      "valence-artwork-scrim valence-artwork-scrim--foot",
       className,
     )}
   />
 );
 
-BackdropScrim.displayName = 'BackdropScrim';
+BackdropScrim.displayName = "BackdropScrim";
 
 export { BackdropScrim };

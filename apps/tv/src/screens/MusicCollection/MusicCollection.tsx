@@ -1,37 +1,37 @@
-import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
-import { Download, Play, Shuffle } from '@keyline-icons/react-native';
-import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
-import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
-import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
-import { chooseOnScreen } from '@ValenceTv/requests/chooseOnScreen';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { MusicCover } from '@ValenceTv/components/MusicCover/MusicCover';
-import { MusicShelf } from '@ValenceTv/components/MusicShelf/MusicShelf';
-import { TrackRow } from '@ValenceTv/components/TrackRow/TrackRow';
-import { PreviewRow } from '@ValenceTv/components/PreviewRow/PreviewRow';
-import { rowsOf } from '@ValenceTv/screens/MusicCollection/rowsOf';
-import { firstOfTheMix } from '@ValenceClient/music/firstOfTheMix';
-import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { useCollection } from './useCollection';
-import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
-import type { MusicCollectionProps } from './MusicCollection.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useCallback, useEffect, useState } from "react";
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
+import { Download, Play, Shuffle } from "@keyline-icons/react-native";
+import { useMayRequestMusic } from "@ValenceClient/requests/useMayRequestMusic";
+import { useMayRequestSongs } from "@ValenceClient/requests/useMayRequestSongs";
+import { useRereadAfterSongRequest } from "@ValenceClient/requests/useRereadAfterSongRequest";
+import { requestTheSongOf } from "@ValenceNative/requests/requestTheSongOf";
+import { chooseOnScreen } from "@ValenceTv/requests/chooseOnScreen";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
+import { MusicCover } from "@ValenceTv/components/MusicCover/MusicCover";
+import { MusicShelf } from "@ValenceTv/components/MusicShelf/MusicShelf";
+import { TrackRow } from "@ValenceTv/components/TrackRow/TrackRow";
+import { PreviewRow } from "@ValenceTv/components/PreviewRow/PreviewRow";
+import { rowsOf } from "@ValenceTv/screens/MusicCollection/rowsOf";
+import { firstOfTheMix } from "@ValenceClient/music/firstOfTheMix";
+import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { useCollection } from "./useCollection";
+import { useStopsPreviewsOnLeaving } from "@ValenceClient/music/useStopsPreviewsOnLeaving";
+import type { MusicCollectionProps } from "./MusicCollection.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const COVER = 360;
 
 const KINDS = {
-  album: say('common.album'),
-  artist: say('common.artist'),
-  playlist: say('common.playlist'),
-  liked: say('common.playlist'),
-  mix: say('common.mixByValence'),
+  album: t("common.album"),
+  artist: t("common.artist"),
+  playlist: t("common.playlist"),
+  liked: t("common.playlist"),
+  mix: t("common.mixByValence"),
 } as const;
 
 /**
@@ -108,7 +108,7 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
 
         <View style={styles.actions}>
           <Button
-            label={say('common.play')}
+            label={t("common.play")}
             icon={Play}
             variant="primary"
             hasPreferredFocus
@@ -118,7 +118,7 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
             }}
           />
           <Button
-            label={say('common.shuffle')}
+            label={t("common.shuffle")}
             icon={Shuffle}
             variant="secondary"
             isDisabled={collection.tracks.length === 0 || collection.isOrdered}
@@ -153,7 +153,7 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
                 collection.tracks.length + collection.missing.length > collection.rowsAtFirst ? (
                   <View style={styles.more}>
                     <Button
-                      label={isAllOfIt ? say('common.showFewer') : say('common.showAll')}
+                      label={isAllOfIt ? t("common.showFewer") : t("common.showAll")}
                       variant="soft"
                       isPill
                       onPress={() => {
@@ -165,7 +165,7 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
                 {collection.albums.length === 0 ? null : (
                   <View style={styles.footer}>
                     <MusicShelf
-                      title={say('common.albums')}
+                      title={t("common.albums")}
                       items={collection.albums}
                       onOpen={onOpen}
                     />
@@ -175,7 +175,7 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
             }
             renderItem={({ item }) => (
               <View style={styles.track}>
-                {item.kind === 'missing' ? (
+                {item.kind === "missing" ? (
                   <View style={styles.missing}>
                     <View style={styles.preview}>
                       <PreviewRow
@@ -186,11 +186,11 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
                       />
                     </View>
                     {item.song.isRequested ? (
-                      <Text style={styles.requested}>{say('common.requested')}</Text>
+                      <Text style={styles.requested}>{t("common.requested")}</Text>
                     ) : mayRequestMusic ? (
                       <Button
-                        label={say('common.request')}
-                        spokenLabel={say('common.requestTitle', { title: item.song.title })}
+                        label={t("common.request")}
+                        spokenLabel={t("common.requestTitle", { title: item.song.title })}
                         icon={Download}
                         variant="soft"
                         isPill
@@ -229,15 +229,15 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
   );
 };
 
-MusicCollection.displayName = 'MusicCollection';
+MusicCollection.displayName = "MusicCollection";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  waiting: { flex: 1, alignItems: "center", justifyContent: "center" },
   inside: { paddingTop: tokens.space.xl, paddingBottom: tokens.space.xl },
   header: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
+    flexDirection: "row",
+    alignItems: "flex-end",
     gap: tokens.space.xl,
     paddingHorizontal: tokens.space.edge,
     paddingBottom: tokens.space.lg,
@@ -247,30 +247,30 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
-    fontWeight: '600',
-    textTransform: 'uppercase',
+    fontWeight: "600",
+    textTransform: "uppercase",
     letterSpacing: 2,
   },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
-    fontWeight: '800',
+    fontWeight: "800",
   },
   by: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   facts: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
   },
-  actions: { flexDirection: 'row', gap: tokens.space.md, marginTop: tokens.space.md },
+  actions: { flexDirection: "row", gap: tokens.space.md, marginTop: tokens.space.md },
   track: { paddingHorizontal: tokens.space.edge - tokens.space.md },
-  missing: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.md },
+  missing: { flexDirection: "row", alignItems: "center", gap: tokens.space.md },
   preview: { flex: 1 },
   requested: {
     fontFamily: FONT_FAMILIES.sans,
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
   },
   footer: { marginTop: tokens.space.lg },
   more: {
-    flexDirection: 'row',
+    flexDirection: "row",
     paddingHorizontal: tokens.space.edge,
     paddingTop: tokens.space.md,
   },

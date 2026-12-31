@@ -1,5 +1,5 @@
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import { say } from '@ValenceI18n/say';
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Sends a correction and says what went wrong with it, where anything did.
@@ -16,14 +16,14 @@ const sendCorrection = async (
 ): Promise<string | null> => {
   const response = await fetch(path, {
     method,
-    credentials: 'same-origin',
+    credentials: "same-origin",
     ...(body === undefined
       ? {}
-      : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+      : { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
   }).catch(() => null);
 
   if (response === null) {
-    return say('common.theServerCouldNotBeReached');
+    return t("common.theServerCouldNotBeReached");
   }
 
   if (response.ok) {
@@ -32,9 +32,7 @@ const sendCorrection = async (
 
   const said = RefusalSchema.safeParse(await response.json().catch(() => null));
 
-  return said.success
-    ? said.data.error
-    : say('client.admin.fetchCorrections.thatCouldNotBeChanged');
+  return said.success ? said.data.error : t("client.admin.fetchCorrections.thatCouldNotBeChanged");
 };
 
 export { sendCorrection };

@@ -1,36 +1,35 @@
-import { useState } from 'react';
-import { Callout } from '@ValenceUI/Callout';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { FormField } from '@ValenceUI/FormField';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { TextField } from '@ValenceUI/TextField';
-import { TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react/fill';
-import { inviteAccount } from '@ValenceClient/admin/fetchAccounts';
-import type { AddedAccount } from '@ValenceClient/admin/fetchAccounts';
-import { emailSetupLink } from '@ValenceClient/admin/emailSetupLink';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
-import { DEFAULT_SETUP_LINK_LIFETIME } from '@ValenceContracts/schemas/SetupLink';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { LifetimeChoice } from '@ValenceScreens/components/LifetimeChoice/LifetimeChoice';
-import { SetupLinkHandover } from '@ValenceScreens/components/SetupLinkHandover/SetupLinkHandover';
-import { UsernameField } from '@ValenceScreens/components/UsernameField/UsernameField';
-import type { AddAccountDialogProps } from './AddAccountDialog.types';
-import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { Form } from '@ValenceUI/Form';
-import type { z } from 'zod';
-import { AddAccountFormSchema } from './AddAccountFormSchema';
+import { useState } from "react";
+import { Callout } from "@ValenceUI/Callout";
+import { DialogCompanion } from "@ValenceUI/DialogCompanion";
+import { DialogContent } from "@ValenceUI/DialogContent";
+import { DialogFooter } from "@ValenceUI/DialogFooter";
+import { DialogTitle } from "@ValenceUI/DialogTitle";
+import { FormField } from "@ValenceUI/FormField";
+import { SegmentedRow } from "@ValenceUI/SegmentedRow";
+import { TextField } from "@ValenceUI/TextField";
+import { TriangleAlert as TriangleAlertIcon } from "@keyline-icons/react/fill";
+import { inviteAccount } from "@ValenceClient/admin/fetchAccounts";
+import type { AddedAccount } from "@ValenceClient/admin/fetchAccounts";
+import { emailSetupLink } from "@ValenceClient/admin/emailSetupLink";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
+import { DEFAULT_SETUP_LINK_LIFETIME } from "@ValenceContracts/schemas/SetupLink";
+import { t } from "@ValenceI18n/t";
+import { LifetimeChoice } from "@ValenceScreens/components/LifetimeChoice/LifetimeChoice";
+import { SetupLinkHandover } from "@ValenceScreens/components/SetupLinkHandover/SetupLinkHandover";
+import { UsernameField } from "@ValenceScreens/components/UsernameField/UsernameField";
+import type { AddAccountDialogProps } from "./AddAccountDialog.types";
+import { useZodForm } from "@ValenceClient/forms/useZodForm";
+import { Form } from "@ValenceUI/Form";
+import type { z } from "zod";
+import { AddAccountFormSchema } from "./AddAccountFormSchema";
 
 const INITIAL: z.input<typeof AddAccountFormSchema> = {
-  name: '',
-  username: '',
-  email: '',
-  way: 'link',
-  password: '',
+  name: "",
+  username: "",
+  email: "",
+  way: "link",
+  password: "",
   lifetime: DEFAULT_SETUP_LINK_LIFETIME,
 };
 
@@ -58,20 +57,20 @@ const AddAccountDialog = ({
   const form = useZodForm(AddAccountFormSchema, INITIAL, async (answers, { reset }) => {
     const outcome = await inviteAccount({
       name: answers.name,
-      ...(answers.username === '' ? {} : { username: answers.username }),
-      ...(answers.email === '' ? {} : { email: answers.email }),
-      ...(answers.way === 'password'
+      ...(answers.username === "" ? {} : { username: answers.username }),
+      ...(answers.email === "" ? {} : { email: answers.email }),
+      ...(answers.way === "password"
         ? { password: answers.password }
         : { lifetimeDays: answers.lifetime }),
     });
 
-    if (outcome.kind === 'refused') {
-      return outcome.refusal?.message ?? say('common.thatCouldNotBeSaved');
+    if (outcome.kind === "refused") {
+      return outcome.refusal?.message ?? t("common.thatCouldNotBeSaved");
     }
 
     onAdded(outcome.added);
     tellOutcome(
-      say('screens.adminArea.accountsPanel.addedInviteName', { inviteName: answers.name }),
+      t("screens.adminArea.accountsPanel.addedInviteName", { inviteName: answers.name }),
       null,
     );
 
@@ -104,8 +103,8 @@ const AddAccountDialog = ({
 
     setIsEmailing(false);
     tellOutcome(
-      say('screens.addAccountDialog.sentTheLinkToEmail', { email: added.account.email ?? '' }),
-      sent.kind === 'refused' ? (sent.refusal?.message ?? null) : null,
+      t("screens.addAccountDialog.sentTheLinkToEmail", { email: added.account.email ?? "" }),
+      sent.kind === "refused" ? (sent.refusal?.message ?? null) : null,
     );
   };
 
@@ -114,14 +113,14 @@ const AddAccountDialog = ({
 
     return (
       <DialogCompanion
-        label={say('screens.addAccountDialog.theirSetupLink')}
+        label={t("screens.addAccountDialog.theirSetupLink")}
         isOpen={isOpen}
         onClose={close}
       >
         <DialogTitle
           size="compact"
-          title={say('screens.addAccountDialog.theirSetupLink')}
-          detail={say('screens.addAccountDialog.giveThisToNameToSetUp', {
+          title={t("screens.addAccountDialog.theirSetupLink")}
+          detail={t("screens.addAccountDialog.giveThisToNameToSetUp", {
             name: added.account.name,
           })}
         />
@@ -143,7 +142,7 @@ const AddAccountDialog = ({
 
         <DialogFooter
           dismiss={{
-            label: say('screens.adminArea.accountsPanel.editAccount'),
+            label: t("screens.adminArea.accountsPanel.editAccount"),
             onChoose: () => {
               const userId = added.account.id;
 
@@ -151,7 +150,7 @@ const AddAccountDialog = ({
               onEdit(userId);
             },
           }}
-          confirm={{ label: say('common.done'), onChoose: close }}
+          confirm={{ label: t("common.done"), onChoose: close }}
         />
       </DialogCompanion>
     );
@@ -159,68 +158,68 @@ const AddAccountDialog = ({
 
   return (
     <DialogCompanion
-      label={say('screens.addAccountDialog.addAnAccount')}
+      label={t("screens.addAccountDialog.addAnAccount")}
       isOpen={isOpen}
       onClose={close}
     >
       <DialogTitle
         size="compact"
-        title={say('screens.addAccountDialog.addAnAccount')}
-        detail={say('screens.addAccountDialog.onlyANameIsNeeded')}
+        title={t("screens.addAccountDialog.addAnAccount")}
+        detail={t("screens.addAccountDialog.onlyANameIsNeeded")}
       />
 
-      <Form label={say('screens.addAccountDialog.addAnAccount')} onSubmit={form.submit} isDialog>
+      <Form label={t("screens.addAccountDialog.addAnAccount")} onSubmit={form.submit} isDialog>
         <DialogContent className="flex flex-col gap-4">
-          <TextField label={say('common.name')} {...form.text('name')} hasFocusOnMount />
+          <TextField label={t("common.name")} {...form.text("name")} hasFocusOnMount />
 
           <UsernameField
             value={form.values.username}
             onValueChange={(next) => {
-              form.set('username', next);
+              form.set("username", next);
             }}
             isOptional
           />
 
           <TextField
-            label={say('screens.addAccountDialog.emailOptional')}
+            label={t("screens.addAccountDialog.emailOptional")}
             type="email"
-            {...form.text('email')}
+            {...form.text("email")}
           />
 
-          <FormField label={say('screens.addAccountDialog.howTheySignIn')}>
+          <FormField label={t("screens.addAccountDialog.howTheySignIn")}>
             <SegmentedRow
-              label={say('screens.addAccountDialog.howTheySignIn')}
+              label={t("screens.addAccountDialog.howTheySignIn")}
               size="sm"
               value={form.values.way}
               items={[
-                { id: 'link', label: say('screens.addAccountDialog.sendThemASetupLink') },
-                { id: 'password', label: say('screens.addAccountDialog.giveThemAPassword') },
+                { id: "link", label: t("screens.addAccountDialog.sendThemASetupLink") },
+                { id: "password", label: t("screens.addAccountDialog.giveThemAPassword") },
               ]}
               onSelect={(id) => {
-                form.set('way', id === 'password' ? 'password' : 'link');
+                form.set("way", id === "password" ? "password" : "link");
               }}
             />
           </FormField>
 
-          {form.values.way === 'link' ? (
+          {form.values.way === "link" ? (
             <LifetimeChoice
               value={form.values.lifetime}
               onChoose={(next) => {
-                form.set('lifetime', next);
+                form.set("lifetime", next);
               }}
             />
           ) : (
             <TextField
-              label={say('common.password')}
+              label={t("common.password")}
               type="password"
-              {...form.text('password')}
+              {...form.text("password")}
               autoComplete="new-password"
-              description={sayCount('common.atLeastCountCharacters', MINIMUM_PASSWORD_LENGTH)}
+              description={t("common.atLeastCountCharacters", { count: MINIMUM_PASSWORD_LENGTH })}
             />
           )}
 
           <p className="text-xs text-text-muted">
-            {say('screens.addAccountDialog.theyStartWithTheDefaultRole')}
+            {t("screens.addAccountDialog.theyStartWithTheDefaultRole")}
           </p>
 
           {form.problem === null ? null : (
@@ -231,7 +230,7 @@ const AddAccountDialog = ({
         <DialogFooter
           dismiss={{ onChoose: close }}
           confirm={{
-            label: say('common.add'),
+            label: t("common.add"),
             isSubmit: true,
             isLoading: form.isSubmitting,
           }}
@@ -241,6 +240,6 @@ const AddAccountDialog = ({
   );
 };
 
-AddAccountDialog.displayName = 'AddAccountDialog';
+AddAccountDialog.displayName = "AddAccountDialog";
 
 export { AddAccountDialog };

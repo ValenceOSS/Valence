@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import type { TheDotsProps } from './TheDots.types';
+import { useEffect, useMemo, useState } from "react";
+import { Animated, StyleSheet, View } from "react-native";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import type { TheDotsProps } from "./TheDots.types";
 
 const DOT = 6;
 
@@ -18,20 +19,20 @@ const DIM = 0.22;
 const GROWS_OVER = 220;
 
 const styles = StyleSheet.create({
-  dots: { alignSelf: 'center', height: DOT },
-  place: { height: DOT, position: 'absolute', top: 0, width: PILL },
+  dots: { alignSelf: "center", height: DOT },
+  place: { height: DOT, position: "absolute", top: 0, width: PILL },
   dim: { ...StyleSheet.absoluteFill, opacity: DIM },
-  cap: { borderRadius: DOT / 2, height: DOT, left: 0, position: 'absolute', top: 0, width: DOT },
+  cap: { borderRadius: DOT / 2, height: DOT, left: 0, position: "absolute", top: 0, width: DOT },
   body: {
     height: DOT,
     left: DOT / 2,
-    position: 'absolute',
+    position: "absolute",
     top: 0,
-    transformOrigin: 'left center',
+    transformOrigin: "left center",
     width: STRETCH,
   },
-  filling: { ...StyleSheet.absoluteFill, borderRadius: DOT / 2, overflow: 'hidden' },
-  fill: { ...StyleSheet.absoluteFill, transformOrigin: 'left center' },
+  filling: { ...StyleSheet.absoluteFill, borderRadius: DOT / 2, overflow: "hidden" },
+  fill: { ...StyleSheet.absoluteFill, transformOrigin: "left center" },
 });
 
 /**
@@ -49,9 +50,9 @@ const grownFrom = (count: number, at: number): Animated.Value[] =>
  * showing grown into a pill that fills from its left as the title plays, so it can be seen how long
  * is left before the next comes round.
  *
- * Nothing is laid out again as the pill grows or the next dot takes over: each dot is two round ends
- * and a stretch between them, the far end slid out and the stretch scaled to make the pill, and the
- * dots after it slid along to make room, all on the native side, as is the fill.
+ * Nothing is laid out again as the pill grows or the next dot takes over: each dot is two round
+ * ends and a stretch between them, the far end slid out and the stretch scaled to make the pill,
+ * and the dots after it slid along to make room, all on the native side, as is the fill.
  *
  * @param count - How many titles there are.
  * @param at - Which one is showing.
@@ -68,7 +69,7 @@ const TheDots = ({ count, at, filled }: TheDotsProps) => {
 
   const moves = useMemo(() => {
     const stretches = grown.values.map((value) =>
-      value.interpolate({ inputRange: [0, 1], outputRange: [0, STRETCH] }),
+      value.interpolate({ inputRange: [0, 1], outputRange: [0, STRETCH * DRAWN_LARGER] }),
     );
 
     return stretches.map((stretch, index) => ({
@@ -116,7 +117,7 @@ const TheDots = ({ count, at, filled }: TheDotsProps) => {
   }
 
   return (
-    <View style={[styles.dots, { width: (count - 1) * (DOT + GAP) + PILL }]}>
+    <View style={[styles.dots, { width: ((count - 1) * (DOT + GAP) + PILL) * DRAWN_LARGER }]}>
       {grown.values.map((value, index) => {
         const move = moves[index];
 
@@ -126,7 +127,7 @@ const TheDots = ({ count, at, filled }: TheDotsProps) => {
             testID="dot"
             style={[
               styles.place,
-              { left: index * (DOT + GAP) },
+              { left: index * (DOT + GAP) * DRAWN_LARGER },
               move?.along === null || move === undefined
                 ? null
                 : { transform: [{ translateX: move.along }] },
@@ -168,6 +169,6 @@ const TheDots = ({ count, at, filled }: TheDotsProps) => {
   );
 };
 
-TheDots.displayName = 'TheDots';
+TheDots.displayName = "TheDots";
 
 export { TheDots };

@@ -1,8 +1,8 @@
-import { and, desc, eq, lt } from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
-import { musicPlayedFrom } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { MusicPlayedFromStore } from './MusicPlayedFromStore';
+import { and, desc, eq, lt } from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
+import { musicPlayedFrom } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { MusicPlayedFromStore } from "./MusicPlayedFromStore";
 
 const MOST_KEPT = 200;
 
@@ -23,7 +23,7 @@ const createDatabaseMusicPlayedFrom = (db: AnyValenceDatabase): MusicPlayedFromS
         {
           profileId,
           kind: from.kind,
-          refId: from.kind === 'liked' ? '' : (from.id ?? ''),
+          refId: from.kind === "liked" ? "" : (from.id ?? ""),
           playedAt,
         },
       ],
@@ -59,7 +59,7 @@ const createDatabaseMusicPlayedFrom = (db: AnyValenceDatabase): MusicPlayedFromS
       .orderBy(desc(musicPlayedFrom.playedAt))
       .limit(limit);
 
-    return rows.map((row) => ({ kind: row.kind, id: row.refId === '' ? null : row.refId }));
+    return rows.map((row) => ({ kind: row.kind, id: row.refId === "" ? null : row.refId }));
   },
 });
 

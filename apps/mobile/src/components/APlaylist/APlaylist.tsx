@@ -1,13 +1,14 @@
-import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
-import { AMenu } from '@ValenceMobile/components/AMenu/AMenu';
-import { ListMusic, MoreHorizontal, Plus } from '@keyline-icons/react-native';
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert } from 'react-native';
+import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
+import { useThePhonesMusicPlayer } from "@ValenceMobile/hooks/useThePhonesMusicPlayer";
+import { AMenu } from "@ValenceMobile/components/AMenu/AMenu";
+import { ListMusic, MoreHorizontal, Plus } from "@keyline-icons/react-native";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Alert } from "react-native";
 import {
   UIImagePickerPreferredAssetRepresentationMode,
   launchImageLibraryAsync,
-} from 'expo-image-picker';
+} from "expo-image-picker";
 import {
   dropFromPlaylist,
   dropPlaylistArtwork,
@@ -15,39 +16,37 @@ import {
   moveInPlaylist,
   removePlaylist,
   updatePlaylist,
-} from '@ValenceClient/music/fetchPlaylists';
-import { whereAnEntryLands } from '@ValenceClient/music/whereAnEntryLands';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
-import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
-import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
-import { albumKeyOfMissingSong } from '@ValenceCore/functions/albumKeyOfMissingSong';
-import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
-import { namedLinks } from '@ValenceMobile/music/namedLinks';
-import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
-import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
-import { AMusicHead } from '@ValenceMobile/components/AMusicHead/AMusicHead';
-import { ARoundAction } from '@ValenceMobile/components/ARoundAction/ARoundAction';
-import { AMusicScreen } from '@ValenceMobile/components/AMusicScreen/AMusicScreen';
-import { ADownloadToListen } from '@ValenceMobile/components/ADownloadToListen/ADownloadToListen';
-import { ATrackList } from '@ValenceMobile/components/ATrackList/ATrackList';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { APluginPanels } from '@ValenceMobile/components/APluginPanels/APluginPanels';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import { APlaylistDetails } from '@ValenceMobile/components/APlaylistDetails/APlaylistDetails';
-import { ARequestMissingSongs } from '@ValenceMobile/components/ARequestMissingSongs/ARequestMissingSongs';
-import { coverAlbumsOf } from '@ValenceClient/music/coverAlbumsOf';
-import { sendAPhoto } from '@ValenceMobile/platform/sendAPhoto';
-import type { APlaylistProps } from './APlaylist.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+} from "@ValenceClient/music/fetchPlaylists";
+import { whereAnEntryLands } from "@ValenceClient/music/whereAnEntryLands";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { useMayRequestMusic } from "@ValenceClient/requests/useMayRequestMusic";
+import { requestTheSongOf } from "@ValenceNative/requests/requestTheSongOf";
+import { useMayRequestSongs } from "@ValenceClient/requests/useMayRequestSongs";
+import { useRereadAfterSongRequest } from "@ValenceClient/requests/useRereadAfterSongRequest";
+import { albumKeyOfMissingSong } from "@ValenceCore/functions/albumKeyOfMissingSong";
+import { useStopsPreviewsOnLeaving } from "@ValenceClient/music/useStopsPreviewsOnLeaving";
+import { namedLinks } from "@ValenceMobile/music/namedLinks";
+import type { ScreenRows } from "@ValenceMobile/components/Screen/Screen.types";
+import type { ATrackListMissingSong } from "@ValenceMobile/components/ATrackList/ATrackList.types";
+import { AMusicHead } from "@ValenceMobile/components/AMusicHead/AMusicHead";
+import { ARoundAction } from "@ValenceMobile/components/ARoundAction/ARoundAction";
+import { AMusicScreen } from "@ValenceMobile/components/AMusicScreen/AMusicScreen";
+import { ADownloadToListen } from "@ValenceMobile/components/ADownloadToListen/ADownloadToListen";
+import { ATrackList } from "@ValenceMobile/components/ATrackList/ATrackList";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { APluginPanels } from "@ValenceMobile/components/APluginPanels/APluginPanels";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { howLongItRuns } from "@ValenceClient/library/howLongItRuns";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
+import { APlaylistDetails } from "@ValenceMobile/components/APlaylistDetails/APlaylistDetails";
+import { ARequestMissingSongs } from "@ValenceMobile/components/ARequestMissingSongs/ARequestMissingSongs";
+import { coverAlbumsOf } from "@ValenceClient/music/coverAlbumsOf";
+import { sendAPhoto } from "@ValenceMobile/platform/sendAPhoto";
+import type { APlaylistProps } from "./APlaylist.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 /**
  * One playlist, as the web's playlist page draws it: the cover of its first album, whose it is and
@@ -85,7 +84,7 @@ const APlaylist = ({
   const read = useQuery(musicQueries.playlist(playlistId));
 
   useStopsPreviewsOnLeaving();
-  const player = thePhonesMusicPlayer();
+  const player = useThePhonesMusicPlayer();
   const ownCover = read.data === undefined ? null : playlistArtworkUrl(read.data.playlist);
   const [isEditing, setIsEditing] = useState(false);
   const [isAskingForMissing, setIsAskingForMissing] = useState(isRequestingMissing);
@@ -103,7 +102,7 @@ const APlaylist = ({
   if (read.data === undefined) {
     return (
       <Screen centres onBack={onBack}>
-        <Words tone="danger">{say('phone.aPlaylist.thatPlaylistCouldNotBeRead')}</Words>
+        <Words tone="danger">{t("phone.aPlaylist.thatPlaylistCouldNotBeRead")}</Words>
       </Screen>
     );
   }
@@ -155,7 +154,7 @@ const APlaylist = ({
 
   const chooseACover = async () => {
     const chosen = await launchImageLibraryAsync({
-      mediaTypes: ['images'],
+      mediaTypes: ["images"],
       allowsEditing: true,
       aspect: [1, 1],
       quality: 0.85,
@@ -180,25 +179,25 @@ const APlaylist = ({
 
   const whatToDo = [
     {
-      id: 'share',
-      symbol: playlist.isShared ? ('person.2.slash' as const) : ('person.2' as const),
-      label: playlist.isShared ? say('common.stopSharing') : say('common.shareWithTheHousehold'),
+      id: "share",
+      symbol: playlist.isShared ? ("person.2.slash" as const) : ("person.2" as const),
+      label: playlist.isShared ? t("common.stopSharing") : t("common.shareWithTheHousehold"),
       onChoose: () => {
         void updatePlaylist(playlist.id, { isShared: !playlist.isShared }).then(refresh);
       },
     },
     {
-      id: 'edit',
-      symbol: 'pencil' as const,
-      label: say('common.editDetails'),
+      id: "edit",
+      symbol: "pencil" as const,
+      label: t("common.editDetails"),
       onChoose: () => {
         setIsEditing(true);
       },
     },
     {
-      id: 'cover',
-      symbol: 'photo' as const,
-      label: say('common.chooseACover'),
+      id: "cover",
+      symbol: "photo" as const,
+      label: t("common.chooseACover"),
       onChoose: () => {
         void chooseACover();
       },
@@ -206,9 +205,9 @@ const APlaylist = ({
     ...(playlist.hasOwnArtwork
       ? [
           {
-            id: 'covers',
-            symbol: 'square.grid.2x2' as const,
-            label: say('common.useTheSongsCovers'),
+            id: "covers",
+            symbol: "square.grid.2x2" as const,
+            label: t("common.useTheSongsCovers"),
             onChoose: () => {
               void dropPlaylistArtwork(playlist.id).then(refresh);
             },
@@ -216,20 +215,20 @@ const APlaylist = ({
         ]
       : []),
     {
-      id: 'delete',
-      symbol: 'trash' as const,
+      id: "delete",
+      symbol: "trash" as const,
       isDestructive: true,
       startsAGroup: true,
-      label: say('common.deletePlaylist'),
+      label: t("common.deletePlaylist"),
       onChoose: () => {
         Alert.alert(
-          say('common.deleteName', { name: playlist.name }),
-          say('common.theSongsStayInTheLibrary'),
+          t("common.deleteName", { name: playlist.name }),
+          t("common.theSongsStayInTheLibrary"),
           [
-            { text: say('common.cancel'), style: 'cancel' },
+            { text: t("common.cancel"), style: "cancel" },
             {
-              text: say('common.delete'),
-              style: 'destructive',
+              text: t("common.delete"),
+              style: "destructive",
               onPress: () => {
                 void removePlaylist(playlist.id).then(async (isGone) => {
                   if (isGone) {
@@ -244,13 +243,15 @@ const APlaylist = ({
       },
     },
   ];
-  const source = { kind: 'playlist' as const, id: playlist.id, name: playlist.name };
+  const source = { kind: "playlist" as const, id: playlist.id, name: playlist.name };
   const detail = [
     playlist.isMine || playlist.owner === null ? null : playlist.owner.name,
-    sayCount('common.count.songs', tracks.length),
-    missing.length === 0 ? null : sayCount('common.count.songsNotInYourLibrary', missing.length),
+    t("common.count.songs", { count: tracks.length }),
+    missing.length === 0
+      ? null
+      : t("common.count.songsNotInYourLibrary", { count: missing.length }),
     howLongItRuns(playlist.durationSeconds),
-    playlist.isSmart ? say('common.fillsItselfFromItsRules') : null,
+    playlist.isSmart ? t("common.fillsItselfFromItsRules") : null,
   ].filter((part) => part !== null);
   const mayChangeEntries = playlist.isMine && !playlist.isSmart;
 
@@ -346,8 +347,8 @@ const APlaylist = ({
           afterRows={afterTheSongs}
         >
           <AMusicHead
-            kind={playlist.isSmart ? say('common.smartPlaylist') : say('common.playlist')}
-            detail={detail.join(' · ')}
+            kind={playlist.isSmart ? t("common.smartPlaylist") : t("common.playlist")}
+            detail={detail.join(" · ")}
             about={playlist.description}
             canPlay={tracks.length > 0}
             onPlay={() => {
@@ -362,18 +363,18 @@ const APlaylist = ({
           >
             {playlist.isMine ? (
               <AMenu
-                label={say('common.moreForName', { name: playlist.name })}
+                label={t("common.moreForName", { name: playlist.name })}
                 title={playlist.name}
                 items={whatToDo}
               >
-                <ARoundAction icon={MoreHorizontal} says={say('common.more')} />
+                <ARoundAction icon={MoreHorizontal} says={t("common.more")} />
               </AMenu>
             ) : null}
 
             {mayRequestMusic && missing.length > 0 ? (
               <ARoundAction
                 icon={Plus}
-                says={say('common.requestMissingSongs')}
+                says={t("common.requestMissingSongs")}
                 onPress={() => {
                   setIsAskingForMissing(true);
                 }}
@@ -387,7 +388,7 @@ const APlaylist = ({
                 id={playlist.id}
                 title={playlist.name}
                 tracks={tracks}
-                toKeep={(quality) => ({ kind: 'playlist', detail: { playlist, entries }, quality })}
+                toKeep={(quality) => ({ kind: "playlist", detail: { playlist, entries }, quality })}
               />
             )}
           </AMusicHead>
@@ -395,11 +396,11 @@ const APlaylist = ({
           {tracks.length === 0 && missing.length === 0 ? (
             <ANothingHere
               of={ListMusic}
-              title={say('common.nothingInThisPlaylistYet')}
+              title={t("common.nothingInThisPlaylistYet")}
               detail={
                 playlist.isSmart
-                  ? say('common.noSongKeepsItsRulesYet')
-                  : say('common.addSongsToItFromThe')
+                  ? t("common.noSongKeepsItsRulesYet")
+                  : t("common.addSongsToItFromThe")
               }
             />
           ) : null}
@@ -409,6 +410,6 @@ const APlaylist = ({
   );
 };
 
-APlaylist.displayName = 'APlaylist';
+APlaylist.displayName = "APlaylist";
 
 export { APlaylist };

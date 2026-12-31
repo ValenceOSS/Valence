@@ -1,5 +1,5 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import type { BubbleWordProps } from './BubbleWord.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import type { BubbleWordProps } from "./BubbleWord.types";
 
 const STAGGER_SECONDS = 0.03;
 
@@ -23,19 +23,19 @@ const BubbleWord = ({ word, from, isShown }: BubbleWordProps) => {
           // oxlint-disable-next-line react/no-array-index-key -- A letter's place in a fixed word is what it is.
           key={at}
           className="inline-block origin-bottom"
-          initial={isStill ? { opacity: 0 } : { opacity: 0, scale: 0.5, y: '0.25em' }}
+          initial={isStill ? { opacity: 0 } : { opacity: 0, scale: 0.5, y: "0.25em" }}
           animate={
             isShown
               ? { opacity: 1, scale: 1, y: 0 }
               : isStill
                 ? { opacity: 0 }
-                : { opacity: 0, scale: 0.5, y: '0.25em' }
+                : { opacity: 0, scale: 0.5, y: "0.25em" }
           }
           transition={
             isStill
               ? { duration: 0.2, delay: STARTS_AFTER_SECONDS }
               : {
-                  type: 'spring',
+                  type: "spring",
                   duration: 0.5,
                   bounce: 0.35,
                   delay: STARTS_AFTER_SECONDS + (from + at) * STAGGER_SECONDS,
@@ -49,6 +49,6 @@ const BubbleWord = ({ word, from, isShown }: BubbleWordProps) => {
   );
 };
 
-BubbleWord.displayName = 'BubbleWord';
+BubbleWord.displayName = "BubbleWord";
 
 export { BubbleWord };

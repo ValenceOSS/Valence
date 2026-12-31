@@ -1,45 +1,45 @@
-import { Bell, Check, Film, Heart, Search, Star } from '@keyline-icons/react';
-import { ArtCard } from '@ValenceUI/ArtCard';
-import { createRef } from 'react';
-import { BackdropScrim } from '@ValenceUI/BackdropScrim';
-import { BrandGlyph } from '@ValenceUI/BrandGlyph';
-import { DiscordLogoPreview } from '@ValenceUI/DiscordLogoPreview';
-import { DiscordStatusCard } from '@ValenceUI/DiscordStatusCard';
-import { OriginMark } from '@ValenceUI/OriginMark';
-import { CountMark } from '@ValenceUI/CountMark';
-import { PictureCanvas } from '@ValenceUI/PictureCanvas';
-import { ROLE_COLOURS } from '@ValenceUI/tokens/roleColours';
-import { Icon } from '@ValenceUI/Icon';
-import { Logo } from '@ValenceUI/Logo';
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { MonogramArt } from '@ValenceUI/MonogramArt';
-import { NavBar } from '@ValenceUI/NavBar';
-import { QrCode } from '@ValenceUI/QrCode';
-import { Rail } from '@ValenceUI/Rail';
-import { FramedPicture } from '@ValenceUI/FramedPicture';
-import { PictureFramerDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/PictureFramerDemo';
-import { VideoSurfaceDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/VideoSurfaceDemo';
-import { EmbeddedVideo } from '@ValenceUI/EmbeddedVideo';
-import { ReaderVignette } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ReaderVignette/ReaderVignette';
-import { StackingMark } from '@ValenceUI/StackingMark';
-import type { UiExample } from './UiExample.types';
+import { Bell, Check, Film, Heart, Search, Star } from "@keyline-icons/react";
+import { ArtCard } from "@ValenceUI/ArtCard";
+import { createRef } from "react";
+import { BackdropScrim } from "@ValenceUI/BackdropScrim";
+import { BrandGlyph } from "@ValenceUI/BrandGlyph";
+import { DiscordLogoPreview } from "@ValenceUI/DiscordLogoPreview";
+import { DiscordStatusCard } from "@ValenceUI/DiscordStatusCard";
+import { OriginMark } from "@ValenceUI/OriginMark";
+import { CountMark } from "@ValenceUI/CountMark";
+import { PictureCanvas } from "@ValenceUI/PictureCanvas";
+import { ROLE_COLOURS } from "@ValenceUI/tokens/roleColours";
+import { Icon } from "@ValenceUI/Icon";
+import { Logo } from "@ValenceUI/Logo";
+import { MediaCard } from "@ValenceUI/MediaCard";
+import { MonogramArt } from "@ValenceUI/MonogramArt";
+import { NavBar } from "@ValenceUI/NavBar";
+import { QrCode } from "@ValenceUI/QrCode";
+import { Rail } from "@ValenceUI/Rail";
+import { FramedPicture } from "@ValenceUI/FramedPicture";
+import { PictureFramerDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/PictureFramerDemo";
+import { VideoSurfaceDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/VideoSurfaceDemo";
+import { EmbeddedVideo } from "@ValenceUI/EmbeddedVideo";
+import { ReaderVignette } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ReaderVignette/ReaderVignette";
+import { StackingMark } from "@ValenceUI/StackingMark";
+import type { UiExample } from "./UiExample.types";
 
-const ART = '/valence.jpg';
+const ART = "/valence.jpg";
 
-const WIDE_ART = '/downloads-header.jpg';
+const WIDE_ART = "/downloads-header.jpg";
 
 const nothing = () => undefined;
 
 const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   PictureFramer: [
     {
-      title: 'Dragged into a circle',
+      title: "Dragged into a circle",
       render: () => <PictureFramerDemo />,
     },
   ],
   FramedPicture: [
     {
-      title: 'One picture, three frames',
+      title: "One picture, three frames",
       render: () => (
         <div className="flex gap-4">
           {[
@@ -60,7 +60,7 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   MonogramArt: [
     {
-      title: 'A station with no logo of its own',
+      title: "A station with no logo of its own",
       render: () => (
         <span className="relative block size-32 overflow-hidden rounded-xl bg-surface-raised">
           <MonogramArt title="BBC Radio 6 Music" />
@@ -70,7 +70,7 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   MediaCard: [
     {
-      title: 'Shapes',
+      title: "Shapes",
       render: () => (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <MediaCard title="Poster" subtitle="2026" imageUrl={ART} onSelect={nothing} />
@@ -94,7 +94,7 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
       ),
     },
     {
-      title: 'States',
+      title: "States",
       render: () => (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <MediaCard
@@ -115,8 +115,8 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
             title="With badges"
             subtitle="2018"
             imageUrl={ART}
-            badges={['4K', 'Dolby Vision']}
-            corner={{ icon: Check, label: 'Watched' }}
+            badges={["4K", "Dolby Vision"]}
+            corner={{ icon: Check, label: "Watched" }}
             onSelect={nothing}
           />
           <MediaCard
@@ -132,7 +132,7 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   ArtCard: [
     {
-      title: 'Flag and progress',
+      title: "Flag and progress",
       render: () => (
         <div className="grid gap-4 sm:grid-cols-2">
           <ArtCard
@@ -153,7 +153,7 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   Rail: [
     {
-      title: 'A row of cards',
+      title: "A row of cards",
       render: () => (
         <Rail title="Picked for you" count={6} cards="portrait" hasArrows>
           {Array.from({ length: 6 }, (_, at) => (
@@ -171,7 +171,7 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   Logo: [
     {
-      title: 'Sizes and looks',
+      title: "Sizes and looks",
       render: () => (
         <div className="flex items-center gap-6">
           <Logo size={24} />
@@ -184,20 +184,20 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   StackingMark: [
     {
-      title: 'The layers, stacking as they arrive',
+      title: "The layers, stacking as they arrive",
       render: () => <StackingMark label="Valence" className="h-24" />,
     },
     {
-      title: 'Stacking and lifting away for ever, for a screen that waits',
+      title: "Stacking and lifting away for ever, for a screen that waits",
       render: () => <StackingMark isLooping className="h-24" />,
     },
   ],
   Icon: [
     {
-      title: 'Tones',
+      title: "Tones",
       render: () => (
         <div className="flex items-center gap-4">
-          {(['strong', 'muted', 'faint', 'success', 'danger'] as const).map((tone) => (
+          {(["strong", "muted", "faint", "success", "danger"] as const).map((tone) => (
             <Icon key={tone} of={Star} size={22} tone={tone} label={tone} />
           ))}
           <Icon of={Heart} whenActive={Heart} isActive size={22} label="Active" />
@@ -207,13 +207,13 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   QrCode: [
     {
-      title: 'An address',
+      title: "An address",
       render: () => <QrCode value="https://getvalence.app" label="The Valence site" size={140} />,
     },
   ],
   BackdropScrim: [
     {
-      title: 'Over artwork',
+      title: "Over artwork",
       render: () => (
         <div className="relative h-40 overflow-hidden rounded-xl">
           <img src={WIDE_ART} alt="" className="absolute inset-0 size-full object-cover" />
@@ -227,28 +227,28 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   NavBar: [
     {
-      title: 'Places and tools',
+      title: "Places and tools",
       render: () => (
         <div className="relative h-20 overflow-hidden rounded-xl">
           <NavBar
             className="absolute"
             brand={<Logo size={24} />}
             items={[
-              { id: 'home', label: 'Home' },
-              { id: 'films', label: 'Films', icon: <Icon of={Film} size={16} /> },
+              { id: "home", label: "Home" },
+              { id: "films", label: "Films", icon: <Icon of={Film} size={16} /> },
             ]}
             selectedId="home"
             onSelect={nothing}
             actions={[
               {
-                id: 'search',
-                label: 'Search',
+                id: "search",
+                label: "Search",
                 icon: <Icon of={Search} size={18} />,
                 onSelect: nothing,
               },
               {
-                id: 'bell',
-                label: 'Notifications',
+                id: "bell",
+                label: "Notifications",
                 icon: <Icon of={Bell} size={18} />,
                 onSelect: nothing,
               },
@@ -260,13 +260,13 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   VideoSurface: [
     {
-      title: 'Waiting on its poster',
+      title: "Waiting on its poster",
       render: () => <VideoSurfaceDemo />,
     },
   ],
   EmbeddedVideo: [
     {
-      title: 'A trailer from a video host',
+      title: "A trailer from a video host",
       render: () => (
         <div className="w-full max-w-xl overflow-hidden rounded-xl">
           <EmbeddedVideo
@@ -279,7 +279,7 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   PageCurl: [
     {
-      title: 'Turns by itself, or drag the page',
+      title: "Turns by itself, or drag the page",
       render: () => (
         <div className="w-full max-w-md">
           <ReaderVignette />
@@ -289,19 +289,19 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   BrandGlyph: [
     {
-      title: 'Platforms and browsers',
+      title: "Platforms and browsers",
       render: () => (
         <div className="flex flex-wrap items-center gap-3 text-text">
           {(
             [
-              'apple',
-              'android',
-              'windows',
-              'linux',
-              'chrome',
-              'firefox',
-              'safari',
-              'valence',
+              "apple",
+              "android",
+              "windows",
+              "linux",
+              "chrome",
+              "firefox",
+              "safari",
+              "valence",
             ] as const
           ).map((name) => (
             <BrandGlyph key={name} of={name} size={22} label={name} />
@@ -312,7 +312,7 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   OriginMark: [
     {
-      title: 'Where a title comes from',
+      title: "Where a title comes from",
       render: () => (
         <div className="flex items-center gap-3">
           <OriginMark
@@ -333,7 +333,7 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   CountMark: [
     {
-      title: 'How many more than a row of marks draws',
+      title: "How many more than a row of marks draws",
       render: () => (
         <div className="flex -space-x-2">
           <OriginMark
@@ -357,7 +357,7 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   PictureCanvas: [
     {
-      title: 'The surface a player draws frames onto, empty here',
+      title: "The surface a player draws frames onto, empty here",
       render: () => (
         <div className="relative aspect-video w-full max-w-md overflow-hidden rounded-xl bg-[var(--surface-hover)] [container-type:size]">
           <PictureCanvas canvasRef={createRef<HTMLCanvasElement>()} isShown aspectRatio={16 / 9} />
@@ -367,13 +367,13 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   DiscordLogoPreview: [
     {
-      title: 'One choice of the logo Discord shows',
+      title: "One choice of the logo Discord shows",
       render: () => <DiscordLogoPreview logo="/valence-icon.png" />,
     },
   ],
   DiscordStatusCard: [
     {
-      title: 'What Discord shows while something plays',
+      title: "What Discord shows while something plays",
       render: () => (
         <DiscordStatusCard
           heading="Valence"
@@ -383,8 +383,8 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
           largeImageLabel="Its poster"
           smallImage="/valence-icon.png"
           smallImageLabel="Valence"
-          time={{ kind: 'progress', elapsed: '42:10', total: '1:58:00', fraction: 0.36 }}
-          buttons={['Watch on Valence']}
+          time={{ kind: "progress", elapsed: "42:10", total: "1:58:00", fraction: 0.36 }}
+          buttons={["Watch on Valence"]}
         />
       ),
     },

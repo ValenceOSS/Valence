@@ -1,4 +1,4 @@
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
 
 type AMusicTileProps = {
   title: string;
@@ -6,6 +6,7 @@ type AMusicTileProps = {
   artwork: string | null;
   albumIds?: readonly string[];
   isRound?: boolean;
+  isTall?: boolean;
   side?: number;
   standIn?: AGlyph;
   corner?: { word: string; label: string } | null;

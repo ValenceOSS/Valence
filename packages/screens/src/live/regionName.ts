@@ -1,4 +1,4 @@
-const REGION_NAMES = new Intl.DisplayNames(undefined, { type: 'region' });
+const REGION_NAMES = new Intl.DisplayNames(undefined, { type: "region" });
 
 /**
  * A country's name in the viewer's own language, from its two-letter code.

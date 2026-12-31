@@ -1,5 +1,5 @@
-import { readLanguage } from '@ValenceCore/functions/describeTrack';
-import type { StartOutcome, StartedSession } from '@ValenceClient/playback/startPlaybackSession';
+import { readLanguage } from "@ValenceCore/functions/describeTrack";
+import type { StartOutcome, StartedSession } from "@ValenceClient/playback/startPlaybackSession";
 
 const KEPT_FOR_MS = 10 * 60 * 1000;
 
@@ -100,7 +100,7 @@ const createReadiedEpisode = (needs: ReadiedEpisodeNeeds): ReadiedEpisode => {
       held = holding;
 
       void start().then(({ choices, outcome }) => {
-        if (outcome.kind !== 'started') {
+        if (outcome.kind !== "started") {
           if (held === holding) {
             held = null;
           }

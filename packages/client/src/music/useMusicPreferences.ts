@@ -1,11 +1,11 @@
-import { useCallback } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
+import { useCallback } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
 import type {
   MusicPreferences,
   MusicPreferencesChange,
-} from '@ValenceContracts/schemas/MusicPreferences';
-import { saveMusicPreferences } from './saveMusicPreferences';
+} from "@ValenceContracts/schemas/MusicPreferences";
+import { saveMusicPreferences } from "./saveMusicPreferences";
 
 /**
  * What this profile chose for its music, and a way to change it. A change is shown at once and then

@@ -1,14 +1,14 @@
-import { sendToServer } from '@ValenceClient/admin/sendToServer';
-import { sendCorrection } from '@ValenceClient/admin/sendCorrection';
+import { sendToServer } from "@ValenceClient/admin/sendToServer";
+import { sendCorrection } from "@ValenceClient/admin/sendCorrection";
 import {
   AudiobookMatchListSchema,
   AudiobookMatchPreviewSchema,
   AutoMatchOutcomeSchema,
-} from '@ValenceContracts/schemas/AudiobookMatch';
+} from "@ValenceContracts/schemas/AudiobookMatch";
 import type {
   ApplyAudiobookMatch,
   AudiobookSource,
-} from '@ValenceContracts/schemas/AudiobookMatch';
+} from "@ValenceContracts/schemas/AudiobookMatch";
 
 type AudiobookSearch = {
   source?: AudiobookSource;
@@ -27,12 +27,12 @@ type AudiobookSearch = {
 const searchAudiobookMatches = (bookId: string, search: AudiobookSearch = {}) => {
   const path = `/api/admin/books/${bookId}/audiobook-matches`;
   const query = new URLSearchParams(
-    Object.entries(search).filter(([, value]) => value.trim() !== ''),
+    Object.entries(search).filter(([, value]) => value.trim() !== ""),
   ).toString();
 
   return sendToServer(
-    query === '' ? path : `${path}?${query}`,
-    { method: 'GET' },
+    query === "" ? path : `${path}?${query}`,
+    { method: "GET" },
     AudiobookMatchListSchema,
   );
 };
@@ -48,7 +48,7 @@ const searchAudiobookMatches = (bookId: string, search: AudiobookSearch = {}) =>
 const previewAudiobookMatch = (bookId: string, source: AudiobookSource, matchId: string) =>
   sendToServer(
     `/api/admin/books/${bookId}/audiobook-matches/${source}/${encodeURIComponent(matchId)}`,
-    { method: 'GET' },
+    { method: "GET" },
     AudiobookMatchPreviewSchema,
   );
 
@@ -60,7 +60,7 @@ const previewAudiobookMatch = (bookId: string, source: AudiobookSource, matchId:
  * @returns Nothing where it was matched, or why it was not.
  */
 const applyAudiobookMatch = (bookId: string, choice: ApplyAudiobookMatch): Promise<string | null> =>
-  sendCorrection(`/api/admin/books/${bookId}/audiobook-match`, 'POST', choice);
+  sendCorrection(`/api/admin/books/${bookId}/audiobook-match`, "POST", choice);
 
 /**
  * Matches an audiobook where one recording clearly fits it, or marks it for review.
@@ -71,7 +71,7 @@ const applyAudiobookMatch = (bookId: string, choice: ApplyAudiobookMatch): Promi
 const autoMatchAudiobook = (bookId: string) =>
   sendToServer(
     `/api/admin/books/${bookId}/audiobook-match/auto`,
-    { method: 'POST' },
+    { method: "POST" },
     AutoMatchOutcomeSchema,
   );
 

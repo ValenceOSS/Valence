@@ -1,5 +1,5 @@
-import { Platform } from 'react-native';
-import { HStack, Host, Image, Menu, Picker, Text } from '@expo/ui/swift-ui';
+import { Platform } from "react-native";
+import { HStack, Host, Image, Menu, Picker, Text } from "@expo/ui/swift-ui";
 import {
   background,
   buttonStyle,
@@ -9,11 +9,11 @@ import {
   padding,
   pickerStyle,
   tag,
-} from '@expo/ui/swift-ui/modifiers';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
-import type { AChoiceMenuProps } from './AChoiceMenu.types';
+} from "@expo/ui/swift-ui/modifiers";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
+import type { AChoiceMenuProps } from "./AChoiceMenu.types";
 
 const CORNER = 12;
 
@@ -30,34 +30,47 @@ const CORNER = 12;
  * @param onSelect - Told which was chosen.
  * @param isDark - Whether it is drawn over something dark, such as a playing film, whatever the
  *   page's own theme.
+ * @param isPlain - Whether it is drawn as a settings row's value is, in quieter ink with no square
+ *   behind it, for a choice at the end of a row.
  */
-const AChoiceMenu = ({ label, items, value, onSelect, isDark = false }: AChoiceMenuProps) => {
+const AChoiceMenu = ({
+  label,
+  items,
+  value,
+  onSelect,
+  isDark = false,
+  isPlain = false,
+}: AChoiceMenuProps) => {
   const colours = useTheColours();
   const chosen = items.find((item) => item.id === value)?.label ?? label;
-  const ink = isDark ? '#ffffff' : colours.text;
+  const ink = isDark ? "#ffffff" : isPlain ? colours.textMuted : colours.text;
 
-  if (Platform.OS !== 'ios') {
+  if (Platform.OS !== "ios") {
     return <SegmentedRow label={label} items={items} value={value} onSelect={onSelect} />;
   }
 
   return (
-    <Host matchContents {...(isDark ? { colorScheme: 'dark' as const } : {})}>
+    <Host matchContents {...(isDark ? { colorScheme: "dark" as const } : {})}>
       <Menu
         label={
           <HStack
             spacing={6}
-            modifiers={[
-              padding({ horizontal: 14, vertical: 9 }),
-              background(`${ink}1f`),
-              cornerRadius(CORNER),
-              foregroundStyle(ink),
-            ]}
+            modifiers={
+              isPlain
+                ? [padding({ vertical: 9 }), foregroundStyle(ink)]
+                : [
+                    padding({ horizontal: 14, vertical: 9 }),
+                    background(`${ink}1f`),
+                    cornerRadius(CORNER),
+                    foregroundStyle(ink),
+                  ]
+            }
           >
             <Text modifiers={[font({ family: FONTS.sans.semibold, size: 15 })]}>{chosen}</Text>
             <Image systemName="chevron.up.chevron.down" size={11} />
           </HStack>
         }
-        modifiers={[buttonStyle('plain')]}
+        modifiers={[buttonStyle("plain")]}
       >
         <Picker
           label={label}
@@ -69,7 +82,7 @@ const AChoiceMenu = ({ label, items, value, onSelect, isDark = false }: AChoiceM
               onSelect(found.id);
             }
           }}
-          modifiers={[pickerStyle('inline')]}
+          modifiers={[pickerStyle("inline")]}
         >
           {items.map((item) => (
             <Text key={item.id} modifiers={[tag(item.id)]}>
@@ -82,6 +95,6 @@ const AChoiceMenu = ({ label, items, value, onSelect, isDark = false }: AChoiceM
   );
 };
 
-AChoiceMenu.displayName = 'AChoiceMenu';
+AChoiceMenu.displayName = "AChoiceMenu";
 
 export { AChoiceMenu };

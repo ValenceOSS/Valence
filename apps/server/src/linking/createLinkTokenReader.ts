@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import { decodeJwt, importJWK, jwtVerify } from 'jose';
-import { LINK_TOKEN_SECONDS } from './LINK_TOKEN_SECONDS';
-import { boundRouteOf } from './boundRouteOf';
-import type { PublicServerKey } from '@ValenceContracts/schemas/LinkedServer';
-import type { LinkTokenSigner } from './LinkTokenPerson';
+import { z } from "zod";
+import { decodeJwt, importJWK, jwtVerify } from "jose";
+import { LINK_TOKEN_SECONDS } from "./LINK_TOKEN_SECONDS";
+import { boundRouteOf } from "./boundRouteOf";
+import type { PublicServerKey } from "@ValenceContracts/schemas/LinkedServer";
+import type { LinkTokenSigner } from "./LinkTokenPerson";
 
 const CLOCK_SKEW_SECONDS = 30;
 
@@ -58,7 +58,7 @@ const createLinkTokenReader = ({ me, keyOf, now = Date.now }: LinkTokenReaderOpt
       const claimed = decodeJwt(token);
       const person = PersonClaimsSchema.safeParse(claimed);
 
-      if (typeof claimed.iss !== 'string' || typeof claimed.jti !== 'string' || !person.success) {
+      if (typeof claimed.iss !== "string" || typeof claimed.jti !== "string" || !person.success) {
         return null;
       }
 
@@ -68,8 +68,8 @@ const createLinkTokenReader = ({ me, keyOf, now = Date.now }: LinkTokenReaderOpt
         return null;
       }
 
-      await jwtVerify(token, await importJWK(key, 'EdDSA'), {
-        algorithms: ['EdDSA'],
+      await jwtVerify(token, await importJWK(key, "EdDSA"), {
+        algorithms: ["EdDSA"],
         audience: await me(),
         issuer: claimed.iss,
         clockTolerance: CLOCK_SKEW_SECONDS,

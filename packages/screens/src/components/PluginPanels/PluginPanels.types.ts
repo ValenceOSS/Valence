@@ -1,4 +1,4 @@
-import type { PanelPlace } from '@ValenceSDK/manifest/PanelPlace';
+import type { PanelPlace } from "@ValenceSDK/manifest/PanelPlace";
 
 type PluginPanelsProps = {
   on: PanelPlace;

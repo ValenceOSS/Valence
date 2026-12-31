@@ -9,6 +9,6 @@ const PART = /:(?:s\d+(?:e\d+)?|e[^:]+)$/u;
  * @returns The film's or programme's key.
  */
 const baseOfSubject = (key: string, kind: string): string =>
-  kind === 'season' || kind === 'episode' ? key.replace(PART, '') : key;
+  kind === "season" || kind === "episode" ? key.replace(PART, "") : key;
 
 export { baseOfSubject };

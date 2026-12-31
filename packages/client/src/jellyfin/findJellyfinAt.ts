@@ -1,8 +1,8 @@
-import { JellyfinPublicInfoSchema } from '@ValenceClient/jellyfin/JellyfinSchemas';
-import type { JellyfinLink } from '@ValenceClient/jellyfin/JellyfinLink';
+import { JellyfinPublicInfoSchema } from "@ValenceClient/jellyfin/JellyfinSchemas";
+import type { JellyfinLink } from "@ValenceClient/jellyfin/JellyfinLink";
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- the product name a Jellyfin server says it is, not words for a person
-const PRODUCT = 'Jellyfin Server';
+const PRODUCT = "Jellyfin Server";
 
 /**
  * Whether a Jellyfin server answers at an address, asked the way Jellyfin's own apps ask when a

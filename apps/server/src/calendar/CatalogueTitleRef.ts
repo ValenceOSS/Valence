@@ -1,5 +1,5 @@
 type CatalogueTitleRef = {
-  kind: 'tv' | 'movie';
+  kind: "tv" | "movie";
   externalId: string;
 };
 

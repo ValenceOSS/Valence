@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from "@ValenceI18n/t";
 
 const LENGTHS = [0, 2, 4, 6, 8, 12] as const;
 
@@ -13,12 +13,12 @@ const crossfadeChoices = (): { seconds: number; label: string; detail?: string }
     seconds === 0
       ? {
           seconds,
-          label: say('common.off'),
-          detail: say('client.music.crossfadeChoices.eachSongStartsAsTheLast'),
+          label: t("common.off"),
+          detail: t("client.music.crossfadeChoices.eachSongStartsAsTheLast"),
         }
       : {
           seconds,
-          label: say('client.music.crossfadeChoices.secondsSeconds', {
+          label: t("client.music.crossfadeChoices.secondsSeconds", {
             seconds: seconds.toString(),
           }),
         },

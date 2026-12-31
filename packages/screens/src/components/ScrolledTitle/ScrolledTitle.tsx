@@ -1,6 +1,6 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import type { ScrolledTitleProps } from './ScrolledTitle.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { ScrolledTitleProps } from "./ScrolledTitle.types";
 
 /**
  * The bar that takes over from a heading once it has been scrolled away: the artwork shrunk to a
@@ -51,17 +51,17 @@ const ScrolledTitle = ({
           opacity: isShowing ? 1 : 0,
           y: isShowing || prefersReducedMotion === true ? 0 : -8,
         }}
-        transition={{ duration: prefersReducedMotion === true ? 0 : 0.18, ease: 'easeOut' }}
+        transition={{ duration: prefersReducedMotion === true ? 0 : 0.18, ease: "easeOut" }}
         className={cn(
-          'relative isolate flex items-center gap-3 px-4 py-2 sm:px-5',
-          isShowing ? '' : 'pointer-events-none',
+          "relative isolate flex items-center gap-3 px-4 py-2 sm:px-5",
+          isShowing ? "" : "pointer-events-none",
         )}
       >
         <span
           aria-hidden
           className={cn(
-            'pointer-events-none absolute inset-x-0 -top-0.5 bottom-0 -z-10 border-b shadow-[var(--shadow-overlay)] sm:rounded-t-xl',
-            isTinted ? '' : 'border-[var(--surface-line)] bg-surface-raised',
+            "pointer-events-none absolute inset-x-0 -top-0.5 bottom-0 -z-10 border-b shadow-[var(--shadow-overlay)] sm:rounded-t-xl",
+            isTinted ? "" : "border-[var(--surface-line)] bg-surface-raised",
           )}
           {...(isTinted
             ? {
@@ -95,7 +95,7 @@ const ScrolledTitle = ({
         {children === undefined ? null : (
           <span
             className="ms-auto flex shrink-0 items-center gap-2"
-            {...(isTinted ? { style: Object.fromEntries([['--title-tint', tint]]) } : {})}
+            {...(isTinted ? { style: Object.fromEntries([["--title-tint", tint]]) } : {})}
           >
             {children}
           </span>
@@ -105,6 +105,6 @@ const ScrolledTitle = ({
   );
 };
 
-ScrolledTitle.displayName = 'ScrolledTitle';
+ScrolledTitle.displayName = "ScrolledTitle";
 
 export { ScrolledTitle };

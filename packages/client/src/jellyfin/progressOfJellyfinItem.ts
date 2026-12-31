@@ -1,8 +1,8 @@
-import { WatchProgressSchema } from '@ValenceContracts/schemas/WatchProgress';
-import { secondsOfJellyfinTicks } from '@ValenceClient/jellyfin/secondsOfJellyfinTicks';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
-import type { JellyfinIdBook } from '@ValenceClient/jellyfin/createJellyfinIdBook';
-import type { JellyfinItem } from '@ValenceClient/jellyfin/JellyfinSchemas';
+import { WatchProgressSchema } from "@ValenceContracts/schemas/WatchProgress";
+import { secondsOfJellyfinTicks } from "@ValenceClient/jellyfin/secondsOfJellyfinTicks";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
+import type { JellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import type { JellyfinItem } from "@ValenceClient/jellyfin/JellyfinSchemas";
 
 /**
  * How far somebody got in an item on a Jellyfin server, as Valence keeps it, where they started it

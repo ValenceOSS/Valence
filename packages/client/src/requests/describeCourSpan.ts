@@ -1,5 +1,5 @@
-import { say } from '@ValenceI18n/say';
-import type { CourSpan } from '@ValenceClient/requests/seasonsOfTitle';
+import { t } from "@ValenceI18n/t";
+import type { CourSpan } from "@ValenceClient/requests/seasonsOfTitle";
 
 /**
  * Where a cour falls in the catalogue's numbering and the show's own: the season and episodes it
@@ -11,12 +11,12 @@ import type { CourSpan } from '@ValenceClient/requests/seasonsOfTitle';
 const describeCourSpan = (span: CourSpan): string => {
   const catalogue =
     span.first.season === span.last.season
-      ? say('client.calendar.describeCalendarRun.episodesInSeason', {
+      ? t("client.calendar.describeCalendarRun.episodesInSeason", {
           seasonNumber: span.first.season.toString(),
           firstEpisode: span.first.episode.toString(),
           lastEpisode: span.last.episode.toString(),
         })
-      : say('client.calendar.describeCalendarRun.episodesAcrossSeasons', {
+      : t("client.calendar.describeCalendarRun.episodesAcrossSeasons", {
           firstSeason: span.first.season.toString(),
           firstEpisode: span.first.episode.toString(),
           lastSeason: span.last.season.toString(),
@@ -25,7 +25,7 @@ const describeCourSpan = (span: CourSpan): string => {
 
   return span.firstAbsolute === null || span.lastAbsolute === null
     ? catalogue
-    : say('client.requests.describeCourSpan.andCountedFromTheFirst', {
+    : t("client.requests.describeCourSpan.andCountedFromTheFirst", {
         catalogue,
         first: span.firstAbsolute.toString(),
         last: span.lastAbsolute.toString(),

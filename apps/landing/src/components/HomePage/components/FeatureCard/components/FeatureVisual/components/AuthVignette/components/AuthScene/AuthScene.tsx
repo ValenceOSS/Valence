@@ -1,12 +1,12 @@
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { AuthPicture } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/AuthVignette/components/AuthPicture/AuthPicture';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AuthPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/AuthVignette/components/AuthPicture/AuthPicture";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
 
 const ACTS_AT = 58;
 
 const LETS_GO_AT = 178;
 
-const CODE = '481073';
+const CODE = "481073";
 
 const FRAMES_A_DIGIT = 4;
 
@@ -19,13 +19,13 @@ const PRESSES_AT = ACTS_AT + CODE.length * FRAMES_A_DIGIT + 16;
 const AuthScene = () => {
   const frame = useCurrentFrame();
   const isActed = frame >= ACTS_AT && frame < LETS_GO_AT;
-  const typed = isActed ? CODE.slice(0, Math.floor((frame - ACTS_AT) / FRAMES_A_DIGIT) + 1) : '';
+  const typed = isActed ? CODE.slice(0, Math.floor((frame - ACTS_AT) / FRAMES_A_DIGIT) + 1) : "";
 
   return (
     <AbsoluteFill>
       <div
         className="absolute left-1/2 top-7 -translate-x-1/2"
-        {...(isActed ? { 'data-acted': '' } : {})}
+        {...(isActed ? { "data-acted": "" } : {})}
       >
         <AuthPicture typed={typed} />
       </div>
@@ -46,6 +46,6 @@ const AuthScene = () => {
   );
 };
 
-AuthScene.displayName = 'AuthScene';
+AuthScene.displayName = "AuthScene";
 
 export { AuthScene };

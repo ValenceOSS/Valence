@@ -1,8 +1,9 @@
-import { PreRollCard } from '@ValenceScreens/components/AdminArea/components/PreRollCard/PreRollCard';
-import { ServerCard } from './components/ServerCard/ServerCard';
-import { SignInCard } from './components/SignInCard/SignInCard';
-import { OnlineServicesCard } from './components/OnlineServicesCard/OnlineServicesCard';
-import type { SettingsPanelProps } from './SettingsPanel.types';
+import { ChapterTitlesCard } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesCard/ChapterTitlesCard";
+import { PreRollCard } from "@ValenceScreens/components/AdminArea/components/PreRollCard/PreRollCard";
+import { ServerCard } from "./components/ServerCard/ServerCard";
+import { SignInCard } from "./components/SignInCard/SignInCard";
+import { OnlineServicesCard } from "./components/OnlineServicesCard/OnlineServicesCard";
+import type { SettingsPanelProps } from "./SettingsPanel.types";
 
 /**
  * The server's own settings, a card for each part: the server itself, the screen people sign in
@@ -16,10 +17,11 @@ const SettingsPanel = ({ overview }: SettingsPanelProps) => (
     <ServerCard overview={overview} />
     <SignInCard overview={overview} />
     <OnlineServicesCard overview={overview} />
+    <ChapterTitlesCard />
     <PreRollCard />
   </div>
 );
 
-SettingsPanel.displayName = 'SettingsPanel';
+SettingsPanel.displayName = "SettingsPanel";
 
 export { SettingsPanel };

@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
+import type { ReactNode } from "react";
+import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
 
 type SessionLaneProps = {
   name: string;

@@ -1,4 +1,4 @@
-import { clipText } from './clipText';
+import { clipText } from "./clipText";
 
 /**
  * Cuts text short enough that, once escaped, it still fits — escaping can lengthen it, so the cut is
@@ -12,7 +12,7 @@ import { clipText } from './clipText';
 const fitEscaped = (text: string, room: number, escape: (text: string) => string): string => {
   let kept = clipText(text, room);
 
-  while (escape(kept).length > room && kept !== '') {
+  while (escape(kept).length > room && kept !== "") {
     const sent = escape(kept).length;
 
     kept = clipText(text, Math.min(kept.length - 1, Math.floor((kept.length * room) / sent)));

@@ -1,6 +1,6 @@
-import { saying } from '@ValenceI18n/saying';
-import type { RemoteRefusalReason } from '@ValenceSDK/remoteFiles/RemoteRefusalSchema';
-import { StreamRefusal } from './StreamRefusal';
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { RemoteRefusalReason } from "@ValenceSDK/remoteFiles/RemoteRefusalSchema";
+import { StreamRefusal } from "./StreamRefusal";
 
 /**
  * Puts why a source would not play a film into Valence's words and the problem a player shows,
@@ -12,42 +12,42 @@ import { StreamRefusal } from './StreamRefusal';
  */
 const refusalOf = (reason: RemoteRefusalReason, source: string): StreamRefusal => {
   switch (reason) {
-    case 'notReady':
+    case "notReady":
       return new StreamRefusal(
-        saying('server.streamSources.refusalOf.sourceHasNotGotItReady', { source }),
-        'sourceNotReady',
+        toMessage("server.streamSources.refusalOf.sourceHasNotGotItReady", { source }),
+        "sourceNotReady",
       );
-    case 'limitReached':
+    case "limitReached":
       return new StreamRefusal(
-        saying('server.streamSources.refusalOf.sourceSaysTheAccountHasReached', { source }),
-        'sourceLimit',
+        toMessage("server.streamSources.refusalOf.sourceSaysTheAccountHasReached", { source }),
+        "sourceLimit",
       );
-    case 'archive':
+    case "archive":
       return new StreamRefusal(
-        saying('server.streamSources.refusalOf.sourceOnlyHasItAsA', { source }),
-        'sourceArchive',
+        toMessage("server.streamSources.refusalOf.sourceOnlyHasItAsA", { source }),
+        "sourceArchive",
       );
-    case 'noVideoFile':
+    case "noVideoFile":
       return new StreamRefusal(
-        saying('server.streamSources.refusalOf.sourceFoundNoVideoInIt', { source }),
-        'sourceNoFile',
+        toMessage("server.streamSources.refusalOf.sourceFoundNoVideoInIt", { source }),
+        "sourceNoFile",
       );
-    case 'tooBig':
+    case "tooBig":
       return new StreamRefusal(
-        saying('server.streamSources.refusalOf.itIsBiggerThanSourceWill', { source }),
-        'sourceTooBig',
+        toMessage("server.streamSources.refusalOf.itIsBiggerThanSourceWill", { source }),
+        "sourceTooBig",
       );
-    case 'notSetUp':
+    case "notSetUp":
       return new StreamRefusal(
-        saying('server.streamSources.refusalOf.sourceIsNotSetUp', { source }),
-        'sourceNotSetUp',
+        toMessage("server.streamSources.refusalOf.sourceIsNotSetUp", { source }),
+        "sourceNotSetUp",
       );
-    case 'unavailable':
-    case 'peerAway':
-    case 'failed':
+    case "unavailable":
+    case "peerAway":
+    case "failed":
       return new StreamRefusal(
-        saying('server.streamSources.refusalOf.sourceCouldNotBeReached', { source }),
-        'sourceUnreachable',
+        toMessage("server.streamSources.refusalOf.sourceCouldNotBeReached", { source }),
+        "sourceUnreachable",
       );
   }
 };

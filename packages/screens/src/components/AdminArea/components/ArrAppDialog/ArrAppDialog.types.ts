@@ -1,4 +1,4 @@
-import type { ArrApp } from '@ValenceContracts/schemas/ArrApp';
+import type { ArrApp } from "@ValenceContracts/schemas/ArrApp";
 
 type ArrAppDialogProps = {
   isOpen: boolean;

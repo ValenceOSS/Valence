@@ -1,35 +1,35 @@
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { forgetPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakeHeldFiles } from '@ValenceClient/testing/aFakeHeldFiles';
-import type { FakeHeldFiles } from '@ValenceClient/testing/aFakeHeldFiles';
-import { installATestClient } from '@ValenceScreens/testing/installATestClient';
-import type { Download } from '@ValenceContracts/schemas/Download';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import { KeepingControls } from './KeepingControls';
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { forgetPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakeHeldFiles } from "@ValenceClient/testing/aFakeHeldFiles";
+import type { FakeHeldFiles } from "@ValenceClient/testing/aFakeHeldFiles";
+import { installATestClient } from "@ValenceScreens/testing/installATestClient";
+import type { Download } from "@ValenceContracts/schemas/Download";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
+import { KeepingControls } from "./KeepingControls";
 
 const go = vi.hoisted(() => vi.fn());
 
-vi.mock('@tanstack/react-router', () => ({ useNavigate: () => go }));
+vi.mock("@tanstack/react-router", () => ({ useNavigate: () => go }));
 
 const prepared: Download = {
-  id: '00000000-0000-4000-8000-000000000001',
-  mediaId: '00000000-0000-4000-8000-000000000002',
+  id: "00000000-0000-4000-8000-000000000001",
+  mediaId: "00000000-0000-4000-8000-000000000002",
   seriesId: null,
   seriesTitle: null,
-  title: 'The Third Man',
-  quality: 'original',
+  title: "The Third Man",
+  quality: "original",
   audioLanguages: [],
-  state: 'ready',
+  state: "ready",
   progress: 1,
   bytesPerSecond: null,
   sizeBytes: 1_073_741_824,
   failure: null,
   secondsLeft: null,
   askedFrom: null,
-  askedAt: '2026-08-22T00:00:00.000Z',
-  readyAt: '2026-08-22T00:10:00.000Z',
+  askedAt: "2026-08-22T00:00:00.000Z",
+  readyAt: "2026-08-22T00:10:00.000Z",
 };
 
 const aFile = (over: Partial<HeldFile> = {}): HeldFile => ({
@@ -37,16 +37,17 @@ const aFile = (over: Partial<HeldFile> = {}): HeldFile => ({
   mediaId: prepared.mediaId,
   seriesId: null,
   seriesTitle: null,
-  title: 'The Third Man',
-  quality: 'original',
+  title: "The Third Man",
+  quality: "original",
   durationSeconds: 5940,
   ofBytes: 1_073_741_824,
-  state: 'here',
+  state: "here",
   bytes: 1_073_741_824,
   bytesPerSecond: null,
   failure: null,
-  keptAt: '2026-08-22T00:00:00.000Z',
+  keptAt: "2026-08-22T00:00:00.000Z",
   hasPoster: false,
+  hasStill: false,
   hasTrickplay: false,
   ...over,
 });
@@ -62,65 +63,65 @@ afterEach(() => {
   forgetPlatform();
 });
 
-describe('KeepingControls', () => {
-  it('offers to keep something the device does not have', () => {
+describe("KeepingControls", () => {
+  it("offers to keep something the device does not have", () => {
     render(<KeepingControls download={prepared} held={null} />);
 
-    expect(screen.getByRole('button', { name: 'Download to this device' })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Download to this device" })).toBeInTheDocument();
   });
 
-  it('asks the device to hold it', async () => {
+  it("asks the device to hold it", async () => {
     render(<KeepingControls download={prepared} held={null} />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Download to this device' }));
+    await userEvent.click(screen.getByRole("button", { name: "Download to this device" }));
 
     await waitFor(() => {
       expect(files.asked[0]?.downloadId).toBe(prepared.id);
     });
   });
 
-  it('plays the copy on this device once it is here', async () => {
+  it("plays the copy on this device once it is here", async () => {
     render(<KeepingControls download={prepared} held={aFile()} />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Play' }));
+    await userEvent.click(screen.getByRole("button", { name: "Play" }));
 
     expect(go).toHaveBeenCalledWith({
-      to: '/kept/$downloadId',
+      to: "/kept/$downloadId",
       params: { downloadId: prepared.id },
     });
   });
 
-  it('leaves throwing it away to the row, so there is one delete and not two', () => {
+  it("leaves throwing it away to the row, so there is one delete and not two", () => {
     render(<KeepingControls download={prepared} held={aFile()} />);
 
-    expect(screen.queryByRole('button', { name: /Remove/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Remove/ })).toBeNull();
   });
 
-  it('shows a transfer as it moves', () => {
-    render(<KeepingControls download={prepared} held={aFile({ state: 'fetching', bytes: 10 })} />);
+  it("shows a transfer as it moves", () => {
+    render(<KeepingControls download={prepared} held={aFile({ state: "fetching", bytes: 10 })} />);
 
-    expect(screen.getByRole('button', { name: /Pause downloading/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Pause downloading/ })).toBeInTheDocument();
   });
 
-  it('carries on with a stopped one', async () => {
-    render(<KeepingControls download={prepared} held={aFile({ state: 'paused', bytes: 10 })} />);
+  it("carries on with a stopped one", async () => {
+    render(<KeepingControls download={prepared} held={aFile({ state: "paused", bytes: 10 })} />);
 
-    await userEvent.click(screen.getByRole('button', { name: /Resume download/ }));
+    await userEvent.click(screen.getByRole("button", { name: /Resume download/ }));
 
     await waitFor(() => {
       expect(files.paused).toEqual([[prepared.id, false]]);
     });
   });
 
-  it('offers another go at one that failed', async () => {
+  it("offers another go at one that failed", async () => {
     render(
       <KeepingControls
         download={prepared}
-        held={aFile({ state: 'failed', failure: 'The disk is full.' })}
+        held={aFile({ state: "failed", failure: "The disk is full." })}
       />,
     );
 
-    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
 
     await waitFor(() => {
       expect(files.paused).toEqual([[prepared.id, false]]);

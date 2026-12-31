@@ -1,4 +1,4 @@
-import { addDays } from '@ValenceCore/functions/addDays';
+import { addDays } from "@ValenceCore/functions/addDays";
 
 /**
  * The first day of the week a day falls in, as YYYY-MM-DD, the week starting on a Monday.

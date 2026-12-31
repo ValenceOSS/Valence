@@ -1,13 +1,13 @@
-import { openComicRar } from './openComicRar';
-import { openEpub } from './openEpub';
-import { openComicZip } from './openComicZip';
-import { openPortableDocument } from './openPortableDocument';
-import { openAudiobook } from './openAudiobook';
-import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
-import { BOOK_FILE_FORMATS } from '@ValenceContracts/constants/BOOK_FILE_FORMATS';
-import type { BookFormat } from '@ValenceContracts/schemas/Book';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import type { OpenedBook } from './BookFile';
+import { openComicRar } from "./openComicRar";
+import { openEpub } from "./openEpub";
+import { openComicZip } from "./openComicZip";
+import { openPortableDocument } from "./openPortableDocument";
+import { openAudiobook } from "./openAudiobook";
+import { isAudiobookFormat } from "@ValenceContracts/schemas/Book";
+import { BOOK_FILE_FORMATS } from "@ValenceContracts/constants/BOOK_FILE_FORMATS";
+import type { BookFormat } from "@ValenceContracts/schemas/Book";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { OpenedBook } from "./BookFile";
 
 /**
  * What kind of book a file is, judged by its name.
@@ -20,7 +20,7 @@ import type { OpenedBook } from './BookFile';
  * @returns What it claims to be, or nothing where it claims to be nothing Valence reads.
  */
 const bookFormatOf = (path: string): BookFormat | null => {
-  const at = path.lastIndexOf('.');
+  const at = path.lastIndexOf(".");
 
   return at === -1 ? null : (BOOK_FILE_FORMATS.get(path.slice(at + 1).toLowerCase()) ?? null);
 };
@@ -41,23 +41,23 @@ const bookFormatOf = (path: string): BookFormat | null => {
 const openBookFile = async (
   path: string,
   addressFor: (href: string) => string | null = () => null,
-  onProblem?: (reason: Said) => void,
+  onProblem?: (reason: Message) => void,
 ): Promise<OpenedBook | null> => {
   const format = bookFormatOf(path);
 
-  if (format === 'cbz') {
+  if (format === "cbz") {
     return openComicZip(path, onProblem);
   }
 
-  if (format === 'cbr') {
+  if (format === "cbr") {
     return openComicRar(path, onProblem);
   }
 
-  if (format === 'pdf') {
+  if (format === "pdf") {
     return openPortableDocument(path, onProblem);
   }
 
-  if (format === 'epub') {
+  if (format === "epub") {
     return openEpub(path, addressFor, onProblem);
   }
 

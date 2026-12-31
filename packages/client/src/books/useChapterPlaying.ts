@@ -1,7 +1,7 @@
-import { useCallback, useSyncExternalStore } from 'react';
-import { chapterPlaying } from '@ValenceClient/books/chapterPlaying';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import type { AudiobookPlayer } from '@ValenceClient/books/createAudiobookPlayer';
+import { useCallback, useSyncExternalStore } from "react";
+import { chapterPlaying } from "@ValenceClient/books/chapterPlaying";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import type { AudiobookPlayer } from "@ValenceClient/books/createAudiobookPlayer";
 
 /**
  * Which of the book's chapters is playing, drawing again only as a new one begins rather than

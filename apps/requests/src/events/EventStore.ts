@@ -1,7 +1,7 @@
-import type { ServiceEvent } from '@ValenceContracts/schemas/DownloadQueue';
+import type { ServiceEvent } from "@ValenceContracts/schemas/DownloadQueue";
 
 type Drafted<Event extends ServiceEvent> = Event extends ServiceEvent
-  ? Omit<Event, 'id' | 'at'>
+  ? Omit<Event, "id" | "at">
   : never;
 
 type ServiceEventDraft = Drafted<ServiceEvent>;

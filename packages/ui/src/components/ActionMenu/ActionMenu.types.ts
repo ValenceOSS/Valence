@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type ActionMenuItem = {
   id: string;
@@ -13,34 +13,45 @@ type ActionMenuItem = {
   onChoose: () => void;
 };
 
+type ActionMenuGroupLook = "rows" | "tiles";
+
 type ActionMenuGroup = {
   name?: string;
   items: ActionMenuItem[];
   control?: ReactNode;
+  look?: ActionMenuGroupLook;
 };
 
-type ActionMenuSize = 'sm' | 'md';
+type ActionMenuSize = "sm" | "md";
 
 type ActionMenuLook =
-  | 'plain'
-  | 'face'
-  | 'pill'
-  | 'raised'
-  | 'labelled'
-  | 'segment'
-  | 'overlay'
-  | 'play';
+  | "plain"
+  | "face"
+  | "pill"
+  | "raised"
+  | "labelled"
+  | "segment"
+  | "overlay"
+  | "play";
 
 type ActionMenuProps = {
   label: string;
   trigger?: ReactNode;
   groups: ActionMenuGroup[];
-  align?: 'start' | 'center' | 'end';
+  align?: "start" | "center" | "end";
   size?: ActionMenuSize;
   look?: ActionMenuLook;
   isDisabled?: boolean;
+  areGroupsCards?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
   className?: string;
 };
 
-export type { ActionMenuGroup, ActionMenuItem, ActionMenuLook, ActionMenuProps, ActionMenuSize };
+export type {
+  ActionMenuGroup,
+  ActionMenuGroupLook,
+  ActionMenuItem,
+  ActionMenuLook,
+  ActionMenuProps,
+  ActionMenuSize,
+};

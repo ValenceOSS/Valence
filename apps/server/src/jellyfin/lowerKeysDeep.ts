@@ -1,4 +1,4 @@
-import type { Json } from '@ValenceServer/jellyfin/JsonSchema';
+import type { Json } from "@ValenceServer/jellyfin/JsonSchema";
 
 /**
  * The same JSON with every name in it in lower case, at every depth, since Jellyfin reads a body's
@@ -12,7 +12,7 @@ const lowerKeysDeep = (value: Json): Json => {
     return value.map(lowerKeysDeep);
   }
 
-  if (value === null || typeof value !== 'object') {
+  if (value === null || typeof value !== "object") {
     return value;
   }
 

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { DRAWINGS } from '@ValenceClient/profiles/DRAWINGS';
+import { useEffect, useRef, useState } from "react";
+import { DRAWINGS } from "@ValenceClient/profiles/DRAWINGS";
 
 /**
  * Reads a face the server draws as a vector, for a client that draws it rather than hands it to an

@@ -1,9 +1,9 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
-import type { SourceTrouble } from '@ValenceServer/sources/SourceTrouble';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import type { SourceTrouble } from "@ValenceServer/sources/SourceTrouble";
 
 /**
  * Asks each metadata provider in turn and takes the first real answer, telling whoever is listening
@@ -18,7 +18,7 @@ import type { SourceTrouble } from '@ValenceServer/sources/SourceTrouble';
 const firstAnswerOf = async <Provider extends { name: string }, Found>(
   providers: readonly Provider[],
   ask: (provider: Provider) => Promise<Found | null> | undefined,
-  onProblem?: (provider: string, reason: Said) => void,
+  onProblem?: (provider: string, reason: Message) => void,
 ): Promise<Found | null> => {
   let trouble: SourceTrouble | null = null;
 
@@ -27,12 +27,12 @@ const firstAnswerOf = async <Provider extends { name: string }, Found>(
       try {
         return (await ask(provider)) ?? null;
       } catch (error) {
-        troubleWatch.report({ source: provider.name, reason: 'faulty' });
+        troubleWatch.report({ source: provider.name, reason: "faulty" });
         onProblem?.(
           provider.name,
           error instanceof Error
-            ? sayVerbatim(describeFailure(error))
-            : saying('server.library.metadataProvider.providerFailed'),
+            ? verbatimMessage(describeFailure(error))
+            : toMessage("server.library.metadataProvider.providerFailed"),
         );
 
         return null;

@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { BackHandler } from 'react-native';
+import { useEffect, useRef } from "react";
+import { BackHandler } from "react-native";
 
 /**
  * Has Android's back button close something while it is open, before anything opened earlier has
@@ -20,7 +20,7 @@ const useBackCloses = (isOpen: boolean, close: () => void): void => {
       return undefined;
     }
 
-    const answering = BackHandler.addEventListener('hardwareBackPress', () => {
+    const answering = BackHandler.addEventListener("hardwareBackPress", () => {
       latest.current();
 
       return true;

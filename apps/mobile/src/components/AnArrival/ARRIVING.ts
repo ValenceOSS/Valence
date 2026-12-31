@@ -1,5 +1,5 @@
-import { createContext } from 'react';
-import type { Animated } from 'react-native';
+import { createContext } from "react";
+import type { Animated } from "react-native";
 
 const ARRIVING = createContext<Animated.Value | null>(null);
 

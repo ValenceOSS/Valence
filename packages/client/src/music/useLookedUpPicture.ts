@@ -1,7 +1,7 @@
-import { useContext, useEffect, useRef } from 'react';
-import { QueryClient, QueryClientContext, useQuery } from '@tanstack/react-query';
-import { readLookedUpPicture } from '@ValenceClient/music/readLookedUpPicture';
-import type { LookedUpAsking, LookedUpPicture } from '@ValenceClient/music/readLookedUpPicture';
+import { useContext, useEffect, useRef } from "react";
+import { QueryClient, QueryClientContext, useQuery } from "@tanstack/react-query";
+import { readLookedUpPicture } from "@ValenceClient/music/readLookedUpPicture";
+import type { LookedUpAsking, LookedUpPicture } from "@ValenceClient/music/readLookedUpPicture";
 
 const LOOKED_UP = /^(?:https?:\/\/[^/]+)?\/api\/music\/catalogue\//u;
 
@@ -41,11 +41,11 @@ const useLookedUpPicture = (
 ): { src: string | null; isLooking: boolean } => {
   const cache = useContext(QueryClientContext) ?? ON_ITS_OWN;
   const isLookedUp = src !== null && LOOKED_UP.test(src);
-  const key = ['lookedUpPicture', isLookedUp ? src : null] as const;
+  const key = ["lookedUpPicture", isLookedUp ? src : null] as const;
   const held = useQuery(
     {
-      queryKey: ['heldPicture', isLookedUp ? src : null],
-      queryFn: async () => (isHeld === undefined ? false : isHeld(src ?? '').catch(() => false)),
+      queryKey: ["heldPicture", isLookedUp ? src : null],
+      queryFn: async () => (isHeld === undefined ? false : isHeld(src ?? "").catch(() => false)),
       enabled: isLookedUp && isHeld !== undefined,
       staleTime: Infinity,
       gcTime: 30 * 60_000,
@@ -59,19 +59,19 @@ const useLookedUpPicture = (
       queryKey: key,
       queryFn: async (): Promise<LookedUpPicture> => {
         const askedBefore = cache.getQueryState(key)?.dataUpdateCount ?? 0;
-        const said = await readLookedUpPicture(src ?? '', asking);
+        const said = await readLookedUpPicture(src ?? "", asking);
 
-        return said === 'looking' && askedBefore + 1 >= MOST_ASKS ? 'missing' : said;
+        return said === "looking" && askedBefore + 1 >= MOST_ASKS ? "missing" : said;
       },
       enabled: isLookedUp && !isCheckingHeld && !isHeldHere,
       staleTime: (query) =>
-        query.state.data === 'missing' ? MISSING_ASKED_AGAIN_AFTER_MS : Infinity,
+        query.state.data === "missing" ? MISSING_ASKED_AGAIN_AFTER_MS : Infinity,
       gcTime: 30 * 60_000,
-      refetchInterval: (query) => (query.state.data === 'looking' ? ASK_AGAIN_MS : false),
+      refetchInterval: (query) => (query.state.data === "looking" ? ASK_AGAIN_MS : false),
     },
     cache,
   );
-  const isGivenUp = isLookedUp && asked.data === 'missing';
+  const isGivenUp = isLookedUp && asked.data === "missing";
   const toldGivenUp = useRef(onGivenUp);
 
   useEffect(() => {
@@ -89,8 +89,8 @@ const useLookedUpPicture = (
   }
 
   return {
-    src: asked.data === 'ready' ? src : null,
-    isLooking: asked.data === undefined || asked.data === 'looking',
+    src: asked.data === "ready" ? src : null,
+    isLooking: asked.data === undefined || asked.data === "looking",
   };
 };
 

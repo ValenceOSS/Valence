@@ -1,46 +1,46 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Image as ImageIcon, TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { FilePicker } from '@ValenceUI/FilePicker';
-import { Icon } from '@ValenceUI/Icon';
-import { MultiSelectField } from '@ValenceUI/MultiSelectField';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { TextField } from '@ValenceUI/TextField';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Image as ImageIcon, TriangleAlert as TriangleAlertIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceUI/Button";
+import { Callout } from "@ValenceUI/Callout";
+import { FilePicker } from "@ValenceUI/FilePicker";
+import { Icon } from "@ValenceUI/Icon";
+import { MultiSelectField } from "@ValenceUI/MultiSelectField";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { SettingList } from "@ValenceUI/SettingList";
+import { SettingRow } from "@ValenceUI/SettingRow";
+import { Switch } from "@ValenceUI/Switch";
+import { TextField } from "@ValenceUI/TextField";
 import {
   removeSplashscreen,
   saveAllowedApps,
   saveShowsProfilesBeforeSignIn,
   saveSplashscreen,
   saveWayInMessage,
-} from '@ValenceClient/admin/fetchAdmin';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { EVERY_APP_ALLOWED } from '@ValenceContracts/schemas/AllowedApps';
-import { VALENCE_ACCENT } from '@ValenceContracts/schemas/Brand';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { useSavedSetting } from '@ValenceScreens/admin/useSavedSetting';
-import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoice';
-import { readOrigin } from '@ValenceCore/network/readOrigin';
-import { TrustedOriginsDialog } from './components/TrustedOriginsDialog/TrustedOriginsDialog';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { say } from '@ValenceI18n/say';
-import type { AllowedApps } from '@ValenceContracts/schemas/AllowedApps';
-import type { SignInCardProps } from './SignInCard.types';
+} from "@ValenceClient/admin/fetchAdmin";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { EVERY_APP_ALLOWED } from "@ValenceContracts/schemas/AllowedApps";
+import { VALENCE_ACCENT } from "@ValenceContracts/schemas/Brand";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { useSavedSetting } from "@ValenceScreens/admin/useSavedSetting";
+import { ColourChoice } from "@ValenceScreens/components/ColourChoice/ColourChoice";
+import { readOrigin } from "@ValenceCore/network/readOrigin";
+import { TrustedOriginsDialog } from "./components/TrustedOriginsDialog/TrustedOriginsDialog";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { t } from "@ValenceI18n/t";
+import type { AllowedApps } from "@ValenceContracts/schemas/AllowedApps";
+import type { SignInCardProps } from "./SignInCard.types";
 
-const SPLASHSCREEN_TYPES = 'image/jpeg,image/png,image/webp,image/avif,image/gif';
+const SPLASHSCREEN_TYPES = "image/jpeg,image/png,image/webp,image/avif,image/gif";
 
 const TYPING_SETTLES_MS = 700;
 
 const APPS = [
-  { id: 'web', label: say('screens.adminArea.settingsPanel.theWeb'), isLocked: true },
-  { id: 'desktop', label: say('screens.adminArea.signInCard.desktop') },
-  { id: 'phone', label: say('phone.platform.describeThisPhone.aPhone') },
-  { id: 'tv', label: say('screens.adminArea.signInCard.tv') },
+  { id: "web", label: t("screens.adminArea.settingsPanel.theWeb"), isLocked: true },
+  { id: "desktop", label: t("screens.adminArea.signInCard.desktop") },
+  { id: "phone", label: t("phone.platform.describeThisPhone.aPhone") },
+  { id: "tv", label: t("screens.adminArea.signInCard.tv") },
 ];
 
 /**
@@ -50,10 +50,10 @@ const APPS = [
  * @returns The ids chosen.
  */
 const chosenOf = (allowed: AllowedApps): string[] => [
-  'web',
-  ...(allowed.desktop ? ['desktop'] : []),
-  ...(allowed.phone ? ['phone'] : []),
-  ...(allowed.tv ? ['tv'] : []),
+  "web",
+  ...(allowed.desktop ? ["desktop"] : []),
+  ...(allowed.phone ? ["phone"] : []),
+  ...(allowed.tv ? ["tv"] : []),
 ];
 
 /**
@@ -90,22 +90,22 @@ const SignInCard = ({ overview }: SignInCardProps) => {
     settings?.showsProfilesBeforeSignIn ?? true,
     saveShowsProfilesBeforeSignIn,
     {
-      done: say('screens.adminArea.settingsPanel.signInScreenSaved'),
-      failed: say('screens.adminArea.settingsPanel.theSignInScreenCouldNot'),
+      done: t("screens.adminArea.settingsPanel.signInScreenSaved"),
+      failed: t("screens.adminArea.settingsPanel.theSignInScreenCouldNot"),
       onSaved: reread,
     },
   );
 
   const [message, changeMessage] = useSavedSetting(
     {
-      text: settings?.wayInMessage?.text ?? '',
+      text: settings?.wayInMessage?.text ?? "",
       colour: settings?.wayInMessage?.colour ?? null,
     },
     (next) =>
-      saveWayInMessage(next.text.trim() === '' ? null : { ...next, text: next.text.trim() }),
+      saveWayInMessage(next.text.trim() === "" ? null : { ...next, text: next.text.trim() }),
     {
-      done: say('screens.adminArea.wayInMessageRow.messageSaved'),
-      failed: say('screens.adminArea.wayInMessageRow.messageCouldNotBeSaved'),
+      done: t("screens.adminArea.wayInMessageRow.messageSaved"),
+      failed: t("screens.adminArea.wayInMessageRow.messageCouldNotBeSaved"),
       delayMs: TYPING_SETTLES_MS,
       onSaved: reread,
     },
@@ -115,8 +115,8 @@ const SignInCard = ({ overview }: SignInCardProps) => {
     settings?.allowedApps ?? EVERY_APP_ALLOWED,
     saveAllowedApps,
     {
-      done: say('screens.adminArea.settingsPanel.appsSaved'),
-      failed: say('screens.adminArea.settingsPanel.theAppsCouldNotBeSaved'),
+      done: t("screens.adminArea.settingsPanel.appsSaved"),
+      failed: t("screens.adminArea.settingsPanel.theAppsCouldNotBeSaved"),
       onSaved: reread,
     },
   );
@@ -128,14 +128,14 @@ const SignInCard = ({ overview }: SignInCardProps) => {
     void saveSplashscreen(file).then((answer) => {
       setIsChanging(false);
 
-      if ('problem' in answer) {
+      if ("problem" in answer) {
         setProblem(answer.problem);
-        tellOutcome('', answer.problem);
+        tellOutcome("", answer.problem);
 
         return;
       }
 
-      tellOutcome(say('screens.adminArea.settingsPanel.splashscreenSaved'), null);
+      tellOutcome(t("screens.adminArea.settingsPanel.splashscreenSaved"), null);
       setSplashscreen({ was: settings?.splashscreen ?? null, now: answer.splashscreen });
       reread();
     });
@@ -148,8 +148,8 @@ const SignInCard = ({ overview }: SignInCardProps) => {
     void removeSplashscreen().then((removed) => {
       setIsChanging(false);
       tellOutcome(
-        say('screens.adminArea.settingsPanel.splashscreenRemoved'),
-        removed ? null : say('screens.adminArea.settingsPanel.theSplashscreenCouldNotBeRemoved'),
+        t("screens.adminArea.settingsPanel.splashscreenRemoved"),
+        removed ? null : t("screens.adminArea.settingsPanel.theSplashscreenCouldNotBeRemoved"),
       );
 
       if (removed) {
@@ -159,28 +159,28 @@ const SignInCard = ({ overview }: SignInCardProps) => {
         return;
       }
 
-      setProblem(say('screens.adminArea.settingsPanel.thePictureCouldNotBeRemoved'));
+      setProblem(t("screens.adminArea.settingsPanel.thePictureCouldNotBeRemoved"));
     });
   };
 
   return (
-    <PanelCard title={say('screens.adminArea.signInCard.signInScreen')} isFlush>
+    <PanelCard title={t("screens.adminArea.signInCard.signInScreen")} isFlush>
       <SettingList isInset>
         <SettingRow
-          title={say('screens.adminArea.signInCard.showProfiles')}
+          title={t("screens.adminArea.signInCard.showProfiles")}
           info={
             <PanelCardInfo
-              label={say('screens.adminArea.statStrip.aboutLabel', {
-                label: say('screens.adminArea.signInCard.showProfiles'),
+              label={t("screens.adminArea.statStrip.aboutLabel", {
+                label: t("screens.adminArea.signInCard.showProfiles"),
               })}
-              detail={say('screens.adminArea.signInCard.showProfilesAbout')}
+              detail={t("screens.adminArea.signInCard.showProfilesAbout")}
               align="start"
             />
           }
-          description={say('screens.adminArea.signInCard.showProfilesDetail')}
+          description={t("screens.adminArea.signInCard.showProfilesDetail")}
         >
           <Switch
-            label={say('screens.adminArea.signInCard.showProfiles')}
+            label={t("screens.adminArea.signInCard.showProfiles")}
             isLabelHidden
             isOn={showsFaces}
             onToggle={() => {
@@ -190,10 +190,10 @@ const SignInCard = ({ overview }: SignInCardProps) => {
         </SettingRow>
 
         <SettingRow
-          title={say('common.background')}
+          title={t("common.background")}
           description={
             problem === null ? (
-              say('screens.adminArea.signInCard.backgroundDetail')
+              t("screens.adminArea.signInCard.backgroundDetail")
             ) : (
               <span role="alert" className="text-danger">
                 {problem}
@@ -206,11 +206,11 @@ const SignInCard = ({ overview }: SignInCardProps) => {
           )}
           {picture === null ? null : (
             <Button variant="ghost" size="sm" disabled={isChanging} onClick={removePicture}>
-              {say('common.forget')}
+              {t("common.forget")}
             </Button>
           )}
           <FilePicker
-            label={say('common.choose')}
+            label={t("common.choose")}
             accept={SPLASHSCREEN_TYPES}
             variant="secondary"
             size="sm"
@@ -218,16 +218,16 @@ const SignInCard = ({ overview }: SignInCardProps) => {
             onPick={choosePicture}
           >
             <Icon of={ImageIcon} size={15} />
-            {picture === null ? say('common.choose') : say('common.replace')}
+            {picture === null ? t("common.choose") : t("common.replace")}
           </FilePicker>
         </SettingRow>
 
         <SettingRow
-          title={say('screens.adminArea.sessionCard.message')}
-          description={say('screens.adminArea.signInCard.messageDetail')}
+          title={t("screens.adminArea.sessionCard.message")}
+          description={t("screens.adminArea.signInCard.messageDetail")}
         >
           <ColourChoice
-            label={say('screens.adminArea.signInCard.messageColour')}
+            label={t("screens.adminArea.signInCard.messageColour")}
             value={message.colour ?? VALENCE_ACCENT}
             isCompact
             onChange={(colour) => {
@@ -235,11 +235,11 @@ const SignInCard = ({ overview }: SignInCardProps) => {
             }}
           />
           <TextField
-            label={say('screens.adminArea.sessionCard.message')}
+            label={t("screens.adminArea.sessionCard.message")}
             isLabelHidden
             size="sm"
             value={message.text}
-            placeholder={say('screens.adminArea.signInCard.welcomeHome')}
+            placeholder={t("screens.adminArea.signInCard.welcomeHome")}
             onValueChange={(text) => {
               changeMessage({ ...message, text });
             }}
@@ -248,51 +248,51 @@ const SignInCard = ({ overview }: SignInCardProps) => {
         </SettingRow>
 
         <SettingRow
-          title={say('screens.adminArea.signInCard.apps')}
+          title={t("screens.adminArea.signInCard.apps")}
           info={
             <PanelCardInfo
-              label={say('screens.adminArea.statStrip.aboutLabel', {
-                label: say('screens.adminArea.signInCard.apps'),
+              label={t("screens.adminArea.statStrip.aboutLabel", {
+                label: t("screens.adminArea.signInCard.apps"),
               })}
-              detail={say('screens.adminArea.signInCard.appsAbout')}
+              detail={t("screens.adminArea.signInCard.appsAbout")}
               align="start"
             />
           }
-          description={say('screens.adminArea.signInCard.appsDetail')}
+          description={t("screens.adminArea.signInCard.appsDetail")}
         >
           <MultiSelectField
-            label={say('screens.adminArea.signInCard.apps')}
+            label={t("screens.adminArea.signInCard.apps")}
             isLabelHidden
-            placeholder={say('screens.adminArea.settingsPanel.theWeb')}
+            placeholder={t("screens.adminArea.settingsPanel.theWeb")}
             className="w-56"
             options={APPS}
             value={chosenOf(apps)}
             onChange={(chosen) => {
               changeApps({
-                desktop: chosen.includes('desktop'),
-                phone: chosen.includes('phone'),
-                tv: chosen.includes('tv'),
+                desktop: chosen.includes("desktop"),
+                phone: chosen.includes("phone"),
+                tv: chosen.includes("tv"),
               });
             }}
           />
         </SettingRow>
 
         <SettingRow
-          title={say('screens.adminArea.signInCard.addresses')}
+          title={t("screens.adminArea.signInCard.addresses")}
           info={
             <PanelCardInfo
-              label={say('screens.adminArea.statStrip.aboutLabel', {
-                label: say('screens.adminArea.signInCard.addresses'),
+              label={t("screens.adminArea.statStrip.aboutLabel", {
+                label: t("screens.adminArea.signInCard.addresses"),
               })}
-              detail={say('screens.adminArea.signInCard.addressesAbout')}
+              detail={t("screens.adminArea.signInCard.addressesAbout")}
               align="start"
             />
           }
           description={
             everyAddress.length === 0
-              ? say('screens.adminArea.signInCard.addressesNone')
-              : say('screens.adminArea.signInCard.addressesDetail', {
-                  addresses: everyAddress.join(', '),
+              ? t("screens.adminArea.signInCard.addressesNone")
+              : t("screens.adminArea.signInCard.addressesDetail", {
+                  addresses: everyAddress.join(", "),
                 })
           }
         >
@@ -304,7 +304,7 @@ const SignInCard = ({ overview }: SignInCardProps) => {
               setIsEditingAddresses(true);
             }}
           >
-            {say('common.change')}
+            {t("common.change")}
           </Button>
         </SettingRow>
 
@@ -313,10 +313,10 @@ const SignInCard = ({ overview }: SignInCardProps) => {
             <Callout
               tone="warning"
               icon={TriangleAlertIcon}
-              title={say('screens.adminArea.signInCard.signInIsNotOverHttps')}
+              title={t("screens.adminArea.signInCard.signInIsNotOverHttps")}
             >
-              {say('screens.adminArea.signInCard.signInIsNotOverHttpsDetail', {
-                addresses: everyAddress.join(', '),
+              {t("screens.adminArea.signInCard.signInIsNotOverHttpsDetail", {
+                addresses: everyAddress.join(", "),
               })}
             </Callout>
           </div>
@@ -337,6 +337,6 @@ const SignInCard = ({ overview }: SignInCardProps) => {
   );
 };
 
-SignInCard.displayName = 'SignInCard';
+SignInCard.displayName = "SignInCard";
 
 export { SignInCard };

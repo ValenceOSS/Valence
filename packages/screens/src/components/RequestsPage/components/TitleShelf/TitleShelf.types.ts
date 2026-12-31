@@ -1,4 +1,4 @@
-import type { CatalogueBrowse, CatalogueShelf } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { CatalogueBrowse, CatalogueShelf } from "@ValenceContracts/schemas/CatalogueTitle";
 
 type TitleShelfProps = {
   shelf: CatalogueShelf;

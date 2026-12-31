@@ -1,12 +1,12 @@
-import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { BookRow } from '@ValenceScreens/components/BookRow/BookRow';
-import { ReadingHero } from '@ValenceScreens/components/ContinueReading/components/ReadingHero/ReadingHero';
-import { describeReadingPlace } from '@ValenceClient/books/describeReadingPlace';
-import { readingFractionOf } from '@ValenceClient/books/readingFractionOf';
-import type { ContinueReadingProps } from './ContinueReading.types';
-import { say } from '@ValenceI18n/say';
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
+import { ReadingHero } from "@ValenceScreens/components/ContinueReading/components/ReadingHero/ReadingHero";
+import { describeReadingPlace } from "@ValenceClient/books/describeReadingPlace";
+import { readingFractionOf } from "@ValenceClient/books/readingFractionOf";
+import type { ContinueReadingProps } from "./ContinueReading.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The books somebody is partway through, most recently opened first: the last one large, with a
@@ -51,7 +51,7 @@ const ContinueReading = ({ onOpen }: ContinueReadingProps) => {
 
       {others.length === 0 ? null : (
         <BookRow
-          title={say('screens.readingHero.alsoReading')}
+          title={t("screens.readingHero.alsoReading")}
           books={others.map((reading) => reading.book)}
           progress={progress}
           onOpen={onOpen}
@@ -61,6 +61,6 @@ const ContinueReading = ({ onOpen }: ContinueReadingProps) => {
   );
 };
 
-ContinueReading.displayName = 'ContinueReading';
+ContinueReading.displayName = "ContinueReading";
 
 export { ContinueReading };

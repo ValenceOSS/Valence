@@ -1,8 +1,8 @@
-import type * as TheTvsPreviewAudio from '@ValenceTv/music/theTvsPreviewAudio';
+import type * as TheTvsPreviewAudio from "@ValenceTv/music/theTvsPreviewAudio";
 
 const mockMade: object[] = [];
 
-jest.mock('expo-audio', () => ({
+jest.mock("expo-audio", () => ({
   createAudioPlayer: () => {
     const made = {
       playing: false,
@@ -21,11 +21,11 @@ const fresh = (): typeof TheTvsPreviewAudio => {
   jest.resetModules();
   mockMade.length = 0;
 
-  return jest.requireActual<typeof TheTvsPreviewAudio>('@ValenceTv/music/theTvsPreviewAudio');
+  return jest.requireActual<typeof TheTvsPreviewAudio>("@ValenceTv/music/theTvsPreviewAudio");
 };
 
-describe('theTvsPreviewAudio', () => {
-  it('is a player of its own, made once', () => {
+describe("theTvsPreviewAudio", () => {
+  it("is a player of its own, made once", () => {
     const { theTvsPreviewAudio } = fresh();
 
     expect(theTvsPreviewAudio()).toBe(theTvsPreviewAudio());

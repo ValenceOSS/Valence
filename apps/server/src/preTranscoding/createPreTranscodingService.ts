@@ -1,4 +1,4 @@
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 import {
   and,
   asc,
@@ -12,35 +12,35 @@ import {
   notExists,
   notInArray,
   sql,
-} from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
-import { isWithinHours } from '@ValenceCore/functions/isWithinHours';
-import { needsPreTranscode } from '@ValenceCore/functions/needsPreTranscode';
+} from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
+import { isWithinHours } from "@ValenceCore/functions/isWithinHours";
+import { needsPreTranscode } from "@ValenceCore/functions/needsPreTranscode";
 import {
   library,
   mediaItem,
   mediaRendition,
   preTranscodeRefusal,
   reencodeRequest,
-} from '#dialect/Schema';
+} from "#dialect/Schema";
 import {
   REENCODES_STILL_TO_BE_WRITTEN,
   REENCODES_UNDER_WAY,
-} from '@ValenceContracts/schemas/Reencode';
-import { PRE_TRANSCODE_QUALITIES } from '@ValenceContracts/schemas/PreTranscoding';
-import { localHourOf } from './localHourOf';
-import { preTranscodeTargetOf } from './preTranscodeTargetOf';
-import type { SQL } from 'drizzle-orm';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+} from "@ValenceContracts/schemas/Reencode";
+import { PRE_TRANSCODE_QUALITIES } from "@ValenceContracts/schemas/PreTranscoding";
+import { localHourOf } from "./localHourOf";
+import { preTranscodeTargetOf } from "./preTranscodeTargetOf";
+import type { SQL } from "drizzle-orm";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type {
   PreTranscodeTarget,
   PreTranscodeTargetProgress,
   PreTranscodingSettings,
   PreTranscodingStatus,
-} from '@ValenceContracts/schemas/PreTranscoding';
-import type { ReencodeRefusal } from '@ValenceContracts/schemas/Reencode';
-import type { ReencodeService } from '@ValenceServer/reencode/ReencodeService';
-import type { PreTranscodeTick, PreTranscodingService } from './PreTranscodingService';
+} from "@ValenceContracts/schemas/PreTranscoding";
+import type { ReencodeRefusal } from "@ValenceContracts/schemas/Reencode";
+import type { ReencodeService } from "@ValenceServer/reencode/ReencodeService";
+import type { PreTranscodeTick, PreTranscodingService } from "./PreTranscodingService";
 
 const PAGE = 200;
 
@@ -48,15 +48,15 @@ const MOST_TRIES_A_TICK = 20;
 
 const FAILURES_BEFORE_GIVING_UP = 2;
 
-const VIDEO_LIBRARY_KINDS = ['movies', 'shows', 'anime'];
+const VIDEO_LIBRARY_KINDS = ["movies", "shows", "anime"];
 
-const REFUSALS_THAT_PASS: readonly string[] = ['BeingWatched', 'AlreadyUnderWay'];
+const REFUSALS_THAT_PASS: readonly string[] = ["BeingWatched", "AlreadyUnderWay"];
 
-const REPLACEMENTS_MADE = ['awaitingReview', 'finished'] as const;
+const REPLACEMENTS_MADE = ["awaitingReview", "finished"] as const;
 
 type Rung = {
   target: PreTranscodeTarget;
-  mode: 'keep' | 'replace';
+  mode: "keep" | "replace";
 };
 
 /**
@@ -69,7 +69,7 @@ type Rung = {
  */
 const rungsOf = (chosen: PreTranscodingSettings): Rung[] => {
   if (chosen.keepsOriginal) {
-    return chosen.targets.map((target) => ({ target, mode: 'keep' }));
+    return chosen.targets.map((target) => ({ target, mode: "keep" }));
   }
 
   const tallest = chosen.targets.reduce<PreTranscodeTarget | null>(
@@ -85,8 +85,8 @@ const rungsOf = (chosen: PreTranscodingSettings): Rung[] => {
   return [
     ...chosen.targets
       .filter((target) => target !== tallest)
-      .map((target): Rung => ({ target, mode: 'keep' })),
-    ...(tallest === null ? [] : [{ target: tallest, mode: 'replace' as const }]),
+      .map((target): Rung => ({ target, mode: "keep" })),
+    ...(tallest === null ? [] : [{ target: tallest, mode: "replace" as const }]),
   ];
 };
 
@@ -135,29 +135,29 @@ const createPreTranscodingService = ({
 
   const asTarget = ({ target, mode }: Rung): SQL | undefined =>
     and(
-      eq(reencodeRequest.origin, 'preTranscode'),
+      eq(reencodeRequest.origin, "preTranscode"),
       eq(reencodeRequest.mode, mode),
       eq(reencodeRequest.quality, target.quality),
       eq(reencodeRequest.videoCodec, target.videoCodec),
-      mode === 'keep' ? eq(reencodeRequest.container, target.container) : undefined,
+      mode === "keep" ? eq(reencodeRequest.container, target.container) : undefined,
     );
 
   const keptAs = ({ target, mode }: Rung): SQL | undefined =>
     and(
       eq(reencodeRequest.mode, mode),
-      mode === 'keep'
-        ? eq(reencodeRequest.state, 'finished')
+      mode === "keep"
+        ? eq(reencodeRequest.state, "finished")
         : inArray(reencodeRequest.state, [...REPLACEMENTS_MADE]),
       eq(reencodeRequest.quality, target.quality),
       eq(reencodeRequest.videoCodec, target.videoCodec),
-      mode === 'keep' ? eq(reencodeRequest.container, target.container) : undefined,
+      mode === "keep" ? eq(reencodeRequest.container, target.container) : undefined,
     );
 
   const failedTwice = (rung: Rung) =>
     db
       .select({ mediaItemId: reencodeRequest.mediaItemId })
       .from(reencodeRequest)
-      .where(and(asTarget(rung), eq(reencodeRequest.state, 'failed')))
+      .where(and(asTarget(rung), eq(reencodeRequest.state, "failed")))
       .groupBy(reencodeRequest.mediaItemId)
       .having(gte(count(), FAILURES_BEFORE_GIVING_UP));
 
@@ -176,7 +176,7 @@ const createPreTranscodingService = ({
     );
 
   const alreadyMade = (rung: Rung): SQL =>
-    rung.mode === 'keep'
+    rung.mode === "keep"
       ? notExists(
           db
             .select({ one: sql`1` })
@@ -192,7 +192,7 @@ const createPreTranscodingService = ({
               and(
                 eq(reencodeRequest.mediaItemId, mediaItem.id),
                 asTarget(rung),
-                eq(reencodeRequest.state, 'rejected'),
+                eq(reencodeRequest.state, "rejected"),
               ),
             ),
         );
@@ -291,18 +291,18 @@ const createPreTranscodingService = ({
     rung: Rung,
     passed: ReadonlySet<string>,
   ): Promise<string | null> => {
-    const cursor = cursors.get(preTranscodeTargetOf(rung.target, rung.mode).key) ?? '';
+    const cursor = cursors.get(preTranscodeTargetOf(rung.target, rung.mode).key) ?? "";
 
     return (
       (await nextAfter(chosen, rung, cursor, passed)) ??
-      (cursor === '' ? null : await nextAfter(chosen, rung, '', passed))
+      (cursor === "" ? null : await nextAfter(chosen, rung, "", passed))
     );
   };
 
   const countStillNeeded = async (chosen: PreTranscodingSettings, rung: Rung): Promise<number> => {
     let needed = 0;
 
-    for (let from = ''; ;) {
+    for (let from = ""; ;) {
       const rows = await pageFrom(chosen, rung, from);
 
       needed += rows.filter((row) => wouldImprove(rung, row)).length;
@@ -323,7 +323,7 @@ const createPreTranscodingService = ({
       .from(reencodeRequest)
       .where(
         and(
-          eq(reencodeRequest.origin, 'preTranscode'),
+          eq(reencodeRequest.origin, "preTranscode"),
           inArray(reencodeRequest.state, [...REENCODES_STILL_TO_BE_WRITTEN]),
           onlyScheduled ? isNull(reencodeRequest.askedBy) : undefined,
         ),
@@ -368,14 +368,14 @@ const createPreTranscodingService = ({
       if (mediaId === null) {
         cursors.delete(request.key);
 
-        return { kind: 'nothingLeft' };
+        return { kind: "nothingLeft" };
       }
 
       const { started, refused } = await reencodes.start(
         [mediaId],
         request.settings,
         askedBy,
-        'preTranscode',
+        "preTranscode",
       );
 
       cursors.set(request.key, mediaId);
@@ -383,7 +383,7 @@ const createPreTranscodingService = ({
       if (started.length > 0) {
         onQueued();
 
-        return { kind: 'queued', mediaId };
+        return { kind: "queued", mediaId };
       }
 
       passed.add(mediaId);
@@ -395,7 +395,7 @@ const createPreTranscodingService = ({
       }
     }
 
-    return { kind: 'nothingLeft' };
+    return { kind: "nothingLeft" };
   };
 
   const queueNext = async (
@@ -405,12 +405,12 @@ const createPreTranscodingService = ({
     for (const rung of rungsOf(chosen)) {
       const ticked = await queueNextAt(chosen, rung, askedBy);
 
-      if (ticked.kind !== 'nothingLeft') {
+      if (ticked.kind !== "nothingLeft") {
         return ticked;
       }
     }
 
-    return { kind: 'nothingLeft' };
+    return { kind: "nothingLeft" };
   };
 
   const progressAt = async (
@@ -420,7 +420,7 @@ const createPreTranscodingService = ({
     const { key } = preTranscodeTargetOf(rung.target, rung.mode);
 
     const [made] =
-      rung.mode === 'keep'
+      rung.mode === "keep"
         ? await db
             .select({ counted: countDistinct(reencodeRequest.mediaItemId) })
             .from(reencodeRequest)
@@ -429,7 +429,7 @@ const createPreTranscodingService = ({
         : await db
             .select({ counted: countDistinct(reencodeRequest.mediaItemId) })
             .from(reencodeRequest)
-            .where(and(eq(reencodeRequest.origin, 'preTranscode'), keptAs(rung)));
+            .where(and(eq(reencodeRequest.origin, "preTranscode"), keptAs(rung)));
 
     const [refusedCount] = await db
       .select({ counted: count() })
@@ -437,7 +437,7 @@ const createPreTranscodingService = ({
       .where(eq(preTranscodeRefusal.target, key));
 
     const [kept] =
-      rung.mode === 'keep'
+      rung.mode === "keep"
         ? await db
             .select({
               bytes: sql<number>`coalesce(sum(${mediaRendition.sizeBytes}), 0)`.mapWith(Number),
@@ -459,13 +459,13 @@ const createPreTranscodingService = ({
               ),
             })
             .from(reencodeRequest)
-            .where(and(eq(reencodeRequest.origin, 'preTranscode'), keptAs(rung)));
+            .where(and(eq(reencodeRequest.origin, "preTranscode"), keptAs(rung)));
 
     const failed = await failedTwice(rung);
 
     return {
       target: rung.target,
-      replacesOriginal: rung.mode === 'replace',
+      replacesOriginal: rung.mode === "replace",
       copiesMade: made?.counted ?? 0,
       bytesKept: kept?.bytes ?? 0,
       stillNeeded: await countStillNeeded(chosen, rung),
@@ -476,10 +476,10 @@ const createPreTranscodingService = ({
   const keysOf = (chosen: PreTranscodingSettings): string =>
     rungsOf(chosen)
       .map((rung) => preTranscodeTargetOf(rung.target, rung.mode).key)
-      .join('|');
+      .join("|");
 
   const isInTheWindow = async (chosen: PreTranscodingSettings): Promise<boolean> =>
-    chosen.schedule === 'untilDone' ||
+    chosen.schedule === "untilDone" ||
     isWithinHours(
       localHourOf(now(), await timezone()),
       chosen.windowStartHour,
@@ -500,7 +500,7 @@ const createPreTranscodingService = ({
     const current =
       (await reencodes.list()).find(
         (one) =>
-          one.origin === 'preTranscode' &&
+          one.origin === "preTranscode" &&
           REENCODES_STILL_TO_BE_WRITTEN.some((state) => state === one.state),
       ) ?? null;
 
@@ -550,28 +550,28 @@ const createPreTranscodingService = ({
         return true;
       }
 
-      return (await queueNext(chosen, askedBy)).kind === 'queued';
+      return (await queueNext(chosen, askedBy)).kind === "queued";
     },
 
     tick: async () => {
       const chosen = await settings.read();
 
       if (!chosen.isEnabled) {
-        return { kind: 'off' };
+        return { kind: "off" };
       }
 
       if (chosen.isPaused) {
-        return { kind: 'paused' };
+        return { kind: "paused" };
       }
 
       if (!(await isInTheWindow(chosen))) {
-        return { kind: 'outsideTheWindow', cancelled: await cancelOwn(true) };
+        return { kind: "outsideTheWindow", cancelled: await cancelOwn(true) };
       }
 
       if ((await ownUnderWay(false)).length > 0) {
         onQueued();
 
-        return { kind: 'underWay' };
+        return { kind: "underWay" };
       }
 
       return queueNext(chosen, null);

@@ -1,16 +1,16 @@
-import { stat } from 'node:fs/promises';
-import { desc, inArray, like, or } from 'drizzle-orm';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import { heldOnThisServer } from '@ValenceServer/visibility/heldOnThisServer';
-import { isMediaFile } from '@ValenceServer/library/isMediaFile';
-import { isAudioFile } from '@ValenceServer/music/isAudioFile';
-import { bookFormatOf } from '@ValenceServer/books/openBookFile';
-import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
-import type { BookFormat } from '@ValenceContracts/schemas/Book';
-import { bookChapter, jobRunIssue, library, mediaItem } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
+import { stat } from "node:fs/promises";
+import { desc, inArray, like, or } from "drizzle-orm";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
+import { isMediaFile } from "@ValenceServer/library/isMediaFile";
+import { isAudioFile } from "@ValenceServer/music/isAudioFile";
+import { bookFormatOf } from "@ValenceServer/books/openBookFile";
+import { isAudiobookFormat } from "@ValenceContracts/schemas/Book";
+import type { BookFormat } from "@ValenceContracts/schemas/Book";
+import { bookChapter, jobRunIssue, library, mediaItem } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { UnreadableFile } from "@ValenceContracts/schemas/LibraryHealth";
 
 type Found = { isFolder: boolean; sizeBytes: number | null } | null;
 
@@ -27,7 +27,7 @@ const lookAt = (path: string): Promise<Found> =>
         ? { isFolder: true, sizeBytes: null }
         : { isFolder: false, sizeBytes: details.size },
     (error: NodeJS.ErrnoException) =>
-      error.code === 'ENOENT' ? null : { isFolder: true, sizeBytes: null },
+      error.code === "ENOENT" ? null : { isFolder: true, sizeBytes: null },
   );
 
 /**
@@ -39,7 +39,7 @@ const lookAt = (path: string): Promise<Found> =>
  * @returns Whether that library would have read it.
  */
 const isReadAsBook = (kind: string, format: BookFormat | null): boolean =>
-  format !== null && (kind === 'books' || isAudiobookFormat(format));
+  format !== null && (kind === "books" || isAudiobookFormat(format));
 
 /**
  * Whether a file is one a library of some kind would read: a video for films and series, a track for
@@ -50,9 +50,9 @@ const isReadAsBook = (kind: string, format: BookFormat | null): boolean =>
  * @returns Whether that library would have read it.
  */
 const isReadBy = (kind: string, path: string): boolean =>
-  kind === 'music'
+  kind === "music"
     ? isAudioFile(path)
-    : kind === 'books' || kind === 'audiobooks'
+    : kind === "books" || kind === "audiobooks"
       ? isReadAsBook(kind, bookFormatOf(path))
       : isMediaFile(path);
 
@@ -62,7 +62,7 @@ const isReadBy = (kind: string, path: string): boolean =>
  * @param path - The path.
  * @returns It without trailing slashes.
  */
-const trimmed = (path: string): string => path.replace(/\/+$/, '');
+const trimmed = (path: string): string => path.replace(/\/+$/, "");
 
 /**
  * Finds what a scan could not read in this server's libraries: the files that never became a title,
@@ -120,7 +120,7 @@ const readUnreadableFiles = async (
     const home = libraries
       .filter((one) => issue.path.startsWith(`${trimmed(one.path)}/`))
       .toSorted((a, b) => b.path.length - a.path.length)[0];
-    const reason = SaidSchema.safeParse(issue.reason);
+    const reason = MessageSchema.safeParse(issue.reason);
     const what = found[index];
     const isWanted =
       what !== null &&

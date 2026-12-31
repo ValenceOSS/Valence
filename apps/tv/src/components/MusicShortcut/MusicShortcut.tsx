@@ -1,10 +1,10 @@
-import { memo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { MusicCover } from '@ValenceTv/components/MusicCover/MusicCover';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { MusicShortcutProps } from './MusicShortcut.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { memo } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { MusicCover } from "@ValenceTv/components/MusicCover/MusicCover";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { MusicShortcutProps } from "./MusicShortcut.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const HEIGHT = 96;
 
@@ -49,21 +49,21 @@ const MusicShortcutPanel = ({ item, width, onPress, onFocus, ref }: MusicShortcu
 
 const MusicShortcut = memo(MusicShortcutPanel);
 
-MusicShortcut.displayName = 'MusicShortcut';
+MusicShortcut.displayName = "MusicShortcut";
 
 const styles = StyleSheet.create({
   panel: {
     height: HEIGHT,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.md,
     borderRadius: tokens.radii.md,
     borderWidth: tokens.FOCUS_RING,
-    borderColor: 'transparent',
-    backgroundColor: 'rgba(255,255,255,0.08)',
-    overflow: 'hidden',
+    borderColor: "transparent",
+    backgroundColor: "rgba(255,255,255,0.08)",
+    overflow: "hidden",
   },
-  focused: { borderColor: '#ffffff', backgroundColor: 'rgba(255,255,255,0.16)' },
+  focused: { borderColor: "#ffffff", backgroundColor: "rgba(255,255,255,0.16)" },
   cover: { borderRadius: 0 },
   title: {
     fontFamily: FONT_FAMILIES.sans,
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     paddingRight: tokens.space.md,
     color: tokens.colours.text,
     fontSize: tokens.type.body - 2,
-    fontWeight: '700',
+    fontWeight: "700",
   },
 });
 

@@ -1,8 +1,8 @@
 /* oxlint-disable valence/no-hard-coded-strings -- stands in for a plugin host in tests */
-import { vi } from 'vitest';
-import { A_PLUGIN_MEDIA_FOR_TEST } from './A_PLUGIN_MEDIA_FOR_TEST';
-import type { PluginHost } from './PluginHost';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { vi } from "vitest";
+import { A_PLUGIN_MEDIA_FOR_TEST } from "./A_PLUGIN_MEDIA_FOR_TEST";
+import type { PluginHost } from "./PluginHost";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**
  * A host whose every call answers plainly and can be inspected, for tests of what calls it.
@@ -12,16 +12,20 @@ import type { Viewer } from '@ValenceServer/visibility/Viewer';
 const aPluginHostForTest = (): PluginHost => ({
   viewerOf: vi.fn((profileId: string) =>
     Promise.resolve({
-      kind: 'account' as const,
-      accountId: 'a1',
+      kind: "account" as const,
+      accountId: "a1",
       profileId,
       isAdministrator: false,
-      lockedLibraries: ['locked'],
+      lockedLibraries: ["locked"],
     }),
   ),
   profiles: {
     read: vi.fn((id: string) =>
-      Promise.resolve(id === 'gone' ? null : { id, name: `Profile ${id}`, accountId: 'a1' }),
+      Promise.resolve(
+        id === "gone"
+          ? null
+          : { id, name: `Profile ${id}`, accountId: "a1", isChild: id.startsWith("child") },
+      ),
     ),
   },
   library: {
@@ -45,18 +49,18 @@ const aPluginHostForTest = (): PluginHost => ({
   },
   requests: {
     searchCatalogue: vi.fn(() => Promise.resolve([])),
-    create: vi.fn(() => Promise.resolve({ status: 'made' as const })),
+    create: vi.fn(() => Promise.resolve({ status: "made" as const })),
     missingAlbums: vi.fn(() => Promise.resolve({ isMatching: false, albums: [] })),
   },
   playlists: {
-    list: vi.fn(() => Promise.resolve([{ id: 'pl1', name: 'Mine' }])),
-    create: vi.fn(() => Promise.resolve({ id: 'pl2' })),
+    list: vi.fn(() => Promise.resolve([{ id: "pl1", name: "Mine" }])),
+    create: vi.fn(() => Promise.resolve({ id: "pl2" })),
     add: vi.fn(() => Promise.resolve()),
     read: vi.fn((_viewer: Viewer, playlistId: string) =>
       Promise.resolve({
         id: playlistId,
-        name: 'Mine',
-        entries: [{ entryId: 'e1', mediaId: 'm1', missing: null }],
+        name: "Mine",
+        entries: [{ entryId: "e1", mediaId: "m1", missing: null }],
       }),
     ),
     drop: vi.fn(() => Promise.resolve()),
@@ -80,7 +84,7 @@ const aPluginHostForTest = (): PluginHost => ({
   events: { emit: vi.fn(() => Promise.resolve()) },
   jobs: {
     waiting: vi.fn(() => Promise.resolve(0)),
-    enqueue: vi.fn(() => Promise.resolve('job-1')),
+    enqueue: vi.fn(() => Promise.resolve("job-1")),
     progress: vi.fn(),
   },
 });

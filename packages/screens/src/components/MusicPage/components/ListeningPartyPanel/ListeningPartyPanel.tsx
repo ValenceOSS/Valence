@@ -1,16 +1,14 @@
-import { Headphones as HeadphonesIcon, Users as UsersIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { useShell } from '@ValenceClient/shell/useShell';
-import { PartyPanel } from '@ValenceScreens/components/PartyPanel/PartyPanel';
-import { listeningInvitationTo } from '@ValenceClient/party/listeningInvitationTo';
-import { useListeningParty } from '@ValenceClient/party/listeningParty';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import type { ListeningPartyPanelProps } from './ListeningPartyPanel.types';
-import { say } from '@ValenceI18n/say';
+import { Headphones as HeadphonesIcon, Users as UsersIcon } from "@keyline-icons/react";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { useShell } from "@ValenceClient/shell/useShell";
+import { PartyPanel } from "@ValenceScreens/components/PartyPanel/PartyPanel";
+import { listeningInvitationTo } from "@ValenceClient/party/listeningInvitationTo";
+import { useListeningParty } from "@ValenceClient/party/listeningParty";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import type { ListeningPartyPanelProps } from "./ListeningPartyPanel.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Listening together: starting a party from whatever is playing, and — once in one — who is there,
@@ -56,10 +54,10 @@ const ListeningPartyPanel = ({ player: given }: ListeningPartyPanelProps) => {
 
   if (watchParty.party !== null) {
     return (
-      <NothingHere
-        of={UsersIcon}
-        title={say('common.listeningPartyPanel.youAreInAWatchParty')}
-        detail={say('common.listeningPartyPanel.leaveItBeforeStartingAParty')}
+      <EmptyState
+        icon={UsersIcon}
+        title={t("common.listeningPartyPanel.youAreInAWatchParty")}
+        detail={t("common.listeningPartyPanel.leaveItBeforeStartingAParty")}
       />
     );
   }
@@ -67,33 +65,29 @@ const ListeningPartyPanel = ({ player: given }: ListeningPartyPanelProps) => {
   const song = state.current;
 
   return (
-    <NothingHere
-      of={HeadphonesIcon}
-      title={say('common.listeningPartyPanel.listenTogether')}
+    <EmptyState
+      icon={HeadphonesIcon}
+      title={t("common.listeningPartyPanel.listenTogether")}
       detail={
         song === null
-          ? say('common.listeningPartyPanel.playSomethingThenStartAParty')
-          : say('common.listeningPartyPanel.everybodyHearsWhatYouPlayWhere')
+          ? t("common.listeningPartyPanel.playSomethingThenStartAParty")
+          : t("common.listeningPartyPanel.everybodyHearsWhatYouPlayWhere")
       }
-      action={
-        <Button
-          variant="glossy"
-          size="sm"
-          disabled={song === null}
-          onClick={() => {
-            if (song !== null) {
-              watchParty.open(song.id, 'listen');
-            }
-          }}
-        >
-          <Icon of={UsersIcon} size={16} />
-          {say('common.listeningPartyPanel.startAListeningParty')}
-        </Button>
-      }
+      {...(song === null
+        ? {}
+        : {
+            action: {
+              label: t("common.listeningPartyPanel.startAListeningParty"),
+              icon: UsersIcon,
+              onPress: () => {
+                watchParty.open(song.id, "listen");
+              },
+            },
+          })}
     />
   );
 };
 
-ListeningPartyPanel.displayName = 'ListeningPartyPanel';
+ListeningPartyPanel.displayName = "ListeningPartyPanel";
 
 export { ListeningPartyPanel };

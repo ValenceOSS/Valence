@@ -1,16 +1,16 @@
-import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
-import { fetchWatchProgress } from '@ValenceClient/playback/watchProgress';
-import { fetchUpNext } from '@ValenceClient/library/fetchUpNext';
-import { fetchBecauseYouWatched } from '@ValenceClient/library/fetchBecauseYouWatched';
-import { fetchFavourites, fetchKeptBooks } from '@ValenceClient/library/fetchFavourites';
-import { fetchHidden } from '@ValenceClient/library/fetchHidden';
-import { fetchRatings, fetchHouseholdRating } from '@ValenceClient/library/fetchRatings';
-import type { RatingSubject } from '@ValenceClient/library/fetchRatings';
-import { fetchHistory, fetchHistorySummary, A_PAGE } from '@ValenceClient/history/fetchHistory';
-import type { Viewing } from '@ValenceContracts/schemas/Viewing';
-import type { HistorySummaryRange } from '@ValenceContracts/schemas/HistorySummary';
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
+import { fetchWatchProgress } from "@ValenceClient/playback/watchProgress";
+import { fetchUpNext } from "@ValenceClient/library/fetchUpNext";
+import { fetchBecauseYouWatched } from "@ValenceClient/library/fetchBecauseYouWatched";
+import { fetchFavourites, fetchKeptBooks } from "@ValenceClient/library/fetchFavourites";
+import { fetchHidden } from "@ValenceClient/library/fetchHidden";
+import { fetchRatings, fetchHouseholdRating } from "@ValenceClient/library/fetchRatings";
+import type { RatingSubject } from "@ValenceClient/library/fetchRatings";
+import { fetchHistory, fetchHistorySummary, A_PAGE } from "@ValenceClient/history/fetchHistory";
+import type { Viewing } from "@ValenceContracts/schemas/Viewing";
+import type { HistorySummaryRange } from "@ValenceContracts/schemas/HistorySummary";
 
-const VIEWING = ['viewing'] as const;
+const VIEWING = ["viewing"] as const;
 
 const BECAUSE_YOU_WATCHED_KEPT_FOR_MS = 5 * 60 * 1000;
 
@@ -29,7 +29,7 @@ const BECAUSE_YOU_WATCHED_KEPT_FOR_MS = 5 * 60 * 1000;
  */
 const progress = () =>
   queryOptions({
-    queryKey: [...VIEWING, 'progress'],
+    queryKey: [...VIEWING, "progress"],
     queryFn: () => fetchWatchProgress(),
   });
 
@@ -41,7 +41,7 @@ const progress = () =>
  */
 const upNext = () =>
   queryOptions({
-    queryKey: [...VIEWING, 'progress', 'up-next'],
+    queryKey: [...VIEWING, "progress", "up-next"],
     queryFn: () => fetchUpNext(),
   });
 
@@ -55,7 +55,7 @@ const upNext = () =>
  */
 const becauseYouWatched = (isWanted: boolean) =>
   queryOptions({
-    queryKey: [...VIEWING, 'because-you-watched'],
+    queryKey: [...VIEWING, "because-you-watched"],
     queryFn: () => fetchBecauseYouWatched(),
     enabled: isWanted,
     staleTime: BECAUSE_YOU_WATCHED_KEPT_FOR_MS,
@@ -69,7 +69,7 @@ const becauseYouWatched = (isWanted: boolean) =>
  */
 const favourites = (profileId: string | null) =>
   queryOptions({
-    queryKey: [...VIEWING, 'favourites', profileId],
+    queryKey: [...VIEWING, "favourites", profileId],
     queryFn: () => fetchFavourites(),
     enabled: profileId !== null,
   });
@@ -82,7 +82,7 @@ const favourites = (profileId: string | null) =>
  */
 const ratings = (profileId: string | null) =>
   queryOptions({
-    queryKey: [...VIEWING, 'ratings', profileId],
+    queryKey: [...VIEWING, "ratings", profileId],
     queryFn: () => fetchRatings(),
     enabled: profileId !== null,
   });
@@ -95,8 +95,8 @@ const ratings = (profileId: string | null) =>
  */
 const household = (subject: RatingSubject | null) =>
   queryOptions({
-    queryKey: [...VIEWING, 'household', subject],
-    queryFn: () => fetchHouseholdRating(subject ?? { mediaId: '' }),
+    queryKey: [...VIEWING, "household", subject],
+    queryFn: () => fetchHouseholdRating(subject ?? { mediaId: "" }),
     enabled: subject !== null,
   });
 
@@ -111,7 +111,7 @@ const household = (subject: RatingSubject | null) =>
  */
 const history = () =>
   infiniteQueryOptions({
-    queryKey: [...VIEWING, 'history'],
+    queryKey: [...VIEWING, "history"],
     queryFn: ({ pageParam }) => fetchHistory(pageParam),
     initialPageParam: 0,
     getNextPageParam: (last: Viewing[], all: Viewing[][]) =>
@@ -127,7 +127,7 @@ const history = () =>
  */
 const summary = (range: HistorySummaryRange) =>
   queryOptions({
-    queryKey: [...VIEWING, 'history', 'summary', range],
+    queryKey: [...VIEWING, "history", "summary", range],
     queryFn: () => fetchHistorySummary(range),
   });
 
@@ -144,7 +144,7 @@ const summary = (range: HistorySummaryRange) =>
  */
 const hidden = (profileId: string | null) =>
   queryOptions({
-    queryKey: [...VIEWING, 'hidden', profileId],
+    queryKey: [...VIEWING, "hidden", profileId],
     queryFn: () => fetchHidden(),
     enabled: profileId !== null,
   });
@@ -158,7 +158,7 @@ const hidden = (profileId: string | null) =>
  */
 const keptBooks = (profileId: string | null) =>
   queryOptions({
-    queryKey: [...VIEWING, 'keptBooks', profileId],
+    queryKey: [...VIEWING, "keptBooks", profileId],
     queryFn: () => fetchKeptBooks(),
     enabled: profileId !== null,
   });

@@ -1,4 +1,4 @@
-import type { MusicPlayer, MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
+import type { MusicPlayer, MusicPlayerState } from "@ValenceClient/music/createMusicPlayer";
 
 const IDLE: MusicPlayerState = {
   queue: null,
@@ -9,9 +9,9 @@ const IDLE: MusicPlayerState = {
   durationSeconds: 0,
   volume: 0.8,
   isMuted: false,
-  quality: 'lossless',
+  quality: "lossless",
   playingQuality: null,
-  levelling: 'off',
+  levelling: "off",
   crossfadeSeconds: 0,
   problem: null,
   remote: null,

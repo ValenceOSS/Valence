@@ -1,16 +1,16 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import type { Language } from '@ValenceI18n/LANGUAGES';
-import { readRefusal } from '@ValenceClient/admin/readRefusal';
-import { say } from '@ValenceI18n/say';
-import { ViewerProfileListSchema } from '@ValenceContracts/schemas/ViewerProfile';
-import type { Avatar, ProfileColour, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import type { Language } from "@ValenceI18n/LANGUAGES";
+import { readRefusal } from "@ValenceClient/admin/readRefusal";
+import { t } from "@ValenceI18n/t";
+import { ViewerProfileListSchema } from "@ValenceContracts/schemas/ViewerProfile";
+import type { Avatar, ProfileColour, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { DiscordPresence } from "@ValenceContracts/schemas/DiscordPresence";
 
 /**
  * The profiles on this account, each with their own history, favourites and watch progress.
  */
 const fetchProfiles = async (): Promise<ViewerProfile[]> => {
-  return (await readFromServer('/api/profiles', ViewerProfileListSchema)).profiles;
+  return (await readFromServer("/api/profiles", ViewerProfileListSchema)).profiles;
 };
 
 /**
@@ -26,9 +26,9 @@ const createProfile = async (
   colour: ProfileColour,
   avatar?: Avatar,
 ): Promise<boolean> => {
-  const response = await fetch('/api/profiles', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/profiles", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(avatar === undefined ? { name, colour } : { name, colour, avatar }),
   }).catch(() => null);
 
@@ -66,8 +66,8 @@ const saveProfile = async (
   skipsIntros?: boolean,
 ): Promise<boolean> => {
   const response = await fetch(`/api/profiles/${profileId}`, {
-    method: 'PATCH',
-    headers: { 'content-type': 'application/json' },
+    method: "PATCH",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({
       name,
       colour,
@@ -99,13 +99,13 @@ const uploadProfilePhoto = async (
   type = photo.type,
 ): Promise<string | null> => {
   const response = await fetch(`/api/profiles/${profileId}/photo`, {
-    method: 'PUT',
-    headers: { 'content-type': type },
+    method: "PUT",
+    headers: { "content-type": type },
     body: photo,
   }).catch(() => null);
 
   if (response === null) {
-    return say('common.thatPictureCouldNotBeSent');
+    return t("common.thatPictureCouldNotBeSent");
   }
 
   return (await readRefusal(response))?.message ?? null;
@@ -118,7 +118,7 @@ const uploadProfilePhoto = async (
  * @param profileId - The profile to remove.
  */
 const removeProfile = async (profileId: string): Promise<boolean> => {
-  const response = await fetch(`/api/profiles/${profileId}`, { method: 'DELETE' }).catch(
+  const response = await fetch(`/api/profiles/${profileId}`, { method: "DELETE" }).catch(
     () => null,
   );
 

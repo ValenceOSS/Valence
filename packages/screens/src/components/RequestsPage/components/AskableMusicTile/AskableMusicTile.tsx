@@ -1,9 +1,9 @@
-import { describeStanding } from '@ValenceClient/requests/describeStanding';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { askingOf } from '@ValenceScreens/requests/askingOf';
-import type { AskableMusicTileProps } from './AskableMusicTile.types';
-import { say } from '@ValenceI18n/say';
+import { describeStanding } from "@ValenceClient/requests/describeStanding";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
+import { askingOf } from "@ValenceScreens/requests/askingOf";
+import type { AskableMusicTileProps } from "./AskableMusicTile.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One album or artist that can be asked for, drawn as a tile: who it is by, where it stands with
@@ -22,14 +22,14 @@ const AskableMusicTile = ({ title, onAsk, badge, detail }: AskableMusicTileProps
       detail ??
       [title.subtitle, describeStanding(title.standing)?.label ?? null]
         .filter((part) => part !== null)
-        .join(' · ')
+        .join(" · ")
     }
-    shape={title.kind === 'artist' ? 'round' : 'square'}
+    shape={title.kind === "artist" ? "round" : "square"}
     artwork={
       <MusicArtwork
         src={title.posterUrl}
-        label={say('common.theCoverOfTitle', { title: title.title })}
-        shape={title.kind === 'artist' ? 'round' : 'square'}
+        label={t("common.theCoverOfTitle", { title: title.title })}
+        shape={title.kind === "artist" ? "round" : "square"}
         className="w-full"
       />
     }
@@ -39,6 +39,6 @@ const AskableMusicTile = ({ title, onAsk, badge, detail }: AskableMusicTileProps
   />
 );
 
-AskableMusicTile.displayName = 'AskableMusicTile';
+AskableMusicTile.displayName = "AskableMusicTile";
 
 export { AskableMusicTile };

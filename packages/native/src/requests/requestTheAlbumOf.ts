@@ -1,14 +1,14 @@
-import { Alert } from 'react-native';
-import { searchAskable } from '@ValenceClient/requests/fetchAskable';
-import { albumsByTheArtist } from '@ValenceClient/requests/albumsByTheArtist';
-import { albumNamed } from '@ValenceClient/requests/albumNamed';
-import { askForMedia } from '@ValenceClient/requests/fetchMediaRequests';
-import { describeStanding } from '@ValenceClient/requests/describeStanding';
-import { whySearchFailed } from '@ValenceClient/query/whySearchFailed';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
-import type { ChooseOne } from '@ValenceNative/requests/ChooseOne';
-import { say } from '@ValenceI18n/say';
+import { Alert } from "react-native";
+import { searchAskable } from "@ValenceClient/requests/fetchAskable";
+import { albumsByTheArtist } from "@ValenceClient/requests/albumsByTheArtist";
+import { albumNamed } from "@ValenceClient/requests/albumNamed";
+import { askForMedia } from "@ValenceClient/requests/fetchMediaRequests";
+import { describeStanding } from "@ValenceClient/requests/describeStanding";
+import { whySearchFailed } from "@ValenceClient/query/whySearchFailed";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
+import type { ChooseOne } from "@ValenceNative/requests/ChooseOne";
+import { t } from "@ValenceI18n/t";
 
 const MOST_OFFERED = 6;
 
@@ -29,7 +29,7 @@ const requestTheAlbumOf = async (
   let searched: CatalogueTitle[];
 
   try {
-    searched = await searchAskable(`${song.artist} ${song.album ?? song.title}`, 'album');
+    searched = await searchAskable(`${song.artist} ${song.album ?? song.title}`, "album");
   } catch (error) {
     Alert.alert(whySearchFailed(error instanceof Error ? error : null));
 
@@ -37,32 +37,32 @@ const requestTheAlbumOf = async (
   }
 
   const found = albumsByTheArtist(searched, song.artist)
-    .filter((album) => album.standing.status !== 'library')
+    .filter((album) => album.standing.status !== "library")
     .slice(0, MOST_OFFERED);
 
   if (found.length === 0) {
-    Alert.alert(say('common.noAlbumWasFoundForIt'));
+    Alert.alert(t("common.noAlbumWasFoundForIt"));
 
     return;
   }
 
   const ask = (album: CatalogueTitle) => {
     void askForMedia({
-      kind: 'album',
+      kind: "album",
       musicBrainzId: album.id,
       seasons: null,
       isPickedByHand: false,
     }).then(({ value, refusal }) => {
       if (value === null) {
-        Alert.alert(refusal?.message ?? say('common.thatCouldNotBeRequested'));
+        Alert.alert(refusal?.message ?? t("common.thatCouldNotBeRequested"));
 
         return;
       }
 
       onRequested();
       Alert.alert(
-        say('common.titleIsRequested', { title: album.title }),
-        say('common.youCanFollowItUnderSearch'),
+        t("common.titleIsRequested", { title: album.title }),
+        t("common.youCanFollowItUnderSearch"),
       );
     });
   };
@@ -76,8 +76,8 @@ const requestTheAlbumOf = async (
 
   choose(
     {
-      title: say('common.requestItsAlbum'),
-      message: say('common.titleByArtistIsNotInYourLibrary', {
+      title: t("common.requestItsAlbum"),
+      message: t("common.titleByArtistIsNotInYourLibrary", {
         title: song.title,
         artist: song.artist,
       }),
@@ -85,9 +85,9 @@ const requestTheAlbumOf = async (
         ...found.map((album) =>
           [album.title, album.subtitle, describeStanding(album.standing)?.label ?? null]
             .filter((part) => part !== null)
-            .join(' · '),
+            .join(" · "),
         ),
-        say('common.cancel'),
+        t("common.cancel"),
       ],
       cancelButtonIndex: found.length,
     },

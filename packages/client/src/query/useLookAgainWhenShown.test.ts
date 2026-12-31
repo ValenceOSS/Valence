@@ -1,12 +1,12 @@
-import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
-import { renderHook, waitFor } from '@testing-library/react';
-import { createElement } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { useLookAgainWhenShown } from './useLookAgainWhenShown';
-import type { QueryKey } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
+import { renderHook, waitFor } from "@testing-library/react";
+import { createElement } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useLookAgainWhenShown } from "./useLookAgainWhenShown";
+import type { QueryKey } from "@tanstack/react-query";
+import type { ReactNode } from "react";
 
-const KEY: QueryKey = ['admin', 'everyFile', []];
+const KEY: QueryKey = ["admin", "everyFile", []];
 
 let cache: QueryClient;
 
@@ -32,8 +32,8 @@ afterEach(() => {
   cache.clear();
 });
 
-describe('useLookAgainWhenShown', () => {
-  it('asks again each time the part comes into view, however fresh the answer', async () => {
+describe("useLookAgainWhenShown", () => {
+  it("asks again each time the part comes into view, however fresh the answer", async () => {
     const read = vi.fn(() => Promise.resolve(1));
     const { rerender } = showing(read, false);
 
@@ -55,7 +55,7 @@ describe('useLookAgainWhenShown', () => {
     });
   });
 
-  it('joins a question already being asked rather than asking twice', async () => {
+  it("joins a question already being asked rather than asking twice", async () => {
     let answer: (value: number) => void = () => {};
     const read = vi.fn(
       () =>
@@ -73,7 +73,7 @@ describe('useLookAgainWhenShown', () => {
     expect(read).toHaveBeenCalledTimes(1);
   });
 
-  it('says it is waiting until the answer it asked again arrives', async () => {
+  it("says it is waiting until the answer it asked again arrives", async () => {
     let answer: (value: number) => void = () => {};
     const read = vi.fn(
       () =>
@@ -94,16 +94,16 @@ describe('useLookAgainWhenShown', () => {
     });
   });
 
-  it('asks again for an answer that joins the part while it is in view, and only that one', async () => {
+  it("asks again for an answer that joins the part while it is in view, and only that one", async () => {
     const read = vi.fn(() => Promise.resolve(1));
-    const later: QueryKey = ['admin', 'everyFile', ['library-1']];
+    const later: QueryKey = ["admin", "everyFile", ["library-1"]];
     const { rerender } = showing(read, true);
 
     await waitFor(() => {
       expect(cache.getQueryData(KEY)).toBe(1);
     });
 
-    const refetch = vi.spyOn(cache, 'refetchQueries');
+    const refetch = vi.spyOn(cache, "refetchQueries");
 
     rerender({ isShown: true, queryKey: later });
 
@@ -112,12 +112,12 @@ describe('useLookAgainWhenShown', () => {
     });
     expect(refetch).toHaveBeenCalledTimes(1);
     expect(refetch).toHaveBeenCalledWith(
-      { queryKey: later, type: 'active' },
+      { queryKey: later, type: "active" },
       { cancelRefetch: false },
     );
   });
 
-  it('asks nothing while the part is out of view', async () => {
+  it("asks nothing while the part is out of view", async () => {
     const read = vi.fn(() => Promise.resolve(1));
 
     showing(read, false);

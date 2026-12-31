@@ -1,11 +1,11 @@
-import { useCallback, useMemo, useRef } from 'react';
-import { FlatList, StyleSheet } from 'react-native';
-import type { ListRenderItemInfo } from 'react-native';
-import { ACardArrival } from '@ValenceMobile/components/ACardArrival/ACardArrival';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { CARD_GAP } from '@ValenceMobile/components/AShelf/CARD_GAP';
-import { cardsLaidOut } from '@ValenceMobile/components/AShelf/cardsLaidOut';
-import type { AShelfRowProps } from './AShelfRow.types';
+import { useCallback, useMemo, useRef } from "react";
+import { FlatList, StyleSheet } from "react-native";
+import type { ListRenderItemInfo } from "react-native";
+import { ACardArrival } from "@ValenceMobile/components/ACardArrival/ACardArrival";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { CARD_GAP } from "@ValenceMobile/components/AShelf/CARD_GAP";
+import { cardsLaidOut } from "@ValenceMobile/components/AShelf/cardsLaidOut";
+import type { AShelfRowProps } from "./AShelfRow.types";
 
 const FIRST_CARDS = 4;
 
@@ -72,6 +72,6 @@ const AShelfRow = <Item,>({ items, keyOf, drawn, cardWidth }: AShelfRowProps<Ite
   );
 };
 
-AShelfRow.displayName = 'AShelfRow';
+AShelfRow.displayName = "AShelfRow";
 
 export { AShelfRow };

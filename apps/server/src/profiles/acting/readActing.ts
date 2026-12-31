@@ -1,12 +1,12 @@
-import { readSessionOnce } from '@ValenceServer/auth/readSessionOnce';
-import type { ResolvesSessions } from '@ValenceServer/auth/readSessionOnce';
-import type { ChosenProfiles } from '@ValenceServer/profiles/ChosenProfiles';
-import type { ProfileService } from '@ValenceServer/profiles/ProfileService';
-import type { Acting, ActingProfile } from './Acting';
+import { readSessionOnce } from "@ValenceServer/auth/readSessionOnce";
+import type { ResolvesSessions } from "@ValenceServer/auth/readSessionOnce";
+import type { ChosenProfiles } from "@ValenceServer/profiles/ChosenProfiles";
+import type { ProfileService } from "@ValenceServer/profiles/ProfileService";
+import type { Acting, ActingProfile } from "./Acting";
 
 type ReadsActing = {
   auth: ResolvesSessions;
-  profiles?: Pick<ProfileService, 'list' | 'ensureDefault' | 'standingOf'>;
+  profiles?: Pick<ProfileService, "list" | "ensureDefault" | "standingOf">;
   chosen: ChosenProfiles;
 };
 
@@ -39,8 +39,8 @@ const readActing = (reads: ReadsActing, headers: Headers): Promise<Acting | null
 
     const account = { id: session.user.id, name: session.user.name, email: session.user.email };
     const sessionId = session.session.id;
-    const key = headers.get('x-api-key');
-    const isViaKey = key !== null && key !== '' && session.session.token === key;
+    const key = headers.get("x-api-key");
+    const isViaKey = key !== null && key !== "" && session.session.token === key;
     const { profiles } = reads;
 
     if (profiles === undefined) {
@@ -57,6 +57,10 @@ const readActing = (reads: ReadsActing, headers: Headers): Promise<Acting | null
             name: standing.name,
             isOwner: standing.isOwner,
             mayRequest: standing.mayRequest,
+            isScreenTimed: standing.isScreenTimed,
+            isKids: standing.isKids,
+            mayJoinParties: standing.mayJoinParties,
+            mayChangeSettings: standing.mayChangeSettings,
           };
     };
 

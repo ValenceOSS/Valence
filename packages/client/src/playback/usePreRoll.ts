@@ -1,11 +1,11 @@
-import { useCallback, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { fetchPreRoll } from '@ValenceClient/playback/fetchPreRoll';
+import { useCallback, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { fetchPreRoll } from "@ValenceClient/playback/fetchPreRoll";
 
 type PreRollStep =
-  | { kind: 'asking' }
-  | { kind: 'none' }
-  | { kind: 'clip'; address: string; onDone: () => void };
+  | { kind: "asking" }
+  | { kind: "none" }
+  | { kind: "clip"; address: string; onDone: () => void };
 
 /**
  * Whether a pre-roll clip plays before a title, and which: asked of the server once the title is
@@ -21,7 +21,7 @@ const usePreRoll = (mediaId: string | null, isWanted: boolean): PreRollStep => {
   const [playedFor, setPlayedFor] = useState<string | null>(null);
   const isAsking = isWanted && mediaId !== null && playedFor !== mediaId;
   const asked = useQuery({
-    queryKey: ['preRoll', mediaId],
+    queryKey: ["preRoll", mediaId],
     queryFn: () => (mediaId === null ? null : fetchPreRoll(mediaId)),
     enabled: isAsking,
     staleTime: 0,
@@ -34,16 +34,16 @@ const usePreRoll = (mediaId: string | null, isWanted: boolean): PreRollStep => {
   }, [mediaId]);
 
   if (!isAsking) {
-    return { kind: 'none' };
+    return { kind: "none" };
   }
 
   if (asked.isPending) {
-    return { kind: 'asking' };
+    return { kind: "asking" };
   }
 
   const clip = asked.data ?? null;
 
-  return clip === null ? { kind: 'none' } : { kind: 'clip', address: clip.address, onDone };
+  return clip === null ? { kind: "none" } : { kind: "clip", address: clip.address, onDone };
 };
 
 export type { PreRollStep };

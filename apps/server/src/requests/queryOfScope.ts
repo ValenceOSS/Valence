@@ -15,24 +15,24 @@ const queryOfScope = (scope: {
   const query = new URLSearchParams();
 
   if (scope.season !== undefined) {
-    query.set('season', scope.season);
+    query.set("season", scope.season);
 
     if (scope.episode !== undefined) {
-      query.set('episode', scope.episode);
+      query.set("episode", scope.episode);
     }
   }
 
   if (scope.indexers !== undefined) {
-    query.set('indexers', scope.indexers);
+    query.set("indexers", scope.indexers);
   }
 
-  if (scope.query !== undefined && scope.query !== '') {
-    query.set('query', scope.query);
+  if (scope.query !== undefined && scope.query !== "") {
+    query.set("query", scope.query);
   }
 
   const said = query.toString();
 
-  return said === '' ? '' : `?${said}`;
+  return said === "" ? "" : `?${said}`;
 };
 
 export { queryOfScope };

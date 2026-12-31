@@ -1,5 +1,5 @@
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Schema<Value> = {
   safeParse: (body: JsonValue) => { success: true; data: Value } | { success: false };

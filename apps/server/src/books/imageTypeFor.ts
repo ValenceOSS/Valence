@@ -1,11 +1,11 @@
 const IMAGE_TYPES = new Map([
-  ['jpg', 'image/jpeg'],
-  ['jpeg', 'image/jpeg'],
-  ['png', 'image/png'],
-  ['gif', 'image/gif'],
-  ['webp', 'image/webp'],
-  ['avif', 'image/avif'],
-  ['bmp', 'image/bmp'],
+  ["jpg", "image/jpeg"],
+  ["jpeg", "image/jpeg"],
+  ["png", "image/png"],
+  ["gif", "image/gif"],
+  ["webp", "image/webp"],
+  ["avif", "image/avif"],
+  ["bmp", "image/bmp"],
 ]);
 
 /**
@@ -20,7 +20,7 @@ const IMAGE_TYPES = new Map([
  * @returns What to serve it as, or nothing where it is not a picture.
  */
 const imageTypeFor = (name: string): string | null => {
-  const at = name.lastIndexOf('.');
+  const at = name.lastIndexOf(".");
 
   if (at === -1) {
     return null;

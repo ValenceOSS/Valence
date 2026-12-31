@@ -1,4 +1,4 @@
-import type { ParsedChannel } from './ParsedChannel';
+import type { ParsedChannel } from "./ParsedChannel";
 
 /**
  * Brings a name down to what two spellings of it share, so `BBC One HD` and `bbc one` are the same.
@@ -9,9 +9,9 @@ import type { ParsedChannel } from './ParsedChannel';
 const keyOf = (name: string): string =>
   name
     .toLowerCase()
-    .replace(/\([^)]*\)|\[[^\]]*\]/gu, '')
-    .replace(/\b(hd|fhd|uhd|4k|sd|tv)\b/gu, '')
-    .replace(/[^\p{L}\p{N}]+/gu, '');
+    .replace(/\([^)]*\)|\[[^\]]*\]/gu, "")
+    .replace(/\b(hd|fhd|uhd|4k|sd|tv)\b/gu, "")
+    .replace(/[^\p{L}\p{N}]+/gu, "");
 
 /**
  * An iptv-org guide id brought down to the channel it names, without the feed: `BBCOne.uk@East`
@@ -23,8 +23,8 @@ const keyOf = (name: string): string =>
 const idKeyOf = (id: string): string =>
   id
     .toLowerCase()
-    .replace(/@.*$/u, '')
-    .replace(/[^a-z0-9.]/gu, '');
+    .replace(/@.*$/u, "")
+    .replace(/[^a-z0-9.]/gu, "");
 
 /**
  * Gives each channel whose guide id the guide does not know the guide's own id for the same channel —

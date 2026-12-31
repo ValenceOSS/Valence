@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { skipsIntrosHere } from '@ValenceClient/playback/skipsIntrosHere';
-import { watchForIntros } from '@ValenceClient/playback/watchForIntros';
-import type { IntroWatch } from '@ValenceClient/playback/watchForIntros';
-import type { PartyPlayback } from '@ValenceClient/party/PartyPlayback';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { skipsIntrosHere } from "@ValenceClient/playback/skipsIntrosHere";
+import { watchForIntros } from "@ValenceClient/playback/watchForIntros";
+import type { IntroWatch } from "@ValenceClient/playback/watchForIntros";
+import type { PartyPlayback } from "@ValenceClient/party/PartyPlayback";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 
 const INTRO_SKIPPED_SHOWS_MS = 6000;
 
@@ -40,7 +40,7 @@ const useSkippingIntros = ({
   positionSeconds: number;
   isPlaying: boolean;
   isOn: boolean;
-  party: Pick<PartyPlayback, 'isHost'> | null | undefined;
+  party: Pick<PartyPlayback, "isHost"> | null | undefined;
   onMoveTo: (seconds: number) => void;
 }): { skipped: MediaSegment | null; onWatchIt: () => void; onForget: () => void } => {
   const seen = useRef<{ mediaId: string; watch: IntroWatch | null }>({ mediaId, watch: null });

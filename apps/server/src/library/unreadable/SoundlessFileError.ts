@@ -1,9 +1,9 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from "@ValenceI18n/MessageSchema";
 
 class SoundlessFileError extends Error {
-  constructor(readonly reason: Said) {
+  constructor(readonly reason: Message) {
     super(reason.message);
-    this.name = 'SoundlessFileError';
+    this.name = "SoundlessFileError";
   }
 }
 

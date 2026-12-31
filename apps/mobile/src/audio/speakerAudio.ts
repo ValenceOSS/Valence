@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
-import type { ListeningAudio } from '@ValenceClient/books/createAudiobookPlayer';
-import type { AudioLike } from '@ValenceClient/music/createMusicPlayer';
-import type { Channel, NativeMusic } from '@ValenceMobile/music/NativeMusic.types';
+import { z } from "zod";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
+import type { ListeningAudio } from "@ValenceClient/books/createAudiobookPlayer";
+import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
+import type { Channel, NativeMusic } from "@ValenceMobile/music/NativeMusic.types";
 
 const AudioEventSchema = z.object({
-  channel: z.enum(['music', 'book', 'preview']),
+  channel: z.enum(["music", "book", "preview"]),
   type: z.string(),
   currentTime: z.number(),
   duration: z.number(),
@@ -43,7 +43,7 @@ const AudioEventSchema = z.object({
  */
 const speakerAudio = (speaker: NativeMusic, channel: Channel): AudioLike & ListeningAudio => {
   const listeners = new Map<string, Set<() => void>>();
-  let source = '';
+  let source = "";
   let at = 0;
   let long = Number.NaN;
   let isPaused = true;
@@ -52,21 +52,21 @@ const speakerAudio = (speaker: NativeMusic, channel: Channel): AudioLike & Liste
   let rate = 1;
   let handedOver: Promise<void> = Promise.resolve();
   let asked = 0;
-  let upNext = '';
+  let upNext = "";
   let upNextLoudness: number | null = null;
   let linedUp = 0;
   const askedFor = new Map<string, string>();
 
-  const hearing = speaker.addListener('onAudio', (said) => {
+  const hearing = speaker.addListener("onAudio", (said) => {
     const read = AudioEventSchema.safeParse(said);
 
     if (!read.success || read.data.channel !== channel) {
       return;
     }
 
-    if (read.data.type === 'advanced') {
-      source = askedFor.get(read.data.source ?? '') ?? upNext;
-      upNext = '';
+    if (read.data.type === "advanced") {
+      source = askedFor.get(read.data.source ?? "") ?? upNext;
+      upNext = "";
       askedFor.clear();
       loudness = upNextLoudness ?? loudness;
       upNextLoudness = null;
@@ -86,7 +86,7 @@ const speakerAudio = (speaker: NativeMusic, channel: Channel): AudioLike & Liste
     },
     set src(to: string) {
       source = to;
-      upNext = '';
+      upNext = "";
       askedFor.clear();
       at = 0;
       long = Number.NaN;
@@ -94,7 +94,7 @@ const speakerAudio = (speaker: NativeMusic, channel: Channel): AudioLike & Liste
 
       const thisAsk = asked;
 
-      if (to === '') {
+      if (to === "") {
         isPaused = true;
         handedOver = Promise.resolve();
         speaker.stop(channel);
@@ -102,7 +102,7 @@ const speakerAudio = (speaker: NativeMusic, channel: Channel): AudioLike & Liste
         return;
       }
 
-      const whole = to.startsWith('/') ? onThisServer(to) : to;
+      const whole = to.startsWith("/") ? onThisServer(to) : to;
 
       handedOver = theCookiesThisPhoneHolds(whole).then((cookie) => {
         if (thisAsk === asked) {
@@ -162,15 +162,15 @@ const speakerAudio = (speaker: NativeMusic, channel: Channel): AudioLike & Liste
 
       const thisAsk = asked;
       const thisLine = linedUp;
-      const whole = to === '' || !to.startsWith('/') ? to : onThisServer(to);
+      const whole = to === "" || !to.startsWith("/") ? to : onThisServer(to);
       const isStill = (): boolean => thisAsk === asked && thisLine === linedUp;
 
-      if (whole !== '') {
+      if (whole !== "") {
         askedFor.set(whole, to);
       }
 
       void handedOver
-        .then(async () => (whole === '' ? null : theCookiesThisPhoneHolds(whole)))
+        .then(async () => (whole === "" ? null : theCookiesThisPhoneHolds(whole)))
         .then((cookie) => {
           if (isStill()) {
             speaker.lineUp(channel, whole, cookie, volume ?? null);

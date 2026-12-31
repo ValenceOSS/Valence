@@ -1,5 +1,5 @@
-import { sayCount } from '@ValenceI18n/sayCount';
-import type { WaitUnit } from '@ValenceScreens/admin/WaitUnit';
+import { t } from "@ValenceI18n/t";
+import type { WaitUnit } from "@ValenceScreens/admin/WaitUnit";
 
 /**
  * The word for a unit of a wait, as the number before it needs it: one hour, two hours.
@@ -9,10 +9,10 @@ import type { WaitUnit } from '@ValenceScreens/admin/WaitUnit';
  * @returns The word.
  */
 const countOfWait = (unit: WaitUnit, count: number): string =>
-  unit === 'minutes'
-    ? sayCount('screens.giveUpRulesList.waitChoice.minutes', count)
-    : unit === 'hours'
-      ? sayCount('screens.giveUpRulesList.waitChoice.hours', count)
-      : sayCount('core.partsOfTimeLeft.days', count);
+  unit === "minutes"
+    ? t("screens.giveUpRulesList.waitChoice.minutes", { count })
+    : unit === "hours"
+      ? t("screens.giveUpRulesList.waitChoice.hours", { count })
+      : t("core.partsOfTimeLeft.days", { count });
 
 export { countOfWait };

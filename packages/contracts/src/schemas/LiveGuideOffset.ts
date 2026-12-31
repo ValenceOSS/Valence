@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const LIVE_GUIDE_OFFSET_SCOPES = ['channel', 'source', 'guide'] as const;
+const LIVE_GUIDE_OFFSET_SCOPES = ["channel", "source", "guide"] as const;
 
 const MOST_GUIDE_OFFSET_MINUTES = 24 * 60;
 

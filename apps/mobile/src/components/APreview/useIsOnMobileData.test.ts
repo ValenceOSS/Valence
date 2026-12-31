@@ -1,10 +1,10 @@
-import { act, renderHook, waitFor } from '@testing-library/react-native';
-import { addNetworkStateListener, getNetworkStateAsync, NetworkStateType } from 'expo-network';
-import { useIsOnMobileData } from './useIsOnMobileData';
-import type { NetworkState } from 'expo-network';
+import { act, renderHook, waitFor } from "@testing-library/react-native";
+import { addNetworkStateListener, getNetworkStateAsync, NetworkStateType } from "expo-network";
+import { useIsOnMobileData } from "./useIsOnMobileData";
+import type { NetworkState } from "expo-network";
 
-jest.mock('expo-network', () => ({
-  NetworkStateType: { CELLULAR: 'CELLULAR', WIFI: 'WIFI' },
+jest.mock("expo-network", () => ({
+  NetworkStateType: { CELLULAR: "CELLULAR", WIFI: "WIFI" },
   getNetworkStateAsync: jest.fn(),
   addNetworkStateListener: jest.fn(),
 }));
@@ -19,8 +19,8 @@ beforeEach(() => {
   });
 });
 
-describe('useIsOnMobileData', () => {
-  it('says so on mobile data', async () => {
+describe("useIsOnMobileData", () => {
+  it("says so on mobile data", async () => {
     jest
       .mocked(getNetworkStateAsync)
       .mockResolvedValue({ isConnected: true, type: NetworkStateType.CELLULAR });
@@ -32,7 +32,7 @@ describe('useIsOnMobileData', () => {
     });
   });
 
-  it('follows the phone onto Wi-Fi', async () => {
+  it("follows the phone onto Wi-Fi", async () => {
     jest
       .mocked(getNetworkStateAsync)
       .mockResolvedValue({ isConnected: true, type: NetworkStateType.CELLULAR });

@@ -1,37 +1,37 @@
-import { APodcast } from '@ValenceMobile/components/APodcast/APodcast';
-import { memo } from 'react';
-import { ABook } from '@ValenceMobile/components/ABook/ABook';
-import { ACatalogueList } from '@ValenceMobile/components/ACatalogueList/ACatalogueList';
-import { ACollection } from '@ValenceMobile/components/ACollection/ACollection';
-import { AMix } from '@ValenceMobile/components/AMix/AMix';
-import { AMusicPage } from '@ValenceMobile/components/AMusicPage/AMusicPage';
-import { AnAlbum } from '@ValenceMobile/components/AnAlbum/AnAlbum';
-import { AnArtist } from '@ValenceMobile/components/AnArtist/AnArtist';
-import { AnAskable } from '@ValenceMobile/components/AnAskable/AnAskable';
-import { APerson } from '@ValenceMobile/components/APerson/APerson';
-import { APlaylist } from '@ValenceMobile/components/APlaylist/APlaylist';
-import { AReader } from '@ValenceMobile/components/AReader/AReader';
-import { AShow } from '@ValenceMobile/components/AShow/AShow';
-import { ATelevisionToSignIn } from '@ValenceMobile/components/ATelevisionToSignIn/ATelevisionToSignIn';
-import { ATitle } from '@ValenceMobile/components/ATitle/ATitle';
-import { AProgrammeBySeries } from '@ValenceMobile/components/SignedIn/components/AProgrammeBySeries/AProgrammeBySeries';
-import { UnderThePlayer } from '@ValenceMobile/components/SignedIn/components/UnderThePlayer/UnderThePlayer';
-import { MUSIC_PAGES } from '@ValenceMobile/components/SignedIn/MUSIC_PAGES';
-import { pageInTheLibrary } from '@ValenceMobile/components/SignedIn/pageInTheLibrary';
-import { TheAccount } from '@ValenceMobile/components/TheAccount/TheAccount';
-import { TheAccountPage } from '@ValenceMobile/components/TheAccountPage/TheAccountPage';
-import { TheAlbums } from '@ValenceMobile/components/TheAlbums/TheAlbums';
-import { TheArtists } from '@ValenceMobile/components/TheArtists/TheArtists';
-import { TheCalendar } from '@ValenceMobile/components/TheCalendar/TheCalendar';
-import { TheDownloads } from '@ValenceMobile/components/TheDownloads/TheDownloads';
-import { TheLikedSongs } from '@ValenceMobile/components/TheLikedSongs/TheLikedSongs';
-import { TheListeningPlayer } from '@ValenceMobile/components/TheListeningPlayer/TheListeningPlayer';
-import { TheMusicPlayer } from '@ValenceMobile/components/TheMusicPlayer/TheMusicPlayer';
-import { TheNotifications } from '@ValenceMobile/components/TheNotifications/TheNotifications';
-import { TheVideoRemote } from '@ValenceMobile/components/TheVideoRemote/TheVideoRemote';
-import { TheRequests } from '@ValenceMobile/components/TheRequests/TheRequests';
-import type { ReactNode } from 'react';
-import type { APageInTheStackProps } from './APageInTheStack.types';
+import { APodcast } from "@ValenceMobile/components/APodcast/APodcast";
+import { memo } from "react";
+import { ABook } from "@ValenceMobile/components/ABook/ABook";
+import { ACatalogueList } from "@ValenceMobile/components/ACatalogueList/ACatalogueList";
+import { ACollection } from "@ValenceMobile/components/ACollection/ACollection";
+import { AMix } from "@ValenceMobile/components/AMix/AMix";
+import { AMusicPage } from "@ValenceMobile/components/AMusicPage/AMusicPage";
+import { AnAlbum } from "@ValenceMobile/components/AnAlbum/AnAlbum";
+import { AnArtist } from "@ValenceMobile/components/AnArtist/AnArtist";
+import { AnAskable } from "@ValenceMobile/components/AnAskable/AnAskable";
+import { APerson } from "@ValenceMobile/components/APerson/APerson";
+import { APlaylist } from "@ValenceMobile/components/APlaylist/APlaylist";
+import { AReader } from "@ValenceMobile/components/AReader/AReader";
+import { AShow } from "@ValenceMobile/components/AShow/AShow";
+import { ATelevisionToSignIn } from "@ValenceMobile/components/ATelevisionToSignIn/ATelevisionToSignIn";
+import { ATitle } from "@ValenceMobile/components/ATitle/ATitle";
+import { AProgrammeBySeries } from "@ValenceMobile/components/SignedIn/components/AProgrammeBySeries/AProgrammeBySeries";
+import { UnderThePlayer } from "@ValenceMobile/components/SignedIn/components/UnderThePlayer/UnderThePlayer";
+import { MUSIC_PAGES } from "@ValenceMobile/components/SignedIn/MUSIC_PAGES";
+import { pageInTheLibrary } from "@ValenceMobile/components/SignedIn/pageInTheLibrary";
+import { TheAccount } from "@ValenceMobile/components/TheAccount/TheAccount";
+import { TheAccountPage } from "@ValenceMobile/components/TheAccountPage/TheAccountPage";
+import { TheAlbums } from "@ValenceMobile/components/TheAlbums/TheAlbums";
+import { TheArtists } from "@ValenceMobile/components/TheArtists/TheArtists";
+import { TheCalendar } from "@ValenceMobile/components/TheCalendar/TheCalendar";
+import { TheDownloads } from "@ValenceMobile/components/TheDownloads/TheDownloads";
+import { TheLikedSongs } from "@ValenceMobile/components/TheLikedSongs/TheLikedSongs";
+import { TheListeningPlayer } from "@ValenceMobile/components/TheListeningPlayer/TheListeningPlayer";
+import { TheMusicPlayer } from "@ValenceMobile/components/TheMusicPlayer/TheMusicPlayer";
+import { TheNotifications } from "@ValenceMobile/components/TheNotifications/TheNotifications";
+import { TheVideoRemote } from "@ValenceMobile/components/TheVideoRemote/TheVideoRemote";
+import { TheRequests } from "@ValenceMobile/components/TheRequests/TheRequests";
+import type { ReactNode } from "react";
+import type { APageInTheStackProps } from "./APageInTheStack.types";
 
 /**
  * Draws what a page of the stack shows, wired to the ways out of it.
@@ -39,24 +39,30 @@ import type { APageInTheStackProps } from './APageInTheStack.types';
  * @param props - The page, the ways out of it and what it is drawn under.
  * @returns What it shows.
  */
-const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProps): ReactNode => {
+const whatItShows = ({
+  page,
+  ways,
+  mayRequest,
+  mayJoinParties = true,
+  watchParty,
+}: APageInTheStackProps): ReactNode => {
   switch (page.kind) {
-    case 'title':
+    case "title":
       return (
         <ATitle
           mediaId={page.mediaId}
           onWatch={ways.watch}
           onLookAt={ways.lookAt}
           onLookAtPerson={(personId) => {
-            ways.open({ kind: 'person', personId });
+            ways.open({ kind: "person", personId });
           }}
           onLookAtShow={ways.lookAtShow}
           onBack={ways.back}
           onToTheRemote={ways.toTheVideoRemote}
-          onStartParty={ways.watchTogether}
+          {...(mayJoinParties ? { onStartParty: ways.watchTogether } : {})}
         />
       );
-    case 'show':
+    case "show":
       return (
         <AShow
           libraryId={page.libraryId}
@@ -70,7 +76,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onToTheRemote={ways.toTheVideoRemote}
         />
       );
-    case 'series':
+    case "series":
       return (
         <AProgrammeBySeries
           seriesId={page.seriesId}
@@ -82,7 +88,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onRequestMore={ways.requestMore}
         />
       );
-    case 'collection':
+    case "collection":
       return (
         <ACollection
           collectionId={page.collectionId}
@@ -91,7 +97,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onBack={ways.back}
         />
       );
-    case 'person':
+    case "person":
       return (
         <APerson
           personId={page.personId}
@@ -101,7 +107,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onBack={ways.back}
         />
       );
-    case 'asking':
+    case "asking":
       return (
         <AnAskable
           kind={page.about}
@@ -114,12 +120,12 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onAskAbout={ways.askAbout}
           onPlay={ways.watchFromWhereLeft}
           onLookAtPerson={(personId) => {
-            ways.open({ kind: 'person', personId });
+            ways.open({ kind: "person", personId });
           }}
           onBack={ways.back}
         />
       );
-    case 'browsing':
+    case "browsing":
       return (
         <ACatalogueList
           browsing={page.browsing}
@@ -128,9 +134,9 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onBack={ways.back}
         />
       );
-    case 'calendar':
+    case "calendar":
       return <TheCalendar onOpen={ways.open} onBack={ways.back} />;
-    case 'downloads':
+    case "downloads":
       return (
         <TheDownloads
           onWatch={ways.watchHeld}
@@ -138,17 +144,17 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onBack={ways.back}
         />
       );
-    case 'requests':
+    case "requests":
       return <TheRequests onAsk={ways.askAbout} onBack={ways.back} />;
-    case 'inbox':
+    case "inbox":
       return <TheNotifications onOpen={ways.open} onJoin={ways.join} onBack={ways.back} />;
-    case 'me':
+    case "me":
       return (
         <TheAccount
           onBack={ways.back}
           onWatch={ways.watch}
           onRead={(bookId) => {
-            ways.open({ kind: 'book', bookId });
+            ways.open({ kind: "book", bookId });
           }}
           onWatchHeld={ways.watchHeld}
           onPlaying={ways.openWhatIsHeard}
@@ -159,31 +165,31 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onElsewhere={ways.goElsewhere}
         />
       );
-    case 'account':
+    case "account":
       return (
         <TheAccountPage
           panel={page.panel}
           onBack={ways.back}
           onWatch={ways.watch}
           onRead={(bookId) => {
-            ways.open({ kind: 'book', bookId });
+            ways.open({ kind: "book", bookId });
           }}
         />
       );
-    case 'album':
+    case "album":
       return (
         <AnAlbum
           albumId={page.albumId}
           onAlbum={ways.toAlbum}
           onArtist={ways.toArtist}
           onCompilations={() => {
-            ways.open({ kind: 'compilations' });
+            ways.open({ kind: "compilations" });
           }}
           onPlaylist={ways.toPlaylist}
           onBack={ways.back}
         />
       );
-    case 'artist':
+    case "artist":
       return (
         <AnArtist
           artistId={page.artistId}
@@ -191,12 +197,12 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onArtist={ways.toArtist}
           onPlaylist={ways.toPlaylist}
           onAsk={(albumId) => {
-            ways.askAbout('album', albumId);
+            ways.askAbout("album", albumId);
           }}
           onBack={ways.back}
         />
       );
-    case 'playlist':
+    case "playlist":
       return (
         <APlaylist
           playlistId={page.playlistId}
@@ -207,19 +213,19 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onBack={ways.back}
         />
       );
-    case 'book':
+    case "book":
       return (
         <ABook
           bookId={page.bookId}
           onRead={(bookId, chapterId, isFromTheStart) => {
-            ways.open({ kind: 'reading', bookId, chapterId, isFromTheStart });
+            ways.open({ kind: "reading", bookId, chapterId, isFromTheStart });
           }}
           onListen={ways.toTheListeningPlayer}
           onAskAbout={ways.askAbout}
           onBack={ways.back}
         />
       );
-    case 'reading':
+    case "reading":
       return (
         <AReader
           bookId={page.bookId}
@@ -228,15 +234,15 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onBack={ways.back}
         />
       );
-    case 'television':
+    case "television":
       return <ATelevisionToSignIn code={page.code} askedFrom={page.askedFrom} onBack={ways.back} />;
-    case 'albums':
+    case "albums":
       return <TheAlbums onAlbum={ways.toAlbum} onBack={ways.back} />;
-    case 'compilations':
+    case "compilations":
       return <TheAlbums onlyCompilations onAlbum={ways.toAlbum} onBack={ways.back} />;
-    case 'artists':
+    case "artists":
       return <TheArtists onArtist={ways.toArtist} onBack={ways.back} />;
-    case 'liked':
+    case "liked":
       return (
         <TheLikedSongs
           onAlbum={ways.toAlbum}
@@ -245,7 +251,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onBack={ways.back}
         />
       );
-    case 'mix':
+    case "mix":
       return (
         <AMix
           mixId={page.mixId}
@@ -256,20 +262,20 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onBack={ways.back}
         />
       );
-    case 'podcast':
+    case "podcast":
       return <APodcast showKey={page.showKey} onBack={ways.back} />;
-    case 'playing':
+    case "playing":
       return (
         <TheMusicPlayer
           onArtist={ways.toArtist}
           onAlbum={ways.toAlbum}
           onBack={ways.back}
-          {...(watchParty === null ? {} : { watchParty })}
+          {...(watchParty === null || !mayJoinParties ? {} : { watchParty })}
         />
       );
-    case 'listening':
+    case "listening":
       return <TheListeningPlayer onBack={ways.back} />;
-    case 'remote':
+    case "remote":
       return <TheVideoRemote onBack={ways.back} onPlayHere={ways.watch} />;
   }
 };
@@ -283,6 +289,8 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
  * @param isCovered - Whether the player is over it.
  * @param mayRequest - Whether this server lets them ask for things.
  * @param watchParty - The party the music player follows, handed only to the music player.
+ * @param mayJoinParties - Whether the profile watching may start or join a party, without which
+ *   nothing offers one.
  */
 const OnePage = (props: APageInTheStackProps) => (
   <UnderThePlayer isCovered={props.isCovered}>
@@ -296,6 +304,6 @@ const OnePage = (props: APageInTheStackProps) => (
 
 const APageInTheStack = memo(OnePage);
 
-APageInTheStack.displayName = 'APageInTheStack';
+APageInTheStack.displayName = "APageInTheStack";
 
 export { APageInTheStack };

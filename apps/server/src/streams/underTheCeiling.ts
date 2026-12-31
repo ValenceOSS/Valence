@@ -1,4 +1,4 @@
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 
 /**
  * A client's description of itself, held to the highest bitrate its account may stream at, so the

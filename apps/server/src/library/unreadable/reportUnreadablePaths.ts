@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from "@ValenceI18n/MessageSchema";
 
 /**
  * Tells why each place a scan's walk could not look into was not read, rather than leaving whatever
@@ -11,8 +11,8 @@ import type { Said } from '@ValenceI18n/SaidSchema';
  */
 const reportUnreadablePaths = async (
   paths: readonly string[],
-  explain: ((path: string) => Promise<Said>) | undefined,
-  onProblem: ((path: string, reason: Said) => void) | undefined,
+  explain: ((path: string) => Promise<Message>) | undefined,
+  onProblem: ((path: string, reason: Message) => void) | undefined,
 ): Promise<void> => {
   if (explain === undefined || onProblem === undefined) {
     return;

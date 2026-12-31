@@ -1,7 +1,5 @@
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { describeCatalogueCard } from '@ValenceScreens/components/AskableDialog/describeCatalogueCard';
-import { askingOf } from '@ValenceScreens/requests/askingOf';
-import type { AskableBookTileProps } from './AskableBookTile.types';
+import { CatalogueTile } from "@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile";
+import type { AskableBookTileProps } from "./AskableBookTile.types";
 
 /**
  * One book that can be asked for, drawn as a poster card: who wrote it and when, where it stands with
@@ -12,19 +10,15 @@ import type { AskableBookTileProps } from './AskableBookTile.types';
  * @param onAsk - Told what was chosen, in the form the address knows it by.
  */
 const AskableBookTile = ({ title, onAsk }: AskableBookTileProps) => (
-  <MediaCard
-    title={title.title}
+  <CatalogueTile
+    title={title}
     subtitle={[title.subtitle, title.year?.toString() ?? null]
       .filter((part) => part !== null)
-      .join(' · ')}
-    {...describeCatalogueCard(title)}
-    {...(title.posterUrl === null ? {} : { imageUrl: title.posterUrl })}
-    onSelect={() => {
-      onAsk(askingOf(title));
-    }}
+      .join(" · ")}
+    onAsk={onAsk}
   />
 );
 
-AskableBookTile.displayName = 'AskableBookTile';
+AskableBookTile.displayName = "AskableBookTile";
 
 export { AskableBookTile };

@@ -1,20 +1,20 @@
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { deviceOwnerOf } from '@ValenceServer/devices/deviceOwnerOf';
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { deviceOwnerOf } from "@ValenceServer/devices/deviceOwnerOf";
 import {
   commandVideoDeviceRoute,
   listVideoDevicesRoute,
   reportNowWatchingRoute,
-} from '@ValenceServer/routes/VideoDeviceRoute';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { VideoDevices } from './createVideoDevices';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/VideoDeviceRoute";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { VideoDevices } from "./createVideoDevices";
+import { refuse } from "@ValenceI18n/refuse";
 
 type VideoDeviceRouteOptions = {
   viewerOf: (headers: Headers) => Promise<Viewer | null>;
   devices: VideoDevices;
 };
 
-const NOBODY = refuse('error.common.nobodyIsSignedIn');
+const NOBODY = refuse("error.common.nobodyIsSignedIn");
 
 /**
  * Serves the list of somebody's devices to send a film to, what each says it is watching, and the
@@ -44,11 +44,11 @@ const registerVideoDeviceRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    const { clientId, nowWatching } = context.req.valid('json');
+    const { clientId, nowWatching } = context.req.valid("json");
 
     return devices.report(owner, clientId, nowWatching)
       ? context.json({ ok: true }, 200)
-      : context.json(refuse('error.common.thatDeviceIsNotConnected'), 404);
+      : context.json(refuse("error.common.thatDeviceIsNotConnected"), 404);
   });
 
   app.openapi(commandVideoDeviceRoute, async (context) => {
@@ -58,12 +58,12 @@ const registerVideoDeviceRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    const { fromClientId, command } = context.req.valid('json');
-    const sent = devices.command(owner, fromClientId, context.req.valid('param').clientId, command);
+    const { fromClientId, command } = context.req.valid("json");
+    const sent = devices.command(owner, fromClientId, context.req.valid("param").clientId, command);
 
     return sent
       ? context.json({ ok: true }, 200)
-      : context.json(refuse('error.common.thatDeviceIsNotOneOf'), 404);
+      : context.json(refuse("error.common.thatDeviceIsNotOneOf"), 404);
   });
 };
 

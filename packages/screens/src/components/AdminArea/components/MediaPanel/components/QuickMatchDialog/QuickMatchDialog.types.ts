@@ -1,4 +1,4 @@
-type QuickMatchTitle = { mediaId: string; name: string; year: number | null; kind: 'tv' | 'movie' };
+type QuickMatchTitle = { mediaId: string; name: string; year: number | null; kind: "tv" | "movie" };
 
 type QuickMatchDialogProps = {
   titles: readonly QuickMatchTitle[] | null;

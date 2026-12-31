@@ -1,7 +1,7 @@
-import { readStarCount } from '@ValenceCore/project/readStarCount';
-import { githubHeaders } from '@ValenceMetrics/github/githubHeaders';
+import { readStarCount } from "@ValenceCore/project/readStarCount";
+import { githubHeaders } from "@ValenceMetrics/github/githubHeaders";
 
-const REPOSITORY_API_URL = 'https://api.github.com/repos/ValenceOSS/Valence';
+const REPOSITORY_API_URL = "https://api.github.com/repos/ValenceOSS/Valence";
 
 /**
  * Asks GitHub how many people have starred the project, kept for an hour between asks.

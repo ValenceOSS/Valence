@@ -1,7 +1,7 @@
-import { useId } from 'react';
-import { Well } from '@ValenceUI/Well';
-import { cn } from '@ValenceUI/cn';
-import type { HeadedSectionProps } from './HeadedSection.types';
+import { useId } from "react";
+import { Well } from "@ValenceUI/Well";
+import { cn } from "@ValenceUI/cn";
+import type { HeadedSectionProps } from "./HeadedSection.types";
 
 /**
  * A part of a page with a heading, laid flat on the page: a small title over a thin line, with
@@ -24,7 +24,7 @@ const HeadedSection = ({
   const headingId = useId();
 
   return (
-    <section aria-labelledby={headingId} className={cn('flex flex-col gap-3', className)}>
+    <section aria-labelledby={headingId} className={cn("flex flex-col gap-3", className)}>
       <header className="flex min-h-8 flex-wrap items-center justify-between gap-2">
         <h2 id={headingId} className="text-xs font-medium text-text-muted">
           {title}
@@ -40,6 +40,6 @@ const HeadedSection = ({
   );
 };
 
-HeadedSection.displayName = 'HeadedSection';
+HeadedSection.displayName = "HeadedSection";
 
 export { HeadedSection };

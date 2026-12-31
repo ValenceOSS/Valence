@@ -1,19 +1,19 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from "@ValenceI18n/MessageSchema";
 import type {
   ServiceEvent,
   DownloadQueue,
   DownloadStreamFrame,
-} from '@ValenceContracts/schemas/DownloadQueue';
+} from "@ValenceContracts/schemas/DownloadQueue";
 
 const REMEMBERED = 1000;
 
 type RelayDownloadsOptions = {
-  stream: (onFrame: (frame: DownloadStreamFrame) => void, signal: AbortSignal) => Promise<Said>;
+  stream: (onFrame: (frame: DownloadStreamFrame) => void, signal: AbortSignal) => Promise<Message>;
   onQueue: (queue: DownloadQueue) => void;
   onEvent: (event: ServiceEvent) => void | Promise<void>;
   acknowledge: (ids: number[]) => Promise<void>;
   onConnected: () => void;
-  onLost: (reason: Said) => void;
+  onLost: (reason: Message) => void;
   wait: (afterMs: number) => Promise<void>;
   retryMs: number;
   keepGoing: () => boolean;
@@ -66,7 +66,7 @@ const relayDownloads = async ({
         onConnected();
       }
 
-      if (frame.kind === 'queue') {
+      if (frame.kind === "queue") {
         onQueue(frame.queue);
 
         return;

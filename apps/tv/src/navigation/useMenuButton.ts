@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
-import { BackHandler, TVEventControl } from 'react-native';
-import { menuKeyClaims } from '@ValenceTv/navigation/menuKeyClaims';
+import { useEffect } from "react";
+import { BackHandler, TVEventControl } from "react-native";
+import { menuKeyClaims } from "@ValenceTv/navigation/menuKeyClaims";
 
 /**
  * Takes the remote's Menu button to mean "back a step", while there is a step to go back to.
@@ -34,7 +34,7 @@ const useMenuButton = (back: (() => void) | null, isInside = false): void => {
       TVEventControl.enableTVMenuKey();
     }
 
-    const listening = BackHandler.addEventListener('hardwareBackPress', () => {
+    const listening = BackHandler.addEventListener("hardwareBackPress", () => {
       back();
 
       return true;

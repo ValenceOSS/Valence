@@ -1,31 +1,31 @@
-import { useDeferredValue } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { Image as ImageIcon, ImagePlus, RotateCcw } from '@keyline-icons/react-native';
+import { useDeferredValue } from "react";
+import { StyleSheet, View } from "react-native";
+import { Image as ImageIcon, ImagePlus, RotateCcw } from "@keyline-icons/react-native";
 import {
   UIImagePickerPreferredAssetRepresentationMode,
   launchImageLibraryAsync,
-} from 'expo-image-picker';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Slider } from '@ValenceMobile/components/Slider/Slider';
-import { APhotoFilters } from '@ValenceMobile/components/AFaceEditor/components/APhotoFilters/APhotoFilters';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { isUnframed } from '@ValenceCore/pictures/isUnframed';
-import type { APhotoStudioProps } from './APhotoStudio.types';
-import { say } from '@ValenceI18n/say';
-import { MOST_FRAME_ZOOM } from '@ValenceContracts/constants/MOST_FRAME_ZOOM';
+} from "expo-image-picker";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Slider } from "@ValenceMobile/components/Slider/Slider";
+import { APhotoFilters } from "@ValenceMobile/components/AFaceEditor/components/APhotoFilters/APhotoFilters";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { isUnframed } from "@ValenceCore/pictures/isUnframed";
+import type { APhotoStudioProps } from "./APhotoStudio.types";
+import { t } from "@ValenceI18n/t";
+import { MOST_FRAME_ZOOM } from "@ValenceContracts/constants/MOST_FRAME_ZOOM";
 
 const UNFRAMED = { zoom: 1, x: 0, y: 0 };
 
 const GREYED = 0.4;
 
 const styles = StyleSheet.create({
-  buttons: { flexDirection: 'row', gap: 10 },
+  buttons: { flexDirection: "row", gap: 10 },
   half: { flex: 1 },
   section: { gap: 14 },
   slider: { flex: 1 },
-  zoom: { alignItems: 'center', flexDirection: 'row', gap: 12 },
+  zoom: { alignItems: "center", flexDirection: "row", gap: 12 },
 });
 
 /**
@@ -47,7 +47,7 @@ const APhotoStudio = ({ frame, uri, filter, onPick, onFrame, onFilter }: APhotoS
 
   const choose = async () => {
     const chosen = await launchImageLibraryAsync({
-      mediaTypes: ['images'],
+      mediaTypes: ["images"],
       quality: 0.85,
       preferredAssetRepresentationMode: UIImagePickerPreferredAssetRepresentationMode.Compatible,
     });
@@ -59,19 +59,19 @@ const APhotoStudio = ({ frame, uri, filter, onPick, onFrame, onFilter }: APhotoS
 
     onPick({ uri: asset.uri, isVideo: false });
     onFrame(UNFRAMED);
-    onFilter('original');
+    onFilter("original");
   };
 
   return (
     <View style={styles.section}>
       <View
         style={[styles.zoom, { opacity: hasPicture ? 1 : GREYED }]}
-        pointerEvents={hasPicture ? 'auto' : 'none'}
+        pointerEvents={hasPicture ? "auto" : "none"}
       >
         <Icon of={ImageIcon} size={14} colour={colours.textMuted} />
         <View style={styles.slider}>
           <Slider
-            label={say('common.zoom')}
+            label={t("common.zoom")}
             value={frame.zoom - 1}
             furthest={MOST_FRAME_ZOOM - 1}
             colour={colours.text}
@@ -98,7 +98,7 @@ const APhotoStudio = ({ frame, uri, filter, onPick, onFrame, onFilter }: APhotoS
               void choose();
             }}
           >
-            {hasPicture ? say('common.chooseAnother') : say('common.chooseAPicture')}
+            {hasPicture ? t("common.chooseAnother") : t("common.chooseAPicture")}
           </Button>
         </View>
         <View style={styles.half}>
@@ -111,7 +111,7 @@ const APhotoStudio = ({ frame, uri, filter, onPick, onFrame, onFilter }: APhotoS
               onFrame(UNFRAMED);
             }}
           >
-            {say('common.resetPosition')}
+            {t("common.resetPosition")}
           </Button>
         </View>
       </View>
@@ -123,6 +123,6 @@ const APhotoStudio = ({ frame, uri, filter, onPick, onFrame, onFilter }: APhotoS
   );
 };
 
-APhotoStudio.displayName = 'APhotoStudio';
+APhotoStudio.displayName = "APhotoStudio";
 
 export { APhotoStudio };

@@ -1,6 +1,6 @@
-import { randomUUID } from 'node:crypto';
-import { basename, dirname, join } from 'node:path';
-import type { UploadSession } from '@ValenceServer/uploads/UploadSession';
+import { randomUUID } from "node:crypto";
+import { basename, dirname, join } from "node:path";
+import type { UploadSession } from "@ValenceServer/uploads/UploadSession";
 
 /**
  * A new upload's record, before anything has arrived: its id, the hidden staging file beside where

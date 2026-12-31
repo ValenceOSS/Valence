@@ -9,7 +9,7 @@ const MEDIA_TYPE = /^(?:video\/|audio\/|application\/octet-stream$|application\/
  * @returns The type the provider gave where it is a media one, else the fallback.
  */
 const mediaTypeOf = (declared: string | null, fallback: string): string => {
-  const type = (declared ?? '').split(';')[0]?.trim() ?? '';
+  const type = (declared ?? "").split(";")[0]?.trim() ?? "";
 
   return MEDIA_TYPE.test(type) ? type : fallback;
 };

@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { ReactNode } from "react";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type SessionPillProps = {
   children: ReactNode;
-  glyph?: IconGlyph;
-  side?: 'left' | 'right';
+  glyph?: Glyph;
+  side?: "left" | "right";
 };
 
 export type { SessionPillProps };

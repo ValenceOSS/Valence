@@ -1,7 +1,7 @@
 import type {
   PreTranscodeTarget,
   PreTranscodeTargetProgress,
-} from '@ValenceContracts/schemas/PreTranscoding';
+} from "@ValenceContracts/schemas/PreTranscoding";
 
 type DraftRung = {
   id: string;

@@ -8,9 +8,9 @@ const isAnAlbumLookup = (url: string): boolean => {
   const { host, pathname, searchParams } = new URL(url);
 
   return (
-    host === 'musicbrainz.org' &&
-    ((pathname === '/ws/2/release' && searchParams.has('release-group')) ||
-      pathname.startsWith('/ws/2/release-group/'))
+    host === "musicbrainz.org" &&
+    ((pathname === "/ws/2/release" && searchParams.has("release-group")) ||
+      pathname.startsWith("/ws/2/release-group/"))
   );
 };
 

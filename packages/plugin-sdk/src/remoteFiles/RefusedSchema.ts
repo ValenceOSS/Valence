@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { RemoteRefusalSchema } from './RemoteRefusalSchema';
+import { z } from "zod";
+import { RemoteRefusalSchema } from "./RemoteRefusalSchema";
 
 const RefusedSchema = z.object({ refused: RemoteRefusalSchema });
 

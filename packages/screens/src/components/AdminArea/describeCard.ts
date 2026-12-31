@@ -1,5 +1,5 @@
-import type { Monitor } from '@ValenceClient/admin/fetchAdmin';
-import { say } from '@ValenceI18n/say';
+import type { Monitor } from "@ValenceClient/admin/fetchAdmin";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Names the card on the overview, and says in the same line what it would not tell us.
@@ -12,17 +12,17 @@ import { say } from '@ValenceI18n/say';
  * @param graphics - What the monitor read from the card, or null where there is nothing readable.
  * @returns The line to print against "Graphics".
  */
-const describeCard = (graphics: Monitor['resources']['graphics']): string => {
+const describeCard = (graphics: Monitor["resources"]["graphics"]): string => {
   if (graphics === null) {
-    return say('screens.adminArea.describeCard.noneValenceCanRead');
+    return t("screens.adminArea.describeCard.noneValenceCanRead");
   }
 
-  if (graphics.measured === 'valenceOnly') {
-    return say('screens.adminArea.describeCard.nameValencesOwnWorkOnly', { name: graphics.name });
+  if (graphics.measured === "valenceOnly") {
+    return t("screens.adminArea.describeCard.nameValencesOwnWorkOnly", { name: graphics.name });
   }
 
   return graphics.encoderPercent === null
-    ? say('screens.adminArea.describeCard.nameEncoderNotReadable', { name: graphics.name })
+    ? t("screens.adminArea.describeCard.nameEncoderNotReadable", { name: graphics.name })
     : graphics.name;
 };
 

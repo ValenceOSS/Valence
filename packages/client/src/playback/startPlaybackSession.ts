@@ -1,25 +1,25 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import { z } from 'zod';
-import { PlaybackPlanSchema } from '@ValenceContracts/schemas/PlaybackPlan';
-import { TranscodeReuseSchema } from '@ValenceContracts/schemas/TranscodeReuse';
-import { KeptCopySchema } from '@ValenceContracts/schemas/KeptCopy';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
-import type { QualityPreference } from './qualityPreference';
-import { say } from '@ValenceI18n/say';
-import type { Converted } from '@ValenceContracts/schemas/Converted';
-import { PlaybackProblemSchema } from '@ValenceContracts/schemas/PlaybackProblem';
-import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
-import type { PlaybackStartReason } from '@ValenceContracts/schemas/PlaybackStartReason';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { t } from "@ValenceI18n/t";
+import { z } from "zod";
+import { PlaybackPlanSchema } from "@ValenceContracts/schemas/PlaybackPlan";
+import { TranscodeReuseSchema } from "@ValenceContracts/schemas/TranscodeReuse";
+import { KeptCopySchema } from "@ValenceContracts/schemas/KeptCopy";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
+import type { QualityPreference } from "./qualityPreference";
+import type { Converted } from "@ValenceContracts/schemas/Converted";
+import { PlaybackProblemSchema } from "@ValenceContracts/schemas/PlaybackProblem";
+import type { PlaybackProblem } from "@ValenceContracts/schemas/PlaybackProblem";
+import type { PlaybackStartReason } from "@ValenceContracts/schemas/PlaybackStartReason";
 
 const DeliverySchema = z.union([
   z.object({
-    kind: z.literal('hls'),
+    kind: z.literal("hls"),
     manifestUrl: z.string().min(1),
     dashUrl: z.string().min(1).nullable().default(null),
   }),
-  z.object({ kind: z.literal('direct'), url: z.string().min(1) }),
+  z.object({ kind: z.literal("direct"), url: z.string().min(1) }),
 ]);
 
 const StartedSessionSchema = z.object({
@@ -27,7 +27,7 @@ const StartedSessionSchema = z.object({
   delivery: DeliverySchema,
   mode: z.string(),
   plan: PlaybackPlanSchema,
-  warnings: z.array(SaidSchema).default([]),
+  warnings: z.array(MessageSchema).default([]),
   reuse: TranscodeReuseSchema.nullable().default(null),
   keptCopies: z.array(KeptCopySchema).default([]),
   playsEpisodesGapless: z.boolean().optional(),
@@ -36,22 +36,22 @@ const StartedSessionSchema = z.object({
 type StartedSession = z.infer<typeof StartedSessionSchema>;
 
 type StartOutcome =
-  | { kind: 'started'; session: StartedSession }
-  | { kind: 'failed'; reason: string; problem: PlaybackProblem };
+  | { kind: "started"; session: StartedSession }
+  | { kind: "failed"; reason: string; problem: PlaybackProblem };
 
 const ErrorSchema = z.object({ error: z.string(), problem: PlaybackProblemSchema.optional() });
 
 const GONE = 404;
 
 const PROBLEMS_BY_STATUS: Readonly<Record<number, PlaybackProblem>> = {
-  401: 'signedOut',
-  403: 'signedOut',
-  404: 'missing',
-  422: 'unconvertible',
-  429: 'tooManyStreams',
-  502: 'unreachable',
-  503: 'unreachable',
-  504: 'unreachable',
+  401: "signedOut",
+  403: "signedOut",
+  404: "missing",
+  422: "unconvertible",
+  429: "tooManyStreams",
+  502: "unreachable",
+  503: "unreachable",
+  504: "unreachable",
 };
 
 /**
@@ -101,8 +101,8 @@ const startPlaybackSession = async (
   audioLanguage?: string,
 ): Promise<StartOutcome> => {
   const response = await fetch(`/api/playback/${mediaId}/session`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({
       deviceProfile,
       clientId,
@@ -110,13 +110,13 @@ const startPlaybackSession = async (
       ...(audioStreamIndex === undefined ? {} : { audioStreamIndex }),
       ...(audioLanguage === undefined ? {} : { audioLanguage }),
       ...(requestedQuality === undefined ||
-      requestedQuality === 'original' ||
-      requestedQuality === 'auto'
+      requestedQuality === "original" ||
+      requestedQuality === "auto"
         ? {}
         : { requestedQuality }),
       ...(subtitleStreamIndex === undefined ? {} : { subtitleStreamIndex }),
       ...(burnInSubtitleId === undefined ? {} : { burnInSubtitleId }),
-      ...(requestedQuality === 'auto' ? { isAdaptive: true } : {}),
+      ...(requestedQuality === "auto" ? { isAdaptive: true } : {}),
       ...(converted === undefined ? {} : { converted }),
       ...(isCast === true ? { isCast } : {}),
       ...(isReadiedAhead === true ? { isReadiedAhead } : {}),
@@ -128,9 +128,9 @@ const startPlaybackSession = async (
 
   if (response === null) {
     return {
-      kind: 'failed',
-      reason: say('common.theServerCouldNotBeReached'),
-      problem: 'unreachable',
+      kind: "failed",
+      reason: t("common.theServerCouldNotBeReached"),
+      problem: "unreachable",
     };
   }
 
@@ -138,16 +138,16 @@ const startPlaybackSession = async (
     const body = ErrorSchema.safeParse(await response.json().catch(() => null));
 
     return {
-      kind: 'failed',
+      kind: "failed",
       reason: body.success
         ? body.data.error
-        : say('client.playback.startPlaybackSession.valenceAskedForSomethingTheServer', {
+        : t("client.playback.startPlaybackSession.valenceAskedForSomethingTheServer", {
             status: response.status.toString(),
           }),
       problem:
         (body.success ? body.data.problem : undefined) ??
         PROBLEMS_BY_STATUS[response.status] ??
-        'unknown',
+        "unknown",
     };
   }
 
@@ -155,13 +155,13 @@ const startPlaybackSession = async (
 
   if (!parsed.success) {
     return {
-      kind: 'failed',
-      reason: say('client.playback.startPlaybackSession.theServerSentAResponseValence'),
-      problem: 'unknown',
+      kind: "failed",
+      reason: t("client.playback.startPlaybackSession.theServerSentAResponseValence"),
+      problem: "unknown",
     };
   }
 
-  return { kind: 'started', session: parsed.data };
+  return { kind: "started", session: parsed.data };
 };
 
 /**
@@ -182,10 +182,10 @@ const stopPlaybackSession = async (
   clientId?: string,
   keepalive = false,
 ): Promise<void> => {
-  const asked = clientId === undefined ? '' : `?clientId=${encodeURIComponent(clientId)}`;
+  const asked = clientId === undefined ? "" : `?clientId=${encodeURIComponent(clientId)}`;
 
   await fetch(`/api/playback/session/${sessionId}${asked}`, {
-    method: 'DELETE',
+    method: "DELETE",
     keepalive,
   }).catch(() => undefined);
 };
@@ -200,7 +200,7 @@ const stopPlaybackSession = async (
  */
 const stopWatching = async (clientId: string, keepalive = false): Promise<void> => {
   await fetch(`/api/presence/${clientId}/watching`, {
-    method: 'DELETE',
+    method: "DELETE",
     keepalive,
   }).catch(() => undefined);
 };
@@ -219,21 +219,21 @@ const heartbeatPlaybackSession = async (
   sessionId: string,
   isPlaying: boolean,
   clientId?: string,
-): Promise<'alive' | 'gone' | 'unanswered'> => {
-  const asked = clientId === undefined ? '' : `?clientId=${encodeURIComponent(clientId)}`;
+): Promise<"alive" | "gone" | "unanswered"> => {
+  const asked = clientId === undefined ? "" : `?clientId=${encodeURIComponent(clientId)}`;
   const answer = await fetch(`/api/playback/session/${sessionId}/heartbeat${asked}`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ isPlaying }),
   }).catch(() => null);
 
   return answer === null
-    ? 'unanswered'
+    ? "unanswered"
     : answer.status === GONE
-      ? 'gone'
+      ? "gone"
       : answer.ok
-        ? 'alive'
-        : 'unanswered';
+        ? "alive"
+        : "unanswered";
 };
 
 /**
@@ -256,8 +256,8 @@ const sendPresenceHeartbeat = async (
   },
 ): Promise<void> => {
   await fetch(`/api/presence/${clientId}/heartbeat`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ isPlaying, ...(health === undefined ? {} : { health }) }),
   }).catch(() => undefined);
 };
@@ -272,41 +272,41 @@ const sendPresenceHeartbeat = async (
 const describeWhy = (plan: PlaybackPlan): string[] => {
   const reasons: string[] = [];
 
-  if (plan.video.kind === 'transcode') {
+  if (plan.video.kind === "transcode") {
     reasons.push(
-      say('client.playback.startPlaybackSession.videoDetail', {
-        detail: sayAgain(plan.video.reason.detail),
+      t("client.playback.startPlaybackSession.videoDetail", {
+        detail: translateMessage(plan.video.reason.detail),
       }),
     );
   }
 
-  if (plan.audio.kind === 'transcode') {
+  if (plan.audio.kind === "transcode") {
     reasons.push(
-      say('client.playback.startPlaybackSession.audioDetail', {
-        detail: sayAgain(plan.audio.reason.detail),
+      t("client.playback.startPlaybackSession.audioDetail", {
+        detail: translateMessage(plan.audio.reason.detail),
       }),
     );
   }
 
-  if (plan.container.kind === 'remux') {
+  if (plan.container.kind === "remux") {
     reasons.push(
-      say('client.playback.startPlaybackSession.containerDetail', {
-        detail: sayAgain(plan.container.reason.detail),
+      t("client.playback.startPlaybackSession.containerDetail", {
+        detail: translateMessage(plan.container.reason.detail),
       }),
     );
   }
 
-  if (plan.subtitles.kind === 'burnIn') {
+  if (plan.subtitles.kind === "burnIn") {
     reasons.push(
-      say('client.playback.startPlaybackSession.subtitlesDetail', {
-        detail: sayAgain(plan.subtitles.reason.detail),
+      t("client.playback.startPlaybackSession.subtitlesDetail", {
+        detail: translateMessage(plan.subtitles.reason.detail),
       }),
     );
   }
 
   return reasons.length > 0
     ? reasons
-    : [say('client.playback.startPlaybackSession.playingWithoutAnyConversion')];
+    : [t("client.playback.startPlaybackSession.playingWithoutAnyConversion")];
 };
 
 export type { StartedSession, StartOutcome };

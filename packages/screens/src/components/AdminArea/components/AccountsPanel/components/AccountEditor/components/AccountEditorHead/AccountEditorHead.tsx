@@ -1,9 +1,9 @@
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
-import { AccountStanding } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountStanding/AccountStanding';
-import { say } from '@ValenceI18n/say';
-import type { AccountEditorHeadProps } from './AccountEditorHead.types';
+import { Badge } from "@ValenceUI/Badge";
+import { Button } from "@ValenceUI/Button";
+import { AccountFace } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace";
+import { AccountStanding } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountStanding/AccountStanding";
+import { t } from "@ValenceI18n/t";
+import type { AccountEditorHeadProps } from "./AccountEditorHead.types";
 
 /**
  * Whose account an administrator has open, at the top of its list as somebody's own account heads
@@ -24,8 +24,8 @@ const AccountEditorHead = ({
   onChangeFace,
 }: AccountEditorHeadProps) => {
   const since = new Date(account.createdAt).toLocaleDateString(undefined, {
-    month: 'long',
-    year: 'numeric',
+    month: "long",
+    year: "numeric",
   });
   const face = (
     <span className="flex size-23 rounded-full bg-on-scrim/15 p-1.5">
@@ -43,7 +43,7 @@ const AccountEditorHead = ({
           size="none"
           isPill
           isIconOnly
-          label={say('common.changePicture')}
+          label={t("common.changePicture")}
           isLoading={isSendingFace}
           onClick={onChangeFace}
         >
@@ -59,7 +59,7 @@ const AccountEditorHead = ({
 
           {account.isAdministrator ? (
             <Badge size="sm" tone="solid">
-              {say('screens.accountDialog.admin')}
+              {t("screens.accountDialog.admin")}
             </Badge>
           ) : null}
         </span>
@@ -71,13 +71,13 @@ const AccountEditorHead = ({
         ) : null}
 
         <span className="truncate text-xs font-medium text-text/80">
-          {say('common.watchingSince', { when: since })}
+          {t("common.watchingSince", { when: since })}
         </span>
       </div>
     </div>
   );
 };
 
-AccountEditorHead.displayName = 'AccountEditorHead';
+AccountEditorHead.displayName = "AccountEditorHead";
 
 export { AccountEditorHead };

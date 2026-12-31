@@ -1,9 +1,9 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
-import type { Reachability } from '@ValenceClient/platform/Platform.types';
-import { useOfflineMode } from './useOfflineMode';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
+import type { Reachability } from "@ValenceClient/platform/Platform.types";
+import { useOfflineMode } from "./useOfflineMode";
 
 const aReach = () => {
   const listeners = new Set<(isReachable: boolean) => void>();
@@ -37,14 +37,14 @@ afterEach(() => {
   forgetPlatform();
 });
 
-describe('useOfflineMode', () => {
-  it('is online while the server is answering', () => {
+describe("useOfflineMode", () => {
+  it("is online while the server is answering", () => {
     installPlatform(aFakePlatform());
 
     expect(renderHook(() => useOfflineMode()).result.current.isOffline).toBe(false);
   });
 
-  it('goes offline when the server stops answering', () => {
+  it("goes offline when the server stops answering", () => {
     const reach = aReach();
 
     installPlatform(aFakePlatform({ reachability: reach.reachability }));
@@ -58,7 +58,7 @@ describe('useOfflineMode', () => {
     expect(result.current.isOffline).toBe(true);
   });
 
-  it('comes back on its own when the server does', () => {
+  it("comes back on its own when the server does", () => {
     const reach = aReach();
 
     installPlatform(aFakePlatform({ reachability: reach.reachability }));
@@ -76,7 +76,7 @@ describe('useOfflineMode', () => {
     expect(result.current.isOffline).toBe(false);
   });
 
-  it('goes offline because somebody asked, with the server still there', () => {
+  it("goes offline because somebody asked, with the server still there", () => {
     installPlatform(aFakePlatform());
 
     const { result } = renderHook(() => useOfflineMode());
@@ -92,7 +92,7 @@ describe('useOfflineMode', () => {
     ]).toEqual([true, true, true]);
   });
 
-  it('tells every part of the app, not only the one that asked', () => {
+  it("tells every part of the app, not only the one that asked", () => {
     installPlatform(aFakePlatform());
 
     const asking = renderHook(() => useOfflineMode());
@@ -111,7 +111,7 @@ describe('useOfflineMode', () => {
     expect(elsewhere.result.current.isOffline).toBe(false);
   });
 
-  it('stays offline while it was asked for, even once the server is back', () => {
+  it("stays offline while it was asked for, even once the server is back", () => {
     const reach = aReach();
 
     installPlatform(aFakePlatform({ reachability: reach.reachability }));
@@ -130,7 +130,7 @@ describe('useOfflineMode', () => {
     expect(result.current.isOffline).toBe(true);
   });
 
-  it('leaves a client that can keep nothing alone, however bad its network', () => {
+  it("leaves a client that can keep nothing alone, however bad its network", () => {
     const reach = aReach();
 
     installPlatform(aFakePlatform({ canKeepFiles: () => false, reachability: reach.reachability }));
@@ -144,16 +144,16 @@ describe('useOfflineMode', () => {
     expect([result.current.isOffline, result.current.canGoOffline]).toEqual([false, false]);
   });
 
-  it('picks up an offline that was asked for before this window opened', () => {
+  it("picks up an offline that was asked for before this window opened", () => {
     const platform = aFakePlatform();
 
-    platform.store.write('valence.offline.chosen', 'yes');
+    platform.store.write("valence.offline.chosen", "yes");
     installPlatform(platform);
 
     expect(renderHook(() => useOfflineMode()).result.current.isOffline).toBe(true);
   });
 
-  it('catches up with a change published before it was listening', () => {
+  it("catches up with a change published before it was listening", () => {
     let isReachable = false;
 
     const reachability: Reachability = {

@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from "@ValenceI18n/t";
 
 /**
  * Names a device inside a notification's sentence: the device, and what it reached Valence through
@@ -17,6 +17,6 @@ const deviceInASentence = ({
 }): string =>
   clientLabel === null
     ? deviceLabel
-    : say('server.webhooks.deviceWithClient', { device: deviceLabel, client: clientLabel });
+    : t("server.webhooks.deviceWithClient", { device: deviceLabel, client: clientLabel });
 
 export { deviceInASentence };

@@ -1,8 +1,8 @@
-import { useCallback, useMemo, useSyncExternalStore } from 'react';
-import { useRouter } from '@tanstack/react-router';
-import { placeIn } from '@ValenceClient/navigation/readLocation';
-import { addressAfter } from '@ValenceScreens/navigation/addressAfter';
-import type { Place } from '@ValenceClient/navigation/readLocation';
+import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { useRouter } from "@tanstack/react-router";
+import { placeIn } from "@ValenceClient/navigation/readLocation";
+import { addressAfter } from "@ValenceScreens/navigation/addressAfter";
+import type { Place } from "@ValenceClient/navigation/readLocation";
 
 /**
  * Where the application is, read from the router rather than held in state, so that every place in
@@ -34,7 +34,7 @@ const usePlace = (): {
   );
 
   const place = useMemo(() => {
-    const [pathname = '/', query = ''] = address.split('?');
+    const [pathname = "/", query = ""] = address.split("?");
 
     return placeIn(pathname, Object.fromEntries(new URLSearchParams(query)));
   }, [address]);

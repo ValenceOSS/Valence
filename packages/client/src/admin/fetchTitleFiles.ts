@@ -1,7 +1,7 @@
-import { artworkRevisions } from '@ValenceClient/library/artworkRevisions';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { TitleFilesSchema } from '@ValenceContracts/schemas/TitleList';
-import type { TitleFiles } from '@ValenceContracts/schemas/TitleList';
+import { artworkRevisions } from "@ValenceClient/library/artworkRevisions";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { TitleFilesSchema } from "@ValenceContracts/schemas/TitleList";
+import type { TitleFiles } from "@ValenceContracts/schemas/TitleList";
 
 /**
  * Reads every file of a film or programme, with where each is, for opening it or the rows beneath

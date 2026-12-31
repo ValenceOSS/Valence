@@ -1,6 +1,6 @@
-import type { TasteVector } from './TasteVector';
-import type { TitleTraits } from './TitleTraits';
-import { unitOf } from './unitOf';
+import type { TasteVector } from "./TasteVector";
+import type { TitleTraits } from "./TitleTraits";
+import { unitOf } from "./unitOf";
 
 const CAST_COUNTED = 6;
 

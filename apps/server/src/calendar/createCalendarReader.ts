@@ -1,17 +1,17 @@
-import { isAskedBy } from '@ValenceContracts/functions/isAskedBy';
-import { calendarEntriesOfLibrary } from '@ValenceServer/calendar/calendarEntriesOfLibrary';
-import { calendarEntriesOfRequests } from '@ValenceServer/calendar/calendarEntriesOfRequests';
-import { drawnFromThisServer } from '@ValenceServer/calendar/drawnFromThisServer';
-import { mergeCalendar } from '@ValenceServer/calendar/mergeCalendar';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { Asker } from '@ValenceServer/api/Asker';
-import type { CalendarAudience, CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { isAskedBy } from "@ValenceContracts/functions/isAskedBy";
+import { calendarEntriesOfLibrary } from "@ValenceServer/calendar/calendarEntriesOfLibrary";
+import { calendarEntriesOfRequests } from "@ValenceServer/calendar/calendarEntriesOfRequests";
+import { drawnFromThisServer } from "@ValenceServer/calendar/drawnFromThisServer";
+import { mergeCalendar } from "@ValenceServer/calendar/mergeCalendar";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { Asker } from "@ValenceServer/api/Asker";
+import type { CalendarAudience, CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type CalendarReads = Pick<
   AppContext,
-  'library' | 'throughRequests' | 'ASKERS' | 'SEES_EVERY_REQUEST'
+  "library" | "throughRequests" | "ASKERS" | "SEES_EVERY_REQUEST"
 >;
 
 /**
@@ -42,7 +42,7 @@ const createCalendarReader = ({
    */
   const requestsShownTo = async (
     asker: Asker,
-    viewer: Extract<Viewer, { kind: 'account' }>,
+    viewer: Extract<Viewer, { kind: "account" }>,
     who: CalendarAudience,
   ): Promise<MediaRequest[]> => {
     const answer = await throughRequests(asker, (client) => client.listRequests(), [
@@ -50,19 +50,19 @@ const createCalendarReader = ({
       ...SEES_EVERY_REQUEST,
     ]);
 
-    if (answer.kind !== 'answered') {
+    if (answer.kind !== "answered") {
       return [];
     }
 
     const seesAll =
-      who === 'everyone' &&
+      who === "everyone" &&
       (await Promise.all(SEES_EVERY_REQUEST.map(async (held) => asker.holds(held)))).some(Boolean);
 
     const libraries = new Set((await library.list(viewer)).map((entry) => entry.id));
 
     const shown = answer.value.filter(
       (request) =>
-        (request.kind === 'film' || request.kind === 'series') &&
+        (request.kind === "film" || request.kind === "series") &&
         libraries.has(request.libraryId) &&
         (seesAll || isAskedBy(request, viewer.accountId)),
     );
@@ -73,7 +73,7 @@ const createCalendarReader = ({
           return true;
         }
 
-        return request.kind === 'film'
+        return request.kind === "film"
           ? !(await library.isOutOfReach(viewer, request.mediaId))
           : !(await library.isSeriesOutOfReach(viewer, request.mediaId));
       }),
@@ -94,22 +94,22 @@ const createCalendarReader = ({
 
     const [episodes, requests] = await Promise.all([
       library.releaseCalendar(viewer, from, to),
-      viewer.kind === 'account' ? requestsShownTo(asker, viewer, who) : Promise.resolve([]),
+      viewer.kind === "account" ? requestsShownTo(asker, viewer, who) : Promise.resolve([]),
     ]);
 
     const [stills, artwork] = await Promise.all([
       library.airingStills(
         requests.flatMap((request) =>
-          request.kind === 'series' && request.tmdbId !== null ? [request.tmdbId.toString()] : [],
+          request.kind === "series" && request.tmdbId !== null ? [request.tmdbId.toString()] : [],
         ),
       ),
       library.catalogueArtwork(
         requests.flatMap((request) =>
-          request.tmdbId === null || (request.kind === 'film' && request.mediaId !== null)
+          request.tmdbId === null || (request.kind === "film" && request.mediaId !== null)
             ? []
             : [
                 {
-                  kind: request.kind === 'film' ? ('movie' as const) : ('tv' as const),
+                  kind: request.kind === "film" ? ("movie" as const) : ("tv" as const),
                   externalId: request.tmdbId.toString(),
                 },
               ],

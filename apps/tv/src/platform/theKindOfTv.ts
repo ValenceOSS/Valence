@@ -1,19 +1,19 @@
-import { say } from '@ValenceI18n/say';
-import { whichTv } from '@ValenceTv/native/whichTv';
-import { theTvsMaker } from '@ValenceTv/platform/theTvsMaker';
-import type { TvKind } from '@ValenceTv/platform/TvKind';
+import { t } from "@ValenceI18n/t";
+import { whichTv } from "@ValenceTv/native/whichTv";
+import { theTvsMaker } from "@ValenceTv/platform/theTvsMaker";
+import type { TvKind } from "@ValenceTv/platform/TvKind";
 
 const NAMES: Record<TvKind, () => string> = {
-  appleTv: () => say('common.appleTV'),
-  androidTv: () => say('common.androidTV'),
-  fireTv: () => say('common.fireTV'),
-  lgTv: () => say('common.lgTV'),
-  samsungTv: () => say('common.samsungTV'),
-  xbox: () => say('common.xbox'),
+  appleTv: () => t("common.appleTV"),
+  androidTv: () => t("common.androidTV"),
+  fireTv: () => t("common.fireTV"),
+  lgTv: () => t("common.lgTV"),
+  samsungTv: () => t("common.samsungTV"),
+  xbox: () => t("common.xbox"),
   smartTv: () => {
     const maker = theTvsMaker();
 
-    return maker === null ? say('common.smartTV') : say('common.makerTV', { maker });
+    return maker === null ? t("common.smartTV") : t("common.makerTV", { maker });
   },
 };
 

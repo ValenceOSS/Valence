@@ -1,4 +1,4 @@
-import type { BookChapter, ReadingProgress } from '@ValenceContracts/schemas/Book';
+import type { BookChapter, ReadingProgress } from "@ValenceContracts/schemas/Book";
 
 /**
  * How much of each chapter whoever is reading has read, as a fraction: all of it where they

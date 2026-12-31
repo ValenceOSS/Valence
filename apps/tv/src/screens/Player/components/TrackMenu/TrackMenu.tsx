@@ -1,7 +1,7 @@
-import { Check } from '@keyline-icons/react-native';
-import { ActionRow } from '@ValenceTv/components/ActionRow/ActionRow';
-import { SidePanel } from '@ValenceTv/components/SidePanel/SidePanel';
-import type { TrackMenuProps } from './TrackMenu.types';
+import { Check } from "@keyline-icons/react-native";
+import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
+import { SidePanel } from "@ValenceTv/components/SidePanel/SidePanel";
+import type { TrackMenuProps } from "./TrackMenu.types";
 
 /**
  * A panel down the right of the picture listing the subtitles, or the sound tracks, there are to
@@ -34,6 +34,6 @@ const TrackMenu = ({ title, choices, chosen, onChoose }: TrackMenuProps) => (
   </SidePanel>
 );
 
-TrackMenu.displayName = 'TrackMenu';
+TrackMenu.displayName = "TrackMenu";
 
 export { TrackMenu };

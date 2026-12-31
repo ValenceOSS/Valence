@@ -1,17 +1,17 @@
-import { DownloadProgress } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/DownloadProgress/DownloadProgress';
-import { useMemo } from 'react';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { Badge } from '@ValenceUI/Badge';
-import { DataTable } from '@ValenceUI/DataTable';
-import { docsFor } from '@ValenceCore/functions/docsFor';
-import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
-import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
-import { describeTimeLeft } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import type { ArrQueueItem } from '@ValenceContracts/schemas/ArrApp';
-import type { ArrQueueTableProps } from './ArrQueueTable.types';
-import { say } from '@ValenceI18n/say';
+import { DownloadProgress } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/DownloadProgress/DownloadProgress";
+import { useMemo } from "react";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { docsFor } from "@ValenceCore/functions/docsFor";
+import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
+import { HowToFix } from "@ValenceScreens/components/HowToFix/HowToFix";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
+import { describeTimeLeft } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { ArrQueueItem } from "@ValenceContracts/schemas/ArrApp";
+import type { ArrQueueTableProps } from "./ArrQueueTable.types";
 
 /**
  * What each connected Radarr, Sonarr and Lidarr has downloading, read-only beside Valence's own
@@ -28,8 +28,8 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
   const columns = useMemo<DataTableColumn<ArrQueueItem>[]>(
     () => [
       {
-        id: 'title',
-        header: say('common.title'),
+        id: "title",
+        header: t("common.title"),
         accessorFn: (item) => item.title,
         cell: ({ row }) => {
           const app = apps.get(row.original.appId);
@@ -42,7 +42,7 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
                 {app === undefined ? null : <Badge size="sm">{app.name}</Badge>}
 
                 {row.original.downloadClient === null ? null : (
-                  <span className="text-xs text-text-muted">{row.original.downloadClient}</span>
+                  <span className="text-xs text-muted">{row.original.downloadClient}</span>
                 )}
               </span>
             </span>
@@ -50,9 +50,9 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
         },
       },
       {
-        id: 'progress',
-        header: say('common.progress'),
-        meta: { width: 'w-px' },
+        id: "progress",
+        header: t("common.progress"),
+        meta: { width: "w-px" },
         accessorFn: (item) => item.progress,
         cell: ({ row }) => {
           const { sizeBytes, leftBytes } = row.original;
@@ -75,28 +75,28 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
         },
       },
       {
-        id: 'left',
+        id: "left",
         meta: { hidesOnPhones: true },
-        header: say('common.timeLeft'),
+        header: t("common.timeLeft"),
         accessorFn: (item) => item.secondsLeft ?? Number.MAX_SAFE_INTEGER,
         cell: ({ row }) => (
-          <span className="text-xs tabular-nums text-text-muted">
-            {row.original.secondsLeft === null ? '—' : describeTimeLeft(row.original.secondsLeft)}
+          <span className="text-xs tabular-nums text-muted">
+            {row.original.secondsLeft === null ? "—" : describeTimeLeft(row.original.secondsLeft)}
           </span>
         ),
       },
       {
-        id: 'status',
-        header: say('common.state'),
+        id: "status",
+        header: t("common.state"),
         accessorFn: (item) => item.status,
         cell: ({ row }) => (
           <span className="flex min-w-0 flex-col items-start gap-1">
-            <Badge size="sm" tone={row.original.problem === null ? 'quiet' : 'warning'}>
+            <Badge size="sm" tone={row.original.problem === null ? "quiet" : "warning"}>
               {row.original.status}
             </Badge>
 
             {row.original.problem === null ? null : (
-              <span className="text-xs text-text-muted">{sayAgain(row.original.problem)}</span>
+              <span className="text-xs text-muted">{translateMessage(row.original.problem)}</span>
             )}
           </span>
         ),
@@ -111,11 +111,11 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
         <p
           key={app.id}
           role="alert"
-          className="flex items-center gap-2 px-4 pt-3 text-sm text-danger"
+          className="flex items-center gap-2 px-4 pt-3 text-sm text-error"
         >
-          {say('screens.adminArea.downloadsPanel.nameProblem', {
+          {t("screens.adminArea.downloadsPanel.nameProblem", {
             name: app.name,
-            problem: app.problem === null ? '' : sayAgain(app.problem),
+            problem: app.problem === null ? "" : translateMessage(app.problem),
           })}
 
           <HowToFix href={docsFor(app.problemCode)} />
@@ -123,21 +123,21 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
       ))}
 
       <DataTable
-        height="fills"
-        label={say('screens.downloadsPanel.arrQueueTable.whatTheConnectedAppsAreDownloading')}
+        height="fill"
+        label={t("screens.downloadsPanel.arrQueueTable.whatTheConnectedAppsAreDownloading")}
         columns={columns}
         rows={[...queue.items]}
         getRowId={(item) => `${item.appId}:${item.id.toString()}`}
-        emptyMessage={
+        empty={
           queue.apps.length === 0
-            ? say('screens.downloadsPanel.arrQueueTable.noRadarrSonarrOrLidarrIs')
-            : say('screens.downloadsPanel.arrQueueTable.nothingIsDownloadingInTheConnected')
+            ? t("screens.downloadsPanel.arrQueueTable.noRadarrSonarrOrLidarrIs")
+            : t("screens.downloadsPanel.arrQueueTable.nothingIsDownloadingInTheConnected")
         }
       />
     </div>
   );
 };
 
-ArrQueueTable.displayName = 'ArrQueueTable';
+ArrQueueTable.displayName = "ArrQueueTable";
 
 export { ArrQueueTable };

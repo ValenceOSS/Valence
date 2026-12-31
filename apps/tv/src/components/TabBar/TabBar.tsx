@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { StretchPill } from '@ValenceTv/components/StretchPill/StretchPill';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { TabBarProps } from './TabBar.types';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Animated, StyleSheet, Text, View } from "react-native";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { StretchPill } from "@ValenceTv/components/StretchPill/StretchPill";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { TabBarProps } from "./TabBar.types";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const ICON_SIZE = 28;
 
@@ -175,21 +175,21 @@ const TabBar = <Tab extends string>({
   );
 };
 
-TabBar.displayName = 'TabBar';
+TabBar.displayName = "TabBar";
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.xs },
+  bar: { flexDirection: "row", alignItems: "center", gap: tokens.space.xs },
   tab: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.xs,
     paddingHorizontal: tokens.space.md,
     paddingVertical: tokens.space.sm - 4,
     borderRadius: tokens.radii.round,
   },
-  mark: { position: 'absolute', left: 0, right: 0 },
-  label: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body - 2, fontWeight: '500' },
-  labelCurrent: { fontFamily: FONT_FAMILIES.sans, fontWeight: '600' },
+  mark: { position: "absolute", left: 0, right: 0 },
+  label: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body - 2, fontWeight: "500" },
+  labelCurrent: { fontFamily: FONT_FAMILIES.sans, fontWeight: "600" },
 });
 
 export { TabBar };

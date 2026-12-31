@@ -1,7 +1,7 @@
-import { SHEETS_LEAVING } from '@ValenceMobile/components/ABottomSheet/SHEETS_LEAVING';
-import { whenNoSheetIsLeaving } from './whenNoSheetIsLeaving';
+import { SHEETS_LEAVING } from "@ValenceMobile/components/ABottomSheet/SHEETS_LEAVING";
+import { whenNoSheetIsLeaving } from "./whenNoSheetIsLeaving";
 
-describe('whenNoSheetIsLeaving', () => {
+describe("whenNoSheetIsLeaving", () => {
   beforeEach(() => {
     jest.useFakeTimers();
     SHEETS_LEAVING.clear();
@@ -12,7 +12,7 @@ describe('whenNoSheetIsLeaving', () => {
     SHEETS_LEAVING.clear();
   });
 
-  it('settles a frame later where no sheet is leaving', async () => {
+  it("settles a frame later where no sheet is leaving", async () => {
     const settled = jest.fn();
 
     void whenNoSheetIsLeaving().then(settled);
@@ -21,36 +21,36 @@ describe('whenNoSheetIsLeaving', () => {
     expect(settled).toHaveBeenCalled();
   });
 
-  it('waits for a sheet that starts leaving just after it is asked', async () => {
+  it("waits for a sheet that starts leaving just after it is asked", async () => {
     const settled = jest.fn();
 
     void whenNoSheetIsLeaving().then(settled);
-    SHEETS_LEAVING.add('the sheet the choice was made in');
+    SHEETS_LEAVING.add("the sheet the choice was made in");
     await jest.advanceTimersByTimeAsync(200);
 
     expect(settled).not.toHaveBeenCalled();
   });
 
-  it('waits for a sheet on its way out to go', async () => {
+  it("waits for a sheet on its way out to go", async () => {
     const settled = jest.fn();
 
-    SHEETS_LEAVING.add('a sheet');
+    SHEETS_LEAVING.add("a sheet");
     void whenNoSheetIsLeaving().then(settled);
 
     await jest.advanceTimersByTimeAsync(200);
 
     expect(settled).not.toHaveBeenCalled();
 
-    SHEETS_LEAVING.delete('a sheet');
+    SHEETS_LEAVING.delete("a sheet");
     await jest.advanceTimersByTimeAsync(40);
 
     expect(settled).toHaveBeenCalled();
   });
 
-  it('stops waiting on a sheet that never says it has gone', async () => {
+  it("stops waiting on a sheet that never says it has gone", async () => {
     const settled = jest.fn();
 
-    SHEETS_LEAVING.add('a sheet');
+    SHEETS_LEAVING.add("a sheet");
     void whenNoSheetIsLeaving().then(settled);
 
     await jest.advanceTimersByTimeAsync(1600);

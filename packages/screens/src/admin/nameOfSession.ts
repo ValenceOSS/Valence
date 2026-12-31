@@ -1,6 +1,6 @@
-import { describeGuest } from '@ValenceCore/functions/describeGuest';
-import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
-import { say } from '@ValenceI18n/say';
+import { describeGuest } from "@ValenceCore/functions/describeGuest";
+import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What to call whoever has a tab open, on a screen listing who is watching.
@@ -14,18 +14,18 @@ import { say } from '@ValenceI18n/say';
  * @returns What to call them.
  */
 const nameOfSession = (
-  session: Pick<ActiveSession, 'isGuest' | 'guestOf' | 'profileName'> &
-    Partial<Pick<ActiveSession, 'fromServer'>>,
+  session: Pick<ActiveSession, "isGuest" | "guestOf" | "profileName"> &
+    Partial<Pick<ActiveSession, "fromServer">>,
 ): string => {
   if (session.fromServer !== null && session.fromServer !== undefined) {
     return session.profileName === null
-      ? say('common.someoneFromName', { name: session.fromServer })
-      : say('common.nameFromServer', { name: session.profileName, server: session.fromServer });
+      ? t("common.someoneFromName", { name: session.fromServer })
+      : t("common.nameFromServer", { name: session.profileName, server: session.fromServer });
   }
 
   return session.isGuest
     ? describeGuest(session.guestOf)
-    : (session.profileName ?? say('screens.admin.nameOfSession.unknownViewer'));
+    : (session.profileName ?? t("screens.admin.nameOfSession.unknownViewer"));
 };
 
 export { nameOfSession };

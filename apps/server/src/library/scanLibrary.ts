@@ -1,38 +1,38 @@
-import type { UnreadableExplainer } from '@ValenceServer/library/unreadable/UnreadableExplainer';
-import { reportUnreadablePaths } from '@ValenceServer/library/unreadable/reportUnreadablePaths';
-import { withExtraChoices } from './withExtraChoices';
-import { releaseVersionsOfGone } from '@ValenceServer/library/placement/releaseVersionsOfGone';
-import type { ExtraChoice } from './withExtraChoices';
-import { orderOf } from './orderOf';
-import type { EpisodePin } from './EpisodePin.types';
-import type { SeasonSourceRow } from './SeasonSourceRow.types';
-import { borrowedSeasonsIn } from './borrowedSeasonsIn';
-import { inOriginalTitle } from './inOriginalTitle';
-import { underAnyOf } from '@ValenceServer/library/underAnyOf';
-import { joinedProbe } from '@ValenceServer/library/joinedProbe';
-import { discFolderOf } from '@ValenceServer/library/naming/discFolderOf';
-import { keepMainDiscStreams } from '@ValenceServer/library/placement/keepMainDiscStreams';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { isMediaFile } from './isMediaFile';
-import { resolveMetadata } from './MetadataProvider';
-import { createFilenameMetadataProvider } from './createFilenameMetadataProvider';
-import { describeQuality } from './describeQuality';
-import { reasonOfProbeFailure } from './reasonOfProbeFailure';
-import { nameOfFile } from './nameOfFile';
-import { placeInLibrary } from './placement/placeInLibrary';
-import { readNfoIds } from './naming/readNfoIds';
-import { NOT_AN_EPISODE } from './placement/NOT_AN_EPISODE';
-import { NO_IDS } from './placement/NO_IDS';
-import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
-import type { Metadata, MetadataProvider } from './MetadataProvider';
-import type { EpisodeNumbering } from './EpisodeNumbering.types';
-import type { ExternalIds } from './naming/ExternalIds.types';
-import type { MediaProbe, Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
-import type { ExtraKind, ScanResult } from '@ValenceContracts/schemas/Library';
-import { saying } from '@ValenceI18n/saying';
-import { seriesFolderUnder } from './placement/seriesFolderUnder';
-import { filesToLookUpAgain } from './filesToLookUpAgain';
-import { reachOfEachSeries } from './reachOfEachSeries';
+import type { UnreadableExplainer } from "@ValenceServer/library/unreadable/UnreadableExplainer";
+import { reportUnreadablePaths } from "@ValenceServer/library/unreadable/reportUnreadablePaths";
+import { withExtraChoices } from "./withExtraChoices";
+import { releaseVersionsOfGone } from "@ValenceServer/library/placement/releaseVersionsOfGone";
+import type { ExtraChoice } from "./withExtraChoices";
+import { orderOf } from "./orderOf";
+import type { EpisodePin } from "./EpisodePin.types";
+import type { SeasonSourceRow } from "./SeasonSourceRow.types";
+import { borrowedSeasonsIn } from "./borrowedSeasonsIn";
+import { inOriginalTitle } from "./inOriginalTitle";
+import { underAnyOf } from "@ValenceServer/library/underAnyOf";
+import { joinedProbe } from "@ValenceServer/library/joinedProbe";
+import { discFolderOf } from "@ValenceServer/library/naming/discFolderOf";
+import { keepMainDiscStreams } from "@ValenceServer/library/placement/keepMainDiscStreams";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { isMediaFile } from "./isMediaFile";
+import { resolveMetadata } from "./MetadataProvider";
+import { createFilenameMetadataProvider } from "./createFilenameMetadataProvider";
+import { describeQuality } from "./describeQuality";
+import { reasonOfProbeFailure } from "./reasonOfProbeFailure";
+import { nameOfFile } from "./nameOfFile";
+import { placeInLibrary } from "./placement/placeInLibrary";
+import { readNfoIds } from "./naming/readNfoIds";
+import { NOT_AN_EPISODE } from "./placement/NOT_AN_EPISODE";
+import { NO_IDS } from "./placement/NO_IDS";
+import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
+import type { Metadata, MetadataProvider } from "./MetadataProvider";
+import type { EpisodeNumbering } from "./EpisodeNumbering.types";
+import type { ExternalIds } from "./naming/ExternalIds.types";
+import type { MediaProbe, Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
+import type { ExtraKind, ScanResult } from "@ValenceContracts/schemas/Library";
+import { seriesFolderUnder } from "./placement/seriesFolderUnder";
+import { filesToLookUpAgain } from "./filesToLookUpAgain";
+import { reachOfEachSeries } from "./reachOfEachSeries";
 
 const KEPT_MISSING_FOR_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -93,7 +93,7 @@ const FILE_NAMES_ONLY = createFilenameMetadataProvider();
 type MediaOverride = {
   path: string;
   externalId: string;
-  externalKind: 'tv' | 'movie' | 'none';
+  externalKind: "tv" | "movie" | "none";
 };
 
 type ScannedItem = {
@@ -139,7 +139,7 @@ type MediaStore = {
 
 type ScanLibraryOptions = {
   libraryId: string;
-  kind: 'movies' | 'shows' | 'anime';
+  kind: "movies" | "shows" | "anime";
   root: string;
   within?: string;
   files: MediaFileSystem;
@@ -153,14 +153,14 @@ type ScanLibraryOptions = {
   metadataLanguage?: string | null;
   usesOriginalTitle?: boolean;
   atOnce?: number;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
   onProgress?: (phase: ScanPhase, processed: number, total: number, item?: string) => void;
   onAdded?: (item: ScannedItem) => void;
   onRemoved?: (items: ScannedItem[]) => void;
   isCancelled?: () => boolean;
 };
 
-type ScanPhase = 'probing';
+type ScanPhase = "probing";
 
 const GIVE_UP_AFTER = 8;
 
@@ -512,7 +512,7 @@ const scanLibrary = async ({
   );
   const episodeOrders = (await store.listEpisodeOrders?.(libraryId)) ?? new Map<string, string>();
 
-  const scope = isPartial && kind !== 'movies' ? seriesFolderUnder(root, within) : null;
+  const scope = isPartial && kind !== "movies" ? seriesFolderUnder(root, within) : null;
   const isInScope = (path: string): boolean => scope === null || path.startsWith(`${scope}/`);
   const placeable = [
     ...new Set([
@@ -559,7 +559,7 @@ const scanLibrary = async ({
               (await files.accessProblemOf?.(first)) ??
                 (error instanceof Error
                   ? reasonOfProbeFailure(error)
-                  : saying('server.library.scanLibrary.probeFailed')),
+                  : toMessage("server.library.scanLibrary.probeFailed")),
             );
 
             return undefined;
@@ -575,7 +575,7 @@ const scanLibrary = async ({
 
     if (read === null) {
       unjoined.add(first);
-      onProblem?.(first, saying('server.library.scanLibrary.thePartsOfThisFilmCannotBe'));
+      onProblem?.(first, toMessage("server.library.scanLibrary.thePartsOfThisFilmCannotBe"));
       continue;
     }
 
@@ -698,7 +698,7 @@ const scanLibrary = async ({
   let failedInARow = 0;
   let stopping = false;
 
-  onProgress?.('probing', probed, changed.length);
+  onProgress?.("probing", probed, changed.length);
 
   const outcomes = await mapWithLimit(changed, atOnce, async (file): Promise<boolean> => {
     if (isCancelled?.() === true || stopping) {
@@ -714,7 +714,7 @@ const scanLibrary = async ({
 
       if (asParts !== undefined && read === null) {
         failed += 1;
-        onProblem?.(file.path, saying('server.library.scanLibrary.thePartsOfThisFilmCannotBe'));
+        onProblem?.(file.path, toMessage("server.library.scanLibrary.thePartsOfThisFilmCannotBe"));
 
         return false;
       }
@@ -731,7 +731,7 @@ const scanLibrary = async ({
 
       if (probe.video === null) {
         failed += 1;
-        onProblem?.(file.path, saying('server.library.scanLibrary.noVideoStream'));
+        onProblem?.(file.path, toMessage("server.library.scanLibrary.noVideoStream"));
 
         return false;
       }
@@ -776,7 +776,7 @@ const scanLibrary = async ({
           : (catalogueBySeries.get(episode.seriesFolder) ??
             storedByPath.get(file.path)?.externalId ??
             null);
-      const isLeftUnmatched = corrected?.externalKind === 'none';
+      const isLeftUnmatched = corrected?.externalKind === "none";
       const stillMatched =
         keepsMatches && corrected === null
           ? ((episode.seriesFolder === null ? null : catalogueBySeries.get(episode.seriesFolder)) ??
@@ -785,13 +785,13 @@ const scanLibrary = async ({
           : null;
       const knownExternalId = isLeftUnmatched ? null : (corrected?.externalId ?? stillMatched);
       const knownExternalKind =
-        corrected !== null && corrected.externalKind !== 'none'
+        corrected !== null && corrected.externalKind !== "none"
           ? corrected.externalKind
           : stillMatched === null
             ? null
             : episode.seriesFolder === null
-              ? 'movie'
-              : 'tv';
+              ? "movie"
+              : "tv";
       const asked = isLeftUnmatched
         ? providers.filter((provider) => provider.name === FILE_NAMES_ONLY.name)
         : providers;
@@ -817,7 +817,7 @@ const scanLibrary = async ({
               (name, reason) =>
                 onProblem?.(
                   file.path,
-                  saying('server.library.scanLibrary.metadataProviderNameFailedReason', {
+                  toMessage("server.library.scanLibrary.metadataProviderNameFailedReason", {
                     name,
                     reason,
                   }),
@@ -830,7 +830,7 @@ const scanLibrary = async ({
         failed += 1;
         onProblem?.(
           file.path,
-          saying('server.library.scanLibrary.noMetadataProviderCouldNameThis'),
+          toMessage("server.library.scanLibrary.noMetadataProviderCouldNameThis"),
         );
 
         return false;
@@ -847,7 +847,7 @@ const scanLibrary = async ({
         failed += 1;
         onProblem?.(
           file.path,
-          saying('server.library.scanLibrary.theCatalogueDidNotAnswerKeeping'),
+          toMessage("server.library.scanLibrary.theCatalogueDidNotAnswerKeeping"),
         );
 
         return false;
@@ -917,7 +917,7 @@ const scanLibrary = async ({
         (await files.accessProblemOf?.(file.path)) ??
           (error instanceof Error
             ? reasonOfProbeFailure(error)
-            : saying('server.library.scanLibrary.probeFailed')),
+            : toMessage("server.library.scanLibrary.probeFailed")),
       );
 
       if (failedInARow >= GIVE_UP_AFTER && !(await isReachable(transcoder))) {
@@ -927,7 +927,7 @@ const scanLibrary = async ({
       }
     } finally {
       probed += 1;
-      onProgress?.('probing', probed, changed.length, nameOfFile(file.path));
+      onProgress?.("probing", probed, changed.length, nameOfFile(file.path));
     }
 
     return false;
@@ -936,17 +936,17 @@ const scanLibrary = async ({
   const hasGone = outcomes.some((gaveUp) => gaveUp);
 
   if (hasVanished) {
-    onProblem?.(within, saying('server.library.scanLibrary.nothingWasFoundWhereThisLibrary'));
+    onProblem?.(within, toMessage("server.library.scanLibrary.nothingWasFoundWhereThisLibrary"));
   }
 
   if (hasGone) {
-    onProblem?.(within, saying('server.library.scanLibrary.theMediaServiceStoppedAnsweringSo'));
+    onProblem?.(within, toMessage("server.library.scanLibrary.theMediaServiceStoppedAnsweringSo"));
 
     return { added, updated, removed: 0, failed };
   }
 
   if (isCancelled?.() === true) {
-    onProblem?.(within, saying('server.library.scanLibrary.thisScanWasStoppedBeforeIt'));
+    onProblem?.(within, toMessage("server.library.scanLibrary.thisScanWasStoppedBeforeIt"));
 
     return { added, updated, removed: 0, failed };
   }

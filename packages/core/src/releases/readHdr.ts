@@ -1,4 +1,4 @@
-import type { HdrFormat } from '@ValenceContracts/schemas/ParsedRelease';
+import type { HdrFormat } from "@ValenceContracts/schemas/ParsedRelease";
 
 /**
  * The high dynamic range formats a release name says it carries. A name saying only HDR means
@@ -13,19 +13,19 @@ const readHdr = (spaced: string): HdrFormat[] => {
   const isPlus = /\bhdr ?10 ?(\+|plus)(?=\s|$|\W)/i.test(spaced);
 
   if (/\bdv\b|\bdolby ?vision\b|\bdovi\b/i.test(spaced)) {
-    formats.push('dolbyVision');
+    formats.push("dolbyVision");
   }
 
   if (isPlus) {
-    formats.push('hdr10plus');
+    formats.push("hdr10plus");
   }
 
   if (!isPlus && /\bhdr(10)?\b/i.test(spaced)) {
-    formats.push('hdr10');
+    formats.push("hdr10");
   }
 
   if (/\bhlg\b/i.test(spaced)) {
-    formats.push('hlg');
+    formats.push("hlg");
   }
 
   return formats;

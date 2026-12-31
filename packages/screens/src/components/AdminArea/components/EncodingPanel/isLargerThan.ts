@@ -16,7 +16,7 @@ const isLargerThan = (sizeBytes: number | null | undefined, gigabytes: number | 
     return true;
   }
 
-  return typeof sizeBytes === 'number' && sizeBytes >= gigabytes * BYTES_IN_A_GIGABYTE;
+  return typeof sizeBytes === "number" && sizeBytes >= gigabytes * BYTES_IN_A_GIGABYTE;
 };
 
 export { BYTES_IN_A_GIGABYTE, isLargerThan };

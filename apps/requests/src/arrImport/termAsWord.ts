@@ -15,22 +15,22 @@ const termAsWord = (term: string, isPattern: boolean): string | null => {
   const slashed = /^\/(.+)\/[a-z]*$/i.exec(given)?.[1];
 
   if (!isPattern && slashed === undefined) {
-    return given === '' || given.length > LONGEST ? null : given;
+    return given === "" || given.length > LONGEST ? null : given;
   }
 
-  const pattern = (slashed ?? given).replace(/^\(\?i\)/, '');
+  const pattern = (slashed ?? given).replace(/^\(\?i\)/, "");
   const spelled = pattern
-    .replace(/^\\b|\\b$/g, '')
-    .replaceAll('\\.', '.')
-    .replaceAll('\\-', '-')
-    .replaceAll('\\+', '+');
+    .replace(/^\\b|\\b$/g, "")
+    .replaceAll("\\.", ".")
+    .replaceAll("\\-", "-")
+    .replaceAll("\\+", "+");
 
-  if (/^[\w .+-]+$/.test(spelled) && spelled.trim() !== '') {
+  if (/^[\w .+-]+$/.test(spelled) && spelled.trim() !== "") {
     return spelled.trim().slice(0, LONGEST);
   }
 
   try {
-    new RegExp(pattern, 'i').test('');
+    new RegExp(pattern, "i").test("");
   } catch {
     return null;
   }

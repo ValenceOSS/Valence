@@ -1,21 +1,21 @@
-import { isAppClient } from '@ValenceServer/music/apps/isAppClient';
-import { pickerLabelOf } from '@ValenceServer/devices/pickerLabelOf';
-import { createDeviceRegistry } from '@ValenceServer/devices/createDeviceRegistry';
-import { createPlayTracker } from '@ValenceServer/devices/createPlayTracker';
+import { isAppClient } from "@ValenceServer/music/apps/isAppClient";
+import { pickerLabelOf } from "@ValenceServer/devices/pickerLabelOf";
+import { createDeviceRegistry } from "@ValenceServer/devices/createDeviceRegistry";
+import { createPlayTracker } from "@ValenceServer/devices/createPlayTracker";
 import type {
   MusicCommand,
   MusicDevice,
   MusicNowPlaying,
-} from '@ValenceContracts/schemas/MusicRemote';
-import type { DeviceLink, DeviceOwner } from '@ValenceServer/devices/createDeviceRegistry';
-import type { PlayWatchers } from '@ValenceServer/devices/createPlayTracker';
-import type { PresenceService } from '@ValenceServer/presence/PresenceService';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceContracts/schemas/MusicRemote";
+import type { DeviceLink, DeviceOwner } from "@ValenceServer/devices/createDeviceRegistry";
+import type { PlayWatchers } from "@ValenceServer/devices/createPlayTracker";
+import type { PresenceService } from "@ValenceServer/presence/PresenceService";
+import { t } from "@ValenceI18n/t";
 
 type Listener = DeviceOwner;
 
 type MusicDevicesOptions = {
-  presence: Pick<PresenceService, 'list' | 'tell' | 'watch'>;
+  presence: Pick<PresenceService, "list" | "tell" | "watch">;
   onChanged?: (accountId: string) => void;
   plays?: PlayWatchers<MusicNowPlaying> & { now: () => number };
 };
@@ -99,16 +99,16 @@ const createMusicDevices = ({ presence, onChanged, plays }: MusicDevicesOptions)
       !isAppClient(clientId) &&
       devices.reportOf(clientId) !== null &&
       presence.tell(clientId, {
-        kind: 'music',
+        kind: "music",
         command,
-        fromClientId: 'server',
-        fromLabel: say('server.music.musicDevices.anAdministrator'),
+        fromClientId: "server",
+        fromLabel: t("server.music.musicDevices.anAdministrator"),
       }),
 
     command: (listener, fromClientId, toClientId, command) =>
       !isAppClient(toClientId) &&
       devices.tell(listener, fromClientId, toClientId, (fromLabel) => ({
-        kind: 'music',
+        kind: "music",
         command,
         fromClientId,
         fromLabel,

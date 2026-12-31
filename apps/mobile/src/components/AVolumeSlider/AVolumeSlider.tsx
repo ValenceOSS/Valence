@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
-import { z } from 'zod';
-import { AVolumeRow } from '@ValenceMobile/components/AVolumeRow/AVolumeRow';
-import { TheSystemVolume } from '@ValenceMobile/components/TheSystemVolume/TheSystemVolume';
-import { thePhonesVolume } from '@ValenceMobile/platform/thePhonesVolume';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
+import { useEffect, useState } from "react";
+import { z } from "zod";
+import { AVolumeRow } from "@ValenceMobile/components/AVolumeRow/AVolumeRow";
+import { TheSystemVolume } from "@ValenceMobile/components/TheSystemVolume/TheSystemVolume";
+import { thePhonesVolume } from "@ValenceMobile/platform/thePhonesVolume";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
 
 const VolumeSchema = z.object({ volume: z.number() });
 
@@ -22,7 +22,7 @@ const AVolumeSlider = () => {
       return undefined;
     }
 
-    const listening = thePhonesVolume.addListener('onVolume', (change) => {
+    const listening = thePhonesVolume.addListener("onVolume", (change) => {
       const read = VolumeSchema.safeParse(change);
 
       if (read.success) {
@@ -60,6 +60,6 @@ const AVolumeSlider = () => {
   );
 };
 
-AVolumeSlider.displayName = 'AVolumeSlider';
+AVolumeSlider.displayName = "AVolumeSlider";
 
 export { AVolumeSlider };

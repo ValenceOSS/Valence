@@ -1,6 +1,6 @@
-import { Link } from '@ValenceUI/Link';
-import type { HowToFixProps } from './HowToFix.types';
-import { say } from '@ValenceI18n/say';
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import type { HowToFixProps } from "./HowToFix.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A link to the section of the documentation that explains a problem and how to put it right, or
@@ -10,11 +10,11 @@ import { say } from '@ValenceI18n/say';
  */
 const HowToFix = ({ href }: HowToFixProps) =>
   href === null || href === undefined ? null : (
-    <Link href={href} className="text-xs">
-      {say('common.howToFixThis')}
+    <Link href={href} className="text-xs" newTabText={t("common.opensInANewTab")}>
+      {t("common.howToFixThis")}
     </Link>
   );
 
-HowToFix.displayName = 'HowToFix';
+HowToFix.displayName = "HowToFix";
 
 export { HowToFix };

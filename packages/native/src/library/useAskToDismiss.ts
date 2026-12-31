@@ -1,10 +1,10 @@
-import { useCallback } from 'react';
-import { Alert } from 'react-native';
-import { useQueryClient } from '@tanstack/react-query';
-import { dismissInPlace } from '@ValenceClient/library/dismissInPlace';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { say } from '@ValenceI18n/say';
+import { useCallback } from "react";
+import { Alert } from "react-native";
+import { useQueryClient } from "@tanstack/react-query";
+import { dismissInPlace } from "@ValenceClient/library/dismissInPlace";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks, in the system's own alert on a phone or a television, before taking something off continue
@@ -14,23 +14,23 @@ import { say } from '@ValenceI18n/say';
  */
 const useAskToDismiss = (): ((media: MediaSummary) => void) | null => {
   const cache = useQueryClient();
-  const canDismiss = useServerHas('progress.dismiss') === true;
+  const canDismiss = useServerHas("progress.dismiss") === true;
 
   const ask = useCallback(
     (media: MediaSummary) => {
       const title = media.seriesTitle ?? media.title;
 
       Alert.alert(
-        say('native.library.useAskToDismiss.removeTitleFromContinueWatching', { title }),
-        say('native.library.useAskToDismiss.itComesBackWhenYouWatchIt'),
+        t("native.library.useAskToDismiss.removeTitleFromContinueWatching", { title }),
+        t("native.library.useAskToDismiss.itComesBackWhenYouWatchIt"),
         [
-          { text: say('common.cancel'), style: 'cancel' },
+          { text: t("common.cancel"), style: "cancel" },
           {
-            text: say('common.forget'),
+            text: t("common.forget"),
             onPress: () => {
               void dismissInPlace(cache, media.id, true).then((isAgreed) => {
                 if (!isAgreed) {
-                  Alert.alert(say('common.couldNotRemoveTitleFromContinueWatching', { title }));
+                  Alert.alert(t("common.couldNotRemoveTitleFromContinueWatching", { title }));
                 }
               });
             },

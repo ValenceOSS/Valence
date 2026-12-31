@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { LikeThisSchema } from '@ValenceContracts/schemas/Likeness';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { LikeThisSchema } from "@ValenceContracts/schemas/Likeness";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Reads the films and programmes in the libraries most like one, a programme by its first episode.

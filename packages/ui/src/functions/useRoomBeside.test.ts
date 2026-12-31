@@ -1,6 +1,6 @@
-import { renderHook, act } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { useRoomBeside } from './useRoomBeside';
+import { renderHook, act } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { useRoomBeside } from "./useRoomBeside";
 
 type Listener = () => void;
 
@@ -32,31 +32,31 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('useRoomBeside', () => {
-  it('says there is room where the window is wide enough', () => {
+describe("useRoomBeside", () => {
+  it("says there is room where the window is wide enough", () => {
     const { query } = askedAbout(true);
 
-    vi.stubGlobal('matchMedia', () => query);
+    vi.stubGlobal("matchMedia", () => query);
 
     const { result } = renderHook(() => useRoomBeside());
 
     expect(result.current).toBe(true);
   });
 
-  it('says there is none on a phone, so nothing is animated to a width it has no room for', () => {
+  it("says there is none on a phone, so nothing is animated to a width it has no room for", () => {
     const { query } = askedAbout(false);
 
-    vi.stubGlobal('matchMedia', () => query);
+    vi.stubGlobal("matchMedia", () => query);
 
     const { result } = renderHook(() => useRoomBeside());
 
     expect(result.current).toBe(false);
   });
 
-  it('changes its mind when the window does', () => {
+  it("changes its mind when the window does", () => {
     const { query, answerDifferently } = askedAbout(true);
 
-    vi.stubGlobal('matchMedia', () => query);
+    vi.stubGlobal("matchMedia", () => query);
 
     const { result } = renderHook(() => useRoomBeside());
 
@@ -69,10 +69,10 @@ describe('useRoomBeside', () => {
     expect(result.current).toBe(false);
   });
 
-  it('stops listening once nobody is drawing with it', () => {
+  it("stops listening once nobody is drawing with it", () => {
     const { query, listeners } = askedAbout(true);
 
-    vi.stubGlobal('matchMedia', () => query);
+    vi.stubGlobal("matchMedia", () => query);
 
     const { unmount } = renderHook(() => useRoomBeside());
 
@@ -83,8 +83,8 @@ describe('useRoomBeside', () => {
     expect(listeners.size).toBe(0);
   });
 
-  it('assumes there is room where there is nothing to ask', () => {
-    vi.stubGlobal('matchMedia', undefined);
+  it("assumes there is room where there is nothing to ask", () => {
+    vi.stubGlobal("matchMedia", undefined);
 
     const { result } = renderHook(() => useRoomBeside());
 

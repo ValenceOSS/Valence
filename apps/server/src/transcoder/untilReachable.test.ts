@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
-import { untilReachable } from './untilReachable';
+import { describe, expect, it, vi } from "vitest";
+import { untilReachable } from "./untilReachable";
 
-describe('untilReachable', () => {
-  it('waits until the media service answers', async () => {
+describe("untilReachable", () => {
+  it("waits until the media service answers", async () => {
     const answers = [false, false, true];
     const isReachable = vi.fn(() => Promise.resolve(answers.shift() ?? true));
 
@@ -10,7 +10,7 @@ describe('untilReachable', () => {
     expect(isReachable).toHaveBeenCalledTimes(3);
   });
 
-  it('gives up after a while, and says so', async () => {
+  it("gives up after a while, and says so", async () => {
     expect(
       await untilReachable(
         () => Promise.resolve(false),

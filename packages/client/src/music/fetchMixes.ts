@@ -1,8 +1,8 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { MIX_KINDS, MusicMixListSchema, MusicMixSchema } from '@ValenceContracts/schemas/MusicMix';
-import type { MusicMix, MusicMixSummary } from '@ValenceContracts/schemas/MusicMix';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { MIX_KINDS, MusicMixListSchema, MusicMixSchema } from "@ValenceContracts/schemas/MusicMix";
+import type { MusicMix, MusicMixSummary } from "@ValenceContracts/schemas/MusicMix";
 
-const KINDS = `kinds=${MIX_KINDS.join(',')}`;
+const KINDS = `kinds=${MIX_KINDS.join(",")}`;
 
 /**
  * Reads the mixes Valence has made for this profile today.

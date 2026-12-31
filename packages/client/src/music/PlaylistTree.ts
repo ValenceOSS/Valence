@@ -1,5 +1,5 @@
-import type { PlaylistFolder } from '@ValenceContracts/schemas/PlaylistFolder';
-import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
+import type { PlaylistFolder } from "@ValenceContracts/schemas/PlaylistFolder";
+import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
 
 type PlaylistTreeFolder = {
   folder: PlaylistFolder;

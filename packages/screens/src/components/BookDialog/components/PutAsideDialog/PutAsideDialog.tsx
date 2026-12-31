@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react';
-import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
-import { TextField } from '@ValenceUI/TextField';
-import { BOOK_STANDING_NOTE_MOST } from '@ValenceContracts/schemas/BookStanding';
-import type { PutAsideDialogProps } from './PutAsideDialog.types';
-import { say } from '@ValenceI18n/say';
+import { useEffect, useState } from "react";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { TextArea } from "@ValenceLabs/core/components/TextArea/TextArea";
+import { BOOK_STANDING_NOTE_MOST } from "@ValenceContracts/schemas/BookStanding";
+import type { PutAsideDialogProps } from "./PutAsideDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks before putting a book aside unfinished: a note, if any, of why or for when, kept with it.
@@ -22,48 +22,49 @@ import { say } from '@ValenceI18n/say';
  * @param onPutAside - Puts the book aside with the note written, or none.
  */
 const PutAsideDialog = ({ title, isOpen, onClose, onPutAside }: PutAsideDialogProps) => {
-  const [note, setNote] = useState('');
+  const [note, setNote] = useState("");
 
   useEffect(() => {
     if (isOpen) {
-      setNote('');
+      setNote("");
     }
   }, [isOpen]);
 
   return (
     <Dialog
-      label={say('screens.bookDialog.putAsideTitle', { title })}
-      isOpen={isOpen}
-      onClose={onClose}
+      label={t("screens.bookDialog.putAsideTitle", { title })}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle
-        title={say('screens.bookDialog.putAsideTitle', { title })}
-        detail={say('screens.bookDialog.putAsideDetail')}
-      >
-        <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={onClose}>
-          <Icon of={XIcon} size={16} />
-        </Button>
-      </DialogTitle>
+      <DialogHeader compact>
+        <DialogTitle>{t("screens.bookDialog.putAsideTitle", { title })}</DialogTitle>
+        <DialogSubtitle>{t("screens.bookDialog.putAsideDetail")}</DialogSubtitle>
+      </DialogHeader>
 
       <DialogContent>
-        <TextField
-          label={say('screens.adminArea.titleDetails.note')}
-          placeholder={say('screens.bookDialog.putAsideNoteExample')}
-          value={note}
-          onValueChange={(next) => {
-            setNote(next.slice(0, BOOK_STANDING_NOTE_MOST));
-          }}
-          rows={3}
-          hasFocusOnMount
-        />
+        <Field label={t("screens.adminArea.titleDetails.note")}>
+          <TextArea
+            placeholder={t("screens.bookDialog.putAsideNoteExample")}
+            value={note}
+            onChange={(event) => {
+              setNote(event.target.value.slice(0, BOOK_STANDING_NOTE_MOST));
+            }}
+            rows={3}
+            autoFocus
+          />
+        </Field>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
-          label: say('screens.bookDialog.pauseForLater'),
+          label: t("screens.bookDialog.pauseForLater"),
           onChoose: () => {
-            onPutAside(note.trim() === '' ? null : note.trim());
+            onPutAside(note.trim() === "" ? null : note.trim());
           },
         }}
       />
@@ -71,6 +72,6 @@ const PutAsideDialog = ({ title, isOpen, onClose, onPutAside }: PutAsideDialogPr
   );
 };
 
-PutAsideDialog.displayName = 'PutAsideDialog';
+PutAsideDialog.displayName = "PutAsideDialog";
 
 export { PutAsideDialog };

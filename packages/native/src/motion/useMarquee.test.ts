@@ -1,6 +1,6 @@
-import { AccessibilityInfo, Animated } from 'react-native';
-import { act, renderHook } from '@testing-library/react-native';
-import { useMarquee } from './useMarquee';
+import { AccessibilityInfo, Animated } from "react-native";
+import { act, renderHook } from "@testing-library/react-native";
+import { useMarquee } from "./useMarquee";
 
 const timesInJavaScript = Animated.timing;
 
@@ -9,12 +9,12 @@ const timesInJavaScript = Animated.timing;
  */
 const placeOf = (along: Animated.Value): number => Number(JSON.stringify(along));
 
-describe('useMarquee', () => {
+describe("useMarquee", () => {
   beforeEach(() => {
     jest.useFakeTimers();
-    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(false);
+    jest.spyOn(AccessibilityInfo, "isReduceMotionEnabled").mockResolvedValue(false);
     jest
-      .spyOn(Animated, 'timing')
+      .spyOn(Animated, "timing")
       .mockImplementation((value, config) =>
         timesInJavaScript(value, { ...config, useNativeDriver: false }),
       );
@@ -25,8 +25,8 @@ describe('useMarquee', () => {
     jest.restoreAllMocks();
   });
 
-  it('keeps still where the line fits its room', async () => {
-    const loop = jest.spyOn(Animated, 'loop');
+  it("keeps still where the line fits its room", async () => {
+    const loop = jest.spyOn(Animated, "loop");
     const { result } = await renderHook(() => useMarquee());
 
     await act(() => {
@@ -38,8 +38,8 @@ describe('useMarquee', () => {
     expect(placeOf(result.current.along)).toBe(0);
   });
 
-  it('rests at its start, then slides until its end shows, on the native driver', async () => {
-    const timing = jest.spyOn(Animated, 'timing');
+  it("rests at its start, then slides until its end shows, on the native driver", async () => {
+    const timing = jest.spyOn(Animated, "timing");
     const { result } = await renderHook(() => useMarquee({ pointsASecond: 100 }));
 
     await act(() => {
@@ -65,9 +65,9 @@ describe('useMarquee', () => {
     expect(placeOf(result.current.along)).toBeCloseTo(-100, 0);
   });
 
-  it('keeps still for somebody who asked for less motion', async () => {
-    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
-    const loop = jest.spyOn(Animated, 'loop');
+  it("keeps still for somebody who asked for less motion", async () => {
+    jest.spyOn(AccessibilityInfo, "isReduceMotionEnabled").mockResolvedValue(true);
+    const loop = jest.spyOn(Animated, "loop");
     const { result } = await renderHook(() => useMarquee());
 
     await act(async () => {
@@ -82,10 +82,10 @@ describe('useMarquee', () => {
     expect(loop).not.toHaveBeenCalled();
   });
 
-  it('starts again from its start when what it holds changes', async () => {
+  it("starts again from its start when what it holds changes", async () => {
     const { result, rerender } = await renderHook(
       ({ words }: { words: string }) => useMarquee({ pointsASecond: 100, restartsWith: words }),
-      { initialProps: { words: 'One' } },
+      { initialProps: { words: "One" } },
     );
 
     await act(() => {
@@ -98,7 +98,7 @@ describe('useMarquee', () => {
 
     expect(placeOf(result.current.along)).toBeLessThan(0);
 
-    await rerender({ words: 'Two' });
+    await rerender({ words: "Two" });
 
     expect(placeOf(result.current.along)).toBe(0);
   });

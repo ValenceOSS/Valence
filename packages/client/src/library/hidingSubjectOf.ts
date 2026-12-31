@@ -1,7 +1,7 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 type Hiding = {
-  kind: 'item' | 'series';
+  kind: "item" | "series";
   subjectId: string;
   title: string;
 };
@@ -22,16 +22,16 @@ type Hiding = {
  * @returns What to hide, and what to call it when asking.
  */
 const hidingSubjectOf = (
-  media: Pick<MediaSummary, 'id' | 'title' | 'seriesId' | 'seriesTitle'>,
+  media: Pick<MediaSummary, "id" | "title" | "seriesId" | "seriesTitle">,
 ): Hiding => {
   const seriesId = media.seriesId ?? null;
 
   if (seriesId === null) {
-    return { kind: 'item', subjectId: media.id, title: media.title };
+    return { kind: "item", subjectId: media.id, title: media.title };
   }
 
   return {
-    kind: 'series',
+    kind: "series",
     subjectId: seriesId,
     title: media.seriesTitle ?? media.title,
   };

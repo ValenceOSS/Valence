@@ -5,7 +5,7 @@
  * @returns The numbers, or nothing where it is not a version.
  */
 const numbersOf = (version: string): [number, number, number] | null => {
-  const parts = version.split('-')[0]?.split('.') ?? [];
+  const parts = version.split("-")[0]?.split(".") ?? [];
 
   if (parts.length === 0 || parts.length > 3 || parts.some((part) => !/^\d+$/.test(part))) {
     return null;
@@ -38,7 +38,7 @@ const compare = (first: readonly number[], second: readonly number[]): number =>
  * @returns Whether they meet.
  */
 const satisfiesApiRange = (range: string, version: string): boolean => {
-  const operator = /^[\^~]/.exec(range)?.[0] ?? '';
+  const operator = /^[\^~]/.exec(range)?.[0] ?? "";
   const bare = range.slice(operator.length);
   const offered = numbersOf(version);
   const wanted = numbersOf(bare);
@@ -47,12 +47,12 @@ const satisfiesApiRange = (range: string, version: string): boolean => {
     return false;
   }
 
-  if (operator === '^' || (operator === '' && bare.split('.').length < 3)) {
+  if (operator === "^" || (operator === "" && bare.split(".").length < 3)) {
     return offered[0] === wanted[0];
   }
 
-  if (operator === '~') {
-    return offered[0] === wanted[0] && (bare.split('.').length < 2 || offered[1] === wanted[1]);
+  if (operator === "~") {
+    return offered[0] === wanted[0] && (bare.split(".").length < 2 || offered[1] === wanted[1]);
   }
 
   return compare(offered, wanted) === 0;

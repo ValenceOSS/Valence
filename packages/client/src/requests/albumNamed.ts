@@ -1,5 +1,5 @@
-import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
+import { reduceTitle } from "@ValenceCore/releases/reduceTitle";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const BRACKETED = /\s*[([][^()[\]]*[)\]]\s*/gu;
 
@@ -14,11 +14,11 @@ const BRACKETED = /\s*[([][^()[\]]*[)\]]\s*/gu;
  */
 const albumNamed = (found: readonly CatalogueTitle[], album: string): CatalogueTitle | null => {
   const wanted = reduceTitle(album);
-  const wantedBare = reduceTitle(album.replace(BRACKETED, ' '));
+  const wantedBare = reduceTitle(album.replace(BRACKETED, " "));
 
   return (
     found.find((one) => reduceTitle(one.title) === wanted) ??
-    found.find((one) => reduceTitle(one.title.replace(BRACKETED, ' ')) === wantedBare) ??
+    found.find((one) => reduceTitle(one.title.replace(BRACKETED, " ")) === wantedBare) ??
     null
   );
 };

@@ -1,28 +1,29 @@
-import { frameFromQuery } from '@ValenceServer/pictures/frameFromQuery';
-import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
-import { BrandSettingsSchema, NO_BRAND } from '@ValenceContracts/schemas/Brand';
-import { bodyOf } from '@ValenceI18n/bodyOf';
-import { describePictureFault } from '@ValenceServer/profiles/describePictureFault';
-import { HOUSEHOLD_LIMITS } from '@ValenceServer/household/HouseholdPicture';
+import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
+import { frameFromQuery } from "@ValenceServer/pictures/frameFromQuery";
+import { SETTINGS_FOLD_WITHIN_MS } from "@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS";
+import { BrandSettingsSchema, NO_BRAND } from "@ValenceContracts/schemas/Brand";
+import { bodyOf } from "@ValenceI18n/bodyOf";
+import { describePictureFault } from "@ValenceServer/profiles/describePictureFault";
+import { HOUSEHOLD_LIMITS } from "@ValenceServer/household/HouseholdPicture";
 import {
   NAME_MAX as PROFILE_NAME_MAX,
   ProfileColourSchema,
-} from '@ValenceContracts/schemas/ViewerProfile';
+} from "@ValenceContracts/schemas/ViewerProfile";
 import {
   readOnboardingRoute,
   changeHouseholdRoute,
   finishOnboardingRoute,
-} from '@ValenceServer/routes/HouseholdRoute';
-import { SPLASHSCREEN_LIMITS } from '@ValenceServer/splashscreen/SplashscreenStore';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { drawAvatar, isAvatarStyle } from '@ValenceServer/profiles/drawAvatar';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
-import { realEmailOf } from '@ValenceContracts/functions/realEmailOf';
-import { isDemoAccount } from '@ValenceServer/demo/isDemoAccount';
-import { faceBeforeAnyProfile } from '@ValenceServer/household/faceBeforeAnyProfile';
-import { fitProfileName } from '@ValenceServer/household/fitProfileName';
+} from "@ValenceServer/routes/HouseholdRoute";
+import { SPLASHSCREEN_LIMITS } from "@ValenceServer/splashscreen/SplashscreenStore";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { drawAvatar, isAvatarStyle } from "@ValenceServer/profiles/drawAvatar";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
+import { realEmailOf } from "@ValenceContracts/functions/realEmailOf";
+import { isDemoAccount } from "@ValenceServer/demo/isDemoAccount";
+import { faceBeforeAnyProfile } from "@ValenceServer/household/faceBeforeAnyProfile";
+import { fitProfileName } from "@ValenceServer/household/fitProfileName";
 
 /**
  * Registers the household endpoints.
@@ -73,7 +74,7 @@ const serveHousehold = (app: OpenAPIHono, context: AppContext): void => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null || households === undefined || faces === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     const [household, isOnboarded] = await Promise.all([
@@ -88,14 +89,14 @@ const serveHousehold = (app: OpenAPIHono, context: AppContext): void => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null || faces === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const changed = await faces.change(account.id, context.req.valid('json'));
+    const changed = await faces.change(account.id, context.req.valid("json"));
 
-    if (changed === 'tooLong') {
+    if (changed === "tooLong") {
       return context.json(
-        refuse('error.household.keepANameToMostCharacters', { most: PROFILE_NAME_MAX.toString() }),
+        refuse("error.household.keepANameToMostCharacters", { most: PROFILE_NAME_MAX.toString() }),
         400,
       );
     }
@@ -109,7 +110,7 @@ const serveHousehold = (app: OpenAPIHono, context: AppContext): void => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null || households === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     await households.finishOnboarding(account.id);
@@ -117,63 +118,63 @@ const serveHousehold = (app: OpenAPIHono, context: AppContext): void => {
     return context.body(null, 204);
   });
 
-  app.get('/api/account/avatar', async (context) => {
+  app.get("/api/account/avatar", async (context) => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null || faces === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const picture = await faces.readPicture(account.id, context.req.query('framed') === '1');
+    const picture = await faces.readPicture(account.id, context.req.query("framed") === "1");
 
     if (picture === null) {
-      return context.json(refuse('error.household.thatHouseholdHasNoPicture'), 404);
+      return context.json(refuse("error.household.thatHouseholdHasNoPicture"), 404);
     }
 
     return context.body(picture.body.slice().buffer, 200, {
-      'content-type': picture.contentType,
-      'cache-control':
-        context.req.query('v') === undefined
-          ? 'private, max-age=60'
-          : 'private, max-age=31536000, immutable',
+      "content-type": picture.contentType,
+      "cache-control":
+        context.req.query("v") === undefined
+          ? "private, max-age=60"
+          : "private, max-age=31536000, immutable",
     });
   });
 
-  app.get('/api/admin/accounts/:userId/avatar', async (context) => {
-    if (!(await requires(context.req.raw.headers, 'account.manage'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.get("/api/admin/accounts/:userId/avatar", async (context) => {
+    if (!(await requires(context.req.raw.headers, "account.manage"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     const picture = await faces?.readPicture(
-      context.req.param('userId'),
-      context.req.query('framed') === '1',
+      context.req.param("userId"),
+      context.req.query("framed") === "1",
     );
 
     if (picture === undefined || picture === null) {
-      return context.json(refuse('error.household.thatHouseholdHasNoPicture'), 404);
+      return context.json(refuse("error.household.thatHouseholdHasNoPicture"), 404);
     }
 
     return context.body(picture.body.slice().buffer, 200, {
-      'content-type': picture.contentType,
-      'cache-control':
-        context.req.query('v') === undefined
-          ? 'private, max-age=60'
-          : 'private, max-age=31536000, immutable',
+      "content-type": picture.contentType,
+      "cache-control":
+        context.req.query("v") === undefined
+          ? "private, max-age=60"
+          : "private, max-age=31536000, immutable",
     });
   });
 
-  app.put('/api/account/photo', tooBigToRead(HOUSEHOLD_LIMITS), async (context) => {
+  app.put("/api/account/photo", tooBigToRead(HOUSEHOLD_LIMITS), async (context) => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null || faces === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     const wrong = await faces.savePhoto(
       account.id,
       {
         body: new Uint8Array(await context.req.arrayBuffer()),
-        contentType: context.req.header('content-type') ?? '',
+        contentType: context.req.header("content-type") ?? "",
       },
       frameFromQuery(context.req.query()),
     );
@@ -189,30 +190,30 @@ const serveHousehold = (app: OpenAPIHono, context: AppContext): void => {
     return context.body(null, 204);
   });
 
-  app.get('/api/profiles/:profileId/avatar', async (context) => {
-    const profileId = context.req.param('profileId');
+  app.get("/api/profiles/:profileId/avatar", async (context) => {
+    const profileId = context.req.param("profileId");
     const isSignedIn = (await readActing(context.req.raw.headers)) !== null;
 
     if (!isSignedIn && (await profiles?.standingOf(profileId))?.isOwner !== true) {
-      return context.json(refuse('error.household.thatProfileHasNoPicture'), 404);
+      return context.json(refuse("error.household.thatProfileHasNoPicture"), 404);
     }
 
-    const picture = await profiles?.readAvatar(profileId, context.req.query('framed') === '1');
+    const picture = await profiles?.readAvatar(profileId, context.req.query("framed") === "1");
 
     if (picture === undefined || picture === null) {
-      return context.json(refuse('error.household.thatProfileHasNoPicture'), 404);
+      return context.json(refuse("error.household.thatProfileHasNoPicture"), 404);
     }
 
-    const isVersioned = context.req.query('v') !== undefined;
+    const isVersioned = context.req.query("v") !== undefined;
 
     return context.body(picture.body.slice().buffer, 200, {
-      'content-type': picture.contentType,
-      'cache-control': isVersioned ? 'private, max-age=31536000, immutable' : 'private, max-age=60',
+      "content-type": picture.contentType,
+      "cache-control": isVersioned ? "private, max-age=31536000, immutable" : "private, max-age=60",
     });
   });
 
-  app.get('/api/profiles/:profileId/household', async (context) => {
-    const profileId = context.req.param('profileId');
+  app.get("/api/profiles/:profileId/household", async (context) => {
+    const profileId = context.req.param("profileId");
     const standing = await profiles?.standingOf(profileId);
     const accountId =
       standing === null || standing === undefined
@@ -223,21 +224,21 @@ const serveHousehold = (app: OpenAPIHono, context: AppContext): void => {
     const picture =
       accountId === null || accountId === undefined
         ? null
-        : await faces?.readPicture(accountId, context.req.query('framed') === '1');
+        : await faces?.readPicture(accountId, context.req.query("framed") === "1");
 
     if (picture === undefined || picture === null) {
-      return context.json(refuse('error.household.thatHouseholdHasNoPicture'), 404);
+      return context.json(refuse("error.household.thatHouseholdHasNoPicture"), 404);
     }
 
-    const isVersioned = context.req.query('v') !== undefined;
+    const isVersioned = context.req.query("v") !== undefined;
 
     return context.body(picture.body.slice().buffer, 200, {
-      'content-type': picture.contentType,
-      'cache-control': isVersioned ? 'private, max-age=31536000, immutable' : 'private, max-age=60',
+      "content-type": picture.contentType,
+      "cache-control": isVersioned ? "private, max-age=31536000, immutable" : "private, max-age=60",
     });
   });
 
-  app.get('/api/appearance', async (context) => {
+  app.get("/api/appearance", async (context) => {
     const { roundness, brand } = await settings.read();
 
     return context.json(
@@ -252,7 +253,7 @@ const serveHousehold = (app: OpenAPIHono, context: AppContext): void => {
     );
   });
 
-  app.get('/api/profiles/everyone', async (context) => {
+  app.get("/api/profiles/everyone", async (context) => {
     const everyone = (await profiles?.listEveryone()) ?? [];
     const accounts = listUsers === undefined ? null : await listUsers();
     const signsIn =
@@ -295,7 +296,9 @@ const serveHousehold = (app: OpenAPIHono, context: AppContext): void => {
 
     const names = new Map((accounts ?? []).map((account) => [account.id, account.name]));
     const shownFaces = await Promise.all(
-      shown.map(async (profile) => {
+      shown.map(async (held) => {
+        const profile = { ...held, ...NO_PROFILE_CONTROLS };
+
         const accountId = faces === undefined ? null : ownerOf.get(profile.id);
 
         if (faces === undefined || accountId === null || accountId === undefined) {
@@ -357,29 +360,29 @@ const serveHousehold = (app: OpenAPIHono, context: AppContext): void => {
     );
   });
 
-  app.get('/api/splashscreen', async (context) => {
+  app.get("/api/splashscreen", async (context) => {
     const picture = await splashscreen.read();
 
     if (picture === null) {
-      return context.json(refuse('error.household.thisServerHasNoPictureBehind'), 404);
+      return context.json(refuse("error.household.thisServerHasNoPictureBehind"), 404);
     }
 
-    const isVersioned = context.req.query('v') !== undefined;
+    const isVersioned = context.req.query("v") !== undefined;
 
     return context.body(picture.body.slice().buffer, 200, {
-      'content-type': picture.contentType,
-      'cache-control': isVersioned ? 'private, max-age=31536000, immutable' : 'private, max-age=60',
+      "content-type": picture.contentType,
+      "cache-control": isVersioned ? "private, max-age=31536000, immutable" : "private, max-age=60",
     });
   });
 
-  app.put('/api/admin/splashscreen', tooBigToRead(SPLASHSCREEN_LIMITS), async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.put("/api/admin/splashscreen", tooBigToRead(SPLASHSCREEN_LIMITS), async (context) => {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     const wrong = await splashscreen.save({
       body: new Uint8Array(await context.req.arrayBuffer()),
-      contentType: context.req.header('content-type') ?? '',
+      contentType: context.req.header("content-type") ?? "",
     });
 
     if (wrong !== null) {
@@ -390,51 +393,51 @@ const serveHousehold = (app: OpenAPIHono, context: AppContext): void => {
 
     await recordAudit(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'splashscreen' },
+      { settings: "splashscreen" },
       { foldWithinMs: SETTINGS_FOLD_WITHIN_MS },
     );
 
     return context.json({ splashscreen: await splashscreen.address() }, 200);
   });
 
-  app.delete('/api/admin/splashscreen', async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.delete("/api/admin/splashscreen", async (context) => {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     const removed = await splashscreen.remove();
 
     await recordAudit(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'splashscreen' },
+      { settings: "splashscreen" },
       { foldWithinMs: SETTINGS_FOLD_WITHIN_MS },
     );
 
     return context.json({ removed }, 200);
   });
 
-  app.post('/api/profiles/:profileId/sign-in', async (context) => {
+  app.post("/api/profiles/:profileId/sign-in", async (context) => {
     if (profiles === undefined) {
-      return context.json(refuse('error.common.noSuchProfile'), 404);
+      return context.json(refuse("error.common.noSuchProfile"), 404);
     }
 
-    const body = await context.req.text().catch(() => '');
-    const parsed = SignInBodySchema.safeParse(JsonValueSchema.parse(JSON.parse(body || 'null')));
+    const body = await context.req.text().catch(() => "");
+    const parsed = SignInBodySchema.safeParse(JsonValueSchema.parse(JSON.parse(body || "null")));
 
     if (!parsed.success && demoAccounts.length === 0) {
-      return context.json(refuse('error.household.aPasswordIsRequired'), 400);
+      return context.json(refuse("error.household.aPasswordIsRequired"), 400);
     }
 
-    const profileId = context.req.param('profileId');
+    const profileId = context.req.param("profileId");
     const account =
       (await profiles.findSignIn(profileId)) ?? (await signInBeforeAnyProfile(profileId));
 
     if (account === null) {
-      return context.json(refuse('error.common.noSuchProfile'), 404);
+      return context.json(refuse("error.common.noSuchProfile"), 404);
     }
 
     const userId = isDemoAccount(account, demoAccounts)
@@ -450,24 +453,24 @@ const serveHousehold = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if (!parsed.success) {
-      return context.json(refuse('error.household.aPasswordIsRequired'), 400);
+      return context.json(refuse("error.household.aPasswordIsRequired"), 400);
     }
 
     const byUsername = realEmailOf(account.email) === null && account.username !== null;
 
     const forwarded = new Headers(context.req.raw.headers);
 
-    forwarded.set('content-type', 'application/json');
-    forwarded.delete('content-length');
+    forwarded.set("content-type", "application/json");
+    forwarded.delete("content-length");
 
     return auth.handler(
       new Request(
         new URL(
-          byUsername ? '/api/auth/sign-in/username' : '/api/auth/sign-in/email',
+          byUsername ? "/api/auth/sign-in/username" : "/api/auth/sign-in/email",
           context.req.url,
         ),
         {
-          method: 'POST',
+          method: "POST",
           headers: forwarded,
           body: JSON.stringify(
             byUsername
@@ -479,37 +482,37 @@ const serveHousehold = (app: OpenAPIHono, context: AppContext): void => {
     );
   });
 
-  app.get('/api/profiles/avatars/:style', (context) => {
-    const style = context.req.param('style');
-    const seed = context.req.query('seed') ?? 'valence';
-    const colour = ProfileColourSchema.safeParse(context.req.query('colour'));
+  app.get("/api/profiles/avatars/:style", (context) => {
+    const style = context.req.param("style");
+    const seed = context.req.query("seed") ?? "valence";
+    const colour = ProfileColourSchema.safeParse(context.req.query("colour"));
 
     if (!isAvatarStyle(style)) {
-      return context.json(refuse('error.household.noSuchStyle'), 404);
+      return context.json(refuse("error.household.noSuchStyle"), 404);
     }
 
     return context.body(drawAvatar(style, seed, colour.success ? colour.data : null), 200, {
-      'content-type': 'image/svg+xml',
-      'cache-control': 'public, max-age=86400',
+      "content-type": "image/svg+xml",
+      "cache-control": "public, max-age=86400",
     });
   });
 
-  app.put('/api/profiles/:profileId/photo', tooBigToRead(), async (context) => {
+  app.put("/api/profiles/:profileId/photo", tooBigToRead(), async (context) => {
     const acting = await readActing(context.req.raw.headers);
-    const profileId = context.req.param('profileId');
+    const profileId = context.req.param("profileId");
 
     if (acting === null || profiles === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     if (acting.profile === null || (!acting.profile.isOwner && acting.profile.id !== profileId)) {
-      return context.json(refuse('error.profiles.onlyTheOwnerCanDoThat'), 403);
+      return context.json(refuse("error.profiles.onlyTheOwnerCanDoThat"), 403);
     }
 
     const account = acting.account;
     const wrong = await profiles.savePhoto(account.id, profileId, {
       body: new Uint8Array(await context.req.arrayBuffer()),
-      contentType: context.req.header('content-type') ?? '',
+      contentType: context.req.header("content-type") ?? "",
     });
 
     if (wrong !== null) {

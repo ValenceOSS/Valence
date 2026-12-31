@@ -1,7 +1,5 @@
-import { saying } from '@ValenceI18n/saying';
-import type { MediaRequest, RequestItem } from '@ValenceContracts/schemas/MediaRequest';
-
-const LEFT_THE_LIBRARY = saying('common.noLongerInTheLibrary').code;
+import { isGoneFromTheLibrary } from "@ValenceContracts/functions/isGoneFromTheLibrary";
+import type { MediaRequest, RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Whether an episode is part of what a request is waiting on: one it follows, in a season that has
@@ -17,7 +15,7 @@ const LEFT_THE_LIBRARY = saying('common.noLongerInTheLibrary').code;
 const isAwaited = (item: RequestItem, begun: ReadonlySet<number | null>): boolean =>
   item.isFollowed &&
   begun.has(item.season) &&
-  (item.state !== 'failed' || item.problem?.code === LEFT_THE_LIBRARY);
+  (item.state !== "failed" || isGoneFromTheLibrary(item));
 
 /**
  * Whether everything a request asked for is in the library: for a series, at least one episode,
@@ -28,22 +26,22 @@ const isAwaited = (item: RequestItem, begun: ReadonlySet<number | null>): boolea
  * @param request - The request, as it stands after something arrived.
  * @returns Whether it is all here, and so worth saying so.
  */
-const isAllHere = (request: Pick<MediaRequest, 'kind' | 'items'>): boolean => {
-  if (request.kind !== 'series') {
+const isAllHere = (request: Pick<MediaRequest, "kind" | "items">): boolean => {
+  if (request.kind !== "series") {
     return true;
   }
 
   const begun = new Set(
     request.items
-      .filter((item) => item.isFollowed && item.state !== 'waiting')
+      .filter((item) => item.isFollowed && item.state !== "waiting")
       .map((item) => item.season),
   );
 
   return (
-    request.items.some((item) => item.state === 'available') &&
+    request.items.some((item) => item.state === "available") &&
     request.items
       .filter((item) => isAwaited(item, begun))
-      .every((item) => item.state === 'available')
+      .every((item) => item.state === "available")
   );
 };
 

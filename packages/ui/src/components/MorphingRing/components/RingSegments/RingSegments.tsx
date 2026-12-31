@@ -1,4 +1,4 @@
-import type { RingSegmentsProps } from './RingSegments.types';
+import type { RingSegmentsProps } from "./RingSegments.types";
 
 const GAP_SHARE = 0.38;
 
@@ -42,6 +42,6 @@ const RingSegments = ({ size, lit, litFrom = 0, count }: RingSegmentsProps) => {
   );
 };
 
-RingSegments.displayName = 'RingSegments';
+RingSegments.displayName = "RingSegments";
 
 export { RingSegments };

@@ -1,10 +1,10 @@
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Bin as BinFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { TextField } from '@ValenceUI/TextField';
-import type { ArrPathMappingsFormProps } from './ArrPathMappingsForm.types';
-import { say } from '@ValenceI18n/say';
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { Bin as BinFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { TextField } from "@ValenceUI/TextField";
+import type { ArrPathMappingsFormProps } from "./ArrPathMappingsForm.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Where the apps' folders are as Valence sees them: each a folder as Radarr, Sonarr or Lidarr
@@ -20,7 +20,7 @@ const ArrPathMappingsForm = ({ mappings, isDisabled, onChange }: ArrPathMappings
     {mappings.map((mapping, index) => (
       <div key={index} className="grid items-end gap-2 sm:grid-cols-[1fr_1fr_auto]">
         <TextField
-          label={say('screens.importWizard.arrImportStep.folderAsTheAppsSeeIt')}
+          label={t("screens.importWizard.arrImportStep.folderAsTheAppsSeeIt")}
           size="sm"
           placeholder="/movies"
           value={mapping.from}
@@ -30,7 +30,7 @@ const ArrPathMappingsForm = ({ mappings, isDisabled, onChange }: ArrPathMappings
           }}
         />
         <TextField
-          label={say('screens.importWizard.arrImportStep.sameFolderAsValenceSeesIt')}
+          label={t("screens.importWizard.arrImportStep.sameFolderAsValenceSeesIt")}
           size="sm"
           placeholder="/media/Films"
           value={mapping.to}
@@ -43,7 +43,7 @@ const ArrPathMappingsForm = ({ mappings, isDisabled, onChange }: ArrPathMappings
           variant="ghost"
           size="sm"
           isIconOnly
-          label={say('screens.importWizard.arrImportStep.removeThisMapping')}
+          label={t("screens.importWizard.arrImportStep.removeThisMapping")}
           disabled={isDisabled}
           onClick={() => {
             onChange(mappings.filter((_, at) => at !== index));
@@ -60,15 +60,15 @@ const ArrPathMappingsForm = ({ mappings, isDisabled, onChange }: ArrPathMappings
       className="self-start"
       disabled={isDisabled}
       onClick={() => {
-        onChange([...mappings, { from: '', to: '' }]);
+        onChange([...mappings, { from: "", to: "" }]);
       }}
     >
-      {say('screens.importWizard.arrImportStep.addAMapping')}
+      {t("screens.importWizard.arrImportStep.addAMapping")}
       <Icon of={PlusIcon} size={14} />
     </Button>
   </div>
 );
 
-ArrPathMappingsForm.displayName = 'ArrPathMappingsForm';
+ArrPathMappingsForm.displayName = "ArrPathMappingsForm";
 
 export { ArrPathMappingsForm };

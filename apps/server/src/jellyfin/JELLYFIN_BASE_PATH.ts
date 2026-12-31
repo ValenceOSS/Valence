@@ -1,3 +1,3 @@
-const JELLYFIN_BASE_PATH = '/jellyfin';
+const JELLYFIN_BASE_PATH = "/jellyfin";
 
 export { JELLYFIN_BASE_PATH };

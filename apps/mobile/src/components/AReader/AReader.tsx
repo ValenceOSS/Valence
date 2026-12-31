@@ -1,23 +1,23 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { saveReadingProgress } from '@ValenceClient/books/fetchBooks';
-import { whereToOpen } from '@ValenceClient/books/whereToOpen';
-import { useNowReading } from '@ValenceClient/books/useNowReading';
-import { useBookmarks } from '@ValenceClient/books/useBookmarks';
-import { describeBookmark } from '@ValenceClient/books/describeBookmark';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { APageReader } from '@ValenceMobile/components/AReader/components/APageReader/APageReader';
-import { ATextReader } from '@ValenceMobile/components/AReader/components/ATextReader/ATextReader';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AReaderProps } from './AReader.types';
-import type { AReaderMarks } from './AReaderMarks';
-import type { Bookmark } from '@ValenceContracts/schemas/Book';
-import { say } from '@ValenceI18n/say';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { saveReadingProgress } from "@ValenceClient/books/fetchBooks";
+import { whereToOpen } from "@ValenceClient/books/whereToOpen";
+import { useNowReading } from "@ValenceClient/books/useNowReading";
+import { useBookmarks } from "@ValenceClient/books/useBookmarks";
+import { describeBookmark } from "@ValenceClient/books/describeBookmark";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { APageReader } from "@ValenceMobile/components/AReader/components/APageReader/APageReader";
+import { ATextReader } from "@ValenceMobile/components/AReader/components/ATextReader/ATextReader";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AReaderProps } from "./AReader.types";
+import type { AReaderMarks } from "./AReaderMarks";
+import type { Bookmark } from "@ValenceContracts/schemas/Book";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const BOOKMARK_PICTURE_PIXELS = 160;
 
@@ -73,7 +73,7 @@ const AReader = ({ bookId, chapterId, isFromTheStart, onBack }: AReaderProps) =>
   );
 
   const isReading =
-    asked.data !== undefined && asked.data !== null && read.data !== undefined && open !== '';
+    asked.data !== undefined && asked.data !== null && read.data !== undefined && open !== "";
   const tellReading = useNowReading(isReading ? bookId : null);
 
   const rememberPage = useCallback(
@@ -120,7 +120,7 @@ const AReader = ({ bookId, chapterId, isFromTheStart, onBack }: AReaderProps) =>
   if (asked.isError) {
     return (
       <Screen centres onBack={onBack}>
-        <Words tone="danger">{say('common.thatBookCouldNotBeRead')}</Words>
+        <Words tone="danger">{t("common.thatBookCouldNotBeRead")}</Words>
       </Screen>
     );
   }
@@ -133,11 +133,11 @@ const AReader = ({ bookId, chapterId, isFromTheStart, onBack }: AReaderProps) =>
     );
   }
 
-  if (open === '') {
+  if (open === "") {
     return (
       <Screen centres onBack={onBack}>
         <Words tone="muted" isCentred>
-          {say('common.nothingInThisBookYetScanning')}
+          {t("common.nothingInThisBookYetScanning")}
         </Words>
       </Screen>
     );
@@ -146,7 +146,7 @@ const AReader = ({ bookId, chapterId, isFromTheStart, onBack }: AReaderProps) =>
   const ordered = [...chapters].sort((one, other) => one.number - other.number);
   const next = ordered[ordered.findIndex((chapter) => chapter.id === open) + 1] ?? null;
 
-  return asked.data.book.layout === 'reflow' ? (
+  return asked.data.book.layout === "reflow" ? (
     <ATextReader
       key={readerKey}
       book={asked.data.book}
@@ -173,6 +173,6 @@ const AReader = ({ bookId, chapterId, isFromTheStart, onBack }: AReaderProps) =>
   );
 };
 
-AReader.displayName = 'AReader';
+AReader.displayName = "AReader";
 
 export { AReader };

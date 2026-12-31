@@ -1,5 +1,5 @@
-import { useSyncExternalStore } from 'react';
-import type { PartyCommand, WatchParty } from '@ValenceContracts/schemas/WatchParty';
+import { useSyncExternalStore } from "react";
+import type { PartyCommand, WatchParty } from "@ValenceContracts/schemas/WatchParty";
 
 type ListeningParty = {
   party: WatchParty;

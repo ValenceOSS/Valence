@@ -1,17 +1,17 @@
-import { MINUTE_MS } from '@ValenceCore/tokens/MINUTE_MS';
-import { keepPreviousData, queryOptions } from '@tanstack/react-query';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
+import { MINUTE_MS } from "@ValenceCore/tokens/MINUTE_MS";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
 import {
   LiveGuideSchema,
   LiveRecordingsSchema,
   LiveSourcesSchema,
   XtreamAccountSchema,
-} from '@ValenceContracts/schemas/LiveTv';
-import { IptvOrgCatalogueSchema } from '@ValenceContracts/schemas/IptvOrgCatalogue';
+} from "@ValenceContracts/schemas/LiveTv";
+import { IptvOrgCatalogueSchema } from "@ValenceContracts/schemas/IptvOrgCatalogue";
 
-const LIVE = ['live'] as const;
+const LIVE = ["live"] as const;
 
-const GUIDES = [...LIVE, 'guide'] as const;
+const GUIDES = [...LIVE, "guide"] as const;
 
 const guide = (from: string, until: string) =>
   queryOptions({
@@ -28,20 +28,20 @@ const guide = (from: string, until: string) =>
 
 const sources = () =>
   queryOptions({
-    queryKey: [...LIVE, 'sources'],
-    queryFn: async () => (await readFromServer('/api/live/sources', LiveSourcesSchema)).sources,
+    queryKey: [...LIVE, "sources"],
+    queryFn: async () => (await readFromServer("/api/live/sources", LiveSourcesSchema)).sources,
   });
 
 const iptvOrg = () =>
   queryOptions({
-    queryKey: [...LIVE, 'iptvOrg'],
-    queryFn: () => readFromServer('/api/live/iptv-org', IptvOrgCatalogueSchema),
+    queryKey: [...LIVE, "iptvOrg"],
+    queryFn: () => readFromServer("/api/live/iptv-org", IptvOrgCatalogueSchema),
     staleTime: 60 * MINUTE_MS,
   });
 
 const recordings = (channelId: string) =>
   queryOptions({
-    queryKey: [...LIVE, 'recordings', channelId],
+    queryKey: [...LIVE, "recordings", channelId],
     queryFn: async () =>
       (
         await readFromServer(
@@ -54,7 +54,7 @@ const recordings = (channelId: string) =>
 
 const xtreamAccount = (sourceId: string) =>
   queryOptions({
-    queryKey: [...LIVE, 'xtreamAccount', sourceId],
+    queryKey: [...LIVE, "xtreamAccount", sourceId],
     queryFn: () =>
       readFromServer(
         `/api/live/sources/${encodeURIComponent(sourceId)}/account`,

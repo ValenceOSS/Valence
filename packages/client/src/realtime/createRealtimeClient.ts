@@ -1,9 +1,9 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import type { DeviceHints } from '@ValenceContracts/schemas/DeviceHints';
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
-import { FromServerSchema } from '@ValenceContracts/schemas/Realtime';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { FromClient, RealtimeEvent, RealtimeTopic } from '@ValenceContracts/schemas/Realtime';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import type { DeviceHints } from "@ValenceContracts/schemas/DeviceHints";
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
+import { FromServerSchema } from "@ValenceContracts/schemas/Realtime";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { FromClient, RealtimeEvent, RealtimeTopic } from "@ValenceContracts/schemas/Realtime";
 
 type Handlers = {
   onOpen: () => void;
@@ -103,7 +103,7 @@ const createRealtimeClient = ({
   let myConnectionId: string | null = null;
 
   const identifyMessage = (who: Identity): FromClient => ({
-    kind: 'identify',
+    kind: "identify",
     profileId: who.profileId ?? null,
     ...(who.clientId === undefined ? {} : { clientId: who.clientId }),
     ...(who.deviceLabel === undefined ? {} : { deviceLabel: who.deviceLabel }),
@@ -151,7 +151,7 @@ const createRealtimeClient = ({
     const topics = [...listeners.keys()];
 
     if (topics.length > 0) {
-      send({ kind: 'subscribe', topics });
+      send({ kind: "subscribe", topics });
     }
   };
 
@@ -168,25 +168,25 @@ const createRealtimeClient = ({
       return;
     }
 
-    if (read.data.kind === 'welcome') {
+    if (read.data.kind === "welcome") {
       myConnectionId = read.data.connectionId;
 
       return;
     }
 
-    if (read.data.kind === 'event') {
+    if (read.data.kind === "event") {
       deliver(read.data);
 
       return;
     }
 
-    if (read.data.kind === 'ping') {
-      send({ kind: 'pong' });
+    if (read.data.kind === "ping") {
+      send({ kind: "pong" });
 
       return;
     }
 
-    if (read.data.kind === 'clockTell') {
+    if (read.data.kind === "clockTell") {
       for (const heard of clockHeard) {
         heard(read.data.sentAtMs, read.data.serverAtMs);
       }
@@ -194,15 +194,15 @@ const createRealtimeClient = ({
       return;
     }
 
-    if (read.data.kind === 'refused') {
+    if (read.data.kind === "refused") {
       for (const heard of refusals) {
-        heard(sayAgain(read.data.why));
+        heard(translateMessage(read.data.why));
       }
 
       return;
     }
 
-    if (read.data.kind === 'partyNeedsPassword') {
+    if (read.data.kind === "partyNeedsPassword") {
       for (const heard of challenges) {
         heard(read.data.partyId, read.data.wasWrong);
       }
@@ -210,7 +210,7 @@ const createRealtimeClient = ({
       return;
     }
 
-    if (read.data.kind === 'dropped') {
+    if (read.data.kind === "dropped") {
       for (const topic of read.data.topics) {
         listeners.delete(topic);
       }
@@ -315,7 +315,7 @@ const createRealtimeClient = ({
       listeners.set(topic, already);
 
       if (live && isNewTopic) {
-        send({ kind: 'subscribe', topics: [topic] });
+        send({ kind: "subscribe", topics: [topic] });
       }
 
       return () => {
@@ -327,7 +327,7 @@ const createRealtimeClient = ({
           listeners.delete(topic);
 
           if (live) {
-            send({ kind: 'unsubscribe', topics: [topic] });
+            send({ kind: "unsubscribe", topics: [topic] });
           }
         }
       };
@@ -356,7 +356,7 @@ const createRealtimeClient = ({
     sendParty,
 
     askClock: (sentAtMs) => {
-      send({ kind: 'clockAsk', sentAtMs });
+      send({ kind: "clockAsk", sentAtMs });
     },
 
     onClockTell: (heard) => {

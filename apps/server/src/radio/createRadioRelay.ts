@@ -1,4 +1,4 @@
-import { stripIcyTitles } from '@ValenceServer/radio/stripIcyTitles';
+import { stripIcyTitles } from "@ValenceServer/radio/stripIcyTitles";
 
 type RadioRelay = {
   open: (streamUrl: string, signal: AbortSignal) => Promise<Response | null>;
@@ -31,10 +31,10 @@ const createRadioRelay = ({
   return {
     open: async (streamUrl, signal) => {
       const answer = await fetcher(streamUrl, {
-        headers: { 'Icy-MetaData': '1', 'user-agent': userAgent },
+        headers: { "Icy-MetaData": "1", "user-agent": userAgent },
         signal,
       }).catch(() => null);
-      const type = answer?.headers.get('content-type') ?? 'audio/mpeg';
+      const type = answer?.headers.get("content-type") ?? "audio/mpeg";
 
       if (answer === null || !answer.ok || answer.body === null || NOT_SOUND.test(type)) {
         void answer?.body?.cancel();
@@ -42,7 +42,7 @@ const createRadioRelay = ({
         return null;
       }
 
-      const every = Number(answer.headers.get('icy-metaint') ?? '0');
+      const every = Number(answer.headers.get("icy-metaint") ?? "0");
       const sound =
         Number.isInteger(every) && every > 0
           ? answer.body.pipeThrough(
@@ -53,7 +53,7 @@ const createRadioRelay = ({
           : answer.body;
 
       return new Response(sound, {
-        headers: { 'content-type': type, 'cache-control': 'no-store' },
+        headers: { "content-type": type, "cache-control": "no-store" },
       });
     },
 

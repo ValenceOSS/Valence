@@ -1,6 +1,6 @@
-import { PGlite } from '@electric-sql/pglite';
-import { drizzle } from 'drizzle-orm/pglite';
-import type { AnyDatabase } from '#dialect/AnyDatabase';
+import { PGlite } from "@electric-sql/pglite";
+import { drizzle } from "drizzle-orm/pglite";
+import type { AnyDatabase } from "#dialect/AnyDatabase";
 
 /**
  * A database of its own, in memory, holding one small table to try the dialect helpers against.

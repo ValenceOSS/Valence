@@ -1,6 +1,6 @@
-import { nameOfSource } from './nameOfSource';
-import { reportStatus } from './reportStatus';
-import { troubleWatch } from './troubleWatch';
+import { nameOfSource } from "./nameOfSource";
+import { reportStatus } from "./reportStatus";
+import { troubleWatch } from "./troubleWatch";
 
 type Ask = (url: string, init?: RequestInit) => Promise<Response>;
 
@@ -23,7 +23,7 @@ const reportingTrouble =
 
       return answer;
     } catch (error) {
-      troubleWatch.report({ source, reason: 'unreachable' });
+      troubleWatch.report({ source, reason: "unreachable" });
 
       throw error;
     }

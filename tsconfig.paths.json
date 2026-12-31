@@ -25,6 +25,10 @@
       "@ValenceDocs/*": ["./apps/docs/src/*"],
       "@ValenceI18n/*": ["./packages/i18n/src/*"],
       "@ValenceKodi/*": ["./apps/kodi/src/*"],
+      "@ValenceLabs/core/*": ["./packages/labs/core/src/*"],
+      "@ValenceLabs/graphs/*": ["./packages/labs/graphs/src/*"],
+      "@ValenceLabs/screens/*": ["./packages/labs/screens/src/*"],
+      "@ValenceLabsSite/*": ["./apps/labs/src/*"],
       "@ValenceLanding/*": ["./apps/landing/src/*"],
       "@ValenceMetrics/*": ["./apps/metrics/src/*"],
       "@ValenceMobile/*": ["./apps/mobile/src/*"],
@@ -58,7 +62,6 @@
         "./packages/ui/src/components/AnimatedIcon/AnimatedIcon.types.ts"
       ],
       "@ValenceUI/BackdropScrim": ["./packages/ui/src/components/BackdropScrim/BackdropScrim.tsx"],
-      "@ValenceUI/BackToTop": ["./packages/ui/src/components/BackToTop/BackToTop.tsx"],
       "@ValenceUI/Badge": ["./packages/ui/src/components/Badge/Badge.tsx"],
       "@ValenceUI/Badge.types": ["./packages/ui/src/components/Badge/Badge.types.ts"],
       "@ValenceUI/Breadcrumbs": ["./packages/ui/src/components/Breadcrumbs/Breadcrumbs.tsx"],
@@ -136,6 +139,7 @@
       "@ValenceUI/FormField.types": ["./packages/ui/src/components/FormField/FormField.types.ts"],
       "@ValenceUI/Drawer": ["./packages/ui/src/components/Drawer/Drawer.tsx"],
       "@ValenceUI/Drawer.types": ["./packages/ui/src/components/Drawer/Drawer.types.ts"],
+      "@ValenceUI/EasedSwap": ["./packages/ui/src/components/EasedSwap/EasedSwap.tsx"],
       "@ValenceUI/EmbeddedVideo": ["./packages/ui/src/components/EmbeddedVideo/EmbeddedVideo.tsx"],
       "@ValenceUI/EmbeddedVideo.types": [
         "./packages/ui/src/components/EmbeddedVideo/EmbeddedVideo.types.ts"
@@ -193,7 +197,7 @@
       "@ValenceUI/DiscordStatusCard.types": [
         "./packages/ui/src/components/DiscordStatusCard/DiscordStatusCard.types.ts"
       ],
-      "@ValenceUI/TomatoMark": ["./packages/ui/src/components/TomatoMark/TomatoMark.tsx"],
+      "@ValenceUI/TimeField": ["./packages/ui/src/components/TimeField/TimeField.tsx"],
       "@ValenceUI/ToneMark": ["./packages/ui/src/components/ToneMark/ToneMark.tsx"],
       "@ValenceUI/ToneMark.types": ["./packages/ui/src/components/ToneMark/ToneMark.types.ts"],
       "@ValenceUI/AgeRating.types": ["./packages/ui/src/components/AgeRating/AgeRating.types.ts"],
@@ -359,16 +363,16 @@
         "./packages/ui/src/components/StatusMark/StatusMark.types.ts"
       ],
       "@ValenceUI/Spinner": ["./packages/ui/src/components/Spinner/Spinner.tsx"],
-      "@ValenceUI/SplashScreen": ["./packages/ui/src/components/SplashScreen/SplashScreen.tsx"],
-      "@ValenceUI/SplashScreen.types": [
-        "./packages/ui/src/components/SplashScreen/SplashScreen.types.ts"
-      ],
       "@ValenceUI/StarRating": ["./packages/ui/src/components/StarRating/StarRating.tsx"],
       "@ValenceUI/StarRating.types": [
         "./packages/ui/src/components/StarRating/StarRating.types.ts"
       ],
       "@ValenceUI/MenuItemFace": ["./packages/ui/src/components/MenuItemFace/MenuItemFace.tsx"],
       "@ValenceUI/PanelCard": ["./packages/ui/src/components/PanelCard/PanelCard.tsx"],
+      "@ValenceUI/PartsField": ["./packages/ui/src/components/PartsField/PartsField.tsx"],
+      "@ValenceUI/PartsField.types": [
+        "./packages/ui/src/components/PartsField/PartsField.types.ts"
+      ],
       "@ValenceUI/SectionIndex": ["./packages/ui/src/components/SectionIndex/SectionIndex.tsx"],
       "@ValenceUI/SectionIndex.types": [
         "./packages/ui/src/components/SectionIndex/SectionIndex.types.ts"
@@ -437,6 +441,7 @@
       "@ValenceUI/tokens/GROUP_LABEL": ["./packages/ui/src/tokens/GROUP_LABEL.ts"],
       "@ValenceUI/tokens/FIELD_TEXT": ["./packages/ui/src/tokens/FIELD_TEXT.ts"],
       "@ValenceUI/tokens/FIELD_SURFACE": ["./packages/ui/src/tokens/FIELD_SURFACE.ts"],
+      "@ValenceUI/tokens/PARTS_FIELD_END": ["./packages/ui/src/tokens/PARTS_FIELD_END.ts"],
       "@ValenceUI/tokens/FIELD_DISABLED": ["./packages/ui/src/tokens/FIELD_DISABLED.ts"],
       "@ValenceUI/FoldGradient": ["./packages/ui/src/components/FoldGradient/FoldGradient.tsx"],
       "@ValenceUI/FoldGradient.types": [
@@ -501,10 +506,6 @@
       "@ValenceUI/PageHero.types": ["./packages/ui/src/components/PageHero/PageHero.types.ts"],
       "@ValenceUI/tokens/underlined": ["./packages/ui/src/tokens/underlined.ts"],
       "@ValenceUI/animations/reveal": ["./packages/ui/src/animations/reveal.ts"],
-      "@ValenceUI/VirtualStack": ["./packages/ui/src/components/VirtualStack/VirtualStack.tsx"],
-      "@ValenceUI/VirtualStack.types": [
-        "./packages/ui/src/components/VirtualStack/VirtualStack.types.ts"
-      ],
       "@ValenceUI/StackingMark": ["./packages/ui/src/components/StackingMark/StackingMark.tsx"],
       "@ValenceUI/StackingMark.types": [
         "./packages/ui/src/components/StackingMark/StackingMark.types.ts"
@@ -516,18 +517,15 @@
         "./packages/ui/src/components/VirtualGrid/VirtualGrid.types.ts"
       ],
       "@ValenceUI/VirtualStrip": ["./packages/ui/src/components/VirtualStrip/VirtualStrip.tsx"],
-      "@ValenceUI/DrawnWhenNear": ["./packages/ui/src/components/DrawnWhenNear/DrawnWhenNear.tsx"],
       "@ValenceUI/columnsIn": ["./packages/ui/src/components/VirtualGrid/columnsIn.ts"],
       "@ValenceUI/isMouseWheel": ["./packages/ui/src/functions/isMouseWheel.ts"],
       "@ValenceUI/pageScrollerContext": ["./packages/ui/src/functions/pageScrollerContext.ts"],
       "@ValenceUI/thePageScroller": ["./packages/ui/src/functions/thePageScroller.ts"],
       "@ValenceUI/usePageScroll": ["./packages/ui/src/functions/usePageScroll.ts"],
       "@ValenceUI/cn": ["./packages/ui/src/functions/cn.ts"],
-      "@ValenceUI/useHasScrolledPast": ["./packages/ui/src/functions/useHasScrolledPast.ts"],
       "@ValenceUI/useMatchesMedia": ["./packages/ui/src/functions/useMatchesMedia.ts"],
       "@ValenceUI/scrollMarginIn": ["./packages/ui/src/functions/scrollMarginIn.ts"],
       "@ValenceUI/heldBelow": ["./packages/ui/src/functions/heldBelow.ts"],
-      "@ValenceUI/layoutBoxOf": ["./packages/ui/src/functions/layoutBoxOf.ts"],
       "@ValenceUI/menuGroupsOf": ["./packages/ui/src/functions/menuGroupsOf.ts"],
       "@ValenceUI/foldedActionsOf": ["./packages/ui/src/functions/foldedActionsOf.ts"],
       "@ValenceUI/scrollerAbove": ["./packages/ui/src/functions/scrollerAbove.ts"],
@@ -540,8 +538,6 @@
       "@ValenceUI/hasHardwareGraphics": ["./packages/ui/src/functions/hasHardwareGraphics.ts"],
       "@ValenceUI/readRootScale": ["./packages/ui/src/functions/readRootScale.ts"],
       "@ValenceUI/canDrawShaders": ["./packages/ui/src/functions/canDrawShaders.ts"],
-      "@ValenceUI/reloadOnceForNewCode": ["./packages/ui/src/functions/reloadOnceForNewCode.ts"],
-      "@ValenceUI/reloadWhenCodeIsGone": ["./packages/ui/src/functions/reloadWhenCodeIsGone.ts"],
       "@ValenceUI/useRoomBeside": ["./packages/ui/src/functions/useRoomBeside.ts"],
       "@ValenceUI/notify": ["./packages/ui/src/functions/notify.ts"],
       "@ValenceUI/readMaskFrames": ["./packages/ui/src/functions/readMaskFrames.ts"],

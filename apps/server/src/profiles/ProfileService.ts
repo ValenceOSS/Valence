@@ -1,7 +1,12 @@
-import type { Avatar, ProfileColour, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { PictureFault } from './whatIsWrongWithThePicture';
-import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
-import type { Language } from '@ValenceI18n/LANGUAGES';
+import type { Avatar, ProfileColour, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { PictureFault } from "./whatIsWrongWithThePicture";
+import type { DiscordPresence } from "@ValenceContracts/schemas/DiscordPresence";
+import type { ProfileLook } from "@ValenceContracts/schemas/ProfileLook";
+import type { Language } from "@ValenceI18n/LANGUAGES";
+import type {
+  ProfileControls,
+  ProfileControlsChange,
+} from "@ValenceContracts/schemas/ProfileControls";
 
 type ProfileRequest = {
   name: string;
@@ -13,7 +18,9 @@ type ProfileRequest = {
   prefersBestCopy?: boolean;
   showsSeasonalRows?: boolean;
   skipsIntros?: boolean;
+  showsOnScreen?: boolean;
   language?: Language | null;
+  look?: ProfileLook;
 };
 
 type ProfileStanding = {
@@ -21,15 +28,15 @@ type ProfileStanding = {
   userId: string;
   name: string;
   isOwner: boolean;
-  mayRequest: boolean;
   pinHash: string | null;
   pinFailures: number;
   pinLockedUntil: Date | null;
-};
+  isScreenTimed: boolean;
+} & ProfileControls;
 
 type PinTry =
-  | { kind: 'locked'; until: Date }
-  | { kind: 'counted'; failures: number; lockedUntil: Date | null };
+  | { kind: "locked"; until: Date }
+  | { kind: "counted"; failures: number; lockedUntil: Date | null };
 
 type ProfileService = {
   list: (userId: string) => Promise<ViewerProfile[]>;
@@ -54,13 +61,14 @@ type ProfileService = {
     at: Date,
     lockFor: (failures: number) => Date | null,
   ) => Promise<PinTry | null>;
-  setMayRequest: (profileId: string, mayRequest: boolean) => Promise<void>;
+  setControls: (profileId: string, controls: ProfileControlsChange) => Promise<void>;
   handOver: (userId: string, profileId: string) => Promise<boolean>;
   savePhoto: (
     userId: string,
     profileId: string,
     photo: { body: Uint8Array; contentType: string },
   ) => Promise<PictureFault | null>;
+  colourEveryPictureFace: () => Promise<number>;
 };
 
 export type { PinTry, ProfileRequest, ProfileService, ProfileStanding };

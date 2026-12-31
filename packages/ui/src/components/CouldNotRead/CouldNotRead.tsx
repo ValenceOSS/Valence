@@ -1,12 +1,12 @@
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
 import {
   RefreshCw as RefreshCwIcon,
   TriangleAlert as TriangleAlertIcon,
-} from '@keyline-icons/react';
-import type { CouldNotReadProps } from './CouldNotRead.types';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react";
+import type { CouldNotReadProps } from "./CouldNotRead.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says that something could not be read, and offers to try again.
@@ -38,16 +38,16 @@ const CouldNotRead = ({
   <div
     role="alert"
     className={cn(
-      'flex flex-col items-center gap-5 px-6 py-20 text-center',
-      'in-[.valence-card-face]:h-full in-[.valence-card-face]:min-h-0 in-[.valence-card-face]:justify-center in-[.valence-card-face]:gap-3 in-[.valence-card-face]:py-8',
+      "flex flex-col items-center gap-5 px-6 py-20 text-center",
+      "in-[.valence-card-face]:h-full in-[.valence-card-face]:min-h-0 in-[.valence-card-face]:justify-center in-[.valence-card-face]:gap-3 in-[.valence-card-face]:py-8",
       className,
     )}
   >
     <span
       className={cn(
-        'flex size-20 items-center justify-center rounded-[1.375rem] border border-[var(--surface-line)] bg-[var(--card-face)]',
-        'shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-text)_7%,transparent),var(--shadow-raised)]',
-        'in-[.valence-card-face]:size-12 in-[.valence-card-face]:rounded-[0.875rem]',
+        "flex size-20 items-center justify-center rounded-[1.375rem] border border-[var(--surface-line)] bg-[var(--card-face)]",
+        "shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-text)_7%,transparent),var(--shadow-raised)]",
+        "in-[.valence-card-face]:size-12 in-[.valence-card-face]:rounded-[0.875rem]",
       )}
     >
       <Icon
@@ -64,7 +64,7 @@ const CouldNotRead = ({
       </h2>
 
       <p className="text-text-muted in-[.valence-card-face]:text-[0.8125rem]">
-        {why ?? say('ui.couldNotRead.theServerMayBeUnreachable')}
+        {why ?? t("ui.couldNotRead.theServerMayBeUnreachable")}
       </p>
     </div>
 
@@ -75,11 +75,11 @@ const CouldNotRead = ({
       className="mt-1 in-[.valence-card-face]:mt-0"
     >
       <Icon of={RefreshCwIcon} size={16} />
-      {say('common.tryAgain')}
+      {t("common.tryAgain")}
     </Button>
   </div>
 );
 
-CouldNotRead.displayName = 'CouldNotRead';
+CouldNotRead.displayName = "CouldNotRead";
 
 export { CouldNotRead };

@@ -1,54 +1,57 @@
-import { PLURAL_FORM } from './PLURAL_FORM';
-import type { StringEntry } from './StringsFileSchema';
+import { PLURAL_FORM } from "./PLURAL_FORM";
+import type { Words } from "./Words";
 
 /**
- * Everything wrong with the English strings file: a handler or a text written twice, handlers out
- * of order, or a counted string missing one of its two English forms. The forms of one counted
- * string may read the same in English, since other languages still tell them apart.
+ * Finds what is wrong with the English strings and their notes for translators: keys out of order,
+ * two keys with the same words, a counted string missing its other form, and a key with no note or
+ * a note with no key.
  *
- * @param english - The English strings file.
- * @returns One line per problem, empty when there are none.
+ * @param english - The English words.
+ * @param notes - The note for each key.
+ * @returns Each problem, said plainly; none where the strings are sound.
  */
-const problemsWithEnglish = (english: readonly StringEntry[]): string[] => {
-  const handlers = english.map((entry) => entry.handler);
-  const seenHandlers = new Set<string>();
+const problemsWithEnglish = (english: Words, notes: Words): string[] => {
+  const keys = Object.keys(english);
   const seenTexts = new Map<string, string>();
+  const baseOf = (key: string) => PLURAL_FORM.exec(key)?.[1];
   const problems: string[] = [];
 
-  english.forEach((entry, at) => {
-    const before = handlers[at - 1];
+  keys.forEach((key, at) => {
+    const text = english[key] ?? "";
+    const before = keys[at - 1];
 
-    if (seenHandlers.has(entry.handler)) {
-      problems.push(`${entry.handler} is written twice`);
+    if (before !== undefined && before.localeCompare(key, "en") > 0) {
+      problems.push(`${key} comes before ${before} in key order`);
     }
 
-    if (before !== undefined && before.localeCompare(entry.handler, 'en') > 0) {
-      problems.push(`${entry.handler} comes before ${before} in handler order`);
+    const twin = seenTexts.get(text);
+
+    if (twin !== undefined && (baseOf(twin) === undefined || baseOf(twin) !== baseOf(key))) {
+      problems.push(`${key} says the same as ${twin}: "${text}"`);
     }
 
-    const twin = seenTexts.get(entry.text);
-    const baseOf = (handler: string) => PLURAL_FORM.exec(handler)?.[1];
+    seenTexts.set(text, key);
 
-    if (
-      twin !== undefined &&
-      (baseOf(twin) === undefined || baseOf(twin) !== baseOf(entry.handler))
-    ) {
-      problems.push(`${entry.handler} says the same as ${twin}: "${entry.text}"`);
-    }
-
-    seenHandlers.add(entry.handler);
-    seenTexts.set(entry.text, entry.handler);
-
-    const plural = PLURAL_FORM.exec(entry.handler);
+    const plural = PLURAL_FORM.exec(key);
 
     if (plural !== null) {
-      const partner = plural[2] === 'one' ? 'other' : 'one';
+      const partner = plural[2] === "one" ? "other" : "one";
 
-      if (!handlers.includes(`${plural[1] ?? ''}.${partner}`)) {
-        problems.push(`${entry.handler} has no .${partner} beside it`);
+      if (!(`${plural[1] ?? ""}.${partner}` in english)) {
+        problems.push(`${key} has no .${partner} beside it`);
       }
     }
+
+    if (!(key in notes)) {
+      problems.push(`${key} has no note for translators`);
+    }
   });
+
+  Object.keys(notes)
+    .filter((key) => !(key in english))
+    .forEach((key) => {
+      problems.push(`${key} has a note but no words`);
+    });
 
   return problems;
 };

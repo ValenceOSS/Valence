@@ -1,12 +1,12 @@
-import { describe, expect, it } from 'vitest';
-import { speedOfUpload } from './speedOfUpload';
+import { describe, expect, it } from "vitest";
+import { speedOfUpload } from "./speedOfUpload";
 
-describe('speedOfUpload', () => {
-  it('gives nothing before anything has been sent', () => {
+describe("speedOfUpload", () => {
+  it("gives nothing before anything has been sent", () => {
     expect(speedOfUpload([])).toBeNull();
   });
 
-  it('gives nothing until it has a couple of seconds to judge by', () => {
+  it("gives nothing until it has a couple of seconds to judge by", () => {
     expect(
       speedOfUpload([
         { at: 0, bytes: 0 },
@@ -15,7 +15,7 @@ describe('speedOfUpload', () => {
     ).toBeNull();
   });
 
-  it('gives bytes a second over the time it has', () => {
+  it("gives bytes a second over the time it has", () => {
     expect(
       speedOfUpload([
         { at: 0, bytes: 0 },
@@ -24,7 +24,7 @@ describe('speedOfUpload', () => {
     ).toBe(2_000_000);
   });
 
-  it('judges by the last few seconds, so a connection that slows shows it', () => {
+  it("judges by the last few seconds, so a connection that slows shows it", () => {
     expect(
       speedOfUpload([
         { at: 0, bytes: 0 },

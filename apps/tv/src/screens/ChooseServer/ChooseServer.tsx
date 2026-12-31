@@ -1,45 +1,42 @@
-import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Plus } from '@keyline-icons/react-native';
-import { readServerAddress } from '@ValenceClient/session/readServerAddress';
-import { recentServerAddresses } from '@ValenceClient/session/serverAddress';
-import { useServerBrands } from '@ValenceClient/session/useServerBrands';
-import { useServerBackdrops } from '@ValenceClient/session/useServerBackdrops';
-import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
-import { nameTheChosenServer } from '@ValenceClient/session/nameTheChosenServer';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { TextField } from '@ValenceTv/components/TextField/TextField';
-import { isAValence } from '@ValenceTv/native/isAValence';
-import { recogniseJellyfinAt } from '@ValenceClient/jellyfin/recogniseJellyfinAt';
-import { whichTv } from '@ValenceTv/native/whichTv';
-import type { TvKind } from '@ValenceTv/platform/TvKind';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import { listenForValences } from '@ValenceTv/native/listenForValences';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { WayInBackdrop } from '@ValenceTv/components/WayInBackdrop/WayInBackdrop';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { ServerCard } from '@ValenceTv/screens/ChooseServer/components/ServerCard/ServerCard';
-import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
-import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
-import type { ChooseServerProps } from './ChooseServer.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useCallback, useEffect, useState } from "react";
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Plus } from "@keyline-icons/react-native";
+import { readServerAddress } from "@ValenceClient/session/readServerAddress";
+import { theAddressesToTry } from "@ValenceClient/session/theAddressesToTry";
+import { recentServerAddresses } from "@ValenceClient/session/serverAddress";
+import { useServerBrands } from "@ValenceClient/session/useServerBrands";
+import { useServerBackdrops } from "@ValenceClient/session/useServerBackdrops";
+import { nameWithoutItsPort } from "@ValenceClient/session/nameWithoutItsPort";
+import { nameTheChosenServer } from "@ValenceClient/session/nameTheChosenServer";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { TextField } from "@ValenceTv/components/TextField/TextField";
+import { isAValence } from "@ValenceTv/native/isAValence";
+import { recogniseJellyfinAt } from "@ValenceClient/jellyfin/recogniseJellyfinAt";
+import { whichTv } from "@ValenceTv/native/whichTv";
+import type { TvKind } from "@ValenceTv/platform/TvKind";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { listenForValences } from "@ValenceTv/native/listenForValences";
+import { Rising } from "@ValenceTv/components/Rising/Rising";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { ServerCard } from "@ValenceTv/screens/ChooseServer/components/ServerCard/ServerCard";
+import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
+import type { NearbyValence } from "@ValenceContracts/schemas/NearbyValence";
+import type { ChooseServerProps } from "./ChooseServer.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const MARK = { width: 110, height: 80 };
 
-const STAGGER_MS = 70;
-
 const WHICH_SERVER: Record<TvKind, () => string> = {
-  appleTv: () => say('tv.chooseServer.chooseTheServerThisAppleTV'),
-  androidTv: () => say('tv.chooseServer.chooseTheServerThisAndroidTV'),
-  fireTv: () => say('tv.chooseServer.chooseTheServerThisFireTV'),
-  lgTv: () => say('tv.chooseServer.chooseTheServerThisTV'),
-  samsungTv: () => say('tv.chooseServer.chooseTheServerThisTV'),
-  xbox: () => say('tv.chooseServer.chooseTheServerThisXbox'),
-  smartTv: () => say('tv.chooseServer.chooseTheServerThisTV'),
+  appleTv: () => t("tv.chooseServer.chooseTheServerThisAppleTV"),
+  androidTv: () => t("tv.chooseServer.chooseTheServerThisAndroidTV"),
+  fireTv: () => t("tv.chooseServer.chooseTheServerThisFireTV"),
+  lgTv: () => t("tv.chooseServer.chooseTheServerThisTV"),
+  samsungTv: () => t("tv.chooseServer.chooseTheServerThisTV"),
+  xbox: () => t("tv.chooseServer.chooseTheServerThisXbox"),
+  smartTv: () => t("tv.chooseServer.chooseTheServerThisTV"),
 };
-
-const WITH_A_SCHEME = /^[a-z][a-z0-9+.-]*:\/\//iu;
 
 /**
  * What the screen asks, naming the kind of television it asks on.
@@ -55,7 +52,7 @@ const whichServerFor = (kind: TvKind): string => WHICH_SERVER[kind]();
  * @param address - The address.
  * @returns It, less its scheme.
  */
-const withoutScheme = (address: string): string => address.replace(/^https?:\/\//u, '');
+const withoutScheme = (address: string): string => address.replace(/^https?:\/\//u, "");
 
 /**
  * Asks which Valence this television is for, the first question a television can be asked, laid
@@ -77,11 +74,11 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
   const [nearby, setNearby] = useState<NearbyValence[]>([]);
   const [recent] = useState(recentServerAddresses);
 
-  const [typed, setTyped] = useState(couldNotReach ?? '');
+  const [typed, setTyped] = useState(couldNotReach ?? "");
   const [problem, setProblem] = useState<string | null>(
     couldNotReach === undefined
       ? null
-      : say('tv.chooseServer.valenceAtCouldNotReachCouldNotBe', { couldNotReach }),
+      : t("tv.chooseServer.valenceAtCouldNotReachCouldNotBe", { couldNotReach }),
   );
   const [isAsking, setIsAsking] = useState(false);
   const [isTyping, setIsTyping] = useState(couldNotReach !== undefined && recent.length === 0);
@@ -116,23 +113,19 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
     }
 
     setIsAsking(false);
-    setProblem(say('common.nothingAnsweredAtAddressCheckThe', { address: addresses[0] ?? '' }));
+    setProblem(t("common.nothingAnsweredAtAddressCheckThe", { address: addresses[0] ?? "" }));
   };
 
   const connect = () => {
     const read = readServerAddress(typed);
 
-    if ('problem' in read) {
+    if ("problem" in read) {
       setProblem(read.problem);
 
       return;
     }
 
-    void tryAddress(
-      WITH_A_SCHEME.test(typed.trim())
-        ? [read.address]
-        : [read.address, read.address.replace(/^https:/, 'http:')],
-    );
+    void tryAddress(theAddressesToTry(typed));
   };
 
   const heard = new Set(nearby.map((one) => one.address));
@@ -142,21 +135,19 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
 
   return (
     <View style={styles.screen}>
-      <WayInBackdrop />
-
-      <FadeIn isFilling={false}>
+      <Rising>
         <View style={styles.top}>
           <LayersMark width={MARK.width} height={MARK.height} />
-          <Text style={styles.title}>{say('common.whichValenceIsYours')}</Text>
+          <Text style={styles.title}>{t("common.whichValenceIsYours")}</Text>
           <Text style={styles.lead}>{whichServerFor(whichTv())}</Text>
         </View>
-      </FadeIn>
+      </Rising>
 
       {isTyping ? (
-        <FadeIn isFilling={false}>
+        <Rising>
           <View style={styles.typing}>
             <TextField
-              label={say('common.serverAddress')}
+              label={t("common.serverAddress")}
               value={typed}
               onChange={setTyped}
               onSubmit={connect}
@@ -165,14 +156,14 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
               hasPreferredFocus
             />
 
-            <Text style={styles.hint}>{say('common.theAddressYouWouldOpenIn')}</Text>
+            <Text style={styles.hint}>{t("common.theAddressYouWouldOpenIn")}</Text>
 
             {problem === null ? null : <Text style={styles.problem}>{problem}</Text>}
 
             <View style={styles.typingActions}>
               <View style={styles.half}>
                 <Button
-                  label={isAsking ? say('tv.chooseServer.lookingForIt') : say('common.connect')}
+                  label={isAsking ? t("tv.chooseServer.lookingForIt") : t("common.connect")}
                   variant="primary"
                   isWide
                   isDisabled={isAsking}
@@ -181,7 +172,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
               </View>
               <View style={styles.half}>
                 <Button
-                  label={say('common.back')}
+                  label={t("common.back")}
                   variant="secondary"
                   isWide
                   onPress={backToTheServers}
@@ -189,7 +180,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
               </View>
             </View>
           </View>
-        </FadeIn>
+        </Rising>
       ) : (
         <>
           <ScrollView
@@ -199,7 +190,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
             showsHorizontalScrollIndicator={false}
           >
             {nearby.map((one, index) => (
-              <FadeIn key={one.address} isFilling={false} delayMs={STAGGER_MS * index}>
+              <Rising key={one.address} turn={1 + index}>
                 <ServerCard
                   name={nameWithoutItsPort(one.name, one.address)}
                   address={withoutScheme(one.address)}
@@ -212,23 +203,19 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
                     onChosen(one.address);
                   }}
                 />
-              </FadeIn>
+              </Rising>
             ))}
 
             {used.map((address, index) => (
-              <FadeIn
-                key={address}
-                isFilling={false}
-                delayMs={STAGGER_MS * (nearby.length + index)}
-              >
+              <Rising key={address} turn={1 + nearby.length + index}>
                 <ServerCard
                   name={
                     names.has(address)
-                      ? (names.get(address) ?? say('common.valence'))
+                      ? (names.get(address) ?? t("common.valence"))
                       : withoutScheme(address)
                   }
                   address={
-                    names.has(address) ? withoutScheme(address) : say('tv.chooseServer.usedBefore')
+                    names.has(address) ? withoutScheme(address) : t("tv.chooseServer.usedBefore")
                   }
                   logo={brands.get(address)?.logo ?? null}
                   backdrop={backdrops.get(address) ?? null}
@@ -238,20 +225,20 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
                     void tryAddress([address]);
                   }}
                 />
-              </FadeIn>
+              </Rising>
             ))}
 
-            <FadeIn isFilling={false} delayMs={STAGGER_MS * (nearby.length + used.length)}>
+            <Rising turn={1 + nearby.length + used.length}>
               <ServerCard
-                name={say('common.anotherAddress')}
-                address={say('tv.chooseServer.typeItIn')}
+                name={t("common.anotherAddress")}
+                address={t("tv.chooseServer.typeItIn")}
                 icon={Plus}
                 hasPreferredFocus={nearby.length === 0 && used.length === 0}
                 onPress={() => {
                   setIsTyping(true);
                 }}
               />
-            </FadeIn>
+            </Rising>
           </ScrollView>
 
           {problem === null ? null : (
@@ -266,10 +253,10 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
             )}
             <Text style={styles.lookingWords}>
               {nearby.length === 0
-                ? say('tv.chooseServer.lookingOnYourNetwork')
+                ? t("tv.chooseServer.lookingOnYourNetwork")
                 : nearby.length === 1
-                  ? say('tv.chooseServer.found1ValenceOnYourNetwork')
-                  : say('tv.chooseServer.foundLengthOnYourNetwork', {
+                  ? t("tv.chooseServer.found1ValenceOnYourNetwork")
+                  : t("tv.chooseServer.foundLengthOnYourNetwork", {
                       length: nearby.length.toString(),
                     })}
             </Text>
@@ -280,30 +267,36 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
   );
 };
 
-ChooseServer.displayName = 'ChooseServer';
+ChooseServer.displayName = "ChooseServer";
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, justifyContent: 'center', gap: tokens.space.xl },
-  top: { alignItems: 'center', gap: tokens.space.md },
+  screen: { flex: 1, justifyContent: "center", gap: tokens.space.xl },
+  top: { alignItems: "center", gap: tokens.space.md },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
-    fontWeight: '700',
+    lineHeight: lineFor(tokens.type.hero),
+    fontWeight: "700",
   },
-  lead: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  lead: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+    lineHeight: lineFor(tokens.type.body),
+  },
   row: { flexGrow: 0 },
   rowInside: {
     flexGrow: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
     paddingHorizontal: tokens.space.edge,
     paddingVertical: tokens.space.lg,
     gap: tokens.space.lg,
   },
   looking: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     gap: tokens.space.sm,
   },
   found: { width: 12, height: 12, borderRadius: 6, backgroundColor: tokens.colours.success },
@@ -311,21 +304,24 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    lineHeight: lineFor(tokens.type.small),
   },
-  typing: { width: 820, alignSelf: 'center', gap: tokens.space.md },
-  typingActions: { flexDirection: 'row', gap: tokens.space.md },
+  typing: { width: 820, alignSelf: "center", gap: tokens.space.md },
+  typingActions: { flexDirection: "row", gap: tokens.space.md },
   half: { flex: 1 },
   hint: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    lineHeight: lineFor(tokens.type.small),
   },
   problem: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.danger,
     fontSize: tokens.type.small,
+    lineHeight: lineFor(tokens.type.small),
   },
-  centred: { textAlign: 'center' },
+  centred: { textAlign: "center" },
 });
 
 export { ChooseServer };

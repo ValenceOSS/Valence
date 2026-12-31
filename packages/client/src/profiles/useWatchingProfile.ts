@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { useQuery } from "@tanstack/react-query";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
 
 /**
  * Which face is watching on this device, as an id, for keying the things that belong to a person

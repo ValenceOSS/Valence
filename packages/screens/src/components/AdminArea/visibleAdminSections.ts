@@ -1,12 +1,12 @@
-import { ADMIN_SECTIONS } from '@ValenceScreens/components/AdminArea/adminSections';
-import type { AdminPanelId } from '@ValenceScreens/components/AdminArea/adminSections';
+import { ADMIN_SECTIONS } from "@ValenceScreens/components/AdminArea/adminSections";
+import type { AdminPanelId } from "@ValenceScreens/components/AdminArea/adminSections";
 
 const REQUESTS_PANELS: readonly AdminPanelId[] = [
-  'requests',
-  'catalogue',
-  'indexers',
-  'profiles',
-  'downloads',
+  "requests",
+  "catalogue",
+  "indexers",
+  "profiles",
+  "downloads",
 ];
 
 /**

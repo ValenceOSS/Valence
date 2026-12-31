@@ -1,6 +1,6 @@
-import { BULK_TITLES_AT_ONCE } from '@ValenceContracts/schemas/BulkTitleEdit';
-import { undoTitlesTogether } from './undoTitlesTogether';
-import type { BulkTarget } from '@ValenceContracts/schemas/BulkTitleEdit';
+import { BULK_TITLES_AT_ONCE } from "@ValenceContracts/schemas/BulkTitleEdit";
+import { undoTitlesTogether } from "./undoTitlesTogether";
+import type { BulkTarget } from "@ValenceContracts/schemas/BulkTitleEdit";
 
 /**
  * Undoes a change made to however many titles, a part at a time, every part of the undoing kept

@@ -1,8 +1,8 @@
-import type { TELEMETRY_INSTALL_METHODS } from '@ValenceContracts/schemas/TelemetryReport';
+import type { TELEMETRY_INSTALL_METHODS } from "@ValenceContracts/schemas/TelemetryReport";
 
-const CONTAINER_MARKERS = ['/.dockerenv', '/run/.containerenv'];
+const CONTAINER_MARKERS = ["/.dockerenv", "/run/.containerenv"];
 
-const CONTAINER_WORDS = ['docker', 'containerd', 'kubepods', 'libpod'];
+const CONTAINER_WORDS = ["docker", "containerd", "kubepods", "libpod"];
 
 type InstallSurroundings = {
   exists: (path: string) => boolean;
@@ -25,9 +25,9 @@ const detectInstallMethod = ({
 }: InstallSurroundings): (typeof TELEMETRY_INSTALL_METHODS)[number] => {
   const cgroup = (() => {
     try {
-      return readFile('/proc/1/cgroup');
+      return readFile("/proc/1/cgroup");
     } catch {
-      return '';
+      return "";
     }
   })();
 
@@ -35,10 +35,10 @@ const detectInstallMethod = ({
     CONTAINER_MARKERS.some((path) => exists(path)) ||
     CONTAINER_WORDS.some((word) => cgroup.includes(word))
   ) {
-    return 'docker';
+    return "docker";
   }
 
-  return nodeEnv === 'production' ? 'native' : 'other';
+  return nodeEnv === "production" ? "native" : "other";
 };
 
 export type { InstallSurroundings };

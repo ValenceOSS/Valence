@@ -1,25 +1,25 @@
-import { useCallback, useRef, useSyncExternalStore } from 'react';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import type { MusicPlayer, MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
+import { useCallback, useRef, useSyncExternalStore } from "react";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import type { MusicPlayer, MusicPlayerState } from "@ValenceClient/music/createMusicPlayer";
 
 type Following = {
   followsPosition?: boolean;
 };
 
-type BeyondPosition = Exclude<keyof MusicPlayerState, 'positionSeconds'>;
+type BeyondPosition = Exclude<keyof MusicPlayerState, "positionSeconds">;
 
 const COMPARED: readonly BeyondPosition[] = [
-  'queue',
-  'current',
-  'isPlaying',
-  'isLoading',
-  'durationSeconds',
-  'volume',
-  'isMuted',
-  'quality',
-  'playingQuality',
-  'problem',
-  'remote',
+  "queue",
+  "current",
+  "isPlaying",
+  "isLoading",
+  "durationSeconds",
+  "volume",
+  "isMuted",
+  "quality",
+  "playingQuality",
+  "problem",
+  "remote",
 ];
 
 /**

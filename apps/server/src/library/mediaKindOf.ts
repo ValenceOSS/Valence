@@ -1,6 +1,6 @@
-import { isBookKind } from '@ValenceContracts/functions/isBookKind';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { MediaKind } from '@ValenceContracts/schemas/MediaKind';
+import { isBookKind } from "@ValenceContracts/functions/isBookKind";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { MediaKind } from "@ValenceContracts/schemas/MediaKind";
 
 /**
  * Says what kind of thing one item is, which nothing stores.
@@ -26,22 +26,22 @@ const mediaKindOf = (
   libraryKind: LibraryKind,
 ): MediaKind => {
   if (isBookKind(libraryKind)) {
-    return 'book';
+    return "book";
   }
 
   if ((item.extraKind ?? null) !== null) {
-    return 'video';
+    return "video";
   }
 
-  if (libraryKind === 'music') {
-    return 'song';
+  if (libraryKind === "music") {
+    return "song";
   }
 
   if (item.seriesTitle !== null) {
-    return 'episode';
+    return "episode";
   }
 
-  return libraryKind === 'shows' ? 'video' : 'movie';
+  return libraryKind === "shows" ? "video" : "movie";
 };
 
 export { mediaKindOf };

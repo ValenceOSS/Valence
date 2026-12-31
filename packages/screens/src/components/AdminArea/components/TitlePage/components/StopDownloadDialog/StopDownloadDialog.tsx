@@ -1,30 +1,32 @@
-import { useState } from 'react';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { ChoiceList } from '@ValenceUI/ChoiceList';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { DOWNLOAD_STOP_NEXT } from '@ValenceContracts/schemas/MediaRequest';
-import type { DownloadStopNext } from '@ValenceContracts/schemas/MediaRequest';
-import type { StopDownloadDialogProps } from './StopDownloadDialog.types';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { DOWNLOAD_STOP_NEXT } from "@ValenceContracts/schemas/MediaRequest";
+import type { DownloadStopNext } from "@ValenceContracts/schemas/MediaRequest";
+import type { StopDownloadDialogProps } from "./StopDownloadDialog.types";
+import { t } from "@ValenceI18n/t";
 
 const CHOICES: readonly { id: DownloadStopNext; title: string; detail: string }[] = [
   {
-    id: 'another',
-    title: say('screens.adminArea.titlePage.stopDownloadDialog.findADifferentRelease'),
-    detail: say('screens.adminArea.titlePage.stopDownloadDialog.blocksThisReleaseAndSearchesAgain'),
+    id: "another",
+    title: t("screens.adminArea.titlePage.stopDownloadDialog.findADifferentRelease"),
+    detail: t("screens.adminArea.titlePage.stopDownloadDialog.blocksThisReleaseAndSearchesAgain"),
   },
   {
-    id: 'byHand',
-    title: say('screens.adminArea.titlePage.stopDownloadDialog.pickOneMyself'),
-    detail: say('screens.adminArea.titlePage.stopDownloadDialog.blocksThisReleaseAndOpens'),
+    id: "byHand",
+    title: t("screens.adminArea.titlePage.stopDownloadDialog.pickOneMyself"),
+    detail: t("screens.adminArea.titlePage.stopDownloadDialog.blocksThisReleaseAndOpens"),
   },
   {
-    id: 'nothing',
-    title: say('screens.adminArea.titlePage.stopDownloadDialog.stopGettingThis'),
-    detail: say('screens.adminArea.titlePage.stopDownloadDialog.stopsFollowingWhatItWasFor'),
+    id: "nothing",
+    title: t("screens.adminArea.titlePage.stopDownloadDialog.stopGettingThis"),
+    detail: t("screens.adminArea.titlePage.stopDownloadDialog.stopsFollowingWhatItWasFor"),
   },
 ];
 
@@ -47,69 +49,86 @@ const StopDownloadDialog = ({
   onClose,
   onStop,
 }: StopDownloadDialogProps) => {
-  const [next, setNext] = useState<DownloadStopNext>('another');
+  const [next, setNext] = useState<DownloadStopNext>("another");
   const [isDeleting, setIsDeleting] = useState(true);
   const [shownFor, setShownFor] = useState(download);
 
   if (shownFor !== download) {
     setShownFor(download);
-    setNext('another');
+    setNext("another");
     setIsDeleting(true);
   }
 
   const title =
     download === null
-      ? say('screens.adminArea.titlePage.downloadRow.stopDownload')
-      : say('screens.adminArea.titlePage.stopDownloadDialog.stopTitle', {
+      ? t("screens.adminArea.titlePage.downloadRow.stopDownload")
+      : t("screens.adminArea.titlePage.stopDownloadDialog.stopTitle", {
           title: download.releaseTitle,
         });
 
   return (
     <Dialog
       label={title}
-      isOpen={download !== null}
-      onClose={onClose}
+      open={download !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
       className="sm:w-[min(32rem,92vw)]"
     >
-      <DialogTitle title={title} />
+      <DialogHeader close closeLabel={t("common.close")}>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-4">
-        <ChoiceList
-          label={say('screens.adminArea.titlePage.stopDownloadDialog.thenWhat')}
-          choices={CHOICES}
-          value={next}
-          onChoose={(chosen) => {
-            const found = DOWNLOAD_STOP_NEXT.find((one) => one === chosen);
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          <RadioGroup
+            label={t("screens.adminArea.titlePage.stopDownloadDialog.thenWhat")}
+            look="rows"
+            value={next}
+            onValueChange={(chosen) => {
+              const found = DOWNLOAD_STOP_NEXT.find((one) => one === chosen);
 
-            if (found !== undefined) {
-              setNext(found);
-            }
-          }}
-        />
+              if (found !== undefined) {
+                setNext(found);
+              }
+            }}
+          >
+            {CHOICES.map((choice) => (
+              <Radio
+                key={choice.id}
+                value={choice.id}
+                label={choice.title}
+                description={choice.detail}
+              />
+            ))}
+          </RadioGroup>
 
-        {appName === null ? (
-          <Checkbox
-            label={say(
-              'screens.adminArea.titlePage.stopDownloadDialog.deleteWhatItDownloadedSoFar',
-            )}
-            checked={isDeleting}
-            onCheckedChange={setIsDeleting}
-          />
-        ) : (
-          <p className="text-sm text-text-muted">
-            {say('screens.adminArea.titlePage.stopDownloadDialog.nameDeletesWhatItDownloaded', {
-              name: appName,
-            })}
-          </p>
-        )}
+          {appName === null ? (
+            <Checkbox
+              label={t(
+                "screens.adminArea.titlePage.stopDownloadDialog.deleteWhatItDownloadedSoFar",
+              )}
+              checked={isDeleting}
+              onCheckedChange={setIsDeleting}
+            />
+          ) : (
+            <p className="text-sm text-muted">
+              {t("screens.adminArea.titlePage.stopDownloadDialog.nameDeletesWhatItDownloaded", {
+                name: appName,
+              })}
+            </p>
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
-          label: say('screens.adminArea.titlePage.stopDownloadDialog.stopIt'),
-          isDestructive: true,
-          isLoading: isStopping,
+          label: t("screens.adminArea.titlePage.stopDownloadDialog.stopIt"),
+          destructive: true,
+          loading: isStopping,
           onChoose: () => {
             onStop(next, isDeleting);
           },
@@ -119,6 +138,6 @@ const StopDownloadDialog = ({
   );
 };
 
-StopDownloadDialog.displayName = 'StopDownloadDialog';
+StopDownloadDialog.displayName = "StopDownloadDialog";
 
 export { StopDownloadDialog };

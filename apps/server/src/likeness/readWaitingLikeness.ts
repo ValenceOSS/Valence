@@ -1,11 +1,11 @@
-import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
-import type { Watched } from '@ValenceServer/sources/createTroubleWatch';
-import type { SourceTrouble } from '@ValenceServer/sources/SourceTrouble';
-import type { CatalogueTitle, LikenessStore } from './createDatabaseLikenessStore';
-import type { Likeness } from './Likeness';
+import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
+import type { Watched } from "@ValenceServer/sources/createTroubleWatch";
+import type { SourceTrouble } from "@ValenceServer/sources/SourceTrouble";
+import type { CatalogueTitle, LikenessStore } from "./createDatabaseLikenessStore";
+import type { Likeness } from "./Likeness";
 
 type LikenessReading = {
-  store: Pick<LikenessStore, 'waiting' | 'keep' | 'forgetUnheld'>;
+  store: Pick<LikenessStore, "waiting" | "keep" | "forgetUnheld">;
   read: (title: CatalogueTitle) => Promise<Watched<Likeness | null>>;
   onProgress: (done: number, total: number) => void;
   isCancelled: () => boolean;
@@ -58,7 +58,7 @@ const readWaitingLikeness = async ({
 
     const { value: likeness, trouble } = await read(title).catch(() => ({
       value: null,
-      trouble: { source: 'catalogue', reason: 'unreachable' } as const,
+      trouble: { source: "catalogue", reason: "unreachable" } as const,
     }));
 
     if (trouble !== null) {

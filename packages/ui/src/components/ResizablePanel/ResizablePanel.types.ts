@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type ResizablePanelProps = {
   label: string;
   defaultWidth: number;
   minWidth: number;
   maxWidth: number;
-  edge?: 'start' | 'end';
+  edge?: "start" | "end";
   isDisabled?: boolean;
   canFold?: boolean;
   children: ReactNode;
@@ -13,6 +13,6 @@ type ResizablePanelProps = {
   onWidthChange?: (width: number) => void;
 };
 
-type ResizePhase = 'resting' | 'dragging' | 'settling';
+type ResizePhase = "resting" | "dragging" | "settling";
 
 export type { ResizablePanelProps, ResizePhase };

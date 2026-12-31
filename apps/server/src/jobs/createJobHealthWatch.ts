@@ -1,12 +1,12 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import type { FinishedJob } from './createJobQueue';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { FinishedJob } from "./createJobQueue";
 
 type JobStall = {
   kind: string;
   failures: number;
   everSucceeded: boolean;
-  reason: Said;
+  reason: Message;
 };
 
 type CreateJobHealthWatchOptions = {
@@ -41,7 +41,7 @@ const createJobHealthWatch = ({
 }: CreateJobHealthWatchOptions) => {
   const health = new Map<
     string,
-    { failures: number; everSucceeded: boolean; stalled: boolean; reason: Said }
+    { failures: number; everSucceeded: boolean; stalled: boolean; reason: Message }
   >();
 
   const healthOf = (kind: string) =>
@@ -49,7 +49,7 @@ const createJobHealthWatch = ({
       failures: 0,
       everSucceeded: false,
       stalled: false,
-      reason: sayVerbatim(''),
+      reason: verbatimMessage(""),
     };
 
   return {
@@ -61,7 +61,7 @@ const createJobHealthWatch = ({
           failures: 0,
           everSucceeded: true,
           stalled: false,
-          reason: sayVerbatim(''),
+          reason: verbatimMessage(""),
         });
 
         if (current.stalled) {

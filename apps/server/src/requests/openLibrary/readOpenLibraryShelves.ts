@@ -1,34 +1,34 @@
-import { z } from 'zod';
-import { openLibraryCover } from '@ValenceServer/requests/openLibrary/openLibraryCover';
-import { openLibraryIdOf } from '@ValenceServer/requests/openLibrary/openLibraryIdOf';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
-import { say } from '@ValenceI18n/say';
+import { z } from "zod";
+import { openLibraryCover } from "@ValenceServer/requests/openLibrary/openLibraryCover";
+import { openLibraryIdOf } from "@ValenceServer/requests/openLibrary/openLibraryIdOf";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
+import { t } from "@ValenceI18n/t";
 
 const MOST_ON_A_SHELF = 20;
 
 const SHELVES = [
   {
-    id: 'trending-books',
-    title: say('server.openLibrary.readOpenLibraryShelves.trendingBooks'),
-    from: 'trending',
+    id: "trending-books",
+    title: t("server.openLibrary.readOpenLibraryShelves.trendingBooks"),
+    from: "trending",
   },
   {
-    id: 'science-fiction-books',
-    title: say('server.openLibrary.readOpenLibraryShelves.scienceFiction'),
-    from: 'science_fiction',
+    id: "science-fiction-books",
+    title: t("server.openLibrary.readOpenLibraryShelves.scienceFiction"),
+    from: "science_fiction",
   },
   {
-    id: 'fantasy-books',
-    title: say('server.openLibrary.readOpenLibraryShelves.fantasy'),
-    from: 'fantasy',
+    id: "fantasy-books",
+    title: t("server.openLibrary.readOpenLibraryShelves.fantasy"),
+    from: "fantasy",
   },
   {
-    id: 'mystery-books',
-    title: say('server.openLibrary.readOpenLibraryShelves.mysteryAndThrillers'),
-    from: 'mystery_and_detective_stories',
+    id: "mystery-books",
+    title: t("server.openLibrary.readOpenLibraryShelves.mysteryAndThrillers"),
+    from: "mystery_and_detective_stories",
   },
-  { id: 'history-books', title: say('common.history'), from: 'history' },
+  { id: "history-books", title: t("common.history"), from: "history" },
 ] as const;
 
 const TrendingSchema = z.object({
@@ -81,7 +81,7 @@ type OpenLibraryShelf = { id: string; title: string; books: OpenLibraryBook[] };
 const readOpenLibraryShelves = async (web: MusicWeb): Promise<OpenLibraryShelf[]> => {
   const shelves = await Promise.all(
     SHELVES.map(async (shelf): Promise<OpenLibraryShelf> => {
-      if (shelf.from === 'trending') {
+      if (shelf.from === "trending") {
         const read = TrendingSchema.safeParse(
           await web.json(
             `https://openlibrary.org/trending/weekly.json?limit=${MOST_ON_A_SHELF.toString()}`,

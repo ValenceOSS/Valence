@@ -1,12 +1,15 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { LibraryReachList } from './LibraryReachList';
-import type { LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { describeCeiling } from "@ValenceContracts/schemas/LibraryAccess";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { LibraryReach } from "@ValenceContracts/schemas/LibraryAccess";
+import { t } from "@ValenceI18n/t";
+import { LibraryReachList } from "./LibraryReachList";
 
 const SHELF: LibraryReach = {
-  id: '2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f',
-  name: 'Films',
+  id: "2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f",
+  name: "Films",
   mayView: false,
   maximumAge: null,
   allowsUnrated: false,
@@ -14,61 +17,199 @@ const SHELF: LibraryReach = {
 
 const LIMITED: LibraryReach = { ...SHELF, mayView: true, maximumAge: 12 };
 
-describe('LibraryReachList', () => {
-  it('says there is nothing to decide where there are no libraries', () => {
-    render(<LibraryReachList shelves={[]} whose="Kit" onChange={vi.fn()} />);
+/**
+ * What the row of one library is called, as the person deciding hears it.
+ *
+ * @param library - The library's name.
+ * @returns Its accessible name.
+ */
+const rowName = (library: string) =>
+  t("screens.libraryReachList.whatNameCanWatchInLibrary", { name: "Kit", library });
 
-    expect(screen.getByText(/no libraries/iu)).toBeInTheDocument();
+/**
+ * Opens the menu of the films library.
+ *
+ * @returns The user driving it.
+ */
+const openFilms = async () => {
+  const actor = userEvent.setup();
+
+  await actor.click(screen.getByRole("button", { name: rowName("Films") }));
+
+  return actor;
+};
+
+describe("LibraryReachList", () => {
+  it("sets each linked server’s libraries apart under its name, after this server’s own", () => {
+    const ours = { ...SHELF, id: "00000000-0000-4000-8000-0000000000a1", name: "Films" };
+    const theirs = { ...SHELF, id: "00000000-0000-4000-8000-0000000000a2", name: "Shows" };
+
+    render(
+      <LibraryReachList
+        shelves={[theirs, ours]}
+        whose="Kit"
+        onChange={vi.fn()}
+        hereFace={<span>H</span>}
+        serverOf={(shelf) =>
+          shelf.id === theirs.id
+            ? { id: "marques", name: "Marques’s server", face: <span>M</span> }
+            : null
+        }
+      />,
+    );
+
+    const linked = screen.getByRole("region", {
+      name: t("common.fromName", { name: "Marques’s server" }),
+    });
+    const here = screen.getByRole("region", { name: t("common.thisServer") });
+
+    expect(within(linked).getByText("Shows")).toBeInTheDocument();
+    expect(within(linked).getByText("M")).toBeInTheDocument();
+    expect(within(linked).queryByText("Films")).not.toBeInTheDocument();
+    expect(within(here).getByText("Films")).toBeInTheDocument();
+    expect(within(here).getByText("H")).toBeInTheDocument();
+    expect(here.compareDocumentPosition(linked) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('lets a library be given to whoever it is deciding for', async () => {
+  it("says what each library is set to on its row", () => {
+    const music: LibraryReach & { kind: LibraryKind } = {
+      ...SHELF,
+      id: "music",
+      name: "Music",
+      mayView: true,
+      kind: "music",
+    };
+
+    render(
+      <LibraryReachList
+        shelves={[
+          SHELF,
+          { ...LIMITED, id: "shows", name: "Shows" },
+          { ...LIMITED, id: "anime", name: "Anime", allowsUnrated: true },
+          { ...SHELF, id: "home", name: "Home videos", mayView: true },
+          music,
+        ]}
+        whose="Kit"
+        onChange={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: rowName("Films") })).toHaveTextContent(
+      t("screens.libraryReachList.noAccess"),
+    );
+    expect(screen.getByRole("button", { name: rowName("Shows") })).toHaveTextContent(
+      describeCeiling(12),
+    );
+    expect(screen.getByRole("button", { name: rowName("Anime") })).toHaveTextContent(
+      t("screens.libraryReachList.ceilingAndUnrated", { ceiling: describeCeiling(12) }),
+    );
+    expect(screen.getByRole("button", { name: rowName("Home videos") })).toHaveTextContent(
+      describeCeiling(null),
+    );
+    expect(screen.getByRole("button", { name: rowName("Music") })).toHaveTextContent(
+      t("common.allowed"),
+    );
+  });
+
+  it("gives a library they had no access to, at the age chosen for it", async () => {
     const onChange = vi.fn();
 
     render(<LibraryReachList shelves={[SHELF]} whose="Kit" onChange={onChange} />);
 
-    await userEvent.click(screen.getByRole('switch', { name: /give kit access/iu }));
+    const actor = await openFilms();
 
-    expect(onChange).toHaveBeenCalledWith(SHELF, { mayView: true });
+    await actor.click(
+      await screen.findByRole("menuitemradio", {
+        name: new RegExp(t("screens.adminArea.ageChoices.upTo12"), "u"),
+      }),
+    );
+
+    expect(onChange).toHaveBeenCalledWith(SHELF, { mayView: true, maximumAge: 12 });
   });
 
-  it('lets things with no certificate in where a library is limited', async () => {
+  it("changes only the age of a library they can already watch", async () => {
     const onChange = vi.fn();
 
     render(<LibraryReachList shelves={[LIMITED]} whose="Kit" onChange={onChange} />);
 
-    await userEvent.click(
-      screen.getByRole('button', { name: /allow unrated titles in films for kit/iu }),
+    const actor = await openFilms();
+
+    await actor.click(
+      await screen.findByRole("menuitemradio", {
+        name: new RegExp(t("common.noCeiling"), "u"),
+      }),
     );
+
+    expect(onChange).toHaveBeenCalledWith(LIMITED, { maximumAge: null });
+  });
+
+  it("takes a library away", async () => {
+    const onChange = vi.fn();
+
+    render(<LibraryReachList shelves={[LIMITED]} whose="Kit" onChange={onChange} />);
+
+    const actor = await openFilms();
+
+    await actor.click(
+      await screen.findByRole("menuitemradio", {
+        name: new RegExp(t("screens.libraryReachList.noAccess"), "u"),
+      }),
+    );
+
+    expect(onChange).toHaveBeenCalledWith(LIMITED, { mayView: false });
+  });
+
+  it("lets unrated titles in where a library is limited, ticked once they are", async () => {
+    const onChange = vi.fn();
+
+    render(<LibraryReachList shelves={[LIMITED]} whose="Kit" onChange={onChange} />);
+
+    const actor = await openFilms();
+    const unrated = await screen.findByRole("menuitemcheckbox", {
+      name: t("common.allowUnrated"),
+    });
+
+    expect(unrated).not.toBeChecked();
+
+    await actor.click(unrated);
 
     expect(onChange).toHaveBeenCalledWith(LIMITED, { allowsUnrated: true, maximumAge: 12 });
   });
 
-  it('offers no age limit for a library they cannot see', () => {
-    render(<LibraryReachList shelves={[SHELF]} whose="Kit" onChange={vi.fn()} />);
+  it("offers no unrated choice where there is no limit for it to get through", async () => {
+    render(
+      <LibraryReachList shelves={[{ ...SHELF, mayView: true }]} whose="Kit" onChange={vi.fn()} />,
+    );
 
-    expect(
-      screen.queryByRole('button', { name: /age rating limit in films for kit/iu }),
-    ).not.toBeInTheDocument();
+    await openFilms();
+    await screen.findByRole("menuitemradio", {
+      name: new RegExp(t("screens.libraryReachList.noAccess"), "u"),
+    });
+
+    expect(screen.queryByRole("menuitemcheckbox")).not.toBeInTheDocument();
   });
 
-  it('offers only the ages it is given', async () => {
+  it("offers only the ages it is given, after no access", async () => {
     render(
       <LibraryReachList
         shelves={[LIMITED]}
         whose="Kit"
         onChange={vi.fn()}
-        agesFor={() => [{ id: 'none', label: 'No limit' }]}
+        agesFor={() => [{ id: "none", label: t("common.allowed") }]}
       />,
     );
 
-    await userEvent.click(
-      screen.getByRole('button', { name: /age rating limit in films for kit/iu }),
-    );
+    await openFilms();
 
-    expect(screen.getAllByRole('menuitemradio')).toHaveLength(1);
+    expect(
+      (await screen.findAllByRole("menuitemradio")).map((option) => option.textContent),
+    ).toEqual([
+      t("screens.libraryReachList.noAccess") + t("screens.libraryReachList.nothingInThisLibrary"),
+      t("common.allowed"),
+    ]);
   });
 
-  it('holds the library whose change is being kept still until it is kept', () => {
+  it("holds the library whose change is being kept still until it is kept", () => {
     render(
       <LibraryReachList
         shelves={[SHELF]}
@@ -78,33 +219,6 @@ describe('LibraryReachList', () => {
       />,
     );
 
-    expect(screen.getByRole('switch', { name: /give kit access/iu })).toBeDisabled();
-  });
-
-  it('holds the age limit of that library still too', () => {
-    render(
-      <LibraryReachList
-        shelves={[{ ...SHELF, mayView: true }]}
-        whose="Kit"
-        onChange={vi.fn()}
-        changing={new Set([SHELF.id])}
-      />,
-    );
-
-    expect(screen.getByRole('button', { name: /age rating limit/iu })).toBeDisabled();
-  });
-
-  it('calls the switch the same whether the library is seen or not', () => {
-    const { rerender } = render(
-      <LibraryReachList shelves={[{ ...SHELF, mayView: true }]} whose="Kit" onChange={vi.fn()} />,
-    );
-
-    expect(screen.getByRole('switch', { name: /give kit access/iu })).toBeChecked();
-
-    rerender(
-      <LibraryReachList shelves={[{ ...SHELF, mayView: false }]} whose="Kit" onChange={vi.fn()} />,
-    );
-
-    expect(screen.getByRole('switch', { name: /give kit access/iu })).not.toBeChecked();
+    expect(screen.getByRole("button", { name: rowName("Films") })).toBeDisabled();
   });
 });

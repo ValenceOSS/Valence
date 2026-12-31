@@ -1,4 +1,4 @@
-import type { JobQueue } from './JobQueue';
+import type { JobQueue } from "./JobQueue";
 
 /**
  * A queue that answers every question and runs nothing, for the tests and the tools that exercise
@@ -11,7 +11,7 @@ const createInertJobQueue = (overrides: Partial<JobQueue> = {}): JobQueue => ({
   startWorking: () => Promise.resolve(),
   enqueue: () => Promise.resolve(null),
   enqueueAfter: () => Promise.resolve(null),
-  readState: () => Promise.resolve('unknown'),
+  readState: () => Promise.resolve("unknown"),
   readProgress: () => null,
   listRunning: () => [],
   liveJob: () => Promise.resolve(null),

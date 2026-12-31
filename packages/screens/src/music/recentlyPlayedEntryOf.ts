@@ -1,9 +1,9 @@
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
-import { pictureOf } from '@ValenceScreens/components/ArtistShelf/ArtistShelf';
-import type { MusicRecentlyPlayedItem } from '@ValenceContracts/schemas/MusicRecentlyPlayed';
-import type { RecentlyPlayedEntry } from '@ValenceScreens/music/RecentlyPlayedEntry';
-import { say } from '@ValenceI18n/say';
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { playlistArtworkUrl } from "@ValenceClient/music/fetchPlaylists";
+import { pictureOf } from "@ValenceScreens/components/ArtistShelf/ArtistShelf";
+import type { MusicRecentlyPlayedItem } from "@ValenceContracts/schemas/MusicRecentlyPlayed";
+import type { RecentlyPlayedEntry } from "@ValenceScreens/music/RecentlyPlayedEntry";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One of the places music was played from lately, as it is listed: what it is called, the line
@@ -16,67 +16,67 @@ import { say } from '@ValenceI18n/say';
  */
 const recentlyPlayedEntryOf = (item: MusicRecentlyPlayedItem): RecentlyPlayedEntry => {
   switch (item.kind) {
-    case 'album':
+    case "album":
       return {
         key: `album:${item.album.id}`,
         name: item.album.title,
         detail: item.album.artist.name,
-        kindName: say('common.album'),
-        view: { kind: 'album', id: item.album.id },
+        kindName: t("common.album"),
+        view: { kind: "album", id: item.album.id },
         artworkUrl: item.album.hasArtwork ? albumArtworkUrl(item.album.id) : null,
-        shape: 'square',
+        shape: "square",
         isLiked: false,
       };
-    case 'artist':
+    case "artist":
       return {
         key: `artist:${item.artist.id}`,
         name: item.artist.name,
-        detail: say('common.artist'),
-        kindName: say('common.artist'),
-        view: { kind: 'artist', id: item.artist.id },
+        detail: t("common.artist"),
+        kindName: t("common.artist"),
+        view: { kind: "artist", id: item.artist.id },
         artworkUrl: pictureOf(item.artist),
-        shape: 'round',
+        shape: "round",
         isLiked: false,
       };
-    case 'playlist': {
+    case "playlist": {
       const first = item.playlist.artworkAlbumIds[0];
 
       return {
         key: `playlist:${item.playlist.id}`,
         name: item.playlist.name,
-        detail: say('common.playlist'),
-        kindName: say('common.playlist'),
-        view: { kind: 'playlist', id: item.playlist.id },
+        detail: t("common.playlist"),
+        kindName: t("common.playlist"),
+        view: { kind: "playlist", id: item.playlist.id },
         artworkUrl:
           playlistArtworkUrl(item.playlist) ??
           (first === undefined ? null : albumArtworkUrl(first)),
-        shape: 'square',
+        shape: "square",
         isLiked: false,
       };
     }
-    case 'mix': {
+    case "mix": {
       const first = item.mix.coverAlbumIds[0];
 
       return {
         key: `mix:${item.mix.id}`,
         name: item.mix.title,
         detail: item.mix.detail,
-        kindName: say('screens.mixArtwork.mix'),
-        view: { kind: 'mix', id: item.mix.id },
+        kindName: t("screens.mixArtwork.mix"),
+        view: { kind: "mix", id: item.mix.id },
         artworkUrl: item.mix.coverUrls[0] ?? (first === undefined ? null : albumArtworkUrl(first)),
-        shape: 'square',
+        shape: "square",
         isLiked: false,
       };
     }
-    case 'liked':
+    case "liked":
       return {
-        key: 'liked',
-        name: say('common.likedSongs2'),
-        detail: say('common.playlist'),
-        kindName: say('common.playlist'),
-        view: { kind: 'liked' },
+        key: "liked",
+        name: t("common.likedSongs2"),
+        detail: t("common.playlist"),
+        kindName: t("common.playlist"),
+        view: { kind: "liked" },
         artworkUrl: null,
-        shape: 'square',
+        shape: "square",
         isLiked: true,
       };
   }

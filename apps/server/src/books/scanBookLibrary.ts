@@ -1,22 +1,22 @@
-import type { UnreadableExplainer } from '@ValenceServer/library/unreadable/UnreadableExplainer';
-import { reasonOfAudioFailure } from '@ValenceServer/library/unreadable/reasonOfAudioFailure';
-import { reportUnreadablePaths } from '@ValenceServer/library/unreadable/reportUnreadablePaths';
-import { underAnyOf } from '@ValenceServer/library/underAnyOf';
-import { narratorsOf } from './narratorsOf';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { basename, dirname, relative, sep } from 'node:path';
-import { bookFormatOf, openBookFile } from './openBookFile';
-import { authorFromPath } from '@ValenceServer/books/authorFromPath';
-import { seriesFromPath } from './seriesFromPath';
-import { discOfFolder } from './discOfFolder';
-import { bookAboveDisc } from './bookAboveDisc';
-import { audiobookTitleOf } from '@ValenceContracts/functions/audiobookTitleOf';
-import { readBookTitleFromPath } from './readBookTitleFromPath';
-import { readChapterNumberFromPath } from './readChapterNumberFromPath';
-import { directionFor, isAudiobookFormat } from '@ValenceContracts/schemas/Book';
-import type { BookFormat, BookLayout, ChapterMark } from '@ValenceContracts/schemas/Book';
-import type { ScanResult } from '@ValenceContracts/schemas/Library';
-import { saying } from '@ValenceI18n/saying';
+import type { UnreadableExplainer } from "@ValenceServer/library/unreadable/UnreadableExplainer";
+import { reasonOfAudioFailure } from "@ValenceServer/library/unreadable/reasonOfAudioFailure";
+import { reportUnreadablePaths } from "@ValenceServer/library/unreadable/reportUnreadablePaths";
+import { underAnyOf } from "@ValenceServer/library/underAnyOf";
+import { narratorsOf } from "./narratorsOf";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { basename, dirname, relative, sep } from "node:path";
+import { bookFormatOf, openBookFile } from "./openBookFile";
+import { authorFromPath } from "@ValenceServer/books/authorFromPath";
+import { seriesFromPath } from "./seriesFromPath";
+import { discOfFolder } from "./discOfFolder";
+import { bookAboveDisc } from "./bookAboveDisc";
+import { audiobookTitleOf } from "@ValenceContracts/functions/audiobookTitleOf";
+import { readBookTitleFromPath } from "./readBookTitleFromPath";
+import { readChapterNumberFromPath } from "./readChapterNumberFromPath";
+import { directionFor, isAudiobookFormat } from "@ValenceContracts/schemas/Book";
+import type { BookFormat, BookLayout, ChapterMark } from "@ValenceContracts/schemas/Book";
+import type { ScanResult } from "@ValenceContracts/schemas/Library";
 
 type ScanFindings = {
   files: ScannedFile[];
@@ -47,7 +47,7 @@ type BookRow = {
   path: string;
   title: string;
   layout: BookLayout;
-  direction: 'rightToLeft' | 'leftToRight';
+  direction: "rightToLeft" | "leftToRight";
   year: number | null;
   authors: string[];
   overview: string | null;
@@ -97,7 +97,7 @@ type ScanBookLibraryOptions = {
   store: BookStore;
   force?: boolean;
   isListenedOnly?: boolean;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
   onProgress?: (processed: number, total: number) => void;
   onAdded?: (book: ArrivedBook) => void;
   isCancelled?: () => boolean;
@@ -121,7 +121,7 @@ const bookPathFor = (root: string, path: string): string => {
   const folder = dirname(path);
   const within = relative(root, folder);
 
-  if (within === '' || within === '.' || within.startsWith(`..${sep}`)) {
+  if (within === "" || within === "." || within.startsWith(`..${sep}`)) {
     return path;
   }
 
@@ -277,7 +277,7 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     onProgress?.(processed, changed.length);
 
     const format = bookFormatOf(file.path);
-    const explained: Said[] = [];
+    const explained: Message[] = [];
     const thrown: Error[] = [];
     const read = await openBookFile(file.path, undefined, (reason) => {
       explained.push(reason);
@@ -288,7 +288,7 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
       return null;
     });
     const opened =
-      read?.layout === 'audio' && read.marks.length <= 1 && readMarks !== undefined
+      read?.layout === "audio" && read.marks.length <= 1 && readMarks !== undefined
         ? await readMarks(file.path, read.durationSeconds)
             .catch(() => [])
             .then((marks) => (marks.length > 1 ? { ...read, marks } : read))
@@ -304,10 +304,10 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
           file.path,
           (await files.accessProblemOf?.(file.path)) ??
             (error === undefined
-              ? saying('server.books.scanBookLibrary.thatFileCouldNotBeOpened')
+              ? toMessage("server.books.scanBookLibrary.thatFileCouldNotBeOpened")
               : format !== null && isAudiobookFormat(format)
                 ? reasonOfAudioFailure(file.path, error)
-                : saying('server.library.unreadable.failed', { detail: error.message })),
+                : toMessage("server.library.unreadable.failed", { detail: error.message })),
         );
       }
 
@@ -317,14 +317,17 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     const bookPath = bookPathFor(root, file.path);
     const settled = layouts.get(bookPath);
 
-    if (opened.layout !== 'audio' && settled !== undefined && settled !== opened.layout) {
+    if (opened.layout !== "audio" && settled !== undefined && settled !== opened.layout) {
       failed += 1;
-      onProblem?.(file.path, saying('server.books.scanBookLibrary.thatBookAlreadyReadsAnotherWay'));
+      onProblem?.(
+        file.path,
+        toMessage("server.books.scanBookLibrary.thatBookAlreadyReadsAnotherWay"),
+      );
 
       continue;
     }
 
-    if (opened.layout !== 'audio') {
+    if (opened.layout !== "audio") {
       layouts.set(bookPath, opened.layout);
     }
 
@@ -373,7 +376,7 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
 
     const name = basename(file.path);
     const own =
-      readChapterNumberFromPath(name) ?? (opened.layout === 'audio' ? opened.track : null);
+      readChapterNumberFromPath(name) ?? (opened.layout === "audio" ? opened.track : null);
     const disc =
       bookPath === bookAboveDisc(file.path) ? discOfFolder(basename(dirname(file.path))) : null;
     const number = disc === null ? own : disc * FILES_A_DISC + (own ?? 0);
@@ -383,12 +386,12 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
       path: file.path,
       number: number ?? 0,
       title:
-        (opened.layout === 'audio' ? audiobookTitleOf({ title: opened.about?.title }) : null) ??
+        (opened.layout === "audio" ? audiobookTitleOf({ title: opened.about?.title }) : null) ??
         readBookTitleFromPath(name).title,
       format,
-      pageCount: opened.layout === 'fixed' ? opened.pageCount : null,
-      durationSeconds: opened.layout === 'audio' ? opened.durationSeconds : null,
-      marks: opened.layout === 'audio' ? opened.marks : [],
+      pageCount: opened.layout === "fixed" ? opened.pageCount : null,
+      durationSeconds: opened.layout === "audio" ? opened.durationSeconds : null,
+      marks: opened.layout === "audio" ? opened.marks : [],
       sizeBytes: file.sizeBytes,
       modifiedAtMs: file.modifiedAtMs,
     });
@@ -406,7 +409,7 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
   const hasVanished = within === undefined && found.length === 0 && gone.length > 0;
 
   if (hasVanished) {
-    onProblem?.(root, saying('server.library.scanLibrary.nothingWasFoundWhereThisLibrary'));
+    onProblem?.(root, toMessage("server.library.scanLibrary.nothingWasFoundWhereThisLibrary"));
   }
 
   const now = new Date();

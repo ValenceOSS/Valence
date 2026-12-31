@@ -1,9 +1,9 @@
-import { CircleCheck as CircleCheckIcon } from '@keyline-icons/react/fill';
-import { BarList } from '@ValenceUI/BarList';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { REASON_NAMES } from '@ValenceScreens/admin/REASON_NAMES';
-import { say } from '@ValenceI18n/say';
-import type { ConversionReasonsProps } from './ConversionReasons.types';
+import { CircleCheck as CircleCheckIcon } from "@keyline-icons/react/fill";
+import { BarList } from "@ValenceScreens/components/BarList/BarList";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { REASON_NAMES } from "@ValenceScreens/admin/REASON_NAMES";
+import { t } from "@ValenceI18n/t";
+import type { ConversionReasonsProps } from "./ConversionReasons.types";
 
 /**
  * Why the server had to convert plays rather than send the file as it lies, most common first. The
@@ -13,17 +13,17 @@ import type { ConversionReasonsProps } from './ConversionReasons.types';
  */
 const ConversionReasons = ({ reasons }: ConversionReasonsProps) =>
   reasons.length === 0 ? (
-    <NothingHere
-      isCompact
-      of={CircleCheckIcon}
-      title={say('screens.adminArea.playbackModeShare.everyPlayWentAsTheFileLies')}
+    <EmptyState
+      size="compact"
+      icon={CircleCheckIcon}
+      title={t("screens.adminArea.playbackModeShare.everyPlayWentAsTheFileLies")}
     />
   ) : (
     <BarList
-      label={say('screens.adminArea.playbackModeShare.whyPlaysWereConverted')}
-      heading={say('screens.adminArea.playbackModeShare.whyItWasConverted')}
-      valueHeading={say('screens.importWizard.importReportView.plays')}
-      emptyMessage={say('screens.adminArea.playbackModeShare.everyPlayWentAsTheFileLies')}
+      label={t("screens.adminArea.playbackModeShare.whyPlaysWereConverted")}
+      heading={t("screens.adminArea.playbackModeShare.whyItWasConverted")}
+      valueHeading={t("screens.importWizard.importReportView.plays")}
+      emptyMessage={t("screens.adminArea.playbackModeShare.everyPlayWentAsTheFileLies")}
       items={reasons.slice(0, 6).map((reason) => ({
         id: reason.code,
         label: REASON_NAMES[reason.code],
@@ -32,6 +32,6 @@ const ConversionReasons = ({ reasons }: ConversionReasonsProps) =>
     />
   );
 
-ConversionReasons.displayName = 'ConversionReasons';
+ConversionReasons.displayName = "ConversionReasons";
 
 export { ConversionReasons };

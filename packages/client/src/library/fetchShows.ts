@@ -1,8 +1,8 @@
-import { artworkRevisions } from '@ValenceClient/library/artworkRevisions';
-import { readFromServerOrAbsent } from '@ValenceClient/query/readFromServerOrAbsent';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { ComingUpSchema, ShowListSchema, ShowDetailSchema } from '@ValenceContracts/schemas/Show';
-import type { ComingUp, ShowDetail, ShowSummary } from '@ValenceContracts/schemas/Show';
+import { artworkRevisions } from "@ValenceClient/library/artworkRevisions";
+import { readFromServerOrAbsent } from "@ValenceClient/query/readFromServerOrAbsent";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { ComingUpSchema, ShowListSchema, ShowDetailSchema } from "@ValenceContracts/schemas/Show";
+import type { ComingUp, ShowDetail, ShowSummary } from "@ValenceContracts/schemas/Show";
 
 /**
  * Stands a programme's revision against the item its pictures are asked for by.
@@ -63,7 +63,7 @@ const fetchShow = async (libraryId: string, showId: string): Promise<ShowDetail 
  *
  * @returns The programmes and their next episodes.
  */
-const fetchComingUp = async (): Promise<ComingUp['shows']> =>
-  (await readFromServer('/api/coming-up', ComingUpSchema)).shows;
+const fetchComingUp = async (): Promise<ComingUp["shows"]> =>
+  (await readFromServer("/api/coming-up", ComingUpSchema)).shows;
 
 export { fetchComingUp, fetchShows, fetchShow };

@@ -1,11 +1,11 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { TitleRow } from '@ValenceContracts/schemas/TitleList';
-import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { TitleRow } from "@ValenceContracts/schemas/TitleList";
+import type { UnreadableFile } from "@ValenceContracts/schemas/LibraryHealth";
 
 type MediaTitle = {
   id: string;
   libraryId: string;
-  kind: 'film' | 'version' | 'series' | 'season' | 'episode';
+  kind: "film" | "version" | "series" | "season" | "episode";
   name: string;
   order: string;
   year: number | null;

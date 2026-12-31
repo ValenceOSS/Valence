@@ -1,7 +1,7 @@
-import type { ArrImportLibrary, ArrPathMapping } from '@ValenceContracts/schemas/ArrImport';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import { isWithin } from '@ValenceRequests/arrImport/isWithin';
-import { mapArrPath } from '@ValenceRequests/arrImport/mapArrPath';
+import type { ArrImportLibrary, ArrPathMapping } from "@ValenceContracts/schemas/ArrImport";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import { isWithin } from "@ValenceRequests/arrImport/isWithin";
+import { mapArrPath } from "@ValenceRequests/arrImport/mapArrPath";
 
 type LibraryFound = { library: ArrImportLibrary; isGuessed: boolean };
 
@@ -12,7 +12,7 @@ type LibraryFound = { library: ArrImportLibrary; isGuessed: boolean };
  * @returns Its last part, in lower case.
  */
 const lastPartOf = (path: string): string =>
-  (path.replace(/\/+$/, '').split('/').at(-1) ?? '').toLowerCase();
+  (path.replace(/\/+$/, "").split("/").at(-1) ?? "").toLowerCase();
 
 /**
  * Which of Valence's libraries of a kind holds a folder an app keeps media in, once the path is
@@ -36,7 +36,7 @@ const libraryForPath = (
   const placed = ofKind
     .flatMap((library) =>
       [library.path, library.requestPath]
-        .filter((folder): folder is string => folder !== null && folder !== '')
+        .filter((folder): folder is string => folder !== null && folder !== "")
         .filter((folder) => isWithin(mapped, folder) || isWithin(folder, mapped))
         .map((folder) => ({ library, depth: folder.length })),
     )
@@ -47,7 +47,7 @@ const libraryForPath = (
   }
 
   const named = ofKind.filter(
-    (library) => lastPartOf(library.path) !== '' && lastPartOf(library.path) === lastPartOf(path),
+    (library) => lastPartOf(library.path) !== "" && lastPartOf(library.path) === lastPartOf(path),
   );
   const [only] = named;
 

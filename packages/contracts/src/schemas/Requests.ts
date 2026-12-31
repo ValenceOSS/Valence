@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import { IndexerHealthSchema } from './Indexer';
-import { ProblemCodeFieldSchema } from './ProblemCode';
-import { BookFormatSchema, MEDIA_REQUEST_KINDS, MediaRequestKindSchema } from './MediaRequest';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { IndexerHealthSchema } from "./Indexer";
+import { ProblemCodeFieldSchema } from "./ProblemCode";
+import { BookFormatSchema, MEDIA_REQUEST_KINDS, MediaRequestKindSchema } from "./MediaRequest";
 
 const RequestsVpnSchema = z.object({
   isConfigured: z.boolean(),
@@ -10,7 +10,7 @@ const RequestsVpnSchema = z.object({
   publicAddress: z.string().nullable(),
   country: z.string().nullable(),
   checkedAt: z.string().datetime().nullable(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
 });
 
@@ -22,8 +22,13 @@ const RequestsSolverSchema = z.object({
   failed: z.number().int().min(0),
   lastPassedAt: z.string().datetime().nullable(),
   lastFailedAt: z.string().datetime().nullable(),
-  problem: SaidSchema.nullable(),
-  startProblem: SaidSchema.nullable(),
+  lastFailedSite: z
+    .string()
+    .nullable()
+    .optional()
+    .describe("The site the last failure was on, or left out by a service too old to say."),
+  problem: MessageSchema.nullable(),
+  startProblem: MessageSchema.nullable(),
 });
 
 const SOLVER_NOT_USED: z.infer<typeof RequestsSolverSchema> = {
@@ -34,6 +39,7 @@ const SOLVER_NOT_USED: z.infer<typeof RequestsSolverSchema> = {
   failed: 0,
   lastPassedAt: null,
   lastFailedAt: null,
+  lastFailedSite: null,
   problem: null,
   startProblem: null,
 };
@@ -54,7 +60,7 @@ const RequestsMemorySchema = z.object({
     .nullable()
     .default(null)
     .describe(
-      'Percent of one core the requests service, its browser included, has used lately, or nothing before it has measured twice.',
+      "Percent of one core the requests service, its browser included, has used lately, or nothing before it has measured twice.",
     ),
 });
 
@@ -62,7 +68,7 @@ const RequestsAvailabilitySchema = z.object({
   isEnabled: z.boolean(),
   kinds: z
     .array(MediaRequestKindSchema)
-    .default(() => MEDIA_REQUEST_KINDS.filter((kind) => kind !== 'song')),
+    .default(() => MEDIA_REQUEST_KINDS.filter((kind) => kind !== "song")),
   bookFormats: z.array(BookFormatSchema).optional(),
   songs: z.boolean().optional(),
 });
@@ -77,7 +83,7 @@ const RequestsWorkSchema = z.object({
   clients: z.object({
     total: z.number().int().nonnegative(),
     reachable: z.number().int().nonnegative(),
-    failing: z.array(z.object({ name: z.string(), problem: SaidSchema })),
+    failing: z.array(z.object({ name: z.string(), problem: MessageSchema })),
   }),
 });
 
@@ -94,7 +100,7 @@ const NO_WORK: z.infer<typeof RequestsWorkSchema> = {
 const RequestsOverviewSchema = z.object({
   address: z.string(),
   isReachable: z.boolean(),
-  problem: SaidSchema.nullable().default(null),
+  problem: MessageSchema.nullable().default(null),
   problemCode: ProblemCodeFieldSchema,
   checkedAt: z.string().datetime().nullable(),
   status: RequestsStatusSchema.nullable(),

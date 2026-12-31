@@ -1,5 +1,5 @@
-import type { SeriesBook } from '@ValenceContracts/schemas/MediaRequest';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import type { SeriesBook } from "@ValenceContracts/schemas/MediaRequest";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 /**
  * The books a series request fetches: every main book of the series, and the companions between
@@ -10,7 +10,7 @@ import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaReq
  * @returns The books, in the series' order.
  */
 const booksFollowed = (
-  series: Pick<MediaRequestRecord, 'books' | 'companionsWanted'>,
+  series: Pick<MediaRequestRecord, "books" | "companionsWanted">,
 ): SeriesBook[] =>
   (series.books ?? []).filter(
     (book) =>

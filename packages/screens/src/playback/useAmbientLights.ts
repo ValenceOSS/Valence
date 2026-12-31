@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { lightsOfAFrame } from '@ValenceScreens/playback/lightsOfAFrame';
-import { AMBIENT_GRID } from '@ValenceScreens/playback/AMBIENT_GRID';
-import type { RefObject } from 'react';
+import { useEffect, useState } from "react";
+import { lightsOfAFrame } from "@ValenceScreens/playback/lightsOfAFrame";
+import { AMBIENT_GRID } from "@ValenceScreens/playback/AMBIENT_GRID";
+import type { RefObject } from "react";
 
 const LOOKS_EVERY_MS = 33;
 
@@ -9,7 +9,7 @@ const SAMPLE = { width: 48, height: 27 };
 
 const DARK: readonly string[] = Array.from(
   { length: AMBIENT_GRID.columns * AMBIENT_GRID.rows },
-  () => 'rgb(40 40 40)',
+  () => "rgb(40 40 40)",
 );
 
 /**
@@ -36,14 +36,14 @@ const useAmbientLights = (
       return;
     }
 
-    const canvas = document.createElement('canvas');
+    const canvas = document.createElement("canvas");
 
     canvas.width = SAMPLE.width;
     canvas.height = SAMPLE.height;
 
     const look = () => {
       const video = videoRef.current;
-      const context = canvas.getContext('2d', { willReadFrequently: true });
+      const context = canvas.getContext("2d", { willReadFrequently: true });
 
       if (video === null || context === null || video.videoWidth === 0) {
         return;

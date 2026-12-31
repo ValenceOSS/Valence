@@ -1,14 +1,14 @@
-import { lockAsync, OrientationLock } from 'expo-screen-orientation';
-import { settleTheOrientation } from './settleTheOrientation';
-import { holdAWindowOf } from '@ValenceMobile/testing/holdAWindowOf';
+import { lockAsync, OrientationLock } from "expo-screen-orientation";
+import { settleTheOrientation } from "./settleTheOrientation";
+import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
 
 beforeEach(() => {
   holdAWindowOf(393, 852);
   jest.mocked(lockAsync).mockReset().mockResolvedValue();
 });
 
-describe('settleTheOrientation', () => {
-  it('turns the phone sideways while anything has asked for that', async () => {
+describe("settleTheOrientation", () => {
+  it("turns the phone sideways while anything has asked for that", async () => {
     await settleTheOrientation(1);
 
     expect(lockAsync).toHaveBeenLastCalledWith(OrientationLock.LANDSCAPE);
@@ -16,7 +16,7 @@ describe('settleTheOrientation', () => {
     await settleTheOrientation(-1);
   });
 
-  it('holds it upright once every ask has been let go', async () => {
+  it("holds it upright once every ask has been let go", async () => {
     void settleTheOrientation(1);
     void settleTheOrientation(1);
     void settleTheOrientation(-1);
@@ -25,7 +25,7 @@ describe('settleTheOrientation', () => {
     expect(lockAsync).toHaveBeenLastCalledWith(OrientationLock.PORTRAIT_UP);
   });
 
-  it('turns the phone one way at a time, so the last ask wins', async () => {
+  it("turns the phone one way at a time, so the last ask wins", async () => {
     let finishFirst: () => void = () => undefined;
 
     jest.mocked(lockAsync).mockReturnValueOnce(
@@ -47,7 +47,7 @@ describe('settleTheOrientation', () => {
     expect(lockAsync).toHaveBeenLastCalledWith(OrientationLock.PORTRAIT_UP);
   });
 
-  it('never counts below nobody asking', async () => {
+  it("never counts below nobody asking", async () => {
     await settleTheOrientation(-1);
     await settleTheOrientation(1);
 
@@ -56,7 +56,7 @@ describe('settleTheOrientation', () => {
     await settleTheOrientation(-1);
   });
 
-  it('lets a screen roomy both ways be held however it comes, even with a film asking', async () => {
+  it("lets a screen roomy both ways be held however it comes, even with a film asking", async () => {
     holdAWindowOf(871, 669);
 
     await settleTheOrientation(1);
@@ -66,10 +66,10 @@ describe('settleTheOrientation', () => {
     await settleTheOrientation(-1);
   });
 
-  it('never locks a folding phone, which the system turns with the hand', async () => {
+  it("never locks a folding phone, which the system turns with the hand", async () => {
     jest.replaceProperty(
-      jest.requireMock<{ initialWindowMetrics: object }>('react-native-safe-area-context'),
-      'initialWindowMetrics',
+      jest.requireMock<{ initialWindowMetrics: object }>("react-native-safe-area-context"),
+      "initialWindowMetrics",
       {
         frame: { height: 678, width: 466, x: 0, y: 0 },
         insets: { bottom: 34, left: 0, right: 84, top: 0 },
@@ -81,8 +81,8 @@ describe('settleTheOrientation', () => {
     expect(lockAsync).toHaveBeenLastCalledWith(OrientationLock.DEFAULT);
   });
 
-  it('carries on where the phone would not be told', async () => {
-    jest.mocked(lockAsync).mockRejectedValue(new Error('no'));
+  it("carries on where the phone would not be told", async () => {
+    jest.mocked(lockAsync).mockRejectedValue(new Error("no"));
 
     await expect(settleTheOrientation(0)).resolves.toBeUndefined();
   });

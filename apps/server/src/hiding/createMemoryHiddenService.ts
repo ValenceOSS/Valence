@@ -1,11 +1,11 @@
-import { randomUUID } from 'node:crypto';
-import type { Hidden } from '@ValenceContracts/schemas/Hidden';
-import type { HiddenService, HiddenSubject } from '@ValenceServer/hiding/HiddenService';
+import { randomUUID } from "node:crypto";
+import type { Hidden } from "@ValenceContracts/schemas/Hidden";
+import type { HiddenService, HiddenSubject } from "@ValenceServer/hiding/HiddenService";
 
 type MemoryRow = {
   id: string;
   profileId: string;
-  kind: Hidden['kind'];
+  kind: Hidden["kind"];
   subjectId: string;
   hiddenAt: Date;
 };
@@ -13,6 +13,7 @@ type MemoryRow = {
 type MemoryState = {
   rows: MemoryRow[];
   titles?: Record<string, string>;
+  libraries?: Record<string, { kind: string; flavour: string | null }>;
 };
 
 /**
@@ -21,7 +22,8 @@ type MemoryState = {
  * Refuses a subject it has no title for, as the database version refuses one that is not there, so
  * a test cannot hide something that does not exist and conclude the server allows it.
  *
- * @param state - Anything already hidden, and the titles of the things that can be.
+ * @param state - Anything already hidden, the titles of the things that can be, and the library each
+ * is in.
  * @returns The service, and the state behind it.
  */
 const createMemoryHiddenService = (
@@ -43,9 +45,9 @@ const createMemoryHiddenService = (
             subjectId: row.subjectId,
             title: state.titles?.[row.subjectId] ?? row.subjectId,
             hiddenAt: row.hiddenAt.toISOString(),
-            artworkMediaId: row.kind === 'item' ? row.subjectId : null,
-            libraryKind: null,
-            libraryFlavour: null,
+            artworkMediaId: row.kind === "item" ? row.subjectId : null,
+            libraryKind: state.libraries?.[row.subjectId]?.kind ?? null,
+            libraryFlavour: state.libraries?.[row.subjectId]?.flavour ?? null,
           })),
       ),
 

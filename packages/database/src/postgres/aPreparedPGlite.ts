@@ -1,9 +1,9 @@
-import { createHash } from 'node:crypto';
-import { readFile, rename, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { PGlite } from '@electric-sql/pglite';
-import { expect, onTestFinished } from 'vitest';
+import { createHash } from "node:crypto";
+import { readFile, rename, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { PGlite } from "@electric-sql/pglite";
+import { expect, onTestFinished } from "vitest";
 
 const PREPARING = new Map<string, Promise<Blob>>();
 
@@ -47,19 +47,19 @@ const isEmpty = async (client: PGlite): Promise<boolean> => {
  */
 const emptied = async (client: PGlite): Promise<void> => {
   if (client.isInTransaction()) {
-    await client.exec('ROLLBACK');
+    await client.exec("ROLLBACK");
   }
 
-  await client.exec('DISCARD ALL');
+  await client.exec("DISCARD ALL");
 
   const tables = await tablesOf(client);
 
   await client.exec(
     [
-      'SET session_replication_role = replica;',
+      "SET session_replication_role = replica;",
       ...tables.map((table) => `DELETE FROM ${table};`),
-      'SET session_replication_role = DEFAULT;',
-    ].join(' '),
+      "SET session_replication_role = DEFAULT;",
+    ].join(" "),
   );
 };
 
@@ -110,7 +110,7 @@ const aPreparedCopy = async (
 ): Promise<Blob> => {
   const kept = join(
     tmpdir(),
-    `valence-${name}-${createHash('sha256').update(recipe).digest('hex').slice(0, 16)}.tar`,
+    `valence-${name}-${createHash("sha256").update(recipe).digest("hex").slice(0, 16)}.tar`,
   );
   const held = await readFile(kept).catch(() => null);
 
@@ -122,7 +122,7 @@ const aPreparedCopy = async (
 
   await prepare(client);
 
-  const copy = await client.dumpDataDir('none');
+  const copy = await client.dumpDataDir("none");
   const writing = `${kept}.${process.pid.toString()}`;
 
   await client.close();

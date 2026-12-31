@@ -31,8 +31,10 @@ public class ValenceFadedEdgesModule: Module {
 
 /// Holds whatever React Native puts inside it, masked by a gradient.
 ///
-/// The mask is laid on again at every layout, because React Native clears a view's mask when it
-/// updates the view, and a mask set once would be gone after the first update.
+/// The mask is laid on again at every layout, whenever the light or dark appearance changes and
+/// whenever the view comes back on screen, because React Native clears a view's mask when it
+/// redraws the view's layer, as it does when the app goes into the background and the system
+/// draws it in both appearances, and a mask set once would be gone after that.
 public class ValenceFadedEdgesView: ExpoView {
   private let fade = CAGradientLayer()
 
@@ -72,7 +74,21 @@ public class ValenceFadedEdgesView: ExpoView {
 
   public override func layoutSubviews() {
     super.layoutSubviews()
+    fit()
+  }
 
+  public override func traitCollectionDidChange(_ previous: UITraitCollection?) {
+    super.traitCollectionDidChange(previous)
+    fit()
+  }
+
+  public override func didMoveToWindow() {
+    super.didMoveToWindow()
+    fit()
+  }
+
+  /// Lays the fade over the view again, at its size and with its edges, in case it was taken off.
+  private func fit() {
     let length = max(Double(isUpright ? bounds.height : bounds.width), 1)
     let start = min(leading / length, 0.5)
     let end = max(1 - trailing / length, 0.5)

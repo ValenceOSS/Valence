@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { TelemetryReportSchema } from '@ValenceContracts/schemas/TelemetryReport';
-import { openDatabase } from '@ValenceMetrics/db/openDatabase';
-import { readCappedBody } from './readCappedBody';
-import { recordReport } from './recordReport';
+import { z } from "zod";
+import { TelemetryReportSchema } from "@ValenceContracts/schemas/TelemetryReport";
+import { openDatabase } from "@ValenceMetrics/db/openDatabase";
+import { readCappedBody } from "./readCappedBody";
+import { recordReport } from "./recordReport";
 
 const BODY_LIMIT = 16 * 1024;
 
@@ -20,7 +20,7 @@ const reportOf = (body: string) => {
       ? { report: parsed.data, error: null }
       : { report: null, error: z.prettifyError(parsed.error) };
   } catch {
-    return { report: null, error: 'The body is not JSON.' };
+    return { report: null, error: "The body is not JSON." };
   }
 };
 
@@ -36,7 +36,7 @@ const receiveReport = async (request: Request): Promise<Response> => {
   const body = await readCappedBody(request, BODY_LIMIT);
 
   if (body === null) {
-    return Response.json({ error: 'The report is longer than 16 KB.' }, { status: 413 });
+    return Response.json({ error: "The report is longer than 16 KB." }, { status: 413 });
   }
 
   const { report, error } = reportOf(body);
@@ -47,10 +47,10 @@ const receiveReport = async (request: Request): Promise<Response> => {
 
   const outcome = await recordReport(openDatabase(), report, new Date());
 
-  if (outcome === 'tooSoon') {
+  if (outcome === "tooSoon") {
     return Response.json(
-      { error: 'This install has already reported in the last hour.' },
-      { status: 429, headers: { 'Retry-After': '3600' } },
+      { error: "This install has already reported in the last hour." },
+      { status: 429, headers: { "Retry-After": "3600" } },
     );
   }
 

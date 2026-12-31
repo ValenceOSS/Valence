@@ -1,5 +1,5 @@
-import { isJsonList } from '@ValenceRequests/cardigann/isJsonList';
-import type { JsonNode } from '@ValenceRequests/cardigann/JsonNode';
+import { isJsonList } from "@ValenceRequests/cardigann/isJsonList";
+import type { JsonNode } from "@ValenceRequests/cardigann/JsonNode";
 
 /**
  * Follows a path into JSON the way definitions write one: `data.torrents`, `results[0].name`,
@@ -11,12 +11,12 @@ import type { JsonNode } from '@ValenceRequests/cardigann/JsonNode';
  */
 const readJsonPath = (value: JsonNode, path: string): JsonNode | undefined => {
   const steps = [
-    ...path.replace(/^\$/, '').matchAll(/\[(\d+)\]|\['([^']*)'\]|\["([^"]*)"\]|([^.[\]]+)/g),
-  ].map(([, index, single, double, name]) => index ?? single ?? double ?? name ?? '');
+    ...path.replace(/^\$/, "").matchAll(/\[(\d+)\]|\['([^']*)'\]|\["([^"]*)"\]|([^.[\]]+)/g),
+  ].map(([, index, single, double, name]) => index ?? single ?? double ?? name ?? "");
   let here: JsonNode | undefined = value;
 
   for (const step of steps) {
-    if (here === undefined || here === null || typeof here !== 'object') {
+    if (here === undefined || here === null || typeof here !== "object") {
       return undefined;
     }
 

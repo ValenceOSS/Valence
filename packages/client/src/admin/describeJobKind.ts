@@ -1,7 +1,7 @@
-import { describeWords } from './describeWords';
-import { say } from '@ValenceI18n/say';
+import { describeWords } from "./describeWords";
+import { t } from "@ValenceI18n/t";
 
-const SCHEDULED = '.scheduled';
+const SCHEDULED = ".scheduled";
 
 /**
  * Says what a kind of job is in words. A kind the server offers to run is called what the server
@@ -21,14 +21,14 @@ const describeJobKind = (kind: string, labels: ReadonlyMap<string, string>): str
   }
 
   if (kind.endsWith(SCHEDULED)) {
-    return say('client.admin.describeJobKind.onItsSchedule', {
+    return t("client.admin.describeJobKind.onItsSchedule", {
       kind: describeJobKind(kind.slice(0, -SCHEDULED.length), labels),
     });
   }
 
-  const words = describeWords(kind.slice(kind.lastIndexOf('.') + 1));
+  const words = describeWords(kind.slice(kind.lastIndexOf(".") + 1));
 
-  return words === '' ? kind : words;
+  return words === "" ? kind : words;
 };
 
 export { describeJobKind };

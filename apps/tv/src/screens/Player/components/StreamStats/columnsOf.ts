@@ -1,4 +1,4 @@
-import type { StreamStatsGroup } from '@ValenceClient/playback/describeStreamStats';
+import type { StreamStatsGroup } from "@ValenceClient/playback/describeStreamStats";
 
 const HEADING_COUNTS_AS_LINES = 2;
 

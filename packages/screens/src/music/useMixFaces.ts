@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { pictureOf } from '@ValenceScreens/components/ArtistShelf/ArtistShelf';
-import type { MusicMixSummary } from '@ValenceContracts/schemas/MusicMix';
+import { useQuery } from "@tanstack/react-query";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { pictureOf } from "@ValenceScreens/components/ArtistShelf/ArtistShelf";
+import type { MusicMixSummary } from "@ValenceContracts/schemas/MusicMix";
 
 type MixFacePicture = {
   id: string;
@@ -17,7 +17,7 @@ type MixFacePicture = {
  * @param faces - The mix's artists.
  * @returns Each artist with the picture to draw.
  */
-const useMixFaces = (faces: MusicMixSummary['faces']): MixFacePicture[] => {
+const useMixFaces = (faces: MusicMixSummary["faces"]): MixFacePicture[] => {
   const artists = useQuery(musicQueries.artists());
 
   return faces.map((face) => {

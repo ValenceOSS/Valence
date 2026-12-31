@@ -1,4 +1,4 @@
-import type { Hidden, HiddenKind } from '@ValenceContracts/schemas/Hidden';
+import type { Hidden, HiddenKind } from "@ValenceContracts/schemas/Hidden";
 
 type HiddenSubject = {
   kind: HiddenKind;

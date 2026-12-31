@@ -1,41 +1,41 @@
-import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import { createAuthClient } from 'better-auth/client';
-import { AUTH_BASE, askTheServer } from '@ValenceClient/session/askTheServer';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { t } from "@ValenceI18n/t";
+import { createAuthClient } from "better-auth/client";
+import { AUTH_BASE, askTheServer } from "@ValenceClient/session/askTheServer";
 import {
   adminClient,
   deviceAuthorizationClient,
   twoFactorClient,
   usernameClient,
-} from 'better-auth/client/plugins';
-import { passkeyClient } from '@better-auth/passkey/client';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { letGoOfTheProfile } from '@ValenceClient/profiles/letGoOfTheProfile';
-import { PasskeyCreationOptionsSchema } from '@ValenceContracts/schemas/PasskeyCreationOptions';
-import { PasskeyRequestOptionsSchema } from '@ValenceContracts/schemas/PasskeyRequestOptions';
-import type { PasskeyAssertion } from '@ValenceContracts/schemas/PasskeyAssertion';
-import type { PasskeyAttestation } from '@ValenceContracts/schemas/PasskeyAttestation';
-import type { PasskeyCreationOptions } from '@ValenceContracts/schemas/PasskeyCreationOptions';
-import type { PasskeyRequestOptions } from '@ValenceContracts/schemas/PasskeyRequestOptions';
-import type { SessionUser } from '@ValenceContracts/schemas/Session';
-import type { Passkey } from '@ValenceContracts/schemas/Passkey';
-import { whySignInWasRefused } from '@ValenceClient/session/whySignInWasRefused';
-import { say } from '@ValenceI18n/say';
-import { realEmailOf } from '@ValenceContracts/functions/realEmailOf';
-import { DeviceIdentitySchema } from '@ValenceContracts/schemas/DeviceIdentity';
+} from "better-auth/client/plugins";
+import { passkeyClient } from "@better-auth/passkey/client";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { letGoOfTheProfile } from "@ValenceClient/profiles/letGoOfTheProfile";
+import { PasskeyCreationOptionsSchema } from "@ValenceContracts/schemas/PasskeyCreationOptions";
+import { PasskeyRequestOptionsSchema } from "@ValenceContracts/schemas/PasskeyRequestOptions";
+import type { PasskeyAssertion } from "@ValenceContracts/schemas/PasskeyAssertion";
+import type { PasskeyAttestation } from "@ValenceContracts/schemas/PasskeyAttestation";
+import type { PasskeyCreationOptions } from "@ValenceContracts/schemas/PasskeyCreationOptions";
+import type { PasskeyRequestOptions } from "@ValenceContracts/schemas/PasskeyRequestOptions";
+import type { SessionUser } from "@ValenceContracts/schemas/Session";
+import type { Passkey } from "@ValenceContracts/schemas/Passkey";
+import { whySignInWasRefused } from "@ValenceClient/session/whySignInWasRefused";
+import { realEmailOf } from "@ValenceContracts/functions/realEmailOf";
+import { DeviceIdentitySchema } from "@ValenceContracts/schemas/DeviceIdentity";
 
 type RegisterOutcome =
-  | { kind: 'registered' }
-  | { kind: 'cancelled' }
-  | { kind: 'unconfirmed' }
-  | { kind: 'failed'; reason: string };
+  | { kind: "registered" }
+  | { kind: "cancelled" }
+  | { kind: "unconfirmed" }
+  | { kind: "failed"; reason: string };
 
-type ConfirmOutcome = { kind: 'confirmed' } | { kind: 'failed'; reason: string };
+type ConfirmOutcome = { kind: "confirmed" } | { kind: "failed"; reason: string };
 
 type AuthenticateOutcome =
-  | { kind: 'signedIn' }
-  | { kind: 'cancelled' }
-  | { kind: 'failed'; reason: string };
+  | { kind: "signedIn" }
+  | { kind: "cancelled" }
+  | { kind: "failed"; reason: string };
 
 type Enrollment = { totpURI: string; backupCodes: string[] };
 
@@ -49,29 +49,29 @@ type DeviceGrant = {
 };
 
 type DeviceGrantOutcome =
-  | { kind: 'waiting' }
-  | { kind: 'slowDown' }
-  | { kind: 'signedIn'; token: string }
-  | { kind: 'refused' }
-  | { kind: 'expired' }
-  | { kind: 'failed'; reason: string };
+  | { kind: "waiting" }
+  | { kind: "slowDown" }
+  | { kind: "signedIn"; token: string }
+  | { kind: "refused" }
+  | { kind: "expired" }
+  | { kind: "failed"; reason: string };
 
 type DeviceRequest = {
   userCode: string;
-  status: 'pending' | 'approved' | 'denied';
+  status: "pending" | "approved" | "denied";
   asking: AskingDevice | null;
 };
 
 const AskingDeviceSchema = z.object({
-  device: SaidSchema,
-  client: SaidSchema,
+  device: MessageSchema,
+  client: MessageSchema,
   address: z.string().nullable().default(null),
   identity: DeviceIdentitySchema.nullable().catch(null),
 });
 
 type AskingDevice = z.infer<typeof AskingDeviceSchema>;
 
-const CANCELLED = new Set(['AUTH_CANCELLED', 'ERROR_CEREMONY_ABORTED']);
+const CANCELLED = new Set(["AUTH_CANCELLED", "ERROR_CEREMONY_ABORTED"]);
 
 /**
  * Builds the one client that speaks to better-auth, which this module holds and nothing else sees.
@@ -104,7 +104,7 @@ const CANCELLED = new Set(['AUTH_CANCELLED', 'ERROR_CEREMONY_ABORTED']);
 const buildClient = () =>
   createAuthClient({
     baseURL: AUTH_BASE,
-    basePath: '/api/auth',
+    basePath: "/api/auth",
     fetchOptions: { customFetchImpl: askTheServer },
     plugins: [
       adminClient(),
@@ -190,31 +190,31 @@ const fetchSession = async (): Promise<SessionUser | null> => {
 const signInWithUsernameOrEmail = async (
   identifier: string,
   password: string,
-): Promise<{ kind: 'signedIn' } | { kind: 'needsCode' } | { kind: 'refused'; reason: string }> => {
+): Promise<{ kind: "signedIn" } | { kind: "needsCode" } | { kind: "refused"; reason: string }> => {
   const named = identifier.trim();
   const answer = await (
-    named.includes('@')
+    named.includes("@")
       ? client.signIn.email({ email: named, password })
       : client.signIn.username({ username: named, password })
   ).catch(() => null);
 
   if (answer === null) {
-    return { kind: 'refused', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: "refused", reason: t("common.valenceCouldNotBeReached") };
   }
 
   if (answer.error !== null) {
     return {
-      kind: 'refused',
+      kind: "refused",
       reason: whySignInWasRefused(
         answer.error.code,
-        say('client.session.auth.thatUsernameOrAddressAndPassword'),
+        t("client.session.auth.thatUsernameOrAddressAndPassword"),
       ),
     };
   }
 
   return TwoFactorRedirectSchema.safeParse(answer.data).success
-    ? { kind: 'needsCode' }
-    : { kind: 'signedIn' };
+    ? { kind: "needsCode" }
+    : { kind: "signedIn" };
 };
 
 /**
@@ -271,7 +271,7 @@ const signOut = async (isStillWanted: () => boolean = () => true): Promise<boole
  * @returns The reason.
  */
 const whyTheSystemSaidNo = (error: Error | string | null | undefined, otherwise: string): string =>
-  error instanceof Error && error.message !== '' ? error.message : otherwise;
+  error instanceof Error && error.message !== "" ? error.message : otherwise;
 
 /**
  * Whether this session was signed in, or confirmed, recently enough for the server to let it add a
@@ -284,7 +284,7 @@ const whyTheSystemSaidNo = (error: Error | string | null | undefined, otherwise:
  */
 const isThisSessionConfirmed = async (): Promise<boolean> => {
   const answer = await client
-    .$fetch('/confirmation', { method: 'GET', throw: false })
+    .$fetch("/confirmation", { method: "GET", throw: false })
     .catch(() => null);
   const read = ConfirmationSchema.safeParse(answer?.data);
 
@@ -300,21 +300,21 @@ const isThisSessionConfirmed = async (): Promise<boolean> => {
  */
 const confirmItIsYou = async (password: string): Promise<ConfirmOutcome> => {
   const answer = await client
-    .$fetch('/confirm-it-is-you', { method: 'POST', body: { password }, throw: false })
+    .$fetch("/confirm-it-is-you", { method: "POST", body: { password }, throw: false })
     .catch(() => null);
 
   if (answer === null) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: "failed", reason: t("common.valenceCouldNotBeReached") };
   }
 
   return answer.error === null
-    ? { kind: 'confirmed' }
+    ? { kind: "confirmed" }
     : {
-        kind: 'failed',
+        kind: "failed",
         reason:
           answer.error.status === 429
-            ? say('client.session.auth.tooManyTriesWaitAMinute')
-            : (answer.error.message ?? say('common.thatIsNotYourPassword')),
+            ? t("client.session.auth.tooManyTriesWaitAMinute")
+            : (answer.error.message ?? t("common.thatIsNotYourPassword")),
       };
 };
 
@@ -334,12 +334,12 @@ const registerThroughTheSystem = async (
   make: (options: PasskeyCreationOptions) => Promise<PasskeyAttestation | null>,
 ): Promise<RegisterOutcome> => {
   const asked = await client
-    .$fetch('/passkey/generate-register-options', { method: 'GET', query: { name }, throw: false })
+    .$fetch("/passkey/generate-register-options", { method: "GET", query: { name }, throw: false })
     .catch(() => null);
   const options = PasskeyCreationOptionsSchema.safeParse(asked?.data);
 
   if (!options.success) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: "failed", reason: t("common.valenceCouldNotBeReached") };
   }
 
   let made: PasskeyAttestation | null;
@@ -348,35 +348,35 @@ const registerThroughTheSystem = async (
     made = await make(options.data);
   } catch (error) {
     return {
-      kind: 'failed',
+      kind: "failed",
       reason: whyTheSystemSaidNo(
         error instanceof Error ? error : null,
-        say('client.session.auth.yourDeviceCouldNotCreateA'),
+        t("client.session.auth.yourDeviceCouldNotCreateA"),
       ),
     };
   }
 
   if (made === null) {
-    return { kind: 'cancelled' };
+    return { kind: "cancelled" };
   }
 
   const verified = await client
-    .$fetch('/passkey/verify-registration', {
-      method: 'POST',
+    .$fetch("/passkey/verify-registration", {
+      method: "POST",
       body: { response: made, name },
       throw: false,
     })
     .catch(() => null);
 
   if (verified === null) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: "failed", reason: t("common.valenceCouldNotBeReached") };
   }
 
   return verified.error === null
-    ? { kind: 'registered' }
+    ? { kind: "registered" }
     : {
-        kind: 'failed',
-        reason: verified.error.message ?? say('client.session.auth.yourDeviceCouldNotCreateA'),
+        kind: "failed",
+        reason: verified.error.message ?? t("client.session.auth.yourDeviceCouldNotCreateA"),
       };
 };
 
@@ -396,41 +396,41 @@ const registerThroughTheSystem = async (
 const registerPasskey = async (name: string): Promise<RegisterOutcome> => {
   const passkeys = platformInUse().passkeys();
 
-  if (passkeys.kind === 'through-a-sign-in-page') {
-    return { kind: 'failed', reason: say('client.session.auth.addAPasskeyFromValenceIn') };
+  if (passkeys.kind === "through-a-sign-in-page") {
+    return { kind: "failed", reason: t("client.session.auth.addAPasskeyFromValenceIn") };
   }
 
-  if (passkeys.kind === 'none') {
-    return { kind: 'failed', reason: passkeys.why };
+  if (passkeys.kind === "none") {
+    return { kind: "failed", reason: passkeys.why };
   }
 
   if (!(await isThisSessionConfirmed())) {
-    return { kind: 'unconfirmed' };
+    return { kind: "unconfirmed" };
   }
 
-  if (passkeys.kind === 'through-the-system') {
+  if (passkeys.kind === "through-the-system") {
     return await registerThroughTheSystem(name, passkeys.make);
   }
 
   const answer = await client.passkey.addPasskey({ name }).catch(() => null);
 
   if (answer === null) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: "failed", reason: t("common.valenceCouldNotBeReached") };
   }
 
   const error = answer.error ?? null;
 
   if (error === null) {
-    return { kind: 'registered' };
+    return { kind: "registered" };
   }
 
   if (wasCancelled(error)) {
-    return { kind: 'cancelled' };
+    return { kind: "cancelled" };
   }
 
   return {
-    kind: 'failed',
-    reason: error.message ?? say('client.session.auth.yourDeviceCouldNotCreateA'),
+    kind: "failed",
+    reason: error.message ?? t("client.session.auth.yourDeviceCouldNotCreateA"),
   };
 };
 
@@ -445,12 +445,12 @@ const authenticateThroughTheSystem = async (
   ask: (options: PasskeyRequestOptions) => Promise<PasskeyAssertion | null>,
 ): Promise<AuthenticateOutcome> => {
   const asked = await client
-    .$fetch('/passkey/generate-authenticate-options', { method: 'GET', throw: false })
+    .$fetch("/passkey/generate-authenticate-options", { method: "GET", throw: false })
     .catch(() => null);
   const options = PasskeyRequestOptionsSchema.safeParse(asked?.data);
 
   if (!options.success) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: "failed", reason: t("common.valenceCouldNotBeReached") };
   }
 
   let signed: PasskeyAssertion | null;
@@ -459,35 +459,35 @@ const authenticateThroughTheSystem = async (
     signed = await ask(options.data);
   } catch (error) {
     return {
-      kind: 'failed',
+      kind: "failed",
       reason: whyTheSystemSaidNo(
         error instanceof Error ? error : null,
-        say('client.session.auth.thatPasskeyWasNotAccepted'),
+        t("client.session.auth.thatPasskeyWasNotAccepted"),
       ),
     };
   }
 
   if (signed === null) {
-    return { kind: 'cancelled' };
+    return { kind: "cancelled" };
   }
 
   const verified = await client
-    .$fetch('/passkey/verify-authentication', {
-      method: 'POST',
+    .$fetch("/passkey/verify-authentication", {
+      method: "POST",
       body: { response: signed },
       throw: false,
     })
     .catch(() => null);
 
   if (verified === null) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: "failed", reason: t("common.valenceCouldNotBeReached") };
   }
 
   return verified.error === null
-    ? { kind: 'signedIn' }
+    ? { kind: "signedIn" }
     : {
-        kind: 'failed',
-        reason: verified.error.message ?? say('client.session.auth.thatPasskeyWasNotAccepted'),
+        kind: "failed",
+        reason: verified.error.message ?? t("client.session.auth.thatPasskeyWasNotAccepted"),
       };
 };
 
@@ -507,43 +507,43 @@ const authenticateWithPasskey = async (
 ): Promise<AuthenticateOutcome> => {
   const passkeys = platformInUse().passkeys();
 
-  if (passkeys.kind === 'through-the-system') {
+  if (passkeys.kind === "through-the-system") {
     return await authenticateThroughTheSystem(passkeys.ask);
   }
 
-  if (passkeys.kind === 'through-a-sign-in-page') {
+  if (passkeys.kind === "through-a-sign-in-page") {
     const outcome = await passkeys.signIn(profileId);
 
-    return outcome === 'in'
-      ? { kind: 'signedIn' }
-      : outcome === 'cancelled'
-        ? { kind: 'cancelled' }
-        : { kind: 'failed', reason: say('common.thatDidNotSignYouIn') };
+    return outcome === "in"
+      ? { kind: "signedIn" }
+      : outcome === "cancelled"
+        ? { kind: "cancelled" }
+        : { kind: "failed", reason: t("common.thatDidNotSignYouIn") };
   }
 
-  if (passkeys.kind === 'none') {
-    return { kind: 'failed', reason: passkeys.why };
+  if (passkeys.kind === "none") {
+    return { kind: "failed", reason: passkeys.why };
   }
 
   const answer = await client.signIn.passkey().catch(() => null);
 
   if (answer === null) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: "failed", reason: t("common.valenceCouldNotBeReached") };
   }
 
   const error = answer.error ?? null;
 
   if (error === null) {
-    return { kind: 'signedIn' };
+    return { kind: "signedIn" };
   }
 
   if (wasCancelled(error)) {
-    return { kind: 'cancelled' };
+    return { kind: "cancelled" };
   }
 
   return {
-    kind: 'failed',
-    reason: error.message ?? say('client.session.auth.thatPasskeyWasNotAccepted'),
+    kind: "failed",
+    reason: error.message ?? t("client.session.auth.thatPasskeyWasNotAccepted"),
   };
 };
 
@@ -581,7 +581,7 @@ const hasAPassword = async (): Promise<boolean> => {
     throw new Error(`Account list failed with status ${String(error.status)}`);
   }
 
-  return data.some((account) => account.providerId === 'credential');
+  return data.some((account) => account.providerId === "credential");
 };
 
 /**
@@ -623,7 +623,7 @@ const renamePasskey = async (id: string, name: string): Promise<boolean> => {
 const enableTwoFactor = async (password: string): Promise<Enrollment | null> => {
   const { data, error } = await client.twoFactor.enable({ password });
 
-  if (error !== null || data.method !== 'totp') {
+  if (error !== null || data.method !== "totp") {
     return null;
   }
 
@@ -668,15 +668,15 @@ const disableTwoFactor = async (password: string): Promise<boolean> => {
   return error === null;
 };
 
-const THIS_TELEVISION = 'valence-tv';
+const THIS_TELEVISION = "valence-tv";
 
-const DEVICE_GRANT = 'urn:ietf:params:oauth:grant-type:device_code';
+const DEVICE_GRANT = "urn:ietf:params:oauth:grant-type:device_code";
 
 const RefusedSchema = z.object({ error: z.string() });
 
 const DeviceRequestSchema = z.object({
   user_code: z.string(),
-  status: z.enum(['pending', 'approved', 'denied']),
+  status: z.enum(["pending", "approved", "denied"]),
 });
 
 /**
@@ -739,32 +739,32 @@ const askWhetherTheDeviceMayIn = async (deviceCode: string): Promise<DeviceGrant
     .catch(() => null);
 
   if (answer === null) {
-    return { kind: 'failed', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: "failed", reason: t("common.valenceCouldNotBeReached") };
   }
 
   if (answer.error === null) {
-    return { kind: 'signedIn', token: answer.data.access_token };
+    return { kind: "signedIn", token: answer.data.access_token };
   }
 
   const why = whyItWasRefused(answer.error);
 
-  if (why === 'authorization_pending') {
-    return { kind: 'waiting' };
+  if (why === "authorization_pending") {
+    return { kind: "waiting" };
   }
 
-  if (why === 'slow_down') {
-    return { kind: 'slowDown' };
+  if (why === "slow_down") {
+    return { kind: "slowDown" };
   }
 
-  if (why === 'access_denied') {
-    return { kind: 'refused' };
+  if (why === "access_denied") {
+    return { kind: "refused" };
   }
 
-  if (why === 'expired_token' || why === 'invalid_grant') {
-    return { kind: 'expired' };
+  if (why === "expired_token" || why === "invalid_grant") {
+    return { kind: "expired" };
   }
 
-  return { kind: 'failed', reason: say('client.session.auth.thatCodeWasNotAccepted') };
+  return { kind: "failed", reason: t("client.session.auth.thatCodeWasNotAccepted") };
 };
 
 /**
@@ -775,7 +775,7 @@ const askWhetherTheDeviceMayIn = async (deviceCode: string): Promise<DeviceGrant
  */
 const readAskingDevice = async (userCode: string): Promise<AskingDevice | null> => {
   const answer = await askTheServer(`/api/account/devices/asking/${encodeURIComponent(userCode)}`, {
-    credentials: 'include',
+    credentials: "include",
   }).catch(() => null);
 
   if (answer === null || !answer.ok) {

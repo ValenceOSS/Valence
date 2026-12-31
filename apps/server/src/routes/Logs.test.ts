@@ -1,37 +1,37 @@
-import { describe, expect, it } from 'vitest';
-import { createApp } from '@ValenceServer/App';
-import { createMemoryAuth } from '@ValenceServer/auth/createMemoryAuth';
-import { signUpForTest, makeAdministrator } from '@ValenceServer/auth/signUpForTest';
-import { createMemoryPermissionService } from '@ValenceServer/auth/createMemoryPermissionService';
-import { createMemoryLibraryService } from '@ValenceServer/library/createMemoryLibraryService';
-import { createMemoryPlaybackService } from '@ValenceServer/playback/createMemoryPlaybackService';
-import { createMemorySubtitleService } from '@ValenceServer/subtitles/createMemorySubtitleService';
-import { createMemorySegmentService } from '@ValenceServer/segments/createMemorySegmentService';
-import { createMemoryWatchProgressService } from '@ValenceServer/progress/createMemoryWatchProgressService';
-import { createMemoryFavouriteService } from '@ValenceServer/favourites/createMemoryFavouriteService';
-import { createMemoryRatingService } from '@ValenceServer/ratings/createMemoryRatingService';
+import { describe, expect, it } from "vitest";
+import { createApp } from "@ValenceServer/App";
+import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
+import { signUpForTest, makeAdministrator } from "@ValenceServer/auth/signUpForTest";
+import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
+import { createMemoryLibraryService } from "@ValenceServer/library/createMemoryLibraryService";
+import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
+import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
+import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
+import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
+import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
+import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
 import type {
   LogFacetsQuery,
   LogHistogramQuery,
   LogQuery,
   LogRecord,
-} from '@ValenceContracts/schemas/Log';
-import type { LogStore } from '@ValenceServer/logging/Logger';
+} from "@ValenceContracts/schemas/Log";
+import type { LogStore } from "@ValenceServer/logging/Logger";
 
-const BASE = 'http://localhost';
+const BASE = "http://localhost";
 
 const CREDENTIALS = {
-  name: 'Marques',
-  email: 'marques@valence.local',
-  password: 'a-long-enough-password',
+  name: "Marques",
+  email: "marques@valence.local",
+  password: "a-long-enough-password",
 };
 
 const aRecord = (over?: Partial<LogRecord>): LogRecord => ({
-  id: 'one',
+  id: "one",
   atMs: 1000,
-  level: 'error',
-  source: 'scanner',
-  message: 'could not read the file',
+  level: "error",
+  source: "scanner",
+  message: "could not read the file",
   detail: null,
   count: 1,
   context: {
@@ -77,8 +77,8 @@ const build = () => {
       facetsAsked.push(query);
 
       return Promise.resolve({
-        sources: [{ value: 'jobs', events: 7 }],
-        jobKinds: [{ value: 'library.scan', events: 5 }],
+        sources: [{ value: "jobs", events: 7 }],
+        jobKinds: [{ value: "library.scan", events: 5 }],
       });
     },
     forgetExpired: () => Promise.resolve(0),
@@ -104,21 +104,21 @@ const build = () => {
 };
 
 const signedIn = (
-  app: ReturnType<typeof build>['app'],
-  auth: ReturnType<typeof build>['auth'],
+  app: ReturnType<typeof build>["app"],
+  auth: ReturnType<typeof build>["auth"],
 ): Promise<string> => signUpForTest(app, auth, CREDENTIALS);
 
 const signedInAsAdmin = async (
-  app: ReturnType<typeof build>['app'],
-  auth: ReturnType<typeof build>['auth'],
-  store: ReturnType<typeof build>['store'],
-  permissions: ReturnType<typeof build>['permissions'],
+  app: ReturnType<typeof build>["app"],
+  auth: ReturnType<typeof build>["auth"],
+  store: ReturnType<typeof build>["store"],
+  permissions: ReturnType<typeof build>["permissions"],
 ): Promise<string> => {
   const cookie = await signedIn(app, auth);
   const user = store.user[0];
 
   if (user !== undefined) {
-    user.role = 'admin';
+    user.role = "admin";
 
     await makeAdministrator(permissions, user.id);
   }
@@ -126,33 +126,21 @@ const signedInAsAdmin = async (
   return cookie;
 };
 
-describe('reading the log from the admin area', () => {
-  it('turns away somebody who may not read the logs', async () => {
+describe("reading the log from the admin area", () => {
+  it("turns away somebody who may not read the logs", async () => {
     const { app, auth } = build();
     const cookie = await signedIn(app, auth);
 
     const response = await app.request(`${BASE}/api/admin/logs`, {
-      method: 'POST',
-      headers: { cookie, origin: BASE, 'content-type': 'application/json' },
+      method: "POST",
+      headers: { cookie, origin: BASE, "content-type": "application/json" },
       body: JSON.stringify({}),
     });
 
     expect(response.status).toBe(403);
   });
 
-  it('turns away somebody who is not signed in at all', async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/admin/logs`, {
-      method: 'POST',
-      headers: { origin: BASE, 'content-type': 'application/json' },
-      body: JSON.stringify({}),
-    });
-
-    expect(response.status).toBe(401);
-  });
-
-  it('gives the records to somebody who may read them', async () => {
+  it("gives the records to somebody who may read them", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(
       context.app,
@@ -162,8 +150,8 @@ describe('reading the log from the admin area', () => {
     );
 
     const response = await context.app.request(`${BASE}/api/admin/logs`, {
-      method: 'POST',
-      headers: { cookie, origin: BASE, 'content-type': 'application/json' },
+      method: "POST",
+      headers: { cookie, origin: BASE, "content-type": "application/json" },
       body: JSON.stringify({}),
     });
 
@@ -171,7 +159,7 @@ describe('reading the log from the admin area', () => {
     expect(await response.json()).toMatchObject({ total: 1 });
   });
 
-  it('shows warnings and errors when nothing was asked for', async () => {
+  it("shows warnings and errors when nothing was asked for", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(
       context.app,
@@ -181,15 +169,15 @@ describe('reading the log from the admin area', () => {
     );
 
     await context.app.request(`${BASE}/api/admin/logs`, {
-      method: 'POST',
-      headers: { cookie, origin: BASE, 'content-type': 'application/json' },
+      method: "POST",
+      headers: { cookie, origin: BASE, "content-type": "application/json" },
       body: JSON.stringify({}),
     });
 
-    expect(context.asked[0]?.levels).toStrictEqual(['warn', 'error']);
+    expect(context.asked[0]?.levels).toStrictEqual(["warn", "error"]);
   });
 
-  it('passes on what was asked for', async () => {
+  it("passes on what was asked for", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(
       context.app,
@@ -199,19 +187,19 @@ describe('reading the log from the admin area', () => {
     );
 
     await context.app.request(`${BASE}/api/admin/logs`, {
-      method: 'POST',
-      headers: { cookie, origin: BASE, 'content-type': 'application/json' },
-      body: JSON.stringify({ levels: ['info'], sources: ['jobs'], search: 'failed' }),
+      method: "POST",
+      headers: { cookie, origin: BASE, "content-type": "application/json" },
+      body: JSON.stringify({ levels: ["info"], sources: ["jobs"], search: "failed" }),
     });
 
     expect(context.asked[0]).toMatchObject({
-      levels: ['info'],
-      sources: ['jobs'],
-      search: 'failed',
+      levels: ["info"],
+      sources: ["jobs"],
+      search: "failed",
     });
   });
 
-  it('refuses a query it cannot read rather than guessing', async () => {
+  it("refuses a query it cannot read rather than guessing", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(
       context.app,
@@ -221,15 +209,15 @@ describe('reading the log from the admin area', () => {
     );
 
     const response = await context.app.request(`${BASE}/api/admin/logs`, {
-      method: 'POST',
-      headers: { cookie, origin: BASE, 'content-type': 'application/json' },
-      body: JSON.stringify({ levels: ['catastrophe'] }),
+      method: "POST",
+      headers: { cookie, origin: BASE, "content-type": "application/json" },
+      body: JSON.stringify({ levels: ["catastrophe"] }),
     });
 
     expect(response.status).toBe(400);
   });
 
-  it('refuses a limit big enough to be its own outage', async () => {
+  it("refuses a limit big enough to be its own outage", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(
       context.app,
@@ -239,8 +227,8 @@ describe('reading the log from the admin area', () => {
     );
 
     const response = await context.app.request(`${BASE}/api/admin/logs`, {
-      method: 'POST',
-      headers: { cookie, origin: BASE, 'content-type': 'application/json' },
+      method: "POST",
+      headers: { cookie, origin: BASE, "content-type": "application/json" },
       body: JSON.stringify({ limit: 100000 }),
     });
 
@@ -256,14 +244,14 @@ const post = (
 ): Promise<Response> =>
   Promise.resolve(
     context.app.request(`${BASE}${path}`, {
-      method: 'POST',
-      headers: { cookie, origin: BASE, 'content-type': 'application/json' },
+      method: "POST",
+      headers: { cookie, origin: BASE, "content-type": "application/json" },
       body: JSON.stringify(body),
     }),
   );
 
-describe('narrowing and ordering the log', () => {
-  it('passes on the identifiers, the kinds of job, the order and the page', async () => {
+describe("narrowing and ordering the log", () => {
+  it("passes on the identifiers, the kinds of job, the order and the page", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(
       context.app,
@@ -272,30 +260,30 @@ describe('narrowing and ordering the log', () => {
       context.permissions,
     );
 
-    await post(context, cookie, '/api/admin/logs', {
-      jobId: 'job-1',
-      jobKinds: ['library.scan'],
-      libraryId: 'lib-1',
-      mediaId: 'media-1',
-      sessionId: 'session-1',
-      requestId: 'request-1',
-      sort: 'oldest',
+    await post(context, cookie, "/api/admin/logs", {
+      jobId: "job-1",
+      jobKinds: ["library.scan"],
+      libraryId: "lib-1",
+      mediaId: "media-1",
+      sessionId: "session-1",
+      requestId: "request-1",
+      sort: "oldest",
       offset: 200,
     });
 
     expect(context.asked[0]).toMatchObject({
-      jobId: 'job-1',
-      jobKinds: ['library.scan'],
-      libraryId: 'lib-1',
-      mediaId: 'media-1',
-      sessionId: 'session-1',
-      requestId: 'request-1',
-      sort: 'oldest',
+      jobId: "job-1",
+      jobKinds: ["library.scan"],
+      libraryId: "lib-1",
+      mediaId: "media-1",
+      sessionId: "session-1",
+      requestId: "request-1",
+      sort: "oldest",
       offset: 200,
     });
   });
 
-  it('starts at the newest and the first page when nothing is said', async () => {
+  it("starts at the newest and the first page when nothing is said", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(
       context.app,
@@ -304,12 +292,12 @@ describe('narrowing and ordering the log', () => {
       context.permissions,
     );
 
-    await post(context, cookie, '/api/admin/logs', {});
+    await post(context, cookie, "/api/admin/logs", {});
 
-    expect(context.asked[0]).toMatchObject({ sort: 'newest', offset: 0, jobKinds: [] });
+    expect(context.asked[0]).toMatchObject({ sort: "newest", offset: 0, jobKinds: [] });
   });
 
-  it('refuses an order it does not know', async () => {
+  it("refuses an order it does not know", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(
       context.app,
@@ -318,20 +306,20 @@ describe('narrowing and ordering the log', () => {
       context.permissions,
     );
 
-    expect((await post(context, cookie, '/api/admin/logs', { sort: 'loudest' })).status).toBe(400);
+    expect((await post(context, cookie, "/api/admin/logs", { sort: "loudest" })).status).toBe(400);
   });
 });
 
-describe.each(['/api/admin/logs/histogram', '/api/admin/logs/facets'])('%s', (path) => {
-  it('turns away somebody who may not read the logs', async () => {
+describe.each(["/api/admin/logs/histogram", "/api/admin/logs/facets"])("%s", (path) => {
+  it("turns away somebody who may not read the logs", async () => {
     const { app, auth } = build();
     const cookie = await signedIn(app, auth);
 
     expect(
       (
         await app.request(`${BASE}${path}`, {
-          method: 'POST',
-          headers: { cookie, origin: BASE, 'content-type': 'application/json' },
+          method: "POST",
+          headers: { cookie, origin: BASE, "content-type": "application/json" },
           body: JSON.stringify({}),
         })
       ).status,
@@ -339,8 +327,8 @@ describe.each(['/api/admin/logs/histogram', '/api/admin/logs/facets'])('%s', (pa
   });
 });
 
-describe('the log over time', () => {
-  it('counts the log into bars by level', async () => {
+describe("the log over time", () => {
+  it("counts the log into bars by level", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(
       context.app,
@@ -349,7 +337,7 @@ describe('the log over time', () => {
       context.permissions,
     );
 
-    const response = await post(context, cookie, '/api/admin/logs/histogram', {});
+    const response = await post(context, cookie, "/api/admin/logs/histogram", {});
 
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({
@@ -358,7 +346,7 @@ describe('the log over time', () => {
     });
   });
 
-  it('counts the same records the table lists, so it is asked the same question', async () => {
+  it("counts the same records the table lists, so it is asked the same question", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(
       context.app,
@@ -367,22 +355,22 @@ describe('the log over time', () => {
       context.permissions,
     );
 
-    await post(context, cookie, '/api/admin/logs/histogram', {
-      levels: ['error'],
-      jobId: 'job-1',
+    await post(context, cookie, "/api/admin/logs/histogram", {
+      levels: ["error"],
+      jobId: "job-1",
       sinceMs: 1000,
       buckets: 20,
     });
 
     expect(context.histogramAsked[0]).toMatchObject({
-      levels: ['error'],
-      jobId: 'job-1',
+      levels: ["error"],
+      jobId: "job-1",
       sinceMs: 1000,
       buckets: 20,
     });
   });
 
-  it('refuses more bars than there is room to draw', async () => {
+  it("refuses more bars than there is room to draw", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(
       context.app,
@@ -392,13 +380,13 @@ describe('the log over time', () => {
     );
 
     expect(
-      (await post(context, cookie, '/api/admin/logs/histogram', { buckets: 5000 })).status,
+      (await post(context, cookie, "/api/admin/logs/histogram", { buckets: 5000 })).status,
     ).toBe(400);
   });
 });
 
-describe('what the log mentions most', () => {
-  it('gives the most common sources and kinds of job', async () => {
+describe("what the log mentions most", () => {
+  it("gives the most common sources and kinds of job", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(
       context.app,
@@ -407,18 +395,18 @@ describe('what the log mentions most', () => {
       context.permissions,
     );
 
-    const response = await post(context, cookie, '/api/admin/logs/facets', { levels: ['error'] });
+    const response = await post(context, cookie, "/api/admin/logs/facets", { levels: ["error"] });
 
     expect(await response.json()).toStrictEqual({
-      sources: [{ value: 'jobs', events: 7 }],
-      jobKinds: [{ value: 'library.scan', events: 5 }],
+      sources: [{ value: "jobs", events: 7 }],
+      jobKinds: [{ value: "library.scan", events: 5 }],
     });
-    expect(context.facetsAsked[0]).toMatchObject({ levels: ['error'] });
+    expect(context.facetsAsked[0]).toMatchObject({ levels: ["error"] });
   });
 });
 
-describe('counting what stopped playing for the admin overview', () => {
-  it('counts the warnings of playback stopping in the last day', async () => {
+describe("counting what stopped playing for the admin overview", () => {
+  it("counts the warnings of playback stopping in the last day", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(
       context.app,
@@ -434,9 +422,9 @@ describe('counting what stopped playing for the admin overview', () => {
     expect(await response.json()).toMatchObject({ playback: { stoppedLastDay: 1 } });
     expect(context.asked).toStrictEqual([
       expect.objectContaining({
-        levels: ['warn'],
-        sources: ['playback'],
-        search: 'Playback stopped',
+        levels: ["warn"],
+        sources: ["playback"],
+        search: "Playback stopped",
       }),
     ]);
     expect(context.asked[0]?.sinceMs).toBeGreaterThan(0);

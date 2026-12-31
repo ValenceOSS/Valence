@@ -1,84 +1,84 @@
-import { z } from 'zod';
-import { AnimeAudioPolicySchema } from './AnimeAudioPolicy';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { z } from "zod";
+import { AnimeAudioPolicySchema } from "./AnimeAudioPolicy";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 import {
   MusicQualitySchema,
   ParsedReleaseSchema,
   ReleaseSourceSchema,
   ResolutionSchema,
-} from './ParsedRelease';
-import type { ReleaseSource, Resolution } from './ParsedRelease';
+} from "./ParsedRelease";
+import type { ReleaseSource, Resolution } from "./ParsedRelease";
 
-const PROFILE_KINDS = ['video', 'music'] as const;
+const PROFILE_KINDS = ["video", "music"] as const;
 
 const ProfileKindSchema = z.enum(PROFILE_KINDS);
 
-const RELEASE_WAITS = ['cinemas', 'digital', 'physical'] as const;
+const RELEASE_WAITS = ["cinemas", "digital", "physical"] as const;
 
 const ReleaseWaitSchema = z.enum(RELEASE_WAITS);
 
 const VIDEO_QUALITIES = [
-  { source: 'remux', resolution: '2160p' },
-  { source: 'bluray', resolution: '2160p' },
-  { source: 'webdl', resolution: '2160p' },
-  { source: 'webrip', resolution: '2160p' },
-  { source: 'hdtv', resolution: '2160p' },
-  { source: 'remux', resolution: '1080p' },
-  { source: 'bluray', resolution: '1080p' },
-  { source: 'webdl', resolution: '1080p' },
-  { source: 'webrip', resolution: '1080p' },
-  { source: 'hdtv', resolution: '1080p' },
-  { source: 'bluray', resolution: '720p' },
-  { source: 'webdl', resolution: '720p' },
-  { source: 'webrip', resolution: '720p' },
-  { source: 'hdtv', resolution: '720p' },
-  { source: 'bluray', resolution: '576p' },
-  { source: 'dvd', resolution: '576p' },
-  { source: 'bluray', resolution: '480p' },
-  { source: 'webdl', resolution: '480p' },
-  { source: 'webrip', resolution: '480p' },
-  { source: 'hdtv', resolution: '480p' },
-  { source: 'dvd', resolution: '480p' },
+  { source: "remux", resolution: "2160p" },
+  { source: "bluray", resolution: "2160p" },
+  { source: "webdl", resolution: "2160p" },
+  { source: "webrip", resolution: "2160p" },
+  { source: "hdtv", resolution: "2160p" },
+  { source: "remux", resolution: "1080p" },
+  { source: "bluray", resolution: "1080p" },
+  { source: "webdl", resolution: "1080p" },
+  { source: "webrip", resolution: "1080p" },
+  { source: "hdtv", resolution: "1080p" },
+  { source: "bluray", resolution: "720p" },
+  { source: "webdl", resolution: "720p" },
+  { source: "webrip", resolution: "720p" },
+  { source: "hdtv", resolution: "720p" },
+  { source: "bluray", resolution: "576p" },
+  { source: "dvd", resolution: "576p" },
+  { source: "bluray", resolution: "480p" },
+  { source: "webdl", resolution: "480p" },
+  { source: "webrip", resolution: "480p" },
+  { source: "hdtv", resolution: "480p" },
+  { source: "dvd", resolution: "480p" },
 ] as const satisfies readonly { source: ReleaseSource; resolution: Resolution }[];
 
 const VIDEO_QUALITY_IDS = [
-  'remux-2160p',
-  'bluray-2160p',
-  'webdl-2160p',
-  'webrip-2160p',
-  'hdtv-2160p',
-  'remux-1080p',
-  'bluray-1080p',
-  'webdl-1080p',
-  'webrip-1080p',
-  'hdtv-1080p',
-  'bluray-720p',
-  'webdl-720p',
-  'webrip-720p',
-  'hdtv-720p',
-  'bluray-576p',
-  'dvd-576p',
-  'bluray-480p',
-  'webdl-480p',
-  'webrip-480p',
-  'hdtv-480p',
-  'dvd-480p',
-  'telesync',
-  'cam',
+  "remux-2160p",
+  "bluray-2160p",
+  "webdl-2160p",
+  "webrip-2160p",
+  "hdtv-2160p",
+  "remux-1080p",
+  "bluray-1080p",
+  "webdl-1080p",
+  "webrip-1080p",
+  "hdtv-1080p",
+  "bluray-720p",
+  "webdl-720p",
+  "webrip-720p",
+  "hdtv-720p",
+  "bluray-576p",
+  "dvd-576p",
+  "bluray-480p",
+  "webdl-480p",
+  "webrip-480p",
+  "hdtv-480p",
+  "dvd-480p",
+  "telesync",
+  "cam",
 ] as const;
 
 const VideoQualityIdSchema = z.enum(VIDEO_QUALITY_IDS);
 
 const DEFAULT_VIDEO_QUALITIES = [
-  'remux-1080p',
-  'bluray-1080p',
-  'webdl-1080p',
-  'webrip-1080p',
-  'hdtv-1080p',
-  'bluray-720p',
-  'webdl-720p',
-  'webrip-720p',
-  'hdtv-720p',
+  "remux-1080p",
+  "bluray-1080p",
+  "webdl-1080p",
+  "webrip-1080p",
+  "hdtv-1080p",
+  "bluray-720p",
+  "webdl-720p",
+  "webrip-720p",
+  "hdtv-720p",
 ] as const satisfies readonly (typeof VIDEO_QUALITY_IDS)[number][];
 
 const QualitySizeSchema = z.object({
@@ -89,33 +89,33 @@ const QualitySizeSchema = z.object({
 });
 
 const RECOMMENDED_QUALITY_SIZES: readonly z.infer<typeof QualitySizeSchema>[] = [
-  { source: 'remux', resolution: '2160p', minMb: 11244, maxMb: null },
-  { source: 'bluray', resolution: '2160p', minMb: 5676, maxMb: null },
-  { source: 'webdl', resolution: '2160p', minMb: 1500, maxMb: null },
-  { source: 'webrip', resolution: '2160p', minMb: 1500, maxMb: null },
-  { source: 'hdtv', resolution: '2160p', minMb: 1500, maxMb: null },
-  { source: 'remux', resolution: '1080p', minMb: 4146, maxMb: null },
-  { source: 'bluray', resolution: '1080p', minMb: 3024, maxMb: null },
-  { source: 'webdl', resolution: '1080p', minMb: 750, maxMb: null },
-  { source: 'webrip', resolution: '1080p', minMb: 750, maxMb: null },
-  { source: 'hdtv', resolution: '1080p', minMb: 900, maxMb: null },
-  { source: 'bluray', resolution: '720p', minMb: 1026, maxMb: null },
-  { source: 'webdl', resolution: '720p', minMb: 600, maxMb: null },
-  { source: 'webrip', resolution: '720p', minMb: 600, maxMb: null },
-  { source: 'hdtv', resolution: '720p', minMb: 600, maxMb: null },
+  { source: "remux", resolution: "2160p", minMb: 11244, maxMb: null },
+  { source: "bluray", resolution: "2160p", minMb: 5676, maxMb: null },
+  { source: "webdl", resolution: "2160p", minMb: 1500, maxMb: null },
+  { source: "webrip", resolution: "2160p", minMb: 1500, maxMb: null },
+  { source: "hdtv", resolution: "2160p", minMb: 1500, maxMb: null },
+  { source: "remux", resolution: "1080p", minMb: 4146, maxMb: null },
+  { source: "bluray", resolution: "1080p", minMb: 3024, maxMb: null },
+  { source: "webdl", resolution: "1080p", minMb: 750, maxMb: null },
+  { source: "webrip", resolution: "1080p", minMb: 750, maxMb: null },
+  { source: "hdtv", resolution: "1080p", minMb: 900, maxMb: null },
+  { source: "bluray", resolution: "720p", minMb: 1026, maxMb: null },
+  { source: "webdl", resolution: "720p", minMb: 600, maxMb: null },
+  { source: "webrip", resolution: "720p", minMb: 600, maxMb: null },
+  { source: "hdtv", resolution: "720p", minMb: 600, maxMb: null },
 ];
 
 const WordsSchema = z.array(z.string().trim().min(1).max(100)).max(50);
 
 const FORMAT_CONDITION_KINDS = [
-  'words',
-  'group',
-  'codec',
-  'hdr',
-  'source',
-  'resolution',
-  'language',
-  'size',
+  "words",
+  "group",
+  "codec",
+  "hdr",
+  "source",
+  "resolution",
+  "language",
+  "size",
 ] as const;
 
 const FormatConditionSchema = z.object({
@@ -156,7 +156,7 @@ const QualityProfileSchema = z.object({
   upgradeUntilMusicQuality: MusicQualitySchema.nullable(),
   libraryIds: z.array(z.string()),
   preferredLanguage: z.string().nullable(),
-  animeAudio: AnimeAudioPolicySchema.default('subbed'),
+  animeAudio: AnimeAudioPolicySchema.default("subbed"),
   isDefault: z.boolean(),
   isFallback: z.boolean().default(false),
   roleIds: z.array(z.string()),
@@ -175,7 +175,7 @@ const QualityProfileDraftSchema = z.object({
     .array(VideoQualityIdSchema)
     .max(VIDEO_QUALITY_IDS.length)
     .default([...DEFAULT_VIDEO_QUALITIES]),
-  musicQualities: z.array(MusicQualitySchema).max(10).default(['flac', 'mp3-320', 'mp3-v0']),
+  musicQualities: z.array(MusicQualitySchema).max(10).default(["flac", "mp3-320", "mp3-v0"]),
   smallestMb: z.number().nonnegative().nullable().default(null),
   largestMb: z.number().positive().nullable().default(null),
   sizes: z
@@ -189,12 +189,12 @@ const QualityProfileDraftSchema = z.object({
   minFormatScore: FormatScoreSchema.default(0),
   upgradeUntilFormatScore: FormatScoreSchema.nullable().default(null),
   isUpgrading: z.boolean().default(false),
-  releaseWait: ReleaseWaitSchema.default('digital'),
+  releaseWait: ReleaseWaitSchema.default("digital"),
   cutoff: VideoQualityIdSchema.nullable().default(null),
   upgradeUntilMusicQuality: MusicQualitySchema.nullable().default(null),
   libraryIds: z.array(z.string().min(1)).max(100).default([]),
   preferredLanguage: z.string().min(2).max(8).nullable().default(null),
-  animeAudio: AnimeAudioPolicySchema.default('subbed'),
+  animeAudio: AnimeAudioPolicySchema.default("subbed"),
   isDefault: z.boolean().default(false),
   isFallback: z.boolean().default(false),
   roleIds: HoldersSchema.default([]),
@@ -248,8 +248,8 @@ const JudgementSchema = z.object({
   score: z.number(),
   isRejected: z.boolean(),
   isInAnotherLanguage: z.boolean().optional(),
-  rejections: z.array(SaidSchema),
-  reasons: z.array(SaidSchema),
+  rejections: z.array(MessageSchema),
+  reasons: z.array(MessageSchema),
   holds: z
     .array(z.object({ season: z.number().int().nonnegative(), episode: z.number().int() }))
     .max(5000)

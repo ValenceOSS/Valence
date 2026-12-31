@@ -1,8 +1,8 @@
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 
 type AudioStreamFacts = Pick<
-  MediaItem['audioStreams'][number],
-  'codec' | 'channels' | 'isAtmos'
+  MediaItem["audioStreams"][number],
+  "codec" | "channels" | "isAtmos"
 > & {
   profile?: string | null | undefined;
 };

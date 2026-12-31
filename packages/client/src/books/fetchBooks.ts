@@ -1,22 +1,22 @@
-import { z } from 'zod';
-import type { ARTWORK_WIDTHS } from '@ValenceContracts/constants/ARTWORK_WIDTHS';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { readFromServerOrAbsent } from '@ValenceClient/query/readFromServerOrAbsent';
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
+import { z } from "zod";
+import type { ARTWORK_WIDTHS } from "@ValenceContracts/constants/ARTWORK_WIDTHS";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { readFromServerOrAbsent } from "@ValenceClient/query/readFromServerOrAbsent";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 import {
   BookContentsSchema,
   BookDetailSchema,
   BookReadingListSchema,
   BookSchema,
   ReadingProgressSchema,
-} from '@ValenceContracts/schemas/Book';
+} from "@ValenceContracts/schemas/Book";
 import type {
   Book,
   BookContents,
   BookDetail,
   BookReading,
   ReadingProgress,
-} from '@ValenceContracts/schemas/Book';
+} from "@ValenceContracts/schemas/Book";
 
 const BookListSchema = z.object({ books: z.array(BookSchema) });
 
@@ -36,15 +36,15 @@ const findBooks = async (query: {
   const asked = new URLSearchParams();
 
   if (query.search !== undefined) {
-    asked.set('search', query.search);
+    asked.set("search", query.search);
   }
 
   if (query.ids !== undefined) {
-    asked.set('ids', query.ids.join(','));
+    asked.set("ids", query.ids.join(","));
   }
 
   if (query.limit !== undefined) {
-    asked.set('limit', query.limit.toString());
+    asked.set("limit", query.limit.toString());
   }
 
   return (await readFromServer(`/api/books?${asked.toString()}`, BookListSchema)).books;
@@ -56,7 +56,7 @@ const findBooks = async (query: {
  * @returns Each book and where in it they are.
  */
 const fetchReading = async (): Promise<BookReading[]> =>
-  (await readFromServer('/api/reading', BookReadingListSchema)).readings;
+  (await readFromServer("/api/reading", BookReadingListSchema)).readings;
 
 /**
  * Forgets where this profile is up to — in one book, or in all of them.
@@ -66,9 +66,9 @@ const fetchReading = async (): Promise<BookReading[]> =>
  */
 const forgetReading = async (bookId?: string): Promise<boolean> => {
   const response = await fetch(
-    bookId === undefined ? '/api/reading' : `/api/books/${bookId}/progress`,
+    bookId === undefined ? "/api/reading" : `/api/books/${bookId}/progress`,
     {
-      method: 'DELETE',
+      method: "DELETE",
     },
   ).catch(() => null);
 
@@ -125,11 +125,11 @@ const saveReadingProgress = async (
   isFinished = false,
 ): Promise<boolean> => {
   const response = await fetch(`/api/books/${bookId}/chapters/${chapterId}/progress`, {
-    method: 'PUT',
-    headers: { 'content-type': 'application/json' },
+    method: "PUT",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({
-      pageNumber: 'pageNumber' in place ? place.pageNumber : null,
-      fraction: 'fraction' in place ? place.fraction : null,
+      pageNumber: "pageNumber" in place ? place.pageNumber : null,
+      fraction: "fraction" in place ? place.fraction : null,
       isFinished,
     }),
   }).catch(() => null);
@@ -161,7 +161,7 @@ const fetchBookDocument = async (
   part: number,
 ): Promise<string | null> => {
   const path = `/api/books/${bookId}/chapters/${chapterId}/document?part=${part.toString()}`;
-  const response = await fetch(path, { headers: { accept: 'text/html' } });
+  const response = await fetch(path, { headers: { accept: "text/html" } });
 
   if (response.status === 404) {
     return null;
@@ -213,7 +213,7 @@ const bookResourceUrl = (bookId: string, chapterId: string, href: string): strin
  * @returns The address.
  */
 const bookCoverUrl = (bookId: string, size?: keyof typeof ARTWORK_WIDTHS): string =>
-  `/api/books/${bookId}/cover${size === undefined ? '' : `?size=${size}`}`;
+  `/api/books/${bookId}/cover${size === undefined ? "" : `?size=${size}`}`;
 
 export {
   bookCoverUrl,

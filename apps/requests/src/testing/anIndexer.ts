@@ -1,4 +1,4 @@
-import type { Indexer } from '@ValenceContracts/schemas/Indexer';
+import type { Indexer } from "@ValenceContracts/schemas/Indexer";
 
 /**
  * An indexer as Valence shows it: a working Torznab one kept for every library, with anything a
@@ -8,10 +8,10 @@ import type { Indexer } from '@ValenceContracts/schemas/Indexer';
  * @returns The indexer.
  */
 const anIndexer = (overrides: Partial<Indexer> = {}): Indexer => ({
-  id: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
-  name: 'Jackett',
-  kind: 'torznab',
-  url: 'http://jackett:9117/',
+  id: "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  name: "Jackett",
+  kind: "torznab",
+  url: "http://jackett:9117/",
   hasApiKey: true,
   definitionId: null,
   settings: {},
@@ -30,12 +30,13 @@ const anIndexer = (overrides: Partial<Indexer> = {}): Indexer => ({
   lastProblem: null,
   lastProblemCode: null,
   lastFailedAt: null,
+  restsUntil: null,
   turnedOffBecause: null,
   sourceAppId: null,
   sourceIndexerId: null,
   libraryIds: [],
-  createdAt: '2026-09-19T00:00:00.000Z',
-  updatedAt: '2026-09-19T00:00:00.000Z',
+  createdAt: "2026-09-19T00:00:00.000Z",
+  updatedAt: "2026-09-19T00:00:00.000Z",
   ...overrides,
 });
 

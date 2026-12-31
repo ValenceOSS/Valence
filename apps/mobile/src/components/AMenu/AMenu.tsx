@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Animated, Platform, StyleSheet } from 'react-native';
-import { requireNativeView } from 'expo';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
-import type { AMenuProps, NativeMenuProps } from './AMenu.types';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { Animated, Platform, StyleSheet } from "react-native";
+import { requireNativeView } from "expo";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
+import type { AMenuProps, NativeMenuProps } from "./AMenu.types";
+import { t } from "@ValenceI18n/t";
 
-const TheMenu = requireNativeView<NativeMenuProps>('ValenceMenu');
+const TheMenu = requireNativeView<NativeMenuProps>("ValenceMenu");
 
 const FADED_WHILE_OPEN = 0.35;
 
@@ -31,13 +31,13 @@ const FADES_OVER = 200;
 const AMenu = ({ label, title, items, children }: AMenuProps) => {
   const [shown] = useState(() => new Animated.Value(1));
 
-  if (Platform.OS !== 'ios') {
+  if (Platform.OS !== "ios") {
     return (
       <Button
         tone="bare"
         label={label}
         onPress={() => {
-          const options = [...items.map((item) => item.label), say('common.cancel')];
+          const options = [...items.map((item) => item.label), t("common.cancel")];
           const destructive = items.findIndex((item) => item.isDestructive === true);
 
           showActionSheet(
@@ -95,6 +95,6 @@ const AMenu = ({ label, title, items, children }: AMenuProps) => {
   );
 };
 
-AMenu.displayName = 'AMenu';
+AMenu.displayName = "AMenu";
 
 export { AMenu };

@@ -1,7 +1,7 @@
-import { useSyncExternalStore } from 'react';
-import { thePreviewPlayer } from '@ValenceClient/music/thePreviewPlayer';
-import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
-import type { PreviewState } from '@ValenceClient/music/createPreviewPlayer';
+import { useSyncExternalStore } from "react";
+import { thePreviewPlayer } from "@ValenceClient/music/thePreviewPlayer";
+import { useLookedUpPicture } from "@ValenceClient/music/useLookedUpPicture";
+import type { PreviewState } from "@ValenceClient/music/createPreviewPlayer";
 
 const STILL: PreviewState = { src: null, isPlaying: false, positionSeconds: 0, durationSeconds: 0 };
 

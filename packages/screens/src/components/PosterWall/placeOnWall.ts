@@ -1,4 +1,4 @@
-import type { WallCell, WallGrid, WallPoint } from './PosterWall.types';
+import type { WallCell, WallGrid, WallPoint } from "./PosterWall.types";
 
 /**
  * Where one place on the wall has its centre, every other row set half a poster along. The wall

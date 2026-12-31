@@ -1,4 +1,4 @@
-import type { AdminAttention } from './useAdminAttention';
+import type { AdminAttention } from "./useAdminAttention";
 
 type PanelCount = {
   count: number;

@@ -1,4 +1,4 @@
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 type JellyfinViewing = {
   serverId: string;

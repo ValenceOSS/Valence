@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { isWebAddress } from '@ValenceCore/functions/isWebAddress';
-import { ArrAppKindSchema } from '@ValenceContracts/schemas/ArrApp';
-import type { ArrAppDraft } from '@ValenceContracts/schemas/ArrApp';
-import { say } from '@ValenceI18n/say';
+import { z } from "zod";
+import { isWebAddress } from "@ValenceCore/functions/isWebAddress";
+import { ArrAppKindSchema } from "@ValenceContracts/schemas/ArrApp";
+import type { ArrAppDraft } from "@ValenceContracts/schemas/ArrApp";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What a Radarr, Sonarr, Lidarr or Prowlarr to connect must be, and the words to say where it is
@@ -19,25 +19,25 @@ const arrAppFormSchema = (hasKey: boolean) =>
       name: z
         .string()
         .trim()
-        .min(1, { error: say('screens.adminArea.arrAppDialog.giveTheAppAName') }),
+        .min(1, { error: t("screens.adminArea.arrAppDialog.giveTheAppAName") }),
       url: z
         .string()
         .trim()
         .refine(isWebAddress, {
-          error: say('common.theAddressNeedsToBeA'),
+          error: t("common.theAddressNeedsToBeA"),
         }),
       apiKey: z.string().trim(),
       remotePath: z.string().trim(),
       localPath: z.string().trim(),
       isEnabled: z.boolean(),
     })
-    .refine((form) => form.apiKey !== '' || hasKey, {
-      error: say('screens.adminArea.arrAppDialog.itNeedsItsApiKey'),
-      path: ['apiKey'],
+    .refine((form) => form.apiKey !== "" || hasKey, {
+      error: t("screens.adminArea.arrAppDialog.itNeedsItsApiKey"),
+      path: ["apiKey"],
     })
-    .refine((form) => (form.remotePath === '') === (form.localPath === ''), {
-      error: say('screens.adminArea.arrAppDialog.sayWhereItsLibraryIsBothWays'),
-      path: ['localPath'],
+    .refine((form) => (form.remotePath === "") === (form.localPath === ""), {
+      error: t("screens.adminArea.arrAppDialog.sayWhereItsLibraryIsBothWays"),
+      path: ["localPath"],
     })
     .transform((form): ArrAppDraft => ({
       kind: form.kind,

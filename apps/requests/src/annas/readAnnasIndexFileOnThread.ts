@@ -1,13 +1,13 @@
-import { Worker } from 'node:worker_threads';
-import { z } from 'zod';
-import { AnnasBookRecordSchema } from '@ValenceRequests/annas/AnnasBookRecordSchema';
-import type { AnnasIndexReader } from '@ValenceRequests/annas/AnnasIndexReader';
+import { Worker } from "node:worker_threads";
+import { z } from "zod";
+import { AnnasBookRecordSchema } from "@ValenceRequests/annas/AnnasBookRecordSchema";
+import type { AnnasIndexReader } from "@ValenceRequests/annas/AnnasIndexReader";
 
-const SaidSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('batch'), books: z.array(AnnasBookRecordSchema) }),
-  z.object({ kind: z.literal('read'), read: z.number() }),
-  z.object({ kind: z.literal('done'), read: z.number() }),
-  z.object({ kind: z.literal('failed'), message: z.string() }),
+const SaidSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("batch"), books: z.array(AnnasBookRecordSchema) }),
+  z.object({ kind: z.literal("read"), read: z.number() }),
+  z.object({ kind: z.literal("done"), read: z.number() }),
+  z.object({ kind: z.literal("failed"), message: z.string() }),
 ]);
 
 /**
@@ -17,11 +17,11 @@ const SaidSchema = z.discriminatedUnion('kind', [
  * @returns The file, and what the thread is started with.
  */
 const threadFile = (): { file: URL; execArgv: string[] } =>
-  import.meta.url.endsWith('.js')
-    ? { file: new URL('./annasIndexThread.js', import.meta.url), execArgv: [] }
+  import.meta.url.endsWith(".js")
+    ? { file: new URL("./annasIndexThread.js", import.meta.url), execArgv: [] }
     : {
-        file: new URL('./annasIndexThread.ts', import.meta.url),
-        execArgv: ['--import', import.meta.resolve('tsx')],
+        file: new URL("./annasIndexThread.ts", import.meta.url),
+        execArgv: ["--import", import.meta.resolve("tsx")],
       };
 
 /**
@@ -56,27 +56,27 @@ const readAnnasIndexFileOnThread: AnnasIndexReader = (file, wanted, sink) => {
       }
     };
 
-    thread.on('message', (message) => {
+    thread.on("message", (message) => {
       const said = SaidSchema.safeParse(message);
 
       if (!said.success) {
         return;
       }
 
-      if (said.data.kind === 'batch') {
+      if (said.data.kind === "batch") {
         void sink
           .keep(said.data.books)
           .then(() => {
-            thread.postMessage('kept');
+            thread.postMessage("kept");
           })
           .catch((error: Error) => {
             finish(() => {
               reject(error);
             });
           });
-      } else if (said.data.kind === 'read') {
+      } else if (said.data.kind === "read") {
         sink.onRead(said.data.read);
-      } else if (said.data.kind === 'done') {
+      } else if (said.data.kind === "done") {
         const { read } = said.data;
 
         finish(() => {
@@ -92,13 +92,13 @@ const readAnnasIndexFileOnThread: AnnasIndexReader = (file, wanted, sink) => {
       }
     });
 
-    thread.on('error', (error: Error) => {
+    thread.on("error", (error: Error) => {
       finish(() => {
         reject(error);
       });
     });
 
-    thread.on('exit', () => {
+    thread.on("exit", () => {
       finish(() => {
         reject(new Error(`The thread reading ${file} stopped.`));
       });

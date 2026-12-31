@@ -1,14 +1,14 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { previewRequestFor } from '@ValenceServer/library/previewRequestFor';
-import type { PreviewMoment } from '@ValenceContracts/schemas/Library';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
-import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { previewRequestFor } from "@ValenceServer/library/previewRequestFor";
+import type { PreviewMoment } from "@ValenceContracts/schemas/Library";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
+import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";
 import type {
   PreviewSweepSubject,
   SweepReport,
   TrickplayRequest,
-} from '@ValenceServer/transcoder/TranscoderClient';
-import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
+} from "@ValenceServer/transcoder/TranscoderClient";
+import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 
 type LiveItem = {
   path: string;
@@ -33,7 +33,7 @@ type SweepArtefactCacheOptions = {
     sweepPreviews: (keep: PreviewSweepSubject[]) => Promise<SweepReport>;
     sweepTrickplay: (keep: TrickplayRequest[]) => Promise<SweepReport>;
   };
-  onProblem?: (what: string, reason: Said) => void;
+  onProblem?: (what: string, reason: Message) => void;
 };
 
 const nothing: SweepReport = { removed: 0, freedBytes: 0, kept: 0, tooNew: 0 };
@@ -77,7 +77,7 @@ const sweepArtefactCache = async ({
       ),
     )
     .catch((error: Error) => {
-      onProblem?.('previews', reasonOfMediaServiceFailure(error));
+      onProblem?.("previews", reasonOfMediaServiceFailure(error));
 
       return nothing;
     });
@@ -91,7 +91,7 @@ const sweepArtefactCache = async ({
       })),
     )
     .catch((error: Error) => {
-      onProblem?.('trickplay', reasonOfMediaServiceFailure(error));
+      onProblem?.("trickplay", reasonOfMediaServiceFailure(error));
 
       return nothing;
     });

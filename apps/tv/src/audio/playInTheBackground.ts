@@ -1,4 +1,4 @@
-import { setAudioModeAsync } from 'expo-audio';
+import { setAudioModeAsync } from "expo-audio";
 
 let isAsked = false;
 
@@ -15,7 +15,7 @@ const playInTheBackground = (): void => {
   void setAudioModeAsync({
     playsInSilentMode: true,
     shouldPlayInBackground: true,
-    interruptionMode: 'doNotMix',
+    interruptionMode: "doNotMix",
   });
 };
 

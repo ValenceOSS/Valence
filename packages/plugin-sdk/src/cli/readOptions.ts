@@ -14,12 +14,12 @@ const readOptions = (
   const rest = [...words];
 
   for (let word = rest.shift(); word !== undefined; word = rest.shift()) {
-    if (!word.startsWith('--')) {
+    if (!word.startsWith("--")) {
       positional.push(word);
-    } else if (rest[0] === undefined || rest[0].startsWith('--')) {
-      options[word.slice(2)] = 'true';
+    } else if (rest[0] === undefined || rest[0].startsWith("--")) {
+      options[word.slice(2)] = "true";
     } else {
-      options[word.slice(2)] = rest.shift() ?? 'true';
+      options[word.slice(2)] = rest.shift() ?? "true";
     }
   }
 

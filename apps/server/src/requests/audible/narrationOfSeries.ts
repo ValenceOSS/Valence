@@ -1,4 +1,4 @@
-import type { Narration } from '@ValenceContracts/schemas/MediaRequest';
+import type { Narration } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Which narration of a book to fetch without asking: the only one there is, or the one read by

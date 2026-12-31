@@ -23,7 +23,7 @@ const stitchTheRest = (
   letGo: () => void,
 ): Response | null => {
   const range =
-    first.status === 206 ? A_RANGE.exec(first.headers.get('content-range') ?? '') : null;
+    first.status === 206 ? A_RANGE.exec(first.headers.get("content-range") ?? "") : null;
 
   if (range === null) {
     return null;
@@ -45,7 +45,7 @@ const stitchTheRest = (
       pull: async (controller) => {
         if (answer === null) {
           const asked = await askFrom(next);
-          const got = A_RANGE.exec(asked.headers.get('content-range') ?? '');
+          const got = A_RANGE.exec(asked.headers.get("content-range") ?? "");
           const from = Number(got?.[1]);
           const to = Number(got?.[2]);
 
@@ -57,7 +57,7 @@ const stitchTheRest = (
             to < from ||
             to >= total
           ) {
-            controller.error(new Error('The server did not send the next part of the file.'));
+            controller.error(new Error("The server did not send the next part of the file."));
 
             return;
           }
@@ -72,7 +72,7 @@ const stitchTheRest = (
         answer = null;
 
         if (bytes.byteLength !== expected.to - expected.from + 1) {
-          controller.error(new Error('The server sent less of the file than it said.'));
+          controller.error(new Error("The server sent less of the file than it said."));
 
           return;
         }
@@ -92,12 +92,12 @@ const stitchTheRest = (
 
   const headers = new Headers(first.headers);
 
-  headers.delete('content-encoding');
+  headers.delete("content-encoding");
   headers.set(
-    'content-range',
+    "content-range",
     `bytes ${start.toString()}-${(total - 1).toString()}/${total.toString()}`,
   );
-  headers.set('content-length', (total - start).toString());
+  headers.set("content-length", (total - start).toString());
 
   return new Response(body, { status: 206, statusText: first.statusText, headers });
 };

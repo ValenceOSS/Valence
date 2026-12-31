@@ -1,26 +1,29 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   CalendarPlus as CalendarPlusIcon,
   CircleCheck as CopiedIcon,
   Copy as CopyIcon,
   RefreshCw as RenewIcon,
   Unlink as TurnOffIcon,
-} from '@keyline-icons/react';
-import { calendarFeedAddress } from '@ValenceClient/calendar/calendarFeedAddress';
-import { ensureCalendarFeed } from '@ValenceClient/calendar/ensureCalendarFeed';
-import { renewCalendarFeed } from '@ValenceClient/calendar/renewCalendarFeed';
-import { stopCalendarFeed } from '@ValenceClient/calendar/stopCalendarFeed';
-import { saidWhen } from '@ValenceClient/format/saidWhen';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { calendarQueries } from '@ValenceClient/query/calendarQueries';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { Icon } from '@ValenceUI/Icon';
-import { say } from '@ValenceI18n/say';
-import type { CalendarSubscribeProps } from './CalendarSubscribe.types';
+} from "@keyline-icons/react";
+import { calendarFeedAddress } from "@ValenceClient/calendar/calendarFeedAddress";
+import { ensureCalendarFeed } from "@ValenceClient/calendar/ensureCalendarFeed";
+import { renewCalendarFeed } from "@ValenceClient/calendar/renewCalendarFeed";
+import { stopCalendarFeed } from "@ValenceClient/calendar/stopCalendarFeed";
+import { saidWhen } from "@ValenceClient/format/saidWhen";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { calendarQueries } from "@ValenceClient/query/calendarQueries";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
+import { t } from "@ValenceI18n/t";
+import type { CalendarSubscribeProps } from "./CalendarSubscribe.types";
 
-const GOOGLE_CALENDAR = 'https://calendar.google.com/calendar/render';
+const GOOGLE_CALENDAR = "https://calendar.google.com/calendar/render";
 
 /**
  * Adds the release calendar to a calendar app in one go — the calendar app on this device, Google
@@ -41,7 +44,7 @@ const CalendarSubscribe = ({ className }: CalendarSubscribeProps) => {
   const cache = useQueryClient();
   const asked = useQuery(calendarQueries.feed());
   const [hasCopied, setHasCopied] = useState(false);
-  const [asking, setAsking] = useState<'renew' | 'stop' | null>(null);
+  const [asking, setAsking] = useState<"renew" | "stop" | null>(null);
   const [isWorking, setIsWorking] = useState(false);
   const [hasFailed, setHasFailed] = useState(false);
   const feed = asked.data ?? null;
@@ -85,134 +88,122 @@ const CalendarSubscribe = ({ className }: CalendarSubscribeProps) => {
 
   return (
     <>
-      <ActionMenu
-        label={say('common.addToCalendar')}
-        look="segment"
-        align="end"
-        {...(className === undefined ? {} : { className })}
-        onOpenChange={(isOpen) => {
+      <Button
+        variant="ghost"
+        size="xs"
+        shape="pill"
+        icon={CalendarPlusIcon}
+        label={t("common.addToCalendar")}
+        className={className}
+        onClick={() => {
           setHasCopied(false);
+          void ready();
+        }}
+      >
+        <ButtonMenu>
+          <DropdownItem
+            disabled={known === null}
+            onClick={() => {
+              withLink((link) => {
+                const subscription = calendarFeedAddress(link, origin, true);
 
-          if (isOpen) {
-            void ready();
+                if (platformInUse().thisClientKind() === "desktop") {
+                  window.open(subscription, "_blank", "noopener");
+
+                  return;
+                }
+
+                window.location.assign(subscription);
+              });
+            }}
+          >
+            {t("common.appleCalendarOrOutlook")}
+          </DropdownItem>
+          <DropdownItem
+            disabled={known === null}
+            onClick={() => {
+              withLink((link) => {
+                const cid = new URLSearchParams({ cid: calendarFeedAddress(link, origin, true) });
+
+                window.open(`${GOOGLE_CALENDAR}?${cid.toString()}`, "_blank", "noopener");
+              });
+            }}
+          >
+            {t("common.googleCalendar")}
+          </DropdownItem>
+          <DropdownItem
+            disabled={known === null}
+            closeOnClick={false}
+            icon={hasCopied ? CopiedIcon : CopyIcon}
+            onClick={() => {
+              withLink((link) => {
+                void navigator.clipboard.writeText(calendarFeedAddress(link, origin)).then(() => {
+                  setHasCopied(true);
+                });
+              });
+            }}
+          >
+            {hasCopied ? t("common.copied") : t("common.copyLink")}
+          </DropdownItem>
+          {feed === null ? null : (
+            <>
+              <Separator inset="menu" />
+              <DropdownGroup label={t("common.calendarLink")}>
+                <DropdownItem
+                  icon={RenewIcon}
+                  onClick={() => {
+                    setAsking("renew");
+                  }}
+                >
+                  <span className="flex flex-col">
+                    <span>{t("common.makeANewLink")}</span>
+                    <span className="text-xs text-muted">
+                      {readAt === null
+                        ? t("common.notReadByACalendarApp")
+                        : t("common.lastReadLastReadAt", { lastReadAt: readAt })}
+                    </span>
+                  </span>
+                </DropdownItem>
+                <DropdownItem
+                  icon={TurnOffIcon}
+                  tone="error"
+                  onClick={() => {
+                    setAsking("stop");
+                  }}
+                >
+                  {t("common.turnOff")}
+                </DropdownItem>
+              </DropdownGroup>
+            </>
+          )}
+        </ButtonMenu>
+      </Button>
+
+      <AlertDialog
+        open={asking !== null}
+        onOpenChange={(isOpen) => {
+          if (!isOpen) {
+            setAsking(null);
+            setHasFailed(false);
           }
         }}
-        trigger={
-          <span className="flex items-center gap-1.5">
-            <Icon of={CalendarPlusIcon} size={16} />
-            {say('common.addToCalendar')}
-          </span>
-        }
-        groups={[
-          {
-            items: [
-              {
-                id: 'device',
-                label: say('common.appleCalendarOrOutlook'),
-                isDisabled: known === null,
-                onChoose: () => {
-                  withLink((link) => {
-                    const subscription = calendarFeedAddress(link, origin, true);
-
-                    if (platformInUse().thisClientKind() === 'desktop') {
-                      window.open(subscription, '_blank', 'noopener');
-
-                      return;
-                    }
-
-                    window.location.assign(subscription);
-                  });
-                },
-              },
-              {
-                id: 'google',
-                label: say('common.googleCalendar'),
-                isDisabled: known === null,
-                onChoose: () => {
-                  withLink((link) => {
-                    const cid = new URLSearchParams({
-                      cid: calendarFeedAddress(link, origin, true),
-                    });
-
-                    window.open(`${GOOGLE_CALENDAR}?${cid.toString()}`, '_blank', 'noopener');
-                  });
-                },
-              },
-              {
-                id: 'copy',
-                label: hasCopied ? say('common.copied') : say('common.copyLink'),
-                isDisabled: known === null,
-                icon: <Icon of={hasCopied ? CopiedIcon : CopyIcon} size={15} />,
-                keepsOpen: true,
-                onChoose: () => {
-                  withLink((link) => {
-                    void navigator.clipboard
-                      .writeText(calendarFeedAddress(link, origin))
-                      .then(() => {
-                        setHasCopied(true);
-                      });
-                  });
-                },
-              },
-            ],
-          },
-          ...(feed === null
-            ? []
-            : [
-                {
-                  name: say('common.calendarLink'),
-                  items: [
-                    {
-                      id: 'renew',
-                      label: say('common.makeANewLink'),
-                      detail:
-                        readAt === null
-                          ? say('common.notReadByACalendarApp')
-                          : say('common.lastReadLastReadAt', { lastReadAt: readAt }),
-                      icon: <Icon of={RenewIcon} size={15} />,
-                      onChoose: () => {
-                        setAsking('renew');
-                      },
-                    },
-                    {
-                      id: 'stop',
-                      label: say('common.turnOff'),
-                      icon: <Icon of={TurnOffIcon} size={15} />,
-                      isDestructive: true,
-                      onChoose: () => {
-                        setAsking('stop');
-                      },
-                    },
-                  ],
-                },
-              ]),
-        ]}
-      />
-
-      <ConfirmDialog
         title={
-          asking === 'stop'
-            ? say('common.turnOffYourCalendarLink')
-            : say('common.makeANewCalendarLink')
+          asking === "stop" ? t("common.turnOffYourCalendarLink") : t("common.makeANewCalendarLink")
         }
         detail={
           hasFailed
-            ? say('common.theCalendarLinkCouldNotBeChanged')
-            : asking === 'stop'
-              ? say('common.calendarAppsSubscribedToIt')
-              : say('common.theLinkYouHaveNowStops')
+            ? t("common.theCalendarLinkCouldNotBeChanged")
+            : asking === "stop"
+              ? t("common.calendarAppsSubscribedToIt")
+              : t("common.theLinkYouHaveNowStops")
         }
-        confirmLabel={asking === 'stop' ? say('common.turnOff') : say('common.makeANewLink')}
-        isDestructive
-        isBusy={isWorking}
-        isOpen={asking !== null}
-        onClose={() => {
-          setAsking(null);
-          setHasFailed(false);
-        }}
+        confirmLabel={asking === "stop" ? t("common.turnOff") : t("common.makeANewLink")}
+        dismissLabel={t("common.cancel")}
+        destructive
+        busy={isWorking}
         onConfirm={() => {
           void change(
-            asking === 'stop' ? stopCalendarFeed : async () => (await renewCalendarFeed()) !== null,
+            asking === "stop" ? stopCalendarFeed : async () => (await renewCalendarFeed()) !== null,
           );
         }}
       />
@@ -220,6 +211,6 @@ const CalendarSubscribe = ({ className }: CalendarSubscribeProps) => {
   );
 };
 
-CalendarSubscribe.displayName = 'CalendarSubscribe';
+CalendarSubscribe.displayName = "CalendarSubscribe";
 
 export { CalendarSubscribe };

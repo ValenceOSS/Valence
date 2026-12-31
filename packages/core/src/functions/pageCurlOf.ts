@@ -1,7 +1,7 @@
-import { clipToFold } from '@ValenceCore/functions/clipToFold';
-import { curlFoldOf } from '@ValenceCore/functions/curlFoldOf';
-import { reflectAcrossFold } from '@ValenceCore/functions/reflectAcrossFold';
-import type { CurlLeaf, CurlPoint, PageCurl } from '@ValenceCore/functions/pageCurl.types';
+import { clipToFold } from "@ValenceCore/functions/clipToFold";
+import { curlFoldOf } from "@ValenceCore/functions/curlFoldOf";
+import { reflectAcrossFold } from "@ValenceCore/functions/reflectAcrossFold";
+import type { CurlLeaf, CurlPoint, PageCurl } from "@ValenceCore/functions/pageCurl.types";
 
 /**
  * The shape of a page with one corner carried somewhere, as a page curl draws it: the part of the
@@ -29,8 +29,8 @@ const pageCurlOf = (leaf: CurlLeaf, corner: CurlPoint, pointer: CurlPoint): Page
 
   return {
     fold,
-    front: clipToFold(page, fold, 'rest'),
-    flap: clipToFold(page, fold, 'flap'),
+    front: clipToFold(page, fold, "rest"),
+    flap: clipToFold(page, fold, "flap"),
     reflect: reflectAcrossFold(fold),
   };
 };

@@ -1,5 +1,5 @@
-import { FlatGlass } from '@ValenceTv/components/Glass/components/FlatGlass/FlatGlass';
-import type { GlassProps } from './Glass.types';
+import { FlatGlass } from "@ValenceTv/components/Glass/components/FlatGlass/FlatGlass";
+import type { GlassProps } from "./Glass.types";
 
 /**
  * Glass for a television's browser, which draws it flat, as Android does.
@@ -14,6 +14,6 @@ const Glass = ({ cornerRadius, style, children }: GlassProps) => (
   </FlatGlass>
 );
 
-Glass.displayName = 'Glass';
+Glass.displayName = "Glass";
 
 export { Glass };

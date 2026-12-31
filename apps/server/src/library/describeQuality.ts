@@ -1,8 +1,8 @@
-import { sharpestStepOf } from '@ValenceCore/functions/sharpestStepOf';
+import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
 
-const NAMED: ReadonlySet<string> = new Set(['2160p', '1440p', '1080p', '720p', '480p']);
+const NAMED: ReadonlySet<string> = new Set(["2160p", "1440p", "1080p", "720p", "480p"]);
 
-const PLAIN_RANGES = new Set(['SDR', '']);
+const PLAIN_RANGES = new Set(["SDR", ""]);
 
 /**
  * Says what a file looks like in the words a person uses for it — "4K HDR10" rather than 3840 by 2160

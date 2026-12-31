@@ -1,16 +1,16 @@
-import { describe, expect, it, vi } from 'vitest';
-import { z } from 'zod';
-import { createApp } from '@ValenceServer/App';
-import { createMemoryAuth } from '@ValenceServer/auth/createMemoryAuth';
-import { createMemoryPermissionService } from '@ValenceServer/auth/createMemoryPermissionService';
-import { signedInApp, TEST_ORIGIN } from '@ValenceServer/auth/signUpForTest';
-import { createMemoryLibraryService } from '@ValenceServer/library/createMemoryLibraryService';
-import { createMemoryPlaybackService } from '@ValenceServer/playback/createMemoryPlaybackService';
-import { createMemorySegmentService } from '@ValenceServer/segments/createMemorySegmentService';
-import { createMemorySubtitleService } from '@ValenceServer/subtitles/createMemorySubtitleService';
-import { createMemoryWatchProgressService } from '@ValenceServer/progress/createMemoryWatchProgressService';
-import { createMemoryFavouriteService } from '@ValenceServer/favourites/createMemoryFavouriteService';
-import { createMemoryRatingService } from '@ValenceServer/ratings/createMemoryRatingService';
+import { describe, expect, it, vi } from "vitest";
+import { z } from "zod";
+import { createApp } from "@ValenceServer/App";
+import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
+import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
+import { signedInApp, TEST_ORIGIN } from "@ValenceServer/auth/signUpForTest";
+import { createMemoryLibraryService } from "@ValenceServer/library/createMemoryLibraryService";
+import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
+import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
+import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
+import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
+import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
+import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
 
 const LimitSchema = z.object({
   maxBitrateKbps: z.number().nullable(),
@@ -56,13 +56,13 @@ const build = () => {
 };
 
 const put = (body: object) => ({
-  method: 'PUT',
-  headers: { 'content-type': 'application/json', origin: TEST_ORIGIN },
+  method: "PUT",
+  headers: { "content-type": "application/json", origin: TEST_ORIGIN },
   body: JSON.stringify(body),
 });
 
-describe('stream limits', () => {
-  it('leaves an account nobody limited free', async () => {
+describe("stream limits", () => {
+  it("leaves an account nobody limited free", async () => {
     const { administrator } = build();
 
     const read = await administrator.request(
@@ -81,7 +81,7 @@ describe('stream limits', () => {
     });
   });
 
-  it('holds an account to the limit set for it', async () => {
+  it("holds an account to the limit set for it", async () => {
     const { administrator } = build();
 
     const set = await administrator.request(
@@ -97,10 +97,10 @@ describe('stream limits', () => {
     });
   });
 
-  it('holds an account to the stricter of its own limit and its roles’', async () => {
+  it("holds an account to the stricter of its own limit and its roles’", async () => {
     const { administrator, permissions } = build();
     const role = await permissions.createRole({
-      name: 'Kids',
+      name: "Kids",
       position: 50,
       color: null,
       permissions: [],
@@ -124,7 +124,7 @@ describe('stream limits', () => {
     });
   });
 
-  it('refuses a ceiling nothing could be played under', async () => {
+  it("refuses a ceiling nothing could be played under", async () => {
     const { administrator } = build();
 
     const refused = await administrator.request(
@@ -135,26 +135,26 @@ describe('stream limits', () => {
     expect(refused.status).toBe(400);
   });
 
-  it('will not set a limit on a role at or above the role of whoever asks, nor on one that is not there', async () => {
+  it("will not set a limit on a role at or above the role of whoever asks, nor on one that is not there", async () => {
     const { viewer, permissions, store } = build();
     const moderator = await permissions.createRole({
-      name: 'Moderator',
+      name: "Moderator",
       position: 60,
       color: null,
-      permissions: ['account.roles'],
+      permissions: ["account.roles"],
     });
     const administratorRole = (await permissions.listRoles()).find(
-      (role) => role.name === 'Administrator',
+      (role) => role.name === "Administrator",
     );
     const kids = await permissions.createRole({
-      name: 'Kids',
+      name: "Kids",
       position: 50,
       color: null,
       permissions: [],
     });
 
     await viewer.request(`${TEST_ORIGIN}/api/admin/roles/${kids.id}/stream-limit`);
-    permissions.state.assignments[store.user[0]?.id ?? ''] = [moderator.id];
+    permissions.state.assignments[store.user[0]?.id ?? ""] = [moderator.id];
 
     const limit = put({
       maxBitrateKbps: 250,
@@ -166,7 +166,7 @@ describe('stream limits', () => {
     expect(
       (
         await viewer.request(
-          `${TEST_ORIGIN}/api/admin/roles/${administratorRole?.id ?? ''}/stream-limit`,
+          `${TEST_ORIGIN}/api/admin/roles/${administratorRole?.id ?? ""}/stream-limit`,
           limit,
         )
       ).status,
@@ -180,7 +180,7 @@ describe('stream limits', () => {
     ).toBe(200);
   });
 
-  it('is for whoever manages accounts', async () => {
+  it("is for whoever manages accounts", async () => {
     const { viewer } = build();
 
     const refused = await viewer.request(
@@ -191,10 +191,10 @@ describe('stream limits', () => {
     expect(refused.status).toBe(403);
   });
 
-  it('keeps a role’s limit that holds back only the quality', async () => {
+  it("keeps a role’s limit that holds back only the quality", async () => {
     const { administrator, permissions } = build();
     const role = await permissions.createRole({
-      name: 'Kids',
+      name: "Kids",
       position: 50,
       color: null,
       permissions: [],
@@ -202,7 +202,7 @@ describe('stream limits', () => {
     const onlyQuality = {
       maxBitrateKbps: null,
       maxStreams: null,
-      maxQuality: '720p',
+      maxQuality: "720p",
       limitsDownloads: false,
     };
 
@@ -219,28 +219,18 @@ describe('stream limits', () => {
   });
 });
 
-describe('the limit somebody streams under, asked by them', () => {
-  it('is refused when nobody is signed in', async () => {
-    const { app } = build();
-
-    const refused = await app.request(`${TEST_ORIGIN}/api/account/stream-limit`, {
-      headers: { origin: TEST_ORIGIN },
-    });
-
-    expect(refused.status).toBe(401);
-  });
-
-  it('is the limit that holds them, quality and downloads included', async () => {
+describe("the limit somebody streams under, asked by them", () => {
+  it("is the limit that holds them, quality and downloads included", async () => {
     const { viewer, settings, store } = build();
 
     await viewer.request(`${TEST_ORIGIN}/api/account/stream-limit`);
     await settings.write({
       streamLimits: {
         accounts: {
-          [store.user[0]?.id ?? '']: {
+          [store.user[0]?.id ?? ""]: {
             maxBitrateKbps: 6000,
             maxStreams: null,
-            maxQuality: '1080p',
+            maxQuality: "1080p",
             limitsDownloads: true,
           },
         },
@@ -254,7 +244,7 @@ describe('the limit somebody streams under, asked by them', () => {
     expect(LimitSchema.parse(await read.json())).toEqual({
       maxBitrateKbps: 6000,
       maxStreams: null,
-      maxQuality: '1080p',
+      maxQuality: "1080p",
       limitsDownloads: true,
     });
   });

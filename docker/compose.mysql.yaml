@@ -20,7 +20,7 @@ services:
     volumes: !override
       - db-data-mysql:/var/lib/mysql
     healthcheck:
-      test: ['CMD-SHELL', 'mysqladmin ping -h 127.0.0.1 -uvalence -p"$$MYSQL_PASSWORD"']
+      test: ["CMD-SHELL", 'mysqladmin ping -h 127.0.0.1 -uvalence -p"$$MYSQL_PASSWORD"']
 
   valence:
     environment:

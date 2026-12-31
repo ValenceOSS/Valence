@@ -1,6 +1,6 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
-const KEY = 'valence.tv.session';
+const KEY = "valence.tv.session";
 
 /**
  * The session this television signs every request with, where it has one.
@@ -14,7 +14,7 @@ const KEY = 'valence.tv.session';
 const theSessionToken = (): string | null => {
   const held = platformInUse().store.read(KEY);
 
-  return held === null || held === '' ? null : held;
+  return held === null || held === "" ? null : held;
 };
 
 /**
@@ -53,6 +53,6 @@ const signedHeaders = (): Record<string, string> => {
  * @returns The headers to send.
  */
 const signedHeadersFor = (path: string): Record<string, string> =>
-  path.startsWith('/') ? signedHeaders() : {};
+  path.startsWith("/") ? signedHeaders() : {};
 
 export { keepTheSessionToken, signedHeaders, signedHeadersFor, theSessionToken };

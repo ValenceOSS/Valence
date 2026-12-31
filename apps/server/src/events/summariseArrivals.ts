@@ -36,8 +36,8 @@ const summariseArrivals = (items: ArrivedItem[], keep: number): SummarisedArriva
   const titles = new Map<string, ArrivedTitle>();
 
   for (const item of items) {
-    const series = item.seriesTitle ?? '';
-    const name = series === '' ? item.title : series;
+    const series = item.seriesTitle ?? "";
+    const name = series === "" ? item.title : series;
     const held = titles.get(name);
 
     titles.set(name, { title: name, episodes: (held?.episodes ?? 0) + 1 });

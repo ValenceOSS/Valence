@@ -1,5 +1,5 @@
-import { readLanguage } from '@ValenceCore/functions/describeTrack';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
+import { readLanguage } from "@ValenceCore/functions/describeTrack";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
 /**
  * Finds the track in another copy of a title that stands for one chosen in the original, which

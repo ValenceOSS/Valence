@@ -1,10 +1,10 @@
-import type { ARailTuning } from './ARailTuning';
+import type { ARailTuning } from "./ARailTuning";
 
 type AReaderRailProps = {
   breadth: number;
   freeFrom: number;
   below: number;
-  side: 'left' | 'right';
+  side: "left" | "right";
   centreIn: number;
   pictures: readonly string[];
   page: number;

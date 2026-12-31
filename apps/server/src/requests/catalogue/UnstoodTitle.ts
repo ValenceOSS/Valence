@@ -1,5 +1,5 @@
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 
-type UnstoodTitle = Omit<CatalogueTitle, 'standing'>;
+type UnstoodTitle = Omit<CatalogueTitle, "standing">;
 
 export type { UnstoodTitle };

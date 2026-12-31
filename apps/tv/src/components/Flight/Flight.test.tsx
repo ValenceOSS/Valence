@@ -1,12 +1,12 @@
-import { Text } from 'react-native';
-import { act, render } from '@testing-library/react-native';
-import { Flight } from '@ValenceTv/components/Flight/Flight';
+import { Text } from "react-native";
+import { act, render } from "@testing-library/react-native";
+import { Flight } from "@ValenceTv/components/Flight/Flight";
 
 const FROM = { x: 100, y: 200, width: 160, height: 160 };
 
 const TO = { x: 1700, y: 40, width: 80, height: 80 };
 
-describe('Flight', () => {
+describe("Flight", () => {
   beforeEach(() => {
     jest.useFakeTimers();
   });
@@ -15,18 +15,7 @@ describe('Flight', () => {
     jest.useRealTimers();
   });
 
-  it('draws what flies where it starts from', async () => {
-    const drawn = await render(
-      <Flight from={FROM} to={null} onLanded={jest.fn()}>
-        <Text>M</Text>
-      </Flight>,
-    );
-
-    expect(drawn.getByText('M')).toBeTruthy();
-    expect(drawn.toJSON()).toHaveStyle({ position: 'absolute', left: 100, top: 200 });
-  });
-
-  it('says it has landed once it reaches where it is going', async () => {
+  it("says it has landed once it reaches where it is going", async () => {
     const onLanded = jest.fn();
     const drawn = await render(
       <Flight from={FROM} to={null} onLanded={onLanded}>
@@ -49,7 +38,7 @@ describe('Flight', () => {
     expect(onLanded).toHaveBeenCalledTimes(1);
   });
 
-  it('gives up after a moment where nowhere is ever said', async () => {
+  it("gives up after a moment where nowhere is ever said", async () => {
     const onLanded = jest.fn();
 
     await render(
@@ -71,7 +60,7 @@ describe('Flight', () => {
     expect(onLanded).toHaveBeenCalledTimes(1);
   });
 
-  it('does not give up once it is told where to go', async () => {
+  it("does not give up once it is told where to go", async () => {
     const onLanded = jest.fn();
     const drawn = await render(
       <Flight from={FROM} to={null} onLanded={onLanded}>

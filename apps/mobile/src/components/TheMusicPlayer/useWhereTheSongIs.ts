@@ -1,5 +1,5 @@
-import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
+import { useWhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
+import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
 
 /**
  * How far through the song the music is, in seconds, drawing again as it moves — here, or on the

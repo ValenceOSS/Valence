@@ -1,4 +1,4 @@
-import type { ChosenChoiceProps } from './ChosenChoice.types';
+import type { ChosenChoiceProps } from "./ChosenChoice.types";
 
 /**
  * What was chosen on a dialog's first step, held at the top of the next one as its tile, its name
@@ -18,6 +18,6 @@ const ChosenChoice = ({ label, about, lead }: ChosenChoiceProps) => (
   </div>
 );
 
-ChosenChoice.displayName = 'ChosenChoice';
+ChosenChoice.displayName = "ChosenChoice";
 
 export { ChosenChoice };

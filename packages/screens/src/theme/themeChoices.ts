@@ -1,9 +1,9 @@
-import { say } from '@ValenceI18n/say';
+import { t } from "@ValenceI18n/t";
 
 const THEME_CHOICES = [
-  { id: 'system', label: say('common.system') },
-  { id: 'light', label: say('common.light') },
-  { id: 'dark', label: say('common.dark') },
+  { id: "system", label: t("common.system") },
+  { id: "light", label: t("common.light") },
+  { id: "dark", label: t("common.dark") },
 ] as const;
 
 export { THEME_CHOICES };

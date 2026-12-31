@@ -50,6 +50,7 @@ pub struct RenderRegistry {
     failures: Arc<Mutex<HashMap<String, String>>>,
     switches: Arc<Mutex<HashMap<String, Switch>>>,
     stopped_jobs: Arc<Mutex<VecDeque<String>>>,
+    stops: Arc<watch::Sender<()>>,
 }
 
 impl RenderRegistry {
@@ -134,6 +135,8 @@ impl RenderRegistry {
             }
         }
 
+        self.stops.send_replace(());
+
         self.switches
             .lock()
             .await
@@ -141,6 +144,23 @@ impl RenderRegistry {
             .filter(|switch| switch.correlation_id.as_deref() == Some(correlation_id))
             .filter(|switch| switch.stop.send(true).is_ok())
             .count()
+    }
+
+    /// Waits until one of the server's jobs is stopped, for work that is asked
+    /// for and answered in one request, and so is never claimed.
+    ///
+    /// Work no job asked for has nothing to stop it, so that waits for ever.
+    pub async fn until_job_stopped(&self, correlation_id: Option<&str>) {
+        let Some(correlation_id) = correlation_id else {
+            return std::future::pending().await;
+        };
+        let mut stops = self.stops.subscribe();
+
+        while !self.is_job_stopped(correlation_id).await {
+            if stops.changed().await.is_err() {
+                return std::future::pending().await;
+            }
+        }
     }
 
     /// Whether one of the server's jobs has been stopped.
@@ -327,5 +347,20 @@ mod tests {
             "letting go is not a stop"
         );
         assert!(!registry.is_claimed("abc").await);
+    }
+
+    #[tokio::test]
+    async fn ends_a_wait_once_its_own_job_is_stopped() {
+        let registry = RenderRegistry::new();
+        let waiting = registry.clone();
+        let wait = tokio::spawn(async move { waiting.until_job_stopped(Some("one")).await });
+
+        registry.stop_job("another").await;
+        tokio::task::yield_now().await;
+        assert!(!wait.is_finished());
+
+        registry.stop_job("one").await;
+        wait.await.expect("the wait ends");
+        registry.until_job_stopped(Some("one")).await;
     }
 }

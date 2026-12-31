@@ -1,4 +1,4 @@
-import type { DiscordLook, DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
+import type { DiscordLook, DiscordPresence } from "@ValenceContracts/schemas/DiscordPresence";
 
 /**
  * Picks out of somebody's Discord settings the part that decides how their status looks, which is

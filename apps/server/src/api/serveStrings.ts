@@ -1,13 +1,12 @@
-import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { isLanguage } from '@ValenceI18n/isLanguage';
-import { refuse } from '@ValenceI18n/refuse';
-import { StringsFileSchema } from '@ValenceI18n/StringsFileSchema';
-import { wordsInFile } from '@ValenceI18n/wordsInFile';
-import { readStringsRoute } from '@ValenceServer/routes/StringsRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { isLanguage } from "@ValenceI18n/isLanguage";
+import { refuse } from "@ValenceI18n/refuse";
+import { WordsSchema } from "@ValenceI18n/WordsSchema";
+import { readStringsRoute } from "@ValenceServer/routes/StringsRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
 
 type Served = { words: Record<string, string>; tag: string };
 
@@ -21,7 +20,7 @@ type Served = { words: Record<string, string>; tag: string };
  * @param app - The application.
  * @param context - What the routes share, among it where the strings files are.
  */
-const serveStrings = (app: OpenAPIHono, context: Pick<AppContext, 'stringsFolder'>): void => {
+const serveStrings = (app: OpenAPIHono, context: Pick<AppContext, "stringsFolder">): void => {
   const { stringsFolder } = context;
   const kept = new Map<string, Promise<Served>>();
 
@@ -32,12 +31,12 @@ const serveStrings = (app: OpenAPIHono, context: Pick<AppContext, 'stringsFolder
       return held;
     }
 
-    const reading = readFile(join(folder, `strings-${language}.json`), 'utf8').then((text) => {
-      const words = wordsInFile(StringsFileSchema.parse(JSON.parse(text)));
+    const reading = readFile(join(folder, `${language}.json`), "utf8").then((text) => {
+      const words = WordsSchema.parse(JSON.parse(text));
 
       return {
         words,
-        tag: `"${createHash('sha256').update(JSON.stringify(words)).digest('base64url').slice(0, 27)}"`,
+        tag: `"${createHash("sha256").update(JSON.stringify(words)).digest("base64url").slice(0, 27)}"`,
       };
     });
 
@@ -48,18 +47,18 @@ const serveStrings = (app: OpenAPIHono, context: Pick<AppContext, 'stringsFolder
   };
 
   app.openapi(readStringsRoute, async (asked) => {
-    const { language } = asked.req.valid('param');
+    const { language } = asked.req.valid("param");
 
     if (stringsFolder === null || !isLanguage(language)) {
-      return asked.json(refuse('common.notFound'), 404);
+      return asked.json(refuse("common.notFound"), 404);
     }
 
     const served = await read(language, stringsFolder);
 
-    asked.header('ETag', served.tag);
-    asked.header('Cache-Control', 'public, max-age=3600, must-revalidate');
+    asked.header("ETag", served.tag);
+    asked.header("Cache-Control", "public, max-age=3600, must-revalidate");
 
-    if (asked.req.header('If-None-Match') === served.tag) {
+    if (asked.req.header("If-None-Match") === served.tag) {
       return asked.body(null, 304);
     }
 

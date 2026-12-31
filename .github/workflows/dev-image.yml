@@ -1,23 +1,16 @@
-name: 'Deploy: Dev image'
+name: "Deploy: Dev image"
 
 # Builds the images from main when somebody asks, from the Run workflow button on this workflow's
 # page or with `gh workflow run dev-image.yml`, so what has landed can be pulled and tried without
 # waiting for a release.
 #
 # A dev image is tagged for the release it is on the way to — `0.3.1-dev` — and moves with every
-# build until that release is cut, alongside `dev`, which always means the newest, and `sha-3a2e85d`,
-# which is that one commit. It is never `latest`: that tag belongs to a release and to nothing else,
-# so a server following it cannot be moved onto unreleased code by a build. The release itself is
-# built by release.yml, and an image somebody asked for by hand from a pull request by
-# nightly-image.yml.
-#
-# Unlike ci.yml this runs on its own. That workflow is held back because it costs real minutes; this
-# repository is public, so Actions minutes are free and an image that only exists when somebody
-# remembers to press a button is worse than one that is always current.
+# build until that release is cut, alongside `dev`, which always means the newest build, and
+# `sha-3a2e85d`, which is that one commit. Between builds `dev` stays where it is, so it can be behind
+# main. It is never `latest`: that tag belongs to a release and to nothing else, so a server
+# following it cannot be moved onto unreleased code by a build. The release itself is built by
+# release.yml, and an image somebody asked for by hand from a pull request by nightly-image.yml.
 
-# Skipped for a push that changes only what the image does not contain: the documentation and landing
-# sites, notes, and the workflows that belong to other pipelines. Anything else, this file included,
-# builds.
 on:
   workflow_dispatch:
 
@@ -27,7 +20,7 @@ concurrency:
 
 jobs:
   version:
-    name: 'Release: Work out the next version'
+    name: "Release: Work out the next version"
     if: github.repository == 'ValenceOSS/Valence' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/next-version.yml
     permissions:
@@ -35,7 +28,7 @@ jobs:
       pull-requests: read
 
   image:
-    name: 'Build: Image (${{ matrix.image.name }})'
+    name: "Build: Image (${{ matrix.image.name }})"
     if: github.repository == 'ValenceOSS/Valence' && github.ref == 'refs/heads/main'
     needs: version
     # Two images from one repository: Valence itself, and the optional requests service beside it.
@@ -71,6 +64,6 @@ jobs:
         type=raw,value=dev
         type=sha,format=short
       # The commit goes into the version the server reports, so a bug filed against a dev image names
-      # a build that can be found rather than the same `1.0.0-dev` every push produces.
+      # a build that can be found rather than the same `1.0.0-dev` every build shares.
       version: ${{ needs.version.outputs.next }}-dev
       commit-in-version: true

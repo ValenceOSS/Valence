@@ -1,6 +1,5 @@
-import type { ScanResult } from '@ValenceContracts/schemas/Library';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import type { ScanResult } from "@ValenceContracts/schemas/Library";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says what a scan changed in the few words a table cell has room for. "Scanned an hour ago" and
@@ -21,19 +20,19 @@ const describeScanResult = (result: ScanResult): string => {
     missing === 0 &&
     returned === 0
   ) {
-    return say('client.admin.describeScanResult.nothingChanged');
+    return t("client.admin.describeScanResult.nothingChanged");
   }
 
   const counts = [
-    ...(added === 0 ? [] : [sayCount('server.jobs.phase.arrived', added)]),
-    ...(updated === 0 ? [] : [sayCount('client.admin.describeScanResult.changed', updated)]),
-    ...(removed === 0 ? [] : [sayCount('common.count.removed', removed)]),
-    ...(missing === 0 ? [] : [sayCount('common.count.missingFiles', missing)]),
-    ...(returned === 0 ? [] : [sayCount('common.count.returnedFiles', returned)]),
-    ...(failed === 0 ? [] : [sayCount('common.count.unreadable', failed)]),
+    ...(added === 0 ? [] : [t("server.jobs.phase.arrived", { count: added })]),
+    ...(updated === 0 ? [] : [t("client.admin.describeScanResult.changed", { count: updated })]),
+    ...(removed === 0 ? [] : [t("common.count.removed", { count: removed })]),
+    ...(missing === 0 ? [] : [t("common.count.missingFiles", { count: missing })]),
+    ...(returned === 0 ? [] : [t("common.count.returnedFiles", { count: returned })]),
+    ...(failed === 0 ? [] : [t("common.count.unreadable", { count: failed })]),
   ];
 
-  return counts.join(' ');
+  return counts.join(" ");
 };
 
 export { describeScanResult };

@@ -1,4 +1,4 @@
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, eq, inArray } from "drizzle-orm";
 import {
   book,
   bookChapter,
@@ -9,22 +9,23 @@ import {
   musicTrack,
   musicTrackArtist,
   series,
-} from '#dialect/Schema';
-import { upsert } from '@ValenceDatabase/upsert';
-import { localIdOf } from './localIdOf';
-import { linkedAddressOf } from './linkedAddressOf';
-import { localRowsOf } from './localRowsOf';
-import { setEverythingFrom } from './setEverythingFrom';
-import { foldCopiesHere } from './foldCopiesHere';
-import { fingerprintOf } from '@ValenceServer/linking/fingerprintOf';
-import { linkedPictureKey } from '@ValenceServer/linking/linkedPictureKey';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { SharedLibrary } from '@ValenceContracts/schemas/LinkSharing';
-import type { LinkService } from '@ValenceServer/linking/LinkService';
-import type { LinkStore } from '@ValenceServer/linking/LinkStore';
-import type { PeerAnswer, PeerClient } from '@ValenceServer/linking/createPeerClient';
-import type { CataloguePage } from './CataloguePageSchema';
-import type { ServerPictures } from '@ValenceServer/linking/createServerPictures';
+} from "#dialect/Schema";
+import { upsert } from "@ValenceDatabase/upsert";
+import { localIdOf } from "./localIdOf";
+import { keepKidsFromLibrary } from "@ValenceServer/profiles/limits/keepKidsFromLibrary";
+import { linkedAddressOf } from "./linkedAddressOf";
+import { localRowsOf } from "./localRowsOf";
+import { setEverythingFrom } from "./setEverythingFrom";
+import { foldCopiesHere } from "./foldCopiesHere";
+import { fingerprintOf } from "@ValenceServer/linking/fingerprintOf";
+import { linkedPictureKey } from "@ValenceServer/linking/linkedPictureKey";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { SharedLibrary } from "@ValenceContracts/schemas/LinkSharing";
+import type { LinkService } from "@ValenceServer/linking/LinkService";
+import type { LinkStore } from "@ValenceServer/linking/LinkStore";
+import type { PeerAnswer, PeerClient } from "@ValenceServer/linking/createPeerClient";
+import type { CataloguePage } from "./CataloguePageSchema";
+import type { ServerPictures } from "@ValenceServer/linking/createServerPictures";
 
 type PageRows = ReturnType<typeof localRowsOf>;
 
@@ -105,7 +106,10 @@ const createCatalogueSync = ({
 
   const keepLibrary = async (serverId: string, shared: SharedLibrary) => {
     const id = localIdOf(serverId, shared.id);
-    const [kept] = await db.select({ id: library.id }).from(library).where(eq(library.id, id));
+    const [kept] = await db
+      .select({ id: library.id, kind: library.kind })
+      .from(library)
+      .where(eq(library.id, id));
 
     if (kept === undefined) {
       await db.insert(library).values({
@@ -123,6 +127,10 @@ const createCatalogueSync = ({
         .where(eq(library.id, id));
     }
 
+    if (kept?.kind !== shared.kind) {
+      await keepKidsFromLibrary(db, id);
+    }
+
     return id;
   };
 
@@ -131,7 +139,7 @@ const createCatalogueSync = ({
       await upsert(db, series, {
         values: rows.series,
         target: series.id,
-        set: setEverythingFrom(series, ['id']),
+        set: setEverythingFrom(series, ["id"]),
         sameRowOn: [[series.libraryId, series.key]],
       });
     }
@@ -140,7 +148,7 @@ const createCatalogueSync = ({
       await upsert(db, musicArtist, {
         values: rows.artists,
         target: musicArtist.id,
-        set: setEverythingFrom(musicArtist, ['id']),
+        set: setEverythingFrom(musicArtist, ["id"]),
         sameRowOn: [[musicArtist.libraryId, musicArtist.nameKey]],
       });
     }
@@ -149,7 +157,7 @@ const createCatalogueSync = ({
       await upsert(db, musicAlbum, {
         values: rows.albums,
         target: musicAlbum.id,
-        set: setEverythingFrom(musicAlbum, ['id']),
+        set: setEverythingFrom(musicAlbum, ["id"]),
         sameRowOn: [[musicAlbum.libraryId, musicAlbum.artistId, musicAlbum.titleKey]],
       });
     }
@@ -180,7 +188,7 @@ const createCatalogueSync = ({
         await upsert(db, mediaItem, {
           values: batch,
           target: mediaItem.id,
-          set: setEverythingFrom(mediaItem, ['id', 'addedAt']),
+          set: setEverythingFrom(mediaItem, ["id", "addedAt"]),
           sameRowOn: [[mediaItem.libraryId, mediaItem.path]],
         });
       }
@@ -190,7 +198,7 @@ const createCatalogueSync = ({
       await upsert(db, musicTrack, {
         values: tracks,
         target: musicTrack.mediaItemId,
-        set: setEverythingFrom(musicTrack, ['mediaItemId']),
+        set: setEverythingFrom(musicTrack, ["mediaItemId"]),
       });
       await db.delete(musicTrackArtist).where(
         inArray(
@@ -208,7 +216,7 @@ const createCatalogueSync = ({
       await upsert(db, book, {
         values: rows.books,
         target: book.id,
-        set: setEverythingFrom(book, ['id', 'addedAt']),
+        set: setEverythingFrom(book, ["id", "addedAt"]),
         sameRowOn: [[book.libraryId, book.path]],
       });
     }
@@ -217,7 +225,7 @@ const createCatalogueSync = ({
       await upsert(db, bookChapter, {
         values: rows.chapters,
         target: bookChapter.id,
-        set: setEverythingFrom(bookChapter, ['id', 'addedAt']),
+        set: setEverythingFrom(bookChapter, ["id", "addedAt"]),
         sameRowOn: [[bookChapter.bookId, bookChapter.path]],
       });
     }
@@ -252,19 +260,19 @@ const createCatalogueSync = ({
   const syncServer = async (serverId: string): Promise<SyncOutcome | null> => {
     const server = await links.readServer(serverId);
 
-    if (server?.state !== 'linked') {
+    if (server?.state !== "linked") {
       return null;
     }
 
     const asked = await linking.signFor(serverId, undefined, {
-      method: 'GET',
-      route: '/libraries',
+      method: "GET",
+      route: "/libraries",
     });
     const listed = asked === null ? null : await peers.libraries(asked.address, asked.token);
 
-    reachable.set(serverId, listed?.kind === 'answered');
+    reachable.set(serverId, listed?.kind === "answered");
 
-    if (listed?.kind !== 'answered') {
+    if (listed?.kind !== "answered") {
       warn(`linking: ${server.name} could not be reached to read what it shares`);
 
       return null;
@@ -314,7 +322,7 @@ const createCatalogueSync = ({
 
       for (let page = 0; page < MOST_PAGES; page += 1) {
         const signed = await linking.signFor(serverId, undefined, {
-          method: 'GET',
+          method: "GET",
           route: `/catalogue/${shared.id}`,
         });
         const read: PeerAnswer<CataloguePage> | null =
@@ -322,7 +330,7 @@ const createCatalogueSync = ({
             ? null
             : await peers.catalogue(signed.address, signed.token, shared.id, after);
 
-        if (read?.kind !== 'answered') {
+        if (read?.kind !== "answered") {
           warn(`linking: a page of ${shared.name} on ${server.name} could not be read`);
 
           break;
@@ -400,7 +408,7 @@ const createCatalogueSync = ({
       const outcomes: SyncOutcome[] = [];
 
       for (const server of await links.listServers()) {
-        const outcome = server.state === 'linked' ? await syncServer(server.id) : null;
+        const outcome = server.state === "linked" ? await syncServer(server.id) : null;
 
         if (outcome !== null) {
           outcomes.push(outcome);

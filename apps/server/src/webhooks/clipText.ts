@@ -1,4 +1,4 @@
-const ELLIPSIS = '…';
+const ELLIPSIS = "…";
 
 /**
  * Cuts text to the most a receiver will accept, marking that it was cut — receivers such as Discord
@@ -15,7 +15,7 @@ const clipText = (text: string, limit: number): string => {
   }
 
   if (limit < ELLIPSIS.length) {
-    return '';
+    return "";
   }
 
   const end = limit - ELLIPSIS.length;

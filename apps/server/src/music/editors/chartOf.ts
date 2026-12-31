@@ -1,20 +1,20 @@
 const CHART = /^Top (\d+): (.+)$/u;
 
-const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 const CALLED = new Map<string, string>([
-  ['usa', 'US'],
-  ['us', 'US'],
-  ['uk', 'GB'],
-  ['uae', 'AE'],
-  ['southkorea', 'KR'],
-  ['russia', 'RU'],
-  ['vietnam', 'VN'],
-  ['turkey', 'TR'],
-  ['türkiye', 'TR'],
-  ['czechrepublic', 'CZ'],
-  ['hongkong', 'HK'],
-  ['taiwan', 'TW'],
+  ["usa", "US"],
+  ["us", "US"],
+  ["uk", "GB"],
+  ["uae", "AE"],
+  ["southkorea", "KR"],
+  ["russia", "RU"],
+  ["vietnam", "VN"],
+  ["turkey", "TR"],
+  ["türkiye", "TR"],
+  ["czechrepublic", "CZ"],
+  ["hongkong", "HK"],
+  ["taiwan", "TW"],
 ]);
 
 type Chart = {
@@ -33,9 +33,9 @@ type Chart = {
  */
 const keyOf = (name: string): string =>
   name
-    .toLocaleLowerCase('en')
-    .replaceAll('&', 'and')
-    .replace(/[^\p{L}]/gu, '');
+    .toLocaleLowerCase("en")
+    .replaceAll("&", "and")
+    .replace(/[^\p{L}]/gu, "");
 
 /**
  * Every country's two-letter code under the English name it goes by, as names are matched.
@@ -43,7 +43,7 @@ const keyOf = (name: string): string =>
  * @returns The codes by name.
  */
 const countriesByName = (): Map<string, string> => {
-  const names = new Intl.DisplayNames(['en'], { type: 'region' });
+  const names = new Intl.DisplayNames(["en"], { type: "region" });
   const found = new Map<string, string>();
 
   for (const first of LETTERS) {
@@ -75,7 +75,7 @@ const chartOf = (title: string): Chart | null => {
   const size = found?.[1];
   const place = found?.[2]?.trim();
 
-  if (size === undefined || place === undefined || place === '') {
+  if (size === undefined || place === undefined || place === "") {
     return null;
   }
 
@@ -83,7 +83,7 @@ const chartOf = (title: string): Chart | null => {
 
   const key = keyOf(place);
 
-  if (key === 'global') {
+  if (key === "global") {
     return { size: Number(size), place, country: null, isCity: false };
   }
 

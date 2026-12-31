@@ -8,11 +8,11 @@ const EARLIEST = Date.UTC(1971, 0, 1);
  * @returns The date, or null where there is none.
  */
 const dateOf = (value: string | number | null | undefined): Date | null => {
-  if (value === null || value === undefined || value === '') {
+  if (value === null || value === undefined || value === "") {
     return null;
   }
 
-  const date = typeof value === 'number' ? new Date(value * 1000) : new Date(value);
+  const date = typeof value === "number" ? new Date(value * 1000) : new Date(value);
 
   return Number.isNaN(date.getTime()) || date.getTime() < EARLIEST ? null : date;
 };

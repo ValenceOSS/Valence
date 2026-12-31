@@ -1,7 +1,7 @@
-import { AuthorAbout } from './components/AuthorAbout/AuthorAbout';
-import { CatalogueBookRow } from './components/CatalogueBookRow/CatalogueBookRow';
-import type { BookAboutSectionsProps } from './BookAboutSections.types';
-import { say } from '@ValenceI18n/say';
+import { AuthorAbout } from "./components/AuthorAbout/AuthorAbout";
+import { CatalogueBookRow } from "./components/CatalogueBookRow/CatalogueBookRow";
+import type { BookAboutSectionsProps } from "./BookAboutSections.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What is known of a book beyond its own description, in a dialog about it: who wrote it, their
@@ -18,30 +18,30 @@ const BookAboutSections = ({ known, author, onOpenBook, onAsk }: BookAboutSectio
     {known.author === null ? null : <AuthorAbout author={known.author} />}
 
     <CatalogueBookRow
-      heading={say('screens.bookDialog.moreByName', { name: known.author?.name ?? author ?? '' })}
+      heading={t("screens.bookDialog.moreByName", { name: known.author?.name ?? author ?? "" })}
       titles={known.byAuthor}
       onOpenBook={onOpenBook}
       {...(onAsk === undefined ? {} : { onAsk })}
     />
 
     <CatalogueBookRow
-      heading={say('screens.bookDialog.booksLikeThis')}
+      heading={t("screens.bookDialog.booksLikeThis")}
       titles={known.alike}
       isByOthers
       onOpenBook={onOpenBook}
       {...(onAsk === undefined ? {} : { onAsk })}
     />
 
-    <p className="text-xs text-text-muted">
-      {known.source === 'audible'
-        ? say('screens.bookDialog.fromAudible')
-        : known.source === 'hardcover'
-          ? say('screens.bookDialog.fromHardcover')
-          : say('screens.bookDialog.fromOpenLibrary')}
+    <p className="text-xs text-muted">
+      {known.source === "audible"
+        ? t("screens.bookDialog.fromAudible")
+        : known.source === "hardcover"
+          ? t("screens.bookDialog.fromHardcover")
+          : t("screens.bookDialog.fromOpenLibrary")}
     </p>
   </>
 );
 
-BookAboutSections.displayName = 'BookAboutSections';
+BookAboutSections.displayName = "BookAboutSections";
 
 export { BookAboutSections };

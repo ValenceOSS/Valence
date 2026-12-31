@@ -1,48 +1,48 @@
-import { Icon } from '@ValenceUI/Icon';
-import { User as UserIcon } from '@keyline-icons/react';
-import { useEffect, useState } from 'react';
-import { ReadMore } from '@ValenceUI/ReadMore';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { Rail } from '@ValenceUI/Rail';
-import { RevealItem } from '@ValenceUI/RevealItem';
-import { Link } from '@ValenceUI/Link';
-import { StepTrail } from '@ValenceUI/StepTrail';
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { hasAnythingToShow } from '@ValenceContracts/schemas/Person';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { PersonPortraits } from './components/PersonPortraits/PersonPortraits';
-import { SeasonMate } from '@ValenceScreens/components/SeasonMate/SeasonMate';
-import { askingOf } from '@ValenceScreens/requests/askingOf';
-import { useHeldBadges } from '@ValenceScreens/library/useHeldBadges';
-import { describeCatalogueCard } from '@ValenceScreens/components/AskableDialog/describeCatalogueCard';
-import type { CatalogueTitle, PersonCredit } from '@ValenceContracts/schemas/CatalogueTitle';
-import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
-import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
-import { DialogSections } from '@ValenceScreens/components/DialogSections/DialogSections';
-import { TintedGround } from '@ValenceScreens/components/TintedGround/TintedGround';
-import { ArtworkCloseButton } from '@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton';
-import { useArtworkTint } from '@ValenceScreens/library/useArtworkTint';
-import { ArtworkBackButton } from '@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton';
-import { DialogHeadline } from '@ValenceScreens/components/DialogHeadline/DialogHeadline';
-import { DialogHeadlinePart } from '@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart';
-import type { PersonCredits } from '@ValenceContracts/schemas/Person';
-import type { PersonDialogProps } from './PersonDialog.types';
-import { say } from '@ValenceI18n/say';
-import { describeCredit } from '@ValenceClient/people/describeCredit';
-import { opensFromTheTimeline } from '@ValenceClient/people/opensFromTheTimeline';
-import { describePersonFacts } from '@ValenceClient/people/describePersonFacts';
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { ChevronDown as ChevronDownIcon, User as UserIcon } from "@keyline-icons/react";
+import { useEffect, useState } from "react";
+import { ReadMore } from "@ValenceLabs/core/components/ReadMore/ReadMore";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { hasAnythingToShow } from "@ValenceContracts/schemas/Person";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
+import { CatalogueTile } from "@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile";
+import { PersonPortraits } from "./components/PersonPortraits/PersonPortraits";
+import { SeasonMate } from "@ValenceScreens/components/SeasonMate/SeasonMate";
+import { askingOf } from "@ValenceScreens/requests/askingOf";
+import { useHeldBadges } from "@ValenceScreens/library/useHeldBadges";
+import type { CatalogueTitle, PersonCredit } from "@ValenceContracts/schemas/CatalogueTitle";
+import { RailCard } from "@ValenceScreens/components/RailCard/RailCard";
+import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
+import { DialogSections } from "@ValenceScreens/components/DialogSections/DialogSections";
+import { TintedGround } from "@ValenceScreens/components/TintedGround/TintedGround";
+import { ArtworkCloseButton } from "@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton";
+import { useArtworkTint } from "@ValenceScreens/library/useArtworkTint";
+import { ArtworkBackButton } from "@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton";
+import { DialogHeadline } from "@ValenceScreens/components/DialogHeadline/DialogHeadline";
+import { DialogHeadlinePart } from "@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart";
+import type { PersonCredits } from "@ValenceContracts/schemas/Person";
+import type { PersonDialogProps } from "./PersonDialog.types";
+import { t } from "@ValenceI18n/t";
+import { CreditRow } from "./components/CreditRow/CreditRow";
+import { SlidingList } from "@ValenceScreens/components/SlidingList/SlidingList";
+import { opensFromTheTimeline } from "@ValenceClient/people/opensFromTheTimeline";
+import { describePersonFacts } from "@ValenceClient/people/describePersonFacts";
 
 const NOTHING: PersonCredits = { films: [], shows: [], episodes: [] };
 
 const NO_WORK: readonly CatalogueTitle[] = [];
 
 const NO_CREDITS: readonly PersonCredit[] = [];
+const TIMELINE_AT_FIRST = 6;
 
 /**
  * Everything Valence knows about somebody in its cast, and everything of theirs this server can play.
@@ -79,6 +79,7 @@ const PersonDialog = ({
   const heldBadgesOf = useHeldBadges();
   const kinds = useRequestableKinds();
   const [lastOpened, setLastOpened] = useState<number | null>(null);
+  const [isTimelineWhole, setIsTimelineWhole] = useState(false);
 
   const asked = useQuery(libraryQueries.person(personId));
   const theirs = useQuery(libraryQueries.credits(personId));
@@ -100,6 +101,7 @@ const PersonDialog = ({
   useEffect(() => {
     if (personId !== null) {
       setLastOpened(personId);
+      setIsTimelineWhole(false);
     }
   }, [personId]);
 
@@ -114,34 +116,37 @@ const PersonDialog = ({
   const timeline = personId === null ? NO_CREDITS : (catalogued.data?.timeline ?? NO_CREDITS);
   const facts = describePersonFacts(person, timeline.length);
   const notHeld = work.filter(
-    (title) => title.standing.status !== 'library' && title.standing.status !== 'linked',
+    (title) => title.standing.status !== "library" && title.standing.status !== "linked",
   );
   const moreRows = [
     {
-      kind: 'film' as const,
-      heading:
-        credits.films.length === 0 ? say('common.films') : say('screens.personDialog.moreFilms'),
+      kind: "film" as const,
+      heading: credits.films.length === 0 ? t("common.films") : t("screens.personDialog.moreFilms"),
     },
     {
-      kind: 'series' as const,
+      kind: "series" as const,
       heading:
-        credits.shows.length === 0
-          ? say('common.programmes')
-          : say('screens.personDialog.moreShows'),
+        credits.shows.length === 0 ? t("common.programmes") : t("screens.personDialog.moreShows"),
     },
   ].filter((row) => kinds.has(row.kind));
+  const timelineShown = isTimelineWhole ? timeline : timeline.slice(0, TIMELINE_AT_FIRST);
   const isEmpty =
     !isLoading && !couldNotRead && !hasAnythingToShow(person, credits) && notHeld.length === 0;
 
   return (
     <Dialog
-      label={person?.name ?? say('screens.personDialog.somebodyInTheCast')}
-      isOpen={personId !== null}
-      onClose={onClose}
+      label={person?.name ?? t("screens.personDialog.somebodyInTheCast")}
+      open={personId !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
       size="stage"
-      edge={tint}
+      className="[&_.v-dialog-scroll]:p-3 sm:[&_.v-dialog-scroll]:p-4"
+      edge={tint ?? undefined}
     >
-      <DialogContent className="p-3 sm:p-4">
+      <DialogContent>
         <TintedGround tint={tint}>
           {onBack === undefined ? (
             <div className="absolute end-4 top-4 z-10 sm:end-6 sm:top-6">
@@ -152,8 +157,8 @@ const PersonDialog = ({
               <ArtworkBackButton
                 label={
                   backLabel === undefined
-                    ? say('common.back')
-                    : say('common.backToName', { name: backLabel })
+                    ? t("common.back")
+                    : t("common.backToName", { name: backLabel })
                 }
                 onBack={onBack}
               />
@@ -161,13 +166,13 @@ const PersonDialog = ({
           )}
 
           <div
-            key={personId ?? 'nobody'}
+            key={personId ?? "nobody"}
             className="grid gap-8 px-1 pb-8 pt-1 sm:px-2 sm:pt-2 md:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] md:gap-12"
           >
             <DialogHeadline className="flex flex-col gap-4 md:sticky md:top-0 md:self-start">
               <DialogHeadlinePart
                 as="span"
-                className="mx-auto flex aspect-[3/4] w-full max-w-64 items-center justify-center overflow-hidden rounded-2xl bg-surface-raised shadow-[var(--shadow-lifted)] ring-1 ring-line md:max-w-none"
+                className="mx-auto flex aspect-[3/4] w-full max-w-64 items-center justify-center overflow-hidden rounded-[calc(28px*var(--round))] bg-wash ring-1 ring-border md:max-w-none"
               >
                 {person?.portraitUrl === null || person?.portraitUrl === undefined ? (
                   <Icon of={UserIcon} size={64} tone="muted" />
@@ -190,12 +195,12 @@ const PersonDialog = ({
                   isTitle
                   className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1] tracking-[-0.03em] text-text"
                 >
-                  {person?.name ?? say('screens.personDialog.somebodyInTheCast')}
+                  {person?.name ?? t("screens.personDialog.somebodyInTheCast")}
                 </DialogHeadlinePart>
 
-                {role === null || role === undefined || role === '' ? null : (
-                  <DialogHeadlinePart as="span" className="text-base text-text-muted">
-                    {say('screens.personDialog.asRole', { role })}
+                {role === null || role === undefined || role === "" ? null : (
+                  <DialogHeadlinePart as="span" className="text-base text-muted">
+                    {t("screens.personDialog.asRole", { role })}
                   </DialogHeadlinePart>
                 )}
               </span>
@@ -204,7 +209,7 @@ const PersonDialog = ({
               (person?.instagram === null || person?.instagram === undefined) ? null : (
                 <DialogHeadlinePart className="flex flex-col gap-4">
                   <h3 className="text-base font-semibold text-text">
-                    {say('screens.personDialog.personalInfo')}
+                    {t("screens.personDialog.personalInfo")}
                   </h3>
 
                   {person?.instagram === null || person?.instagram === undefined ? null : (
@@ -212,14 +217,14 @@ const PersonDialog = ({
                       href={`https://www.instagram.com/${person.instagram}`}
                       className="text-sm"
                     >
-                      {say('screens.personDialog.instagram')}
+                      {t("screens.personDialog.instagram")}
                     </Link>
                   )}
 
                   <dl className="flex flex-col gap-3">
                     {facts.map((fact) => (
                       <div key={fact.label} className="flex flex-col gap-0.5">
-                        <dt className="text-xs text-text-muted">{fact.label}</dt>
+                        <dt className="text-xs text-muted">{fact.label}</dt>
                         <dd className="text-sm text-text">{fact.value}</dd>
                       </div>
                     ))}
@@ -230,31 +235,36 @@ const PersonDialog = ({
 
             <DialogSections isOpen className="flex min-w-0 flex-col gap-10">
               {isLoading ? (
-                <div aria-hidden className="flex flex-col gap-2">
-                  <Skeleton className="h-4 w-full" />
-                  <Skeleton className="h-4 w-[92%]" />
-                  <Skeleton className="h-4 w-[70%]" />
+                <div aria-hidden>
+                  <Skeleton shape="text" lines={3} />
                 </div>
               ) : null}
 
               {isLoading || couldNotRead ? null : (
                 <div className="md:pe-14">
-                  <DialogSection heading={say('screens.personDialog.biography')}>
+                  <DialogSection heading={t("screens.personDialog.biography")}>
                     {person?.biography === null || person?.biography === undefined ? (
-                      <p className="text-sm text-text-muted">
-                        {say('screens.personDialog.noBiographyProvided')}
+                      <p className="text-sm text-muted">
+                        {t("screens.personDialog.noBiographyProvided")}
                       </p>
                     ) : (
-                      <ReadMore lines={6}>{person.biography}</ReadMore>
+                      <ReadMore
+                        lines={6}
+                        moreLabel={t("common.readMore")}
+                        lessLabel={t("common.readLess")}
+                      >
+                        {person.biography}
+                      </ReadMore>
                     )}
                   </DialogSection>
                 </div>
               )}
 
               {couldNotRead ? (
-                <CouldNotRead
-                  said={say('common.anythingAboutThemCouldNotBeRead')}
-                  isTryingAgain={asked.isFetching || theirs.isFetching}
+                <ErrorState
+                  title={t("common.anythingAboutThemCouldNotBeRead")}
+                  size="compact"
+                  tryingAgain={asked.isFetching || theirs.isFetching}
                   onTryAgain={() => {
                     void asked.refetch();
                     void theirs.refetch();
@@ -263,34 +273,24 @@ const PersonDialog = ({
               ) : null}
 
               {isEmpty ? (
-                <p className="font-body text-sm text-text-muted">
-                  {say('screens.personDialog.nothingIsKnownAboutThemAnd')}
+                <p className="text-sm text-muted">
+                  {t("screens.personDialog.nothingIsKnownAboutThemAnd")}
                 </p>
               ) : null}
 
               {credits.films.length === 0 ? null : (
                 <DialogSection>
-                  <Rail
-                    title={say('common.films')}
-                    sizesCards
-                    cards="portrait"
-                    hasArrows={false}
-                    look="title"
-                    className="px-0"
-                  >
-                    {credits.films.map((media, at) => (
-                      <RevealItem key={media.id} index={at} className="shrink-0 snap-start">
-                        <RailCard
-                          {...(onAsk === undefined
-                            ? {}
-                            : { badges: heldBadgesOf(media.libraryId) })}
-                          growsOnHover={false}
-                          shape="poster"
-                          media={media}
-                          onPlay={onPlay}
-                          onInspect={onInspect}
-                        />
-                      </RevealItem>
+                  <Rail title={t("common.films")} cards="poster" look="title">
+                    {credits.films.map((media) => (
+                      <RailCard
+                        key={media.id}
+                        {...(onAsk === undefined ? {} : { badges: heldBadgesOf(media.libraryId) })}
+                        growsOnHover={false}
+                        shape="poster"
+                        media={media}
+                        onPlay={onPlay}
+                        onInspect={onInspect}
+                      />
                     ))}
                   </Rail>
                 </DialogSection>
@@ -298,29 +298,19 @@ const PersonDialog = ({
 
               {credits.shows.length === 0 ? null : (
                 <DialogSection>
-                  <Rail
-                    title={say('common.programmes')}
-                    sizesCards
-                    cards="portrait"
-                    hasArrows={false}
-                    look="title"
-                    className="px-0"
-                  >
-                    {credits.shows.map((media, at) => (
-                      <RevealItem key={media.id} index={at} className="shrink-0 snap-start">
-                        <RailCard
-                          {...(onAsk === undefined
-                            ? {}
-                            : { badges: heldBadgesOf(media.libraryId) })}
-                          growsOnHover={false}
-                          isSeries
-                          shape="poster"
-                          media={media}
-                          onPlay={onPlay}
-                          onInspect={onInspect}
-                          {...(onOpenShow === undefined ? {} : { onOpenShow })}
-                        />
-                      </RevealItem>
+                  <Rail title={t("common.programmes")} cards="poster" look="title">
+                    {credits.shows.map((media) => (
+                      <RailCard
+                        key={media.id}
+                        {...(onAsk === undefined ? {} : { badges: heldBadgesOf(media.libraryId) })}
+                        growsOnHover={false}
+                        isSeries
+                        shape="poster"
+                        media={media}
+                        onPlay={onPlay}
+                        onInspect={onInspect}
+                        {...(onOpenShow === undefined ? {} : { onOpenShow })}
+                      />
                     ))}
                   </Rail>
                 </DialogSection>
@@ -328,22 +318,16 @@ const PersonDialog = ({
 
               {credits.episodes.length === 0 ? null : (
                 <DialogSection>
-                  <Rail
-                    title={say('common.episodes')}
-                    hasArrows={false}
-                    look="title"
-                    className="-mx-1 px-0"
-                  >
+                  <Rail title={t("common.episodes")} cards="wide" look="title">
                     {credits.episodes.map((episode) => (
-                      <li key={episode.id} className="flex">
-                        <SeasonMate
-                          episode={episode}
-                          namesItsShow
-                          onSelect={() => {
-                            onInspect(episode);
-                          }}
-                        />
-                      </li>
+                      <SeasonMate
+                        key={episode.id}
+                        episode={episode}
+                        namesItsShow
+                        onSelect={() => {
+                          onInspect(episode);
+                        }}
+                      />
                     ))}
                   </Rail>
                 </DialogSection>
@@ -352,28 +336,16 @@ const PersonDialog = ({
               {moreRows.map(({ kind, heading }) => {
                 const titles = notHeld.filter((title) => title.kind === kind);
 
-                return titles.length === 0 ? null : (
+                return titles.length === 0 || onAsk === undefined ? null : (
                   <DialogSection key={kind}>
-                    <Rail
-                      title={heading}
-                      sizesCards
-                      cards="portrait"
-                      hasArrows={false}
-                      look="title"
-                      className="px-0"
-                    >
-                      {titles.map((title, at) => (
-                        <RevealItem key={title.id} index={at} className="shrink-0 snap-start">
-                          <MediaCard
-                            title={title.title}
-                            subtitle={title.year?.toString() ?? ''}
-                            badges={describeCatalogueCard(title).badges}
-                            {...(title.posterUrl === null ? {} : { imageUrl: title.posterUrl })}
-                            onSelect={() => {
-                              onAsk?.(askingOf(title));
-                            }}
-                          />
-                        </RevealItem>
+                    <Rail title={heading} cards="poster" look="title">
+                      {titles.map((title) => (
+                        <CatalogueTile
+                          key={`${title.kind}:${title.id}`}
+                          title={title}
+                          subtitle={title.year?.toString() ?? ""}
+                          onAsk={onAsk}
+                        />
                       ))}
                     </Rail>
                   </DialogSection>
@@ -381,27 +353,38 @@ const PersonDialog = ({
               })}
 
               {timeline.length === 0 ? null : (
-                <DialogSection heading={say('common.timeline')}>
-                  <StepTrail
-                    label={say('common.timeline')}
-                    isNewestFirst
-                    steps={timeline.map((credit) => ({
-                      id: `${credit.kind}:${credit.id}`,
-                      label: credit.title,
-                      detail: describeCredit(credit),
-                      mark: credit.standing.status === 'library' ? 'done' : 'waiting',
-                      ...(credit.year === null
-                        ? {}
-                        : { aside: { kind: 'note', text: credit.year.toString() } as const }),
-                      ...(onAsk === undefined || !opensFromTheTimeline(credit, kinds)
-                        ? {}
-                        : {
-                            onSelect: () => {
-                              onAsk(askingOf(credit));
-                            },
-                          }),
-                    }))}
+                <DialogSection heading={t("common.timeline")}>
+                  <SlidingList
+                    label={t("common.timeline")}
+                    items={timelineShown}
+                    keyOf={(credit) => `${credit.kind}:${credit.id}`}
+                    renderItem={(credit) => (
+                      <CreditRow
+                        credit={credit}
+                        {...(onAsk === undefined || !opensFromTheTimeline(credit, kinds)
+                          ? {}
+                          : {
+                              onSelect: () => {
+                                onAsk(askingOf(credit));
+                              },
+                            })}
+                      />
+                    )}
                   />
+
+                  {isTimelineWhole || timeline.length <= TIMELINE_AT_FIRST ? null : (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      icon={ChevronDownIcon}
+                      onClick={() => {
+                        setIsTimelineWhole(true);
+                      }}
+                      className="self-start"
+                    >
+                      {t("common.showMore")}
+                    </Button>
+                  )}
                 </DialogSection>
               )}
             </DialogSections>
@@ -412,6 +395,6 @@ const PersonDialog = ({
   );
 };
 
-PersonDialog.displayName = 'PersonDialog';
+PersonDialog.displayName = "PersonDialog";
 
 export { PersonDialog };

@@ -1,6 +1,6 @@
-import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
-import type { BadgeTone } from '@ValenceUI/Badge.types';
-import { say } from '@ValenceI18n/say';
+import { STATUS_LOOK } from "@ValenceClient/status/STATUS_LOOK";
+import type { StatusTone } from "@ValenceClient/status/StatusTone";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says how a piece of background work stands, in the words and colour every other status uses. The
@@ -11,21 +11,21 @@ import { say } from '@ValenceI18n/say';
  * @returns The words and the tone to paint them in.
  */
 const describeJobStatus = (
-  status: 'queued' | 'running' | 'stopping' | 'stopped' | 'finished' | 'completed' | 'failed',
-): { label: string; tone: BadgeTone } => {
+  status: "queued" | "running" | "stopping" | "stopped" | "finished" | "completed" | "failed",
+): { label: string; tone: StatusTone } => {
   switch (status) {
-    case 'queued':
+    case "queued":
       return STATUS_LOOK.queued;
-    case 'running':
-      return { ...STATUS_LOOK.working, label: say('common.running') };
-    case 'stopping':
-      return { ...STATUS_LOOK.attention, label: say('common.stopping2') };
-    case 'stopped':
+    case "running":
+      return { ...STATUS_LOOK.working, label: t("common.running") };
+    case "stopping":
+      return { ...STATUS_LOOK.attention, label: t("common.stopping2") };
+    case "stopped":
       return STATUS_LOOK.stopped;
-    case 'finished':
-    case 'completed':
+    case "finished":
+    case "completed":
       return STATUS_LOOK.done;
-    case 'failed':
+    case "failed":
       return STATUS_LOOK.failed;
   }
 };

@@ -1,5 +1,5 @@
-import { parseSeriesPath } from './parseSeriesPath';
-import { spaceOutName } from './spaceOutName';
+import { parseSeriesPath } from "./parseSeriesPath";
+import { spaceOutName } from "./spaceOutName";
 
 const TITLE_WITH_YEAR = /(?<title>.+?)\s*\((?<year>[0-9]{4})\)/u;
 
@@ -12,7 +12,7 @@ const TITLE_WITH_YEAR = /(?<title>.+?)\s*\((?<year>[0-9]{4})\)/u;
  * @returns The programme's name, and its year where the folder gave one.
  */
 const resolveSeriesName = (path: string): { name: string; year: number | null } => {
-  const folderName = path.slice(path.lastIndexOf('/') + 1);
+  const folderName = path.slice(path.lastIndexOf("/") + 1);
   const titled = TITLE_WITH_YEAR.exec(folderName)?.groups;
 
   if (titled?.title !== undefined && titled.year !== undefined) {

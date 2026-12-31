@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { lightsOfPixels, READ_AT, ZONES } from './lightsOfPixels';
+import { describe, expect, it } from "vitest";
+import { lightsOfPixels, READ_AT, ZONES } from "./lightsOfPixels";
 
 const QUARTERS = {
   topLeft: [220, 30, 30],
@@ -61,8 +61,8 @@ const plain = (colour: readonly [number, number, number]): Uint8ClampedArray => 
 const channelsOf = (color: string | undefined): number[] =>
   (color?.match(/\d+/g) ?? []).map(Number);
 
-describe('lightsOfPixels', () => {
-  it('reads a picture as a grid six across and four down, each light where its cell is', () => {
+describe("lightsOfPixels", () => {
+  it("reads a picture as a grid six across and four down, each light where its cell is", () => {
     const lights = lightsOfPixels(quartered(READ_AT), READ_AT);
 
     expect(lights).toHaveLength(24);
@@ -71,7 +71,7 @@ describe('lightsOfPixels', () => {
     expect(new Set(lights.map((light) => light.at)).size).toBe(24);
   });
 
-  it('reads every corner of the picture in its own colour', () => {
+  it("reads every corner of the picture in its own colour", () => {
     const lights = lightsOfPixels(quartered(READ_AT), READ_AT);
     const [red = 0, green = 0, blue = 0] = channelsOf(lights[0]?.color);
     const [, topRightGreen = 0, topRightBlue = 0] = channelsOf(lights[5]?.color);
@@ -83,27 +83,27 @@ describe('lightsOfPixels', () => {
     expect(bottomLeftBlue).toBeGreaterThan(200);
   });
 
-  it('lets a vivid colour shine and keeps white from lighting the page', () => {
+  it("lets a vivid colour shine and keeps white from lighting the page", () => {
     const lights = lightsOfPixels(quartered(READ_AT), READ_AT);
 
     expect(lights[0]?.weight).toBe(1);
     expect(lights[23]?.weight).toBe(0);
   });
 
-  it('never lets a blue light the page', () => {
+  it("never lets a blue light the page", () => {
     const lights = lightsOfPixels(quartered(READ_AT), READ_AT);
 
     expect(lights[18]?.weight).toBe(0);
     expect(lights[5]?.weight).toBeGreaterThan(0);
   });
 
-  it('pushes a muted colour further from grey than it was', () => {
+  it("pushes a muted colour further from grey than it was", () => {
     const [light] = lightsOfPixels(plain([150, 110, 100]), READ_AT);
 
     expect(channelsOf(light?.color)).toEqual([177, 101, 82]);
   });
 
-  it('brings a dark but coloured picture up to a colour worth lighting a page with', () => {
+  it("brings a dark but coloured picture up to a colour worth lighting a page with", () => {
     const [light] = lightsOfPixels(plain([60, 10, 10]), READ_AT);
     const [red = 0, green = 0] = channelsOf(light?.color);
 
@@ -112,21 +112,21 @@ describe('lightsOfPixels', () => {
     expect(light?.weight).toBe(1);
   });
 
-  it('leaves a black picture dark and unlit', () => {
+  it("leaves a black picture dark and unlit", () => {
     const [light] = lightsOfPixels(plain([0, 0, 0]), READ_AT);
 
-    expect(light).toEqual({ at: ZONES[0]?.at, color: 'rgb(0 0 0)', weight: 0 });
+    expect(light).toEqual({ at: ZONES[0]?.at, color: "rgb(0 0 0)", weight: 0 });
   });
 
-  it('reads a picture of another size', () => {
+  it("reads a picture of another size", () => {
     const lights = lightsOfPixels(quartered(5), 5);
 
     expect(lights).toHaveLength(24);
     expect(channelsOf(lights[0]?.color)[0]).toBeGreaterThan(channelsOf(lights[0]?.color)[1] ?? 0);
   });
 
-  it('reads missing pixels as dark rather than failing', () => {
+  it("reads missing pixels as dark rather than failing", () => {
     expect(lightsOfPixels([], READ_AT).every((light) => light.weight === 0)).toBe(true);
-    expect(lightsOfPixels([], 0).every((light) => light.color === 'rgb(0 0 0)')).toBe(true);
+    expect(lightsOfPixels([], 0).every((light) => light.color === "rgb(0 0 0)")).toBe(true);
   });
 });

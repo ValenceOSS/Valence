@@ -1,5 +1,5 @@
-import type { StreamStatsInput } from '@ValenceClient/playback/describeStreamStats';
-import { say } from '@ValenceI18n/say';
+import type { StreamStatsInput } from "@ValenceClient/playback/describeStreamStats";
+import { t } from "@ValenceI18n/t";
 
 type StreamSummaryItem = {
   label: string;
@@ -22,39 +22,39 @@ const summariseStream = ({ detail, session, reading }: StreamStatsInput): Stream
     null;
 
   return [
-    { label: say('common.mode'), value: session?.mode ?? null },
+    { label: t("common.mode"), value: session?.mode ?? null },
     {
-      label: say('common.picture'),
+      label: t("common.picture"),
       value:
         reading.width === null || reading.height === null || reading.width === 0
           ? null
           : `${reading.width.toString()}x${reading.height.toString()}`,
     },
     {
-      label: say('common.video'),
-      value: plan?.video.kind === 'transcode' ? plan.video.codec : (detail?.videoCodec ?? null),
+      label: t("common.video"),
+      value: plan?.video.kind === "transcode" ? plan.video.codec : (detail?.videoCodec ?? null),
     },
     {
-      label: say('common.audio'),
+      label: t("common.audio"),
       value:
-        plan?.audio.kind === 'transcode'
+        plan?.audio.kind === "transcode"
           ? `${plan.audio.codec} ${plan.audio.channels.toString()}ch`
           : sound === null
             ? null
             : `${sound.codec} ${sound.channels.toString()}ch`,
     },
     {
-      label: say('common.bitrate'),
+      label: t("common.bitrate"),
       value:
         reading.bitrate === null
           ? null
-          : say('client.playback.describeRungCost.valueMbps', {
+          : t("client.playback.describeRungCost.valueMbps", {
               value: (reading.bitrate / 1_000_000).toFixed(1),
             }),
     },
     {
-      label: say('tv.player.streamStats.bufferedAhead'),
-      value: say('screens.videoPlayer.streamStats.valueSeconds', {
+      label: t("tv.player.streamStats.bufferedAhead"),
+      value: t("screens.videoPlayer.streamStats.valueSeconds", {
         value: Math.max(0, reading.bufferedSeconds - reading.positionSeconds).toFixed(1),
       }),
     },

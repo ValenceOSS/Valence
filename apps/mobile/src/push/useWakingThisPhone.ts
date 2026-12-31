@@ -1,15 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AppState, Linking } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { notificationQueries } from '@ValenceClient/query/notificationQueries';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { registerThisPhone } from '@ValenceClient/notifications/registerThisPhone';
-import { askToNotifyThisPhone } from './askToNotifyThisPhone';
-import { makeTheNotificationChannel } from './makeTheNotificationChannel';
-import { shareTheSignIn } from './shareTheSignIn';
-import { stopWakingThisPhone } from './stopWakingThisPhone';
-import { thisPhonesPushAddress } from './thisPhonesPushAddress';
-import { WAKES_THIS_PHONE } from './WAKES_THIS_PHONE';
+import { useCallback, useEffect, useState } from "react";
+import { AppState, Linking } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { notificationQueries } from "@ValenceClient/query/notificationQueries";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { registerThisPhone } from "@ValenceClient/notifications/registerThisPhone";
+import { askToNotifyThisPhone } from "./askToNotifyThisPhone";
+import { makeTheNotificationChannel } from "./makeTheNotificationChannel";
+import { shareTheSignIn } from "./shareTheSignIn";
+import { stopWakingThisPhone } from "./stopWakingThisPhone";
+import { thisPhonesPushAddress } from "./thisPhonesPushAddress";
+import { WAKES_THIS_PHONE } from "./WAKES_THIS_PHONE";
 
 /**
  * Registers this phone to be woken for notifications, where the server offers it and notifications
@@ -61,19 +61,19 @@ const useWakingThisPhone = ({
     }
 
     void thisPhonesPushAddress().then((address) => {
-      setIsOn(address !== null && store.read(WAKES_THIS_PHONE) !== 'no');
+      setIsOn(address !== null && store.read(WAKES_THIS_PHONE) !== "no");
     });
   }, [isOffered, store]);
 
   useEffect(() => {
-    if (!keepsUp || !isOffered || store.read(WAKES_THIS_PHONE) === 'no') {
+    if (!keepsUp || !isOffered || store.read(WAKES_THIS_PHONE) === "no") {
       return undefined;
     }
 
     void wakeThisPhone();
 
-    const coming = AppState.addEventListener('change', (state) => {
-      if (state === 'active') {
+    const coming = AppState.addEventListener("change", (state) => {
+      if (state === "active") {
         void shareTheSignIn();
       }
     });
@@ -95,7 +95,7 @@ const useWakingThisPhone = ({
   }, [store]);
 
   const turnOff = useCallback(async () => {
-    store.write(WAKES_THIS_PHONE, 'no');
+    store.write(WAKES_THIS_PHONE, "no");
     setIsOn(false);
     await stopWakingThisPhone();
   }, [store]);

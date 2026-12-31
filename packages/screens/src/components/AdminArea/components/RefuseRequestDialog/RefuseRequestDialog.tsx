@@ -1,17 +1,19 @@
-import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
-import { notify } from '@ValenceUI/notify';
-import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { Form } from '@ValenceUI/Form';
-import { RefuseFormSchema } from './RefuseFormSchema';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { TextField } from '@ValenceUI/TextField';
-import { refuseMediaRequest } from '@ValenceClient/requests/fetchMediaRequests';
-import type { RefuseRequestDialogProps } from './RefuseRequestDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { nameOfAskerFor } from "@ValenceClient/requests/nameOfAskerFor";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useZodForm } from "@ValenceClient/forms/useZodForm";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { RefuseFormSchema } from "./RefuseFormSchema";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { refuseMediaRequest } from "@ValenceClient/requests/fetchMediaRequests";
+import type { RefuseRequestDialogProps } from "./RefuseRequestDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Refuses a request, with a reason for whoever asked where there is one worth giving. Several
@@ -33,18 +35,18 @@ const RefuseRequestDialog = ({
 }: RefuseRequestDialogProps) => {
   const isMany = howMany > 1 && onRefuseMany !== undefined;
   const title = isMany
-    ? sayCount('screens.adminArea.refuseRequestDialog.refuseCountRequests', howMany)
+    ? t("screens.adminArea.refuseRequestDialog.refuseCountRequests", { count: howMany })
     : request === null
-      ? say('screens.adminArea.refuseRequestDialog.refuseThisRequest')
-      : say('screens.adminArea.refuseRequestDialog.refuseTitle', { title: request.title });
+      ? t("screens.adminArea.refuseRequestDialog.refuseThisRequest")
+      : t("screens.adminArea.refuseRequestDialog.refuseTitle", { title: request.title });
 
-  const form = useZodForm(RefuseFormSchema, { reason: '' }, async (answers, { reset }) => {
+  const form = useZodForm(RefuseFormSchema, { reason: "" }, async (answers, { reset }) => {
     if (request === null) {
       return null;
     }
 
     if (isMany) {
-      reset({ reason: '' });
+      reset({ reason: "" });
       onRefuseMany(answers.reason);
 
       return null;
@@ -53,13 +55,11 @@ const RefuseRequestDialog = ({
     const { value, refusal } = await refuseMediaRequest(request.id, answers.reason);
 
     if (value === null) {
-      return refusal?.message ?? say('screens.adminArea.refuseRequestDialog.itCouldNotBeRefused');
+      return refusal?.message ?? t("screens.adminArea.refuseRequestDialog.itCouldNotBeRefused");
     }
 
-    notify.worked(
-      say('screens.adminArea.refuseRequestDialog.refusedTitle', { title: request.title }),
-    );
-    reset({ reason: '' });
+    worked(t("screens.adminArea.refuseRequestDialog.refusedTitle", { title: request.title }));
+    reset({ reason: "" });
     onRefused(value);
     onClose();
 
@@ -67,46 +67,64 @@ const RefuseRequestDialog = ({
   });
 
   return (
-    <DialogCompanion label={title} isOpen={request !== null} onClose={onClose}>
-      <DialogTitle
-        size="compact"
-        title={title}
-        detail={say('screens.adminArea.refuseRequestDialog.nothingIsFetchedForItIt')}
-      />
+    <Dialog
+      label={title}
+      open={request !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
+      <DialogHeader compact close closeLabel={t("common.close")}>
+        <DialogTitle>{title}</DialogTitle>
+        <DialogSubtitle>
+          {t("screens.adminArea.refuseRequestDialog.nothingIsFetchedForItIt")}
+        </DialogSubtitle>
+      </DialogHeader>
 
-      <Form label={title} onSubmit={form.submit} isDialog>
+      <Form
+        aria-label={title}
+        onSubmit={form.submit}
+        noValidate
+        className="flex min-h-0 max-w-none flex-1 flex-col"
+      >
         <DialogContent>
-          <TextField
-            label={say('common.why')}
-            {...form.text('reason')}
-            placeholder={say('screens.adminArea.refuseRequestDialog.optional')}
+          <Field
+            label={t("common.why")}
             description={
               isMany
-                ? say('screens.adminArea.refuseRequestDialog.shownToEverybodyWhoRequestedOne')
+                ? t("screens.adminArea.refuseRequestDialog.shownToEverybodyWhoRequestedOne")
                 : request === null
-                  ? say('screens.adminArea.refuseRequestDialog.shownToWhoeverAsked')
-                  : say('screens.adminArea.refuseRequestDialog.shownToName', {
+                  ? t("screens.adminArea.refuseRequestDialog.shownToWhoeverAsked")
+                  : t("screens.adminArea.refuseRequestDialog.shownToName", {
                       name: nameOfAskerFor(request.requestedBy, null),
                     })
             }
-          />
+            error={form.text("reason").error}
+          >
+            <Input
+              {...form.text("reason")}
+              placeholder={t("screens.adminArea.refuseRequestDialog.optional")}
+            />
+          </Field>
         </DialogContent>
 
         <DialogFooter
-          note={form.problem}
-          dismiss={{ onChoose: onClose }}
+          note={form.problem ?? undefined}
+          dismiss={{ label: t("common.cancel"), onChoose: onClose }}
           confirm={{
-            label: say('common.refuse'),
-            isSubmit: true,
-            isLoading: form.isSubmitting,
-            isDestructive: true,
+            label: t("common.refuse"),
+            submit: true,
+            loading: form.isSubmitting,
+            destructive: true,
           }}
         />
       </Form>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 
-RefuseRequestDialog.displayName = 'RefuseRequestDialog';
+RefuseRequestDialog.displayName = "RefuseRequestDialog";
 
 export { RefuseRequestDialog };

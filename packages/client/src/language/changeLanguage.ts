@@ -1,12 +1,12 @@
-import { isLanguage } from '@ValenceI18n/isLanguage';
-import type { Language } from '@ValenceI18n/LANGUAGES';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
-import { chooseLanguageHere } from './chooseLanguageHere';
-import { fetchTheWords } from './fetchTheWords';
-import { languageToSpeak } from './languageToSpeak';
-import { readKeptWords } from './readKeptWords';
-import { tellOfNewWords } from './tellOfNewWords';
-import { thisDevicesLanguages } from './thisDevicesLanguages';
+import { isLanguage } from "@ValenceI18n/isLanguage";
+import type { Language } from "@ValenceI18n/LANGUAGES";
+import { switchLanguage } from "@ValenceI18n/switchLanguage";
+import { chooseLanguageHere } from "./chooseLanguageHere";
+import { fetchTheWords } from "./fetchTheWords";
+import { languageToSpeak } from "./languageToSpeak";
+import { readKeptWords } from "./readKeptWords";
+import { tellOfNewWords } from "./tellOfNewWords";
+import { thisDevicesLanguages } from "./thisDevicesLanguages";
 
 /**
  * Changes the language an app that fetches its words from its server speaks, at once: keeps the
@@ -22,15 +22,15 @@ const changeLanguage = async (chosen: string): Promise<Language> => {
   const language = languageToSpeak(thisDevicesLanguages());
   const kept = readKeptWords();
 
-  if (language === 'en' || kept?.language === language) {
-    speakLanguage(language, kept?.language === language ? kept.words : {});
+  if (language === "en" || kept?.language === language) {
+    switchLanguage(language, kept?.language === language ? kept.words : {});
     tellOfNewWords();
 
     return language;
   }
 
   if (!(await fetchTheWords(language))) {
-    speakLanguage('en');
+    switchLanguage("en");
     tellOfNewWords();
   }
 

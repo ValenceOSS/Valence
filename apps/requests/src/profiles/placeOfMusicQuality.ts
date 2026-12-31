@@ -1,5 +1,5 @@
-import type { MusicQuality } from '@ValenceContracts/schemas/ParsedRelease';
-import { LOSSLESS_QUALITIES } from '@ValenceRequests/profiles/LOSSLESS_QUALITIES';
+import type { MusicQuality } from "@ValenceContracts/schemas/ParsedRelease";
+import { LOSSLESS_QUALITIES } from "@ValenceRequests/profiles/LOSSLESS_QUALITIES";
 
 /**
  * Where a music quality stands among those a profile takes, counting every lossless one at the

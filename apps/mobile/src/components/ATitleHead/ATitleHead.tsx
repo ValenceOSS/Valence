@@ -1,16 +1,17 @@
-import { useContext, useState } from 'react';
-import { Animated, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { StatusBar } from 'expo-status-bar';
-import { APreview } from '@ValenceMobile/components/APreview/APreview';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { ASoundSwitch } from '@ValenceMobile/components/ASoundSwitch/ASoundSwitch';
-import { ATitleLogo } from '@ValenceMobile/components/ATitleLogo/ATitleLogo';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { SCROLLED_BY } from '@ValenceMobile/components/Screen/SCROLLED_BY';
-import { useSoundPreference } from '@ValenceMobile/hooks/useSoundPreference';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ATitleHeadProps } from './ATitleHead.types';
+import { useContext, useState } from "react";
+import { Animated, StyleSheet, useWindowDimensions, View } from "react-native";
+import { StatusBar } from "expo-status-bar";
+import { APreview } from "@ValenceMobile/components/APreview/APreview";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { ASoundSwitch } from "@ValenceMobile/components/ASoundSwitch/ASoundSwitch";
+import { ATitleLogo } from "@ValenceMobile/components/ATitleLogo/ATitleLogo";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { SCROLLED_BY } from "@ValenceMobile/components/Screen/SCROLLED_BY";
+import { useSoundPreference } from "@ValenceMobile/hooks/useSoundPreference";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { useLogoGrows } from "@ValenceMobile/components/ATitleLogo/useLogoGrows";
+import type { ATitleHeadProps } from "./ATitleHead.types";
 
 const TALL = 1.05;
 
@@ -30,18 +31,18 @@ const SOFTENED_FULLY_AT = 80;
 
 const SOFTENED_OVER = 160;
 
-const UNDER_THE_CLOCK = 'linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%)';
+const UNDER_THE_CLOCK = "linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%)";
 
 const BEHIND_THE_LETTERING =
-  'linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0.6) 92%)';
+  "linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0.6) 92%)";
 
 const styles = StyleSheet.create({
-  clock: { height: 120, left: 0, position: 'absolute', right: 0, top: 0 },
-  softened: { height: SOFTENED_OVER, left: 0, position: 'absolute', right: 0, top: 0 },
-  fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
-  logo: { alignItems: 'center', left: SCREEN_EDGE, position: 'absolute', right: SCREEN_EDGE },
-  sound: { position: 'absolute', right: 6 },
-  whole: { marginBottom: 8, overflow: 'hidden' },
+  clock: { height: 120, left: 0, position: "absolute", right: 0, top: 0 },
+  softened: { height: SOFTENED_OVER, left: 0, position: "absolute", right: 0, top: 0 },
+  fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
+  logo: { alignItems: "center", left: SCREEN_EDGE, position: "absolute", right: SCREEN_EDGE },
+  sound: { position: "absolute", right: 6 },
+  whole: { marginBottom: 8, overflow: "hidden" },
 });
 
 /**
@@ -73,6 +74,7 @@ const styles = StyleSheet.create({
 const ATitleHead = (props: ATitleHeadProps) => {
   const { title, ground } = props;
   const colours = useTheColours();
+  const logoGrows = useLogoGrows();
   const into = ground ?? colours.surface;
   const { width, height } = useWindowDimensions();
   const { isMuted, toggle } = useSoundPreference();
@@ -85,13 +87,13 @@ const ATitleHead = (props: ATitleHeadProps) => {
     .map(
       (alpha, at) => `${withAlpha(into, alpha)} ${(fadeStart + (fadeSpan * at) / 5).toFixed(1)}%`,
     )
-    .join(', ')})`;
+    .join(", ")})`;
 
   return (
     <View style={[styles.whole, { height: high }]}>
       <StatusBar style="light" />
 
-      {'mediaId' in props ? (
+      {"mediaId" in props ? (
         <APreview
           mediaId={props.mediaId}
           hasBackdrop={props.hasBackdrop}
@@ -144,7 +146,7 @@ const ATitleHead = (props: ATitleHeadProps) => {
               opacity: scrolled.interpolate({
                 inputRange: [-SOFTENED_FULLY_AT, 0],
                 outputRange: [1, 0],
-                extrapolate: 'clamp',
+                extrapolate: "clamp",
               }),
             },
           ]}
@@ -160,15 +162,15 @@ const ATitleHead = (props: ATitleHeadProps) => {
       <View
         style={[
           styles.logo,
-          { bottom: Math.max(high * (1 - INTO_THE_PAGE_FROM) - LOGO_HIGH / 2, 0) },
+          { bottom: Math.max(high * (1 - INTO_THE_PAGE_FROM) - (LOGO_HIGH * logoGrows) / 2, 0) },
         ]}
       >
         <ATitleLogo
-          {...('mediaId' in props
+          {...("mediaId" in props
             ? { mediaId: props.letteredBy }
             : { mediaId: null, uri: props.lettering })}
           title={title}
-          high={LOGO_HIGH}
+          high={LOGO_HIGH * logoGrows}
           widest={width * LOGO_AT_MOST}
           isOnArtwork
         />
@@ -177,6 +179,6 @@ const ATitleHead = (props: ATitleHeadProps) => {
   );
 };
 
-ATitleHead.displayName = 'ATitleHead';
+ATitleHead.displayName = "ATitleHead";
 
 export { ATitleHead };

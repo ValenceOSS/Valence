@@ -13,12 +13,12 @@ type PathSegment = {
  */
 const pathSegments = (path: string): PathSegment[] => {
   const drive = /^([A-Za-z]:)[\\/]?/.exec(path);
-  const separator = drive === null ? '/' : '\\';
-  const root = drive === null ? '/' : `${drive[1] ?? ''}\\`;
+  const separator = drive === null ? "/" : "\\";
+  const root = drive === null ? "/" : `${drive[1] ?? ""}\\`;
   const rest = path
     .slice(drive === null ? 0 : drive[0].length)
     .split(/[\\/]/)
-    .filter((part) => part !== '');
+    .filter((part) => part !== "");
 
   const segments: PathSegment[] = [{ label: root, path: root }];
   let built = root;

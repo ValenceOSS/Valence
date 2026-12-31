@@ -1,0 +1,11 @@
+@property --share {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@keyframes v-preview-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}

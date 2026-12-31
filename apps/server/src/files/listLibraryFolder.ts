@@ -1,18 +1,18 @@
-import { readdir, stat } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
-import { diskRefusalOf } from '@ValenceServer/files/diskRefusalOf';
-import { libraryOf } from '@ValenceServer/files/libraryOf';
-import { staysInsideLibrary } from '@ValenceServer/files/staysInsideLibrary';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { LibraryEntry, LibraryFolder } from '@ValenceContracts/schemas/LibraryFiles';
-import type { DiskRefusal } from '@ValenceServer/files/diskRefusalOf';
-import type { EntryDescription, ListedEntry } from '@ValenceServer/files/describeLibraryEntries';
+import { readdir, stat } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import { diskRefusalOf } from "@ValenceServer/files/diskRefusalOf";
+import { libraryOf } from "@ValenceServer/files/libraryOf";
+import { staysInsideLibrary } from "@ValenceServer/files/staysInsideLibrary";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { LibraryEntry, LibraryFolder } from "@ValenceContracts/schemas/LibraryFiles";
+import type { DiskRefusal } from "@ValenceServer/files/diskRefusalOf";
+import type { EntryDescription, ListedEntry } from "@ValenceServer/files/describeLibraryEntries";
 
 const MOST_LISTED = 2000;
 
 type LibraryFolderAnswer =
-  | { kind: 'listed'; folder: LibraryFolder }
-  | { kind: 'outside' }
+  | { kind: "listed"; folder: LibraryFolder }
+  | { kind: "outside" }
   | DiskRefusal;
 
 /**
@@ -35,9 +35,9 @@ const listLibraryFolder = async (
   path: string | undefined,
   describe: (entries: readonly ListedEntry[]) => Promise<Record<string, EntryDescription>>,
 ): Promise<LibraryFolderAnswer> => {
-  if (path === undefined || path.trim() === '') {
+  if (path === undefined || path.trim() === "") {
     return {
-      kind: 'listed',
+      kind: "listed",
       folder: {
         path: null,
         parent: null,
@@ -60,13 +60,13 @@ const listLibraryFolder = async (
   const library = libraryOf(libraries, at);
 
   if (library === null || !(await staysInsideLibrary(library, at))) {
-    return { kind: 'outside' };
+    return { kind: "outside" };
   }
 
   try {
-    const names = (await readdir(at)).filter((name) => !name.startsWith('.'));
+    const names = (await readdir(at)).filter((name) => !name.startsWith("."));
     const read = await Promise.all(
-      names.map(async (name): Promise<Omit<LibraryEntry, 'mediaId'> | null> => {
+      names.map(async (name): Promise<Omit<LibraryEntry, "mediaId"> | null> => {
         const full = join(at, name);
         const found = await stat(full).catch(() => null);
 
@@ -85,7 +85,7 @@ const listLibraryFolder = async (
       .filter((entry) => entry !== null)
       .sort((left, right) =>
         left.isFolder === right.isFolder
-          ? left.name.localeCompare(right.name, undefined, { numeric: true, sensitivity: 'base' })
+          ? left.name.localeCompare(right.name, undefined, { numeric: true, sensitivity: "base" })
           : left.isFolder
             ? -1
             : 1,
@@ -94,7 +94,7 @@ const listLibraryFolder = async (
     const known = await describe(entries);
 
     return {
-      kind: 'listed',
+      kind: "listed",
       folder: {
         path: at,
         parent: at === resolve(library.path) ? null : dirname(at),

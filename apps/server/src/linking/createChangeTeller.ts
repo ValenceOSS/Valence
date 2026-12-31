@@ -1,7 +1,7 @@
-import type { LinkService } from './LinkService';
-import type { LinkSharingStore } from './LinkSharingStore';
-import type { LinkStore } from './LinkStore';
-import type { PeerClient } from './createPeerClient';
+import type { LinkService } from "./LinkService";
+import type { LinkSharingStore } from "./LinkSharingStore";
+import type { LinkStore } from "./LinkStore";
+import type { PeerClient } from "./createPeerClient";
 
 type LinkedChange = { libraryId?: string; serverId?: string };
 
@@ -27,15 +27,15 @@ const createChangeTeller =
   async ({ libraryId, serverId }: LinkedChange): Promise<void> => {
     for (const server of await links.listServers()) {
       const shared =
-        server.state === 'linked' && libraryId !== undefined
+        server.state === "linked" && libraryId !== undefined
           ? await sharing.readSharing(server.id)
           : null;
       const isTold =
-        server.state === 'linked' &&
+        server.state === "linked" &&
         (serverId === undefined || serverId === server.id) &&
         (libraryId === undefined || shared?.libraryIds.includes(libraryId) === true);
       const signed = isTold
-        ? await linking.signFor(server.id, undefined, { method: 'POST', route: '/changed' })
+        ? await linking.signFor(server.id, undefined, { method: "POST", route: "/changed" })
         : null;
 
       if (signed !== null) {

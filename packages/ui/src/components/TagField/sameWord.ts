@@ -8,7 +8,7 @@
 const sameWord = (word: string): string =>
   word
     .toLowerCase()
-    .replaceAll('&', 'and')
-    .replaceAll(/[^\p{L}\p{N}]/gu, '');
+    .replaceAll("&", "and")
+    .replaceAll(/[^\p{L}\p{N}]/gu, "");
 
 export { sameWord };

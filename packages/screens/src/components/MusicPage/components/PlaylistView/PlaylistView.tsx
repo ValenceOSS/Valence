@@ -1,35 +1,35 @@
-import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
-import { SpacedTime } from '@ValenceUI/SpacedTime';
-import { FramePictureDialog } from '@ValenceScreens/components/FramePictureDialog/FramePictureDialog';
-import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
-import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
-import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
-import { useState } from 'react';
-import { PluginPanels } from '@ValenceScreens/components/PluginPanels/PluginPanels';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { PICTURE_LIMITS } from "@ValenceContracts/constants/PICTURE_LIMITS";
+import { SpacedTime } from "@ValenceLabs/core/components/SpacedTime/SpacedTime";
+import { FramePictureDialog } from "@ValenceScreens/components/FramePictureDialog/FramePictureDialog";
+import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";
+import { PlayAndShuffle } from "@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle";
+import { useState } from "react";
+import { PluginPanels } from "@ValenceScreens/components/PluginPanels/PluginPanels";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Download as DownloadIcon,
   ImagePlus as ImagePlusIcon,
   ListMusic as ListMusicIcon,
   MoreHorizontal as MoreHorizontalIcon,
   Plus as PlusIcon,
-} from '@keyline-icons/react';
+} from "@keyline-icons/react";
 import {
   Bin as BinFilledIcon,
   Image as ImageFilledIcon,
   Share as ShareFilledIcon,
   SquarePen as SquarePenFilledIcon,
-} from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { FilePicker } from '@ValenceUI/FilePicker';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Icon } from '@ValenceUI/Icon';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { notify } from '@ValenceUI/notify';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { MEDIA_KIND_LABELS } from '@ValenceContracts/schemas/MediaKind';
+} from "@keyline-icons/react/fill";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { FileInput } from "@ValenceLabs/core/components/FileInput/FileInput";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { say as toast } from "@ValenceLabs/core/components/Toast/say";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { MEDIA_KIND_LABELS } from "@ValenceContracts/schemas/MediaKind";
 import {
   dropFromPlaylist,
   dropPlaylistArtwork,
@@ -40,40 +40,39 @@ import {
   savePlaylistArtwork,
   unlinkPlaylistEntry,
   updatePlaylist,
-} from '@ValenceClient/music/fetchPlaylists';
-import { FindInLibraryDialog } from './components/FindInLibraryDialog/FindInLibraryDialog';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { followPlaylist } from '@ValenceClient/music/followPlaylist';
-import { CoverWaiting } from '@ValenceScreens/components/CoverWaiting/CoverWaiting';
-import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader';
-import { PlaylistArt } from '@ValenceScreens/components/PlaylistArt/PlaylistArt';
-import { PlaylistDialog } from '@ValenceScreens/components/PlaylistDialog/PlaylistDialog';
-import { MissingSongDialog } from '@ValenceScreens/components/MissingSongDialog/MissingSongDialog';
-import { RequestMissingSongsDialog } from '@ValenceScreens/components/RequestMissingSongsDialog/RequestMissingSongsDialog';
-import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
-import { DownloadToListen } from '@ValenceScreens/components/DownloadToListen/DownloadToListen';
-import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
-import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
-import type { TrackListMissingSong } from '@ValenceScreens/components/TrackList/TrackList.types';
-import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { albumKeyOfMissingSong } from '@ValenceCore/functions/albumKeyOfMissingSong';
-import { editorsPictureUrl } from '@ValenceClient/music/editorsPictureUrl';
-import { useEditorsPlaylistOf } from '@ValenceScreens/music/useEditorsPlaylistOf';
-import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { nameOfOwner } from '@ValenceScreens/music/nameOfOwner';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { writeMusicView } from '@ValenceClient/music/musicView';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { whereAnEntryLands } from '@ValenceClient/music/whereAnEntryLands';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
-import type { PlaylistViewProps } from './PlaylistView.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+} from "@ValenceClient/music/fetchPlaylists";
+import { FindInLibraryDialog } from "./components/FindInLibraryDialog/FindInLibraryDialog";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { followPlaylist } from "@ValenceClient/music/followPlaylist";
+import { CoverWaiting } from "@ValenceScreens/components/CoverWaiting/CoverWaiting";
+import { MusicHeader } from "@ValenceScreens/components/MusicHeader/MusicHeader";
+import { PlaylistArt } from "@ValenceScreens/components/PlaylistArt/PlaylistArt";
+import { PlaylistDialog } from "@ValenceScreens/components/PlaylistDialog/PlaylistDialog";
+import { MissingSongDialog } from "@ValenceScreens/components/MissingSongDialog/MissingSongDialog";
+import { RequestMissingSongsDialog } from "@ValenceScreens/components/RequestMissingSongsDialog/RequestMissingSongsDialog";
+import { TrackList } from "@ValenceScreens/components/TrackList/TrackList";
+import { DownloadToListen } from "@ValenceScreens/components/DownloadToListen/DownloadToListen";
+import { useStopsPreviewsOnLeaving } from "@ValenceClient/music/useStopsPreviewsOnLeaving";
+import { useOpenByName } from "@ValenceScreens/music/useOpenByName";
+import type { TrackListMissingSong } from "@ValenceScreens/components/TrackList/TrackList.types";
+import { useMayRequestMusic } from "@ValenceClient/requests/useMayRequestMusic";
+import { albumKeyOfMissingSong } from "@ValenceCore/functions/albumKeyOfMissingSong";
+import { editorsPictureUrl } from "@ValenceClient/music/editorsPictureUrl";
+import { useEditorsPlaylistOf } from "@ValenceScreens/music/useEditorsPlaylistOf";
+import { useLightTheMusic } from "@ValenceScreens/music/useLightTheMusic";
+import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
+import { nameOfOwner } from "@ValenceScreens/music/nameOfOwner";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { writeMusicView } from "@ValenceClient/music/musicView";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { whereAnEntryLands } from "@ValenceClient/music/whereAnEntryLands";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
+import type { PlaylistViewProps } from "./PlaylistView.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A playlist's page: its cover made of what is in it, whose it is, and everything in it in order.
@@ -131,9 +130,9 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
 
   if (asked.isError) {
     return (
-      <CouldNotRead
-        said={say('screens.musicPage.playlistView.thisPlaylistCouldNotBeRead')}
-        isTryingAgain={asked.isFetching}
+      <ErrorState
+        title={t("screens.musicPage.playlistView.thisPlaylistCouldNotBeRead")}
+        tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
         }}
@@ -145,7 +144,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
     return (
       <CoverWaiting
         names={[`playlist:${playlistId}`]}
-        label={say('screens.musicPage.playlistView.readingThePlaylist')}
+        label={t("screens.musicPage.playlistView.readingThePlaylist")}
       />
     );
   }
@@ -177,13 +176,13 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
         seconds: song.seconds ?? null,
         isRequested: song.isRequested === true,
         onArtist: () => {
-          openByName({ kind: 'artist', artist: song.artist });
+          openByName({ kind: "artist", artist: song.artist });
         },
         ...(song.album === null
           ? {}
           : {
               onAlbum: () => {
-                openByName({ kind: 'album', album: song.album ?? '', artist: song.artist });
+                openByName({ kind: "album", album: song.album ?? "", artist: song.artist });
               },
             }),
         ...(mayRequestMusic
@@ -210,8 +209,8 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
       });
     }
   }
-  const mayClearAbandoned = playlist.owner === null && may('account.manage');
-  const source = { kind: 'playlist' as const, id: playlist.id, name: playlist.name };
+  const mayClearAbandoned = playlist.owner === null && may("account.manage");
+  const source = { kind: "playlist" as const, id: playlist.id, name: playlist.name };
   const isAllMissing = mayRequestMusic && tracks.length === 0 && missing.length > 0;
   const options = { source, isOrdered: playlist.isOrdered };
 
@@ -220,10 +219,10 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
       <MusicHeader
         eyebrow={
           playlist.isSmart
-            ? say('common.smartPlaylist')
+            ? t("common.smartPlaylist")
             : playlist.isShared
-              ? say('screens.musicPage.playlistView.sharedPlaylist')
-              : say('common.playlist')
+              ? t("screens.musicPage.playlistView.sharedPlaylist")
+              : t("common.playlist")
         }
         title={playlist.name}
         backdrop={heading}
@@ -234,31 +233,32 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
               <span className="w-full pb-1 text-text">{playlist.description}</span>
             )}
             <span className="font-semibold text-text">
-              {editors === null ? nameOfOwner(playlist.owner) : say('common.valence')}
+              {editors === null ? nameOfOwner(playlist.owner) : t("common.valence")}
             </span>
             <span>
-              ·{' '}
-              {sayCount(
-                others.length === 0 ? 'common.count.songs' : 'common.count.items',
-                entries.length - lost.length,
-              )}
+              ·{" "}
+              {t(others.length === 0 ? "common.count.songs" : "common.count.items", {
+                count: entries.length - lost.length,
+              })}
             </span>
             {playlist.durationSeconds === 0 ? null : (
               <span>
                 · <SpacedTime time={formatDuration(playlist.durationSeconds)} />
               </span>
             )}
-            {playlist.isSmart ? <span>· {say('common.fillsItselfFromItsRules')}</span> : null}
+            {playlist.isSmart ? <span>· {t("common.fillsItselfFromItsRules")}</span> : null}
             {playlist.isOrdered && !playlist.isSmart ? (
-              <span>{say('screens.musicPage.playlistView.inOrder')}</span>
+              <span>{t("screens.musicPage.playlistView.inOrder")}</span>
             ) : null}
             {missing.length === 0 ? null : (
-              <span>· {sayCount('common.count.songsNotInYourLibrary', missing.length)}</span>
+              <span>· {t("common.count.songsNotInYourLibrary", { count: missing.length })}</span>
             )}
             {lost.length === 0 ? null : (
               <span>
-                ·{' '}
-                {sayCount('screens.musicPage.playlistView.countNoLongerInTheLibrary', lost.length)}
+                ·{" "}
+                {t("screens.musicPage.playlistView.countNoLongerInTheLibrary", {
+                  count: lost.length,
+                })}
               </span>
             )}
           </>
@@ -267,46 +267,43 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
           <>
             {isAllMissing ? (
               <Button
-                variant="confirm"
-                size="none"
+                size="lg"
+                icon={DownloadIcon}
                 data-music-play
-                className={PLAY_ON_ARTWORK}
-                label={say('common.requestMissingSongs')}
-                hasTooltip={false}
+                className="w-full"
+                aria-label={t("common.requestMissingSongs")}
                 onClick={() => {
                   setIsAskingForMissing(true);
                 }}
               >
-                {say('common.request')}
-                <Icon of={DownloadIcon} size={20} />
+                {t("common.request")}
               </Button>
             ) : (
               <PlayAndShuffle
                 tracks={tracks}
                 source={source}
                 isOrdered={playlist.isOrdered}
-                playLabel={say('common.play')}
-                shuffleLabel={say('common.shuffle')}
+                playLabel={t("common.play")}
+                shuffleLabel={t("common.shuffle")}
               />
             )}
 
             {playlist.isPreview ? (
               <Button
                 variant="ghost"
-                size="none"
-                label={say('common.follow')}
+                size="lg"
+                icon={PlusIcon}
+                label={t("common.follow")}
                 onClick={() => {
                   void followPlaylist(playlist.id).then((isFollowed) => {
                     if (!isFollowed) {
-                      notify.say(say('error.music.noSuchPlaylist'));
+                      toast(t("error.music.noSuchPlaylist"));
                     }
 
                     void cache.invalidateQueries({ queryKey: musicQueries.playlistsKey });
                   });
                 }}
-              >
-                <Icon of={PlusIcon} size={20} />
-              </Button>
+              />
             ) : null}
 
             {tracks.length === 0 ? null : (
@@ -315,36 +312,36 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
                 id={playlist.id}
                 title={playlist.name}
                 tracks={tracks}
-                toKeep={(quality) => ({ kind: 'playlist', detail: { playlist, entries }, quality })}
+                toKeep={(quality) => ({ kind: "playlist", detail: { playlist, entries }, quality })}
               />
             )}
 
             {mayRequestMusic && missing.length > 0 && !isAllMissing ? (
               <Button
                 variant="ghost"
-                size="md"
-                isIconOnly
-                label={say('common.requestMissingSongs')}
+                size="lg"
+                label={t("common.requestMissingSongs")}
                 onClick={() => {
                   setIsAskingForMissing(true);
                 }}
-              >
-                <Icon of={DownloadIcon} size={22} />
-              </Button>
+                icon={DownloadIcon}
+              />
             ) : null}
 
             {playlist.isMine ? (
               <>
-                <FilePicker
-                  label={say('common.chooseACover')}
+                <FileInput
+                  aria-label={t("common.chooseACover")}
                   accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
                   variant="ghost"
-                  size="md"
-                  isLoading={isSendingCover}
-                  onPick={setFraming}
-                >
-                  <Icon of={ImagePlusIcon} size={22} />
-                </FilePicker>
+                  size="lg"
+                  icon={ImagePlusIcon}
+                  loading={isSendingCover}
+                  value={[]}
+                  onFilesChange={(files) => {
+                    setFraming(files[0] ?? null);
+                  }}
+                />
 
                 <FramePictureDialog
                   file={framing}
@@ -361,13 +358,13 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
                       refresh();
 
                       if (wrong === null) {
-                        notify.worked(
-                          say('screens.musicPage.playlistView.nameHasANewCover', {
+                        worked(
+                          t("screens.musicPage.playlistView.nameHasANewCover", {
                             name: playlist.name,
                           }),
                         );
                       } else {
-                        notify.failed(wrong);
+                        failed(wrong);
                       }
                     });
                   }}
@@ -376,20 +373,21 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
             ) : null}
 
             {playlist.isMine || mayClearAbandoned ? (
-              <ActionMenu
-                label={say('common.moreForName', { name: playlist.name })}
-                trigger={<Icon of={MoreHorizontalIcon} size={22} />}
+              <GroupedMenu
+                label={t("common.moreForName", { name: playlist.name })}
+                icon={MoreHorizontalIcon}
+                size="md"
                 groups={[
                   {
                     items: [
                       ...(playlist.isMine
                         ? [
                             {
-                              id: 'share',
+                              id: "share",
                               label: playlist.isShared
-                                ? say('common.stopSharing')
-                                : say('common.shareWithTheHousehold'),
-                              icon: <Icon of={ShareFilledIcon} size={16} />,
+                                ? t("common.stopSharing")
+                                : t("common.shareWithTheHousehold"),
+                              icon: ShareFilledIcon,
                               onChoose: () => {
                                 void updatePlaylist(playlist.id, {
                                   isShared: !playlist.isShared,
@@ -397,14 +395,14 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
                                   refresh();
 
                                   if (agreed) {
-                                    notify.worked(
+                                    worked(
                                       playlist.isShared
-                                        ? say(
-                                            'screens.musicPage.playlistView.nameIsYoursAloneAgain',
+                                        ? t(
+                                            "screens.musicPage.playlistView.nameIsYoursAloneAgain",
                                             { name: playlist.name },
                                           )
-                                        : say(
-                                            'screens.musicPage.playlistView.nameIsSharedWithTheHousehold',
+                                        : t(
+                                            "screens.musicPage.playlistView.nameIsSharedWithTheHousehold",
                                             { name: playlist.name },
                                           ),
                                     );
@@ -413,11 +411,11 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
                               },
                             },
                             {
-                              id: 'edit',
+                              id: "edit",
                               label: playlist.isSmart
-                                ? say('common.editSmartPlaylist')
-                                : say('common.editDetails'),
-                              icon: <Icon of={SquarePenFilledIcon} size={16} />,
+                                ? t("common.editSmartPlaylist")
+                                : t("common.editDetails"),
+                              icon: SquarePenFilledIcon,
                               onChoose: () => {
                                 setIsEditing(true);
                               },
@@ -425,9 +423,9 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
                             ...(playlist.hasOwnArtwork
                               ? [
                                   {
-                                    id: 'cover',
-                                    label: say('common.useTheSongsCovers'),
-                                    icon: <Icon of={ImageFilledIcon} size={16} />,
+                                    id: "cover",
+                                    label: t("common.useTheSongsCovers"),
+                                    icon: ImageFilledIcon,
                                     onChoose: () => {
                                       void dropPlaylistArtwork(playlist.id).then(refresh);
                                     },
@@ -437,9 +435,9 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
                           ]
                         : []),
                       {
-                        id: 'delete',
-                        label: say('common.deletePlaylist'),
-                        icon: <Icon of={BinFilledIcon} size={16} />,
+                        id: "delete",
+                        label: t("common.deletePlaylist"),
+                        icon: BinFilledIcon,
                         isDestructive: true,
                         onChoose: () => {
                           setIsRemoving(true);
@@ -456,13 +454,13 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
 
       <div className={`flex flex-col gap-8 pb-3 ${MUSIC_LANES.tracks}`}>
         {entries.length === 0 ? (
-          <NothingHere
-            of={ListMusicIcon}
-            title={say('common.nothingInThisPlaylistYet')}
+          <EmptyState
+            icon={ListMusicIcon}
+            title={t("common.nothingInThisPlaylistYet")}
             detail={
               playlist.isSmart
-                ? say('common.noSongKeepsItsRulesYet')
-                : say('common.addSongsToItFromThe')
+                ? t("common.noSongKeepsItsRulesYet")
+                : t("common.addSongsToItFromThe")
             }
           />
         ) : (
@@ -503,12 +501,12 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
                       void moveInPlaylist(playlist.id, entry.id, after).then(refresh);
                     }
                   },
-                  onMove: (index: number, direction: 'up' | 'down') => {
+                  onMove: (index: number, direction: "up" | "down") => {
                     const entry = songs[index]?.entry;
                     const after = whereAnEntryLands(
                       songs.map((song) => song.entry.id),
                       index,
-                      direction === 'up' ? index - 1 : index + 1,
+                      direction === "up" ? index - 1 : index + 1,
                     );
 
                     if (entry !== undefined) {
@@ -522,22 +520,22 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
 
         {others.length === 0 ? null : (
           <section
-            aria-label={say('screens.musicPage.playlistView.alsoInThisPlaylist')}
+            aria-label={t("screens.musicPage.playlistView.alsoInThisPlaylist")}
             className="flex flex-col gap-2"
           >
-            <h2 className="px-2 text-sm font-semibold text-text-muted">
-              {say('screens.musicPage.playlistView.alsoInThisPlaylist')}
+            <h2 className="px-2 text-sm font-semibold text-muted">
+              {t("screens.musicPage.playlistView.alsoInThisPlaylist")}
             </h2>
             <ul className="flex flex-col">
               {others.map((other) => (
                 <li
                   key={other.id}
-                  className="flex items-center justify-between gap-3 rounded-md px-3 py-2 text-sm"
+                  className="flex items-center justify-between gap-3 rounded-tile px-3 py-2 text-sm"
                 >
                   <span className="truncate text-text">{other.item.title}</span>
-                  <span className="shrink-0 text-text-muted">
+                  <span className="shrink-0 text-muted">
                     {MEDIA_KIND_LABELS[other.item.kind]}
-                    {other.item.subtitle === null ? '' : ` · ${other.item.subtitle}`}
+                    {other.item.subtitle === null ? "" : ` · ${other.item.subtitle}`}
                   </span>
                 </li>
               ))}
@@ -547,21 +545,19 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
 
         {lost.length === 0 ? null : (
           <section
-            aria-label={say('common.noLongerInTheLibrary')}
+            aria-label={t("common.noLongerInTheLibrary")}
             className="flex flex-col gap-2 px-2"
           >
-            <h2 className="text-sm font-semibold text-text-muted">
-              {say('common.noLongerInTheLibrary')}
-            </h2>
-            <p className="text-sm text-text-muted">
-              {sayCount('screens.musicPage.playlistView.countWentWithTheLibrary', lost.length)}
+            <h2 className="text-sm font-semibold text-muted">{t("common.noLongerInTheLibrary")}</h2>
+            <p className="text-sm text-muted">
+              {t("screens.musicPage.playlistView.countWentWithTheLibrary", { count: lost.length })}
             </p>
             {playlist.isMine ? (
               <Button
                 variant="secondary"
                 size="sm"
                 className="self-start"
-                label={say('screens.musicPage.playlistView.removeWhatIsGoneFromName', {
+                aria-label={t("screens.musicPage.playlistView.removeWhatIsGoneFromName", {
                   name: playlist.name,
                 })}
                 onClick={() => {
@@ -571,8 +567,8 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
                 }}
               >
                 {lost.length === 1
-                  ? say('common.removeIt')
-                  : say('screens.musicPage.playlistView.removeThem')}
+                  ? t("common.removeIt")
+                  : t("screens.musicPage.playlistView.removeThem")}
               </Button>
             ) : null}
           </section>
@@ -590,26 +586,24 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
       ) : null}
 
       {playlist.isMine || mayClearAbandoned ? (
-        <ConfirmDialog
-          isOpen={isRemoving}
-          title={say('common.deleteName', { name: playlist.name })}
+        <AlertDialog
+          open={isRemoving}
+          title={t("common.deleteName", { name: playlist.name })}
           detail={
             playlist.owner === null
-              ? say('screens.musicPage.playlistView.thisBelongedToAProfileThat')
-              : say('common.theSongsStayInTheLibrary')
+              ? t("screens.musicPage.playlistView.thisBelongedToAProfileThat")
+              : t("common.theSongsStayInTheLibrary")
           }
-          confirmLabel={say('common.delete')}
-          isDestructive
-          onClose={() => {
-            setIsRemoving(false);
-          }}
+          confirmLabel={t("common.delete")}
+          destructive
+          onOpenChange={setIsRemoving}
           onConfirm={() => {
             void removePlaylist(playlist.id).then((removed) => {
               setIsRemoving(false);
               refresh();
 
               if (removed) {
-                open({ kind: 'home' });
+                open({ kind: "home" });
               }
             });
           }}
@@ -648,8 +642,8 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
 
             if (isRequestingMissing) {
               replace({
-                section: 'music',
-                listen: writeMusicView({ kind: 'playlist', id: playlistId }),
+                section: "music",
+                listen: writeMusicView({ kind: "playlist", id: playlistId }),
               });
             }
           }}
@@ -676,7 +670,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
           if (entryId !== undefined) {
             void linkPlaylistEntry(playlistId, entryId, track.id).then((isLinked) => {
               if (!isLinked) {
-                notify.failed(say('screens.playlistView.thatSongCouldNotBeLinked'));
+                failed(t("screens.playlistView.thatSongCouldNotBeLinked"));
               }
 
               refresh();
@@ -688,6 +682,6 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
   );
 };
 
-PlaylistView.displayName = 'PlaylistView';
+PlaylistView.displayName = "PlaylistView";
 
 export { PlaylistView };

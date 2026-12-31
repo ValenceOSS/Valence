@@ -1,4 +1,4 @@
-import type { GuideRule } from '@ValenceTv/focus/GuideRule';
+import type { GuideRule } from "@ValenceTv/focus/GuideRule";
 
 const guideRules = new WeakMap<Element, GuideRule>();
 

@@ -1,4 +1,4 @@
-import type { InfoHeadingProps } from './InfoHeading.types';
+import type { InfoHeadingProps } from "./InfoHeading.types";
 
 /**
  * The line at the top of an information card, quiet and set off by a rule, saying what the card is
@@ -13,6 +13,6 @@ const InfoHeading = ({ children }: InfoHeadingProps) => (
   </span>
 );
 
-InfoHeading.displayName = 'InfoHeading';
+InfoHeading.displayName = "InfoHeading";
 
 export { InfoHeading };

@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { MediaSummarySchema } from './Library';
+import { z } from "zod";
+import { MediaSummarySchema } from "./Library";
 
 const CAST_SHOWN = 12;
 
@@ -15,7 +15,7 @@ const PersonSchema = z.object({
   bornIn: z.string().nullable(),
   diedOn: z.string().nullish(),
   knownFor: z.string().nullish(),
-  gender: z.enum(['female', 'male', 'nonBinary']).nullish(),
+  gender: z.enum(["female", "male", "nonBinary"]).nullish(),
   alsoKnownAs: z.array(z.string()).nullish(),
   instagram: z.string().nullish(),
 });
@@ -38,7 +38,7 @@ type PersonCredits = z.infer<typeof PersonCreditsSchema>;
  * @returns Whether they can be opened.
  */
 const canOpenPerson = (personId: number | null | undefined): personId is number =>
-  typeof personId === 'number' && personId > 0;
+  typeof personId === "number" && personId > 0;
 
 /**
  * Whether a person's page has anything on it. Somebody the catalogue knows nothing about beyond a

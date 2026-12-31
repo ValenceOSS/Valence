@@ -11,17 +11,17 @@ const NUMBERED = /^(.*?)[\s(（[【]*(?:第\s*)?(\d{1,3})\s*(?:巻|권|册|冊)?
  * @returns The series and the volume, or nothing.
  */
 const mangaVolumeOf = (title: string): { series: string; volume: number } | null => {
-  const plain = title.normalize('NFKC').trim();
+  const plain = title.normalize("NFKC").trim();
 
   if (!EAST_ASIAN.test(plain)) {
     return null;
   }
 
   const found = NUMBERED.exec(plain);
-  const series = found?.[1]?.trim() ?? '';
+  const series = found?.[1]?.trim() ?? "";
   const volume = Number(found?.[2]);
 
-  return found === null || series === '' || !Number.isInteger(volume) || volume < 1
+  return found === null || series === "" || !Number.isInteger(volume) || volume < 1
     ? null
     : { series, volume };
 };

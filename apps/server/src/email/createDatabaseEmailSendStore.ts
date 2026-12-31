@@ -1,12 +1,12 @@
-import { randomUUID } from 'node:crypto';
-import { desc, eq } from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
-import { emailSend } from '#dialect/Schema';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import { EmailKindSchema, EmailSendStateSchema } from '@ValenceContracts/schemas/EmailSend';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { EmailSend } from '@ValenceContracts/schemas/EmailSend';
-import type { EmailSendStore } from './EmailSendStore';
+import { randomUUID } from "node:crypto";
+import { desc, eq } from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
+import { emailSend } from "#dialect/Schema";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { EmailKindSchema, EmailSendStateSchema } from "@ValenceContracts/schemas/EmailSend";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { EmailSend } from "@ValenceContracts/schemas/EmailSend";
+import type { EmailSendStore } from "./EmailSendStore";
 
 /**
  * Every email Valence has tried to send, held in the database by its idempotency key, so a retried
@@ -19,7 +19,7 @@ const createDatabaseEmailSendStore = (db: AnyValenceDatabase): EmailSendStore =>
   const readRow = (row: typeof emailSend.$inferSelect): EmailSend[] => {
     const kind = EmailKindSchema.safeParse(row.kind);
     const state = EmailSendStateSchema.safeParse(row.state);
-    const failure = SaidSchema.nullable().safeParse(row.failure ?? null);
+    const failure = MessageSchema.nullable().safeParse(row.failure ?? null);
 
     if (!kind.success || !state.success) {
       return [];
@@ -45,11 +45,11 @@ const createDatabaseEmailSendStore = (db: AnyValenceDatabase): EmailSendStore =>
         .where(eq(emailSend.idempotencyKey, idempotencyKey))
         .limit(1);
 
-      return rows[0]?.state === 'sent';
+      return rows[0]?.state === "sent";
     },
 
     record: async ({ kind, recipient, idempotencyKey, failure }) => {
-      const state = failure === null ? 'sent' : 'failed';
+      const state = failure === null ? "sent" : "failed";
       const createdAt = new Date();
 
       await upsert(db, emailSend, {

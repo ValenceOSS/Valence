@@ -1,15 +1,15 @@
-import { z } from 'zod';
-import type { DevBuildCheck } from '@ValenceContracts/schemas/DevBuildCheck';
-import type { UpdateCheck } from '@ValenceContracts/schemas/UpdateCheck';
-import { saying } from '@ValenceI18n/saying';
-import { compareReleases } from './compareReleases';
-import { checkDevBuild } from './checkDevBuild';
-import { devCommitOf } from './devCommitOf';
-import { fetchDevImage as askTheRegistry } from './fetchDevImage';
-import { rateLimitedUntil } from './rateLimitedUntil';
-import type { UpdateChecker } from './UpdateChecker';
+import { z } from "zod";
+import type { DevBuildCheck } from "@ValenceContracts/schemas/DevBuildCheck";
+import type { UpdateCheck } from "@ValenceContracts/schemas/UpdateCheck";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { compareReleases } from "./compareReleases";
+import { checkDevBuild } from "./checkDevBuild";
+import { devCommitOf } from "./devCommitOf";
+import { fetchDevImage as askTheRegistry } from "./fetchDevImage";
+import { rateLimitedUntil } from "./rateLimitedUntil";
+import type { UpdateChecker } from "./UpdateChecker";
 
-const GITHUB = 'https://api.github.com/repos/ValenceOSS/Valence';
+const GITHUB = "https://api.github.com/repos/ValenceOSS/Valence";
 
 const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
 
@@ -17,7 +17,7 @@ const DEV_CHECK_EVERY_MS = 60 * 60 * 1000;
 
 const FORCED_AT_MOST_EVERY_MS = 60 * 1000;
 
-const ASK_GITHUB = { accept: 'application/vnd.github+json' };
+const ASK_GITHUB = { accept: "application/vnd.github+json" };
 
 const ReleaseSchema = z.object({
   tag_name: z.string(),
@@ -115,7 +115,7 @@ const createUpdateChecker = ({
         return {
           ...releases,
           checkedAt,
-          problem: saying('server.updates.createUpdateChecker.githubAnsweredStatus', {
+          problem: toMessage("server.updates.createUpdateChecker.githubAnsweredStatus", {
             status: answer.status.toString(),
           }),
         };
@@ -127,7 +127,7 @@ const createUpdateChecker = ({
           const against = compareReleases(release.tag_name, current);
 
           return {
-            version: release.tag_name.replace(/^v/, ''),
+            version: release.tag_name.replace(/^v/, ""),
             publishedAt: release.published_at,
             notes: release.body,
             url: release.html_url,
@@ -154,7 +154,7 @@ const createUpdateChecker = ({
       return {
         ...releases,
         checkedAt,
-        problem: saying('server.updates.createUpdateChecker.githubCouldNotBeReached'),
+        problem: toMessage("server.updates.createUpdateChecker.githubCouldNotBeReached"),
       };
     }
   };
@@ -180,7 +180,7 @@ const createUpdateChecker = ({
           behindBy: 0,
           commits: [],
         }),
-        problem: saying('server.updates.checkDevBuild.githubCouldNotBeReached'),
+        problem: toMessage("server.updates.checkDevBuild.githubCouldNotBeReached"),
       };
     }
   };
@@ -201,7 +201,7 @@ const createUpdateChecker = ({
         return {
           ...releases,
           dev,
-          problem: saying('server.updates.createUpdateChecker.githubAskedToWait', {
+          problem: toMessage("server.updates.createUpdateChecker.githubAskedToWait", {
             time: `${new Date(waitUntil).toISOString().slice(11, 16)} UTC`,
           }),
         };

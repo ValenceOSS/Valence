@@ -1,5 +1,5 @@
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
 
 /**
  * Whether whoever is watching may ask for something not in the library: requesting is switched on
@@ -13,8 +13,8 @@ const useMayRequest = (): boolean => {
   const kinds = useRequestableKinds();
 
   return (
-    (may('requests.ask') && (kinds.has('film') || kinds.has('series') || kinds.has('book'))) ||
-    (may('requests.askMusic') && (kinds.has('artist') || kinds.has('album')))
+    (may("requests.ask") && (kinds.has("film") || kinds.has("series") || kinds.has("book"))) ||
+    (may("requests.askMusic") && (kinds.has("artist") || kinds.has("album")))
   );
 };
 

@@ -1,6 +1,6 @@
-import { useCallback, useRef } from 'react';
-import { nextFocusOverrides } from '@ValenceTv/focus/nextFocusOverrides';
-import type { useHandOff as onTheTelevision } from '@ValenceTv/navigation/useHandOff';
+import { useCallback, useRef } from "react";
+import { nextFocusOverrides } from "@ValenceTv/focus/nextFocusOverrides";
+import type { useHandOff as onTheTelevision } from "@ValenceTv/navigation/useHandOff";
 
 /**
  * Hands the remote to one item when it is on a given edge and the remote is pressed that way, in a

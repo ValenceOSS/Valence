@@ -1,34 +1,34 @@
-import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query';
-import { fetchHomeShelves } from '@ValenceClient/library/fetchHomeShelves';
+import { infiniteQueryOptions, keepPreviousData, queryOptions } from "@tanstack/react-query";
+import { fetchHomeShelves } from "@ValenceClient/library/fetchHomeShelves";
 import {
   fetchLibraries,
   fetchItemsAcross,
   fetchLibraryItems,
   fetchMediaDetail,
-} from '@ValenceClient/library/fetchLibrary';
-import { fetchComingUp, fetchShows, fetchShow } from '@ValenceClient/library/fetchShows';
-import { readEveryItem } from '@ValenceClient/library/readEveryItem';
-import { rankBySearch } from '@ValenceClient/library/rankBySearch';
-import { fetchFacets } from '@ValenceClient/library/fetchFacets';
-import { fetchLeftOut } from '@ValenceClient/library/fetchLeftOut';
-import { fetchPerson, fetchPersonCredits } from '@ValenceClient/library/fetchPerson';
-import { findPeople } from '@ValenceClient/library/findPeople';
-import { fetchLikeThis } from '@ValenceClient/library/fetchLikeThis';
-import { fetchPickedForYou } from '@ValenceClient/library/fetchPickedForYou';
-import { fetchSeasonalFilms } from '@ValenceClient/library/fetchSeasonalFilms';
-import type { Season } from '@ValenceContracts/constants/SEASONS';
-import type { ListItemsOptions } from '@ValenceClient/library/fetchLibrary';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { readEachLibrary } from '@ValenceClient/query/readEachLibrary';
-import { MOST_IDS_IN_AN_ADDRESS } from '@ValenceClient/query/MOST_IDS_IN_AN_ADDRESS';
+} from "@ValenceClient/library/fetchLibrary";
+import { fetchComingUp, fetchShows, fetchShow } from "@ValenceClient/library/fetchShows";
+import { readEveryItem } from "@ValenceClient/library/readEveryItem";
+import { rankBySearch } from "@ValenceClient/library/rankBySearch";
+import { fetchFacets } from "@ValenceClient/library/fetchFacets";
+import { fetchLeftOut } from "@ValenceClient/library/fetchLeftOut";
+import { fetchPerson, fetchPersonCredits } from "@ValenceClient/library/fetchPerson";
+import { findPeople } from "@ValenceClient/library/findPeople";
+import { fetchLikeThis } from "@ValenceClient/library/fetchLikeThis";
+import { fetchPickedForYou } from "@ValenceClient/library/fetchPickedForYou";
+import { fetchSeasonalFilms } from "@ValenceClient/library/fetchSeasonalFilms";
+import type { Season } from "@ValenceContracts/constants/SEASONS";
+import type { ListItemsOptions } from "@ValenceClient/library/fetchLibrary";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { readEachLibrary } from "@ValenceClient/query/readEachLibrary";
+import { MOST_IDS_IN_AN_ADDRESS } from "@ValenceClient/query/MOST_IDS_IN_AN_ADDRESS";
 
 const FIRST_PAGE = 120;
 
 const EVERYTHING_KEPT_MS = 10 * 60 * 1000;
 
-const LIBRARY = ['library'] as const;
+const LIBRARY = ["library"] as const;
 
-const SEASONAL_FILMS = [...LIBRARY, 'seasonal-films'] as const;
+const SEASONAL_FILMS = [...LIBRARY, "seasonal-films"] as const;
 
 /**
  * The libraries this server holds.
@@ -37,7 +37,7 @@ const SEASONAL_FILMS = [...LIBRARY, 'seasonal-films'] as const;
  */
 const all = () =>
   queryOptions({
-    queryKey: [...LIBRARY, 'all'],
+    queryKey: [...LIBRARY, "all"],
     queryFn: () => fetchLibraries(),
   });
 
@@ -58,8 +58,8 @@ const all = () =>
  */
 const items = (libraryId: string | null, options: ListItemsOptions = {}) =>
   queryOptions({
-    queryKey: [...LIBRARY, 'items', libraryId, options],
-    queryFn: async () => ({ ...(await fetchLibraryItems(libraryId ?? '', options)), libraryId }),
+    queryKey: [...LIBRARY, "items", libraryId, options],
+    queryFn: async () => ({ ...(await fetchLibraryItems(libraryId ?? "", options)), libraryId }),
     enabled: libraryId !== null,
     placeholderData: keepPreviousData,
   });
@@ -72,8 +72,8 @@ const items = (libraryId: string | null, options: ListItemsOptions = {}) =>
  */
 const detail = (mediaId: string | null) =>
   queryOptions({
-    queryKey: [...LIBRARY, 'detail', mediaId],
-    queryFn: () => fetchMediaDetail(mediaId ?? ''),
+    queryKey: [...LIBRARY, "detail", mediaId],
+    queryFn: () => fetchMediaDetail(mediaId ?? ""),
     enabled: mediaId !== null,
   });
 
@@ -86,8 +86,8 @@ const detail = (mediaId: string | null) =>
  */
 const likeThis = (mediaId: string | null, isWanted: boolean) =>
   queryOptions({
-    queryKey: [...LIBRARY, 'like-this', mediaId],
-    queryFn: () => fetchLikeThis(mediaId ?? ''),
+    queryKey: [...LIBRARY, "like-this", mediaId],
+    queryFn: () => fetchLikeThis(mediaId ?? ""),
     enabled: mediaId !== null && isWanted,
   });
 
@@ -100,7 +100,7 @@ const likeThis = (mediaId: string | null, isWanted: boolean) =>
  */
 const pickedForYou = (limit: number, isWanted: boolean) =>
   queryOptions({
-    queryKey: [...LIBRARY, 'picked-for-you', limit],
+    queryKey: [...LIBRARY, "picked-for-you", limit],
     queryFn: () => fetchPickedForYou(limit),
     enabled: isWanted,
   });
@@ -128,8 +128,8 @@ const seasonalFilms = (season: Season | null, limit: number, isWanted: boolean) 
  */
 const shows = (libraryId: string | null) =>
   queryOptions({
-    queryKey: [...LIBRARY, 'shows', libraryId],
-    queryFn: () => fetchShows(libraryId ?? ''),
+    queryKey: [...LIBRARY, "shows", libraryId],
+    queryFn: () => fetchShows(libraryId ?? ""),
     enabled: libraryId !== null,
   });
 
@@ -142,8 +142,8 @@ const shows = (libraryId: string | null) =>
  */
 const show = (libraryId: string | null, showId: string | null) =>
   queryOptions({
-    queryKey: [...LIBRARY, 'show', libraryId, showId],
-    queryFn: () => fetchShow(libraryId ?? '', showId ?? ''),
+    queryKey: [...LIBRARY, "show", libraryId, showId],
+    queryFn: () => fetchShow(libraryId ?? "", showId ?? ""),
     enabled: libraryId !== null && showId !== null,
   });
 
@@ -155,7 +155,7 @@ const show = (libraryId: string | null, showId: string | null) =>
  */
 const comingUp = () =>
   queryOptions({
-    queryKey: [...LIBRARY, 'coming-up'],
+    queryKey: [...LIBRARY, "coming-up"],
     queryFn: () => fetchComingUp(),
     staleTime: 10 * 60 * 1000,
   });
@@ -167,7 +167,7 @@ const comingUp = () =>
  */
 const facets = () =>
   queryOptions({
-    queryKey: [...LIBRARY, 'facets'],
+    queryKey: [...LIBRARY, "facets"],
     queryFn: () => fetchFacets(),
   });
 
@@ -179,7 +179,7 @@ const facets = () =>
  */
 const person = (personId: number | null) =>
   queryOptions({
-    queryKey: [...LIBRARY, 'person', personId],
+    queryKey: [...LIBRARY, "person", personId],
     queryFn: () => fetchPerson(personId ?? 0),
     enabled: personId !== null,
   });
@@ -192,9 +192,9 @@ const person = (personId: number | null) =>
  */
 const people = (search: string) =>
   queryOptions({
-    queryKey: [...LIBRARY, 'people', search.trim()],
+    queryKey: [...LIBRARY, "people", search.trim()],
     queryFn: () => findPeople(search),
-    enabled: search.trim() !== '',
+    enabled: search.trim() !== "",
   });
 
 /**
@@ -205,7 +205,7 @@ const people = (search: string) =>
  */
 const credits = (personId: number | null) =>
   queryOptions({
-    queryKey: [...LIBRARY, 'credits', personId],
+    queryKey: [...LIBRARY, "credits", personId],
     queryFn: () => fetchPersonCredits(personId ?? 0),
     enabled: personId !== null,
   });
@@ -237,24 +237,28 @@ const readAcross = async (
  * renders when three of five libraries have replied is a grid that reorders itself while somebody
  * is reading it. The limit is of the whole answer, the best across every library rather than the
  * best of each. A search is ranked across every library at once, so the best answer leads wherever
- * it was found.
+ * it was found, and a show takes one place in it however many of its episodes match, so a long one
+ * cannot push out everything else.
  *
  * @param libraryIds - The libraries to ask.
  * @param options - What is being asked of each.
  * @returns The query.
  */
-const across = (libraryIds: readonly string[], options: ListItemsOptions = {}) =>
-  queryOptions({
-    queryKey: [...LIBRARY, 'across', [...libraryIds].sort(), options],
-    queryFn: async () => {
-      const found = await readAcross(libraryIds, options);
+const across = (libraryIds: readonly string[], options: ListItemsOptions = {}) => {
+  const isSearching = options.search !== undefined && options.search.trim() !== "";
 
-      return options.search === undefined || options.search.trim() === ''
-        ? found
-        : rankBySearch(found, options.search);
-    },
+  return queryOptions({
+    queryKey: [...LIBRARY, "across", [...libraryIds].sort(), options],
+    queryFn: async () =>
+      isSearching
+        ? rankBySearch(
+            await readAcross(libraryIds, { showsOnce: true, ...options }),
+            options.search ?? "",
+          )
+        : readAcross(libraryIds, options),
     enabled: libraryIds.length > 0,
   });
+};
 
 /**
  * The same question asked of every library at once, answered with how many match in all as well as
@@ -266,7 +270,7 @@ const across = (libraryIds: readonly string[], options: ListItemsOptions = {}) =
  */
 const acrossCounted = (libraryIds: readonly string[], options: ListItemsOptions = {}) =>
   queryOptions({
-    queryKey: [...LIBRARY, 'across', 'counted', [...libraryIds].sort(), options],
+    queryKey: [...LIBRARY, "across", "counted", [...libraryIds].sort(), options],
     queryFn: async () => fetchItemsAcross(libraryIds, options),
     enabled: libraryIds.length > 0,
   });
@@ -282,10 +286,10 @@ const acrossCounted = (libraryIds: readonly string[], options: ListItemsOptions 
  */
 const beginningOfEverything = (
   libraryIds: readonly string[],
-  options: Omit<ListItemsOptions, 'limit' | 'offset'> = {},
+  options: Omit<ListItemsOptions, "limit" | "offset"> = {},
 ) =>
   queryOptions({
-    queryKey: [...LIBRARY, 'everything', 'beginning', [...libraryIds].sort(), options],
+    queryKey: [...LIBRARY, "everything", "beginning", [...libraryIds].sort(), options],
     queryFn: async () => readAcross(libraryIds, { ...options, limit: FIRST_PAGE, offset: 0 }),
     enabled: libraryIds.length > 0,
   });
@@ -306,10 +310,10 @@ const beginningOfEverything = (
  */
 const everything = (
   libraryIds: readonly string[],
-  options: Omit<ListItemsOptions, 'limit' | 'offset'> = {},
+  options: Omit<ListItemsOptions, "limit" | "offset"> = {},
 ) =>
   queryOptions({
-    queryKey: [...LIBRARY, 'everything', [...libraryIds].sort(), options],
+    queryKey: [...LIBRARY, "everything", [...libraryIds].sort(), options],
     queryFn: async () => readEveryItem(libraryIds, options),
     enabled: libraryIds.length > 0,
     staleTime: EVERYTHING_KEPT_MS,
@@ -323,7 +327,7 @@ const everything = (
  */
 const leftOut = (libraryId: string) =>
   queryOptions({
-    queryKey: [...LIBRARY, libraryId, 'left-out'],
+    queryKey: [...LIBRARY, libraryId, "left-out"],
     queryFn: () => fetchLeftOut(libraryId),
   });
 
@@ -338,9 +342,9 @@ const leftOut = (libraryId: string) =>
  */
 const homeShelves = (libraryIds: readonly string[], leaning: readonly string[], count: number) =>
   infiniteQueryOptions({
-    queryKey: [...LIBRARY, 'home-shelves', [...libraryIds].sort(), leaning, count],
+    queryKey: [...LIBRARY, "home-shelves", [...libraryIds].sort(), leaning, count],
     queryFn: ({ pageParam }) => fetchHomeShelves({ libraryIds, leaning, cursor: pageParam, count }),
-    initialPageParam: '',
+    initialPageParam: "",
     getNextPageParam: (last) => last.cursor ?? undefined,
     enabled: libraryIds.length > 0,
     staleTime: Number.POSITIVE_INFINITY,

@@ -7,7 +7,7 @@
  * @returns The body, or nothing where it was over the limit or could not be read.
  */
 const readBodyUpTo = async (response: Response, limit: number): Promise<Uint8Array | null> => {
-  const declared = Number(response.headers.get('content-length'));
+  const declared = Number(response.headers.get("content-length"));
 
   if (response.body === null || declared > limit) {
     await response.body?.cancel().catch(() => undefined);

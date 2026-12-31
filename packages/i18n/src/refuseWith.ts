@@ -1,16 +1,16 @@
-import type { RefusalBody } from './RefusalBody';
-import type { Said } from './SaidSchema';
+import type { RefusalBody } from "./RefusalBody";
+import type { Message } from "./MessageSchema";
 
 /**
- * The body a server answers with when it refuses for a reason it already holds as something said,
+ * The body a server answers with when it refuses for a reason it already holds as a message,
  * such as a problem a download client reported.
  *
- * @param said - Why it refuses.
+ * @param message - Why it refuses.
  */
-const refuseWith = (said: Said): RefusalBody => ({
-  error: said.message,
-  code: said.code,
-  values: said.values,
+const refuseWith = (message: Message): RefusalBody => ({
+  error: message.message,
+  code: message.code,
+  values: message.values,
 });
 
 export { refuseWith };

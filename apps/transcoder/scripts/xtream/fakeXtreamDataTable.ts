@@ -1,5 +1,5 @@
-import type { FakeXtreamStream } from './fakeXtreamLineup';
-import { fakeProgrammeAt } from './fakeProgrammeAt';
+import type { FakeXtreamStream } from "./fakeXtreamLineup";
+import { fakeProgrammeAt } from "./fakeProgrammeAt";
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -16,21 +16,21 @@ const HOURS_AHEAD = 24;
  */
 const panelClockOf = (at: Date, timezone: string): string => {
   const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-GB', {
+    new Intl.DateTimeFormat("en-GB", {
       timeZone: timezone,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hourCycle: 'h23',
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
     })
       .formatToParts(at)
       .map((part) => [part.type, part.value]),
   );
 
-  return `${parts.year ?? ''}-${parts.month ?? ''}-${parts.day ?? ''} ${parts.hour ?? ''}:${parts.minute ?? ''}:${parts.second ?? ''}`;
+  return `${parts.year ?? ""}-${parts.month ?? ""}-${parts.day ?? ""} ${parts.hour ?? ""}:${parts.minute ?? ""}:${parts.second ?? ""}`;
 };
 
 /**
@@ -67,11 +67,11 @@ const fakeXtreamDataTable = (
     return {
       id: `${stream.stream_id.toString()}-${(first + at).toString()}`,
       epg_id: stream.epg_channel_id,
-      title: Buffer.from(title).toString('base64'),
-      lang: 'en',
+      title: Buffer.from(title).toString("base64"),
+      lang: "en",
       start: panelClockOf(start, timezone),
       end: panelClockOf(stop, timezone),
-      description: Buffer.from(description).toString('base64'),
+      description: Buffer.from(description).toString("base64"),
       channel_id: stream.epg_channel_id,
       start_timestamp: Math.floor(start.getTime() / 1000).toString(),
       stop_timestamp: Math.floor(stop.getTime() / 1000).toString(),

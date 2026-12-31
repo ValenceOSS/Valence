@@ -136,7 +136,7 @@ The boundary is kept as narrow as the other two:
   plus `Args:` and `Returns:` where the names and annotations don't already
   say it. Lint directives carry a reason.
 - No hard-coded words. Everything a person reads is an entry in
-  `packages/i18n/strings-en.json`, said through the add-on's `say`: an existing
+  `packages/i18n/src/locales/en.json`, looked up through the add-on's `say`: an existing
   entry where Valence already says it, or a new `kodi.*` one. Kodi looks strings
   up by number, so the build numbers every entry the add-on names and writes
   Kodi's `strings.po` for every language Valence has, the map from handler to
@@ -187,6 +187,27 @@ different versions and a file can be typed against only one. For the same reason
 numbers and strings, never React Native's `TextStyle` — since each app's React Native describes
 those types a little differently and one version's will not fit another's.
 
+### Valence Labs: the design system that replaces ValenceUI
+
+`packages/labs/*` is the next design system, built in the open on the Valence Labs
+site (`apps/labs`). `packages/labs/core` holds the components and their behaviour,
+`packages/labs/graphs` the charts, which depend on `core` and nothing else, and
+`packages/labs/screens` the screens drawn from them. Once every screen has moved
+across, `packages/ui` is removed.
+
+Until then, a component may exist twice: once in `packages/ui`, where the app still
+draws it, and once in `packages/labs/core`, where its replacement is being built.
+That is the one duplication this rule allows, and it ends component by component as
+screens move. Anything else Labs needs that already lives in `packages/core`, such as
+colour reading or luminance, is imported from there, not copied.
+
+Labs components are styled with Tailwind: classes on the element, or a
+`<name>Styles.ts` built with `cva` when there are variants or the classes are shared,
+merged with `cn`. A component keeps a stylesheet, imported same-folder from its own
+`.tsx`, only for what a class cannot express: `@keyframes` and `@property`. Colours,
+shadows and other raw values are tokens in `packages/labs/core/src/styles/tokens.css`,
+never literals in a class.
+
 The dependency rules still apply: extraction must not create a
 cycle. If extracting would create one, the shared thing belongs further up the
 graph, usually in `contracts`.
@@ -202,8 +223,8 @@ binaries. Same principle, same enforcement.
 in an import specifier.
 
 ```ts
-import Button from '@ValenceUI/Button'; // correct
-import Button from '../../ui/Button/Button'; // banned
+import Button from "@ValenceUI/Button"; // correct
+import Button from "../../ui/Button/Button"; // banned
 ```
 
 Same-directory relative imports (`./Button.types`) are permitted, because a
@@ -211,14 +232,18 @@ component importing its own co-located types is not crossing a boundary.
 
 ### Alias map
 
-| Alias                 | Resolves to                                    |
-| --------------------- | ---------------------------------------------- |
-| `@ValenceUI/<Name>`   | `packages/ui/src/components/<Name>/<Name>.tsx` |
-| `@ValenceContracts/*` | `packages/contracts/src/*`                     |
-| `@ValenceCore/*`      | `packages/core/src/*`                          |
-| `@ValenceSDK/*`       | `packages/plugin-sdk/src/*`                    |
-| `@ValenceI18n/*`      | `packages/i18n/src/*`                          |
-| `@ValenceNative/*`    | `packages/native/src/*`                        |
+| Alias                    | Resolves to                                    |
+| ------------------------ | ---------------------------------------------- |
+| `@ValenceUI/<Name>`      | `packages/ui/src/components/<Name>/<Name>.tsx` |
+| `@ValenceContracts/*`    | `packages/contracts/src/*`                     |
+| `@ValenceCore/*`         | `packages/core/src/*`                          |
+| `@ValenceSDK/*`          | `packages/plugin-sdk/src/*`                    |
+| `@ValenceI18n/*`         | `packages/i18n/src/*`                          |
+| `@ValenceNative/*`       | `packages/native/src/*`                        |
+| `@ValenceLabs/core/*`    | `packages/labs/core/src/*`                     |
+| `@ValenceLabs/graphs/*`  | `packages/labs/graphs/src/*`                   |
+| `@ValenceLabs/screens/*` | `packages/labs/screens/src/*`                  |
+| `@ValenceLabsSite/*`     | `apps/labs/src/*`                              |
 
 ### How `@ValenceUI/Button` resolves without index files
 
@@ -283,7 +308,7 @@ export { Button }
 Consumption — **import what is used, and nothing else**:
 
 ```tsx
-import { Button } from '@ValenceUI/Button';
+import { Button } from "@ValenceUI/Button";
 
 const MediaCard = (props: MediaCardProps) => {
   return <Button variant="primary">Play</Button>;
@@ -465,6 +490,12 @@ is promoted to a top-level component under rule 2.
 
 Types shared across components live in `packages/contracts`.
 
+### Quotes
+
+Strings take double quotes everywhere: code, tests, styles and YAML. A string that holds a double quote
+keeps single quotes rather than escaping it. `oxfmt` writes them, `pnpm format:check` fails on anything
+else, and a script that reads our source accepts either.
+
 ---
 
 ## 8. Types
@@ -568,7 +599,10 @@ browser and with assistive technology, and hand-rolling them produces something
 that looks right and is subtly wrong — a `div` with a bar in it instead of a
 meter, a button with `role="switch"` that a keyboard cannot toggle.
 
-**Only `packages/ui` imports Base UI.** An app that imports it directly has
+**Only `packages/ui` and `packages/labs/core` import Base UI.** Labs core is
+ValenceUI's replacement and has the same standing: it owns the raw elements the
+table above gives `packages/ui` (`Button`, `Input`, `TextArea`, `FileInput`,
+`Dialog`, `Link`), and oxlint holds it to that. An app that imports it directly has
 reached past the layer whose whole job is to be the one place a control is
 decided. If ValenceUI lacks the component, add it to ValenceUI.
 
@@ -629,9 +663,9 @@ An icon that is not the colour of the text around it is given a `tone` (`strong`
 it sits. oxlint fails the build on a text colour in an icon's `className`.
 
 ```tsx
-import { Icon } from '@ValenceUI/Icon';
-import { Home as HomeIcon } from '@keyline-icons/react';
-import { Home as HomeFilledIcon } from '@keyline-icons/react/fill';
+import { Icon } from "@ValenceUI/Icon";
+import { Home as HomeIcon } from "@keyline-icons/react";
+import { Home as HomeFilledIcon } from "@keyline-icons/react/fill";
 
 <Icon of={HomeIcon} whenActive={HomeFilledIcon} isActive={isCurrent} size={18} />;
 ```
@@ -708,7 +742,39 @@ them. This is not optional; it is an accessibility requirement.
 
 ## 12. Testing
 
-**Every function and every component is tested. Vitest, co-located.**
+**Every behaviour has a test. Not every file does.**
+
+A test earns its place by failing when Valence stops doing something a person, a client or an
+operator relies on. A test that would fail only because the code was rearranged is not written, and
+is deleted where it is found.
+
+**What deserves a test:**
+
+- **What a person can do, and what they then see**: a flow through a screen, tested once, at the
+  component that owns it.
+- **A decision**: different output for different state, such as empty, loading, offline, refused, a
+  child profile, or an older server.
+- **Errors, permissions and privacy**: what is refused, to whom, and what is said about it.
+- **Contracts**: what a client sends and a server answers, old shapes and new.
+- **Calculation**: parsing, formatting, ordering, matching, negotiation.
+- **Accessibility somebody relies on**: a name that is worked out, where focus goes, what is
+  announced, reduced motion.
+- **A bug that was fixed**: a test that fails without the fix.
+
+**What does not:**
+
+- That a prop, a class, a style or a child reaches the page, or that fixed words are on it.
+- That a component renders, or renders without throwing.
+- What a type, a lint rule, a constant or a library already guarantees. `displayName` is checked by
+  oxlint's `valence/display-name`.
+- What another test already proves. A child's behaviour is not tested again through its parent, and
+  cases that differ in nothing that matters are one test.
+- An in-memory twin or a test helper. Test the real service.
+
+Of two tests for the same behaviour, keep the one closest to what a person does. A component or
+function whose behaviour is proved by its parent's test needs no file of its own.
+
+Tests are Vitest, co-located with what they are about:
 
 ```
 components/MediaCard/MediaCard.test.tsx
@@ -718,8 +784,18 @@ functions/formatDuration.test.ts
 - Components use Vitest + React Testing Library. Query by role and accessible
   name, not by test id or class. If a component is hard to query by role, that is
   usually an accessibility defect in the component, not a testing problem.
-- Coverage thresholds are enforced in CI and are not lowered to make a build
-  pass. Raising them is a PR of its own.
+- Match a name or text in full, as a string: `getByRole("link", { name: "Get a free key (opens in a new
+tab)" })`. A pattern that starts with `^` checks only how the name begins and hides the rest of what a
+  screen reader says, so oxlint's `valence/no-anchored-names` rejects one in a query, in an assertion on
+  a name, text or sentence, and when it is handed to a helper in the same file. Two cases take a pattern
+  without the `^`: words that change from run to run, such as a date or a time, and a check that
+  something is absent, where a pattern still fails if the name's other words change. A pattern for a
+  value nobody reads, such as an id or a URL, may start with `^`.
+- Coverage thresholds are a floor that catches tests being lost, not a target to write tests for.
+  They sit at or just below what a suite covers, and changing one is a PR of its own that says why,
+  never a way to make a build pass. CI checks them for every package that has them except
+  the server and screens, whose tests are split across jobs that each see only part of the coverage;
+  run those with `pnpm --filter <package> exec vitest run --coverage`. The phone and TV apps have none.
 - `apps/mobile`, `apps/tv` and `packages/native` are tested with `jest-expo` rather than Vitest,
   co-located the same way (`packages/native` runs under the TV app's jest). Vitest cannot read the
   Flow syntax React Native ships and a Babel transform in front of it does not take; `jest-expo`
@@ -801,32 +877,38 @@ that, pointed the other way.
 
 ## 15. Strings
 
-**No words a person reads are written in the code.** Each one is an entry in
-`packages/i18n/strings-en.json`, with a handler, the English and a context for the
-translator, and the code refers to it by its handler. `pnpm i18n:write` sorts the
-file, updates every other language's file to match, and regenerates the type that
-makes a mistyped handler a compile error. `packages/i18n/README.md` describes the
+**No words a person reads are written in the code.** Each one is a key in
+`packages/i18n/src/locales/en.json` with its English, and a note for the translator
+under the same key in `notes.json`. The code translates it by its key with
+i18next's `t`, and the keys are typed from `en.json`, so a mistyped key is a compile
+error. `pnpm i18n:write` sorts both files and updates every other language's file
+to match. `packages/i18n/README.md` describes the
 format and the helpers.
 
-- **One entry per string.** No two entries share a handler or a text. Words needed
-  in two places use one entry, the same way rule 2 treats code.
-- **Whole sentences, not fragments.** A sentence is one entry with `{gaps}`.
+Labs components (`packages/labs/core`, `packages/labs/graphs`) take every word from
+their caller and are not checked; the words are checked where they are written, in
+`packages/labs/screens`. The Valence Labs site, like the landing page and the docs,
+is outside the rule.
+
+- **One key per string.** No two keys share a text. Words needed
+  in two places use one key, the same way rule 2 treats code.
+- **Whole sentences, not fragments.** A sentence is one key with `{gaps}`.
   Translators need to reorder a sentence, so it is never assembled from pieces in
-  code. A count takes a `.one` and an `.other` entry and is said with `sayCount` or
-  `sayingCount`, never with a ternary on the number.
+  code. A count takes a `.one` and an `.other` key and is translated with
+  `t(key, { count })` or `toMessage(key, { count })`, never with a ternary on the number.
 - **A server sends the code and the English.** Anything a server stores or sends for
-  a person to read is a `Said`, `{ code, message, values }`, built with `saying`. An
+  a person to read is a `Message`, `{ code, message, values }`, built with `toMessage`. An
   error response is `{ error, code, values }`, built with `refuse`. A client shows
-  either one with `sayAgain`, and falls back to the English when it doesn't know
+  either one with `translateMessage`, and falls back to the English when it doesn't know
   the code.
 - **Logs and webhooks stay English.** They are read by an administrator or by another
-  program, not shown in the app, so they use `say` or `.message`.
+  program, not shown in the app, so they use `t` or `.message`.
 - **Text from elsewhere is passed on as it came.** A download client's error or a
-  plugin's message goes through `sayVerbatim`, with a `null` code.
+  plugin's message goes through `verbatimMessage`, with a `null` code.
 
 - **Elements inside a sentence go in its gaps.** A link, a bold name or a number fills
-  a gap of one entry: in `packages/screens` through `Sentence`, elsewhere
-  through `sayParts` or `sayCountParts`. Never split a sentence around an element.
+  a gap of one key: in `packages/screens` through `Sentence`, elsewhere
+  through `tParts`. Never split a sentence around an element.
 
 oxlint's `valence/no-hard-coded-strings` reports string literals that read like
 words for a person, templates with words around their values, and choices made on

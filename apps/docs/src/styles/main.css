@@ -1,21 +1,21 @@
-@import '@valence/ui/src/styles/valence.css';
-@import '@valence/ui/src/styles/showcase.css';
-@import '@valence/ui/src/styles/site.css';
+@import "@valence/ui/src/styles/valence.css";
+@import "@valence/ui/src/styles/showcase.css";
+@import "@valence/ui/src/styles/site.css";
 
 :root {
   --color-docs-text-accent: var(--color-accent);
   --color-docs-text-success: oklch(0.47 0.13 145);
 }
 
-:root[data-theme='dark'],
-:root:not([data-theme='light']) {
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
   @media (prefers-color-scheme: dark) {
     --color-docs-text-accent: #7193fd;
     --color-docs-text-success: var(--color-success);
   }
 }
 
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   --color-docs-text-accent: #7193fd;
   --color-docs-text-success: var(--color-success);
 }

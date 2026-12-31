@@ -1,5 +1,5 @@
-import type { FilingBoard } from '@ValenceRequests/downloads/FilingBoard';
-import type { FilingProgress } from '@ValenceContracts/schemas/DownloadQueue';
+import type { FilingBoard } from "@ValenceRequests/downloads/FilingBoard";
+import type { FilingProgress } from "@ValenceContracts/schemas/DownloadQueue";
 
 /**
  * Keeps, in memory, which finished download is being imported right now and which are lined up
@@ -23,9 +23,9 @@ const createFilingBoard = (): FilingBoard => {
   return {
     stateOf: (downloadId) =>
       importing === downloadId
-        ? 'importing'
+        ? "importing"
         : lined.has(downloadId) || asking.has(downloadId)
-          ? 'waiting'
+          ? "waiting"
           : null,
 
     line: (downloadIds) => {

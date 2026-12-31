@@ -1,13 +1,13 @@
-import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import { ProblemCodeFieldSchema } from './ProblemCode';
-import { JudgementSchema } from './QualityProfile';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { ProblemCodeFieldSchema } from "./ProblemCode";
+import { JudgementSchema } from "./QualityProfile";
 
-const INDEXER_KINDS = ['torznab', 'newznab', 'cardigann', 'opds', 'annas'] as const;
+const INDEXER_KINDS = ["torznab", "newznab", "cardigann", "opds", "annas"] as const;
 
 const IndexerKindSchema = z.enum(INDEXER_KINDS);
 
-const INDEXER_SEARCH_MODES = ['search', 'movie', 'tv', 'music', 'book'] as const;
+const INDEXER_SEARCH_MODES = ["search", "movie", "tv", "music", "book"] as const;
 
 const IndexerSearchModeSchema = z.enum(INDEXER_SEARCH_MODES);
 
@@ -28,7 +28,7 @@ const IndexerCapabilitiesSchema = z.object({
   limit: z.number().int().positive().nullable(),
 });
 
-const RELEASE_PROTOCOLS = ['torrent', 'usenet', 'direct', 'soulseek'] as const;
+const RELEASE_PROTOCOLS = ["torrent", "usenet", "direct", "soulseek"] as const;
 
 const ReleaseProtocolSchema = z.enum(RELEASE_PROTOCOLS);
 
@@ -43,7 +43,7 @@ const IndexerSchema = z.object({
   definitionId: z.string().nullable().default(null),
   settings: IndexerSettingsSchema.default({}),
   secretsSet: z.array(z.string()).default([]),
-  privacy: z.enum(['public', 'semi-private', 'private']).nullable().default(null),
+  privacy: z.enum(["public", "semi-private", "private"]).nullable().default(null),
   removesWhenDone: z.boolean().nullable().default(null),
   seedSeconds: z.number().int().nonnegative().nullable().default(null),
   seedRatio: z.number().nonnegative().nullable().default(null),
@@ -54,10 +54,11 @@ const IndexerSchema = z.object({
   timeoutSeconds: z.number().int().min(5).max(120),
   capabilities: IndexerCapabilitiesSchema.nullable(),
   failures: z.number().int().nonnegative(),
-  lastProblem: SaidSchema.nullable(),
+  lastProblem: MessageSchema.nullable(),
   lastProblemCode: ProblemCodeFieldSchema,
   lastFailedAt: z.string().datetime().nullable(),
-  turnedOffBecause: SaidSchema.nullable(),
+  restsUntil: z.string().datetime().nullish(),
+  turnedOffBecause: MessageSchema.nullable(),
   sourceAppId: z.string().uuid().nullable().default(null),
   sourceIndexerId: z.number().int().nullable().default(null),
   libraryIds: z.array(z.string()).default([]),
@@ -69,7 +70,7 @@ const IndexerDraftSchema = z.object({
   name: z.string().trim().min(1).max(80),
   kind: IndexerKindSchema,
   url: z.string().trim().url(),
-  apiKey: z.string().trim().max(200).default(''),
+  apiKey: z.string().trim().max(200).default(""),
   priority: z.number().int().min(1).max(50).default(25),
   isEnabled: z.boolean().default(true),
   categories: z.array(z.number().int()).default([]),
@@ -102,7 +103,7 @@ const IndexerChangeSchema = z.object({
 
 const IndexerTestSchema = z.object({
   isWorking: z.boolean(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
   capabilities: IndexerCapabilitiesSchema.nullable(),
   captcha: z.object({ image: z.string() }).nullable().default(null),
@@ -111,8 +112,8 @@ const IndexerTestSchema = z.object({
 const ReleaseDownloadRequestSchema = z.object({ url: z.string().min(1) });
 
 const ReleaseSearchSchema = z.object({
-  query: z.string().trim().max(200).default(''),
-  mode: IndexerSearchModeSchema.default('search'),
+  query: z.string().trim().max(200).default(""),
+  mode: IndexerSearchModeSchema.default("search"),
   imdbId: z
     .string()
     .regex(/^tt\d+$/)
@@ -159,7 +160,7 @@ const IndexerSearchReportSchema = z.object({
   indexerName: z.string(),
   found: z.number().int().nonnegative(),
   tookMs: z.number().int().nonnegative(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
 });
 
@@ -177,7 +178,7 @@ const IndexerHealthSchema = z.object({
     z.object({
       id: z.string().uuid(),
       name: z.string(),
-      problem: SaidSchema,
+      problem: MessageSchema,
       problemCode: ProblemCodeFieldSchema,
     }),
   ),

@@ -1,11 +1,11 @@
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { nameOfSegment } from '@ValenceClient/playback/nameOfSegment';
-import type { SegmentOrigin } from '@ValenceContracts/schemas/SegmentMarker';
-import { clockToTheTenth } from '@ValenceScreens/admin/clockToTheTenth';
-import { SkipMarkerEditor } from './components/SkipMarkerEditor/SkipMarkerEditor';
-import type { SkipMarkerRowProps } from './SkipMarkerRow.types';
-import { say } from '@ValenceI18n/say';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { nameOfSegment } from "@ValenceClient/playback/nameOfSegment";
+import type { SegmentOrigin } from "@ValenceContracts/schemas/SegmentMarker";
+import { clockToTheTenth } from "@ValenceScreens/admin/clockToTheTenth";
+import { SkipMarkerEditor } from "./components/SkipMarkerEditor/SkipMarkerEditor";
+import type { SkipMarkerRowProps } from "./SkipMarkerRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Names where a marker came from: set by hand, read from the chapters, heard in the audio, or
@@ -15,19 +15,19 @@ import { say } from '@ValenceI18n/say';
  * @returns What to call it.
  */
 const wordForOrigin = (origin: SegmentOrigin): string => {
-  if (origin === 'manual') {
-    return say('screens.adminArea.skipMarkers.setByHand');
+  if (origin === "manual") {
+    return t("screens.adminArea.skipMarkers.setByHand");
   }
 
-  if (origin === 'chapter') {
-    return say('screens.adminArea.skipMarkers.fromChapters');
+  if (origin === "chapter") {
+    return t("screens.adminArea.skipMarkers.fromChapters");
   }
 
-  if (origin === 'imported') {
-    return say('screens.admin.wordsOfOrigin.imported');
+  if (origin === "imported") {
+    return t("screens.admin.wordsOfOrigin.imported");
   }
 
-  return say('screens.adminArea.skipMarkers.detected');
+  return t("screens.adminArea.skipMarkers.detected");
 };
 
 /**
@@ -37,7 +37,7 @@ const wordForOrigin = (origin: SegmentOrigin): string => {
  * @returns Where it runs.
  */
 const runsOf = (span: { startSeconds: number; endSeconds: number }): string =>
-  say('screens.adminArea.skipMarkers.runsFromTo', {
+  t("screens.adminArea.skipMarkers.runsFromTo", {
     start: clockToTheTenth(span.startSeconds),
     end: clockToTheTenth(span.endSeconds),
   });
@@ -69,7 +69,7 @@ const SkipMarkerRow = ({
 }: SkipMarkerRowProps) => {
   const name = nameOfSegment(marker.kind);
   const chosen =
-    marker.manual === null ? marker.detected : { ...marker.manual, origin: 'manual' as const };
+    marker.manual === null ? marker.detected : { ...marker.manual, origin: "manual" as const };
 
   return (
     <li className="flex flex-col gap-2 rounded-md border border-border p-3">
@@ -77,24 +77,24 @@ const SkipMarkerRow = ({
         <div className="flex flex-col gap-1">
           <span className="font-body text-sm font-medium text-text">{name}</span>
           {marker.isTurnedOff ? (
-            <span className="font-body text-sm text-text-muted">
-              {say('screens.adminArea.skipMarkers.turnedOffNothingIsSkipped')}
+            <span className="font-body text-sm text-muted">
+              {t("screens.adminArea.skipMarkers.turnedOffNothingIsSkipped")}
             </span>
           ) : chosen === null ? (
-            <span className="font-body text-sm text-text-muted">
-              {say('screens.adminArea.skipMarkers.nothingDetected')}
+            <span className="font-body text-sm text-muted">
+              {t("screens.adminArea.skipMarkers.nothingDetected")}
             </span>
           ) : (
             <span className="flex flex-wrap items-center gap-2 font-body text-sm text-text">
               {runsOf(chosen)}
-              <Badge size="sm" tone={chosen.origin === 'manual' ? 'accent' : 'quiet'}>
+              <Badge size="sm" tone={chosen.origin === "manual" ? "accent" : "quiet"}>
                 {wordForOrigin(chosen.origin)}
               </Badge>
             </span>
           )}
           {(marker.manual !== null || marker.isTurnedOff) && marker.detected !== null ? (
-            <span className="flex flex-wrap items-center gap-2 font-body text-xs text-text-muted">
-              {say('screens.adminArea.skipMarkers.detectionFoundStartToEnd', {
+            <span className="flex flex-wrap items-center gap-2 font-body text-xs text-muted">
+              {t("screens.adminArea.skipMarkers.detectionFoundStartToEnd", {
                 start: clockToTheTenth(marker.detected.startSeconds),
                 end: clockToTheTenth(marker.detected.endSeconds),
               })}
@@ -106,7 +106,7 @@ const SkipMarkerRow = ({
         </div>
         {isEditing ? null : (
           <Button variant="secondary" size="sm" onClick={onEdit}>
-            {say('common.changeName', { name })}
+            {t("common.changeName", { name })}
           </Button>
         )}
       </div>
@@ -126,6 +126,6 @@ const SkipMarkerRow = ({
   );
 };
 
-SkipMarkerRow.displayName = 'SkipMarkerRow';
+SkipMarkerRow.displayName = "SkipMarkerRow";
 
 export { SkipMarkerRow };

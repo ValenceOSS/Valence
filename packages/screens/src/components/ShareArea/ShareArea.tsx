@@ -1,26 +1,30 @@
-import { watchPresence } from '@ValenceClient/presence/watchPresence';
-import { Icon } from '@ValenceUI/Icon';
-import { Button } from '@ValenceUI/Button';
-import { BookOpen as BookOpenIcon } from '@keyline-icons/react';
-import { useEffect, useState } from 'react';
-import { Spinner } from '@ValenceUI/Spinner';
-import { openShare } from '@ValenceClient/sharing/fetchShares';
-import { Hero } from '@ValenceScreens/components/Hero/Hero';
-import { EpisodeRow } from '@ValenceScreens/components/ShowDialog/components/EpisodeRow/EpisodeRow';
-import { inBroadcastOrder } from '@ValenceCore/functions/inBroadcastOrder';
-import { intoSeasons } from '@ValenceClient/library/intoSeasons';
-import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { describeShareEnding } from '@ValenceScreens/sharing/describeShareEnding';
-import type { OpenedShare } from '@ValenceClient/sharing/fetchShares';
-import type { ShareEnding } from '@ValenceContracts/schemas/Share';
-import type { ShareAreaProps } from './ShareArea.types';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { say } from '@ValenceI18n/say';
+import { watchPresence } from "@ValenceClient/presence/watchPresence";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import {
+  BookOpen as BookOpenIcon,
+  Film as FilmIcon,
+  Unlink as UnlinkIcon,
+} from "@keyline-icons/react";
+import { useEffect, useState } from "react";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { openShare } from "@ValenceClient/sharing/fetchShares";
+import { Hero } from "@ValenceScreens/components/Hero/Hero";
+import { EpisodeRow } from "@ValenceScreens/components/ShowDialog/components/EpisodeRow/EpisodeRow";
+import { inBroadcastOrder } from "@ValenceCore/functions/inBroadcastOrder";
+import { intoSeasons } from "@ValenceClient/library/intoSeasons";
+import { nameSeason } from "@ValenceClient/library/nameSeason";
+import { describeShareEnding } from "@ValenceScreens/sharing/describeShareEnding";
+import type { OpenedShare } from "@ValenceClient/sharing/fetchShares";
+import type { ShareEnding } from "@ValenceContracts/schemas/Share";
+import type { ShareAreaProps } from "./ShareArea.types";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { t } from "@ValenceI18n/t";
 
 type Standing =
-  | { kind: 'reading' }
-  | { kind: 'opened'; share: OpenedShare }
-  | { kind: 'closed'; ended: ShareEnding | null };
+  | { kind: "reading" }
+  | { kind: "opened"; share: OpenedShare }
+  | { kind: "closed"; ended: ShareEnding | null };
 
 /**
  * What somebody with no account sees when they follow a link. Deliberately not the library with
@@ -49,28 +53,28 @@ const ShareArea = ({
   onPlay,
   resumeFor,
   ended,
-  name = say('common.valence'),
+  name = t("common.valence"),
   onRead,
 }: ShareAreaProps) => {
-  const [standing, setStanding] = useState<Standing>({ kind: 'reading' });
+  const [standing, setStanding] = useState<Standing>({ kind: "reading" });
 
   useEffect(() => {
     let abandoned = false;
 
-    setStanding({ kind: 'reading' });
+    setStanding({ kind: "reading" });
 
     void openShare(token).then((outcome) => {
       if (abandoned) {
         return;
       }
 
-      if (outcome.kind === 'opened') {
-        setStanding({ kind: 'opened', share: outcome.share });
+      if (outcome.kind === "opened") {
+        setStanding({ kind: "opened", share: outcome.share });
 
         return;
       }
 
-      setStanding({ kind: 'closed', ended: outcome.kind === 'gone' ? outcome.ended : null });
+      setStanding({ kind: "closed", ended: outcome.kind === "gone" ? outcome.ended : null });
     });
 
     return () => {
@@ -78,7 +82,7 @@ const ShareArea = ({
     };
   }, [token]);
 
-  const isOpen = standing.kind === 'opened';
+  const isOpen = standing.kind === "opened";
 
   useEffect(() => {
     if (!isOpen) {
@@ -88,50 +92,47 @@ const ShareArea = ({
     return watchPresence();
   }, [isOpen]);
 
-  const closed = ended ?? (standing.kind === 'closed' ? standing.ended : null);
+  const closed = ended ?? (standing.kind === "closed" ? standing.ended : null);
 
-  if (closed !== null || standing.kind === 'closed') {
+  if (closed !== null || standing.kind === "closed") {
     const told = closed === null ? null : describeShareEnding(closed);
 
     return (
-      <main className="flex min-h-svh flex-col items-center justify-center gap-4 px-6 text-center">
-        {told === null ? null : <Icon of={told.icon} size={40} tone="muted" />}
-
-        <h1 className="text-2xl font-semibold tracking-[-0.02em] text-text">
-          {told?.said ?? say('error.common.thisLinkDoesNotWork')}
-        </h1>
-
-        <p className="max-w-[40ch] font-body text-sm text-text-muted">
-          {told?.detail ?? say('screens.shareArea.askWhoeverSentItForA')}
-        </p>
+      <main className="flex min-h-svh items-center justify-center px-6">
+        <EmptyState
+          size="page"
+          icon={told?.icon ?? UnlinkIcon}
+          title={told?.said ?? t("error.common.thisLinkDoesNotWork")}
+          detail={told?.detail ?? t("screens.shareArea.askWhoeverSentItForA")}
+        />
       </main>
     );
   }
 
-  if (standing.kind !== 'opened') {
+  if (standing.kind !== "opened") {
     return (
       <main className="flex min-h-svh items-center justify-center">
-        <Spinner label={say('screens.shareArea.openingWhatWasSharedWithYou', { name })} />
+        <Spinner size="lg" label={t("screens.shareArea.openingWhatWasSharedWithYou", { name })} />
       </main>
     );
   }
 
   const { share } = standing;
 
-  if (share.kind === 'book' && share.book !== null) {
+  if (share.kind === "book" && share.book !== null) {
     const { book } = share;
 
     return (
       <main className="flex min-h-svh flex-col items-center justify-center gap-6 px-6 py-12 text-center">
-        <span className="text-xs font-medium text-text-muted">
-          {say('screens.shareArea.sharedWithYouOnName', { name })}
+        <span className="text-xs font-medium text-muted">
+          {t("screens.shareArea.sharedWithYouOnName", { name })}
         </span>
 
         {book.hasCover ? (
           <img
             src={bookCoverUrl(book.id)}
             alt=""
-            className="aspect-[2/3] w-44 rounded-lg object-cover shadow-2xl sm:w-52"
+            className="aspect-[2/3] w-44 rounded-lg object-cover [box-shadow:var(--rail-card-picture-shadow)] sm:w-52"
           />
         ) : null}
 
@@ -141,49 +142,50 @@ const ShareArea = ({
           </h1>
 
           {book.authors === null || book.authors.length === 0 ? null : (
-            <p className="text-sm text-text-muted">{book.authors.join(', ')}</p>
+            <p className="text-sm text-muted">{book.authors.join(", ")}</p>
           )}
         </div>
 
         {onRead === undefined ? null : (
           <Button
-            variant="glossy"
+            variant="primary"
             size="lg"
+            icon={BookOpenIcon}
             onClick={() => {
               onRead(book);
             }}
           >
-            <Icon of={BookOpenIcon} size={18} />
-            {say('common.read')}
+            {t("common.read")}
           </Button>
         )}
 
-        <p className="max-w-[40ch] font-body text-xs text-text-muted">
-          {say('screens.shareArea.whereYouAreUpToIs')}
+        <p className="max-w-[40ch] font-body text-xs text-muted">
+          {t("screens.shareArea.whereYouAreUpToIs")}
         </p>
       </main>
     );
   }
 
   const [first] = [...share.items].sort(inBroadcastOrder);
-  const hasEpisodes = share.kind === 'series' && share.items.length > 1;
+  const hasEpisodes = share.kind === "series" && share.items.length > 1;
 
   if (first === undefined) {
     return (
-      <main className="flex min-h-svh flex-col items-center justify-center gap-4 px-6 text-center">
-        <h1 className="text-2xl font-semibold tracking-[-0.02em] text-text">{share.title}</h1>
-
-        <p className="font-body text-sm text-text-muted">
-          {say('screens.shareArea.thereIsNothingHereToWatch')}
-        </p>
+      <main className="flex min-h-svh items-center justify-center px-6">
+        <EmptyState
+          size="page"
+          icon={FilmIcon}
+          title={share.title}
+          detail={t("screens.shareArea.thereIsNothingHereToWatch")}
+        />
       </main>
     );
   }
 
   return (
     <main className="relative min-h-svh">
-      <span className="pointer-events-none absolute start-5 top-6 z-20 text-xs font-medium text-text-muted sm:start-10">
-        {say('screens.shareArea.sharedWithYouOnName', { name })}
+      <span className="pointer-events-none absolute start-5 top-6 z-20 text-xs font-medium text-muted sm:start-10">
+        {t("screens.shareArea.sharedWithYouOnName", { name })}
       </span>
 
       <Hero
@@ -199,9 +201,7 @@ const ShareArea = ({
         <section className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-16 pt-8 sm:px-8">
           {intoSeasons(share.items).map((season) => (
             <div key={String(season.seasonNumber)} className="flex flex-col gap-3">
-              <h2 className="text-sm font-medium text-text-muted">
-                {nameSeason(season.seasonNumber)}
-              </h2>
+              <h2 className="text-sm font-medium text-muted">{nameSeason(season.seasonNumber)}</h2>
 
               <ul className="flex flex-col gap-2">
                 {season.episodes.map((episode) => {
@@ -228,6 +228,6 @@ const ShareArea = ({
   );
 };
 
-ShareArea.displayName = 'ShareArea';
+ShareArea.displayName = "ShareArea";
 
 export { ShareArea };

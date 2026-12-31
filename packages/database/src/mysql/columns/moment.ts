@@ -1,4 +1,4 @@
-import { datetime } from 'drizzle-orm/mysql-core';
+import { datetime } from "drizzle-orm/mysql-core";
 
 /**
  * A column holding a moment to the millisecond, read and written in UTC. `datetime` rather than
@@ -7,6 +7,6 @@ import { datetime } from 'drizzle-orm/mysql-core';
  * @param name - The column's name.
  * @returns The column builder.
  */
-const moment = <N extends string>(name: N) => datetime(name, { mode: 'date', fsp: 3 });
+const moment = <N extends string>(name: N) => datetime(name, { mode: "date", fsp: 3 });
 
 export { moment };

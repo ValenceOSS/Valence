@@ -1,15 +1,15 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
-import { ATextSettings } from './ATextSettings';
-import type { ATextSettingsProps } from './ATextSettings.types';
+import { fireEvent, render, screen } from "@testing-library/react-native";
+import { ATextSettings } from "./ATextSettings";
+import type { ATextSettingsProps } from "./ATextSettings.types";
 
 const SPACINGS = [
-  { id: 'tight', label: 'Tight' },
-  { id: 'normal', label: 'Normal' },
+  { id: "tight", label: "Tight" },
+  { id: "normal", label: "Normal" },
 ];
 
 const MARGINS = [
-  { id: 'narrow', label: 'Narrow' },
-  { id: 'wide', label: 'Wide' },
+  { id: "narrow", label: "Narrow" },
+  { id: "wide", label: "Wide" },
 ];
 
 /**
@@ -53,33 +53,33 @@ const theHostWith = (found: Parameters<typeof screen.container.queryAll>[0]) => 
   const [one] = everyHostWith(found);
 
   if (one === undefined) {
-    throw new Error('Nothing like that was drawn.');
+    throw new Error("Nothing like that was drawn.");
   }
 
   return one;
 };
 
-describe('ATextSettings', () => {
-  it('turns the book into a scroll when picked', async () => {
+describe("ATextSettings", () => {
+  it("turns the book into a scroll when picked", async () => {
     const onScrolling = jest.fn();
 
     await render(theSettings({ onScrolling }));
     await fireEvent(
-      theHostWith((one) => one.props.selection === 'pages'),
-      'selectionChange',
-      { nativeEvent: { selection: 'scroll' } },
+      theHostWith((one) => one.props.selection === "pages"),
+      "selectionChange",
+      { nativeEvent: { selection: "scroll" } },
     );
 
     expect(onScrolling).toHaveBeenCalledWith(true);
   });
 
-  it('offers to animate a turn only while the book turns as pages', async () => {
+  it("offers to animate a turn only while the book turns as pages", async () => {
     const onAnimated = jest.fn();
 
     await render(theSettings({ onAnimated }));
     await fireEvent(
-      theHostWith((one) => one.props.label === 'Animate turning pages'),
-      'isOnChange',
+      theHostWith((one) => one.props.label === "Animate turning pages"),
+      "isOnChange",
       { nativeEvent: { isOn: false } },
     );
 
@@ -87,26 +87,26 @@ describe('ATextSettings', () => {
 
     await render(theSettings({ isScrolling: true }));
 
-    expect(everyHostWith((one) => one.props.label === 'Animate turning pages')).toHaveLength(0);
+    expect(everyHostWith((one) => one.props.label === "Animate turning pages")).toHaveLength(0);
   });
 
-  it('sets the line spacing and the margins picked', async () => {
+  it("sets the line spacing and the margins picked", async () => {
     const onSpacing = jest.fn();
     const onMargin = jest.fn();
 
     await render(theSettings({ onSpacing, onMargin }));
     await fireEvent(
-      theHostWith((one) => one.props.selection === 'normal'),
-      'selectionChange',
-      { nativeEvent: { selection: 'tight' } },
+      theHostWith((one) => one.props.selection === "normal"),
+      "selectionChange",
+      { nativeEvent: { selection: "tight" } },
     );
     await fireEvent(
-      theHostWith((one) => one.props.selection === 'narrow'),
-      'selectionChange',
-      { nativeEvent: { selection: 'wide' } },
+      theHostWith((one) => one.props.selection === "narrow"),
+      "selectionChange",
+      { nativeEvent: { selection: "wide" } },
     );
 
-    expect(onSpacing).toHaveBeenCalledWith('tight');
-    expect(onMargin).toHaveBeenCalledWith('wide');
+    expect(onSpacing).toHaveBeenCalledWith("tight");
+    expect(onMargin).toHaveBeenCalledWith("wide");
   });
 });

@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from "@ValenceI18n/t";
 
 const MOST_NAME_LENGTH = 100;
 
@@ -10,7 +10,7 @@ const MOST_NAME_LENGTH = 100;
  */
 const webhookNameProblem = (name: string): string | null =>
   name.trim().length > MOST_NAME_LENGTH
-    ? say('screens.adminArea.webhooksPanel.keepItTo100CharactersOr')
+    ? t("screens.adminArea.webhooksPanel.keepItTo100CharactersOr")
     : null;
 
 export { webhookNameProblem };

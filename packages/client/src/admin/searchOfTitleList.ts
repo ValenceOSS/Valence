@@ -1,4 +1,4 @@
-import type { TitleListAsk } from './TitleListAsk.types';
+import type { TitleListAsk } from "./TitleListAsk.types";
 
 /**
  * Writes what a listing of titles asks for as the query of an address.
@@ -11,20 +11,20 @@ const searchOfTitleList = (asked: TitleListAsk, after?: string): string => {
   const query = new URLSearchParams({
     libraryId: asked.libraryId,
     sort: asked.sort,
-    desc: asked.isDescending ? 'true' : 'false',
+    desc: asked.isDescending ? "true" : "false",
     show: asked.show,
   });
 
-  if (asked.search.trim() !== '') {
-    query.set('search', asked.search.trim());
+  if (asked.search.trim() !== "") {
+    query.set("search", asked.search.trim());
   }
 
   for (const filter of asked.filters) {
-    query.append('filter', filter);
+    query.append("filter", filter);
   }
 
   if (after !== undefined) {
-    query.set('after', after);
+    query.set("after", after);
   }
 
   return `?${query.toString()}`;

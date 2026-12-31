@@ -1,11 +1,11 @@
-import { cn } from '@ValenceUI/cn';
-import { Logo } from '@ValenceUI/Logo';
-import { chartCoverUrl } from '@ValenceClient/music/chartCoverUrl';
-import { cityCoverUrl } from '@ValenceClient/music/cityCoverUrl';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { say } from '@ValenceI18n/say';
-import { regionName } from '@ValenceScreens/live/regionName';
-import type { ChartArtworkProps } from './ChartArtwork.types';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
+import { chartCoverUrl } from "@ValenceClient/music/chartCoverUrl";
+import { cityCoverUrl } from "@ValenceClient/music/cityCoverUrl";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { t } from "@ValenceI18n/t";
+import { regionName } from "@ValenceScreens/live/regionName";
+import type { ChartArtworkProps } from "./ChartArtwork.types";
 
 /**
  * The picture Valence makes for a chart, laid out as every card is: the Valence mark top left, how
@@ -21,8 +21,8 @@ import type { ChartArtworkProps } from './ChartArtwork.types';
  */
 const ChartArtwork = ({ size, place, country, isCity = false }: ChartArtworkProps) => {
   const named = country === null || isCity ? place : regionName(country);
-  const label = say('screens.chartArtwork.topSizePlace', { size: size.toString(), place: named });
-  const shadow = isCity ? '' : 'drop-shadow-[var(--shadow-legible)]';
+  const label = t("screens.chartArtwork.topSizePlace", { size: size.toString(), place: named });
+  const shadow = isCity ? "" : "drop-shadow-[var(--shadow-legible)]";
 
   return (
     <span
@@ -30,7 +30,7 @@ const ChartArtwork = ({ size, place, country, isCity = false }: ChartArtworkProp
       aria-label={label}
       className="@container relative block aspect-square w-full overflow-hidden rounded-xl bg-[color-mix(in_oklab,var(--color-text)_11%,var(--color-surface))]"
     >
-      <span className={cn('absolute inset-x-0 bottom-0', isCity ? 'top-[18.5cqi]' : 'top-0')}>
+      <span className={cn("absolute inset-x-0 bottom-0", isCity ? "top-[18.5cqi]" : "top-0")}>
         <MusicArtwork
           src={isCity ? cityCoverUrl(place) : chartCoverUrl(country)}
           label=""
@@ -40,16 +40,16 @@ const ChartArtwork = ({ size, place, country, isCity = false }: ChartArtworkProp
       <span
         aria-hidden
         className={cn(
-          'absolute inset-0',
+          "absolute inset-0",
           isCity
-            ? 'bg-[linear-gradient(to_top,color-mix(in_oklab,var(--color-shade)_55%,transparent),transparent_40%)]'
-            : 'bg-[linear-gradient(to_top,color-mix(in_oklab,var(--color-shade)_55%,transparent),transparent_45%),linear-gradient(to_bottom,color-mix(in_oklab,var(--color-shade)_35%,transparent),transparent_30%)]',
+            ? "bg-[linear-gradient(to_top,color-mix(in_oklab,var(--color-shade)_55%,transparent),transparent_40%)]"
+            : "bg-[linear-gradient(to_top,color-mix(in_oklab,var(--color-shade)_55%,transparent),transparent_45%),linear-gradient(to_bottom,color-mix(in_oklab,var(--color-shade)_35%,transparent),transparent_30%)]",
         )}
       />
       <span
         className={cn(
-          'absolute start-[6cqi] top-[6cqi] flex h-[6.5cqi]',
-          isCity ? 'text-text' : 'text-on-scrim',
+          "absolute start-[6cqi] top-[6cqi] flex h-[6.5cqi]",
+          isCity ? "text-text" : "text-on-scrim",
           shadow,
         )}
       >
@@ -57,12 +57,12 @@ const ChartArtwork = ({ size, place, country, isCity = false }: ChartArtworkProp
       </span>
       <span
         className={cn(
-          'absolute end-[6cqi] top-[6.25cqi] text-[6cqi] font-bold uppercase leading-none tracking-[0.04em]',
-          isCity ? 'text-text' : 'text-on-scrim',
+          "absolute end-[6cqi] top-[6.25cqi] text-[6cqi] font-bold uppercase leading-none tracking-[0.04em]",
+          isCity ? "text-text" : "text-on-scrim",
           shadow,
         )}
       >
-        {say('screens.chartArtwork.topSize', { size: size.toString() })}
+        {t("screens.chartArtwork.topSize", { size: size.toString() })}
       </span>
       <span className="absolute inset-x-[6cqi] bottom-[4.5cqi] line-clamp-2 pb-[0.12em] text-[13cqi] font-extrabold leading-[1.08] tracking-[-0.03em] text-on-scrim drop-shadow-[var(--shadow-legible)]">
         {named}
@@ -71,6 +71,6 @@ const ChartArtwork = ({ size, place, country, isCity = false }: ChartArtworkProp
   );
 };
 
-ChartArtwork.displayName = 'ChartArtwork';
+ChartArtwork.displayName = "ChartArtwork";
 
 export { ChartArtwork };

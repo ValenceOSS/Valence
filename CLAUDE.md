@@ -22,7 +22,8 @@ reference, not a substitute for reading it.
 2. **No duplication across modules.** Needed twice means extracted and shared.
 3. **No `../` imports.** Use `@ValenceUI/*`, `@ValenceClient/*`, `@ValenceContracts/*`,
    `@ValenceCore/*`, `@ValenceSDK/*`, `@ValenceDatabase/*`, `@ValenceI18n/*`,
-   `@ValenceNative/*`. The one exception is `#dialect/*` inside `apps/server`,
+   `@ValenceNative/*`, `@ValenceLabs/core/*`, `@ValenceLabs/graphs/*`,
+   `@ValenceLabs/screens/*`, `@ValenceLabsSite/*`. The one exception is `#dialect/*` inside `apps/server`,
    `apps/requests` and `packages/database`, a package subpath import resolved by
    build condition to the package's postgres folder, or its mysql folder under
    the `mysql` condition.
@@ -50,15 +51,18 @@ reference, not a substitute for reading it.
    and `Doodle` through a CSS mask.
    The only inline SVG is in `StatusMark` and `StatusRing` (the spinner's mark, drawn
    through `Spinner`).
-10. **Every function and component has a co-located Vitest test** — except
-    `apps/mobile`, `apps/tv` and `packages/native`, which use `jest-expo` for
-    what React Native needs.
+10. **Every behaviour has a test, not every file.** Test flows, decisions,
+    errors, permissions, contracts, calculations and fixed bugs; never that a
+    prop, class or fixed text reaches the page, nor what another test already
+    proves. Vitest, co-located — except `apps/mobile`, `apps/tv` and
+    `packages/native`, which use `jest-expo` for what React Native needs.
 11. **Conventional Commits.**
-12. **No hard-coded words.** Everything a person reads is an entry in
-    `packages/i18n/strings-en.json`, said by its handler; run `pnpm i18n:write`
-    after editing it. Servers send `{ code, message, values }` (`saying`) and
-    refuse with `{ error, code, values }` (`refuse`); logs and webhooks stay
-    English. oxlint's `valence/no-hard-coded-strings` enforces it.
+12. **No hard-coded words.** Everything a person reads is a key in
+    `packages/i18n/src/locales/en.json`, with a note in `notes.json`, translated
+    with i18next's `t`; run `pnpm i18n:write` after editing them. Servers send
+    `{ code, message, values }` (`toMessage`) and refuse with
+    `{ error, code, values }` (`refuse`); logs and webhooks stay English.
+    oxlint's `valence/no-hard-coded-strings` enforces it.
 
 ## File layout
 

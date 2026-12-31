@@ -1,27 +1,27 @@
-import { basename, dirname, extname } from 'node:path';
-import { sharpestStepOf } from '@ValenceCore/functions/sharpestStepOf';
-import { releasePartsOf } from './releasePartsOf';
-import type { SubtitleVideo } from './SubtitleVideo';
+import { basename, dirname, extname } from "node:path";
+import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
+import { releasePartsOf } from "./releasePartsOf";
+import type { SubtitleVideo } from "./SubtitleVideo";
 
 const VIDEO_CODECS: Readonly<Record<string, string>> = {
-  h264: 'h264',
-  avc: 'h264',
-  hevc: 'h265',
-  h265: 'h265',
-  vvc: 'h266',
-  av1: 'av1',
-  mpeg2video: 'mpeg2',
+  h264: "h264",
+  avc: "h264",
+  hevc: "h265",
+  h265: "h265",
+  vvc: "h266",
+  av1: "av1",
+  mpeg2video: "mpeg2",
 };
 
 const AUDIO_CODECS: Readonly<Record<string, string>> = {
-  aac: 'aac',
-  ac3: 'ac3',
-  eac3: 'eac3',
-  dts: 'dts',
-  truehd: 'truehd',
-  flac: 'flac',
-  opus: 'opus',
-  mp3: 'mp3',
+  aac: "aac",
+  ac3: "ac3",
+  eac3: "eac3",
+  dts: "dts",
+  truehd: "truehd",
+  flac: "flac",
+  opus: "opus",
+  mp3: "mp3",
 };
 
 /**
@@ -55,14 +55,14 @@ const subtitleVideoOf = (file: {
   const probedAudio =
     file.audioCodec === null
       ? null
-      : file.audioCodec === 'dts' && /\bma\b|master/i.test(file.audioProfile ?? '')
-        ? 'dtsHdMa'
-        : file.audioCodec.startsWith('pcm')
-          ? 'pcm'
+      : file.audioCodec === "dts" && /\bma\b|master/i.test(file.audioProfile ?? "")
+        ? "dtsHdMa"
+        : file.audioCodec.startsWith("pcm")
+          ? "pcm"
           : (AUDIO_CODECS[file.audioCodec] ?? null);
 
   return {
-    kind: file.isEpisode ? 'episode' : 'movie',
+    kind: file.isEpisode ? "episode" : "movie",
     parts: {
       ...named,
       resolution: named.resolution ?? sharpestStepOf(file)?.id ?? null,

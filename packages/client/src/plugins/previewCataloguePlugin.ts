@@ -1,8 +1,8 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { pluginPath } from '@ValenceClient/plugins/pluginPath';
-import { InstallPreviewSchema } from '@ValenceContracts/schemas/Plugin';
-import type { InstallPreview } from '@ValenceContracts/schemas/Plugin';
-import { say } from '@ValenceI18n/say';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { pluginPath } from "@ValenceClient/plugins/pluginPath";
+import { InstallPreviewSchema } from "@ValenceContracts/schemas/Plugin";
+import type { InstallPreview } from "@ValenceContracts/schemas/Plugin";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Has the server fetch and check an official plugin, and say what installing it would mean.
@@ -14,9 +14,9 @@ import { say } from '@ValenceI18n/say';
 const previewCataloguePlugin = async (pluginId: string): Promise<InstallPreview> =>
   InstallPreviewSchema.parse(
     await changeOnServer(
-      pluginPath('catalogue', pluginId, 'preview'),
-      { method: 'POST' },
-      say('client.plugins.previewCataloguePlugin.thatPluginCouldNotBeFetched'),
+      pluginPath("catalogue", pluginId, "preview"),
+      { method: "POST" },
+      t("client.plugins.previewCataloguePlugin.thatPluginCouldNotBeFetched"),
     ),
   );
 

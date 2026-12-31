@@ -1,7 +1,7 @@
-import { open } from 'node:fs/promises';
-import type { FileHandle } from 'node:fs/promises';
-import type { DownloadedFile } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
-import type { TorrentLayout } from '@ValenceRequests/downloads/TorrentLayout';
+import { open } from "node:fs/promises";
+import type { FileHandle } from "node:fs/promises";
+import type { DownloadedFile } from "@ValenceRequests/mediaRequests/findDownloadedFiles";
+import type { TorrentLayout } from "@ValenceRequests/downloads/TorrentLayout";
 
 const KIBIBYTE = 1024;
 
@@ -21,7 +21,7 @@ const FURTHEST_BYTES = 256 * MEBIBYTE;
 
 type UnwrittenStretch = { path: string; fromByte: number; bytes: number };
 
-type LaidFile = TorrentLayout['files'][number];
+type LaidFile = TorrentLayout["files"][number];
 
 /**
  * Reads some bytes of a file into a buffer of their own.
@@ -78,11 +78,11 @@ const isZerosThroughout = async (
  * @returns Its place in the torrent, or nothing where the torrent does not name it.
  */
 const placeOf = (layout: TorrentLayout, path: string): LaidFile | null => {
-  const asked = path.replaceAll('\\', '/');
+  const asked = path.replaceAll("\\", "/");
 
   return (
     layout.files.find((file) => {
-      const name = file.name.replaceAll('\\', '/');
+      const name = file.name.replaceAll("\\", "/");
 
       return asked === name || asked.endsWith(`/${name}`);
     }) ?? null
@@ -212,7 +212,7 @@ const findUnwrittenStretch = async (
       continue;
     }
 
-    const handle = await open(file.path, 'r');
+    const handle = await open(file.path, "r");
 
     try {
       const found =

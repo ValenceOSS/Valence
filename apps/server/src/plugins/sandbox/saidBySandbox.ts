@@ -1,7 +1,7 @@
-import type { SandboxWords } from '@ValenceServer/plugins/sandbox/SandboxProtocol';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import type { SandboxWords } from "@ValenceServer/plugins/sandbox/SandboxProtocol";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 
 /**
  * Puts what a plugin's process reported into words: the plugin's own where it threw them, and
@@ -9,16 +9,16 @@ import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
  *
  * @param words - What the process reported.
  */
-const saidBySandbox = (words: SandboxWords): Said => {
+const saidBySandbox = (words: SandboxWords): Message => {
   switch (words.kind) {
-    case 'thrown':
-      return sayVerbatim(words.text);
-    case 'failed':
-      return saying('server.sandbox.thePluginFailed');
-    case 'neverDefined':
-      return saying('server.sandbox.neverCalledDefinePlugin');
-    case 'notLoaded':
-      return saying('server.sandbox.notLoaded');
+    case "thrown":
+      return verbatimMessage(words.text);
+    case "failed":
+      return toMessage("server.sandbox.thePluginFailed");
+    case "neverDefined":
+      return toMessage("server.sandbox.neverCalledDefinePlugin");
+    case "notLoaded":
+      return toMessage("server.sandbox.notLoaded");
   }
 };
 

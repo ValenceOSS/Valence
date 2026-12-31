@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import type { KeptAnswers } from '@ValenceClient/platform/Platform.types';
-import type { AnswerDatabase, AnswerShelfReach, Asking } from './AnswerShelfReach';
+import { z } from "zod";
+import type { KeptAnswers } from "@ValenceClient/platform/Platform.types";
+import type { AnswerDatabase, AnswerShelfReach, Asking } from "./AnswerShelfReach";
 
-const DATABASE = 'valence-kept-answers';
+const DATABASE = "valence-kept-answers";
 
-const SHELF = 'answers';
+const SHELF = "answers";
 
-const BY_ACCOUNT = 'byAccount';
+const BY_ACCOUNT = "byAccount";
 
 const KeptRecordSchema = z.object({
   accountId: z.string(),
@@ -26,7 +26,7 @@ const answerOf = <Answer>(asking: Asking<Answer>): Promise<Answer> =>
       resolve(asking.result);
     };
     asking.onerror = () => {
-      reject(asking.error ?? new Error('The browser refused to keep the answer.'));
+      reject(asking.error ?? new Error("The browser refused to keep the answer."));
     };
   });
 
@@ -57,18 +57,18 @@ const theBrowsersKeptAnswers = (reach: () => AnswerShelfReach): KeptAnswers => {
         opening.onupgradeneeded = () => {
           if (!opening.result.objectStoreNames.contains(SHELF)) {
             opening.result
-              .createObjectStore(SHELF, { keyPath: ['accountId', 'key'] })
-              .createIndex(BY_ACCOUNT, 'accountId');
+              .createObjectStore(SHELF, { keyPath: ["accountId", "key"] })
+              .createIndex(BY_ACCOUNT, "accountId");
           }
         };
         opening.onsuccess = () => {
           resolve(opening.result);
         };
         opening.onerror = () => {
-          refuse(opening.error ?? new Error('The browser would not open its database.'));
+          refuse(opening.error ?? new Error("The browser would not open its database."));
         };
       } catch (error) {
-        refuse(error instanceof Error ? error : new Error('The browser has no database.'));
+        refuse(error instanceof Error ? error : new Error("The browser has no database."));
       }
     });
 
@@ -85,7 +85,7 @@ const theBrowsersKeptAnswers = (reach: () => AnswerShelfReach): KeptAnswers => {
 
       const records = await answerOf(
         database
-          .transaction(SHELF, 'readonly')
+          .transaction(SHELF, "readonly")
           .objectStore(SHELF)
           .index(BY_ACCOUNT)
           .getAll(accountId),
@@ -101,13 +101,13 @@ const theBrowsersKeptAnswers = (reach: () => AnswerShelfReach): KeptAnswers => {
       const database = await open();
 
       await answerOf(
-        database.transaction(SHELF, 'readwrite').objectStore(SHELF).put({ accountId, key, text }),
+        database.transaction(SHELF, "readwrite").objectStore(SHELF).put({ accountId, key, text }),
       );
     },
     forgetAll: async () => {
       const database = await open();
 
-      await answerOf(database.transaction(SHELF, 'readwrite').objectStore(SHELF).clear());
+      await answerOf(database.transaction(SHELF, "readwrite").objectStore(SHELF).clear());
     },
   };
 };

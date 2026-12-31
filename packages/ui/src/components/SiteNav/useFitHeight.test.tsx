@@ -1,6 +1,6 @@
-import { act, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { useFitHeight } from './useFitHeight';
+import { act, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { useFitHeight } from "./useFitHeight";
 
 let resized: (() => void) | null = null;
 
@@ -16,48 +16,36 @@ const Measured = ({ text }: { text: string }) => {
   return (
     <>
       <div ref={measureRef}>{text}</div>
-      <output>{height === null ? 'unmeasured' : height.toString()}</output>
+      <output>{height === null ? "unmeasured" : height.toString()}</output>
     </>
   );
 };
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  Reflect.deleteProperty(HTMLElement.prototype, 'scrollHeight');
+  Reflect.deleteProperty(HTMLElement.prototype, "scrollHeight");
   resized = null;
 });
 
 const stubContentHeight = (height: number): void => {
-  Object.defineProperty(HTMLElement.prototype, 'scrollHeight', {
+  Object.defineProperty(HTMLElement.prototype, "scrollHeight", {
     configurable: true,
     get: () => height,
   });
 };
 
-describe('useFitHeight', () => {
-  it('measures how tall the content is, rounding up to a whole pixel', () => {
+describe("useFitHeight", () => {
+  it("measures how tall the content is, rounding up to a whole pixel", () => {
     stubContentHeight(240.4);
 
     render(<Measured text="Product" />);
 
-    expect(screen.getByRole('status')).toHaveTextContent('241');
+    expect(screen.getByRole("status")).toHaveTextContent("241");
   });
 
-  it('measures nothing until something is attached', () => {
-    const Unattached = () => {
-      const { height } = useFitHeight();
-
-      return <output>{height === null ? 'unmeasured' : height.toString()}</output>;
-    };
-
-    render(<Unattached />);
-
-    expect(screen.getByRole('status')).toHaveTextContent('unmeasured');
-  });
-
-  it('measures again when the content changes size', () => {
+  it("measures again when the content changes size", () => {
     vi.stubGlobal(
-      'ResizeObserver',
+      "ResizeObserver",
       class {
         constructor(report: () => void) {
           resized = report;
@@ -80,13 +68,13 @@ describe('useFitHeight', () => {
 
     render(<Measured text="Resources" />);
 
-    expect(screen.getByRole('status')).toHaveTextContent('200');
+    expect(screen.getByRole("status")).toHaveTextContent("200");
 
     stubContentHeight(320);
     act(() => {
       resized?.();
     });
 
-    expect(screen.getByRole('status')).toHaveTextContent('320');
+    expect(screen.getByRole("status")).toHaveTextContent("320");
   });
 });

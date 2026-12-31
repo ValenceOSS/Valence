@@ -1,6 +1,6 @@
-import { sql } from 'drizzle-orm';
-import { z } from 'zod';
-import type { ValenceDatabase } from '@ValenceServer/db/mysql/ValenceDatabase';
+import { sql } from "drizzle-orm";
+import { z } from "zod";
+import type { ValenceDatabase } from "@ValenceServer/db/mysql/ValenceDatabase";
 
 const AppliedMigrationsSchema = z.tuple([
   z.array(z.object({ created_at: z.union([z.string(), z.number()]) })),

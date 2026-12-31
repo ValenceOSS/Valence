@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import type { Phone } from './NotificationStore';
-import type { SettingsStore } from '@ValenceServer/settings/ServerSettings';
+import { z } from "zod";
+import type { Phone } from "./NotificationStore";
+import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
 
 const RENEWS_WITHIN_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -10,7 +10,7 @@ const CredentialSchema = z.object({
   expiresAt: z.string().datetime(),
 });
 
-type Wake = 'sent' | 'gone' | 'failed' | 'off';
+type Wake = "sent" | "gone" | "failed" | "off";
 
 type PushRelayOptions = {
   settings: SettingsStore;
@@ -43,9 +43,9 @@ const createPushRelay = ({
 
   const ask = (path: string, init: RequestInit) =>
     fetch(`${address}${path}`, {
-      method: 'POST',
+      method: "POST",
       ...init,
-      headers: { 'content-type': 'application/json', ...init.headers },
+      headers: { "content-type": "application/json", ...init.headers },
       signal: AbortSignal.timeout(10_000),
     }).catch(() => null);
 
@@ -74,21 +74,21 @@ const createPushRelay = ({
         ? 0
         : new Date(held.pushRelayCredentialExpiresAt).getTime();
 
-    if (!isStale && held.pushRelayCredential !== '' && expiresAt - now() > RENEWS_WITHIN_MS) {
+    if (!isStale && held.pushRelayCredential !== "" && expiresAt - now() > RENEWS_WITHIN_MS) {
       return held.pushRelayCredential;
     }
 
     registering ??= (async () => {
       const renewed =
-        isStale || held.pushRelayCredential === ''
+        isStale || held.pushRelayCredential === ""
           ? null
           : await keep(
-              await ask('/v1/servers/renew', {
+              await ask("/v1/servers/renew", {
                 headers: { authorization: `Bearer ${held.pushRelayCredential}` },
               }),
             );
 
-      return renewed ?? keep(await ask('/v1/servers', {}));
+      return renewed ?? keep(await ask("/v1/servers", {}));
     })().finally(() => {
       registering = null;
     });
@@ -102,7 +102,7 @@ const createPushRelay = ({
     deliveryId: string,
     collapseId: string | null,
   ) =>
-    ask('/v1/push', {
+    ask("/v1/push", {
       headers: { authorization: `Bearer ${bearer}` },
       body: JSON.stringify({
         platform: phone.platform,
@@ -120,7 +120,7 @@ const createPushRelay = ({
       collapseId: string | null = null,
     ): Promise<Wake> => {
       if (!(await settings.read()).usesPushRelay) {
-        return 'off';
+        return "off";
       }
 
       const bearer = await credential(false);
@@ -133,12 +133,12 @@ const createPushRelay = ({
       }
 
       return answered === null
-        ? 'failed'
+        ? "failed"
         : answered.ok
-          ? 'sent'
+          ? "sent"
           : answered.status === 410
-            ? 'gone'
-            : 'failed';
+            ? "gone"
+            : "failed";
     },
   };
 };

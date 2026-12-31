@@ -1,0 +1,17 @@
+@keyframes v-otp-slot {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes v-otp-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) translateY(4px);
+  }
+}
+@keyframes v-otp-blink {
+  50% {
+    opacity: 0;
+  }
+}

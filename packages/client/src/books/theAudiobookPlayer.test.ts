@@ -1,21 +1,22 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   closeTheAudiobook,
   forgetTheAudiobookPlayer,
   listenAs,
   theAudiobookPlayer,
-} from '@ValenceClient/books/theAudiobookPlayer';
-import { tracksOf } from '@ValenceClient/books/tracksOf';
-import { forgetTheKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { forgetTheMusicPlayer, theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { listenedOffline, rememberListenedOffline } from '@ValenceClient/offline/listenedOffline';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakeListeningFiles } from '@ValenceClient/testing/aFakeListeningFiles';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import type { ListeningAudio } from '@ValenceClient/books/createAudiobookPlayer';
-import type { AudioLike } from '@ValenceClient/music/createMusicPlayer';
+} from "@ValenceClient/books/theAudiobookPlayer";
+import { tracksOf } from "@ValenceClient/books/tracksOf";
+import { forgetTheKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { forgetTheMusicPlayer, theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { listenedOffline, rememberListenedOffline } from "@ValenceClient/offline/listenedOffline";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { playersReplaced } from "@ValenceClient/players/playersReplaced";
+import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import type { ListeningAudio } from "@ValenceClient/books/createAudiobookPlayer";
+import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
 
 afterEach(() => {
   listenAs(null);
@@ -26,7 +27,7 @@ afterEach(() => {
 });
 
 const anAudio = (): ListeningAudio => ({
-  src: '',
+  src: "",
   currentTime: 0,
   duration: Number.NaN,
   playbackRate: 1,
@@ -36,12 +37,12 @@ const anAudio = (): ListeningAudio => ({
   addEventListener: () => {},
 });
 
-describe('theAudiobookPlayer', () => {
-  it('is one player for the whole client', () => {
+describe("theAudiobookPlayer", () => {
+  it("is one player for the whole client", () => {
     expect(theAudiobookPlayer()).toBe(theAudiobookPlayer());
   });
 
-  it('starts from nothing once it has been forgotten', () => {
+  it("starts from nothing once it has been forgotten", () => {
     const before = theAudiobookPlayer();
 
     forgetTheAudiobookPlayer();
@@ -50,7 +51,7 @@ describe('theAudiobookPlayer', () => {
     expect(theAudiobookPlayer().read().book).toBeNull();
   });
 
-  it('plays through the audio the host hands it, asking for it only once', () => {
+  it("plays through the audio the host hands it, asking for it only once", () => {
     const audio = anAudio();
     const listeningAudio = vi.fn(() => audio);
     const { book, chapters } = anAudiobook();
@@ -63,7 +64,7 @@ describe('theAudiobookPlayer', () => {
     expect(audio.src).toContain(book.id);
   });
 
-  it('stops the book it was playing as it is forgotten', () => {
+  it("stops the book it was playing as it is forgotten", () => {
     const audio = anAudio();
     const { book, chapters } = anAudiobook();
 
@@ -71,10 +72,10 @@ describe('theAudiobookPlayer', () => {
     theAudiobookPlayer().open(book, tracksOf(chapters), null);
     forgetTheAudiobookPlayer();
 
-    expect(audio.src).toBe('');
+    expect(audio.src).toBe("");
   });
 
-  it('lets go of the audio the host handed it as it is forgotten', () => {
+  it("lets go of the audio the host handed it as it is forgotten", () => {
     const release = vi.fn();
 
     installPlatform(aFakePlatform({ listeningAudio: () => ({ ...anAudio(), release }) }));
@@ -84,11 +85,11 @@ describe('theAudiobookPlayer', () => {
     expect(release).toHaveBeenCalledOnce();
   });
 
-  it('pauses the book as the music starts', () => {
+  it("pauses the book as the music starts", () => {
     const audio = anAudio();
     const heard = new Map<string, () => void>();
     const music: AudioLike = {
-      src: '',
+      src: "",
       currentTime: 0,
       duration: Number.NaN,
       volume: 1,
@@ -109,13 +110,56 @@ describe('theAudiobookPlayer', () => {
       }),
     );
     theAudiobookPlayer().open(book, tracksOf(chapters), null);
+    vi.mocked(audio.pause).mockClear();
     theMusicPlayer().play([aTrack(1)], 0);
-    heard.get('playing')?.();
+    heard.get("playing")?.();
 
     expect(audio.pause).toHaveBeenCalled();
   });
 
-  it('plays a track of a book this device keeps from the device rather than the server', () => {
+  it("still pauses the book as the music starts once both are let go together and read again", async () => {
+    const audio = anAudio();
+    const heard = new Map<string, () => void>();
+    const music: AudioLike = {
+      src: "",
+      currentTime: 0,
+      duration: Number.NaN,
+      volume: 1,
+      muted: false,
+      paused: true,
+      play: () => Promise.resolve(),
+      pause: () => {},
+      addEventListener: (type, listener) => {
+        heard.set(type, listener);
+      },
+    };
+    const { book, chapters } = anAudiobook();
+
+    installPlatform(
+      aFakePlatform({
+        listeningAudio: () => audio,
+        musicAudio: () => ({ audio: music, canPlay: () => true }),
+      }),
+    );
+    theAudiobookPlayer();
+    theMusicPlayer();
+    const stop = playersReplaced.subscribe(() => {
+      theAudiobookPlayer();
+    });
+
+    forgetTheAudiobookPlayer();
+    forgetTheMusicPlayer();
+    await Promise.resolve();
+    stop();
+    theAudiobookPlayer().open(book, tracksOf(chapters), null);
+    vi.mocked(audio.pause).mockClear();
+    theMusicPlayer().play([aTrack(1)], 0);
+    heard.get("playing")?.();
+
+    expect(audio.pause).toHaveBeenCalled();
+  });
+
+  it("plays a track of a book this device keeps from the device rather than the server", () => {
     const audio = anAudio();
     const { book, chapters } = anAudiobook();
     const platform = aFakePlatform({
@@ -124,27 +168,27 @@ describe('theAudiobookPlayer', () => {
     });
 
     platform.store.write(
-      'valence.kept.listening',
+      "valence.kept.listening",
       JSON.stringify({
         files: chapters.map((chapter) => ({
           name: `chapter-${chapter.id}.m4b`,
-          from: '/api/books',
-          state: 'here',
+          from: "/api/books",
+          state: "here",
         })),
       }),
     );
     installPlatform(platform);
     theAudiobookPlayer().open(book, tracksOf(chapters), null);
 
-    expect(audio.src).toBe(`file:///kept/chapter-${tracksOf(chapters)[0]?.id ?? ''}.m4b`);
+    expect(audio.src).toBe(`file:///kept/chapter-${tracksOf(chapters)[0]?.id ?? ""}.m4b`);
   });
 
-  it('remembers where somebody got to on this device where the server could not be told', async () => {
+  it("remembers where somebody got to on this device where the server could not be told", async () => {
     const { book, chapters } = anAudiobook();
 
     vi.stubGlobal(
-      'fetch',
-      vi.fn(() => Promise.reject(new Error('offline'))),
+      "fetch",
+      vi.fn(() => Promise.reject(new Error("offline"))),
     );
     installPlatform(aFakePlatform({ listeningAudio: () => anAudio() }));
     theAudiobookPlayer().open(book, tracksOf(chapters), null);
@@ -159,11 +203,11 @@ describe('theAudiobookPlayer', () => {
     });
   });
 
-  it('remembers nothing on this device where the server kept the place', async () => {
+  it("remembers nothing on this device where the server kept the place", async () => {
     const { book, chapters } = anAudiobook();
     const fetchMock = vi.fn((_path: string) => Promise.resolve({ ok: true }));
 
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal("fetch", fetchMock);
     installPlatform(aFakePlatform({ listeningAudio: () => anAudio() }));
     theAudiobookPlayer().open(book, tracksOf(chapters), null);
     forgetTheAudiobookPlayer();
@@ -178,16 +222,16 @@ describe('theAudiobookPlayer', () => {
     expect(listenedOffline(book.id)).toBeNull();
   });
 
-  it('forgets an older place kept on this device once the server keeps a newer one', async () => {
+  it("forgets an older place kept on this device once the server keeps a newer one", async () => {
     const { book, chapters } = anAudiobook();
 
     vi.stubGlobal(
-      'fetch',
+      "fetch",
       vi.fn(() => Promise.resolve({ ok: true })),
     );
     installPlatform(aFakePlatform({ listeningAudio: () => anAudio() }));
     rememberListenedOffline(book.id, {
-      chapterId: tracksOf(chapters)[0]?.id ?? '',
+      chapterId: tracksOf(chapters)[0]?.id ?? "",
       positionSeconds: 30,
       isFinished: false,
     });
@@ -199,46 +243,46 @@ describe('theAudiobookPlayer', () => {
     });
   });
 
-  it('keeps a place the server could not be told as the profile listening when it was saved', async () => {
+  it("keeps a place the server could not be told as the profile listening when it was saved", async () => {
     const { book, chapters } = anAudiobook();
 
     vi.stubGlobal(
-      'fetch',
-      vi.fn(() => Promise.reject(new Error('offline'))),
+      "fetch",
+      vi.fn(() => Promise.reject(new Error("offline"))),
     );
     installPlatform(aFakePlatform({ listeningAudio: () => anAudio() }));
-    listenAs('dan');
+    listenAs("dan");
     theAudiobookPlayer().open(book, tracksOf(chapters), null);
     forgetTheAudiobookPlayer();
-    listenAs('kid');
+    listenAs("kid");
 
     await vi.waitFor(() => {
-      expect(listenedOffline(book.id, 'dan')).not.toBeNull();
+      expect(listenedOffline(book.id, "dan")).not.toBeNull();
     });
-    expect(listenedOffline(book.id, 'kid')).toBeNull();
+    expect(listenedOffline(book.id, "kid")).toBeNull();
   });
 
-  it('closes without keeping the place where told not to', () => {
+  it("closes without keeping the place where told not to", () => {
     const fetchMock = vi.fn((_path: string) => Promise.resolve({ ok: true }));
     const { book, chapters } = anAudiobook();
 
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal("fetch", fetchMock);
     installPlatform(aFakePlatform({ listeningAudio: () => anAudio() }));
     theAudiobookPlayer().open(book, tracksOf(chapters), null);
     fetchMock.mockClear();
     theAudiobookPlayer().close(false);
 
-    expect(fetchMock.mock.calls.filter(([path]) => path.endsWith('/listening'))).toEqual([]);
+    expect(fetchMock.mock.calls.filter(([path]) => path.endsWith("/listening"))).toEqual([]);
     expect(theAudiobookPlayer().read().book).toBeNull();
   });
 
-  it('closes the book and waits for its place to be saved', async () => {
+  it("closes the book and waits for its place to be saved", async () => {
     const { book, chapters } = anAudiobook();
     const waiting: ((response: { ok: boolean }) => void)[] = [];
     const audio = anAudio();
 
     vi.stubGlobal(
-      'fetch',
+      "fetch",
       vi.fn(
         () =>
           new Promise((resolve) => {
@@ -258,7 +302,7 @@ describe('theAudiobookPlayer', () => {
       setTimeout(resolve, 0);
     });
 
-    expect(audio.src).toBe('');
+    expect(audio.src).toBe("");
     expect(isClosed).toBe(false);
 
     waiting.forEach((answer) => {
@@ -269,7 +313,7 @@ describe('theAudiobookPlayer', () => {
     expect(theAudiobookPlayer().read().book).toBeNull();
   });
 
-  it('makes no player to close where there is none', async () => {
+  it("makes no player to close where there is none", async () => {
     const listeningAudio = vi.fn(() => anAudio());
 
     installPlatform(aFakePlatform({ listeningAudio }));

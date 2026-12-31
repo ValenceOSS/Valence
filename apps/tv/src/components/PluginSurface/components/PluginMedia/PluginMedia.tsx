@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
-import { summariseDetail } from '@ValenceClient/library/summariseDetail';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { MediaCard } from '@ValenceTv/components/MediaCard/MediaCard';
-import type { PluginMediaProps } from './PluginMedia.types';
+import { useQuery } from "@tanstack/react-query";
+import { summariseDetail } from "@ValenceClient/library/summariseDetail";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { MediaCard } from "@ValenceTv/components/MediaCard/MediaCard";
+import type { PluginMediaProps } from "./PluginMedia.types";
 
 /**
  * A title from the library that a plugin points to, drawn as the television draws any title: from
@@ -20,6 +20,6 @@ const PluginMedia = ({ mediaId }: PluginMediaProps) => {
   return <MediaCard media={summariseDetail(read.data)} shape="poster" onPress={() => undefined} />;
 };
 
-PluginMedia.displayName = 'PluginMedia';
+PluginMedia.displayName = "PluginMedia";
 
 export { PluginMedia };

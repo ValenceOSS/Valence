@@ -1,8 +1,8 @@
-import { useCallback } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { keepLiveChannel } from '@ValenceClient/live/keepLiveChannel';
-import { liveQueries } from '@ValenceClient/query/liveQueries';
-import type { LiveChannel, LiveGuide } from '@ValenceContracts/schemas/LiveTv';
+import { useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { keepLiveChannel } from "@ValenceClient/live/keepLiveChannel";
+import { liveQueries } from "@ValenceClient/query/liveQueries";
+import type { LiveChannel, LiveGuide } from "@ValenceContracts/schemas/LiveTv";
 
 /**
  * Keeps a channel as a favourite or lets it go, marking it at once in every stretch of the guide

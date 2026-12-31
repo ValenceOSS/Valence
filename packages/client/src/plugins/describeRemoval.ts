@@ -1,7 +1,6 @@
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import type { PluginRemoval } from '@ValenceContracts/schemas/Plugin';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import type { PluginRemoval } from "@ValenceContracts/schemas/Plugin";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says, a line each, what removing a plugin takes with it, leaving out anything it never had.
@@ -12,37 +11,40 @@ import { sayCount } from '@ValenceI18n/sayCount';
 const describeRemoval = (removal: PluginRemoval): string[] => [
   ...(removal.bytesKept > 0
     ? [
-        say('client.plugins.describeRemoval.bytesKeptItKeptIsDeleted', {
+        t("client.plugins.describeRemoval.bytesKeptItKeptIsDeleted", {
           bytesKept: formatBytes(removal.bytesKept),
         }),
       ]
     : []),
   ...removal.accounts.map((account) =>
-    sayCount(
+    t(
       account.isRevoked
-        ? 'client.plugins.describeRemoval.accountsForgottenAndRevoked'
-        : 'client.plugins.describeRemoval.accountsForgotten',
-      account.connected,
-      { provider: account.provider },
+        ? "client.plugins.describeRemoval.accountsForgottenAndRevoked"
+        : "client.plugins.describeRemoval.accountsForgotten",
+      { provider: account.provider, count: account.connected },
     ),
   ),
   ...(removal.people > 0 && removal.accounts.length === 0
-    ? [sayCount('client.plugins.describeRemoval.peopleLoseWhatTheyHad', removal.people)]
+    ? [t("client.plugins.describeRemoval.peopleLoseWhatTheyHad", { count: removal.people })]
     : []),
   ...(removal.nodes > 0
-    ? [sayCount('client.plugins.describeRemoval.rolesLoseThePermissions', removal.nodes)]
+    ? [t("client.plugins.describeRemoval.rolesLoseThePermissions", { count: removal.nodes })]
     : []),
   ...(removal.webhooks > 0
-    ? [sayCount('client.plugins.describeRemoval.itsWebhookAddressesStopWorkingA', removal.webhooks)]
+    ? [
+        t("client.plugins.describeRemoval.itsWebhookAddressesStopWorkingA", {
+          count: removal.webhooks,
+        }),
+      ]
     : []),
   ...(removal.appPasswords > 0
-    ? [sayCount('client.plugins.describeRemoval.appPasswordsStopWorking', removal.appPasswords)]
+    ? [t("client.plugins.describeRemoval.appPasswordsStopWorking", { count: removal.appPasswords })]
     : []),
   ...(removal.themes > 0
-    ? [sayCount('client.plugins.describeRemoval.anyoneUsingItsThemesGoesBack', removal.themes)]
+    ? [t("client.plugins.describeRemoval.anyoneUsingItsThemesGoesBack", { count: removal.themes })]
     : []),
   ...(removal.keepsEarlierVersion
-    ? [say('client.plugins.describeRemoval.theEarlierVersionKeptForRolling')]
+    ? [t("client.plugins.describeRemoval.theEarlierVersionKeptForRolling")]
     : []),
 ];
 

@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const COVER_SHAPES = ['square', 'book'] as const;
+const COVER_SHAPES = ["square", "book"] as const;
 
 const CoverShapeSchema = z.enum(COVER_SHAPES);
 

@@ -1,8 +1,8 @@
-import { InfoNote } from '@ValenceUI/InfoNote';
-import { InfoRow } from '@ValenceUI/InfoRow';
-import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
-import type { NetworkInfoProps } from './NetworkInfo.types';
-import { say } from '@ValenceI18n/say';
+import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
+import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
+import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
+import type { NetworkInfoProps } from "./NetworkInfo.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What the network is moving: coming in, going out, how much of what goes out is Valence streaming to
@@ -13,43 +13,43 @@ import { say } from '@ValenceI18n/say';
  */
 const NetworkInfo = ({ network, streamedBytesPerSecond }: NetworkInfoProps) => (
   <>
-    <InfoRow label={say('screens.adminArea.networkFigure.comingIn')}>
+    <ListFact label={t("screens.adminArea.networkFigure.comingIn")}>
       {network === null ? (
-        '—'
+        "—"
       ) : (
         <FormattedBytes bytes={network.receivedBytesPerSecond} suffix="/s" />
       )}
-    </InfoRow>
+    </ListFact>
 
-    <InfoRow label={say('screens.adminArea.networkFigure.goingOut')}>
-      {network === null ? '—' : <FormattedBytes bytes={network.sentBytesPerSecond} suffix="/s" />}
-    </InfoRow>
+    <ListFact label={t("screens.adminArea.networkFigure.goingOut")}>
+      {network === null ? "—" : <FormattedBytes bytes={network.sentBytesPerSecond} suffix="/s" />}
+    </ListFact>
 
-    <InfoRow label={say('screens.adminArea.networkFigure.streamingToViewers')}>
+    <ListFact label={t("screens.adminArea.networkFigure.streamingToViewers")}>
       {streamedBytesPerSecond === null ? (
-        '—'
+        "—"
       ) : (
         <FormattedBytes bytes={streamedBytesPerSecond} suffix="/s" />
       )}
-    </InfoRow>
+    </ListFact>
 
-    <InfoRow label={say('screens.adminArea.networkFigure.everythingElseGoingOut')}>
+    <ListFact label={t("screens.adminArea.networkFigure.everythingElseGoingOut")}>
       {network === null || streamedBytesPerSecond === null ? (
-        '—'
+        "—"
       ) : (
         <FormattedBytes
           bytes={Math.max(0, network.sentBytesPerSecond - streamedBytesPerSecond)}
           suffix="/s"
         />
       )}
-    </InfoRow>
+    </ListFact>
 
     {network === null ? (
-      <InfoNote>{say('screens.adminArea.networkFigure.countersCouldNotBeRead')}</InfoNote>
+      <ListNote>{t("screens.adminArea.networkFigure.countersCouldNotBeRead")}</ListNote>
     ) : null}
   </>
 );
 
-NetworkInfo.displayName = 'NetworkInfo';
+NetworkInfo.displayName = "NetworkInfo";
 
 export { NetworkInfo };

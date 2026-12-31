@@ -1,6 +1,6 @@
-import { readLanguagesRoute } from '@ValenceServer/routes/LanguageRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
+import { readLanguagesRoute } from "@ValenceServer/routes/LanguageRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
 
 /**
  * Tells an app which language to speak before it draws anything: the one the server's
@@ -12,7 +12,7 @@ import type { OpenAPIHono } from '@hono/zod-openapi';
  */
 const serveLanguage = (
   app: OpenAPIHono,
-  context: Pick<AppContext, 'settings' | 'readActing' | 'profiles'>,
+  context: Pick<AppContext, "settings" | "readActing" | "profiles">,
 ): void => {
   const { settings, readActing, profiles } = context;
 
@@ -27,7 +27,7 @@ const serveLanguage = (
         ? undefined
         : (await profiles.list(acting.account.id)).find((one) => one.id === watching.id);
 
-    asked.header('Cache-Control', 'private, no-store');
+    asked.header("Cache-Control", "private, no-store");
 
     return asked.json({ server: language, profile: theirs?.language ?? null }, 200);
   });

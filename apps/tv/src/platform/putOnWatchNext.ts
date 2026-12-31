@@ -1,8 +1,8 @@
-import { requireOptionalNativeModule } from 'expo';
-import { shelfEntryOf } from '@ValenceTv/platform/shelfEntryOf';
-import { signedHeaders } from '@ValenceTv/platform/theSessionToken';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import { requireOptionalNativeModule } from "expo";
+import { shelfEntryOf } from "@ValenceTv/platform/shelfEntryOf";
+import { signedHeaders } from "@ValenceTv/platform/theSessionToken";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 const KEPT = 10;
 
@@ -14,7 +14,7 @@ type WatchingEntry = ReturnType<typeof shelfEntryOf> & {
 
 const shelf = requireOptionalNativeModule<{
   continueWatching?: (entries: WatchingEntry[], headers: Record<string, string>) => Promise<void>;
-}>('ValenceTopShelf');
+}>("ValenceTopShelf");
 
 /**
  * Hands an Android TV's home screen what somebody is part-way through, for its Continue Watching

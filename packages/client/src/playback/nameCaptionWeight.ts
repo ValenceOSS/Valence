@@ -1,5 +1,5 @@
-import type { CAPTION_WEIGHTS } from '@ValenceClient/playback/CAPTION_WEIGHTS';
-import { say } from '@ValenceI18n/say';
+import type { CAPTION_WEIGHTS } from "@ValenceClient/playback/CAPTION_WEIGHTS";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Names how heavy caption lettering is drawn, the way the settings offer it.
@@ -9,16 +9,16 @@ import { say } from '@ValenceI18n/say';
  */
 const nameCaptionWeight = (weight: (typeof CAPTION_WEIGHTS)[number]): string => {
   switch (weight) {
-    case 'light':
-      return say('common.light');
-    case 'regular':
-      return say('client.playback.nameCaptionWeight.regular');
-    case 'medium':
-      return say('common.medium');
-    case 'bold':
-      return say('client.playback.nameCaptionWeight.bold');
-    case 'heavy':
-      return say('common.heavy');
+    case "light":
+      return t("common.light");
+    case "regular":
+      return t("client.playback.nameCaptionWeight.regular");
+    case "medium":
+      return t("common.medium");
+    case "bold":
+      return t("client.playback.nameCaptionWeight.bold");
+    case "heavy":
+      return t("common.heavy");
   }
 };
 

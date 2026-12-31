@@ -1,0 +1,5 @@
+@keyframes v-spinner-turn {
+  to {
+    transform: rotate(270deg);
+  }
+}

@@ -1,12 +1,14 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { User } from '@keyline-icons/react-native';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { CastPortraitProps } from './CastPortrait.types';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { User } from "@keyline-icons/react-native";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { CastPortraitProps } from "./CastPortrait.types";
 
 const FIGURE = 72;
+
+const MOST_OF_IT = 0.7;
 
 /**
  * Somebody's photograph in a cast, loaded as every other picture on the television is, and kept in
@@ -24,7 +26,11 @@ const CastPortrait = ({ imageUrl, size }: CastPortraitProps) => {
     <View style={[styles.portrait, size]}>
       {isMissing ? (
         <View style={styles.figure} accessibilityElementsHidden importantForAccessibility="no">
-          <Icon of={User} size={FIGURE} colour={tokens.colours.muted} />
+          <Icon
+            of={User}
+            size={Math.min(FIGURE, Math.round(size.width * MOST_OF_IT))}
+            colour={tokens.colours.muted}
+          />
         </View>
       ) : (
         <Artwork
@@ -39,15 +45,15 @@ const CastPortrait = ({ imageUrl, size }: CastPortraitProps) => {
   );
 };
 
-CastPortrait.displayName = 'CastPortrait';
+CastPortrait.displayName = "CastPortrait";
 
 const styles = StyleSheet.create({
   portrait: {
     borderRadius: tokens.radii.lg,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
   },
-  figure: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  figure: { flex: 1, alignItems: "center", justifyContent: "center" },
 });
 
 export { CastPortrait };

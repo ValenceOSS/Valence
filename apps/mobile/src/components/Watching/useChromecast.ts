@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import GoogleCast, {
   CastState,
   MediaPlayerState,
@@ -7,19 +7,19 @@ import GoogleCast, {
   useMediaStatus,
   useRemoteMediaClient,
   useStreamPosition,
-} from 'react-native-google-cast';
-import { castAddressOf } from '@ValenceClient/playback/castAddressOf';
-import { castDeviceProfile } from '@ValenceClient/playback/castDeviceProfile';
+} from "react-native-google-cast";
+import { castAddressOf } from "@ValenceClient/playback/castAddressOf";
+import { castDeviceProfile } from "@ValenceClient/playback/castDeviceProfile";
 import {
   heartbeatPlaybackSession,
   startPlaybackSession,
   stopPlaybackSession,
-} from '@ValenceClient/playback/startPlaybackSession';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { thePhonesProfile } from '@ValenceMobile/playback/thePhonesProfile';
-import type { AChromecast, AChromecastAsk } from './useChromecast.types';
+} from "@ValenceClient/playback/startPlaybackSession";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { thePhonesProfile } from "@ValenceMobile/playback/thePhonesProfile";
+import type { AChromecast, AChromecastAsk } from "./useChromecast.types";
 
-const STREAM = 'application/x-mpegurl';
+const STREAM = "application/x-mpegurl";
 
 const SAY_IT_IS_ALIVE_EVERY = 30_000;
 
@@ -120,10 +120,10 @@ const useChromecast = (ask: AChromecastAsk): AChromecast => {
       true,
       undefined,
       undefined,
-      'cast',
+      "cast",
     )
       .then(async (outcome) => {
-        if (outcome.kind !== 'started') {
+        if (outcome.kind !== "started") {
           return null;
         }
 
@@ -137,7 +137,7 @@ const useChromecast = (ask: AChromecastAsk): AChromecast => {
 
         started = sessionId;
 
-        return delivery.kind === 'direct'
+        return delivery.kind === "direct"
           ? delivery.url
           : ((await castAddressOf(sessionId)) ?? delivery.manifestUrl);
       })
@@ -159,7 +159,7 @@ const useChromecast = (ask: AChromecastAsk): AChromecast => {
             contentUrl: onThisServer(address),
             contentType: STREAM,
             metadata: {
-              type: 'movie',
+              type: "movie",
               title: now.title,
               ...(now.artwork === null ? {} : { images: [{ url: now.artwork }] }),
             },

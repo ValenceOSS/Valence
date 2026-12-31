@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { catalogueAlbumOf } from '@ValenceServer/requests/musicBrainz/catalogueAlbumOf';
-import { MusicBrainzReleaseGroupSchema } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema';
-import { artistPictureUrl } from '@ValenceServer/requests/musicBrainz/artistPictureUrl';
-import { readTracklists } from '@ValenceServer/requests/musicBrainz/readTracklists';
-import { withTracklists } from '@ValenceServer/requests/musicBrainz/withTracklists';
-import type { RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { catalogueAlbumOf } from "@ValenceServer/requests/musicBrainz/catalogueAlbumOf";
+import { MusicBrainzReleaseGroupSchema } from "@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema";
+import { artistPictureUrl } from "@ValenceServer/requests/musicBrainz/artistPictureUrl";
+import { readTracklists } from "@ValenceServer/requests/musicBrainz/readTracklists";
+import { withTracklists } from "@ValenceServer/requests/musicBrainz/withTracklists";
+import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const PAGE = 100;
 
@@ -16,14 +16,14 @@ const MOST_ALIASES = 20;
 const ArtistSchema = z.object({
   id: z.string().uuid(),
   name: z.string(),
-  disambiguation: z.string().catch(''),
-  'life-span': z.object({ ended: z.boolean().nullable().catch(null) }).catch({ ended: null }),
-  aliases: z.array(z.object({ name: z.string() }).catch({ name: '' })).catch([]),
+  disambiguation: z.string().catch(""),
+  "life-span": z.object({ ended: z.boolean().nullable().catch(null) }).catch({ ended: null }),
+  aliases: z.array(z.object({ name: z.string() }).catch({ name: "" })).catch([]),
 });
 
 const ReleaseGroupPageSchema = z.object({
-  'release-group-count': z.number().int().nonnegative(),
-  'release-groups': z.array(MusicBrainzReleaseGroupSchema.nullable().catch(null)).catch([]),
+  "release-group-count": z.number().int().nonnegative(),
+  "release-groups": z.array(MusicBrainzReleaseGroupSchema.nullable().catch(null)).catch([]),
 });
 
 /**
@@ -73,9 +73,9 @@ const describeArtistForRequest = async (
       return null;
     }
 
-    groups.push(...read.data['release-groups'].flatMap((group) => (group === null ? [] : [group])));
+    groups.push(...read.data["release-groups"].flatMap((group) => (group === null ? [] : [group])));
 
-    if ((page + 1) * PAGE >= read.data['release-group-count']) {
+    if ((page + 1) * PAGE >= read.data["release-group-count"]) {
       break;
     }
   }
@@ -85,8 +85,8 @@ const describeArtistForRequest = async (
     ? withTracklists(listed, await readTracklists(web, { artist: musicBrainzId }))
     : listed;
   const newest = albums
-    .filter((album) => album.type === 'album' && album.firstReleased !== null)
-    .toSorted((left, right) => (right.firstReleased ?? '').localeCompare(left.firstReleased ?? ''))
+    .filter((album) => album.type === "album" && album.firstReleased !== null)
+    .toSorted((left, right) => (right.firstReleased ?? "").localeCompare(left.firstReleased ?? ""))
     .at(0);
   const { name } = artist.data;
 
@@ -97,15 +97,15 @@ const describeArtistForRequest = async (
       ...new Set(
         artist.data.aliases
           .map((alias) => alias.name.trim())
-          .filter((alias) => alias !== '' && alias !== name),
+          .filter((alias) => alias !== "" && alias !== name),
       ),
     ].slice(0, MOST_ALIASES),
-    overview: artist.data.disambiguation === '' ? null : artist.data.disambiguation,
+    overview: artist.data.disambiguation === "" ? null : artist.data.disambiguation,
     posterUrl: artistPictureUrl(name, newest?.id ?? null),
     runtimeMinutes: null,
     releaseDates: { theatrical: null, digital: null, physical: null },
     episodes: [],
-    isEnded: artist.data['life-span'].ended === true,
+    isEnded: artist.data["life-span"].ended === true,
     artist: name,
     albums,
   };

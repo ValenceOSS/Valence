@@ -1,9 +1,9 @@
-import { StyleSheet, View } from 'react-native';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
+import { StyleSheet, View } from "react-native";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
 
 const styles = StyleSheet.create({
-  line: { alignSelf: 'stretch', height: StyleSheet.hairlineWidth },
+  line: { alignSelf: "stretch", height: StyleSheet.hairlineWidth },
 });
 
 /**
@@ -16,6 +16,6 @@ const AHairline = () => {
   return <View style={[styles.line, { backgroundColor: withAlpha(colours.text, 0.14) }]} />;
 };
 
-AHairline.displayName = 'AHairline';
+AHairline.displayName = "AHairline";
 
 export { AHairline };

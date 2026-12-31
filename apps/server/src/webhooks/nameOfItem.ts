@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from "@ValenceI18n/t";
 type NamedItem = {
   title: string;
   seriesTitle: string | null;
@@ -16,10 +16,10 @@ type NamedItem = {
  */
 const nameOfItem = (item: NamedItem): string => {
   if (item.seriesTitle !== null && item.seasonNumber !== null && item.episodeNumber !== null) {
-    const season = item.seasonNumber.toString().padStart(2, '0');
-    const episode = item.episodeNumber.toString().padStart(2, '0');
+    const season = item.seasonNumber.toString().padStart(2, "0");
+    const episode = item.episodeNumber.toString().padStart(2, "0");
 
-    return say('server.webhooks.episodeName', {
+    return t("server.webhooks.episodeName", {
       series: item.seriesTitle,
       season,
       episode,

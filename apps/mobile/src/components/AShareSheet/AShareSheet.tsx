@@ -1,24 +1,24 @@
-import { useState } from 'react';
-import { Share as ShareIcon } from '@keyline-icons/react-native';
-import { useQueryClient } from '@tanstack/react-query';
-import { Share, StyleSheet, View } from 'react-native';
-import { createShare, shareAddress } from '@ValenceClient/sharing/fetchShares';
-import { SHARE_CAPS } from '@ValenceClient/sharing/SHARE_CAPS';
-import { SHARE_LASTS } from '@ValenceClient/sharing/SHARE_LASTS';
-import { newShareFor } from '@ValenceClient/sharing/newShareFor';
-import { shareQueries } from '@ValenceClient/query/shareQueries';
-import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import type { AShareSheetProps } from './AShareSheet.types';
-import { say } from '@ValenceI18n/say';
-import { AChoiceMenu } from '@ValenceMobile/components/AChoiceMenu/AChoiceMenu';
+import { useState } from "react";
+import { Share as ShareIcon } from "@keyline-icons/react-native";
+import { useQueryClient } from "@tanstack/react-query";
+import { Share, StyleSheet, View } from "react-native";
+import { createShare, shareAddress } from "@ValenceClient/sharing/fetchShares";
+import { SHARE_CAPS } from "@ValenceClient/sharing/SHARE_CAPS";
+import { SHARE_LASTS } from "@ValenceClient/sharing/SHARE_LASTS";
+import { newShareFor } from "@ValenceClient/sharing/newShareFor";
+import { shareQueries } from "@ValenceClient/query/shareQueries";
+import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import type { AShareSheetProps } from "./AShareSheet.types";
+import { t } from "@ValenceI18n/t";
+import { AChoiceMenu } from "@ValenceMobile/components/AChoiceMenu/AChoiceMenu";
 
 const WHAT = [
-  { id: 'item', label: say('common.justThisEpisode') },
-  { id: 'series', label: say('common.theWholeProgramme') },
+  { id: "item", label: t("common.justThisEpisode") },
+  { id: "series", label: t("common.theWholeProgramme") },
 ] as const;
 
 const styles = StyleSheet.create({
@@ -39,9 +39,9 @@ const styles = StyleSheet.create({
 const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
   const cache = useQueryClient();
   const [held, setHeld] = useState(subject);
-  const [lasts, setLasts] = useState('7');
-  const [cap, setCap] = useState('any');
-  const [what, setWhat] = useState('item');
+  const [lasts, setLasts] = useState("7");
+  const [cap, setCap] = useState("any");
+  const [what, setWhat] = useState("item");
   const [link, setLink] = useState<string | null>(null);
   const [isWorking, setIsWorking] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
@@ -50,16 +50,16 @@ const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
     setHeld(subject);
     setLink(null);
     setRefusal(null);
-    setWhat('item');
+    setWhat("item");
   }
 
-  const isEpisode = subject?.kind === 'item' && subject.media.seriesId !== null;
+  const isEpisode = subject?.kind === "item" && subject.media.seriesId !== null;
   const named =
     subject === null
-      ? ''
-      : subject.kind === 'series'
+      ? ""
+      : subject.kind === "series"
         ? subject.title
-        : subject.kind === 'book'
+        : subject.kind === "book"
           ? subject.book.title
           : (subject.media.seriesTitle ?? subject.media.title);
 
@@ -75,34 +75,34 @@ const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
     setRefusal(null);
 
     const made = await createShare(
-      newShareFor(subject, { lasts, cap, isWholeProgramme: what === 'series' }, Date.now()),
+      newShareFor(subject, { lasts, cap, isWholeProgramme: what === "series" }, Date.now()),
     );
 
     setIsWorking(false);
 
     if (made === null) {
-      setRefusal(say('common.thatCouldNotBeSharedYou'));
+      setRefusal(t("common.thatCouldNotBeSharedYou"));
 
       return;
     }
 
     void cache.invalidateQueries({ queryKey: shareQueries.key });
-    setLink(shareAddress(made.token, onThisServer('')));
+    setLink(shareAddress(made.token, onThisServer("")));
   };
 
   return (
     <ASheet
       isOpen={subject !== null}
-      title={say('phone.aShareSheet.shareNamed', { named })}
+      title={t("phone.aShareSheet.shareNamed", { named })}
       onClose={onClose}
     >
       {link === null ? (
         <>
           {isEpisode ? (
             <View style={styles.choice}>
-              <Words size="heading">{say('common.whatToShare')}</Words>
+              <Words size="heading">{t("common.whatToShare")}</Words>
               <SegmentedRow
-                label={say('common.whatToShare')}
+                label={t("common.whatToShare")}
                 items={WHAT}
                 value={what}
                 onSelect={setWhat}
@@ -111,9 +111,9 @@ const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
           ) : null}
 
           <View style={styles.choice}>
-            <Words size="heading">{say('common.lasts')}</Words>
+            <Words size="heading">{t("common.lasts")}</Words>
             <AChoiceMenu
-              label={say('common.linkWorksFor')}
+              label={t("common.linkWorksFor")}
               items={SHARE_LASTS}
               value={lasts}
               onSelect={setLasts}
@@ -121,15 +121,15 @@ const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
           </View>
 
           <View style={styles.choice}>
-            <Words size="heading">{say('phone.aShareSheet.whoCanOpenIt')}</Words>
+            <Words size="heading">{t("phone.aShareSheet.whoCanOpenIt")}</Words>
             <AChoiceMenu
-              label={say('phone.aShareSheet.howManyPeopleCanOpenIt')}
+              label={t("phone.aShareSheet.howManyPeopleCanOpenIt")}
               items={SHARE_CAPS}
               value={cap}
               onSelect={setCap}
             />
             <Words size="small" tone="muted">
-              {say('phone.aShareSheet.whicheverRunsOutFirstEndsThe')}
+              {t("phone.aShareSheet.whicheverRunsOutFirstEndsThe")}
             </Words>
           </View>
 
@@ -142,12 +142,12 @@ const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
               void make();
             }}
           >
-            {say('common.makeALink')}
+            {t("common.makeALink")}
           </Button>
         </>
       ) : (
         <>
-          <Words tone="muted">{say('phone.aShareSheet.thisLinkIsShownOnlyOnce')}</Words>
+          <Words tone="muted">{t("phone.aShareSheet.thisLinkIsShownOnlyOnce")}</Words>
           <Words isSelectable>{link}</Words>
           <Button
             isWide
@@ -156,7 +156,7 @@ const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
               void Share.share({ url: link, message: link });
             }}
           >
-            {say('common.shareLink')}
+            {t("common.shareLink")}
           </Button>
         </>
       )}
@@ -164,6 +164,6 @@ const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
   );
 };
 
-AShareSheet.displayName = 'AShareSheet';
+AShareSheet.displayName = "AShareSheet";
 
 export { AShareSheet };

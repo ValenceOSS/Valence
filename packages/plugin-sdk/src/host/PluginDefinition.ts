@@ -1,25 +1,25 @@
-import type { Surface } from '@ValenceSDK/surface/SurfaceSchema';
-import type { SurfaceActRequest } from '@ValenceSDK/surface/SurfaceActRequestSchema';
-import type { z } from 'zod';
-import type { AddAnswerSchema } from '@ValenceSDK/downloadClients/AddAnswerSchema';
-import type { DownloadAsk } from '@ValenceSDK/downloadClients/DownloadAskSchema';
-import type { FilesAnswerSchema } from '@ValenceSDK/downloadClients/FilesAnswerSchema';
-import type { ReleaseIn } from '@ValenceSDK/downloadClients/ReleaseInSchema';
-import type { SearchAnswerSchema } from '@ValenceSDK/downloadClients/SearchAnswerSchema';
-import type { SearchAsk } from '@ValenceSDK/downloadClients/SearchAskSchema';
-import type { StatusAnswerSchema } from '@ValenceSDK/downloadClients/StatusAnswerSchema';
-import type { StatusAsk } from '@ValenceSDK/downloadClients/StatusAskSchema';
-import type { TestAnswerSchema } from '@ValenceSDK/downloadClients/TestAnswerSchema';
-import type { ResolveAnswerSchema } from '@ValenceSDK/sources/ResolveAnswerSchema';
-import type { ResolveAsk } from '@ValenceSDK/sources/ResolveAskSchema';
-import type { StreamsAnswerSchema } from '@ValenceSDK/sources/StreamsAnswerSchema';
-import type { StreamsAsk } from '@ValenceSDK/sources/StreamsAskSchema';
-import type { RouteAnswerSchema } from '@ValenceSDK/routes/RouteAnswerSchema';
-import type { Stored, ValenceHost } from './ValenceHost';
-import type { PanelPlace } from '@ValenceSDK/manifest/PanelPlace';
-import type { HomeRowAnswerSchema } from '@ValenceSDK/rows/HomeRowAnswerSchema';
+import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
+import type { SurfaceActRequest } from "@ValenceSDK/surface/SurfaceActRequestSchema";
+import type { z } from "zod";
+import type { AddAnswerSchema } from "@ValenceSDK/downloadClients/AddAnswerSchema";
+import type { DownloadAsk } from "@ValenceSDK/downloadClients/DownloadAskSchema";
+import type { FilesAnswerSchema } from "@ValenceSDK/downloadClients/FilesAnswerSchema";
+import type { ReleaseIn } from "@ValenceSDK/downloadClients/ReleaseInSchema";
+import type { SearchAnswerSchema } from "@ValenceSDK/downloadClients/SearchAnswerSchema";
+import type { SearchAsk } from "@ValenceSDK/downloadClients/SearchAskSchema";
+import type { StatusAnswerSchema } from "@ValenceSDK/downloadClients/StatusAnswerSchema";
+import type { StatusAsk } from "@ValenceSDK/downloadClients/StatusAskSchema";
+import type { TestAnswerSchema } from "@ValenceSDK/downloadClients/TestAnswerSchema";
+import type { ResolveAnswerSchema } from "@ValenceSDK/sources/ResolveAnswerSchema";
+import type { ResolveAsk } from "@ValenceSDK/sources/ResolveAskSchema";
+import type { StreamsAnswerSchema } from "@ValenceSDK/sources/StreamsAnswerSchema";
+import type { StreamsAsk } from "@ValenceSDK/sources/StreamsAskSchema";
+import type { RouteAnswerSchema } from "@ValenceSDK/routes/RouteAnswerSchema";
+import type { Stored, ValenceHost } from "./ValenceHost";
+import type { PanelPlace } from "@ValenceSDK/manifest/PanelPlace";
+import type { HomeRowAnswerSchema } from "@ValenceSDK/rows/HomeRowAnswerSchema";
 
-type Viewer = { profileId: string; isAdmin: boolean; nodes: string[] };
+type Viewer = { profileId: string; isAdmin: boolean; isChild: boolean; nodes: string[] };
 
 type SurfaceContext = {
   valence: ValenceHost;
@@ -40,6 +40,7 @@ type PluginEvent = {
   occurredAt: string;
   accountId?: string | null;
   profileId: string | null;
+  isChild?: boolean;
   mediaId: string | null;
   positionSeconds: number | null;
   durationSeconds: number | null;
@@ -49,7 +50,7 @@ type PluginEvent = {
 
 type JobContext = {
   valence: ValenceHost;
-  job: { id: string; kind: string; attempt: number; profileId: string | null };
+  job: { id: string; kind: string; attempt: number; profileId: string | null; isChild: boolean };
 };
 
 type JobHandler = (context: JobContext, payload: Stored) => Promise<void>;
@@ -57,6 +58,7 @@ type JobHandler = (context: JobContext, payload: Stored) => Promise<void>;
 type HomeRowHandler = (context: {
   valence: ValenceHost;
   profileId: string;
+  isChild: boolean;
 }) => Promise<z.input<typeof HomeRowAnswerSchema>>;
 
 type WebhookRequest = {
@@ -68,7 +70,7 @@ type WebhookRequest = {
 type HandlerContext = { valence: ValenceHost };
 
 type RouteRequest = {
-  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   path: string;
   query: Record<string, string[]>;
   headers: Record<string, string>;

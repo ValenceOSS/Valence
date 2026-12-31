@@ -1,9 +1,9 @@
-import { Check as CheckIcon } from '@keyline-icons/react';
-import { Info as InfoIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { MENU } from '@ValenceUI/tokens/menu';
-import type { MenuItemFaceProps } from './MenuItemFace.types';
+import { Check as CheckIcon } from "@keyline-icons/react";
+import { Info as InfoIcon } from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceUI/Icon";
+import { Tooltip } from "@ValenceUI/Tooltip";
+import { MENU } from "@ValenceUI/tokens/menu";
+import type { MenuItemFaceProps } from "./MenuItemFace.types";
 
 /**
  * What one item in a menu shows, the same in a menu opened from a button and one opened by a right
@@ -36,6 +36,6 @@ const MenuItemFace = ({ item }: MenuItemFaceProps) => (
   </>
 );
 
-MenuItemFace.displayName = 'MenuItemFace';
+MenuItemFace.displayName = "MenuItemFace";
 
 export { MenuItemFace };

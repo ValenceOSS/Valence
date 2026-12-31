@@ -1,12 +1,12 @@
-import { mkdir } from 'node:fs/promises';
-import { join } from 'node:path';
-import { readMysqlFlavour } from '@ValenceServer/db/mysql/server/readMysqlFlavour';
-import { readMysqlAddress } from '@ValenceDatabase/mysql/connection/readMysqlAddress';
-import { NO_TLS } from '@ValenceDatabase/NO_TLS';
-import type { DatabaseTls } from '@ValenceDatabase/DatabaseTls';
-import { mysqlTlsArguments } from '@ValenceServer/db/mysql/server/mysqlTlsArguments';
-import { runToolInto } from '@ValenceServer/db/runToolInto';
-import type { MysqlFlavour } from '@ValenceDatabase/mysql/flavourOfVersion';
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import { readMysqlFlavour } from "@ValenceServer/db/mysql/server/readMysqlFlavour";
+import { readMysqlAddress } from "@ValenceDatabase/mysql/connection/readMysqlAddress";
+import { NO_TLS } from "@ValenceDatabase/NO_TLS";
+import type { DatabaseTls } from "@ValenceDatabase/DatabaseTls";
+import { mysqlTlsArguments } from "@ValenceServer/db/mysql/server/mysqlTlsArguments";
+import { runToolInto } from "@ValenceServer/db/runToolInto";
+import type { MysqlFlavour } from "@ValenceDatabase/mysql/flavourOfVersion";
 
 type TakeSnapshotOptions = {
   databaseUrl: string;
@@ -19,8 +19,8 @@ type TakeSnapshotOptions = {
 };
 
 const DUMP_TOOLS = {
-  mysql: { command: 'mysqldump', own: ['--set-gtid-purged=OFF'] },
-  mariadb: { command: 'mariadb-dump', own: [] },
+  mysql: { command: "mysqldump", own: ["--set-gtid-purged=OFF"] },
+  mariadb: { command: "mariadb-dump", own: [] },
 } as const;
 
 /**
@@ -52,7 +52,7 @@ const takeSnapshot = async ({
   run = runToolInto,
   flavourOf = readMysqlFlavour,
   makeFolder = (path) => mkdir(path, { recursive: true }),
-}: TakeSnapshotOptions): Promise<'taken' | 'missing'> => {
+}: TakeSnapshotOptions): Promise<"taken" | "missing"> => {
   await makeFolder(folder);
 
   const { host, port, user, password, database } = readMysqlAddress(databaseUrl);
@@ -65,20 +65,20 @@ const takeSnapshot = async ({
       `--port=${port.toString()}`,
       `--user=${user}`,
       ...mysqlTlsArguments(tls, flavour),
-      '--single-transaction',
-      '--routines',
-      '--triggers',
-      '--hex-blob',
-      '--add-drop-database',
+      "--single-transaction",
+      "--routines",
+      "--triggers",
+      "--hex-blob",
+      "--add-drop-database",
       ...tool.own,
-      '--databases',
+      "--databases",
       database,
     ],
     env: { MYSQL_PWD: password },
     file: join(folder, name),
   });
 
-  return outcome === 'ran' ? 'taken' : 'missing';
+  return outcome === "ran" ? "taken" : "missing";
 };
 
 export type { TakeSnapshotOptions };

@@ -1,4 +1,4 @@
-import type { XtreamLogin } from '@ValenceContracts/schemas/LiveTv';
+import type { XtreamLogin } from "@ValenceContracts/schemas/LiveTv";
 
 /**
  * Where an Xtream provider sends a recording of one channel to catch up on, as MPEG-TS: so many

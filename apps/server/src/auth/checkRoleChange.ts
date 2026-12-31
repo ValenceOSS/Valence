@@ -1,7 +1,7 @@
-import { ADMINISTRATOR } from '@ValenceContracts/schemas/Permission';
-import type { GrantedPermission } from '@ValenceContracts/schemas/Permission';
+import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
+import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
 
-type RoleChangeRefusal = 'outranked' | 'escalation';
+type RoleChangeRefusal = "outranked" | "escalation";
 
 type CheckRoleChangeOptions = {
   actorId: string;
@@ -41,13 +41,13 @@ const checkRoleChange = ({
   }
 
   if (actorHighestPosition === null || targetPosition >= actorHighestPosition) {
-    return 'outranked';
+    return "outranked";
   }
 
   const holds = (permission: GrantedPermission): boolean =>
     actorPermissions.has(ADMINISTRATOR) || actorPermissions.has(permission);
 
-  return granting.some((permission) => !holds(permission)) ? 'escalation' : null;
+  return granting.some((permission) => !holds(permission)) ? "escalation" : null;
 };
 
 export { checkRoleChange };

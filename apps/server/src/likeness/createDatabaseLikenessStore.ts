@@ -1,10 +1,10 @@
-import { and, eq, gte, inArray, isNotNull, isNull, notExists, sql } from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
-import { mediaItem, titleLikeness } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { isNotATrack } from '@ValenceServer/music/isNotATrack';
-import type { Likeness, TitleKind } from './Likeness';
-import { titleKey } from './titleKey';
+import { and, eq, gte, inArray, isNotNull, isNull, notExists, sql } from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
+import { mediaItem, titleLikeness } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { isNotATrack } from "@ValenceServer/music/isNotATrack";
+import type { Likeness, TitleKind } from "./Likeness";
+import { titleKey } from "./titleKey";
 
 type CatalogueTitle = { kind: TitleKind; catalogueId: string };
 
@@ -37,7 +37,7 @@ const createDatabaseLikenessStore = (db: AnyValenceDatabase) => {
       .where(
         and(
           isNotNull(mediaItem.externalId),
-          kind === 'film' ? isNull(mediaItem.seriesTitle) : isNotNull(mediaItem.seriesTitle),
+          kind === "film" ? isNull(mediaItem.seriesTitle) : isNotNull(mediaItem.seriesTitle),
           isNull(mediaItem.extraKind),
           isNull(mediaItem.parentId),
           isNull(mediaItem.missingSince),
@@ -64,8 +64,8 @@ const createDatabaseLikenessStore = (db: AnyValenceDatabase) => {
 
   return {
     waiting: async (before: Date): Promise<CatalogueTitle[]> => [
-      ...(await waitingOf('film', before)),
-      ...(await waitingOf('series', before)),
+      ...(await waitingOf("film", before)),
+      ...(await waitingOf("series", before)),
     ],
 
     keep: async (title: CatalogueTitle, likeness: Likeness, at: Date): Promise<void> => {
@@ -92,14 +92,14 @@ const createDatabaseLikenessStore = (db: AnyValenceDatabase) => {
         .where(isNotNull(mediaItem.externalId));
       const holding = new Set(
         held.map(({ externalId, seriesTitle }) =>
-          titleKey(seriesTitle === null ? 'film' : 'series', externalId ?? ''),
+          titleKey(seriesTitle === null ? "film" : "series", externalId ?? ""),
         ),
       );
       const kept = await db
         .select({ kind: titleLikeness.kind, catalogueId: titleLikeness.catalogueId })
         .from(titleLikeness);
 
-      for (const kind of ['film', 'series'] as const) {
+      for (const kind of ["film", "series"] as const) {
         const gone = kept
           .filter((one) => one.kind === kind && !holding.has(titleKey(kind, one.catalogueId)))
           .map((one) => one.catalogueId);
@@ -121,7 +121,7 @@ const createDatabaseLikenessStore = (db: AnyValenceDatabase) => {
       const rows = await db.select().from(titleLikeness);
 
       return rows.flatMap((row) =>
-        row.kind === 'film' || row.kind === 'series'
+        row.kind === "film" || row.kind === "series"
           ? [
               {
                 kind: row.kind,

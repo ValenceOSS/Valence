@@ -1,7 +1,7 @@
-import type { Language } from '@ValenceI18n/LANGUAGES';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
-import { languageToSpeak } from './languageToSpeak';
-import { readKeptWords } from './readKeptWords';
+import type { Language } from "@ValenceI18n/LANGUAGES";
+import { switchLanguage } from "@ValenceI18n/switchLanguage";
+import { languageToSpeak } from "./languageToSpeak";
+import { readKeptWords } from "./readKeptWords";
 
 /**
  * Gets an app that fetches its words from its server speaking at once, before it has asked the
@@ -15,10 +15,10 @@ const speakTheKeptWords = (wanted: readonly string[]): Language => {
   const language = languageToSpeak(wanted);
   const kept = readKeptWords();
 
-  if (language !== 'en' && kept !== null && kept.language === language) {
-    speakLanguage(language, kept.words);
+  if (language !== "en" && kept !== null && kept.language === language) {
+    switchLanguage(language, kept.words);
   } else {
-    speakLanguage('en');
+    switchLanguage("en");
   }
 
   return language;

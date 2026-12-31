@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { MediaKindSchema } from './MediaKind';
-import { MusicTrackSchema } from './Music';
-import { SongRulesSchema } from './SmartRules';
+import { z } from "zod";
+import { MediaKindSchema } from "./MediaKind";
+import { MusicTrackSchema } from "./Music";
+import { SongRulesSchema } from "./SmartRules";
 
 const PlaylistOwnerSchema = z.object({
   profileId: z.string().uuid(),
@@ -48,7 +48,7 @@ const PlaylistMissingSongSchema = z.object({
 
 const PlaylistMissingEntrySchema = PlaylistMissingSongSchema.extend({
   coverUrl: z.string().nullable(),
-  albumType: z.enum(['single', 'ep']).nullable().optional(),
+  albumType: z.enum(["single", "ep"]).nullable().optional(),
   previewUrl: z.string().nullable().optional(),
   seconds: z.number().nonnegative().nullable().optional(),
   isRequested: z.boolean().optional(),

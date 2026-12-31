@@ -1,5 +1,5 @@
-import type { BulkReplace } from '@ValenceContracts/schemas/BulkTitleEdit';
-import type { TitleValue } from '@ValenceContracts/schemas/TitleEdit';
+import type { BulkReplace } from "@ValenceContracts/schemas/BulkTitleEdit";
+import type { TitleValue } from "@ValenceContracts/schemas/TitleEdit";
 
 const SPECIAL = /[.*+?^${}()|[\]\\]/gu;
 
@@ -14,25 +14,25 @@ const SPECIAL = /[.*+?^${}()|[\]\\]/gu;
  */
 const replaceInTitleValue = (value: TitleValue, replace: BulkReplace): TitleValue => {
   const finding = new RegExp(
-    replace.find.replace(SPECIAL, '\\$&'),
-    replace.matchCase ? 'gu' : 'giu',
+    replace.find.replace(SPECIAL, "\\$&"),
+    replace.matchCase ? "gu" : "giu",
   );
   const isFound = (word: string) =>
     replace.matchCase
       ? word === replace.find
       : word.toLocaleLowerCase() === replace.find.toLocaleLowerCase();
 
-  if (typeof value === 'string') {
+  if (typeof value === "string") {
     const next = value.replace(finding, () => replace.with).trim();
 
-    return next === '' ? (replace.field === 'title' ? value : null) : next;
+    return next === "" ? (replace.field === "title" ? value : null) : next;
   }
 
   if (!Array.isArray(value)) {
     return value;
   }
 
-  const words = value.filter((one) => typeof one === 'string');
+  const words = value.filter((one) => typeof one === "string");
 
   if (!words.some(isFound)) {
     return value;
@@ -42,7 +42,7 @@ const replaceInTitleValue = (value: TitleValue, replace: BulkReplace): TitleValu
 
   return swapped.filter(
     (word, at) =>
-      word !== '' &&
+      word !== "" &&
       swapped.findIndex((other) => other.toLocaleLowerCase() === word.toLocaleLowerCase()) === at,
   );
 };

@@ -1,10 +1,10 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { EXTRA_FOLDERS } from '@ValenceServer/library/naming/EXTRA_FOLDERS';
-import { readEpisodes } from '@ValenceCore/releases/readEpisodes';
-import { spacedName } from '@ValenceCore/releases/spacedName';
-import { placeEpisodes } from './placeEpisodes';
-import { placeFilms } from './placeFilms';
-import type { Placement } from './Placement.types';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { EXTRA_FOLDERS } from "@ValenceServer/library/naming/EXTRA_FOLDERS";
+import { readEpisodes } from "@ValenceCore/releases/readEpisodes";
+import { spacedName } from "@ValenceCore/releases/spacedName";
+import { placeEpisodes } from "./placeEpisodes";
+import { placeFilms } from "./placeFilms";
+import type { Placement } from "./Placement.types";
 
 const MOST_VERSIONS = 3;
 
@@ -19,16 +19,16 @@ const NAMED_WITH_A_YEAR = /\((?:19|20)\d{2}\)\s*$/;
  * @returns Whether it holds a film.
  */
 const isFilmFolder = (folder: string, inside: readonly string[]): boolean => {
-  const loose = inside.filter((path) => !path.includes('/'));
-  const nested = inside.filter((path) => path.includes('/'));
+  const loose = inside.filter((path) => !path.includes("/"));
+  const nested = inside.filter((path) => path.includes("/"));
 
   return (
     NAMED_WITH_A_YEAR.test(folder) &&
     loose.length > 0 &&
     loose.length <= MOST_VERSIONS &&
-    nested.every((path) => EXTRA_FOLDERS.has((path.split('/')[0] ?? '').toLowerCase())) &&
+    nested.every((path) => EXTRA_FOLDERS.has((path.split("/")[0] ?? "").toLowerCase())) &&
     loose.every((path) => {
-      const read = readEpisodes(spacedName(path.replace(/\.[^.]+$/, '')));
+      const read = readEpisodes(spacedName(path.replace(/\.[^.]+$/, "")));
 
       return (
         read.seasons.length === 0 && read.absoluteEpisodes.length === 0 && read.airDate === null
@@ -47,19 +47,19 @@ const isFilmFolder = (folder: string, inside: readonly string[]): boolean => {
  * @returns Where each file belongs.
  */
 const placeAnime = (paths: readonly string[], root: string): Map<string, Placement> => {
-  const top = `${root.replace(/\/+$/, '')}/`;
+  const top = `${root.replace(/\/+$/, "")}/`;
   const byFolder = new Map<string, string[]>();
 
   for (const path of paths) {
     const inside = path.startsWith(top) ? path.slice(top.length) : path;
-    const slash = inside.indexOf('/');
-    const folder = slash === -1 ? '' : inside.slice(0, slash);
+    const slash = inside.indexOf("/");
+    const folder = slash === -1 ? "" : inside.slice(0, slash);
 
     addToGroup(byFolder, folder, path);
   }
 
   const films = [...byFolder].flatMap(([folder, held]) =>
-    folder !== '' &&
+    folder !== "" &&
     isFilmFolder(
       folder,
       held.map((path) => path.slice(top.length + folder.length + 1)),

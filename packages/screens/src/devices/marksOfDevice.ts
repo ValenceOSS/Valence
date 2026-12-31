@@ -5,25 +5,25 @@ import {
   Smartphone as SmartphoneIcon,
   Tablet as TabletIcon,
   Tv as TvIcon,
-} from '@keyline-icons/react/fill';
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
+} from "@keyline-icons/react/fill";
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
 import type {
   DeviceForm,
   DeviceIdentity,
   DeviceSystem,
-} from '@ValenceContracts/schemas/DeviceIdentity';
-import type { Browser } from '@ValenceContracts/schemas/Browser';
-import type { BrandMarkName } from '@ValenceUI/BrandGlyph.types';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+} from "@ValenceContracts/schemas/DeviceIdentity";
+import type { Browser } from "@ValenceContracts/schemas/Browser";
+import type { BrandMarkName } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph.types";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type DeviceMarks = {
-  deviceGlyph: IconGlyph;
+  deviceGlyph: Glyph;
   systemMark: BrandMarkName | null;
-  clientGlyph: IconGlyph;
+  clientGlyph: Glyph;
   clientMark: BrandMarkName | null;
 };
 
-const GLYPH_OF_FORM: Readonly<Record<DeviceForm, IconGlyph>> = {
+const GLYPH_OF_FORM: Readonly<Record<DeviceForm, Glyph>> = {
   phone: SmartphoneIcon,
   tablet: TabletIcon,
   computer: MonitorIcon,
@@ -31,7 +31,7 @@ const GLYPH_OF_FORM: Readonly<Record<DeviceForm, IconGlyph>> = {
   console: GamepadIcon,
 };
 
-const GLYPH_OF_KIND: Readonly<Record<ClientKind, IconGlyph>> = {
+const GLYPH_OF_KIND: Readonly<Record<ClientKind, Glyph>> = {
   phone: SmartphoneIcon,
   tv: TvIcon,
   desktop: MonitorIcon,
@@ -39,33 +39,33 @@ const GLYPH_OF_KIND: Readonly<Record<ClientKind, IconGlyph>> = {
 };
 
 const MARK_OF_SYSTEM: Readonly<Partial<Record<DeviceSystem, BrandMarkName>>> = {
-  ios: 'apple',
-  ipados: 'apple',
-  macos: 'apple',
-  tvos: 'apple',
-  android: 'android',
-  androidTv: 'android',
-  windows: 'windows',
-  linux: 'linux',
-  webos: 'lg',
-  tizen: 'samsung',
+  ios: "apple",
+  ipados: "apple",
+  macos: "apple",
+  tvos: "apple",
+  android: "android",
+  androidTv: "android",
+  windows: "windows",
+  linux: "linux",
+  webos: "lg",
+  tizen: "samsung",
 };
 
 const MARK_OF_MAKER: Readonly<Record<string, BrandMarkName>> = {
-  hitachi: 'hitachi',
-  toshiba: 'toshiba',
+  hitachi: "hitachi",
+  toshiba: "toshiba",
 };
 
-const WORDMARKS: ReadonlySet<BrandMarkName> = new Set(['lg', 'samsung', 'toshiba', 'hitachi']);
+const WORDMARKS: ReadonlySet<BrandMarkName> = new Set(["lg", "samsung", "toshiba", "hitachi"]);
 
 const MARK_OF_BROWSER: Readonly<Partial<Record<Browser, BrandMarkName>>> = {
-  chrome: 'chrome',
-  chromium: 'chrome',
-  firefox: 'firefox',
-  safari: 'safari',
-  opera: 'opera',
-  brave: 'brave',
-  vivaldi: 'vivaldi',
+  chrome: "chrome",
+  chromium: "chrome",
+  firefox: "firefox",
+  safari: "safari",
+  opera: "opera",
+  brave: "brave",
+  vivaldi: "vivaldi",
 };
 
 /**
@@ -83,20 +83,20 @@ const MARK_OF_BROWSER: Readonly<Partial<Record<Browser, BrandMarkName>>> = {
  */
 const marksOfDevice = (
   identity: DeviceIdentity | null,
-  kind: ClientKind = 'browser',
+  kind: ClientKind = "browser",
 ): DeviceMarks => {
   if (identity === null) {
     return {
       deviceGlyph: GLYPH_OF_KIND[kind],
       systemMark: null,
       clientGlyph: GLYPH_OF_KIND[kind],
-      clientMark: kind === 'browser' ? null : 'valence',
+      clientMark: kind === "browser" ? null : "valence",
     };
   }
 
-  const isKodi = identity.app === 'kodi';
-  const isOurs = identity.app !== 'browser' && !isKodi;
-  const isTelevisionBrowser = !isOurs && identity.form === 'tv';
+  const isKodi = identity.app === "kodi";
+  const isOurs = identity.app !== "browser" && !isKodi;
+  const isTelevisionBrowser = !isOurs && identity.form === "tv";
 
   return {
     deviceGlyph: identity.form === null ? GLYPH_OF_KIND[kind] : GLYPH_OF_FORM[identity.form],
@@ -106,7 +106,7 @@ const marksOfDevice = (
       null,
     clientGlyph: isKodi || isTelevisionBrowser ? TvIcon : GlobeIcon,
     clientMark: isOurs
-      ? 'valence'
+      ? "valence"
       : isKodi || identity.browser === null || identity.inApp !== null
         ? null
         : (MARK_OF_BROWSER[identity.browser] ?? null),

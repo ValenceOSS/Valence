@@ -1,4 +1,4 @@
-import type { SessionUser } from '@ValenceContracts/schemas/Session';
+import type { SessionUser } from "@ValenceContracts/schemas/Session";
 
 /**
  * Somebody signed in, to draw a screen against.
@@ -7,12 +7,12 @@ import type { SessionUser } from '@ValenceContracts/schemas/Session';
  * @returns Them.
  */
 const aSessionUser = (overrides: Partial<SessionUser> = {}): SessionUser => ({
-  id: 'user-1',
-  name: 'Dan',
-  email: 'dan@example.com',
+  id: "user-1",
+  name: "Dan",
+  email: "dan@example.com",
   emailVerified: true,
   image: null,
-  role: 'user',
+  role: "user",
   twoFactorEnabled: false,
   ...overrides,
 });

@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 import {
   AudioCodecSchema,
   HdrFormatSchema,
   ReleaseSourceSchema,
   ResolutionSchema,
   VideoCodecSchema,
-} from './ParsedRelease';
+} from "./ParsedRelease";
 
 const StreamOfferSchema = z.object({
   id: z.string().min(1).max(200),
@@ -27,14 +27,14 @@ const StreamOfferSchema = z.object({
 
 const StreamOffersSchema = z.object({
   offers: z.array(StreamOfferSchema),
-  problems: z.array(SaidSchema),
+  problems: z.array(MessageSchema),
 });
 
 const StreamPlaySchema = z.object({ streamId: z.string().min(1).max(200) });
 
-const StreamPlayedSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('ready'), mediaId: z.string() }),
-  z.object({ kind: z.literal('preparing'), progress: z.number().min(0).max(1).nullable() }),
+const StreamPlayedSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("ready"), mediaId: z.string() }),
+  z.object({ kind: z.literal("preparing"), progress: z.number().min(0).max(1).nullable() }),
 ]);
 
 type StreamOffer = z.infer<typeof StreamOfferSchema>;

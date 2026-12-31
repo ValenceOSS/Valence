@@ -1,22 +1,22 @@
-import type { BookNode } from './readBookDocument.types';
+import type { BookNode } from "./readBookDocument.types";
 
-const EMPTY_TAGS: ReadonlySet<string> = new Set(['br', 'hr', 'img']);
+const EMPTY_TAGS: ReadonlySet<string> = new Set(["br", "hr", "img"]);
 
 const NAMED: Readonly<Record<string, string>> = {
-  amp: '&',
-  lt: '<',
-  gt: '>',
+  amp: "&",
+  lt: "<",
+  gt: ">",
   quot: '"',
   apos: "'",
-  nbsp: ' ',
-  shy: '­',
-  mdash: '—',
-  ndash: '–',
-  hellip: '…',
-  lsquo: '‘',
-  rsquo: '’',
-  ldquo: '“',
-  rdquo: '”',
+  nbsp: " ",
+  shy: "­",
+  mdash: "—",
+  ndash: "–",
+  hellip: "…",
+  lsquo: "‘",
+  rsquo: "’",
+  ldquo: "“",
+  rdquo: "”",
 };
 
 const PIECES =
@@ -32,11 +32,11 @@ const ATTRIBUTES = /([^\s=>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
  */
 const decode = (text: string): string =>
   text.replace(/&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z]+);/g, (whole, name: string) => {
-    if (name.startsWith('#x')) {
+    if (name.startsWith("#x")) {
       return String.fromCodePoint(Number.parseInt(name.slice(2), 16));
     }
 
-    if (name.startsWith('#')) {
+    if (name.startsWith("#")) {
       return String.fromCodePoint(Number.parseInt(name.slice(1), 10));
     }
 
@@ -56,7 +56,7 @@ const attributesIn = (written: string): Record<string, string> => {
     const name = match[1];
 
     if (name !== undefined) {
-      found[name.toLowerCase()] = decode(match[2] ?? match[3] ?? match[4] ?? '');
+      found[name.toLowerCase()] = decode(match[2] ?? match[3] ?? match[4] ?? "");
     }
   }
 
@@ -74,7 +74,7 @@ const attributesIn = (written: string): Record<string, string> => {
  * @returns Its contents, in order.
  */
 const readBookDocument = (html: string): BookNode[] => {
-  const root: { tag: string; children: BookNode[] } = { tag: '', children: [] };
+  const root: { tag: string; children: BookNode[] } = { tag: "", children: [] };
   const open: { tag: string; attributes: Record<string, string>; children: BookNode[] }[] = [];
 
   /**
@@ -92,7 +92,7 @@ const readBookDocument = (html: string): BookNode[] => {
 
     if (done !== undefined) {
       into().push({
-        kind: 'element',
+        kind: "element",
         tag: done.tag,
         attributes: done.attributes,
         children: done.children,
@@ -103,7 +103,7 @@ const readBookDocument = (html: string): BookNode[] => {
   for (const match of html.matchAll(PIECES)) {
     const [whole, closing, opening, written] = match;
 
-    if (whole.startsWith('<!--')) {
+    if (whole.startsWith("<!--")) {
       continue;
     }
 
@@ -123,10 +123,10 @@ const readBookDocument = (html: string): BookNode[] => {
 
     if (opening !== undefined) {
       const tag = opening.toLowerCase();
-      const attributes = attributesIn(written ?? '');
+      const attributes = attributesIn(written ?? "");
 
-      if (EMPTY_TAGS.has(tag) || whole.endsWith('/>')) {
-        into().push({ kind: 'element', tag, attributes, children: [] });
+      if (EMPTY_TAGS.has(tag) || whole.endsWith("/>")) {
+        into().push({ kind: "element", tag, attributes, children: [] });
       } else {
         open.push({ tag, attributes, children: [] });
       }
@@ -134,7 +134,7 @@ const readBookDocument = (html: string): BookNode[] => {
       continue;
     }
 
-    into().push({ kind: 'text', text: decode(whole) });
+    into().push({ kind: "text", text: decode(whole) });
   }
 
   while (open.length > 0) {

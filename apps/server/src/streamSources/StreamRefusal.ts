@@ -1,8 +1,8 @@
-import { SaidError } from '@ValenceI18n/SaidError';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
+import { MessageError } from "@ValenceI18n/MessageError";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { PlaybackProblem } from "@ValenceContracts/schemas/PlaybackProblem";
 
-class StreamRefusal extends SaidError {
+class StreamRefusal extends MessageError {
   readonly problem: PlaybackProblem;
 
   /**
@@ -11,9 +11,9 @@ class StreamRefusal extends SaidError {
    * @param said - Why, in words.
    * @param problem - The problem a player shows for it.
    */
-  constructor(said: Said, problem: PlaybackProblem) {
+  constructor(said: Message, problem: PlaybackProblem) {
     super(said);
-    this.name = 'StreamRefusal';
+    this.name = "StreamRefusal";
     this.problem = problem;
   }
 }

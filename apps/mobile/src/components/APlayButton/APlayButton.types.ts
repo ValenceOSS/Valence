@@ -1,4 +1,4 @@
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
 
 type AnAside = {
   icon: AGlyph;
@@ -18,6 +18,7 @@ type APlayButtonProps = {
   onShuffle?: () => void;
   aside?: AnAside;
   isOnArtwork?: boolean;
+  isFromTheLeft?: boolean;
 };
 
 export type { AnAside, APlayButtonProps };

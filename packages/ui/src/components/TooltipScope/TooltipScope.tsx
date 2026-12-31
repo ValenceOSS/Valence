@@ -1,6 +1,6 @@
-import * as RadixTooltip from '@radix-ui/react-tooltip';
-import { tooltipScopeContext } from '@ValenceUI/tooltipScopeContext';
-import type { TooltipScopeProps } from './TooltipScope.types';
+import * as RadixTooltip from "@radix-ui/react-tooltip";
+import { tooltipScopeContext } from "@ValenceUI/tooltipScopeContext";
+import type { TooltipScopeProps } from "./TooltipScope.types";
 
 const SKIP_DELAY_MILLISECONDS = 300;
 
@@ -24,6 +24,6 @@ const TooltipScope = ({ children }: TooltipScopeProps) => (
   </tooltipScopeContext.Provider>
 );
 
-TooltipScope.displayName = 'TooltipScope';
+TooltipScope.displayName = "TooltipScope";
 
 export { TooltipScope };

@@ -1,9 +1,9 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const SurroundingsSchema = z.enum(['host', 'container', 'virtualMachine']);
+const SurroundingsSchema = z.enum(["host", "container", "virtualMachine"]);
 
 const CoreGroupSchema = z.object({
-  kind: z.enum(['performance', 'efficiency', 'other']),
+  kind: z.enum(["performance", "efficiency", "other"]),
   name: z.string().nullable(),
   cores: z.array(z.array(z.number().int().nonnegative())),
 });
@@ -27,7 +27,7 @@ const MemoryModuleSchema = z.object({
 const DriveSchema = z.object({
   name: z.string(),
   model: z.string().nullable(),
-  kind: z.enum(['ssd', 'hdd', 'unknown']),
+  kind: z.enum(["ssd", "hdd", "unknown"]),
   connection: z.string().nullable(),
   totalBytes: z.number().nonnegative(),
 });

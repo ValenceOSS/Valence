@@ -1,18 +1,18 @@
-import type { AudioCodec } from '@ValenceContracts/schemas/ParsedRelease';
+import type { AudioCodec } from "@ValenceContracts/schemas/ParsedRelease";
 
 const CODECS: readonly [RegExp, AudioCodec][] = [
-  [/\batmos\b|\bddpa\b/i, 'atmos'],
-  [/\btrue ?hd\b/i, 'truehd'],
-  [/\bdts[ -]?x\b/i, 'dtsx'],
-  [/\bdts[ -]?hd[ -]?(ma|master)\b/i, 'dtsHdMa'],
-  [/\bdts\b(?![ -]?(hd|x)\b)/i, 'dts'],
-  [/\beac-?3\b|\bddp(a|\d|\b)|\bdd\+|\bdolby digital plus\b/i, 'eac3'],
-  [/\bac-?3\b|\bdd ?\d|\bdd\b(?!\+)/i, 'ac3'],
-  [/\bflac\b/i, 'flac'],
-  [/\baac(\d|\b)/i, 'aac'],
-  [/\bopus\b/i, 'opus'],
-  [/\bmp3\b/i, 'mp3'],
-  [/\bl?pcm\b/i, 'pcm'],
+  [/\batmos\b|\bddpa\b/i, "atmos"],
+  [/\btrue ?hd\b/i, "truehd"],
+  [/\bdts[ -]?x\b/i, "dtsx"],
+  [/\bdts[ -]?hd[ -]?(ma|master)\b/i, "dtsHdMa"],
+  [/\bdts\b(?![ -]?(hd|x)\b)/i, "dts"],
+  [/\beac-?3\b|\bddp(a|\d|\b)|\bdd\+|\bdolby digital plus\b/i, "eac3"],
+  [/\bac-?3\b|\bdd ?\d|\bdd\b(?!\+)/i, "ac3"],
+  [/\bflac\b/i, "flac"],
+  [/\baac(\d|\b)/i, "aac"],
+  [/\bopus\b/i, "opus"],
+  [/\bmp3\b/i, "mp3"],
+  [/\bl?pcm\b/i, "pcm"],
 ];
 
 /**

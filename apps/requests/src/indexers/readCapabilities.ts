@@ -1,23 +1,23 @@
-import { z } from 'zod';
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import type { IndexerCapabilities, IndexerSearchMode } from '@ValenceContracts/schemas/Indexer';
-import { saying } from '@ValenceI18n/saying';
+import { z } from "zod";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import type { IndexerCapabilities, IndexerSearchMode } from "@ValenceContracts/schemas/Indexer";
+import { toMessage } from "@ValenceI18n/toMessage";
 
-const NamedSchema = z.object({ '@id': z.string(), '@name': z.string().default('') });
+const NamedSchema = z.object({ "@id": z.string(), "@name": z.string().default("") });
 
 const ModeSchema = z.union([
   z.object({
-    '@available': z.string().default('no'),
-    '@supportedParams': z.string().default('q'),
+    "@available": z.string().default("no"),
+    "@supportedParams": z.string().default("q"),
   }),
-  z.literal('').transform(() => ({ '@available': 'no', '@supportedParams': '' })),
+  z.literal("").transform(() => ({ "@available": "no", "@supportedParams": "" })),
 ]);
 
 const CapsSchema = z.object({
   caps: z.object({
-    limits: z.union([z.object({ '@max': z.string().optional() }), z.literal('')]).optional(),
+    limits: z.union([z.object({ "@max": z.string().optional() }), z.literal("")]).optional(),
     searching: z
-      .union([z.record(z.string(), ModeSchema), z.literal('').transform(() => ({}))])
+      .union([z.record(z.string(), ModeSchema), z.literal("").transform(() => ({}))])
       .default({}),
     categories: z
       .union([
@@ -26,19 +26,19 @@ const CapsSchema = z.object({
             .array(NamedSchema.extend({ subcat: z.array(NamedSchema).default([]) }))
             .default([]),
         }),
-        z.literal('').transform(() => ({ category: [] })),
+        z.literal("").transform(() => ({ category: [] })),
       ])
       .default({ category: [] }),
   }),
 });
 
 const MODES: Record<string, IndexerSearchMode> = {
-  search: 'search',
-  'tv-search': 'tv',
-  'movie-search': 'movie',
-  'music-search': 'music',
-  'audio-search': 'music',
-  'book-search': 'book',
+  search: "search",
+  "tv-search": "tv",
+  "movie-search": "movie",
+  "music-search": "music",
+  "audio-search": "music",
+  "book-search": "book",
 };
 
 /**
@@ -48,7 +48,7 @@ const MODES: Record<string, IndexerSearchMode> = {
  * @returns The number.
  */
 const readWhole = (text: string | undefined): number | null => {
-  const value = Number.parseInt(text ?? '', 10);
+  const value = Number.parseInt(text ?? "", 10);
 
   return Number.isFinite(value) && value > 0 ? value : null;
 };
@@ -65,7 +65,9 @@ const readCapabilities = (document: object): IndexerCapabilities => {
   const read = CapsSchema.safeParse(document);
 
   if (!read.success) {
-    throw new IndexerFailure(saying('requests.indexers.readCapabilities.theIndexerDidNotSayWhat'));
+    throw new IndexerFailure(
+      toMessage("requests.indexers.readCapabilities.theIndexerDidNotSayWhat"),
+    );
   }
 
   const { caps } = read.data;
@@ -74,37 +76,37 @@ const readCapabilities = (document: object): IndexerCapabilities => {
   for (const [tag, support] of Object.entries(caps.searching)) {
     const mode = MODES[tag];
 
-    if (mode !== undefined && support['@available'] === 'yes' && !modes.has(mode)) {
+    if (mode !== undefined && support["@available"] === "yes" && !modes.has(mode)) {
       modes.set(
         mode,
-        support['@supportedParams']
-          .split(',')
+        support["@supportedParams"]
+          .split(",")
           .map((parameter) => parameter.trim())
-          .filter((parameter) => parameter !== ''),
+          .filter((parameter) => parameter !== ""),
       );
     }
   }
 
   return {
     categories: caps.categories.category.flatMap((category) => {
-      const id = readWhole(category['@id']);
+      const id = readWhole(category["@id"]);
 
       return id === null
         ? []
         : [
             {
               id,
-              name: category['@name'],
+              name: category["@name"],
               subcategories: category.subcat.flatMap((sub) => {
-                const subId = readWhole(sub['@id']);
+                const subId = readWhole(sub["@id"]);
 
-                return subId === null ? [] : [{ id: subId, name: sub['@name'] }];
+                return subId === null ? [] : [{ id: subId, name: sub["@name"] }];
               }),
             },
           ];
     }),
     modes: [...modes].map(([mode, parameters]) => ({ mode, parameters })),
-    limit: typeof caps.limits === 'object' ? readWhole(caps.limits['@max']) : null,
+    limit: typeof caps.limits === "object" ? readWhole(caps.limits["@max"]) : null,
   };
 };
 

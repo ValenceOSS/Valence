@@ -1,14 +1,14 @@
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import sharp from 'sharp';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import { lightFlag } from './lightFlag';
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import sharp from "sharp";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import { lightFlag } from "./lightFlag";
 
 const EDGE = 600;
 
 const COUNTRY = /^[A-Z]{2}$/;
 
-const WORLD = 'GL';
+const WORLD = "GL";
 
 type FlagCovers = {
   read: (country: string) => Promise<Uint8Array | null>;
@@ -48,7 +48,7 @@ const createFlagCovers = ({
   onMade = () => undefined,
 }: {
   directory: string;
-  web: Pick<MusicWeb, 'bytes'>;
+  web: Pick<MusicWeb, "bytes">;
   onMade?: (country: string) => void;
 }): FlagCovers => ({
   forget: () => rm(directory, { recursive: true, force: true }),
@@ -78,7 +78,7 @@ const createFlagCovers = ({
       }
 
       flag = new Uint8Array(
-        await sharp(read).resize(EDGE, EDGE, { fit: 'cover' }).removeAlpha().raw().toBuffer(),
+        await sharp(read).resize(EDGE, EDGE, { fit: "cover" }).removeAlpha().raw().toBuffer(),
       );
     }
 

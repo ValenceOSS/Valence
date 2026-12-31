@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import type { RadioBrowse } from '@ValenceContracts/schemas/RadioStation';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import type { RadioBrowse } from "@ValenceContracts/schemas/RadioStation";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
-const DIRECTORY = 'https://de1.api.radio-browser.info/json';
+const DIRECTORY = "https://de1.api.radio-browser.info/json";
 
 const TAGS = 60;
 
@@ -34,7 +34,7 @@ const readRadioBrowse = async (web: MusicWeb): Promise<RadioBrowse> => {
   return {
     tags: TagsSchema.parse(tags).flatMap((tag) => (tag === null ? [] : [tag.name])),
     countries: CountriesSchema.parse(countries).flatMap((country) =>
-      country === null || country.iso_3166_1 === ''
+      country === null || country.iso_3166_1 === ""
         ? []
         : [{ code: country.iso_3166_1, name: country.name }],
     ),

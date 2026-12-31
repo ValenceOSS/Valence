@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { saveControlsConnectedApps } from '@ValenceClient/admin/fetchAdmin';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { failureOfAnswer } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { saveControlsConnectedApps } from "@ValenceClient/admin/fetchAdmin";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { failureOfAnswer } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Whether Valence works the connected apps libraries hand their requests to, from a title's page,
@@ -21,23 +21,23 @@ const ConnectedAppsControl = () => {
   const isOn = shown ?? admin.data?.settings.controlsConnectedApps ?? false;
 
   return (
-    <SettingList isInset>
-      <SettingRow
-        title={say(
-          'screens.adminArea.arrAppsPanel.connectedAppsControl.controlConnectedAppsFromValence',
+    <List inset>
+      <ListRow
+        title={t(
+          "screens.adminArea.arrAppsPanel.connectedAppsControl.controlConnectedAppsFromValence",
         )}
-        description={say(
-          'screens.adminArea.arrAppsPanel.connectedAppsControl.letsYouSearchAConnectedApps',
+        description={t(
+          "screens.adminArea.arrAppsPanel.connectedAppsControl.letsYouSearchAConnectedApps",
         )}
       >
         <Switch
-          label={say(
-            'screens.adminArea.arrAppsPanel.connectedAppsControl.controlConnectedAppsFromValence',
+          label={t(
+            "screens.adminArea.arrAppsPanel.connectedAppsControl.controlConnectedAppsFromValence",
           )}
-          isLabelHidden
-          isOn={isOn}
+          hideLabel
+          checked={isOn}
           disabled={admin.data === undefined || isSaving}
-          onToggle={() => {
+          onCheckedChange={() => {
             const next = !isOn;
 
             setShown(next);
@@ -46,13 +46,13 @@ const ConnectedAppsControl = () => {
             void saveControlsConnectedApps(next)
               .then((saved) => {
                 tellOutcome(
-                  say(
-                    'screens.adminArea.arrAppsPanel.connectedAppsControl.connectedAppsSettingSaved',
+                  t(
+                    "screens.adminArea.arrAppsPanel.connectedAppsControl.connectedAppsSettingSaved",
                   ),
                   failureOfAnswer(
                     saved,
-                    say(
-                      'screens.adminArea.arrAppsPanel.connectedAppsControl.theConnectedAppsSettingCouldNot',
+                    t(
+                      "screens.adminArea.arrAppsPanel.connectedAppsControl.theConnectedAppsSettingCouldNot",
                     ),
                   ),
                 );
@@ -67,11 +67,11 @@ const ConnectedAppsControl = () => {
               });
           }}
         />
-      </SettingRow>
-    </SettingList>
+      </ListRow>
+    </List>
   );
 };
 
-ConnectedAppsControl.displayName = 'ConnectedAppsControl';
+ConnectedAppsControl.displayName = "ConnectedAppsControl";
 
 export { ConnectedAppsControl };

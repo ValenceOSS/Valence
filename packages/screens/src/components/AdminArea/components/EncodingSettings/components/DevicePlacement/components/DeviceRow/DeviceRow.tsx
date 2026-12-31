@@ -1,16 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
-import { ChevronDown as ChevronDownIcon, ChevronUp as ChevronUpIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { TextField } from '@ValenceUI/TextField';
-import { MOST_STREAMS_PER_DEVICE } from '@ValenceContracts/schemas/DevicePlacement';
-import { nameOfAccel } from '@ValenceScreens/admin/nameOfAccel';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { readMostStreams } from './readMostStreams';
-import type { DeviceRowProps } from './DeviceRow.types';
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown as ChevronDownIcon, ChevronUp as ChevronUpIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { MOST_STREAMS_PER_DEVICE } from "@ValenceContracts/schemas/DevicePlacement";
+import { nameOfAccel } from "@ValenceScreens/admin/nameOfAccel";
+import { t } from "@ValenceI18n/t";
+import { readMostStreams } from "./readMostStreams";
+import type { DeviceRowProps } from "./DeviceRow.types";
 
 const SAVES_AFTER_MS = 800;
 
@@ -25,11 +23,11 @@ const SAVES_AFTER_MS = 800;
  * @param onMove - Told to move the device up or down the order.
  */
 const DeviceRow = ({ device, isFirst, isLast, onChange, onMove }: DeviceRowProps) => {
-  const [mostStreams, setMostStreams] = useState(device.maxStreams?.toString() ?? '');
+  const [mostStreams, setMostStreams] = useState(device.maxStreams?.toString() ?? "");
   const saving = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setMostStreams(device.maxStreams?.toString() ?? '');
+    setMostStreams(device.maxStreams?.toString() ?? "");
   }, [device.maxStreams]);
 
   useEffect(
@@ -42,28 +40,27 @@ const DeviceRow = ({ device, isFirst, isLast, onChange, onMove }: DeviceRowProps
   );
 
   const encoders = device.probed
-    ? sayCount('screens.adminArea.devicePlacement.encodersChecked', device.encoders.length)
-    : say('screens.adminArea.devicePlacement.encodersNotChecked');
+    ? t("screens.adminArea.devicePlacement.encodersChecked", { count: device.encoders.length })
+    : t("screens.adminArea.devicePlacement.encodersNotChecked");
 
   return (
-    <SettingRow
+    <ListRow
       title={device.name}
       description={
         device.accels.length === 0
           ? encoders
-          : say('screens.adminArea.devicePlacement.deviceSummary', {
-              accels: device.accels.map((accel) => nameOfAccel(accel)).join(', '),
+          : t("screens.adminArea.devicePlacement.deviceSummary", {
+              accels: device.accels.map((accel) => nameOfAccel(accel)).join(", "),
               encoders,
             })
       }
     >
-      <span className="text-xs text-text-muted">
-        {say('screens.adminArea.devicePlacement.mostStreams')}
+      <span className="text-xs text-muted">
+        {t("screens.adminArea.devicePlacement.mostStreams")}
       </span>
 
-      <TextField
-        label={say('screens.adminArea.devicePlacement.mostStreamsOn', { device: device.name })}
-        isLabelHidden
+      <Input
+        aria-label={t("screens.adminArea.devicePlacement.mostStreamsOn", { device: device.name })}
         type="number"
         inputMode="numeric"
         min={1}
@@ -71,7 +68,7 @@ const DeviceRow = ({ device, isFirst, isLast, onChange, onMove }: DeviceRowProps
         size="sm"
         className="w-20"
         value={mostStreams}
-        placeholder={device.capacity > 0 ? device.capacity.toString() : say('common.noLimit')}
+        placeholder={device.capacity > 0 ? device.capacity.toString() : t("common.noLimit")}
         onValueChange={(typed) => {
           setMostStreams(typed);
 
@@ -93,43 +90,39 @@ const DeviceRow = ({ device, isFirst, isLast, onChange, onMove }: DeviceRowProps
       />
 
       <Button
-        variant="subtle"
+        variant="ghost"
         size="sm"
-        isIconOnly
-        label={say('screens.adminArea.devicePlacement.moveDeviceUp', { device: device.name })}
+        icon={ChevronUpIcon}
+        label={t("screens.adminArea.devicePlacement.moveDeviceUp", { device: device.name })}
         disabled={isFirst}
         onClick={() => {
           onMove(-1);
         }}
-      >
-        <Icon of={ChevronUpIcon} size={15} />
-      </Button>
+      />
 
       <Button
-        variant="subtle"
+        variant="ghost"
         size="sm"
-        isIconOnly
-        label={say('screens.adminArea.devicePlacement.moveDeviceDown', { device: device.name })}
+        icon={ChevronDownIcon}
+        label={t("screens.adminArea.devicePlacement.moveDeviceDown", { device: device.name })}
         disabled={isLast}
         onClick={() => {
           onMove(1);
         }}
-      >
-        <Icon of={ChevronDownIcon} size={15} />
-      </Button>
+      />
 
       <Switch
-        label={say('screens.adminArea.devicePlacement.useDevice', { device: device.name })}
-        isLabelHidden
-        isOn={device.isOn}
-        onToggle={() => {
+        label={t("screens.adminArea.devicePlacement.useDevice", { device: device.name })}
+        hideLabel
+        checked={device.isOn}
+        onCheckedChange={() => {
           onChange({ id: device.id, isOn: !device.isOn, maxStreams: device.maxStreams });
         }}
       />
-    </SettingRow>
+    </ListRow>
   );
 };
 
-DeviceRow.displayName = 'DeviceRow';
+DeviceRow.displayName = "DeviceRow";
 
 export { DeviceRow };

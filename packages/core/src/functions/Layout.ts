@@ -1,3 +1,3 @@
-type Layout = 'tv' | 'web';
+type Layout = "tv" | "web";
 
 export type { Layout };

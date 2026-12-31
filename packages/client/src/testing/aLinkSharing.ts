@@ -1,5 +1,5 @@
-import { NOTHING_SHARED } from '@ValenceContracts/constants/NOTHING_SHARED';
-import type { LinkSharing } from '@ValenceContracts/schemas/LinkSharing';
+import { NOTHING_SHARED } from "@ValenceContracts/constants/NOTHING_SHARED";
+import type { LinkSharing } from "@ValenceContracts/schemas/LinkSharing";
 
 /**
  * What a linked server is shared, with whatever a test cares about changed: by default one library,
@@ -10,7 +10,7 @@ import type { LinkSharing } from '@ValenceContracts/schemas/LinkSharing';
  */
 const aLinkSharing = (change: Partial<LinkSharing> = {}): LinkSharing => ({
   ...NOTHING_SHARED,
-  libraryIds: ['00000000-0000-4000-8000-0000000000f1'],
+  libraryIds: ["00000000-0000-4000-8000-0000000000f1"],
   ...change,
 });
 

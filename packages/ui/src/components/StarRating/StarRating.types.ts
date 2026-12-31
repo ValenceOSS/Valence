@@ -1,4 +1,4 @@
-type StarRatingSize = 'sm' | 'md' | 'lg';
+type StarRatingSize = "sm" | "md" | "lg";
 
 type StarRatingProps = {
   stars: number | null;

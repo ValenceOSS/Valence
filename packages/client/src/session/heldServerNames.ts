@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { SERVER_NAMES_KEY } from '@ValenceClient/session/SERVER_NAMES_KEY';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { SERVER_NAMES_KEY } from "@ValenceClient/session/SERVER_NAMES_KEY";
 
 const HeldNamesSchema = z.record(
   z.string().min(1),

@@ -1,15 +1,15 @@
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { seededShuffle } from '@ValenceServer/music/mixes/seededShuffle';
-import type { CatalogueSong } from '@ValenceServer/music/MusicService';
-import type { Mix, SuggestedSong } from '@ValenceServer/music/mixes/Mix';
-import type { PlayCount } from '@ValenceServer/music/mixes/MusicPlays';
-import type { DeezerSong } from '@ValenceServer/music/web/deezer/DeezerSong';
-import { say } from '@ValenceI18n/say';
-import { PLAYLIST_SEARCHES } from '@ValenceServer/music/mixes/PLAYLIST_SEARCHES';
-import { artistPictureUrl } from '@ValenceServer/requests/musicBrainz/artistPictureUrl';
-import { appleGenreOf } from '@ValenceServer/requests/apple/appleGenreOf';
-import { rankRecommendations } from '@ValenceServer/music/mixes/rankRecommendations';
-import { seedWeightOf } from '@ValenceServer/music/mixes/seedWeightOf';
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { seededShuffle } from "@ValenceServer/music/mixes/seededShuffle";
+import type { CatalogueSong } from "@ValenceServer/music/MusicService";
+import type { Mix, SuggestedSong } from "@ValenceServer/music/mixes/Mix";
+import type { PlayCount } from "@ValenceServer/music/mixes/MusicPlays";
+import type { DeezerSong } from "@ValenceServer/music/web/deezer/DeezerSong";
+import { t } from "@ValenceI18n/t";
+import { PLAYLIST_SEARCHES } from "@ValenceServer/music/mixes/PLAYLIST_SEARCHES";
+import { artistPictureUrl } from "@ValenceServer/requests/musicBrainz/artistPictureUrl";
+import { appleGenreOf } from "@ValenceServer/requests/apple/appleGenreOf";
+import { rankRecommendations } from "@ValenceServer/music/mixes/rankRecommendations";
+import { seedWeightOf } from "@ValenceServer/music/mixes/seedWeightOf";
 
 type SongSources = {
   findArtist: (name: string) => Promise<number | null>;
@@ -67,22 +67,22 @@ const PLAYLIST_SONGS = 30;
 
 const MOODS = [
   {
-    id: 'chill',
+    id: "chill",
     words: PLAYLIST_SEARCHES.chill,
-    title: () => say('server.music.mixes.chill'),
-    detail: () => say('server.music.mixes.chillDetail'),
+    title: () => t("server.music.mixes.chill"),
+    detail: () => t("server.music.mixes.chillDetail"),
   },
   {
-    id: 'workout',
+    id: "workout",
     words: PLAYLIST_SEARCHES.workout,
-    title: () => say('server.music.mixes.workout'),
-    detail: () => say('server.music.mixes.workoutDetail'),
+    title: () => t("server.music.mixes.workout"),
+    detail: () => t("server.music.mixes.workoutDetail"),
   },
   {
-    id: 'focus',
+    id: "focus",
     words: PLAYLIST_SEARCHES.focus,
-    title: () => say('phone.aReader.aReadingLook.focus'),
-    detail: () => say('server.music.mixes.focusDetail'),
+    title: () => t("phone.aReader.aReadingLook.focus"),
+    detail: () => t("server.music.mixes.focusDetail"),
   },
 ] as const;
 
@@ -134,7 +134,7 @@ const mostListenedOf = (
 const mixOf = (
   found: readonly DeezerSong[],
   owned: ReadonlyMap<string, CatalogueSong>,
-  mix: Pick<Mix, 'id' | 'kind' | 'title' | 'detail'>,
+  mix: Pick<Mix, "id" | "kind" | "title" | "detail">,
 ): Mix | null => {
   const seen = new Set<string>();
   const trackIds: string[] = [];
@@ -268,10 +268,10 @@ const buildSuggestedMixes = async ({
     ).flatMap((list) => list.slice(0, SONGS_EACH_NEW_ARTIST));
 
     return mixOf(seededShuffle(found, `${seed}:new-to-you`), owned, {
-      id: 'new-to-you',
-      kind: 'newToYou',
-      title: say('server.music.mixes.newToYou'),
-      detail: say('server.music.mixes.newToYouDetail'),
+      id: "new-to-you",
+      kind: "newToYou",
+      title: t("server.music.mixes.newToYou"),
+      detail: t("server.music.mixes.newToYouDetail"),
     });
   };
 
@@ -283,10 +283,10 @@ const buildSuggestedMixes = async ({
     );
 
     return mixOf(seededShuffle(found, `${seed}:deep-cuts`), owned, {
-      id: 'deep-cuts',
-      kind: 'deepCuts',
-      title: say('server.music.mixes.deepCuts'),
-      detail: say('server.music.mixes.deepCutsDetail'),
+      id: "deep-cuts",
+      kind: "deepCuts",
+      title: t("server.music.mixes.deepCuts"),
+      detail: t("server.music.mixes.deepCutsDetail"),
     });
   };
 
@@ -297,10 +297,10 @@ const buildSuggestedMixes = async ({
     ).flatMap((list) => list.slice(0, SONGS_EACH_RECORD));
 
     return mixOf(found, owned, {
-      id: 'new-releases',
-      kind: 'newReleases',
-      title: say('server.music.mixes.newReleases'),
-      detail: say('server.music.mixes.newReleasesDetail'),
+      id: "new-releases",
+      kind: "newReleases",
+      title: t("server.music.mixes.newReleases"),
+      detail: t("server.music.mixes.newReleasesDetail"),
     });
   };
 
@@ -319,10 +319,10 @@ const buildSuggestedMixes = async ({
 
     const made = mixOf(seededShuffle([...own, ...theirs], `${seed}:radio:${artist.name}`), owned, {
       id: `radio-${(at + 1).toString()}`,
-      kind: 'radio',
-      title: say('server.music.mixes.artistRadio', { artist: artist.name }),
-      detail: say('server.music.mixes.withArtistsAndMore', {
-        artists: related.slice(0, RADIO_NAMED).join(', '),
+      kind: "radio",
+      title: t("server.music.mixes.artistRadio", { artist: artist.name }),
+      detail: t("server.music.mixes.withArtistsAndMore", {
+        artists: related.slice(0, RADIO_NAMED).join(", "),
       }),
     });
 
@@ -361,9 +361,9 @@ const buildSuggestedMixes = async ({
 
     return mixOf(seededShuffle(found, `${seed}:genre:${name}`), owned, {
       id: `discovery-${(at + 1).toString()}`,
-      kind: 'genreDiscovery',
-      title: say('server.music.mixes.genreDiscovery', { genre: name }),
-      detail: say('server.music.mixes.genreDiscoveryDetail', { genre: name }),
+      kind: "genreDiscovery",
+      title: t("server.music.mixes.genreDiscovery", { genre: name }),
+      detail: t("server.music.mixes.genreDiscoveryDetail", { genre: name }),
     });
   };
 
@@ -380,9 +380,9 @@ const buildSuggestedMixes = async ({
       owned,
       {
         id: `throwback-${decade}`,
-        kind: 'throwback',
-        title: say('server.music.mixes.throwback', { decade }),
-        detail: say('server.music.mixes.throwbackDetail', { decade }),
+        kind: "throwback",
+        title: t("server.music.mixes.throwback", { decade }),
+        detail: t("server.music.mixes.throwbackDetail", { decade }),
       },
     );
 
@@ -395,7 +395,7 @@ const buildSuggestedMixes = async ({
       owned,
       {
         id: `mood-${id}`,
-        kind: 'mood',
+        kind: "mood",
         title: title(),
         detail: detail(),
       },

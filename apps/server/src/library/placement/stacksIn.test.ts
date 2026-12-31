@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
-import { stacksIn } from './stacksIn';
+import { describe, expect, it } from "vitest";
+import { stacksIn } from "./stacksIn";
 
-const FOLDER = '/movies/Film (1999)';
+const FOLDER = "/movies/Film (1999)";
 
-describe('stacksIn', () => {
-  it('joins the parts of a film kept as several files, in order, under its first', () => {
+describe("stacksIn", () => {
+  it("joins the parts of a film kept as several files, in order, under its first", () => {
     const paths = [
       `${FOLDER}/Film (1999) - cd2.mkv`,
       `${FOLDER}/Film (1999) - cd1.mkv`,
@@ -16,7 +16,7 @@ describe('stacksIn', () => {
         [
           `${FOLDER}/Film (1999) - cd1.mkv`,
           {
-            name: 'Film (1999)',
+            name: "Film (1999)",
             parts: [
               `${FOLDER}/Film (1999) - cd1.mkv`,
               `${FOLDER}/Film (1999) - cd2.mkv`,
@@ -28,7 +28,7 @@ describe('stacksIn', () => {
     );
   });
 
-  it('joins parts that name themselves by letter', () => {
+  it("joins parts that name themselves by letter", () => {
     const paths = [`${FOLDER}/Film (1999) - partb.mkv`, `${FOLDER}/Film (1999) - parta.mkv`];
 
     expect(stacksIn(paths).get(`${FOLDER}/Film (1999) - parta.mkv`)?.parts).toEqual([
@@ -37,7 +37,7 @@ describe('stacksIn', () => {
     ]);
   });
 
-  it('leaves alone a lone part, parts with one missing, and parts of two different films', () => {
+  it("leaves alone a lone part, parts with one missing, and parts of two different films", () => {
     expect(stacksIn([`${FOLDER}/Film (1999) - cd1.mkv`]).size).toBe(0);
     expect(
       stacksIn([`${FOLDER}/Film (1999) - cd1.mkv`, `${FOLDER}/Film (1999) - cd3.mkv`]).size,
@@ -47,12 +47,12 @@ describe('stacksIn', () => {
     ).toBe(0);
   });
 
-  it('keeps parts in different folders apart, and parts named by different words', () => {
+  it("keeps parts in different folders apart, and parts named by different words", () => {
     expect(stacksIn([`/movies/A/Film - cd1.mkv`, `/movies/B/Film - cd2.mkv`]).size).toBe(0);
     expect(stacksIn([`${FOLDER}/Film - cd1.mkv`, `${FOLDER}/Film - part2.mkv`]).size).toBe(0);
   });
 
-  it('joins nothing where two files claim the same part', () => {
+  it("joins nothing where two files claim the same part", () => {
     expect(
       stacksIn([`${FOLDER}/Film - cd1.mkv`, `${FOLDER}/Film - cd1.avi`, `${FOLDER}/Film - cd2.mkv`])
         .size,

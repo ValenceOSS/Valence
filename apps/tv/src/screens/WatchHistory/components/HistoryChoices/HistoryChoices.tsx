@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react';
-import { Alert } from 'react-native';
-import { useQueryClient } from '@tanstack/react-query';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { findTheEpisodeAfter } from '@ValenceClient/library/findTheEpisodeAfter';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { ChoicePanel } from '@ValenceTv/components/ChoicePanel/ChoicePanel';
-import { useMenuToClose } from '@ValenceTv/navigation/useMenuToClose';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { HistoryChoicesProps } from './HistoryChoices.types';
-import { say } from '@ValenceI18n/say';
+import { useEffect, useState } from "react";
+import { Alert } from "react-native";
+import { useQueryClient } from "@tanstack/react-query";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import { findTheEpisodeAfter } from "@ValenceClient/library/findTheEpisodeAfter";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { ChoicePanel } from "@ValenceTv/components/ChoicePanel/ChoicePanel";
+import { useMenuToClose } from "@ValenceTv/navigation/useMenuToClose";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { HistoryChoicesProps } from "./HistoryChoices.types";
+import { t } from "@ValenceI18n/t";
 
 type Found = { after: string; next: MediaSummary | null };
 
@@ -38,7 +38,7 @@ const HistoryChoices = ({
   const cache = useQueryClient();
   const { latest } = watched;
   const isEpisode = latest.seriesTitle !== null;
-  const name = latest.seriesTitle ?? latest.title ?? say('common.something');
+  const name = latest.seriesTitle ?? latest.title ?? t("common.something");
   const resume = resumeFor(progress, latest.mediaItemId);
   const known = progress.get(latest.mediaItemId);
   const isDone = known === undefined ? latest.isFinished : known.isFinished;
@@ -83,8 +83,8 @@ const HistoryChoices = ({
           ? []
           : [
               {
-                id: 'resume',
-                label: say('common.resumeFromResume', { resume: formatDuration(resume) }),
+                id: "resume",
+                label: t("common.resumeFromResume", { resume: formatDuration(resume) }),
                 isCurrent: false,
               },
             ]),
@@ -92,26 +92,26 @@ const HistoryChoices = ({
           ? []
           : [
               {
-                id: 'next',
-                label: say('tv.watchHistory.historyChoices.playTheNextEpisode'),
-                detail: say('tv.placeOfEpisode.sValueEValue2', {
+                id: "next",
+                label: t("tv.watchHistory.historyChoices.playTheNextEpisode"),
+                detail: t("tv.placeOfEpisode.sValueEValue2", {
                   value: (next.seasonNumber ?? 1).toString(),
                   value2: describeEpisodeNumbers(next.episodeNumber ?? 1, next.episodeNumberEnd),
                 }),
                 isCurrent: false,
               },
             ]),
-        { id: 'start', label: say('tv.filmPage.playFromTheBeginning'), isCurrent: false },
+        { id: "start", label: t("tv.filmPage.playFromTheBeginning"), isCurrent: false },
         {
-          id: 'page',
+          id: "page",
           label: isEpisode
-            ? say('tv.watchHistory.historyChoices.goToTheShow')
-            : say('tv.watchHistory.historyChoices.goToTheFilm'),
+            ? t("tv.watchHistory.historyChoices.goToTheShow")
+            : t("tv.watchHistory.historyChoices.goToTheFilm"),
           isCurrent: false,
         },
         {
-          id: 'forget',
-          label: say('tv.watchHistory.historyChoices.removeFromHistory'),
+          id: "forget",
+          label: t("tv.watchHistory.historyChoices.removeFromHistory"),
           isCurrent: false,
         },
       ]}
@@ -119,33 +119,33 @@ const HistoryChoices = ({
         onClose();
 
         switch (id) {
-          case 'resume':
+          case "resume":
             onPlay(latest.mediaItemId, resume ?? 0);
             break;
-          case 'next':
+          case "next":
             if (next !== null) {
               onPlay(next.id, 0);
             }
             break;
-          case 'start':
+          case "start":
             onPlay(latest.mediaItemId, 0);
             break;
-          case 'page':
+          case "page":
             onOpen({
-              kind: isEpisode ? 'show' : 'film',
+              kind: isEpisode ? "show" : "film",
               mediaId: latest.mediaItemId,
               seriesId: latest.seriesId,
             });
             break;
           default:
             Alert.alert(
-              say('common.forgetTitle', { title: name }),
-              say('phone.theAccount.theHistory.itIsTakenOffYourHistory'),
+              t("common.forgetTitle", { title: name }),
+              t("phone.theAccount.theHistory.itIsTakenOffYourHistory"),
               [
-                { text: say('common.keepIt'), style: 'cancel' },
+                { text: t("common.keepIt"), style: "cancel" },
                 {
-                  text: say('common.forget'),
-                  style: 'destructive',
+                  text: t("common.forget"),
+                  style: "destructive",
                   onPress: () => {
                     onForget(watched);
                   },
@@ -158,6 +158,6 @@ const HistoryChoices = ({
   );
 };
 
-HistoryChoices.displayName = 'HistoryChoices';
+HistoryChoices.displayName = "HistoryChoices";
 
 export { HistoryChoices };

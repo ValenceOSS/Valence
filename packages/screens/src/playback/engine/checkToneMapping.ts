@@ -1,8 +1,8 @@
-import type { ToneMappingCheck } from '@ValenceClient/playback/ToneMappingCheck';
-import { PICTURE_SHADER } from './PICTURE_SHADER';
-import { TONE_MAPPING_PROBES } from './TONE_MAPPING_PROBES';
-import { bytesOf } from './hevc/bytesOf';
-import { prepareHdrDecoding } from './prepareHdrDecoding';
+import type { ToneMappingCheck } from "@ValenceClient/playback/ToneMappingCheck";
+import { PICTURE_SHADER } from "./PICTURE_SHADER";
+import { TONE_MAPPING_PROBES } from "./TONE_MAPPING_PROBES";
+import { bytesOf } from "./hevc/bytesOf";
+import { prepareHdrDecoding } from "./prepareHdrDecoding";
 
 const TOLERANCE = 8;
 
@@ -19,7 +19,7 @@ const ROW_ALIGNMENT = 256;
  * @returns The frame, or why there is none: this browser will not take the decoder's settings, or
  *   took them and gave no frame back.
  */
-const decodeProbe = async (probe: Probe): Promise<VideoFrame | 'notDecodable' | 'notDecoded'> => {
+const decodeProbe = async (probe: Probe): Promise<VideoFrame | "notDecodable" | "notDecoded"> => {
   const frameBytes = bytesOf(probe.frame);
   const prepared = prepareHdrDecoding({
     codec: probe.codec,
@@ -30,9 +30,9 @@ const decodeProbe = async (probe: Probe): Promise<VideoFrame | 'notDecodable' | 
       ...(probe.description === null ? {} : { description: bytesOf(probe.description) }),
     },
     containerColour: {
-      primaries: 'bt2020',
-      transfer: 'pq',
-      matrix: 'bt2020-ncl',
+      primaries: "bt2020",
+      transfer: "pq",
+      matrix: "bt2020-ncl",
       fullRange: false,
     },
     firstKey: frameBytes,
@@ -42,7 +42,7 @@ const decodeProbe = async (probe: Probe): Promise<VideoFrame | 'notDecodable' | 
     prepared === null ||
     (await VideoDecoder.isConfigSupported(prepared.config)).supported !== true
   ) {
-    return 'notDecodable';
+    return "notDecodable";
   }
 
   return new Promise((resolve) => {
@@ -51,21 +51,21 @@ const decodeProbe = async (probe: Probe): Promise<VideoFrame | 'notDecodable' | 
         resolve(frame);
       },
       error: () => {
-        resolve('notDecoded');
+        resolve("notDecoded");
       },
     });
 
     decoder.configure(prepared.config);
     decoder.decode(
-      new EncodedVideoChunk({ type: 'key', timestamp: 0, data: prepared.rewrite(frameBytes) }),
+      new EncodedVideoChunk({ type: "key", timestamp: 0, data: prepared.rewrite(frameBytes) }),
     );
     void decoder
       .flush()
       .then(() => {
-        resolve('notDecoded');
+        resolve("notDecoded");
       })
       .catch(() => {
-        resolve('notDecoded');
+        resolve("notDecoded");
       })
       .finally(() => {
         decoder.close();
@@ -90,24 +90,24 @@ const decodeProbe = async (probe: Probe): Promise<VideoFrame | 'notDecodable' | 
 const checkToneMapping = async (codec: string): Promise<ToneMappingCheck> => {
   const probe = TONE_MAPPING_PROBES.find((one) => one.codec === codec);
 
-  if (probe === undefined || typeof VideoDecoder === 'undefined') {
-    return { outcome: 'notDecodable' };
+  if (probe === undefined || typeof VideoDecoder === "undefined") {
+    return { outcome: "notDecodable" };
   }
 
-  if (!('gpu' in navigator)) {
-    return { outcome: 'noWebGpu' };
+  if (!("gpu" in navigator)) {
+    return { outcome: "noWebGpu" };
   }
 
   const adapter = await navigator.gpu.requestAdapter();
   const device = adapter === null ? null : await adapter.requestDevice().catch(() => null);
 
   if (device === null) {
-    return { outcome: 'noWebGpu' };
+    return { outcome: "noWebGpu" };
   }
 
-  const frame = await decodeProbe(probe).catch(() => 'notDecoded' as const);
+  const frame = await decodeProbe(probe).catch(() => "notDecoded" as const);
 
-  if (typeof frame === 'string') {
+  if (typeof frame === "string") {
     device.destroy();
 
     return { outcome: frame };
@@ -118,14 +118,14 @@ const checkToneMapping = async (codec: string): Promise<ToneMappingCheck> => {
     const rowBytes = Math.ceil((size * 4) / ROW_ALIGNMENT) * ROW_ALIGNMENT;
     const module = device.createShaderModule({ code: PICTURE_SHADER });
     const pipeline = device.createRenderPipeline({
-      layout: 'auto',
-      vertex: { module, entryPoint: 'vertexMain' },
-      fragment: { module, entryPoint: 'fragmentMain', targets: [{ format: 'rgba8unorm' }] },
-      primitive: { topology: 'triangle-list' },
+      layout: "auto",
+      vertex: { module, entryPoint: "vertexMain" },
+      fragment: { module, entryPoint: "fragmentMain", targets: [{ format: "rgba8unorm" }] },
+      primitive: { topology: "triangle-list" },
     });
     const target = device.createTexture({
       size: [size, size],
-      format: 'rgba8unorm',
+      format: "rgba8unorm",
       usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC,
     });
     const grade = device.createBuffer({ size: 32, usage: GPUBufferUsage.UNIFORM });
@@ -139,8 +139,8 @@ const checkToneMapping = async (codec: string): Promise<ToneMappingCheck> => {
         {
           view: target.createView(),
           clearValue: { r: 0, g: 0, b: 0, a: 1 },
-          loadOp: 'clear',
-          storeOp: 'store',
+          loadOp: "clear",
+          storeOp: "store",
         },
       ],
     });
@@ -170,10 +170,10 @@ const checkToneMapping = async (codec: string): Promise<ToneMappingCheck> => {
       new Uint8Array(readback.getMappedRange())[(size / 2) * rowBytes + (size / 2) * 4] ?? 0;
 
     return Math.abs(centre - ENCODED_GREY) <= TOLERANCE
-      ? { outcome: 'trusted' }
-      : { outcome: 'changed', grey: centre };
+      ? { outcome: "trusted" }
+      : { outcome: "changed", grey: centre };
   } catch (error) {
-    return { outcome: 'failed', reason: error instanceof Error ? error.message : String(error) };
+    return { outcome: "failed", reason: error instanceof Error ? error.message : String(error) };
   } finally {
     frame.close();
     device.destroy();

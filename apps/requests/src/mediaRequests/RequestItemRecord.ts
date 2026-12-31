@@ -1,6 +1,7 @@
-import type { RequestItem } from '@ValenceContracts/schemas/MediaRequest';
-import type { ReleaseIdentity } from '@ValenceRequests/mediaRequests/ReleaseIdentity';
-import type { RecordStore } from '@ValenceRequests/stores/RecordStore';
+import type { RequestItem } from "@ValenceContracts/schemas/MediaRequest";
+import type { ReleaseIdentity } from "@ValenceRequests/mediaRequests/ReleaseIdentity";
+import type { BulkRecordStore } from "@ValenceRequests/stores/BulkRecordStore";
+import type { RecordStore } from "@ValenceRequests/stores/RecordStore";
 
 type RequestItemRecord = RequestItem & {
   requestId: string;
@@ -13,8 +14,9 @@ type RequestItemRecord = RequestItem & {
   missingFrom?: ReleaseIdentity[];
 };
 
-type RequestItemStore = RecordStore<RequestItemRecord> & {
-  listOf?: (requestId: string) => Promise<RequestItemRecord[]>;
-};
+type RequestItemStore = RecordStore<RequestItemRecord> &
+  BulkRecordStore<RequestItemRecord> & {
+    listOf?: (requestId: string) => Promise<RequestItemRecord[]>;
+  };
 
 export type { RequestItemRecord, RequestItemStore };

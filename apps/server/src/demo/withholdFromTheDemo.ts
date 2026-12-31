@@ -1,5 +1,5 @@
-import { DEMO_WITHHOLDS } from '@ValenceServer/demo/DEMO_WITHHOLDS';
-import type { GrantedPermission } from '@ValenceContracts/schemas/Permission';
+import { DEMO_WITHHOLDS } from "@ValenceServer/demo/DEMO_WITHHOLDS";
+import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
 
 /**
  * What a shared demo account holds once what it may never do is taken away, whatever its roles say.

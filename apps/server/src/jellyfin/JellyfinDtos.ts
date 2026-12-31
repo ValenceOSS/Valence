@@ -1,4 +1,4 @@
-type JellyfinItemKind = 'Movie' | 'Series' | 'Season' | 'Episode' | 'CollectionFolder';
+type JellyfinItemKind = "Movie" | "Series" | "Season" | "Episode" | "CollectionFolder";
 
 type JellyfinUserData = {
   PlaybackPositionTicks: number;
@@ -16,7 +16,7 @@ type JellyfinPerson = {
   Name: string;
   Id: string;
   Role: string;
-  Type: 'Actor';
+  Type: "Actor";
 };
 
 type JellyfinMediaStream = {
@@ -27,7 +27,7 @@ type JellyfinMediaStream = {
   IsDefault: boolean;
   IsForced: boolean;
   IsExternal: boolean;
-  Type: 'Video' | 'Audio' | 'Subtitle';
+  Type: "Video" | "Audio" | "Subtitle";
   Index: number;
   IsTextSubtitleStream?: boolean;
   SupportsExternalStream?: boolean;
@@ -48,9 +48,9 @@ type JellyfinMediaStream = {
 };
 
 type JellyfinMediaSource = {
-  Protocol: 'File';
+  Protocol: "File";
   Id: string;
-  Type: 'Default';
+  Type: "Default";
   Container: string;
   Size?: number;
   Name: string;
@@ -76,12 +76,12 @@ type JellyfinMediaSource = {
   DefaultAudioStreamIndex?: number;
   DefaultSubtitleStreamIndex?: number;
   TranscodingUrl?: string;
-  TranscodingSubProtocol?: 'hls' | 'http';
+  TranscodingSubProtocol?: "hls" | "http";
   TranscodingContainer?: string;
   DirectStreamUrl?: string;
   HasSegments?: boolean;
   RequiredHttpHeaders: Record<string, string>;
-  VideoType: 'VideoFile';
+  VideoType: "VideoFile";
   UseMostCompatibleTranscodingProfile: boolean;
 };
 
@@ -106,7 +106,7 @@ type JellyfinItem = {
   ParentIndexNumber?: number;
   IsFolder: boolean;
   Type: JellyfinItemKind;
-  CollectionType?: 'movies' | 'tvshows';
+  CollectionType?: "movies" | "tvshows";
   ParentId?: string;
   SeriesName?: string;
   SeriesId?: string;
@@ -123,9 +123,9 @@ type JellyfinItem = {
   Studios: [];
   GenreItems?: { Name: string; Id: string }[];
   ProviderIds?: Record<string, string>;
-  LocationType: 'FileSystem' | 'Virtual';
-  MediaType: 'Video' | 'Unknown';
-  VideoType?: 'VideoFile';
+  LocationType: "FileSystem" | "Virtual";
+  MediaType: "Video" | "Unknown";
+  VideoType?: "VideoFile";
   Container?: string;
   Width?: number;
   Height?: number;
@@ -140,7 +140,7 @@ type JellyfinItem = {
   LocalTrailerCount?: number;
   SpecialFeatureCount?: number;
   Status?: string;
-  PlayAccess: 'Full';
+  PlayAccess: "Full";
   EnableMediaSourceDisplay: boolean;
   ImageBlurHashes: Record<string, Record<string, string>>;
   Tags: string[];
@@ -173,7 +173,7 @@ type JellyfinUser = {
     SubtitleLanguagePreference: string;
     DisplayMissingEpisodes: boolean;
     GroupedFolders: string[];
-    SubtitleMode: 'Default';
+    SubtitleMode: "Default";
     DisplayCollectionsView: boolean;
     EnableLocalPassword: boolean;
     OrderedViews: string[];
@@ -208,7 +208,7 @@ type JellyfinUser = {
     EnablePublicSharing: boolean;
     AuthenticationProviderId: string;
     PasswordResetProviderId: string;
-    SyncPlayAccess: 'None';
+    SyncPlayAccess: "None";
   };
 };
 

@@ -1,30 +1,40 @@
-import { Broadcast } from '@keyline-icons/react-native';
-import { useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Alert, FlatList, StyleSheet, View } from 'react-native';
-import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { useQuery } from '@tanstack/react-query';
-import { AFilterChips } from '@ValenceMobile/components/AFilterChips/AFilterChips';
-import { ALivePlayer } from '@ValenceMobile/components/ALivePlayer/ALivePlayer';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import { TheSearchBox } from '@ValenceMobile/components/TheSearch/components/TheSearchBox/TheSearchBox';
-import { AChannelRow } from '@ValenceMobile/components/TheLiveTv/components/AChannelRow/AChannelRow';
-import { ACatchUpSheet } from '@ValenceMobile/components/TheLiveTv/components/ACatchUpSheet/ACatchUpSheet';
-import { whenNoSheetIsLeaving } from '@ValenceMobile/components/ABottomSheet/whenNoSheetIsLeaving';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { groupsOf } from '@ValenceClient/live/groupsOf';
-import { LIVE_SHOWING } from '@ValenceClient/live/LIVE_SHOWING';
-import { narrowLiveChannels } from '@ValenceClient/live/narrowLiveChannels';
-import { onNowAndNext } from '@ValenceClient/live/onNowAndNext';
-import type { LiveChannel, LiveProgramme, LiveRecording } from '@ValenceContracts/schemas/LiveTv';
-import { useKeepLiveChannel } from '@ValenceClient/live/useKeepLiveChannel';
-import { useLiveWindow } from '@ValenceClient/live/useLiveWindow';
-import { liveQueries } from '@ValenceClient/query/liveQueries';
-import type { TheLiveTvProps } from './TheLiveTv.types';
-import { say } from '@ValenceI18n/say';
-import { TABS_FOLLOW_SCROLLING } from '@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { Broadcast } from "@keyline-icons/react-native";
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { Alert, FlatList, StyleSheet, View } from "react-native";
+import type { NativeScrollEvent, NativeSyntheticEvent } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { useQuery } from "@tanstack/react-query";
+import { AFilterChips } from "@ValenceMobile/components/AFilterChips/AFilterChips";
+import { ALivePlayer } from "@ValenceMobile/components/ALivePlayer/ALivePlayer";
+import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
+import { TheSearchBox } from "@ValenceMobile/components/TheSearch/components/TheSearchBox/TheSearchBox";
+import { AChannelRow } from "@ValenceMobile/components/TheLiveTv/components/AChannelRow/AChannelRow";
+import { ACatchUpSheet } from "@ValenceMobile/components/TheLiveTv/components/ACatchUpSheet/ACatchUpSheet";
+import { whenNoSheetIsLeaving } from "@ValenceMobile/components/ABottomSheet/whenNoSheetIsLeaving";
+import { IS_SHUT_AWAY } from "@ValenceMobile/components/SignedIn/IS_SHUT_AWAY";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { groupsOf } from "@ValenceClient/live/groupsOf";
+import { LIVE_SHOWING } from "@ValenceClient/live/LIVE_SHOWING";
+import { narrowLiveChannels } from "@ValenceClient/live/narrowLiveChannels";
+import { onNowAndNext } from "@ValenceClient/live/onNowAndNext";
+import type { LiveChannel, LiveProgramme, LiveRecording } from "@ValenceContracts/schemas/LiveTv";
+import { useKeepLiveChannel } from "@ValenceClient/live/useKeepLiveChannel";
+import { useLiveWindow } from "@ValenceClient/live/useLiveWindow";
+import { liveQueries } from "@ValenceClient/query/liveQueries";
+import type { TheLiveTvProps } from "./TheLiveTv.types";
+import { t } from "@ValenceI18n/t";
+import { TABS_FOLLOW_SCROLLING } from "@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const SCROLLED = 4;
 
@@ -48,8 +58,8 @@ const styles = StyleSheet.create({
 });
 
 /**
- * The guide's programmes by the channel each is on, so a row finds its own without reading the whole
- * guide again.
+ * The guide's programmes by the channel each is on, so a row finds its own without reading the
+ * whole guide again.
  *
  * @param programmes - Every programme in the guide.
  * @returns Each channel's programmes.
@@ -82,7 +92,7 @@ const keyOfChannel = (channel: LiveChannel) => channel.id;
  * Says a channel could not be kept as a favourite.
  */
 const failedToKeep = () => {
-  Alert.alert(say('screens.liveTvPage.thatCouldNotBeKept'));
+  Alert.alert(t("screens.liveTvPage.thatCouldNotBeKept"));
 };
 
 /**
@@ -96,7 +106,8 @@ const Between = () => <View style={styles.between} />;
  * searched loosely the way the web searches it. The list draws only the channels near the screen,
  * since a server can carry thousands, and each row finds its own programmes from the guide read
  * once by channel. A channel plays over the whole screen, turned sideways, and up and down there
- * move along the list as a remote would.
+ * move along the list as a remote would, until everything beneath is shut away, as it is once
+ * screen time is up, which stops it.
  *
  * @param header - What sits above it, which the library draws.
  * @param onScrolled - Told whether it has been scrolled from its top.
@@ -107,7 +118,7 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
   const query = liveQueries.guide(new Date(from).toISOString(), new Date(until).toISOString());
   const guide = useQuery(query);
   const [showing, setShowing] = useState<string>(LIVE_SHOWING.all);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const [playing, setPlaying] = useState<string | null>(null);
   const [startsOn, setStartsOn] = useState<LiveRecording | null>(null);
   const [catchingUpOn, setCatchingUpOn] = useState<LiveChannel | null>(null);
@@ -131,6 +142,13 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
   const close = useCallback(() => {
     setPlaying(null);
   }, []);
+  const isShutAway = useContext(IS_SHUT_AWAY);
+
+  useEffect(() => {
+    if (isShutAway) {
+      setPlaying(null);
+    }
+  }, [isShutAway]);
   const watch = useCallback((channelId: string) => {
     setStartsOn(null);
     setPlaying(channelId);
@@ -191,9 +209,9 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
   );
 
   const chips = [
-    { id: LIVE_SHOWING.all, label: say('screens.liveTvPage.allChannels') },
-    { id: LIVE_SHOWING.onAir, label: say('screens.liveTvPage.onAirNow') },
-    { id: LIVE_SHOWING.favourites, label: say('common.favourites') },
+    { id: LIVE_SHOWING.all, label: t("screens.liveTvPage.allChannels") },
+    { id: LIVE_SHOWING.onAir, label: t("screens.liveTvPage.onAirNow") },
+    { id: LIVE_SHOWING.favourites, label: t("common.favourites") },
     ...groups.map((group) => ({ id: group, label: group })),
   ];
 
@@ -202,14 +220,14 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
       {header}
 
       <TheSearchBox
-        placeholder={say('screens.liveTvPage.findAChannel')}
+        placeholder={t("screens.liveTvPage.findAChannel")}
         onSettle={setSearch}
         isCapsule
       />
 
       <View style={styles.bleed}>
         <AFilterChips
-          label={say('screens.liveTvPage.whichChannels')}
+          label={t("screens.liveTvPage.whichChannels")}
           chips={chips}
           value={showing}
           onSelect={setShowing}
@@ -225,14 +243,14 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
   ) : channels.length === 0 ? (
     <ANothingHere
       of={Broadcast}
-      title={say('screens.liveTvPage.noLiveChannelsYet')}
-      detail={say('screens.liveTvPage.noChannelsAndHowToAddThem')}
+      title={t("screens.liveTvPage.noLiveChannelsYet")}
+      detail={t("screens.liveTvPage.noChannelsAndHowToAddThem")}
     />
   ) : showing === LIVE_SHOWING.favourites ? (
     <ANothingHere
       of={Broadcast}
-      title={say('common.favourites')}
-      detail={say('screens.liveTvPage.noFavouritesYet')}
+      title={t("common.favourites")}
+      detail={t("screens.liveTvPage.noFavouritesYet")}
     />
   ) : null;
 
@@ -251,7 +269,10 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
         ItemSeparatorComponent={Between}
         contentContainerStyle={[
           styles.list,
-          { paddingBottom: room.bottom + ROOM_FOR_THE_TABS, paddingTop: room.top + SCREEN_EDGE },
+          {
+            paddingBottom: room.bottom + ROOM_FOR_THE_TABS,
+            paddingTop: room.top + SCREEN_EDGE_DRAWN,
+          },
         ]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
@@ -260,7 +281,7 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
         onScroll={onScroll}
       />
 
-      {chosen === null || chosen === undefined ? null : (
+      {chosen === null || chosen === undefined || isShutAway ? null : (
         <ALivePlayer
           channel={chosen}
           {...onNowAndNext(programmes, chosen.id, now)}
@@ -303,6 +324,6 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
   );
 };
 
-TheLiveTv.displayName = 'TheLiveTv';
+TheLiveTv.displayName = "TheLiveTv";
 
 export { TheLiveTv };

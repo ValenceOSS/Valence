@@ -1,22 +1,22 @@
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { heldSongIn } from '@ValenceServer/requests/arrivals/heldSongIn';
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { heldSongIn } from "@ValenceServer/requests/arrivals/heldSongIn";
 import type {
   HeldEpisode,
   MediaRequest,
   MediaRequestArrivals,
-} from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicQuality } from '@ValenceContracts/schemas/ParsedRelease';
-import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/CatalogueLookup';
+} from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicQuality } from "@ValenceContracts/schemas/ParsedRelease";
+import type { CatalogueLookup } from "@ValenceServer/requests/catalogue/CatalogueLookup";
 
 type Arrival = { request: MediaRequest; arrivals: MediaRequestArrivals };
 
-const LOSSLESS = new Set<MusicQuality>(['flac24', 'flac', 'alac']);
+const LOSSLESS = new Set<MusicQuality>(["flac24", "flac", "alac"]);
 
 type MatchArrivalsOptions = {
   requests: readonly MediaRequest[];
   lookup: Pick<
     CatalogueLookup,
-    'films' | 'series' | 'albums' | 'albumQualities' | 'songs' | 'booksAt'
+    "films" | "series" | "albums" | "albumQualities" | "songs" | "booksAt"
   >;
   heldEpisodes: (tmdbId: string) => Promise<readonly HeldEpisode[]>;
 };
@@ -41,15 +41,15 @@ const matchArrivals = async ({
   const matched: Arrival[] = [];
 
   for (const request of requests) {
-    const waiting = request.items.filter((item) => item.state !== 'available');
+    const waiting = request.items.filter((item) => item.state !== "available");
 
-    if (request.approval !== 'approved' || waiting.length === 0) {
+    if (request.approval !== "approved" || waiting.length === 0) {
       continue;
     }
 
-    if (request.kind === 'book') {
+    if (request.kind === "book") {
       const folders = waiting.flatMap((item) =>
-        item.filePath === null ? [] : [item.filePath.replace(/\/+$/, '')],
+        item.filePath === null ? [] : [item.filePath.replace(/\/+$/, "")],
       );
       const [mediaId] = (await lookup.booksAt(folders)).values();
 
@@ -60,7 +60,7 @@ const matchArrivals = async ({
       continue;
     }
 
-    if (request.kind === 'song') {
+    if (request.kind === "song") {
       const song = request.song ?? null;
       const held = await heldSongIn(lookup, request.title, song);
 
@@ -110,7 +110,7 @@ const matchArrivals = async ({
 
     const tmdbId = request.tmdbId.toString();
 
-    if (request.kind === 'film') {
+    if (request.kind === "film") {
       const mediaId = (await lookup.films([tmdbId])).get(tmdbId);
 
       if (mediaId !== undefined) {

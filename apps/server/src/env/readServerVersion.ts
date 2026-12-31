@@ -1,8 +1,8 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const UNKNOWN_VERSION = '0.0.0';
+const UNKNOWN_VERSION = "0.0.0";
 
-const ManifestSchema = z.object({ '.': z.string().min(1) });
+const ManifestSchema = z.object({ ".": z.string().min(1) });
 
 type VersionSources = {
   fromEnvironment: string;
@@ -19,12 +19,12 @@ type VersionSources = {
 const readServerVersion = ({ fromEnvironment, readManifest }: VersionSources): string => {
   const given = fromEnvironment.trim();
 
-  if (given !== '' && given !== UNKNOWN_VERSION) {
+  if (given !== "" && given !== UNKNOWN_VERSION) {
     return given;
   }
 
   try {
-    return ManifestSchema.parse(JSON.parse(readManifest()))['.'];
+    return ManifestSchema.parse(JSON.parse(readManifest()))["."];
   } catch {
     return UNKNOWN_VERSION;
   }

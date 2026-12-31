@@ -1,5 +1,5 @@
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
-import { say } from '@ValenceI18n/say';
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says in a few words who asks with a profile: everybody with no say in it, anybody who may ask, or
@@ -10,17 +10,17 @@ import { say } from '@ValenceI18n/say';
  */
 const describeAskers = (profile: QualityProfile): string => {
   if (profile.isDefault) {
-    return say('common.everything');
+    return t("common.everything");
   }
 
   const counted = [
-    { many: profile.roleIds.length, one: 'role', more: 'roles' },
-    { many: profile.accountIds.length, one: 'person', more: 'people' },
+    { many: profile.roleIds.length, one: "role", more: "roles" },
+    { many: profile.accountIds.length, one: "person", more: "people" },
   ]
     .filter(({ many }) => many > 0)
     .map(({ many, one, more }) => `${many} ${many === 1 ? one : more}`);
 
-  return counted.length === 0 ? say('common.anybody') : counted.join(' and ');
+  return counted.length === 0 ? t("common.anybody") : counted.join(" and ");
 };
 
 export { describeAskers };

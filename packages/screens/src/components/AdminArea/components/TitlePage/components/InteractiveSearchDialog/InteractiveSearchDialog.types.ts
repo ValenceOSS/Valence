@@ -1,4 +1,4 @@
-import type { MediaRequest, SearchScope } from '@ValenceContracts/schemas/MediaRequest';
+import type { MediaRequest, SearchScope } from "@ValenceContracts/schemas/MediaRequest";
 
 type InteractiveSearchDialogProps = {
   request: MediaRequest | null;

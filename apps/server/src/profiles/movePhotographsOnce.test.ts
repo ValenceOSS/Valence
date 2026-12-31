@@ -1,9 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
-import { movePhotographsOnce } from './movePhotographsOnce';
-import type { PhotographFileSystem } from './movePhotographsOnce';
+import { describe, expect, it, vi } from "vitest";
+import { movePhotographsOnce } from "./movePhotographsOnce";
+import type { PhotographFileSystem } from "./movePhotographsOnce";
 
-const OLD = '/cache/images/profiles';
-const NEW = '/config/profiles';
+const OLD = "/cache/images/profiles";
+const NEW = "/config/profiles";
 
 const filesHolding = (
   held: Record<string, string[]>,
@@ -16,8 +16,8 @@ const filesHolding = (
     ensure: () => Promise.resolve(),
     has: (path) =>
       Promise.resolve(
-        (held[path.slice(0, path.lastIndexOf('/'))] ?? []).includes(
-          path.slice(path.lastIndexOf('/') + 1),
+        (held[path.slice(0, path.lastIndexOf("/"))] ?? []).includes(
+          path.slice(path.lastIndexOf("/") + 1),
         ),
       ),
     move: (fromPath, toPath) => {
@@ -31,9 +31,9 @@ const filesHolding = (
   return { files, moves };
 };
 
-describe('moving profile photographs off the cache', () => {
-  it('moves every face it finds to where it will be kept', async () => {
-    const { files, moves } = filesHolding({ [OLD]: ['one.jpg', 'two.png'] });
+describe("moving profile photographs off the cache", () => {
+  it("moves every face it finds to where it will be kept", async () => {
+    const { files, moves } = filesHolding({ [OLD]: ["one.jpg", "two.png"] });
 
     await expect(movePhotographsOnce({ from: OLD, to: NEW, files })).resolves.toBe(2);
     expect(moves).toEqual([
@@ -42,40 +42,40 @@ describe('moving profile photographs off the cache', () => {
     ]);
   });
 
-  it('does nothing at all on every boot after the first', async () => {
+  it("does nothing at all on every boot after the first", async () => {
     const { files, moves } = filesHolding({});
 
     await expect(movePhotographsOnce({ from: OLD, to: NEW, files })).resolves.toBe(0);
     expect(moves).toEqual([]);
   });
 
-  it('does nothing where the two are the same place', async () => {
-    const { files, moves } = filesHolding({ [OLD]: ['one.jpg'] });
+  it("does nothing where the two are the same place", async () => {
+    const { files, moves } = filesHolding({ [OLD]: ["one.jpg"] });
 
     await expect(movePhotographsOnce({ from: OLD, to: OLD, files })).resolves.toBe(0);
     expect(moves).toEqual([]);
   });
 
-  it('leaves a face already moved alone rather than writing over it', async () => {
-    const { files, moves } = filesHolding({ [OLD]: ['one.jpg', 'two.png'], [NEW]: ['one.jpg'] });
+  it("leaves a face already moved alone rather than writing over it", async () => {
+    const { files, moves } = filesHolding({ [OLD]: ["one.jpg", "two.png"], [NEW]: ["one.jpg"] });
 
     await expect(movePhotographsOnce({ from: OLD, to: NEW, files })).resolves.toBe(1);
     expect(moves).toEqual([[`${OLD}/two.png`, `${NEW}/two.png`]]);
   });
 
-  it('carries on past one it cannot move, and says which', async () => {
+  it("carries on past one it cannot move, and says which", async () => {
     const onProblem = vi.fn();
     const { files } = filesHolding(
-      { [OLD]: ['one.jpg', 'two.png'] },
+      { [OLD]: ["one.jpg", "two.png"] },
       {
         move: (fromPath) =>
-          fromPath.endsWith('one.jpg')
-            ? Promise.reject(new Error('Permission denied'))
+          fromPath.endsWith("one.jpg")
+            ? Promise.reject(new Error("Permission denied"))
             : Promise.resolve(),
       },
     );
 
     await expect(movePhotographsOnce({ from: OLD, to: NEW, files, onProblem })).resolves.toBe(1);
-    expect(onProblem).toHaveBeenCalledWith('one.jpg', 'Permission denied');
+    expect(onProblem).toHaveBeenCalledWith("one.jpg", "Permission denied");
   });
 });

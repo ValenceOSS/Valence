@@ -17,8 +17,8 @@ So a variable is only seen by Valence if the compose file lists it. The shipped 
 
 ```yaml
 environment:
-  BACKUP_BEFORE_MIGRATE: 'false'
-  AUTH_RATE_LIMIT_MAX: '120'
+  BACKUP_BEFORE_MIGRATE: "false"
+  AUTH_RATE_LIMIT_MAX: "120"
 ```
 
 Then run `docker compose up -d` to recreate the container. Changing a value in `.env` needs the same command.

@@ -1,44 +1,44 @@
-import { describe, expect, it } from 'vitest';
-import { alignTranslation } from './alignTranslation';
+import { describe, expect, it } from "vitest";
+import { alignTranslation } from "./alignTranslation";
 
-const ENGLISH = [
-  { handler: 'common.cancel', text: 'Cancel', context: 'Closes a dialog.' },
-  { handler: 'common.episodes.one', text: '{count} episode', context: 'How many episodes.' },
-  { handler: 'common.episodes.other', text: '{count} episodes', context: 'How many episodes.' },
-];
+const ENGLISH = {
+  "common.cancel": "Cancel",
+  "common.episodes.one": "{count} episode",
+  "common.episodes.other": "{count} episodes",
+};
 
-describe('alignTranslation', () => {
-  it('gives a new language the English words to start from', () => {
-    expect(alignTranslation(ENGLISH, [])).toEqual(ENGLISH);
+describe("alignTranslation", () => {
+  it("gives a new language the English words to start from", () => {
+    expect(alignTranslation(ENGLISH, {})).toEqual(ENGLISH);
   });
 
-  it('keeps the words already translated and takes the English context', () => {
-    expect(
-      alignTranslation(ENGLISH, [
-        { handler: 'common.cancel', text: 'Annuler', context: 'Old context.' },
-      ])[0],
-    ).toEqual({ handler: 'common.cancel', text: 'Annuler', context: 'Closes a dialog.' });
+  it("keeps the words already translated", () => {
+    expect(alignTranslation(ENGLISH, { "common.cancel": "Annuler" })["common.cancel"]).toBe(
+      "Annuler",
+    );
   });
 
-  it('drops a handler the English no longer has', () => {
-    expect(
-      alignTranslation(ENGLISH, [
-        { handler: 'common.close', text: 'Fermer', context: 'Closes a dialog.' },
-      ]).map((entry) => entry.handler),
-    ).toEqual(['common.cancel', 'common.episodes.one', 'common.episodes.other']);
+  it("drops a key the English no longer has", () => {
+    expect(Object.keys(alignTranslation(ENGLISH, { "common.close": "Fermer" }))).toEqual([
+      "common.cancel",
+      "common.episodes.one",
+      "common.episodes.other",
+    ]);
   });
 
-  it('keeps a language’s extra plural forms just before the .other they belong to', () => {
+  it("keeps a language’s extra plural forms just before the .other they belong to", () => {
     expect(
-      alignTranslation(ENGLISH, [
-        { handler: 'common.episodes.few', text: '{count} odcinki', context: 'Old context.' },
-        { handler: 'common.films.few', text: '{count} filmy', context: 'Old context.' },
-      ]).map((entry) => [entry.handler, entry.context]),
+      Object.keys(
+        alignTranslation(ENGLISH, {
+          "common.episodes.few": "{count} odcinki",
+          "common.films.few": "{count} filmy",
+        }),
+      ),
     ).toEqual([
-      ['common.cancel', 'Closes a dialog.'],
-      ['common.episodes.one', 'How many episodes.'],
-      ['common.episodes.few', 'How many episodes.'],
-      ['common.episodes.other', 'How many episodes.'],
+      "common.cancel",
+      "common.episodes.one",
+      "common.episodes.few",
+      "common.episodes.other",
     ]);
   });
 });

@@ -1,8 +1,8 @@
-import { queryOfPart } from '@ValenceClient/library/queryOfPart';
-import type { ArtworkPart } from '@ValenceClient/library/queryOfPart';
-import { z } from 'zod';
-import type { ArtworkKind } from '@ValenceContracts/schemas/ArtworkChoice';
-import { say } from '@ValenceI18n/say';
+import { queryOfPart } from "@ValenceClient/library/queryOfPart";
+import type { ArtworkPart } from "@ValenceClient/library/queryOfPart";
+import { z } from "zod";
+import type { ArtworkKind } from "@ValenceContracts/schemas/ArtworkChoice";
+import { t } from "@ValenceI18n/t";
 
 const AnswerSchema = z.union([
   z.object({ jobId: z.string().nullable() }),
@@ -26,28 +26,28 @@ const chooseArtwork = async (
   part?: ArtworkPart,
 ): Promise<{ jobId: string | null } | { problem: string }> => {
   const response = await fetch(`/api/media/${mediaId}/artwork/${kind}${queryOfPart(part)}`, {
-    method: url === null ? 'DELETE' : 'PUT',
-    credentials: 'same-origin',
+    method: url === null ? "DELETE" : "PUT",
+    credentials: "same-origin",
     ...(url === null
       ? {}
-      : { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url }) }),
+      : { headers: { "content-type": "application/json" }, body: JSON.stringify({ url }) }),
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: say('common.theServerCouldNotBeReached') };
+    return { problem: t("common.theServerCouldNotBeReached") };
   }
 
   const answer = AnswerSchema.safeParse(await response.json().catch(() => null));
 
-  if (response.ok && answer.success && 'jobId' in answer.data) {
+  if (response.ok && answer.success && "jobId" in answer.data) {
     return { jobId: answer.data.jobId };
   }
 
   return {
     problem:
-      answer.success && 'error' in answer.data
+      answer.success && "error" in answer.data
         ? answer.data.error
-        : say('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t("common.theServerAnsweredStatus", { status: response.status.toString() }),
   };
 };
 

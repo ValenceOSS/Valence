@@ -1,5 +1,5 @@
-import { ROUNDNESS_SCALES } from '@ValenceContracts/schemas/Roundness';
-import type { Roundness } from '@ValenceContracts/schemas/Roundness';
+import { ROUNDNESS_SCALES } from "@ValenceContracts/schemas/Roundness";
+import type { Roundness } from "@ValenceContracts/schemas/Roundness";
 
 /**
  * Puts a chosen roundness on the document, where every radius in the stylesheet reads it. Every
@@ -13,7 +13,7 @@ const applyRoundness = (
   roundness: Roundness,
   root: HTMLElement = document.documentElement,
 ): void => {
-  root.style.setProperty('--radius-scale', ROUNDNESS_SCALES[roundness].toString());
+  root.style.setProperty("--radius-scale", ROUNDNESS_SCALES[roundness].toString());
 };
 
 export { applyRoundness };

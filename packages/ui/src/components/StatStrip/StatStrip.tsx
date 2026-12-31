@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import type { StatStripProps } from './StatStrip.types';
+import { cn } from "@ValenceUI/cn";
+import type { StatStripProps } from "./StatStrip.types";
 
 /**
  * A row of figures read at a glance: what each is, its number in large type and a line qualifying
@@ -15,7 +15,7 @@ const StatStrip = ({ items, label, className }: StatStripProps) => (
   <dl
     aria-label={label}
     className={cn(
-      'grid grid-cols-2 gap-y-4 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] sm:gap-y-0',
+      "grid grid-cols-2 gap-y-4 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] sm:gap-y-0",
       className,
     )}
   >
@@ -34,8 +34,8 @@ const StatStrip = ({ items, label, className }: StatStripProps) => (
 
         <dd
           className={cn(
-            'relative text-xl font-semibold tabular-nums leading-none tracking-tight',
-            item.isAlarming === true ? 'text-danger' : 'text-text',
+            "relative text-xl font-semibold tabular-nums leading-none tracking-tight",
+            item.isAlarming === true ? "text-danger" : "text-text",
           )}
         >
           {item.value}
@@ -49,6 +49,6 @@ const StatStrip = ({ items, label, className }: StatStripProps) => (
   </dl>
 );
 
-StatStrip.displayName = 'StatStrip';
+StatStrip.displayName = "StatStrip";
 
 export { StatStrip };

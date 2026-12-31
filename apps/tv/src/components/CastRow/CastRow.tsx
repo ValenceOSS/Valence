@@ -1,13 +1,13 @@
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { canOpenPerson } from '@ValenceContracts/schemas/Person';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { CastPortrait } from '@ValenceTv/components/CastRow/components/CastPortrait/CastPortrait';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { CastRowProps } from './CastRow.types';
-import { say } from '@ValenceI18n/say';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import { canOpenPerson } from "@ValenceContracts/schemas/Person";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { CastPortrait } from "@ValenceTv/components/CastRow/components/CastPortrait/CastPortrait";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { CastRowProps } from "./CastRow.types";
+import { t } from "@ValenceI18n/t";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const PORTRAIT = { width: 200, height: 300 };
 
@@ -37,7 +37,7 @@ const CastRow = ({ cast, onOpen }: CastRowProps) => {
 
   return (
     <View style={styles.section}>
-      <Text style={styles.heading}>{say('common.cast')}</Text>
+      <Text style={styles.heading}>{t("common.cast")}</Text>
 
       <FocusGuide isRemembering={rowsRememberTheirPlace}>
         <FlatList
@@ -83,7 +83,7 @@ const CastRow = ({ cast, onOpen }: CastRowProps) => {
   );
 };
 
-CastRow.displayName = 'CastRow';
+CastRow.displayName = "CastRow";
 
 const styles = StyleSheet.create({
   section: { gap: tokens.space.xs },
@@ -91,10 +91,10 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },
-  row: { overflow: 'visible' },
+  row: { overflow: "visible" },
   inside: {
     paddingHorizontal: tokens.space.edge,
     paddingVertical: tokens.space.md,
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   role: {
     fontFamily: FONT_FAMILIES.sans,

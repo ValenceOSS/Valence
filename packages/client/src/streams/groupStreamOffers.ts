@@ -1,9 +1,9 @@
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import type { StreamOffer } from '@ValenceContracts/schemas/StreamOffer';
-import { say } from '@ValenceI18n/say';
-import { isLowerQuality } from './isLowerQuality';
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import type { StreamOffer } from "@ValenceContracts/schemas/StreamOffer";
+import { t } from "@ValenceI18n/t";
+import { isLowerQuality } from "./isLowerQuality";
 
-const GROUPS = ['2160p', '1080p', '720p', 'other', 'lower'] as const;
+const GROUPS = ["2160p", "1080p", "720p", "other", "lower"] as const;
 
 type StreamGroupId = (typeof GROUPS)[number];
 
@@ -24,10 +24,10 @@ type GroupedOffers = {
  */
 const groupOf = (offer: StreamOffer): StreamGroupId =>
   isLowerQuality(offer)
-    ? 'lower'
-    : offer.resolution === '2160p' || offer.resolution === '1080p' || offer.resolution === '720p'
+    ? "lower"
+    : offer.resolution === "2160p" || offer.resolution === "1080p" || offer.resolution === "720p"
       ? offer.resolution
-      : 'other';
+      : "other";
 
 /**
  * The heading a group sits under.
@@ -36,10 +36,10 @@ const groupOf = (offer: StreamOffer): StreamGroupId =>
  * @returns Its heading.
  */
 const headingOf = (group: StreamGroupId): string =>
-  group === 'lower'
-    ? say('client.streams.groupStreamOffers.lowerQuality')
-    : group === 'other'
-      ? say('client.streams.groupStreamOffers.otherQualities')
+  group === "lower"
+    ? t("client.streams.groupStreamOffers.lowerQuality")
+    : group === "other"
+      ? t("client.streams.groupStreamOffers.otherQualities")
       : (QUALITY_STEPS.find((step) => step.id === group)?.label ?? group);
 
 /**

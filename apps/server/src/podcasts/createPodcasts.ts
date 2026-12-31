@@ -4,11 +4,11 @@ import type {
   PodcastEpisode,
   PodcastProgress,
   PodcastShow,
-} from '@ValenceContracts/schemas/Podcast';
-import { PODCAST_GENRE_IDS } from '@ValenceContracts/schemas/PodcastGenre';
-import type { PodcastGenre } from '@ValenceContracts/schemas/PodcastGenre';
-import type { PodcastFeed } from '@ValenceServer/podcasts/readPodcastFeed';
-import type { KeptProgress, PodcastStore } from '@ValenceServer/podcasts/PodcastStore';
+} from "@ValenceContracts/schemas/Podcast";
+import { PODCAST_GENRE_IDS } from "@ValenceContracts/schemas/PodcastGenre";
+import type { PodcastGenre } from "@ValenceContracts/schemas/PodcastGenre";
+import type { PodcastFeed } from "@ValenceServer/podcasts/readPodcastFeed";
+import type { KeptProgress, PodcastStore } from "@ValenceServer/podcasts/PodcastStore";
 
 type Podcasts = {
   search: (profileId: string, term: string) => Promise<PodcastShow[]>;
@@ -22,6 +22,7 @@ type Podcasts = {
   follow: (profileId: string, key: string) => Promise<boolean>;
   unfollow: (profileId: string, key: string) => Promise<void>;
   keepProgress: (profileId: string, progress: PodcastProgress) => Promise<void>;
+  audioUrlOf: (profileId: string, showKey: string, episodeKey: string) => Promise<string | null>;
 };
 
 type PodcastsOptions = {
@@ -32,7 +33,7 @@ type PodcastsOptions = {
   feed: (feedUrl: string) => Promise<PodcastFeed | null>;
 };
 
-const APPLE = 'itunes:';
+const APPLE = "itunes:";
 
 const NEWEST_EACH = 3;
 
@@ -168,7 +169,7 @@ const createPodcasts = ({ store, search, chart, lookup, feed }: PodcastsOptions)
           .slice(0, CONTINUING),
         newest: read
           .flatMap((episodes) => episodes.filter((one) => !one.isFinished).slice(0, NEWEST_EACH))
-          .toSorted((one, other) => (other.publishedAt ?? '').localeCompare(one.publishedAt ?? ''))
+          .toSorted((one, other) => (other.publishedAt ?? "").localeCompare(one.publishedAt ?? ""))
           .slice(0, NEWEST),
       };
     },
@@ -192,7 +193,7 @@ const createPodcasts = ({ store, search, chart, lookup, feed }: PodcastsOptions)
 
       const full = {
         ...show,
-        title: show.title === '' ? read.title : show.title,
+        title: show.title === "" ? read.title : show.title,
         author: show.author ?? read.author,
         artworkUrl: show.artworkUrl ?? read.artworkUrl,
         isFollowed: followed.has(key),
@@ -220,6 +221,13 @@ const createPodcasts = ({ store, search, chart, lookup, feed }: PodcastsOptions)
     unfollow: (profileId, key) => store.unfollow(profileId, key),
 
     keepProgress: (profileId, progress) => store.keepProgress(profileId, progress),
+
+    audioUrlOf: async (profileId, showKey, episodeKey) => {
+      const show = await feedUrlOf(profileId, showKey);
+      const read = show === null || show.feedUrl === null ? null : await feed(show.feedUrl);
+
+      return read?.episodes.find((episode) => episode.key === episodeKey)?.audioUrl ?? null;
+    },
   };
 };
 

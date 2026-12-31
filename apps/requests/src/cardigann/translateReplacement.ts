@@ -5,6 +5,6 @@
  * @returns The replacement.
  */
 const translateReplacement = (replacement: string): string =>
-  replacement.replace(/\$0(?!\d)/g, '$$&');
+  replacement.replace(/\$0(?!\d)/g, "$$&");
 
 export { translateReplacement };

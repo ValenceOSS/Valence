@@ -11,7 +11,7 @@ const scrollerAbove = (from: HTMLElement): HTMLElement => {
   while (above !== null) {
     const { overflowY } = getComputedStyle(above);
 
-    if (overflowY === 'auto' || overflowY === 'scroll') {
+    if (overflowY === "auto" || overflowY === "scroll") {
       return above;
     }
 

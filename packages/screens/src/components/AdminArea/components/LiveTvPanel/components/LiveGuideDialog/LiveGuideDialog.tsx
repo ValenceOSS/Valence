@@ -1,20 +1,20 @@
-import { useState } from 'react';
-import { X as XIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Form } from '@ValenceUI/Form';
-import { Icon } from '@ValenceUI/Icon';
-import { TextField } from '@ValenceUI/TextField';
-import { changeLiveGuide } from '@ValenceClient/live/changeLiveGuide';
-import { GuideAddressesSchema } from '@ValenceContracts/schemas/LiveTv';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { GuideSuggestions } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/GuideSuggestions/GuideSuggestions';
-import { say } from '@ValenceI18n/say';
-import type { LiveGuideDialogProps } from './LiveGuideDialog.types';
+import { useState } from "react";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { changeLiveGuide } from "@ValenceClient/live/changeLiveGuide";
+import { GuideAddressesSchema } from "@ValenceContracts/schemas/LiveTv";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
+import { GuideSuggestions } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/GuideSuggestions/GuideSuggestions";
+import { t } from "@ValenceI18n/t";
+import type { LiveGuideDialogProps } from "./LiveGuideDialog.types";
 
 /**
  * Changes the programme guides a live TV source reads what is on from — one address or several,
@@ -25,14 +25,14 @@ import type { LiveGuideDialogProps } from './LiveGuideDialog.types';
  * @param onChanged - Told once the guides are changed.
  */
 const LiveGuideDialog = ({ source, onClose, onChanged }: LiveGuideDialogProps) => {
-  const [guides, setGuides] = useState('');
+  const [guides, setGuides] = useState("");
   const [editing, setEditing] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
   if (source !== null && editing !== source.id) {
     setEditing(source.id);
-    setGuides(source.guideUrl ?? '');
+    setGuides(source.guideUrl ?? "");
     setProblem(null);
   }
 
@@ -40,7 +40,7 @@ const LiveGuideDialog = ({ source, onClose, onChanged }: LiveGuideDialogProps) =
     const parsed = GuideAddressesSchema.safeParse(guides);
 
     if (source === null || !parsed.success) {
-      setProblem(say('screens.adminArea.liveTvPanel.thoseAreNotAllAddresses'));
+      setProblem(t("screens.adminArea.liveTvPanel.thoseAreNotAllAddresses"));
 
       return;
     }
@@ -51,7 +51,7 @@ const LiveGuideDialog = ({ source, onClose, onChanged }: LiveGuideDialogProps) =
       .then((sent) => {
         if (
           tellOutcome(
-            say('screens.adminArea.liveTvPanel.readNameCountChannels', {
+            t("screens.adminArea.liveTvPanel.readNameCountChannels", {
               name: source.name,
               count: String(sent.value?.channelCount ?? 0),
             }),
@@ -69,32 +69,34 @@ const LiveGuideDialog = ({ source, onClose, onChanged }: LiveGuideDialogProps) =
 
   return (
     <Dialog
-      label={say('screens.adminArea.liveTvPanel.guideAddresses')}
-      isOpen={source !== null}
-      onClose={onClose}
+      label={t("screens.adminArea.liveTvPanel.guideAddresses")}
+      open={source !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
-      <DialogTitle title={say('screens.adminArea.liveTvPanel.guideAddresses')}>
-        <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={onClose}>
-          <Icon of={XIcon} size={16} />
-        </Button>
-      </DialogTitle>
+      <DialogHeader compact close closeLabel={t("common.close")}>
+        <DialogTitle>{t("screens.adminArea.liveTvPanel.guideAddresses")}</DialogTitle>
+      </DialogHeader>
 
       <Form
-        label={say('screens.adminArea.liveTvPanel.guideAddresses')}
+        aria-label={t("screens.adminArea.liveTvPanel.guideAddresses")}
         onSubmit={(event) => {
           event.preventDefault();
           save();
         }}
-        isDialog
+        className="flex min-h-0 max-w-none flex-1 flex-col"
       >
         <DialogContent>
           <div className="flex flex-col gap-4">
-            <TextField
-              label={say('screens.adminArea.liveTvPanel.guideAddresses')}
-              value={guides}
-              onValueChange={setGuides}
-              description={say('screens.adminArea.liveTvPanel.oneOrMoreXmltvGuides')}
-            />
+            <Field
+              label={t("screens.adminArea.liveTvPanel.guideAddresses")}
+              description={t("screens.adminArea.liveTvPanel.oneOrMoreXmltvGuides")}
+            >
+              <Input value={guides} onValueChange={setGuides} />
+            </Field>
             <GuideSuggestions
               chosen={guides}
               onAdd={(address) => {
@@ -102,7 +104,7 @@ const LiveGuideDialog = ({ source, onClose, onChanged }: LiveGuideDialogProps) =
               }}
             />
             {problem === null ? null : (
-              <p role="alert" className="text-sm text-danger">
+              <p role="alert" className="text-sm text-error">
                 {problem}
               </p>
             )}
@@ -110,14 +112,14 @@ const LiveGuideDialog = ({ source, onClose, onChanged }: LiveGuideDialogProps) =
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ onChoose: onClose }}
-          confirm={{ label: say('common.save'), isSubmit: true, isLoading: isSaving }}
+          dismiss={{ label: t("common.cancel"), onChoose: onClose }}
+          confirm={{ label: t("common.save"), submit: true, loading: isSaving }}
         />
       </Form>
     </Dialog>
   );
 };
 
-LiveGuideDialog.displayName = 'LiveGuideDialog';
+LiveGuideDialog.displayName = "LiveGuideDialog";
 
 export { LiveGuideDialog };

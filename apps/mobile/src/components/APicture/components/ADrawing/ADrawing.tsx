@@ -1,6 +1,8 @@
-import { SvgXml } from 'react-native-svg';
-import { useDrawing } from '@ValenceClient/profiles/useDrawing';
-import type { ADrawingProps } from './ADrawing.types';
+import { useLayoutEffect } from "react";
+import { SvgXml } from "react-native-svg";
+import { useSayingWhenDrawn } from "@ValenceMobile/carrying/useSayingWhenDrawn";
+import { useDrawing } from "@ValenceClient/profiles/useDrawing";
+import type { ADrawingProps } from "./ADrawing.types";
 
 /**
  * A face the server draws as a vector, filling whatever holds it.
@@ -14,11 +16,24 @@ import type { ADrawingProps } from './ADrawing.types';
  * @param onLoad - Told it has been read and drawn.
  */
 const ADrawing = ({ uri, onMissing, onLoad }: ADrawingProps) => {
-  const xml = useDrawing(uri, { onLoad, onMissing });
+  const { drawn } = useSayingWhenDrawn(uri);
+  const xml = useDrawing(uri, {
+    ...(onLoad === undefined ? {} : { onLoad }),
+    onMissing: () => {
+      drawn();
+      onMissing();
+    },
+  });
+
+  useLayoutEffect(() => {
+    if (xml !== null) {
+      drawn();
+    }
+  }, [xml, drawn]);
 
   return xml === null ? null : <SvgXml xml={xml} width="100%" height="100%" />;
 };
 
-ADrawing.displayName = 'ADrawing';
+ADrawing.displayName = "ADrawing";
 
 export { ADrawing };

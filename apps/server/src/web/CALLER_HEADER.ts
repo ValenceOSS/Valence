@@ -1,3 +1,3 @@
-const CALLER_HEADER = 'x-valence-caller';
+const CALLER_HEADER = "x-valence-caller";
 
 export { CALLER_HEADER };

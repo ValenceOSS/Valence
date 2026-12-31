@@ -1,4 +1,4 @@
-import type { RequestItem } from '@ValenceContracts/schemas/MediaRequest';
+import type { RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * One episode of a requested programme, the first of the first season and still wanted, with
@@ -8,13 +8,13 @@ import type { RequestItem } from '@ValenceContracts/schemas/MediaRequest';
  * @returns The item, as the server shows it.
  */
 const aRequestItem = (overrides: Partial<RequestItem> = {}): RequestItem => ({
-  id: '6ba7b810-9dad-11d1-80b4-000000000001',
+  id: "6ba7b810-9dad-11d1-80b4-000000000001",
   musicBrainzId: null,
   season: 1,
   episode: 1,
-  title: '',
+  title: "",
   airDate: null,
-  state: 'wanted',
+  state: "wanted",
   problem: null,
   problemCode: null,
   releaseTitle: null,
@@ -25,7 +25,7 @@ const aRequestItem = (overrides: Partial<RequestItem> = {}): RequestItem => ({
   downloadSeconds: null,
   isFollowed: true,
   lastSearchedAt: null,
-  updatedAt: '2026-09-19T00:00:00.000Z',
+  updatedAt: "2026-09-19T00:00:00.000Z",
   ...overrides,
 });
 

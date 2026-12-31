@@ -1,9 +1,9 @@
-import { Copy as CopyIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { TextField } from '@ValenceUI/TextField';
-import { say } from '@ValenceI18n/say';
-import type { ShareLinkReadyProps } from './ShareLinkReady.types';
+import { Check as CheckIcon, Copy as CopyIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { t } from "@ValenceI18n/t";
+import type { ShareLinkReadyProps } from "./ShareLinkReady.types";
 
 /**
  * A share link once it is made: the one time it is shown, and a button that copies it.
@@ -13,20 +13,31 @@ import type { ShareLinkReadyProps } from './ShareLinkReady.types';
  * @param onCopy - Told to copy it.
  */
 const ShareLinkReady = ({ link, isCopied, onCopy }: ShareLinkReadyProps) => (
-  <div className="flex flex-col gap-3 px-1 pt-4">
-    <p className="font-body text-sm text-text-muted">
-      {say('screens.shareDialog.copyItNowThisIsThe')}
-    </p>
+  <div className="flex flex-col gap-3 pt-2">
+    <p className="text-sm text-muted">{t("screens.shareDialog.copyItNowThisIsThe")}</p>
 
-    <TextField label={say('common.shareLink')} value={link} onValueChange={() => undefined} />
+    <Field label={t("common.shareLink")}>
+      <Input
+        value={link}
+        readOnly
+        code
+        onFocus={(event) => {
+          event.currentTarget.select();
+        }}
+      />
+    </Field>
 
-    <Button variant="confirm" className="self-end" onClick={onCopy}>
-      <Icon of={CopyIcon} size={16} />
-      {isCopied ? say('common.copied') : say('common.copyLink')}
+    <Button
+      variant="primary"
+      className="self-end"
+      icon={isCopied ? CheckIcon : CopyIcon}
+      onClick={onCopy}
+    >
+      {isCopied ? t("common.copied") : t("common.copyLink")}
     </Button>
   </div>
 );
 
-ShareLinkReady.displayName = 'ShareLinkReady';
+ShareLinkReady.displayName = "ShareLinkReady";
 
 export { ShareLinkReady };

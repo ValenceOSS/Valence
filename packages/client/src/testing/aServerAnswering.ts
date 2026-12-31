@@ -1,4 +1,4 @@
-import { vi } from 'vitest';
+import { vi } from "vitest";
 
 /**
  * Stands in for the server, answering every request with the same thing, and records what it was
@@ -15,7 +15,7 @@ const aServerAnswering = (body: object | null, status = 200) => {
     ),
   );
 
-  vi.stubGlobal('fetch', fetchMock);
+  vi.stubGlobal("fetch", fetchMock);
 
   return fetchMock;
 };

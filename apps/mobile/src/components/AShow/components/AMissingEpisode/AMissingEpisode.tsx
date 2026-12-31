@@ -1,22 +1,22 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { ABadge } from '@ValenceMobile/components/ABadge/ABadge';
-import { ATonedPicture } from '@ValenceMobile/components/ATonedPicture/ATonedPicture';
-import { GREY_TONE } from '@ValenceMobile/pictures/GREY_TONE';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { EPISODE_STILL } from '@ValenceMobile/components/AShow/components/EPISODE_STILL';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AMissingEpisodeProps } from './AMissingEpisode.types';
-import { describeMissingEpisode } from '@ValenceClient/library/describeMissingEpisode';
-import { nameEpisodeOnTheWay } from '@ValenceClient/requests/nameEpisodeOnTheWay';
-import { say } from '@ValenceI18n/say';
-import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { ABadge } from "@ValenceMobile/components/ABadge/ABadge";
+import { ATonedPicture } from "@ValenceMobile/components/ATonedPicture/ATonedPicture";
+import { GREY_TONE } from "@ValenceMobile/pictures/GREY_TONE";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { EPISODE_STILL } from "@ValenceMobile/components/AShow/components/EPISODE_STILL";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AMissingEpisodeProps } from "./AMissingEpisode.types";
+import { describeMissingEpisode } from "@ValenceClient/library/describeMissingEpisode";
+import { nameEpisodeOnTheWay } from "@ValenceClient/requests/nameEpisodeOnTheWay";
+import { t } from "@ValenceI18n/t";
+import { numberedEpisodeTitle } from "@ValenceCore/functions/numberedEpisodeTitle";
 
 const styles = StyleSheet.create({
   facts: { flex: 1, gap: 4 },
-  faded: { height: '100%', opacity: 0.4, position: 'absolute', width: '100%' },
-  whole: { height: '100%', width: '100%' },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 12 },
+  faded: { height: "100%", opacity: 0.4, position: "absolute", width: "100%" },
+  whole: { height: "100%", width: "100%" },
+  row: { alignItems: "center", flexDirection: "row", gap: 12, paddingVertical: 12 },
 });
 
 /**
@@ -42,7 +42,7 @@ const AMissingEpisode = ({ at, title, stillUrl, airs, onTheWay = null }: AMissin
           {
             backgroundColor: colours.surfaceRaised,
             borderColor: colours.border,
-            borderStyle: 'dashed',
+            borderStyle: "dashed",
           },
         ]}
       >
@@ -63,7 +63,7 @@ const AMissingEpisode = ({ at, title, stillUrl, airs, onTheWay = null }: AMissin
       <View style={styles.facts}>
         <Words lines={1} tone="muted">
           {title === null
-            ? say('phone.aShow.aMissingEpisode.episodeAt', { at: at.toString() })
+            ? t("phone.aShow.aMissingEpisode.episodeAt", { at: at.toString() })
             : numberedEpisodeTitle(title, at)}
         </Words>
         <Words size="small" tone="muted">
@@ -72,7 +72,7 @@ const AMissingEpisode = ({ at, title, stillUrl, airs, onTheWay = null }: AMissin
       </View>
 
       {onTheWay === null ? null : (
-        <ABadge tone={onTheWay === 'downloading' ? 'busy' : 'quiet'}>
+        <ABadge tone={onTheWay === "downloading" ? "busy" : "quiet"}>
           {nameEpisodeOnTheWay(onTheWay)}
         </ABadge>
       )}
@@ -80,6 +80,6 @@ const AMissingEpisode = ({ at, title, stillUrl, airs, onTheWay = null }: AMissin
   );
 };
 
-AMissingEpisode.displayName = 'AMissingEpisode';
+AMissingEpisode.displayName = "AMissingEpisode";
 
 export { AMissingEpisode };

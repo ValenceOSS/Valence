@@ -4,41 +4,41 @@ import type {
   ParsedRelease,
   ReleaseSource,
   VideoCodec,
-} from '@ValenceContracts/schemas/ParsedRelease';
+} from "@ValenceContracts/schemas/ParsedRelease";
 
 const SOURCE_TAGS: Readonly<Record<ReleaseSource, string>> = {
-  remux: 'Remux',
-  bluray: 'Bluray',
-  webdl: 'WEBDL',
-  webrip: 'WEBRip',
-  hdtv: 'HDTV',
-  dvd: 'DVD',
-  telesync: 'TELESYNC',
-  cam: 'CAM',
+  remux: "Remux",
+  bluray: "Bluray",
+  webdl: "WEBDL",
+  webrip: "WEBRip",
+  hdtv: "HDTV",
+  dvd: "DVD",
+  telesync: "TELESYNC",
+  cam: "CAM",
 };
 
 const VIDEO_TAGS: Readonly<Record<VideoCodec, string>> = {
-  h266: 'x266',
-  av1: 'AV1',
-  h265: 'x265',
-  h264: 'x264',
-  xvid: 'XviD',
-  mpeg2: 'MPEG2',
+  h266: "x266",
+  av1: "AV1",
+  h265: "x265",
+  h264: "x264",
+  xvid: "XviD",
+  mpeg2: "MPEG2",
 };
 
 const AUDIO_TAGS: Readonly<Record<AudioCodec, string>> = {
-  atmos: 'Atmos',
-  truehd: 'TrueHD',
-  dtsx: 'DTS-X',
-  dtsHdMa: 'DTS-HD MA',
-  dts: 'DTS',
-  eac3: 'EAC3',
-  ac3: 'AC3',
-  flac: 'FLAC',
-  aac: 'AAC',
-  opus: 'Opus',
-  mp3: 'MP3',
-  pcm: 'PCM',
+  atmos: "Atmos",
+  truehd: "TrueHD",
+  dtsx: "DTS-X",
+  dtsHdMa: "DTS-HD MA",
+  dts: "DTS",
+  eac3: "EAC3",
+  ac3: "AC3",
+  flac: "FLAC",
+  aac: "AAC",
+  opus: "Opus",
+  mp3: "MP3",
+  pcm: "PCM",
 };
 
 /**
@@ -50,16 +50,16 @@ const AUDIO_TAGS: Readonly<Record<AudioCodec, string>> = {
  * @returns The name, or nothing where no codec was named.
  */
 const audioTagOf = (audio: readonly AudioCodec[], channels: string | null): string => {
-  const carrying = audio.find((codec) => codec !== 'atmos') ?? null;
+  const carrying = audio.find((codec) => codec !== "atmos") ?? null;
   const named =
     carrying === null
-      ? audio.includes('atmos')
+      ? audio.includes("atmos")
         ? AUDIO_TAGS.atmos
-        : ''
-      : `${AUDIO_TAGS[carrying]}${audio.includes('atmos') ? ` ${AUDIO_TAGS.atmos}` : ''}`;
+        : ""
+      : `${AUDIO_TAGS[carrying]}${audio.includes("atmos") ? ` ${AUDIO_TAGS.atmos}` : ""}`;
 
-  if (named === '') {
-    return '';
+  if (named === "") {
+    return "";
   }
 
   return channels === null ? named : `${named} ${channels}`;
@@ -81,13 +81,13 @@ const audioTagOf = (audio: readonly AudioCodec[], channels: string | null): stri
 const qualityTagOf = (parsed: ParsedRelease): string => {
   const audio = audioTagOf(parsed.audio, parsed.audioChannels);
   const parts = [
-    parsed.resolution ?? '',
-    parsed.source === null ? '' : SOURCE_TAGS[parsed.source],
-    parsed.codec === null ? '' : VIDEO_TAGS[parsed.codec],
+    parsed.resolution ?? "",
+    parsed.source === null ? "" : SOURCE_TAGS[parsed.source],
+    parsed.codec === null ? "" : VIDEO_TAGS[parsed.codec],
     audio,
-  ].flatMap((part) => (part === '' ? [] : [`[${part}]`]));
+  ].flatMap((part) => (part === "" ? [] : [`[${part}]`]));
 
-  return parts.length === 0 ? '' : ` ${parts.join('')}`;
+  return parts.length === 0 ? "" : ` ${parts.join("")}`;
 };
 
 export { qualityTagOf };

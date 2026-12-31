@@ -1,5 +1,5 @@
-import { forgetUnfinishedUpload } from '@ValenceClient/library/unfinishedUploads';
-import type { UnfinishedUpload } from '@ValenceClient/library/unfinishedUploads';
+import { forgetUnfinishedUpload } from "@ValenceClient/library/unfinishedUploads";
+import type { UnfinishedUpload } from "@ValenceClient/library/unfinishedUploads";
 
 /**
  * Gives up an unfinished upload for good: the server throws away what arrived, and this device stops
@@ -10,8 +10,8 @@ import type { UnfinishedUpload } from '@ValenceClient/library/unfinishedUploads'
  */
 const giveUpUpload = async (upload: UnfinishedUpload): Promise<void> => {
   await fetch(`/api/libraries/${upload.libraryId}/uploads/${upload.uploadId}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   forgetUnfinishedUpload(upload.key);

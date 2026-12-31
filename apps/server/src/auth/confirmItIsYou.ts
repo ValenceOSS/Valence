@@ -1,11 +1,11 @@
-import { APIError, createAuthEndpoint, sessionMiddleware } from 'better-auth/api';
-import { z } from 'zod';
-import type { BetterAuthPlugin } from 'better-auth';
-import { say } from '@ValenceI18n/say';
+import { APIError, createAuthEndpoint, sessionMiddleware } from "better-auth/api";
+import { z } from "zod";
+import type { BetterAuthPlugin } from "better-auth";
+import { t } from "@ValenceI18n/t";
 
-const CONFIRMATION = '/confirmation';
+const CONFIRMATION = "/confirmation";
 
-const CONFIRM_IT_IS_YOU = '/confirm-it-is-you';
+const CONFIRM_IT_IS_YOU = "/confirm-it-is-you";
 
 const TRIES_A_MINUTE = 5;
 
@@ -27,11 +27,11 @@ const TRIES_A_MINUTE = 5;
  */
 const confirmItIsYou = () =>
   ({
-    id: 'confirm-it-is-you',
+    id: "confirm-it-is-you",
     endpoints: {
       confirmation: createAuthEndpoint(
         CONFIRMATION,
-        { method: 'GET', use: [sessionMiddleware] },
+        { method: "GET", use: [sessionMiddleware] },
         async (context) => {
           const { freshAge } = context.context.sessionConfig;
           const signedInAt = new Date(context.context.session.session.createdAt).getTime();
@@ -44,7 +44,7 @@ const confirmItIsYou = () =>
       confirmItIsYou: createAuthEndpoint(
         CONFIRM_IT_IS_YOU,
         {
-          method: 'POST',
+          method: "POST",
           body: z.object({ password: z.string().min(1) }),
           use: [sessionMiddleware],
         },
@@ -62,7 +62,7 @@ const confirmItIsYou = () =>
             (await context.context.password.verify({ hash, password: context.body.password }));
 
           if (!isRight) {
-            throw new APIError('BAD_REQUEST', { message: say('common.thatIsNotYourPassword') });
+            throw new APIError("BAD_REQUEST", { message: t("common.thatIsNotYourPassword") });
           }
 
           await context.context.internalAdapter.updateSession(session.token, {

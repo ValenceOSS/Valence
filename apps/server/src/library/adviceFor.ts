@@ -1,8 +1,8 @@
-import { ContentAdviceSchema } from '@ValenceContracts/schemas/Advisory';
-import type { Advisory } from '@ValenceContracts/schemas/Advisory';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { ContentAdviceSchema } from "@ValenceContracts/schemas/Advisory";
+import type { Advisory } from "@ValenceContracts/schemas/Advisory";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
-const FALLBACKS = ['US', 'GB'];
+const FALLBACKS = ["US", "GB"];
 
 /**
  * What a title contains, as the country this server reads certificates for says, or as another

@@ -1,37 +1,38 @@
-import { X } from '@keyline-icons/react-native/fill';
-import { useEffect, useState } from 'react';
-import { Animated, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { SIDE_PANEL } from '@ValenceMobile/components/ASidePanel/SIDE_PANEL';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import { ABlur } from '@ValenceMobile/components/ABlur/ABlur';
-import type { ASidePanelProps } from './ASidePanel.types';
+import { X } from "@keyline-icons/react-native/fill";
+import { useEffect, useState } from "react";
+import { Animated, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { SIDE_PANEL } from "@ValenceMobile/components/ASidePanel/SIDE_PANEL";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { ABlur } from "@ValenceMobile/components/ABlur/ABlur";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import type { ASidePanelProps } from "./ASidePanel.types";
 
 const WIDE = 300;
 
 const styles = StyleSheet.create({
-  behind: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  behind: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
   inside: { gap: 22, paddingBottom: SIDE_PANEL.edge },
   panel: {
-    overflow: 'hidden',
+    overflow: "hidden",
     bottom: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
     width: WIDE,
   },
   tint: {
-    backgroundColor: 'rgba(0, 0, 0, 0.32)',
+    backgroundColor: "rgba(0, 0, 0, 0.32)",
     bottom: 0,
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
-  top: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  top: { alignItems: "center", flexDirection: "row", justifyContent: "space-between" },
   topWord: { color: SIDE_PANEL.colours.text, fontSize: 17, fontFamily: FONTS.sans.semibold },
 });
 
@@ -83,7 +84,12 @@ const ASidePanel = ({ title, closeLabel, onClose, children }: ASidePanelProps) =
           {
             paddingRight: Math.max(room.right, SIDE_PANEL.edge),
             transform: [
-              { translateX: shown.interpolate({ inputRange: [0, 1], outputRange: [WIDE, 0] }) },
+              {
+                translateX: shown.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [WIDE * DRAWN_LARGER, 0],
+                }),
+              },
             ],
           },
         ]}
@@ -113,6 +119,6 @@ const ASidePanel = ({ title, closeLabel, onClose, children }: ASidePanelProps) =
   );
 };
 
-ASidePanel.displayName = 'ASidePanel';
+ASidePanel.displayName = "ASidePanel";
 
 export { ASidePanel };

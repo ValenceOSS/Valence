@@ -1,19 +1,19 @@
-import { ChevronLeft, KeyRound, Smartphone } from '@keyline-icons/react-native';
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { verifyBackupCode, verifyTotp } from '@ValenceClient/session/auth';
-import { ACarriedMark } from '@ValenceMobile/components/ACarriedMark/ACarriedMark';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import type { AskForTheCodeProps } from './AskForTheCode.types';
-import { say } from '@ValenceI18n/say';
+import { ChevronLeft, KeyRound, Smartphone } from "@keyline-icons/react-native";
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { verifyBackupCode, verifyTotp } from "@ValenceClient/session/auth";
+import { ACarriedMark } from "@ValenceMobile/components/ACarriedMark/ACarriedMark";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import type { AskForTheCodeProps } from "./AskForTheCode.types";
+import { t } from "@ValenceI18n/t";
 
 const MARK_HIGH = 40;
 
 const styles = StyleSheet.create({
-  mark: { alignItems: 'center', marginBottom: 12 },
+  mark: { alignItems: "center", marginBottom: 12 },
 });
 
 /**
@@ -31,16 +31,16 @@ const styles = StyleSheet.create({
  */
 const AskForTheCode = ({ onIn, onBack }: AskForTheCodeProps) => {
   const [isTotp, setIsTotp] = useState(true);
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState("");
   const [refusal, setRefusal] = useState<string | null>(null);
   const [isTrying, setIsTrying] = useState(false);
 
   const tryIt = async () => {
     const said = code.trim();
 
-    if (said === '') {
+    if (said === "") {
       setRefusal(
-        isTotp ? say('common.enterTheCodeFromYourAuthenticator') : say('common.enterABackupCode'),
+        isTotp ? t("common.enterTheCodeFromYourAuthenticator") : t("common.enterABackupCode"),
       );
 
       return;
@@ -54,15 +54,13 @@ const AskForTheCode = ({ onIn, onBack }: AskForTheCodeProps) => {
     setIsTrying(false);
 
     if (accepted === null) {
-      setRefusal(say('common.couldNotReachTheServerCheck'));
+      setRefusal(t("common.couldNotReachTheServerCheck"));
 
       return;
     }
 
     if (!accepted) {
-      setRefusal(
-        isTotp ? say('common.thatCodeIsNotValidTry') : say('common.thatBackupCodeIsNotValid'),
-      );
+      setRefusal(isTotp ? t("common.thatCodeIsNotValidTry") : t("common.thatBackupCodeIsNotValid"));
 
       return;
     }
@@ -71,25 +69,23 @@ const AskForTheCode = ({ onIn, onBack }: AskForTheCodeProps) => {
   };
 
   return (
-    <Screen centres isSeeThrough>
+    <Screen centres isNarrow isSeeThrough>
       <View style={styles.mark}>
         <ACarriedMark high={MARK_HIGH} />
       </View>
 
-      <Words size="title">{say('phone.askForTheCode.oneMoreStep')}</Words>
+      <Words size="title">{t("phone.askForTheCode.oneMoreStep")}</Words>
 
       <Words tone="muted">
-        {isTotp
-          ? say('common.enterTheCurrentCodeFromYour')
-          : say('common.enterOneOfTheBackupCodes')}
+        {isTotp ? t("common.enterTheCurrentCodeFromYour") : t("common.enterOneOfTheBackupCodes")}
       </Words>
 
       <TextField
-        label={isTotp ? say('common.authenticatorCode') : say('common.backupCode')}
+        label={isTotp ? t("common.authenticatorCode") : t("common.backupCode")}
         value={code}
         onValueChange={setCode}
-        keyboard={isTotp ? 'code' : 'default'}
-        {...(isTotp ? { placeholder: '123456' } : {})}
+        keyboard={isTotp ? "code" : "default"}
+        {...(isTotp ? { placeholder: "123456" } : {})}
         onSubmit={() => {
           void tryIt();
         }}
@@ -100,12 +96,12 @@ const AskForTheCode = ({ onIn, onBack }: AskForTheCodeProps) => {
       <Button
         tone="bold"
         isBusy={isTrying}
-        isDisabled={code.trim() === ''}
+        isDisabled={code.trim() === ""}
         onPress={() => {
           void tryIt();
         }}
       >
-        {say('common.continue')}
+        {t("common.continue")}
       </Button>
 
       <Button
@@ -113,20 +109,20 @@ const AskForTheCode = ({ onIn, onBack }: AskForTheCodeProps) => {
         icon={isTotp ? KeyRound : Smartphone}
         onPress={() => {
           setIsTotp((was) => !was);
-          setCode('');
+          setCode("");
           setRefusal(null);
         }}
       >
-        {isTotp ? say('common.useABackupCodeInstead') : say('common.useMyAuthenticatorAppInstead')}
+        {isTotp ? t("common.useABackupCodeInstead") : t("common.useMyAuthenticatorAppInstead")}
       </Button>
 
       <Button tone="ghost" icon={ChevronLeft} onPress={onBack}>
-        {say('common.somebodyElse')}
+        {t("common.somebodyElse")}
       </Button>
     </Screen>
   );
 };
 
-AskForTheCode.displayName = 'AskForTheCode';
+AskForTheCode.displayName = "AskForTheCode";
 
 export { AskForTheCode };

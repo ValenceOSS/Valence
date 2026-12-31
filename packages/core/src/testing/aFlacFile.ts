@@ -46,7 +46,7 @@ const streamInfo = (): Buffer => {
  * @returns The block, with its header.
  */
 const vorbisComments = (comments: readonly string[]): Buffer => {
-  const vendor = Buffer.from('valence test');
+  const vendor = Buffer.from("valence test");
   const parts = [Buffer.alloc(4), vendor, Buffer.alloc(4)];
 
   parts[0]?.writeUInt32LE(vendor.length, 0);
@@ -74,6 +74,6 @@ const vorbisComments = (comments: readonly string[]): Buffer => {
  * @returns The file's bytes.
  */
 const aFlacFile = (comments: readonly string[]): Buffer =>
-  Buffer.concat([Buffer.from('fLaC'), streamInfo(), vorbisComments(comments)]);
+  Buffer.concat([Buffer.from("fLaC"), streamInfo(), vorbisComments(comments)]);
 
 export { aFlacFile };

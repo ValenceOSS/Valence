@@ -1,4 +1,4 @@
-import type { MusicSongPage, MusicSongsQuery } from '@ValenceContracts/schemas/MusicSongs';
+import type { MusicSongPage, MusicSongsQuery } from "@ValenceContracts/schemas/MusicSongs";
 import type {
   Lyrics,
   MusicAlbum,
@@ -6,10 +6,10 @@ import type {
   MusicArtist,
   MusicArtistDetail,
   MusicTrack,
-} from '@ValenceContracts/schemas/Music';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+} from "@ValenceContracts/schemas/Music";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
-type AlbumOrder = 'recent' | 'title' | 'artist' | 'year' | 'played' | 'mostPlayed' | 'rated';
+type AlbumOrder = "recent" | "title" | "artist" | "year" | "played" | "mostPlayed" | "rated";
 
 type ListAlbumsOptions = {
   ids?: readonly string[];
@@ -26,7 +26,7 @@ type GenreCount = { name: string; albums: number; songs: number };
 type ListArtistsOptions = {
   ids?: readonly string[];
   onlyFavourites?: boolean;
-  order?: 'title' | 'recent';
+  order?: "title" | "recent";
   limit?: number;
   offset?: number;
 };

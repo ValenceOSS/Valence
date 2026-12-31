@@ -1,4 +1,4 @@
-import { plainly } from '@ValenceServer/text/plainly';
+import { plainly } from "@ValenceServer/text/plainly";
 
 const ONLY_NUMBERED = /^(?:ch(?:apter)?|c|ep(?:isode)?|#)?[\s._-]*\d{1,4}(?:[.,]\d{1,2})?$/i;
 
@@ -14,9 +14,9 @@ const isPlaceholderChapterTitle = (title: string, bookNames: readonly string[]):
   const said = title.trim();
 
   return (
-    said === '' ||
+    said === "" ||
     ONLY_NUMBERED.test(said) ||
-    bookNames.some((name) => plainly(name) !== '' && plainly(name) === plainly(said))
+    bookNames.some((name) => plainly(name) !== "" && plainly(name) === plainly(said))
   );
 };
 

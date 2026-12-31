@@ -1,6 +1,8 @@
-import type { ShowDetail } from '@ValenceContracts/schemas/Show';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { TitleEpisode, TitleSeason } from '@ValenceClient/requests/seasonsOfTitle';
+import { partOfItem } from "@ValenceClient/requests/partOfItem";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { ShowDetail } from "@ValenceContracts/schemas/Show";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { TitleEpisode, TitleSeason } from "@ValenceClient/requests/seasonsOfTitle";
 
 /**
  * The file holding an episode, in a file of one episode or of several.
@@ -18,20 +20,58 @@ const fileOf = (files: readonly MediaSummary[], episode: number): MediaSummary |
       episode <= (file.episodeNumberEnd ?? file.episodeNumber),
   );
 
+type Requesting = { request: Pick<MediaRequest, "approval" | "items"> | null };
+
+/**
+ * Where an episode the library does not hold stands: as the request for it says, where requests are
+ * on, and otherwise only that it is missing or not out yet.
+ *
+ * @param requesting - The request for the programme, or nothing where requests are off or say
+ *   nothing of its season.
+ * @param season - The episode's season.
+ * @param episode - Its number in the season.
+ * @param isOut - Whether it has aired.
+ * @returns Where it stands, and what is wrong with it where something is.
+ */
+const standingOf = (
+  requesting: Requesting | null,
+  season: number,
+  episode: number,
+  isOut: boolean,
+): Pick<TitleEpisode, "part" | "problem"> => {
+  const request = requesting?.request ?? null;
+  const item = request?.items.find((one) => one.season === season && one.episode === episode);
+
+  if (request === null || item === undefined) {
+    return {
+      part: isOut ? (requesting === null ? "absent" : "notAsked") : "waiting",
+      problem: null,
+    };
+  }
+
+  const part = partOfItem(item, request.approval);
+
+  return { part: part === "library" ? "absent" : part, problem: item.problem?.message ?? null };
+};
+
 /**
  * Every season of a programme as Media's title page lists it, specials first: each episode the
- * catalogue lists or the library holds, with its title, when it aired, whether it is here, missing
- * or not out yet, and its file where there is one.
+ * catalogue lists or the library holds, with its title, when it aired, whether it is here, and
+ * where it stands if not, and its file where there is one. A season matched to another show says
+ * nothing of the request, whose episodes are the programme's own, and nor does a programme whose
+ * files follow another of the catalogue's orders, whose numbers are not the request's.
  *
  * @param show - The programme, with its files and the catalogue's record of it.
  * @param paths - Where each file is, by its item.
  * @param today - Today, as YYYY-MM-DD, against which an episode is not out yet.
+ * @param requesting - The request for it where requests are on, or nothing where they are off.
  * @returns The seasons.
  */
 const seasonsOfShow = (
   show: ShowDetail,
   paths: Readonly<Record<string, string>>,
   today: string,
+  requesting: Requesting | null = null,
 ): TitleSeason[] => {
   const shape = show.shape ?? [];
   const numbers = new Set<number>([
@@ -58,15 +98,18 @@ const seasonsOfShow = (
 
         return {
           episode,
-          title: (file?.episodeNumber === episode ? file.title : null) ?? catalogued?.title ?? '',
+          title: (file?.episodeNumber === episode ? file.title : null) ?? catalogued?.title ?? "",
           airDate,
-          part:
-            file !== undefined
-              ? 'library'
-              : airDate !== null && airDate > today
-                ? 'waiting'
-                : 'missing',
-          problem: null,
+          ...(file === undefined
+            ? standingOf(
+                show.isInAnotherOrder === true || listed?.isFromAnotherShow === true
+                  ? null
+                  : requesting,
+                season,
+                episode,
+                airDate === null || airDate <= today,
+              )
+            : { part: "library", problem: null }),
           path: file === undefined ? null : (paths[file.id] ?? null),
           itemId: null,
           mediaId: file?.id ?? null,

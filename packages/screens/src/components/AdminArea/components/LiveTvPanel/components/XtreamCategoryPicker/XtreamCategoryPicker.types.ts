@@ -1,4 +1,4 @@
-import type { XtreamCategory } from '@ValenceContracts/schemas/LiveTv';
+import type { XtreamCategory } from "@ValenceContracts/schemas/LiveTv";
 
 type XtreamCategoryPickerProps = {
   categories: readonly XtreamCategory[];

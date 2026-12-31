@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import type { MotionProps } from 'motion/react';
-import { revealItemVariants } from '@ValenceUI/animations/reveal';
-import { takeArrivalPlace } from './takeArrivalPlace';
-import type { ArrivalBatch } from './ArrivalBatch';
+import { useState } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import type { MotionProps } from "motion/react";
+import { revealItemVariants } from "@ValenceUI/animations/reveal";
+import { takeArrivalPlace } from "./takeArrivalPlace";
+import type { ArrivalBatch } from "./ArrivalBatch";
 
 const LINE: ArrivalBatch = { size: 0, lastAt: -Infinity };
 
@@ -17,12 +17,12 @@ const LINE: ArrivalBatch = { size: 0, lastAt: -Infinity };
  */
 const useMountArrival = (
   count = 1,
-): ((at?: number) => Pick<MotionProps, 'custom' | 'variants' | 'initial' | 'animate'>) => {
+): ((at?: number) => Pick<MotionProps, "custom" | "variants" | "initial" | "animate">) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const [first] = useState(() => takeArrivalPlace(LINE, performance.now(), count));
   const variants = revealItemVariants(prefersReducedMotion);
 
-  return (at = 0) => ({ custom: first + at, variants, initial: 'hidden', animate: 'shown' });
+  return (at = 0) => ({ custom: first + at, variants, initial: "hidden", animate: "shown" });
 };
 
 export { useMountArrival };

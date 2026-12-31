@@ -1,5 +1,5 @@
-import type { SegmentMarker, SegmentSpan } from '@ValenceContracts/schemas/SegmentMarker';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
+import type { SegmentMarker, SegmentSpan } from "@ValenceContracts/schemas/SegmentMarker";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
 
 type SkipMarkerRowProps = {
   marker: SegmentMarker;

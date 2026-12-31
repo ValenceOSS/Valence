@@ -1,5 +1,5 @@
-import type { CatalogueBrowseKind } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import type { CatalogueBrowseKind } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 type AnAskableProps = {
   kind: MediaRequestKind;

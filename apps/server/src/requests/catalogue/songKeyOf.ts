@@ -1,4 +1,4 @@
-import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
+import { reduceTitle } from "@ValenceCore/releases/reduceTitle";
 
 /**
  * The key a song is known by on an album, however its title is spelled, cased or punctuated.

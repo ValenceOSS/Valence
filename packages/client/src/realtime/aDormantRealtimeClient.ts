@@ -1,4 +1,4 @@
-import type { RealtimeClient } from './createRealtimeClient';
+import type { RealtimeClient } from "./createRealtimeClient";
 
 const dormant: RealtimeClient = {
   start: () => {},

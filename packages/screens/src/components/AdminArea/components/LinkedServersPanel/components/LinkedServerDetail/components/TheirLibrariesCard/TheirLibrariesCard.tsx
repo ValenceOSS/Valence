@@ -1,25 +1,25 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { RefreshCw as RefreshCwFilledIcon } from '@keyline-icons/react/fill';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { useSyncLinkedServer } from '@ValenceScreens/admin/useSyncLinkedServer';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { chooseTheirLibrary } from '@ValenceClient/admin/chooseTheirLibrary';
-import { syncLinkedServer } from '@ValenceClient/admin/syncLinkedServer';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { cn } from '@ValenceUI/cn';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
-import { Button } from '@ValenceUI/Button';
-import { saidWhen } from '@ValenceClient/format/saidWhen';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { LIBRARY_KIND_NAMES } from '@ValenceClient/library/LIBRARY_KIND_NAMES';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import type { TheirLibrary } from '@ValenceContracts/schemas/LinkSharing';
-import type { TheirLibrariesCardProps } from './TheirLibrariesCard.types';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { RefreshCw as RefreshCwFilledIcon } from "@keyline-icons/react/fill";
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { useSyncLinkedServer } from "@ValenceScreens/admin/useSyncLinkedServer";
+import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
+import { chooseTheirLibrary } from "@ValenceClient/admin/chooseTheirLibrary";
+import { syncLinkedServer } from "@ValenceClient/admin/syncLinkedServer";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { CouldNotRead } from "@ValenceUI/CouldNotRead";
+import { cn } from "@ValenceUI/cn";
+import { Spinner } from "@ValenceUI/Spinner";
+import { Switch } from "@ValenceUI/Switch";
+import { Button } from "@ValenceUI/Button";
+import { saidWhen } from "@ValenceClient/format/saidWhen";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { LIBRARY_KIND_NAMES } from "@ValenceClient/library/LIBRARY_KIND_NAMES";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import type { TheirLibrary } from "@ValenceContracts/schemas/LinkSharing";
+import type { TheirLibrariesCardProps } from "./TheirLibrariesCard.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What one linked server shares with this one, asked of it as the card opens: its libraries by name
@@ -44,10 +44,10 @@ const TheirLibrariesCard = ({ server }: TheirLibrariesCardProps) => {
     void chooseTheirLibrary(server.id, library.id, isTaken)
       .then(async (sent) => {
         const isChosen = tellOutcome(
-          say(
+          t(
             isTaken
-              ? 'screens.adminArea.linkedServersPanel.nameShowsOnThisServer'
-              : 'screens.adminArea.linkedServersPanel.nameIsLeftOffThisServer',
+              ? "screens.adminArea.linkedServersPanel.nameShowsOnThisServer"
+              : "screens.adminArea.linkedServersPanel.nameIsLeftOffThisServer",
             { name: library.name },
           ),
           failureOfRefusal(sent.refusal),
@@ -65,7 +65,7 @@ const TheirLibrariesCard = ({ server }: TheirLibrariesCardProps) => {
         setChoosing(null);
       });
   };
-  const title = say('screens.adminArea.linkedServersPanel.whatNameSharesWithYou', {
+  const title = t("screens.adminArea.linkedServersPanel.whatNameSharesWithYou", {
     name: server.name,
   });
 
@@ -81,32 +81,32 @@ const TheirLibrariesCard = ({ server }: TheirLibrariesCardProps) => {
             void sync(server.id, server.name);
           }}
         >
-          {say('screens.adminArea.linkedServersPanel.readAgainNow')}
+          {t("screens.adminArea.linkedServersPanel.readAgainNow")}
         </PanelCardAction>
       }
     >
       {asked.isError ? (
         <CouldNotRead
-          said={say('common.thatCouldNotBeRead')}
+          said={t("common.thatCouldNotBeRead")}
           isTryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
           }}
         />
       ) : asked.isPending ? (
-        <Spinner isCentered size="sm" label={say('common.reading')} />
+        <Spinner isCentered size="sm" label={t("common.reading")} />
       ) : !asked.data.isReachable ? (
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
           <span className="flex flex-col gap-0.5">
             <span className="text-[0.8125rem] text-text">
-              {say('screens.adminArea.linkedServersPanel.nameCouldNotBeReached', {
+              {t("screens.adminArea.linkedServersPanel.nameCouldNotBeReached", {
                 name: server.name,
               })}
             </span>
             {server.lastSeenAt === null ? null : (
               <span className="text-xs text-text-muted">
-                {say('screens.adminArea.linkedServersPanel.lastHeardFromWhenSentence', {
-                  when: saidWhen(server.lastSeenAt) ?? '',
+                {t("screens.adminArea.linkedServersPanel.lastHeardFromWhenSentence", {
+                  when: saidWhen(server.lastSeenAt) ?? "",
                 })}
               </span>
             )}
@@ -119,12 +119,12 @@ const TheirLibrariesCard = ({ server }: TheirLibrariesCardProps) => {
               void asked.refetch();
             }}
           >
-            {say('common.tryAgain')}
+            {t("common.tryAgain")}
           </Button>
         </div>
       ) : asked.data.libraries.length === 0 ? (
         <p className="px-5 py-4 text-[0.8125rem] text-text-muted">
-          {say('screens.adminArea.linkedServersPanel.nameSharesNothingWithThisServer', {
+          {t("screens.adminArea.linkedServersPanel.nameSharesNothingWithThisServer", {
             name: server.name,
           })}
         </p>
@@ -134,17 +134,17 @@ const TheirLibrariesCard = ({ server }: TheirLibrariesCardProps) => {
             <li
               key={library.id}
               className={cn(
-                'flex items-center justify-between gap-3 rounded-lg border px-4 py-3',
+                "flex items-center justify-between gap-3 rounded-lg border px-4 py-3",
                 library.isTaken
-                  ? 'border-[var(--surface-divider)] bg-[var(--surface-hover)]'
-                  : 'border-[var(--surface-line)]',
+                  ? "border-[var(--surface-divider)] bg-[var(--surface-hover)]"
+                  : "border-[var(--surface-line)]",
               )}
             >
               <span className="flex min-w-0 flex-col">
                 <span
                   className={cn(
-                    'truncate text-[0.8125rem] font-medium',
-                    library.isTaken ? 'text-text' : 'text-text-muted',
+                    "truncate text-[0.8125rem] font-medium",
+                    library.isTaken ? "text-text" : "text-text-muted",
                   )}
                 >
                   {library.name}
@@ -152,7 +152,7 @@ const TheirLibrariesCard = ({ server }: TheirLibrariesCardProps) => {
                 <span className="text-xs text-text-muted">{LIBRARY_KIND_NAMES[library.kind]}</span>
               </span>
               <Switch
-                label={say('screens.adminArea.linkedServersPanel.showNameOnThisServer', {
+                label={t("screens.adminArea.linkedServersPanel.showNameOnThisServer", {
                   name: library.name,
                 })}
                 isLabelHidden
@@ -170,6 +170,6 @@ const TheirLibrariesCard = ({ server }: TheirLibrariesCardProps) => {
   );
 };
 
-TheirLibrariesCard.displayName = 'TheirLibrariesCard';
+TheirLibrariesCard.displayName = "TheirLibrariesCard";
 
 export { TheirLibrariesCard };

@@ -1,10 +1,10 @@
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import { bytesOf } from '@ValenceRequests/solver/bytesOf';
-import { standingOf } from '@ValenceRequests/solver/standingOf';
-import type { PageAnswer } from '@ValenceRequests/solver/PageAnswerSchema';
-import type { PageRequest } from '@ValenceRequests/solver/PageRequest';
-import type { SitePage } from '@ValenceRequests/solver/toSitePage';
-import { saying } from '@ValenceI18n/saying';
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import { bytesOf } from "@ValenceRequests/solver/bytesOf";
+import { standingOf } from "@ValenceRequests/solver/standingOf";
+import type { PageAnswer } from "@ValenceRequests/solver/PageAnswerSchema";
+import type { PageRequest } from "@ValenceRequests/solver/PageRequest";
+import type { SitePage } from "@ValenceRequests/solver/toSitePage";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 type Solved = { answer: PageAnswer; bytes: Buffer };
 
@@ -22,14 +22,14 @@ const askThrough = async (page: SitePage, request: PageRequest): Promise<Solved 
   const bytes = bytesOf(answer.dataUrl);
   const standing = standingOf(answer.status, answer.headers.server ?? null, bytes.toString());
 
-  if (standing === 'blocked') {
+  if (standing === "blocked") {
     throw new IndexerFailure(
-      saying('requests.solver.solveRequest.theSitesCloudflareRefusesThisAddress'),
-      'CloudflareRefusesAddress',
+      toMessage("requests.solver.solveRequest.theSitesCloudflareRefusesThisAddress"),
+      "CloudflareRefusesAddress",
     );
   }
 
-  return standing === 'challenged' ? null : { answer, bytes };
+  return standing === "challenged" ? null : { answer, bytes };
 };
 
 export type { Solved };

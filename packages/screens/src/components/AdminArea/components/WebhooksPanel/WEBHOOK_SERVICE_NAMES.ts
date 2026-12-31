@@ -1,16 +1,16 @@
-import { say } from '@ValenceI18n/say';
-import type { WebhookPreset } from '@ValenceContracts/schemas/Webhook';
+import { t } from "@ValenceI18n/t";
+import type { WebhookPreset } from "@ValenceContracts/schemas/Webhook";
 
 const WEBHOOK_SERVICE_NAMES: Readonly<Record<WebhookPreset, string>> = {
-  generic: say('screens.adminArea.webhookFields.generic'),
-  discord: say('screens.adminArea.webhookFields.discord'),
-  slack: say('screens.adminArea.webhookFields.slack'),
-  telegram: say('screens.adminArea.webhookFields.telegram'),
-  ntfy: say('screens.adminArea.webhookFields.ntfy'),
-  gotify: say('screens.adminArea.webhookFields.gotify'),
-  pushover: say('screens.adminArea.webhookFields.pushover'),
-  apprise: say('screens.adminArea.webhookFields.apprise'),
-  custom: say('screens.adminArea.addLibraryDialog.custom'),
+  generic: t("screens.adminArea.webhookFields.generic"),
+  discord: t("screens.adminArea.webhookFields.discord"),
+  slack: t("screens.adminArea.webhookFields.slack"),
+  telegram: t("screens.adminArea.webhookFields.telegram"),
+  ntfy: t("screens.adminArea.webhookFields.ntfy"),
+  gotify: t("screens.adminArea.webhookFields.gotify"),
+  pushover: t("screens.adminArea.webhookFields.pushover"),
+  apprise: t("screens.adminArea.webhookFields.apprise"),
+  custom: t("screens.adminArea.addLibraryDialog.custom"),
 };
 
 export { WEBHOOK_SERVICE_NAMES };

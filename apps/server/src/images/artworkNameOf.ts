@@ -1,4 +1,4 @@
-import { createHmac } from 'node:crypto';
+import { createHmac } from "node:crypto";
 
 const NAME_LENGTH = 32;
 
@@ -12,6 +12,6 @@ const NAME_LENGTH = 32;
  * @returns Thirty-two hexadecimal characters.
  */
 const artworkNameOf = (secret: string, url: string): string =>
-  createHmac('sha256', secret).update(url).digest('hex').slice(0, NAME_LENGTH);
+  createHmac("sha256", secret).update(url).digest("hex").slice(0, NAME_LENGTH);
 
 export { artworkNameOf };

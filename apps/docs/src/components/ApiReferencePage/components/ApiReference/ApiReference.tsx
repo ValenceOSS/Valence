@@ -1,5 +1,5 @@
-import { ApiReferenceReact } from '@scalar/api-reference-react';
-import '@scalar/api-reference-react/style.css';
+import { ApiReferenceReact } from "@scalar/api-reference-react";
+import "@scalar/api-reference-react/style.css";
 
 const THEME = `
   :root, .light-mode, .dark-mode {
@@ -29,20 +29,20 @@ const THEME = `
 const ApiReference = () => (
   <ApiReferenceReact
     configuration={{
-      url: '/openapi.json',
+      url: "/openapi.json",
       darkMode: true,
       hideDarkModeToggle: true,
-      layout: 'modern',
-      showDeveloperTools: 'never',
+      layout: "modern",
+      showDeveloperTools: "never",
       agent: { disabled: true },
       mcp: { disabled: true },
       withDefaultFonts: false,
       customCss: THEME,
-      metaData: { title: 'Valence API reference' },
+      metaData: { title: "Valence API reference" },
     }}
   />
 );
 
-ApiReference.displayName = 'ApiReference';
+ApiReference.displayName = "ApiReference";
 
 export { ApiReference };

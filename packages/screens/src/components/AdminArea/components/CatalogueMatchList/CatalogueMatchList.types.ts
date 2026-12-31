@@ -1,4 +1,4 @@
-import type { CatalogueMatch } from '@ValenceClient/admin/fetchAdmin';
+import type { CatalogueMatch } from "@ValenceClient/admin/fetchAdmin";
 
 type CatalogueMatchListProps = {
   matches: readonly CatalogueMatch[];

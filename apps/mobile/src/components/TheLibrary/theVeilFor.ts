@@ -1,8 +1,8 @@
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { Colours } from '@ValenceMobile/theme/theColours';
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { Colours } from "@ValenceMobile/theme/theColours";
 
-const DIMMED = 'rgba(0, 0, 0, 0.28)';
+const DIMMED = "rgba(0, 0, 0, 0.28)";
 
 const LIGHTENED = 0.6;
 

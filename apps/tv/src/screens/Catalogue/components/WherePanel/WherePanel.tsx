@@ -1,7 +1,7 @@
-import { ChoicePanel } from '@ValenceTv/components/ChoicePanel/ChoicePanel';
-import { useMenuToClose } from '@ValenceTv/navigation/useMenuToClose';
-import type { WherePanelProps } from './WherePanel.types';
-import { say } from '@ValenceI18n/say';
+import { ChoicePanel } from "@ValenceTv/components/ChoicePanel/ChoicePanel";
+import { useMenuToClose } from "@ValenceTv/navigation/useMenuToClose";
+import type { WherePanelProps } from "./WherePanel.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Which server's titles a wall of films or programmes shows — everywhere, only this server's own,
@@ -18,7 +18,7 @@ const WherePanel = ({ options, chosen, onChoose, onClose }: WherePanelProps) => 
   return (
     <ChoicePanel
       onClose={onClose}
-      title={say('common.where')}
+      title={t("common.where")}
       choices={options.map((option) => ({
         id: option.id,
         label: option.label,
@@ -32,6 +32,6 @@ const WherePanel = ({ options, chosen, onChoose, onClose }: WherePanelProps) => 
   );
 };
 
-WherePanel.displayName = 'WherePanel';
+WherePanel.displayName = "WherePanel";
 
 export { WherePanel };

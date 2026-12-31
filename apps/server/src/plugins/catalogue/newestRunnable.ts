@@ -1,6 +1,6 @@
-import { compareVersions } from '@ValenceSDK/package/compareVersions';
-import { satisfiesApiRange } from '@ValenceServer/plugins/install/satisfiesApiRange';
-import type { CatalogueEntry } from '@ValenceSDK/package/CatalogueSchema';
+import { compareVersions } from "@ValenceSDK/package/compareVersions";
+import { satisfiesApiRange } from "@ValenceServer/plugins/install/satisfiesApiRange";
+import type { CatalogueEntry } from "@ValenceSDK/package/CatalogueSchema";
 
 /**
  * The newest version of a catalogue entry this server's plugin API runs: the entry itself where it

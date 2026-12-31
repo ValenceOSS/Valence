@@ -1,22 +1,25 @@
-import { randomUUID } from 'node:crypto';
-import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
-import { basename, join, relative, sep } from 'node:path';
-import { contentsOfBook } from '@ValenceCore/books/contentsOfBook';
-import { AudiobookMatchStateSchema } from '@ValenceContracts/schemas/AudiobookMatch';
-import { asinOfPath } from './matching/asinOfPath';
-import { fieldsIn } from './matching/fieldsIn';
-import { matchSourceOf } from './matching/matchSourceOf';
-import { overlayMatchedChapters } from './matching/overlayMatchedChapters';
-import type { AudiobookField, AudiobookMatchState } from '@ValenceContracts/schemas/AudiobookMatch';
-import type { AudiobookFound } from './matching/AudiobookFound';
-import type { MatchedChapter } from './matching/MatchedChapter';
-import type { BookMatchSubject } from './matching/BookMatchSubject';
-import type { BookTextLine } from '@ValenceContracts/schemas/BookText';
-import { KeptBookTextSchema } from './KeptBookText';
-import type { KeptBookText } from './KeptBookText';
-import { readBookText } from './readBookText';
-import { linesOf } from './linesOf';
-import type { BookTextPart } from './BookTextPart';
+import { randomUUID } from "node:crypto";
+import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { basename, join, relative, sep } from "node:path";
+import { contentsOfBook } from "@ValenceCore/books/contentsOfBook";
+import { AudiobookMatchStateSchema } from "@ValenceContracts/schemas/AudiobookMatch";
+import { asinOfPath } from "./matching/asinOfPath";
+import { fieldsIn } from "./matching/fieldsIn";
+import { matchSourceOf } from "./matching/matchSourceOf";
+import { chaptersAcross } from "@ValenceServer/chapters/chaptersAcross";
+import { chooseBookChapters } from "@ValenceServer/chapters/chooseBookChapters";
+import { KeptEditsSchema } from "@ValenceServer/chapters/KeptEditsSchema";
+import { KeptFoundSchema } from "@ValenceServer/chapters/KeptFoundSchema";
+import type { AudiobookField, AudiobookMatchState } from "@ValenceContracts/schemas/AudiobookMatch";
+import type { AudiobookFound } from "./matching/AudiobookFound";
+import type { MatchedChapter } from "./matching/MatchedChapter";
+import type { BookMatchSubject } from "./matching/BookMatchSubject";
+import type { BookTextLine } from "@ValenceContracts/schemas/BookText";
+import { KeptBookTextSchema } from "./KeptBookText";
+import type { KeptBookText } from "./KeptBookText";
+import { readBookText } from "./readBookText";
+import { linesOf } from "./linesOf";
+import type { BookTextPart } from "./BookTextPart";
 import {
   and,
   asc,
@@ -30,7 +33,7 @@ import {
   notExists,
   notInArray,
   sql,
-} from 'drizzle-orm';
+} from "drizzle-orm";
 import {
   book,
   bookChapter,
@@ -41,13 +44,13 @@ import {
   readingBookmark,
   readingProgress,
   share,
-} from '#dialect/Schema';
-import { z } from 'zod';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { countWhere } from '@ValenceDatabase/countWhere';
-import { upsert } from '@ValenceDatabase/upsert';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { chapterHeardAt } from '@ValenceServer/books/chapterHeardAt';
+} from "#dialect/Schema";
+import { z } from "zod";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { countWhere } from "@ValenceDatabase/countWhere";
+import { upsert } from "@ValenceDatabase/upsert";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { chapterHeardAt } from "@ValenceServer/books/chapterHeardAt";
 import {
   AUDIOBOOK_FORMATS,
   BookFormatSchema,
@@ -55,15 +58,15 @@ import {
   ChapterMarkSchema,
   ReadingDirectionSchema,
   isAudiobookFormat,
-} from '@ValenceContracts/schemas/Book';
-import { createBookPageCache } from './createBookPageCache';
-import { drawBookCover } from './drawBookCover';
-import { isSameBook } from './isSameBook';
-import { readFolderArt } from './readFolderArt';
-import { openBookFile } from './openBookFile';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { ChapterShelf, ComicChapters } from './createChapterNamer';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+} from "@ValenceContracts/schemas/Book";
+import { createBookPageCache } from "./createBookPageCache";
+import { drawBookCover } from "./drawBookCover";
+import { isSameBook } from "./isSameBook";
+import { readFolderArt } from "./readFolderArt";
+import { openBookFile } from "./openBookFile";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { ChapterShelf, ComicChapters } from "./createChapterNamer";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type {
   Book,
   BookChapter,
@@ -78,14 +81,14 @@ import type {
   SaveBookmark,
   SaveListeningProgress,
   SaveReadingProgress,
-} from '@ValenceContracts/schemas/Book';
-import type { BookPageBytes } from './BookFile';
-import type { BookMatching } from './BookMatching';
-import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
-import type { BookStore } from './scanBookLibrary';
-import { booksVisibleToViewer } from '@ValenceServer/visibility/booksVisibleToViewer';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import { booksAnsweringSearch } from '@ValenceServer/books/booksAnsweringSearch';
+} from "@ValenceContracts/schemas/Book";
+import type { BookPageBytes } from "./BookFile";
+import type { BookMatching } from "./BookMatching";
+import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
+import type { BookStore } from "./scanBookLibrary";
+import { booksVisibleToViewer } from "@ValenceServer/visibility/booksVisibleToViewer";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import { booksAnsweringSearch } from "@ValenceServer/books/booksAnsweringSearch";
 
 const FIND_LIMIT = 500;
 
@@ -116,9 +119,9 @@ const range = (from: number, to: number): number[] =>
 
 type BookService = BookStore &
   ChapterShelf & {
-    setAside: NonNullable<BookStore['setAside']>;
-    markFound: NonNullable<BookStore['markFound']>;
-    listMissingSince: NonNullable<BookStore['listMissingSince']>;
+    setAside: NonNullable<BookStore["setAside"]>;
+    markFound: NonNullable<BookStore["markFound"]>;
+    listMissingSince: NonNullable<BookStore["listMissingSince"]>;
     find: (viewer: Viewer, query: BookQuery) => Promise<Book[]>;
     canReach: (viewer: Viewer | null, bookId: string, chapterId?: string) => Promise<boolean>;
     read: (bookId: string) => Promise<BookDetail | null>;
@@ -190,26 +193,38 @@ const MarksSchema = z.array(ChapterMarkSchema).catch([]);
 const namesIn = (held: JsonValue): string[] | null => NamesSchema.parse(held);
 
 /**
- * A book's chapters with the chapters a match gave it laid over its audio files, its other files
+ * A book's chapters with the ones everybody should see laid over its audio files, its other files
  * left as they are.
  *
  * @param chapters - The book's files, in order.
- * @param held - The matched chapters as the database keeps them, or nothing.
- * @returns The files, with the matched chapters in their audio.
+ * @param kept - Every set of chapters the database keeps for the book.
+ * @param kept.title - What the book is called.
+ * @param kept.seriesName - The series it belongs to.
+ * @param kept.matchedChapters - The ones a match gave it.
+ * @param kept.foundChapters - The ones Valence found.
+ * @param kept.chapterEdits - What an administrator typed or chose.
+ * @param prefersFound - Whether the server prefers found titles to the files' own.
+ * @returns The files, with those chapters in their audio.
  */
-const withMatchedChapters = <Chapter extends BookChapter>(
+const withChosenChapters = <
+  Chapter extends Pick<BookChapter, "title" | "durationSeconds" | "marks"> & { format: BookFormat },
+>(
   chapters: readonly Chapter[],
-  held: JsonValue | null,
+  kept: Pick<
+    typeof book.$inferSelect,
+    "title" | "seriesName" | "matchedChapters" | "foundChapters" | "chapterEdits"
+  >,
+  prefersFound: boolean,
 ): Chapter[] => {
-  const matched = MarksSchema.parse(JsonValueSchema.catch(null).parse(held ?? null));
-
-  if (matched.length === 0) {
-    return [...chapters];
-  }
-
-  const heard = overlayMatchedChapters(
+  const heard = chooseBookChapters(
     chapters.filter((chapter) => isAudiobookFormat(chapter.format)),
-    matched,
+    {
+      matched: MarksSchema.parse(JsonValueSchema.catch(null).parse(kept.matchedChapters ?? null)),
+      found: KeptFoundSchema.parse(kept.foundChapters),
+      edits: KeptEditsSchema.parse(kept.chapterEdits),
+      bookNames: [kept.title, ...(kept.seriesName === null ? [] : [kept.seriesName])],
+      prefersFound,
+    },
   );
   let next = 0;
 
@@ -248,9 +263,9 @@ const toBook = (
   title: row.title,
   layout:
     chapterCount > 0 && heardCount === chapterCount
-      ? 'audio'
-      : BookLayoutSchema.catch('fixed').parse(row.layout),
-  direction: ReadingDirectionSchema.catch('leftToRight').parse(row.direction),
+      ? "audio"
+      : BookLayoutSchema.catch("fixed").parse(row.layout),
+  direction: ReadingDirectionSchema.catch("leftToRight").parse(row.direction),
   year: row.year,
   overview: row.overview,
   genres: namesIn(JsonValueSchema.catch(null).parse(row.genres ?? null)),
@@ -294,14 +309,16 @@ const toBook = (
  * @param cacheDir - Where pages are kept once they have been read.
  * @param matching - How to search Open Library and read a work and its cover from it, for telling a
  *   book what it really is.
+ * @param prefersFound - Whether chapter titles Valence found are used over the files' own.
  * @returns The service, which the scan writes through and the routes read through.
  */
 const createDatabaseBookService = (
   db: AnyValenceDatabase,
   cacheDir: string,
   matching: BookMatching | null = null,
+  prefersFound: () => Promise<boolean> = () => Promise.resolve(false),
 ): BookService => {
-  const chosenCovers = join(cacheDir, 'book-covers');
+  const chosenCovers = join(cacheDir, "book-covers");
 
   /**
    * Where the cover chosen for a corrected book is kept.
@@ -311,8 +328,8 @@ const createDatabaseBookService = (
    */
   const chosenCoverOf = (bookId: string): string => join(chosenCovers, `${bookId}.webp`);
 
-  const foundCovers = join(cacheDir, 'book-covers-found');
-  const triedFile = join(foundCovers, 'tried.json');
+  const foundCovers = join(cacheDir, "book-covers-found");
+  const triedFile = join(foundCovers, "tried.json");
   const matchingNow = new Set<string>();
 
   /**
@@ -330,7 +347,7 @@ const createDatabaseBookService = (
    * @returns Their ids.
    */
   const readTried = async (): Promise<Set<string>> => {
-    const held = await readFile(triedFile, 'utf8').catch(() => null);
+    const held = await readFile(triedFile, "utf8").catch(() => null);
     const read = TriedSchema.safeParse(held === null ? [] : JSON.parse(held));
 
     return new Set(read.success ? read.data : []);
@@ -351,7 +368,7 @@ const createDatabaseBookService = (
     return found ?? null;
   };
 
-  const texts = join(cacheDir, 'book-text');
+  const texts = join(cacheDir, "book-text");
   const textsHeld = new Map<string, KeptBookText>();
 
   /**
@@ -368,7 +385,7 @@ const createDatabaseBookService = (
       return held.stamp === stamp ? held : null;
     }
 
-    const read = await readFile(join(texts, `${chapterId}.json`), 'utf8').catch(() => null);
+    const read = await readFile(join(texts, `${chapterId}.json`), "utf8").catch(() => null);
     const kept = read === null ? null : KeptBookTextSchema.safeParse(JSON.parse(read));
 
     return kept?.success === true &&
@@ -401,12 +418,12 @@ const createDatabaseBookService = (
   };
 
   const pageOf = createBookPageCache({
-    directory: join(cacheDir, 'books'),
+    directory: join(cacheDir, "books"),
     openPage: async (chapterId, page) => {
       const chapter = await chapterFor(chapterId);
       const opened = chapter === null ? null : await openBookFile(chapter.path).catch(() => null);
 
-      return opened === null || opened.layout !== 'fixed' ? null : opened.readPage(page);
+      return opened === null || opened.layout !== "fixed" ? null : opened.readPage(page);
     },
   });
 
@@ -487,7 +504,7 @@ const createDatabaseBookService = (
       const keeps = (field: AudiobookField) =>
         kept.has(field) ||
         (held?.isCorrected === true &&
-          (field === 'title' || field === 'year' || field === 'authors' || field === 'overview'));
+          (field === "title" || field === "year" || field === "authors" || field === "overview"));
 
       await upsert(db, book, {
         values: [
@@ -508,21 +525,21 @@ const createDatabaseBookService = (
         ],
         target: [book.libraryId, book.path],
         set: {
-          ...(keeps('title') ? {} : { title: row.title }),
-          ...(row.layout === 'audio' ? {} : { layout: row.layout, direction: row.direction }),
-          ...(keeps('year') ? {} : { year: row.year }),
-          ...(keeps('series')
+          ...(keeps("title") ? {} : { title: row.title }),
+          ...(row.layout === "audio" ? {} : { layout: row.layout, direction: row.direction }),
+          ...(keeps("year") ? {} : { year: row.year }),
+          ...(keeps("series")
             ? {}
             : {
                 seriesName: row.series?.name ?? null,
                 seriesPosition: row.series?.position ?? null,
               }),
-          ...((row.narrators ?? []).length === 0 || keeps('narrators')
+          ...((row.narrators ?? []).length === 0 || keeps("narrators")
             ? {}
             : { narrators: row.narrators ?? null }),
           updatedAt: new Date(),
-          ...(row.authors.length === 0 || keeps('authors') ? {} : { authors: row.authors }),
-          ...(row.overview === null || keeps('overview') ? {} : { overview: row.overview }),
+          ...(row.authors.length === 0 || keeps("authors") ? {} : { authors: row.authors }),
+          ...(row.overview === null || keeps("overview") ? {} : { overview: row.overview }),
         },
       });
 
@@ -822,7 +839,7 @@ const createDatabaseBookService = (
         })
         .from(bookChapter)
         .innerJoin(book, eq(book.id, bookChapter.bookId))
-        .where(and(eq(book.libraryId, libraryId), eq(book.layout, 'fixed')))
+        .where(and(eq(book.libraryId, libraryId), eq(book.layout, "fixed")))
         .orderBy(asc(book.id), asc(bookChapter.number));
       const byBook = new Map<string, ComicChapters>();
 
@@ -849,14 +866,14 @@ const createDatabaseBookService = (
         return [];
       }
 
-      const wanted = search?.trim() ?? '';
+      const wanted = search?.trim() ?? "";
       const inScope = and(
         libraryId === undefined ? undefined : eq(book.libraryId, libraryId),
         ids === undefined ? undefined : inArray(book.id, [...ids]),
         booksVisibleToViewer(db, viewer),
       );
       const answering =
-        wanted === ''
+        wanted === ""
           ? null
           : booksAnsweringSearch(
               (
@@ -975,23 +992,24 @@ const createDatabaseBookService = (
           row,
           chapters.length,
           chapters.filter((chapter) =>
-            isAudiobookFormat(BookFormatSchema.catch('cbz').parse(chapter.format)),
+            isAudiobookFormat(BookFormatSchema.catch("cbz").parse(chapter.format)),
           ).length,
           chapters.reduce((sum, chapter) => sum + chapter.sizeBytes, 0),
         ),
-        chapters: withMatchedChapters(
+        chapters: withChosenChapters(
           chapters.map((chapter) => ({
             id: chapter.id,
             bookId: chapter.bookId,
             number: chapter.number,
             title: chapter.title,
-            format: BookFormatSchema.catch('cbz').parse(chapter.format),
+            format: BookFormatSchema.catch("cbz").parse(chapter.format),
             pageCount: chapter.pageCount,
             durationSeconds: chapter.durationSeconds,
             marks: MarksSchema.parse(JsonValueSchema.catch(null).parse(chapter.marks ?? null)),
             addedAt: chapter.addedAt.toISOString(),
           })),
-          JsonValueSchema.catch(null).parse(row.matchedChapters ?? null),
+          row,
+          await prefersFound(),
         ),
       };
     },
@@ -1002,7 +1020,7 @@ const createDatabaseBookService = (
       const chapter = await chapterFor(chapterId);
       const opened = chapter === null ? null : await openBookFile(chapter.path).catch(() => null);
 
-      return opened === null || opened.layout !== 'reflow'
+      return opened === null || opened.layout !== "reflow"
         ? null
         : {
             parts: opened.spine.map((part) => ({ size: part.size })),
@@ -1015,14 +1033,14 @@ const createDatabaseBookService = (
       const opened =
         chapter === null ? null : await openBookFile(chapter.path, addressFor).catch(() => null);
 
-      return opened === null || opened.layout !== 'reflow' ? null : opened.readDocument(part);
+      return opened === null || opened.layout !== "reflow" ? null : opened.readDocument(part);
     },
 
     readResource: async (chapterId, href) => {
       const chapter = await chapterFor(chapterId);
       const opened = chapter === null ? null : await openBookFile(chapter.path).catch(() => null);
 
-      return opened === null || opened.layout !== 'reflow' ? null : opened.readResource(href);
+      return opened === null || opened.layout !== "reflow" ? null : opened.readResource(href);
     },
 
     readText: async (chapterId, from, isWithHtml, addressFor) => {
@@ -1041,7 +1059,7 @@ const createDatabaseBookService = (
         const start = Math.min(Math.max(from, 0), Math.max(count - 1, 0));
 
         return linesOf([
-          { kind: 'head', parts: count },
+          { kind: "head", parts: count },
           ...[...range(start, count), ...range(0, start)].flatMap((part): BookTextLine[] => {
             const held = kept.parts[part];
 
@@ -1049,14 +1067,14 @@ const createDatabaseBookService = (
               ? []
               : [
                   {
-                    kind: 'part',
+                    kind: "part",
                     part,
                     blocks: held.blocks,
                     ...(isWithHtml ? { html: held.html } : {}),
                   },
                 ];
           }),
-          { kind: 'end', contents: kept.contents },
+          { kind: "end", contents: kept.contents },
         ]);
       }
 
@@ -1069,7 +1087,7 @@ const createDatabaseBookService = (
         return address;
       }).catch(() => null);
 
-      if (opened === null || opened.layout !== 'reflow') {
+      if (opened === null || opened.layout !== "reflow") {
         return null;
       }
 
@@ -1079,10 +1097,10 @@ const createDatabaseBookService = (
       return (async function* read(): AsyncGenerator<BookTextLine> {
         const parts: BookTextPart[] = Array.from({ length: count }, () => ({
           blocks: [],
-          html: '',
+          html: "",
         }));
 
-        yield { kind: 'head', parts: count };
+        yield { kind: "head", parts: count };
 
         for await (const one of readBookText(
           opened,
@@ -1091,7 +1109,7 @@ const createDatabaseBookService = (
         )) {
           parts[one.part] = { blocks: one.blocks, html: one.html };
           yield {
-            kind: 'part',
+            kind: "part",
             part: one.part,
             blocks: one.blocks,
             ...(isWithHtml ? { html: one.html } : {}),
@@ -1103,7 +1121,7 @@ const createDatabaseBookService = (
           parts.map((part) => part.blocks),
         );
 
-        yield { kind: 'end', contents };
+        yield { kind: "end", contents };
         await keepText(chapterId, { version: BOOK_TEXT_VERSION, stamp, contents, parts });
       })();
     },
@@ -1112,14 +1130,14 @@ const createDatabaseBookService = (
       const chosen = await readFile(chosenCoverOf(bookId)).catch(() => null);
 
       if (chosen !== null) {
-        return { bytes: new Uint8Array(chosen), contentType: 'image/webp' };
+        return { bytes: new Uint8Array(chosen), contentType: "image/webp" };
       }
 
       const foundCover = await readFile(foundCoverOf(bookId)).catch(() => null);
       const found =
         foundCover === null
           ? null
-          : { bytes: new Uint8Array(foundCover), contentType: 'image/webp' };
+          : { bytes: new Uint8Array(foundCover), contentType: "image/webp" };
 
       const chapters = await db
         .select({
@@ -1136,16 +1154,16 @@ const createDatabaseBookService = (
         .orderBy(asc(bookChapter.number));
       const first =
         chapters.find(
-          (chapter) => !isAudiobookFormat(BookFormatSchema.catch('cbz').parse(chapter.format)),
+          (chapter) => !isAudiobookFormat(BookFormatSchema.catch("cbz").parse(chapter.format)),
         ) ?? chapters[0];
 
       if (first === undefined) {
         return found;
       }
 
-      if (isAudiobookFormat(BookFormatSchema.catch('cbz').parse(first.format))) {
+      if (isAudiobookFormat(BookFormatSchema.catch("cbz").parse(first.format))) {
         const opened = await openBookFile(first.path).catch(() => null);
-        const carried = opened?.layout === 'audio' ? await opened.readCover() : null;
+        const carried = opened?.layout === "audio" ? await opened.readCover() : null;
         const drawn = carried === null ? null : await drawBookCover(carried, COVER_WIDTH);
 
         if (drawn !== null) {
@@ -1165,17 +1183,17 @@ const createDatabaseBookService = (
         return found;
       }
 
-      if (first.format !== 'epub' && first.format !== 'pdf') {
+      if (first.format !== "epub" && first.format !== "pdf") {
         return pageOf(first.id, 0, COVER_WIDTH);
       }
 
       const opened = await openBookFile(first.path).catch(() => null);
 
-      if (opened?.layout === 'fixed') {
+      if (opened?.layout === "fixed") {
         return pageOf(first.id, 0, COVER_WIDTH);
       }
 
-      const cover = opened?.layout === 'reflow' ? await opened.readCover() : null;
+      const cover = opened?.layout === "reflow" ? await opened.readCover() : null;
 
       return cover === null ? null : drawBookCover(cover, COVER_WIDTH);
     },
@@ -1402,7 +1420,7 @@ const createDatabaseBookService = (
 
       return chapter === null
         ? null
-        : { path: chapter.path, format: BookFormatSchema.catch('cbz').parse(chapter.format) };
+        : { path: chapter.path, format: BookFormatSchema.catch("cbz").parse(chapter.format) };
     },
 
     saveListening: async (profileId, bookId, where) => {
@@ -1411,7 +1429,7 @@ const createDatabaseBookService = (
       if (
         chapter === null ||
         chapter.bookId !== bookId ||
-        !isAudiobookFormat(BookFormatSchema.catch('cbz').parse(chapter.format))
+        !isAudiobookFormat(BookFormatSchema.catch("cbz").parse(chapter.format))
       ) {
         return false;
       }
@@ -1476,10 +1494,17 @@ const createDatabaseBookService = (
       const matched = new Map(
         (
           await db
-            .select({ id: book.id, matchedChapters: book.matchedChapters })
+            .select({
+              id: book.id,
+              title: book.title,
+              seriesName: book.seriesName,
+              matchedChapters: book.matchedChapters,
+              foundChapters: book.foundChapters,
+              chapterEdits: book.chapterEdits,
+            })
             .from(book)
             .where(inArray(book.id, ids))
-        ).map((one) => [one.id, one.matchedChapters]),
+        ).map((one) => [one.id, one]),
       );
       const tracks = (
         await db
@@ -1487,6 +1512,7 @@ const createDatabaseBookService = (
             id: bookChapter.id,
             bookId: bookChapter.bookId,
             title: bookChapter.title,
+            format: bookChapter.format,
             durationSeconds: bookChapter.durationSeconds,
             marks: bookChapter.marks,
           })
@@ -1501,16 +1527,18 @@ const createDatabaseBookService = (
           .orderBy(asc(bookChapter.number))
       ).map((track) => ({
         ...track,
+        format: BookFormatSchema.catch("mp3").parse(track.format),
         durationSeconds: track.durationSeconds ?? 0,
         marks: MarksSchema.parse(JsonValueSchema.catch(null).parse(track.marks ?? null)),
       }));
 
+      const isFoundPreferred = await prefersFound();
+
       return recent.flatMap((row) => {
         const found = books.get(row.bookId);
-        const own = overlayMatchedChapters(
-          tracks.filter((track) => track.bookId === row.bookId),
-          MarksSchema.parse(JsonValueSchema.catch(null).parse(matched.get(row.bookId) ?? null)),
-        );
+        const kept = matched.get(row.bookId);
+        const heard = tracks.filter((track) => track.bookId === row.bookId);
+        const own = kept === undefined ? heard : withChosenChapters(heard, kept, isFoundPreferred);
         const at = own.findIndex((track) => track.id === row.chapterId);
 
         if (found === undefined || at === -1) {
@@ -1524,7 +1552,7 @@ const createDatabaseBookService = (
             book: found,
             chapterId: row.chapterId,
             chapterTitle: chapterHeardAt(
-              own[at]?.title ?? '',
+              own[at]?.title ?? "",
               own[at]?.marks ?? [],
               row.positionSeconds,
             ),
@@ -1550,7 +1578,7 @@ const createDatabaseBookService = (
     },
 
     searchMatches: async (query) =>
-      query.trim() === '' || matching === null
+      query.trim() === "" || matching === null
         ? []
         : (matching.now ?? matching).search(query.trim()),
 
@@ -1575,12 +1603,12 @@ const createDatabaseBookService = (
       const picture =
         found.posterUrl === null
           ? null
-          : await asking.picture(found.posterUrl.replace(/-M\.jpg$/, '-L.jpg'));
+          : await asking.picture(found.posterUrl.replace(/-M\.jpg$/, "-L.jpg"));
 
       const drawn =
         picture === null
           ? null
-          : await drawBookCover({ bytes: picture, contentType: 'image/jpeg' }, COVER_WIDTH);
+          : await drawBookCover({ bytes: picture, contentType: "image/jpeg" }, COVER_WIDTH);
 
       if (drawn === null) {
         await rm(chosenCoverOf(bookId), { force: true });
@@ -1608,6 +1636,14 @@ const createDatabaseBookService = (
     },
 
     forgetCorrection: async (bookId) => {
+      const [held] = await db
+        .select({ matchedChapters: book.matchedChapters, chapterEdits: book.chapterEdits })
+        .from(book)
+        .where(eq(book.id, bookId))
+        .limit(1);
+      const isEditedOverMatch =
+        MarksSchema.parse(JsonValueSchema.catch(null).parse(held?.matchedChapters ?? null)).length >
+          0 && KeptEditsSchema.parse(held?.chapterEdits).use !== "files";
       const changed = await db
         .update(book)
         .set({
@@ -1619,6 +1655,7 @@ const createDatabaseBookService = (
           language: null,
           keptFields: null,
           matchedChapters: null,
+          ...(isEditedOverMatch ? { chapterEdits: null } : {}),
           matchState: null,
           isAbridged: null,
           updatedAt: new Date(),
@@ -1645,21 +1682,24 @@ const createDatabaseBookService = (
       const files = await db
         .select({
           format: bookChapter.format,
+          title: bookChapter.title,
           durationSeconds: bookChapter.durationSeconds,
+          marks: bookChapter.marks,
           path: bookChapter.path,
         })
         .from(bookChapter)
-        .where(and(eq(bookChapter.bookId, bookId), isNull(bookChapter.missingSince)));
+        .where(and(eq(bookChapter.bookId, bookId), isNull(bookChapter.missingSince)))
+        .orderBy(asc(bookChapter.number));
       const [shelf] = await db
         .select({ path: library.path })
         .from(library)
         .where(eq(library.id, row.libraryId))
         .limit(1);
       const heard = files.filter((file) =>
-        isAudiobookFormat(BookFormatSchema.catch('cbz').parse(file.format)),
+        isAudiobookFormat(BookFormatSchema.catch("cbz").parse(file.format)),
       );
       const seconds = heard.reduce((sum, file) => sum + (file.durationSeconds ?? 0), 0);
-      const kept = row.externalId?.startsWith('audible:') === true ? row.externalId.slice(8) : null;
+      const kept = row.externalId?.startsWith("audible:") === true ? row.externalId.slice(8) : null;
 
       return {
         book: toBook(row, files.length, heard.length, 0),
@@ -1668,10 +1708,16 @@ const createDatabaseBookService = (
           .map((file) =>
             shelf === undefined
               ? basename(file.path)
-              : relative(shelf.path, file.path).split(sep).join('/'),
+              : relative(shelf.path, file.path).split(sep).join("/"),
           )
           .toSorted((one, other) => one.localeCompare(other)),
         asin: kept ?? asinOfPath(row.path),
+        chapters: chaptersAcross(
+          heard.map((file) => ({
+            ...file,
+            marks: MarksSchema.parse(JsonValueSchema.catch(null).parse(file.marks ?? null)),
+          })),
+        ),
       };
     },
 
@@ -1689,9 +1735,9 @@ const createDatabaseBookService = (
       const takes = new Set(choice.fields);
       const kept = fieldsIn(JsonValueSchema.catch(null).parse(row.keptFields ?? null));
 
-      if (takes.has('cover') && choice.cover !== null) {
+      if (takes.has("cover") && choice.cover !== null) {
         const drawn = await drawBookCover(
-          { bytes: choice.cover, contentType: 'image/jpeg' },
+          { bytes: choice.cover, contentType: "image/jpeg" },
           COVER_WIDTH,
         );
 
@@ -1704,30 +1750,30 @@ const createDatabaseBookService = (
       const changed = await db
         .update(book)
         .set({
-          ...(takes.has('title') ? { title: found.title } : {}),
-          ...(takes.has('subtitle') ? { subtitle: found.subtitle } : {}),
-          ...(takes.has('authors') && found.authors.length > 0 ? { authors: found.authors } : {}),
-          ...(takes.has('narrators') && found.narrators.length > 0
+          ...(takes.has("title") ? { title: found.title } : {}),
+          ...(takes.has("subtitle") ? { subtitle: found.subtitle } : {}),
+          ...(takes.has("authors") && found.authors.length > 0 ? { authors: found.authors } : {}),
+          ...(takes.has("narrators") && found.narrators.length > 0
             ? { narrators: found.narrators }
             : {}),
-          ...(takes.has('series')
+          ...(takes.has("series")
             ? {
                 seriesName: found.series?.name ?? null,
                 seriesPosition: found.series?.position ?? null,
               }
             : {}),
-          ...(takes.has('overview') ? { overview: found.overview } : {}),
-          ...(takes.has('genres') && found.genres.length > 0 ? { genres: found.genres } : {}),
-          ...(takes.has('year') ? { year: found.year } : {}),
-          ...(takes.has('publisher') ? { publisher: found.publisher } : {}),
-          ...(takes.has('language') ? { language: found.language } : {}),
-          ...(takes.has('cover') ? { posterUrl: found.coverUrl } : {}),
-          ...(takes.has('chapters') && choice.chapters !== null
-            ? { matchedChapters: [...choice.chapters] }
+          ...(takes.has("overview") ? { overview: found.overview } : {}),
+          ...(takes.has("genres") && found.genres.length > 0 ? { genres: found.genres } : {}),
+          ...(takes.has("year") ? { year: found.year } : {}),
+          ...(takes.has("publisher") ? { publisher: found.publisher } : {}),
+          ...(takes.has("language") ? { language: found.language } : {}),
+          ...(takes.has("cover") ? { posterUrl: found.coverUrl } : {}),
+          ...(takes.has("chapters") && choice.chapters !== null
+            ? { matchedChapters: [...choice.chapters], chapterEdits: null }
             : {}),
           externalId: `${found.source}:${found.id}`,
           keptFields: [...new Set([...kept, ...takes])],
-          matchState: 'matched',
+          matchState: "matched",
           isAbridged: found.isAbridged,
           updatedAt: new Date(),
         })
@@ -1743,7 +1789,7 @@ const createDatabaseBookService = (
     },
 
     matchCovers: async (libraryId) => {
-      const key = libraryId ?? '*';
+      const key = libraryId ?? "*";
 
       if (matching === null || matchingNow.has(key)) {
         return 0;
@@ -1787,17 +1833,17 @@ const createDatabaseBookService = (
 
           const authors = namesIn(JsonValueSchema.catch(null).parse(row.authors ?? null)) ?? [];
           const found = await matching
-            .search([row.title, authors[0] ?? ''].join(' ').trim())
+            .search([row.title, authors[0] ?? ""].join(" ").trim())
             .catch(() => []);
           const pick = found.find((one) => isSameBook(one, row.title, authors));
           const picture =
             pick?.coverUrl === null || pick === undefined
               ? null
-              : await matching.picture(pick.coverUrl.replace(/-M\.jpg$/u, '-L.jpg'));
+              : await matching.picture(pick.coverUrl.replace(/-M\.jpg$/u, "-L.jpg"));
 
           if (pick !== undefined && picture !== null) {
             const drawn = await drawBookCover(
-              { bytes: picture, contentType: 'image/jpeg' },
+              { bytes: picture, contentType: "image/jpeg" },
               COVER_WIDTH,
             );
 

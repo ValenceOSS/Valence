@@ -1,4 +1,4 @@
-import { rename } from 'node:fs/promises';
+import { rename } from "node:fs/promises";
 
 type RestoreOriginalOptions = {
   originalPath: string;

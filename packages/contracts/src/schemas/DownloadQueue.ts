@@ -1,26 +1,26 @@
-import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import { ProblemCodeFieldSchema } from './ProblemCode';
-import { DownloadClientKindSchema } from './DownloadClient';
-import { ReleaseProtocolSchema } from './Indexer';
-import { LibraryKindSchema } from './Library';
-import { MediaRequestKindSchema } from './MediaRequest';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { ProblemCodeFieldSchema } from "./ProblemCode";
+import { DownloadClientKindSchema } from "./DownloadClient";
+import { ReleaseProtocolSchema } from "./Indexer";
+import { LibraryKindSchema } from "./Library";
+import { MediaRequestKindSchema } from "./MediaRequest";
 
 const QUEUED_DOWNLOAD_STATES = [
-  'queued',
-  'metadata',
-  'downloading',
-  'stalled',
-  'paused',
-  'processing',
-  'done',
-  'failed',
+  "queued",
+  "metadata",
+  "downloading",
+  "stalled",
+  "paused",
+  "processing",
+  "done",
+  "failed",
 ] as const;
 
 const QueuedDownloadStateSchema = z.enum(QUEUED_DOWNLOAD_STATES);
 
 const FilingProgressSchema = z.object({
-  how: z.enum(['linking', 'copying', 'moving']),
+  how: z.enum(["linking", "copying", "moving"]),
   name: z.string(),
   into: z.string(),
   doneBytes: z.number().nonnegative(),
@@ -36,11 +36,11 @@ const QueuedDownloadSchema = z.object({
   title: z.string(),
   indexerName: z.string().nullable(),
   state: QueuedDownloadStateSchema,
-  phase: z.enum(['remote', 'local']).nullable().default(null),
+  phase: z.enum(["remote", "local"]).nullable().default(null),
   sharerQueue: z.object({ place: z.number().int().positive().nullable() }).nullable().default(null),
   canPause: z.boolean().default(true),
   wasPaused: z.boolean().default(false),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
   progress: z.number().min(0).max(1),
   sizeBytes: z.number().nonnegative().nullable(),
@@ -53,10 +53,10 @@ const QueuedDownloadSchema = z.object({
   sentAt: z.string().datetime(),
   finishedAt: z.string().datetime().nullable(),
   filedInto: z.string().nullable().default(null),
-  filingProblem: SaidSchema.nullable().default(null),
+  filingProblem: MessageSchema.nullable().default(null),
   filingProblemCode: ProblemCodeFieldSchema,
   isForRequest: z.boolean().default(false),
-  filing: z.enum(['waiting', 'importing']).nullable().default(null),
+  filing: z.enum(["waiting", "importing"]).nullable().default(null),
   filingProgress: FilingProgressSchema.nullable().default(null),
 });
 
@@ -66,7 +66,7 @@ const DownloadClientStateSchema = z.object({
   kind: DownloadClientKindSchema,
   isEnabled: z.boolean(),
   isReachable: z.boolean(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
   downloadBytesPerSecond: z.number().nonnegative().nullable(),
   uploadBytesPerSecond: z.number().nonnegative().nullable(),
@@ -115,34 +115,34 @@ const RequestEventBaseSchema = EventBaseSchema.extend({
   requestedById: z.string(),
 });
 
-const ServiceEventSchema = z.discriminatedUnion('kind', [
-  EventBaseSchema.extend({ kind: z.literal('started'), clientName: z.string() }),
+const ServiceEventSchema = z.discriminatedUnion("kind", [
+  EventBaseSchema.extend({ kind: z.literal("started"), clientName: z.string() }),
   EventBaseSchema.extend({
-    kind: z.literal('failed'),
+    kind: z.literal("failed"),
     clientName: z.string(),
-    problem: SaidSchema,
+    problem: MessageSchema,
   }),
-  RequestEventBaseSchema.extend({ kind: z.literal('chosen'), releaseTitle: z.string() }),
+  RequestEventBaseSchema.extend({ kind: z.literal("chosen"), releaseTitle: z.string() }),
   RequestEventBaseSchema.extend({
-    kind: z.literal('filed'),
+    kind: z.literal("filed"),
     requestKind: MediaRequestKindSchema,
     tmdbId: z.number().int().positive().nullable(),
     musicBrainzId: z.string().uuid().nullable().default(null),
     libraryId: z.string(),
     folder: z.string(),
   }),
-  RequestEventBaseSchema.extend({ kind: z.literal('stuck'), problem: SaidSchema }),
-  EventBaseSchema.extend({ kind: z.literal('sweptUp'), clientName: z.string() }),
+  RequestEventBaseSchema.extend({ kind: z.literal("stuck"), problem: MessageSchema }),
+  EventBaseSchema.extend({ kind: z.literal("sweptUp"), clientName: z.string() }),
   EventBaseSchema.extend({
-    kind: z.literal('imported'),
+    kind: z.literal("imported"),
     libraryId: z.string(),
     folder: z.string(),
   }),
 ]);
 
-const DownloadStreamFrameSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('queue'), queue: DownloadQueueSchema }),
-  z.object({ kind: z.literal('events'), events: z.array(ServiceEventSchema) }),
+const DownloadStreamFrameSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("queue"), queue: DownloadQueueSchema }),
+  z.object({ kind: z.literal("events"), events: z.array(ServiceEventSchema) }),
 ]);
 
 const DownloadWatchSchema = z.object({ isWatching: z.boolean() });

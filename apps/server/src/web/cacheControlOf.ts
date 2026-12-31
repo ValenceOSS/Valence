@@ -1,10 +1,10 @@
-const HASHED = ['/assets/', '/tv/_expo/static/'];
+const HASHED = ["/assets/", "/tv/_expo/static/"];
 
-const KEPT_FOR_GOOD = 'public, max-age=31536000, immutable';
+const KEPT_FOR_GOOD = "public, max-age=31536000, immutable";
 
-const ASKED_AGAIN = 'no-cache';
+const ASKED_AGAIN = "no-cache";
 
-const PAGE = 'text/html';
+const PAGE = "text/html";
 
 /**
  * How long a browser may keep a file of the web app or the television layout: a file whose name
@@ -18,7 +18,7 @@ const PAGE = 'text/html';
  * @returns The Cache-Control to send, or null to send none.
  */
 const cacheControlOf = (asked: string, type: string | null): string | null =>
-  (type ?? '').startsWith(PAGE)
+  (type ?? "").startsWith(PAGE)
     ? ASKED_AGAIN
     : HASHED.some((folder) => asked.startsWith(folder))
       ? KEPT_FOR_GOOD

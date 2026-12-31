@@ -1,4 +1,4 @@
-import type { WatchedTitle } from '@ValenceClient/history/groupHistory';
+import type { WatchedTitle } from "@ValenceClient/history/groupHistory";
 
 type HistoryCardProps = {
   watched: WatchedTitle;

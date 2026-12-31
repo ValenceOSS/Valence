@@ -1,6 +1,6 @@
-import { join } from 'node:path';
+import { join } from "node:path";
 
-const FOLDER = 'held';
+const FOLDER = "held";
 
 /**
  * Where this client keeps the files somebody meant to keep.
@@ -66,6 +66,6 @@ const theTrickplayKept = (folder: string, downloadId: string): string =>
  * @param name - The file's name, as the client gave it.
  * @returns Its path.
  */
-const theListeningKept = (folder: string, name: string): string => join(folder, 'listening', name);
+const theListeningKept = (folder: string, name: string): string => join(folder, "listening", name);
 
 export { theFileKept, theHeldFolder, theListeningKept, thePosterKept, theTrickplayKept };

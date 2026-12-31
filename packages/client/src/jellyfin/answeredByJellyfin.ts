@@ -1,6 +1,6 @@
-import { theJellyfinAnswers } from '@ValenceClient/jellyfin/theJellyfinAnswers';
+import { theJellyfinAnswers } from "@ValenceClient/jellyfin/theJellyfinAnswers";
 
-const OURS = '/api/';
+const OURS = "/api/";
 
 /**
  * Answers a request for Valence's endpoints from the Jellyfin server at the address the app is

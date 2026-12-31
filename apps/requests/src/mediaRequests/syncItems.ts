@@ -1,32 +1,32 @@
-import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
-import { isSeasonWanted } from '@ValenceRequests/mediaRequests/isSeasonWanted';
-import { releaseDateOf } from '@ValenceRequests/mediaRequests/releaseDateOf';
-import type { ReleaseWait } from '@ValenceContracts/schemas/QualityProfile';
+import { DEFAULT_RELEASE_TYPES } from "@ValenceContracts/schemas/MediaRequest";
+import { isSeasonWanted } from "@ValenceRequests/mediaRequests/isSeasonWanted";
+import { releaseDateOf } from "@ValenceRequests/mediaRequests/releaseDateOf";
+import type { ReleaseWait } from "@ValenceContracts/schemas/QualityProfile";
 import type {
   HeldAlbum,
   HeldEpisode,
   RequestCatalogue,
-} from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicQuality } from '@ValenceContracts/schemas/ParsedRelease';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
-import { LOSSLESS_QUALITIES } from '@ValenceRequests/profiles/LOSSLESS_QUALITIES';
+} from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicQuality } from "@ValenceContracts/schemas/ParsedRelease";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
+import { LOSSLESS_QUALITIES } from "@ValenceRequests/profiles/LOSSLESS_QUALITIES";
 
 type ItemDraft = Pick<
   RequestItemRecord,
-  | 'musicBrainzId'
-  | 'season'
-  | 'episode'
-  | 'format'
-  | 'versionProfileId'
-  | 'title'
-  | 'airDate'
-  | 'trackCount'
-  | 'heldQuality'
-  | 'narration'
-  | 'cour'
-  | 'absolute'
-> & { state: Extract<RequestItemRecord['state'], 'waiting' | 'available'> };
+  | "musicBrainzId"
+  | "season"
+  | "episode"
+  | "format"
+  | "versionProfileId"
+  | "title"
+  | "airDate"
+  | "trackCount"
+  | "heldQuality"
+  | "narration"
+  | "cour"
+  | "absolute"
+> & { state: Extract<RequestItemRecord["state"], "waiting" | "available"> };
 
 type ItemChanges = {
   add: ItemDraft[];
@@ -35,7 +35,7 @@ type ItemChanges = {
     changes: Partial<
       Pick<
         RequestItemRecord,
-        'title' | 'airDate' | 'trackCount' | 'heldQuality' | 'state' | 'cour' | 'absolute'
+        "title" | "airDate" | "trackCount" | "heldQuality" | "state" | "cour" | "absolute"
       >
     >;
   }>;
@@ -43,7 +43,7 @@ type ItemChanges = {
   arrive: string[];
 };
 
-const LETTING_GO = new Set<RequestItemRecord['state']>(['waiting', 'wanted', 'failed']);
+const LETTING_GO = new Set<RequestItemRecord["state"]>(["waiting", "wanted", "failed"]);
 
 /**
  * Whether the library holds an episode.
@@ -69,7 +69,7 @@ const isHeld = (
  * @returns Whether it is here, the quality to climb from, or nothing where it is not held.
  */
 const standingOfHeld = (
-  request: Pick<MediaRequestRecord, 'upgradesToLossless'>,
+  request: Pick<MediaRequestRecord, "upgradesToLossless">,
   heldAlbums: readonly HeldAlbum[],
   musicBrainzId: string | null,
 ): { isHere: true } | { isHere: false; quality: MusicQuality } | null => {
@@ -107,28 +107,28 @@ const standingOfHeld = (
 const wantedOf = (
   request: Pick<
     MediaRequestRecord,
-    | 'kind'
-    | 'title'
-    | 'seasons'
-    | 'followsNewSeasons'
-    | 'followsAfter'
-    | 'releaseDates'
-    | 'musicBrainzId'
-    | 'releaseTypes'
-    | 'bookFormats'
-    | 'versions'
-    | 'upgradesToLossless'
-    | 'narrationsWanted'
-    | 'mediaId'
+    | "kind"
+    | "title"
+    | "seasons"
+    | "followsNewSeasons"
+    | "followsAfter"
+    | "releaseDates"
+    | "musicBrainzId"
+    | "releaseTypes"
+    | "bookFormats"
+    | "versions"
+    | "upgradesToLossless"
+    | "narrationsWanted"
+    | "mediaId"
   >,
-  catalogue: Pick<RequestCatalogue, 'episodes' | 'albums' | 'anime'>,
+  catalogue: Pick<RequestCatalogue, "episodes" | "albums" | "anime">,
   waitFor: ReleaseWait,
   held: readonly HeldEpisode[],
   heldAlbums: readonly HeldAlbum[],
 ): ItemDraft[] => {
   const anime = catalogue.anime ?? null;
   switch (request.kind) {
-    case 'film':
+    case "film":
       return [null, ...(request.versions ?? [])].map((versionProfileId) => ({
         musicBrainzId: null,
         season: null,
@@ -136,9 +136,9 @@ const wantedOf = (
         versionProfileId,
         title: request.title,
         airDate: releaseDateOf(request, waitFor),
-        state: versionProfileId === null && request.mediaId !== null ? 'available' : 'waiting',
+        state: versionProfileId === null && request.mediaId !== null ? "available" : "waiting",
       }));
-    case 'series':
+    case "series":
       return catalogue.episodes.flatMap(({ season, episode, title, airDate }) => {
         const placed =
           anime?.episodes.find((one) => one.season === season && one.episode === episode) ?? null;
@@ -155,17 +155,17 @@ const wantedOf = (
                   ? {}
                   : { cour: placed?.cour ?? null, absolute: placed?.absolute ?? null }),
                 state: isHeld(held, season, episode)
-                  ? ('available' as const)
-                  : ('waiting' as const),
+                  ? ("available" as const)
+                  : ("waiting" as const),
               },
             ]
           : [];
       });
-    case 'bookSeries':
+    case "bookSeries":
       return [];
-    case 'book':
-      return (request.bookFormats ?? ['ebook']).flatMap((format) =>
-        (format === 'audiobook' && (request.narrationsWanted ?? []).length > 0
+    case "book":
+      return (request.bookFormats ?? ["ebook"]).flatMap((format) =>
+        (format === "audiobook" && (request.narrationsWanted ?? []).length > 0
           ? (request.narrationsWanted ?? [])
           : [null]
         ).map((narration) => ({
@@ -176,10 +176,10 @@ const wantedOf = (
           narration,
           title: request.title,
           airDate: null,
-          state: 'waiting' as const,
+          state: "waiting" as const,
         })),
       );
-    case 'song': {
+    case "song": {
       const album = catalogue.albums[0];
       const standing = standingOfHeld(request, heldAlbums, request.musicBrainzId);
 
@@ -192,15 +192,15 @@ const wantedOf = (
           airDate: album?.firstReleased ?? null,
           trackCount: 1,
           heldQuality: null,
-          state: standing?.isHere === true ? 'available' : 'waiting',
+          state: standing?.isHere === true ? "available" : "waiting",
         },
       ];
     }
-    case 'artist':
-    case 'album':
+    case "artist":
+    case "album":
       return catalogue.albums
         .filter((album) =>
-          request.kind === 'album'
+          request.kind === "album"
             ? album.id === request.musicBrainzId
             : album.type !== null &&
               album.isOnAnAlbum !== true &&
@@ -217,7 +217,7 @@ const wantedOf = (
             airDate: album.firstReleased,
             trackCount: album.trackCount ?? null,
             heldQuality: standing === null || standing.isHere ? null : standing.quality,
-            state: standing?.isHere === true ? 'available' : 'waiting',
+            state: standing?.isHere === true ? "available" : "waiting",
           };
         });
   }
@@ -244,23 +244,23 @@ const wantedOf = (
 const syncItems = (
   request: Pick<
     MediaRequestRecord,
-    | 'kind'
-    | 'title'
-    | 'seasons'
-    | 'followsNewSeasons'
-    | 'followsAfter'
-    | 'releaseDates'
-    | 'musicBrainzId'
-    | 'releaseTypes'
-    | 'bookFormats'
-    | 'versions'
-    | 'upgradesToLossless'
-    | 'narrationsWanted'
-    | 'mediaId'
+    | "kind"
+    | "title"
+    | "seasons"
+    | "followsNewSeasons"
+    | "followsAfter"
+    | "releaseDates"
+    | "musicBrainzId"
+    | "releaseTypes"
+    | "bookFormats"
+    | "versions"
+    | "upgradesToLossless"
+    | "narrationsWanted"
+    | "mediaId"
   >,
-  catalogue: Pick<RequestCatalogue, 'episodes' | 'albums' | 'anime'>,
+  catalogue: Pick<RequestCatalogue, "episodes" | "albums" | "anime">,
   items: readonly RequestItemRecord[],
-  waitFor: ReleaseWait = 'digital',
+  waitFor: ReleaseWait = "digital",
   held: readonly HeldEpisode[] = [],
   heldAlbums: readonly HeldAlbum[] = [],
 ): ItemChanges => {
@@ -268,11 +268,11 @@ const syncItems = (
   const keyOf = (
     item: Pick<
       ItemDraft,
-      'musicBrainzId' | 'season' | 'episode' | 'format' | 'versionProfileId' | 'narration'
+      "musicBrainzId" | "season" | "episode" | "format" | "versionProfileId" | "narration"
     >,
   ) =>
     item.musicBrainzId ??
-    `${item.season?.toString() ?? '-'}x${item.episode?.toString() ?? '-'}${item.format ?? ''}${item.versionProfileId ?? ''}${item.narration ?? ''}`;
+    `${item.season?.toString() ?? "-"}x${item.episode?.toString() ?? "-"}${item.format ?? ""}${item.versionProfileId ?? ""}${item.narration ?? ""}`;
   const kept = new Map(items.map((item) => [keyOf(item), item]));
   const wantedKeys = new Set(wanted.map(keyOf));
 
@@ -308,7 +308,7 @@ const syncItems = (
           standing !== null &&
           !standing.isHere &&
           item.filePath === null &&
-          (item.state === 'available' || LETTING_GO.has(item.state));
+          (item.state === "available" || LETTING_GO.has(item.state));
         const changes = {
           ...(item.title === draft.title && item.airDate === draft.airDate
             ? {}
@@ -324,7 +324,7 @@ const syncItems = (
           ...(isClimbing && (item.heldQuality ?? null) !== standing.quality
             ? { heldQuality: standing.quality }
             : {}),
-          ...(isClimbing && item.state === 'available' ? { state: 'wanted' as const } : {}),
+          ...(isClimbing && item.state === "available" ? { state: "wanted" as const } : {}),
         };
 
         return Object.keys(changes).length === 0 ? [] : [{ id: item.id, changes }];

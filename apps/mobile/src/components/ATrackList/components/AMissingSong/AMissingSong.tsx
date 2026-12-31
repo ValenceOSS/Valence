@@ -1,35 +1,35 @@
-import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
-import { Download, MoreHorizontal } from '@keyline-icons/react-native';
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { APreviewButton } from '@ValenceMobile/components/APreviewButton/APreviewButton';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AMissingSongProps } from './AMissingSong.types';
-import { say } from '@ValenceI18n/say';
+import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
+import { Download, MoreHorizontal } from "@keyline-icons/react-native";
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { APreviewButton } from "@ValenceMobile/components/APreviewButton/APreviewButton";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AMissingSongProps } from "./AMissingSong.types";
+import { t } from "@ValenceI18n/t";
 
 const COVER = 44;
 
 const styles = StyleSheet.create({
   cover: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 6,
     borderWidth: 1,
     height: COVER,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
     width: COVER,
   },
-  faded: { height: '100%', opacity: 0.4, position: 'absolute', width: '100%' },
-  lead: { alignItems: 'center', justifyContent: 'center', minWidth: 24 },
+  faded: { height: "100%", opacity: 0.4, position: "absolute", width: "100%" },
+  lead: { alignItems: "center", justifyContent: "center", minWidth: 24 },
   menu: { padding: 8 },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 8 },
+  row: { alignItems: "center", flexDirection: "row", gap: 12, paddingVertical: 8 },
   said: { flex: 1, gap: 2 },
-  side: { alignItems: 'center', flexDirection: 'row', gap: 12 },
+  side: { alignItems: "center", flexDirection: "row", gap: 12 },
 });
 
 /**
@@ -76,7 +76,7 @@ const AMissingSong = ({
             {
               backgroundColor: colours.surfaceRaised,
               borderColor: colours.border,
-              borderStyle: 'dashed',
+              borderStyle: "dashed",
             },
           ]}
         >
@@ -107,17 +107,17 @@ const AMissingSong = ({
           {title}
         </Words>
         <Words size="small" tone="muted" lines={1}>
-          {say('common.artistNotInYourLibrary', { artist })}
+          {t("common.artistNotInYourLibrary", { artist })}
         </Words>
       </View>
     </View>
   );
   const choices = [
-    ...(onArtist === undefined ? [] : [{ label: say('common.goToArtist'), run: onArtist }]),
-    ...(onAlbum === undefined ? [] : [{ label: say('common.goToAlbum'), run: onAlbum }]),
+    ...(onArtist === undefined ? [] : [{ label: t("common.goToArtist"), run: onArtist }]),
+    ...(onAlbum === undefined ? [] : [{ label: t("common.goToAlbum"), run: onAlbum }]),
     ...(onRemove === undefined
       ? []
-      : [{ label: say('common.removeFromThisPlaylist'), run: onRemove }]),
+      : [{ label: t("common.removeFromThisPlaylist"), run: onRemove }]),
   ];
 
   return (
@@ -126,15 +126,15 @@ const AMissingSong = ({
 
       {isRequested ? (
         <Words size="small" tone="muted">
-          {say('common.requested')}
+          {t("common.requested")}
         </Words>
       ) : onChoose === undefined ? null : (
         <Button
           tone="bare"
           label={
             asksForTheSong
-              ? say('common.requestTitle', { title })
-              : say('common.requestTheAlbumTitleIsOn', { title })
+              ? t("common.requestTitle", { title })
+              : t("common.requestTheAlbumTitleIsOn", { title })
           }
           onPress={onChoose}
         >
@@ -147,12 +147,12 @@ const AMissingSong = ({
       {choices.length === 0 ? null : (
         <Button
           tone="bare"
-          label={say('common.moreForTitle', { title })}
+          label={t("common.moreForTitle", { title })}
           onPress={() => {
             showActionSheet(
               {
                 title,
-                options: [...choices.map((choice) => choice.label), say('common.cancel')],
+                options: [...choices.map((choice) => choice.label), t("common.cancel")],
                 cancelButtonIndex: choices.length,
                 ...(onRemove === undefined ? {} : { destructiveButtonIndex: choices.length - 1 }),
               },
@@ -171,6 +171,6 @@ const AMissingSong = ({
   );
 };
 
-AMissingSong.displayName = 'AMissingSong';
+AMissingSong.displayName = "AMissingSong";
 
 export { AMissingSong };

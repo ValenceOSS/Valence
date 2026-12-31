@@ -1,19 +1,19 @@
-import { and, asc, eq, inArray, isNull } from 'drizzle-orm';
-import { mediaItem, viewerProfile } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { Season } from '@ValenceContracts/constants/SEASONS';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { nullsLast } from '@ValenceDatabase/nullsLast';
-import type { ArtworkAddressOf } from '@ValenceServer/images/ArtworkAddressOf';
-import { SUMMARY_COLUMNS } from '@ValenceServer/library/SUMMARY_COLUMNS';
-import { summaryOfRow } from '@ValenceServer/library/summaryOfRow';
-import { isNotATrack } from '@ValenceServer/music/isNotATrack';
-import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { LikenessIndex } from './indexLikeness';
-import { OCCASION_KEYWORDS } from '@ValenceServer/library/OCCASION_KEYWORDS';
-import { keptOnHome } from '@ValenceServer/home/keptOnHome';
-import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
+import { and, asc, eq, inArray, isNull } from "drizzle-orm";
+import { mediaItem, viewerProfile } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { Season } from "@ValenceContracts/constants/SEASONS";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { nullsLast } from "@ValenceDatabase/nullsLast";
+import type { ArtworkAddressOf } from "@ValenceServer/images/ArtworkAddressOf";
+import { SUMMARY_COLUMNS } from "@ValenceServer/library/SUMMARY_COLUMNS";
+import { summaryOfRow } from "@ValenceServer/library/summaryOfRow";
+import { isNotATrack } from "@ValenceServer/music/isNotATrack";
+import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { LikenessIndex } from "./indexLikeness";
+import { OCCASION_KEYWORDS } from "@ValenceServer/library/OCCASION_KEYWORDS";
+import { keptOnHome } from "@ValenceServer/home/keptOnHome";
+import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
 
 type ReadSeasonalFilmsOptions = {
   db: AnyValenceDatabase;
@@ -33,7 +33,7 @@ type ReadSeasonalFilmsOptions = {
  * @returns Whether they are off.
  */
 const isTurnedOff = async (db: AnyValenceDatabase, viewer: Viewer): Promise<boolean> => {
-  if (viewer.kind !== 'account' || viewer.profileId === null) {
+  if (viewer.kind !== "account" || viewer.profileId === null) {
     return false;
   }
 
@@ -66,7 +66,7 @@ const readSeasonalFilms = async ({
 }: ReadSeasonalFilmsOptions): Promise<MediaSummary[]> => {
   const keywords = new Set<number>(Object.values(OCCASION_KEYWORDS[season]));
   const filmIds = [...index.titles.values()].flatMap((title) =>
-    title.kind === 'film' && [...title.keywords].some((keyword) => keywords.has(keyword))
+    title.kind === "film" && [...title.keywords].some((keyword) => keywords.has(keyword))
       ? [title.catalogueId]
       : [],
   );
@@ -89,7 +89,7 @@ const readSeasonalFilms = async ({
         keptOnHome(homeLeavesOut),
       ),
     )
-    .orderBy(nullsLast(mediaItem.rating, 'desc'), asc(mediaItem.addedAt), asc(mediaItem.id));
+    .orderBy(nullsLast(mediaItem.rating, "desc"), asc(mediaItem.addedAt), asc(mediaItem.id));
   const taken = new Set<string>();
 
   return rows

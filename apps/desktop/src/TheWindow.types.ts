@@ -1,12 +1,12 @@
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
-import type { DesktopUpdate } from '@ValenceContracts/schemas/DesktopUpdate';
-import type { WindowFrame } from '@ValenceContracts/schemas/WindowFrame';
-import type { PasskeyCreationOptions } from '@ValenceContracts/schemas/PasskeyCreationOptions';
-import type { PasskeyRequestOptions } from '@ValenceContracts/schemas/PasskeyRequestOptions';
-import type { AskReply } from '@ValenceDesktop/main/AskReply';
-import type { HandBackReply } from '@ValenceDesktop/main/HandBackReply';
-import type { MakeReply } from '@ValenceDesktop/main/MakeReply';
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { NearbyValence } from "@ValenceContracts/schemas/NearbyValence";
+import type { DesktopUpdate } from "@ValenceContracts/schemas/DesktopUpdate";
+import type { WindowFrame } from "@ValenceContracts/schemas/WindowFrame";
+import type { PasskeyCreationOptions } from "@ValenceContracts/schemas/PasskeyCreationOptions";
+import type { PasskeyRequestOptions } from "@ValenceContracts/schemas/PasskeyRequestOptions";
+import type { AskReply } from "@ValenceDesktop/main/AskReply";
+import type { HandBackReply } from "@ValenceDesktop/main/HandBackReply";
+import type { MakeReply } from "@ValenceDesktop/main/MakeReply";
 
 type ServersFound = {
   alreadyFound: string[];
@@ -74,7 +74,7 @@ type DesktopNotifications = {
 };
 
 type DesktopPasskeys = {
-  way: 'system' | 'page';
+  way: "system" | "page";
   ask: (options: PasskeyRequestOptions) => Promise<AskReply>;
   make: (options: PasskeyCreationOptions) => Promise<MakeReply>;
   signInOnAPage: (challenge: string, profileId: string | null) => Promise<HandBackReply>;

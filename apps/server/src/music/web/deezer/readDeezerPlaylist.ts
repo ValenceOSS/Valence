@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { ImportedList } from '@ValenceServer/playlists/import/ImportedSong';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import { DeezerTrackSchema } from './DeezerTrackSchema';
-import { secondsOf } from '@ValenceServer/playlists/import/secondsOf';
-import { seconds } from '@ValenceServer/playlists/import/seconds';
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { ImportedList } from "@ValenceServer/playlists/import/ImportedSong";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import { DeezerTrackSchema } from "./DeezerTrackSchema";
+import { secondsOf } from "@ValenceServer/playlists/import/secondsOf";
+import { seconds } from "@ValenceServer/playlists/import/seconds";
 
 const LINK = /deezer\.com\/(?:[a-z]{2}\/)?playlist\/(\d+)/i;
 

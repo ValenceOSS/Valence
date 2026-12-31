@@ -1,12 +1,12 @@
 /* oxlint-disable valence/no-hard-coded-strings -- AniList's GraphQL query, read by AniList rather than by people */
-import { z } from 'zod';
-import type { MangaNames } from '@ValenceServer/requests/anilist/MangaNames';
-import type { QueryWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import type { MangaNames } from "@ValenceServer/requests/anilist/MangaNames";
+import type { QueryWeb } from "@ValenceServer/music/web/createMusicWeb";
 
-const ANILIST = 'https://graphql.anilist.co';
+const ANILIST = "https://graphql.anilist.co";
 
 const QUERY =
-  'query ($search: String) { Media(search: $search, type: MANGA, sort: SEARCH_MATCH) { title { romaji english native } } }';
+  "query ($search: String) { Media(search: $search, type: MANGA, sort: SEARCH_MATCH) { title { romaji english native } } }";
 
 const AnswerSchema = z.object({
   data: z.object({

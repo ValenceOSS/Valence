@@ -1,7 +1,7 @@
-import { HistoryArrows } from '@ValenceUI/HistoryArrows';
-import { say } from '@ValenceI18n/say';
-import { useHistoryWays } from '@ValenceScreens/desktop/useHistoryWays';
-import type { ShellHistoryProps } from './ShellHistory.types';
+import { HistoryArrows } from "@ValenceLabs/core/components/HistoryArrows/HistoryArrows";
+import { t } from "@ValenceI18n/t";
+import { useHistoryWays } from "@ValenceScreens/desktop/useHistoryWays";
+import type { ShellHistoryProps } from "./ShellHistory.types";
 
 /**
  * A back and a forward button beside Valence's name, for a browser's history, each dimmed where
@@ -18,13 +18,13 @@ const ShellHistory = ({ history }: ShellHistoryProps) => {
       canGoForward={ways.canGoForward}
       onBack={ways.back}
       onForward={ways.forward}
-      backLabel={say('common.goBack')}
-      forwardLabel={say('screens.windowBar.goForward')}
+      backLabel={t("common.goBack")}
+      forwardLabel={t("screens.windowBar.goForward")}
       className="in-data-[valence-desktop=true]:hidden"
     />
   );
 };
 
-ShellHistory.displayName = 'ShellHistory';
+ShellHistory.displayName = "ShellHistory";
 
 export { ShellHistory };

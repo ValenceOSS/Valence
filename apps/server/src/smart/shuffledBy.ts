@@ -1,6 +1,6 @@
-import { sql } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
-import { concatenated } from '@ValenceDatabase/concatenated';
+import { sql } from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
+import { concatenated } from "@ValenceDatabase/concatenated";
 
 /**
  * A key to order rows by that shuffles them one way for a list all day, and another the next.

@@ -1,5 +1,5 @@
-import type { LiveChannel, LiveProgramme } from '@ValenceContracts/schemas/LiveTv';
-import type { GuideCell } from '@ValenceClient/live/guideCellsOf';
+import type { LiveChannel, LiveProgramme } from "@ValenceContracts/schemas/LiveTv";
+import type { GuideCell } from "@ValenceClient/live/guideCellsOf";
 
 type GuideRowProps = {
   channel: LiveChannel;

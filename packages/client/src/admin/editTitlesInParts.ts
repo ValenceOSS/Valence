@@ -1,10 +1,10 @@
-import { BULK_TITLES_AT_ONCE } from '@ValenceContracts/schemas/BulkTitleEdit';
-import { editTitlesTogether } from './editTitlesTogether';
+import { BULK_TITLES_AT_ONCE } from "@ValenceContracts/schemas/BulkTitleEdit";
+import { editTitlesTogether } from "./editTitlesTogether";
 import type {
   BulkTarget,
   BulkTitleChange,
   BulkTitleEditOutcome,
-} from '@ValenceContracts/schemas/BulkTitleEdit';
+} from "@ValenceContracts/schemas/BulkTitleEdit";
 
 /**
  * Makes one change to however many titles, sent a part at a time so no one request is too large,
@@ -20,7 +20,7 @@ import type {
 const editTitlesInParts = async (
   targets: readonly BulkTarget[],
   change: BulkTitleChange,
-  appliesTo: 'titles' | 'episodes' = 'titles',
+  appliesTo: "titles" | "episodes" = "titles",
   onProgress?: (sent: number) => void,
 ): Promise<BulkTitleEditOutcome> => {
   let outcome: BulkTitleEditOutcome | null = null;
@@ -45,7 +45,7 @@ const editTitlesInParts = async (
     onProgress?.(Math.min(targets.length, at + BULK_TITLES_AT_ONCE));
   }
 
-  return outcome ?? { changeSetId: '', changed: [], unchanged: 0, refused: 0 };
+  return outcome ?? { changeSetId: "", changed: [], unchanged: 0, refused: 0 };
 };
 
 export { editTitlesInParts };

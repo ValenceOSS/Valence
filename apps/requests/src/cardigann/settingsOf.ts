@@ -1,12 +1,12 @@
 import type {
   CardigannDefinition,
   CardigannSetting,
-} from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
+import { t } from "@ValenceI18n/t";
 
 const SIGN_IN: readonly CardigannSetting[] = [
-  { name: 'username', type: 'text', label: say('common.username') },
-  { name: 'password', type: 'password', label: say('common.password') },
+  { name: "username", type: "text", label: t("common.username") },
+  { name: "password", type: "password", label: t("common.password") },
 ];
 
 /**

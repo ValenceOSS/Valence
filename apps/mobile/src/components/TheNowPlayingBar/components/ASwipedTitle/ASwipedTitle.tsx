@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import type { ASwipedTitleProps } from './ASwipedTitle.types';
+import { useState } from "react";
+import { Animated, StyleSheet, View } from "react-native";
+import type { ASwipedTitleProps } from "./ASwipedTitle.types";
 
 const styles = StyleSheet.create({
-  beside: { position: 'absolute', top: 0 },
-  whole: { alignSelf: 'stretch', overflow: 'hidden' },
+  beside: { position: "absolute", top: 0 },
+  whole: { alignSelf: "stretch", overflow: "hidden" },
 });
 
 /**
@@ -42,6 +42,6 @@ const ASwipedTitle = ({ shift, previous, current, next, onWidth }: ASwipedTitleP
   );
 };
 
-ASwipedTitle.displayName = 'ASwipedTitle';
+ASwipedTitle.displayName = "ASwipedTitle";
 
 export { ASwipedTitle };

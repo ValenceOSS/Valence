@@ -1,10 +1,10 @@
-import { audibleMarketOf } from '@ValenceServer/books/discover/audibleMarketOf';
-import { readAudibleMatches } from './readAudibleMatches';
-import { readAudnexusChapters } from './readAudnexusChapters';
-import { readHardcoverMatches } from './readHardcoverMatches';
-import type { AudiobookSource } from '@ValenceContracts/schemas/AudiobookMatch';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { AudiobookCatalogue } from './AudiobookCatalogue';
+import { audibleMarketOf } from "@ValenceServer/books/discover/audibleMarketOf";
+import { readAudibleMatches } from "./readAudibleMatches";
+import { readAudnexusChapters } from "./readAudnexusChapters";
+import { readHardcoverMatches } from "./readHardcoverMatches";
+import type { AudiobookSource } from "@ValenceContracts/schemas/AudiobookMatch";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { AudiobookCatalogue } from "./AudiobookCatalogue";
 
 /**
  * The catalogues an audiobook can be matched against: Audible, in the household's own store, which
@@ -27,17 +27,17 @@ const createAudiobookCatalogue = (
   sources: async () => {
     const { hardcoverKey } = await readSettings();
 
-    return hardcoverKey === '' ? ['audible'] : ['audible', 'hardcover'];
+    return hardcoverKey === "" ? ["audible"] : ["audible", "hardcover"];
   },
 
   search: async (source: AudiobookSource, ask) => {
     const { region, hardcoverKey } = await readSettings();
 
-    if (source === 'hardcover') {
-      return hardcoverKey === ''
+    if (source === "hardcover") {
+      return hardcoverKey === ""
         ? []
         : readHardcoverMatches(fetcher, hardcoverKey, {
-            query: ask.keywords ?? ask.title ?? ask.author ?? '',
+            query: ask.keywords ?? ask.title ?? ask.author ?? "",
           });
     }
 
@@ -50,14 +50,14 @@ const createAudiobookCatalogue = (
       ask.keywords !== undefined ||
       words.length === 0
       ? found
-      : readAudibleMatches(web, market, { keywords: words.join(' ') });
+      : readAudibleMatches(web, market, { keywords: words.join(" ") });
   },
 
   find: async (source, id) => {
     const { region, hardcoverKey } = await readSettings();
     const found =
-      source === 'hardcover'
-        ? hardcoverKey === ''
+      source === "hardcover"
+        ? hardcoverKey === ""
           ? []
           : await readHardcoverMatches(fetcher, hardcoverKey, { id })
         : await readAudibleMatches(web, audibleMarketOf(region), { asin: id });

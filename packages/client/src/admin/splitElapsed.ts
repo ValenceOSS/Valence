@@ -12,19 +12,19 @@ type ElapsedPart = { value: number; unit: string; isFractional: boolean };
  */
 const splitElapsed = (ms: number): ElapsedPart[] => {
   if (ms < 1000) {
-    return [{ value: Math.round(ms), unit: 'ms', isFractional: false }];
+    return [{ value: Math.round(ms), unit: "ms", isFractional: false }];
   }
 
   const seconds = ms / 1000;
 
   if (seconds < 10) {
-    return [{ value: Math.round(seconds * 10) / 10, unit: 's', isFractional: true }];
+    return [{ value: Math.round(seconds * 10) / 10, unit: "s", isFractional: true }];
   }
 
   const whole = Math.round(seconds);
 
   if (whole < 60) {
-    return [{ value: whole, unit: 's', isFractional: false }];
+    return [{ value: whole, unit: "s", isFractional: false }];
   }
 
   const minutes = Math.floor(whole / 60);
@@ -33,16 +33,16 @@ const splitElapsed = (ms: number): ElapsedPart[] => {
     const rest = whole % 60;
 
     return [
-      { value: minutes, unit: 'min', isFractional: false },
-      ...(rest === 0 ? [] : [{ value: rest, unit: 's', isFractional: false }]),
+      { value: minutes, unit: "min", isFractional: false },
+      ...(rest === 0 ? [] : [{ value: rest, unit: "s", isFractional: false }]),
     ];
   }
 
   const rest = minutes % 60;
 
   return [
-    { value: Math.floor(minutes / 60), unit: 'h', isFractional: false },
-    ...(rest === 0 ? [] : [{ value: rest, unit: 'min', isFractional: false }]),
+    { value: Math.floor(minutes / 60), unit: "h", isFractional: false },
+    ...(rest === 0 ? [] : [{ value: rest, unit: "min", isFractional: false }]),
   ];
 };
 

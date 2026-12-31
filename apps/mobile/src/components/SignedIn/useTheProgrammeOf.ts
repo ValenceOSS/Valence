@@ -1,6 +1,6 @@
-import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
-import { useQueries, useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { isEpisodicKind } from "@ValenceContracts/functions/isEpisodicKind";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 
 /**
  * Finds the programme a catalogue series became, which a request knows by its series and a phone

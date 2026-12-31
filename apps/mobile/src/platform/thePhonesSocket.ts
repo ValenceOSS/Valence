@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import type { Connect } from '@ValenceClient/realtime/createRealtimeClient';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
-import { theServerThisPhoneWatches } from '@ValenceMobile/platform/theServerThisPhoneWatches';
+import { z } from "zod";
+import type { Connect } from "@ValenceClient/realtime/createRealtimeClient";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
+import { theServerThisPhoneWatches } from "@ValenceMobile/platform/theServerThisPhoneWatches";
 
-const PATH = '/api/realtime';
+const PATH = "/api/realtime";
 
 const SpokenSchema = z.object({ data: z.string() });
 
@@ -25,8 +25,8 @@ const SpokenSchema = z.object({ data: z.string() });
 const thePhonesSocket =
   (store: DeviceStore): Connect =>
   (handlers) => {
-    const address = theServerThisPhoneWatches(store) ?? '';
-    const socket = new WebSocket(`${address.replace(/^http/u, 'ws')}${PATH}`);
+    const address = theServerThisPhoneWatches(store) ?? "";
+    const socket = new WebSocket(`${address.replace(/^http/u, "ws")}${PATH}`);
 
     socket.onopen = () => {
       handlers.onOpen();

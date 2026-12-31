@@ -1,4 +1,4 @@
-type Heard = 'music' | 'book';
+type Heard = "music" | "book";
 
 const listeners = new Set<() => void>();
 

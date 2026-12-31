@@ -1,4 +1,4 @@
-import { shiftWebVtt } from '@ValenceCore/functions/shiftWebVtt';
+import { shiftWebVtt } from "@ValenceCore/functions/shiftWebVtt";
 
 type TimedPart = { content: string; offsetSeconds: number };
 
@@ -19,7 +19,7 @@ const joinWebVtt = (parts: readonly TimedPart[]): string => {
     return blank === -1 ? [] : [one.slice(blank).trim()];
   });
 
-  return `${[first ?? 'WEBVTT', ...cues].join('\n\n')}\n`;
+  return `${[first ?? "WEBVTT", ...cues].join("\n\n")}\n`;
 };
 
 export type { TimedPart };

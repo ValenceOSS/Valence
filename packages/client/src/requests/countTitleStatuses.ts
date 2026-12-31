@@ -1,5 +1,5 @@
-import { TITLE_STATUSES } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { CatalogueEntry, TitleStatus } from '@ValenceContracts/schemas/AdminCatalogue';
+import { TITLE_STATUSES } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { CatalogueEntry, TitleStatus } from "@ValenceContracts/schemas/AdminCatalogue";
 
 /**
  * How many titles stand at each status, every status counted even where none do.
@@ -23,6 +23,7 @@ const countTitleStatuses = (
     missing: counts.missing ?? 0,
     toApprove: counts.toApprove ?? 0,
     failed: counts.failed ?? 0,
+    gone: counts.gone ?? 0,
     notFollowed: counts.notFollowed ?? 0,
   };
 };

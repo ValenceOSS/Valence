@@ -1,5 +1,5 @@
-import type { EpisodeOnTheWay } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { CastMember } from '@ValenceScreens/components/CastGrid/CastGrid.types';
+import type { EpisodeOnTheWay } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { CastMember } from "@ValenceScreens/components/CastGrid/CastGrid.types";
 
 type MissingEpisodeDialogProps = {
   isOpen: boolean;
@@ -15,7 +15,7 @@ type MissingEpisodeDialogProps = {
   genres?: readonly string[] | undefined;
   onOpenPerson?: ((member: CastMember) => void) | undefined;
   onRequest?: (() => void) | undefined;
-  onTheWay?: EpisodeOnTheWay['state'] | null | undefined;
+  onTheWay?: EpisodeOnTheWay["state"] | null | undefined;
   onClose: () => void;
 };
 

@@ -1,9 +1,9 @@
-import { Layers as LayersIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { collectionArtworkUrl } from '@ValenceClient/collections/fetchCollections';
-import type { CollectionCoverProps } from './CollectionCover.types';
+import { Layers as LayersIcon } from "@keyline-icons/react";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { collectionArtworkUrl } from "@ValenceClient/collections/fetchCollections";
+import type { CollectionCoverProps } from "./CollectionCover.types";
 
 /**
  * A collection's cover, standing upright like the posters beside it: the artwork somebody gave it,
@@ -21,7 +21,7 @@ const CollectionCover = ({ collection, iconSize = 28, className }: CollectionCov
     own !== null
       ? [own]
       : (posters.length >= 4 ? posters.slice(0, 4) : posters.slice(0, 1)).map((mediaId) =>
-          artworkUrl(mediaId, 'poster', { size: 'small' }),
+          artworkUrl(mediaId, "poster", { size: "small" }),
         );
 
   return (
@@ -29,8 +29,8 @@ const CollectionCover = ({ collection, iconSize = 28, className }: CollectionCov
       role="img"
       aria-label={collection.name}
       className={cn(
-        'grid aspect-[2/3] shrink-0 overflow-hidden rounded-lg bg-surface-raised text-text-muted ring-1 ring-line',
-        tiles.length === 4 ? 'grid-cols-2 grid-rows-2' : 'grid-cols-1',
+        "grid aspect-[2/3] shrink-0 overflow-hidden rounded-lg bg-raised text-muted ring-1 ring-line",
+        tiles.length === 4 ? "grid-cols-2 grid-rows-2" : "grid-cols-1",
         className,
       )}
     >
@@ -54,6 +54,6 @@ const CollectionCover = ({ collection, iconSize = 28, className }: CollectionCov
   );
 };
 
-CollectionCover.displayName = 'CollectionCover';
+CollectionCover.displayName = "CollectionCover";
 
 export { CollectionCover };

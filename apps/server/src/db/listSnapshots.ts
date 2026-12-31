@@ -1,5 +1,5 @@
-import { readdir } from 'node:fs/promises';
-import { isSnapshotName } from '@ValenceServer/db/isSnapshotName';
+import { readdir } from "node:fs/promises";
+import { isSnapshotName } from "@ValenceServer/db/isSnapshotName";
 
 type ListSnapshotsOptions = {
   folder: string;

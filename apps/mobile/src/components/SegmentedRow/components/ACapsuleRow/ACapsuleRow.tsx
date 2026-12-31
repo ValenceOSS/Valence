@@ -1,17 +1,17 @@
-import { useEffect, useState } from 'react';
-import { Animated, LayoutAnimation, StyleSheet, View } from 'react-native';
-import * as Haptics from 'expo-haptics';
-import { AGlass } from '@ValenceMobile/components/AGlass/AGlass';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { hasLiquidGlass } from '@ValenceMobile/platform/hasLiquidGlass';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import type { ACapsuleRowProps } from './ACapsuleRow.types';
+import { useEffect, useState } from "react";
+import { Animated, LayoutAnimation, StyleSheet, View } from "react-native";
+import * as Haptics from "expo-haptics";
+import { AGlass } from "@ValenceMobile/components/AGlass/AGlass";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import type { ACapsuleRowProps } from "./ACapsuleRow.types";
 
 const LIGHT_TRACK = 0.6;
 
@@ -30,18 +30,18 @@ type Place = { x: number; width: number };
 
 const styles = StyleSheet.create({
   capsule: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 999,
-    flexDirection: 'row',
-    overflow: 'hidden',
+    flexDirection: "row",
+    overflow: "hidden",
     padding: INSET,
   },
   filling: { flexGrow: 1 },
-  highlight: { borderRadius: 999, bottom: INSET, position: 'absolute', top: INSET },
+  highlight: { borderRadius: 999, bottom: INSET, position: "absolute", top: INSET },
   pill: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
     gap: 6,
     paddingHorizontal: 14,
     paddingVertical: 9,
@@ -171,7 +171,7 @@ const ACapsuleRow = ({
                   <Icon of={item.icon} size={ICON} colour={colours.accentContrast} />
                 ) : null}
 
-                <Words tone={isChosen ? 'onAccent' : 'plain'} isStrong>
+                <Words tone={isChosen ? "onAccent" : "plain"} isStrong>
                   {item.label}
                 </Words>
               </View>
@@ -183,6 +183,6 @@ const ACapsuleRow = ({
   );
 };
 
-ACapsuleRow.displayName = 'ACapsuleRow';
+ACapsuleRow.displayName = "ACapsuleRow";
 
 export { ACapsuleRow };

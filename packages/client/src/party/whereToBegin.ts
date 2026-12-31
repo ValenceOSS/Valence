@@ -1,6 +1,6 @@
 const WAIT_FOR_THE_ROOM_MS = 5000;
 
-type Beginning = { kind: 'wait' } | { kind: 'begin'; atSeconds: number };
+type Beginning = { kind: "wait" } | { kind: "begin"; atSeconds: number };
 
 type Arrival = {
   invitedTo: string | null;
@@ -34,18 +34,18 @@ type Arrival = {
  */
 const whereToBegin = (arrival: Arrival): Beginning => {
   if (arrival.invitedTo === null) {
-    return { kind: 'begin', atSeconds: arrival.resumeSeconds };
+    return { kind: "begin", atSeconds: arrival.resumeSeconds };
   }
 
   if (arrival.roomSeconds !== null) {
-    return { kind: 'begin', atSeconds: arrival.roomSeconds };
+    return { kind: "begin", atSeconds: arrival.roomSeconds };
   }
 
   if (arrival.joined === arrival.invitedTo || arrival.isBeingAsked || arrival.hasWaitedLongEnough) {
-    return { kind: 'begin', atSeconds: arrival.resumeSeconds };
+    return { kind: "begin", atSeconds: arrival.resumeSeconds };
   }
 
-  return { kind: 'wait' };
+  return { kind: "wait" };
 };
 
 export type { Beginning, Arrival };

@@ -18,7 +18,7 @@ const isAValence = async (address: string): Promise<boolean> => {
 
   try {
     const answered = await fetch(`${address}/api/health`, {
-      headers: { accept: 'application/json' },
+      headers: { accept: "application/json" },
       signal: giveUp.signal,
     });
 

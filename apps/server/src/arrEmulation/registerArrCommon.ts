@@ -1,15 +1,15 @@
-import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
-import { arrIdOf } from '@ValenceServer/arrEmulation/arrIdOf';
-import { arrQueueOf } from '@ValenceServer/arrEmulation/arrQueueOf';
-import { isTheSeerrKey } from '@ValenceServer/arrEmulation/isTheSeerrKey';
-import { LIBRARY_DEFAULT_PROFILE } from '@ValenceServer/arrEmulation/LIBRARY_DEFAULT_PROFILE';
-import { readArrBody } from '@ValenceServer/arrEmulation/readArrBody';
-import type { ArrEmulation, ArrKind } from '@ValenceServer/arrEmulation/ArrEmulation';
-import type { OpenAPIHono } from '@hono/zod-openapi';
+import { z } from "zod";
+import { t } from "@ValenceI18n/t";
+import { arrIdOf } from "@ValenceServer/arrEmulation/arrIdOf";
+import { arrQueueOf } from "@ValenceServer/arrEmulation/arrQueueOf";
+import { isTheSeerrKey } from "@ValenceServer/arrEmulation/isTheSeerrKey";
+import { LIBRARY_DEFAULT_PROFILE } from "@ValenceServer/arrEmulation/LIBRARY_DEFAULT_PROFILE";
+import { readArrBody } from "@ValenceServer/arrEmulation/readArrBody";
+import type { ArrEmulation, ArrKind } from "@ValenceServer/arrEmulation/ArrEmulation";
+import type { OpenAPIHono } from "@hono/zod-openapi";
 
 type ArrApp = {
-  appName: 'Radarr' | 'Sonarr';
+  appName: "Radarr" | "Sonarr";
   version: string;
 };
 
@@ -53,15 +53,15 @@ const registerArrCommon = (
     const link = await emulation.readLink();
 
     if (!link.isEnabled) {
-      return context.json({ message: say('server.arrEmulation.answeringSeerrIsOff') }, 404);
+      return context.json({ message: t("server.arrEmulation.answeringSeerrIsOff") }, 404);
     }
 
     if (!isTheSeerrKey(context.req.raw, link.apiKey)) {
-      return context.json({ message: say('server.arrEmulation.thatKeyIsNotTheOne') }, 401);
+      return context.json({ message: t("server.arrEmulation.thatKeyIsNotTheOne") }, 401);
     }
 
     if (!emulation.isRequestingOn) {
-      return context.json({ message: say('error.common.requestingIsOff') }, 503);
+      return context.json({ message: t("error.common.requestingIsOff") }, 503);
     }
 
     await next();
@@ -73,13 +73,13 @@ const registerArrCommon = (
     context.json(
       {
         appName: who.appName,
-        instanceName: say('common.valence'),
+        instanceName: t("common.valence"),
         version: who.version,
         urlBase: base,
         isProduction: true,
         isDocker: true,
-        authentication: 'apiKey',
-        branch: 'main',
+        authentication: "apiKey",
+        branch: "main",
         startTime: new Date().toISOString(),
       },
       200,
@@ -92,12 +92,12 @@ const registerArrCommon = (
         ? []
         : [
             {
-              source: 'RootFolderCheck',
-              type: 'error',
-              message: say(
-                kind === 'film'
-                  ? 'server.arrEmulation.noFilmsLibraryTakesRequests'
-                  : 'server.arrEmulation.noShowsLibraryTakesRequests',
+              source: "RootFolderCheck",
+              type: "error",
+              message: t(
+                kind === "film"
+                  ? "server.arrEmulation.noFilmsLibraryTakesRequests"
+                  : "server.arrEmulation.noShowsLibraryTakesRequests",
               ),
               wikiUrl: null,
             },
@@ -106,7 +106,7 @@ const registerArrCommon = (
     ),
   );
 
-  for (const path of ['qualityprofile', 'qualityProfile']) {
+  for (const path of ["qualityprofile", "qualityProfile"]) {
     app.get(`${api}/${path}`, async (context) =>
       context.json(
         [LIBRARY_DEFAULT_PROFILE, ...(await emulation.profiles())].map((profile) => ({
@@ -141,7 +141,7 @@ const registerArrCommon = (
     const read = await readArrBody(context.req.raw, TagSchema);
 
     return read === null
-      ? context.json({ message: say('server.arrEmulation.thatIsNotWhatWasExpected') }, 400)
+      ? context.json({ message: t("server.arrEmulation.thatIsNotWhatWasExpected") }, 400)
       : context.json({ id: tagIdOf(read.label), label: read.label }, 201);
   });
 
@@ -149,7 +149,7 @@ const registerArrCommon = (
     const read = await readArrBody(context.req.raw, TagSchema);
 
     return read === null
-      ? context.json({ message: say('server.arrEmulation.thatIsNotWhatWasExpected') }, 400)
+      ? context.json({ message: t("server.arrEmulation.thatIsNotWhatWasExpected") }, 400)
       : context.json({ id: tagIdOf(read.label), label: read.label }, 202);
   });
 
@@ -157,14 +157,14 @@ const registerArrCommon = (
     const read = await readArrBody(context.req.raw, CommandSchema);
 
     return read === null
-      ? context.json({ message: say('server.arrEmulation.thatIsNotWhatWasExpected') }, 400)
+      ? context.json({ message: t("server.arrEmulation.thatIsNotWhatWasExpected") }, 400)
       : context.json(
           {
             id: 1,
             name: read.name,
             commandName: read.name,
-            status: 'completed',
-            trigger: 'manual',
+            status: "completed",
+            trigger: "manual",
             queued: new Date().toISOString(),
           },
           201,

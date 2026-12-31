@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query';
-import { SplashScreen } from '@ValenceUI/SplashScreen';
-import { BrandLogo } from '@ValenceScreens/components/BrandLogo/BrandLogo';
-import { StackingMark } from '@ValenceUI/StackingMark';
-import { appearanceQueries } from '@ValenceClient/query/appearanceQueries';
-import type { SplashScreenWithBrandProps } from './SplashScreenWithBrand.types';
-import { say } from '@ValenceI18n/say';
+import { useQuery } from "@tanstack/react-query";
+import { SplashScreen } from "@ValenceScreens/components/SplashScreen/SplashScreen";
+import { BrandLogo } from "@ValenceScreens/components/BrandLogo/BrandLogo";
+import { SplashMark } from "@ValenceScreens/components/SplashMark/SplashMark";
+import { appearanceQueries } from "@ValenceClient/query/appearanceQueries";
+import type { SplashScreenWithBrandProps } from "./SplashScreenWithBrand.types";
+import { t } from "@ValenceI18n/t";
 
 const MARK_SIZE = 56;
 
@@ -22,7 +22,7 @@ const MARK_SIZE = 56;
 const SplashScreenWithBrand = ({ label, ...props }: SplashScreenWithBrandProps) => {
   const appearance = useQuery(appearanceQueries.appearance());
   const brand = appearance.data?.brand;
-  const name = brand?.name ?? say('common.valence');
+  const name = brand?.name ?? t("common.valence");
 
   if (appearance.isPending) {
     return (
@@ -30,7 +30,7 @@ const SplashScreenWithBrand = ({ label, ...props }: SplashScreenWithBrandProps) 
         {...props}
         name=""
         mark={<span aria-hidden className="block size-14" />}
-        label={label ?? say('common.loading')}
+        label={label ?? t("common.loading")}
       />
     );
   }
@@ -39,22 +39,22 @@ const SplashScreenWithBrand = ({ label, ...props }: SplashScreenWithBrandProps) 
     <SplashScreen
       {...props}
       name={name}
+      hasOwnEntrance={(brand?.logo ?? null) === null}
       mark={
         (brand?.logo ?? null) === null ? (
-          <StackingMark
+          <SplashMark
             isLooping={props.isReady !== true && (props.failure ?? null) === null}
             label={name}
-            className="h-16"
           />
         ) : (
           <BrandLogo logo={brand?.logo ?? null} size={MARK_SIZE} label={name} />
         )
       }
-      label={label ?? say('common.loadingTitle', { title: name })}
+      label={label ?? t("common.loadingTitle", { title: name })}
     />
   );
 };
 
-SplashScreenWithBrand.displayName = 'SplashScreenWithBrand';
+SplashScreenWithBrand.displayName = "SplashScreenWithBrand";
 
 export { SplashScreenWithBrand };

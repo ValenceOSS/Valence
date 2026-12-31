@@ -1,13 +1,13 @@
-import { basename, dirname, extname } from 'node:path';
-import { isMediaFile } from '@ValenceServer/library/isMediaFile';
-import { isSidecarName } from '@ValenceServer/library/isSidecarName';
-import { isSidecarOf } from '@ValenceServer/library/isSidecarOf';
-import { isIgnoredPath } from '@ValenceServer/library/naming/isIgnoredPath';
-import { isUploadableTo } from '@ValenceContracts/functions/isUploadableTo';
-import type { FileStatus } from '@ValenceContracts/schemas/LibraryFiles';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { MediaOrigin } from '@ValenceContracts/schemas/MediaOrigin';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { basename, dirname, extname } from "node:path";
+import { isMediaFile } from "@ValenceServer/library/isMediaFile";
+import { isSidecarName } from "@ValenceServer/library/isSidecarName";
+import { isSidecarOf } from "@ValenceServer/library/isSidecarOf";
+import { isIgnoredPath } from "@ValenceServer/library/naming/isIgnoredPath";
+import { isUploadableTo } from "@ValenceContracts/functions/isUploadableTo";
+import type { FileStatus } from "@ValenceContracts/schemas/LibraryFiles";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { MediaOrigin } from "@ValenceContracts/schemas/MediaOrigin";
+import type { Message } from "@ValenceI18n/MessageSchema";
 
 type ListedEntry = { name: string; path: string; isFolder: boolean };
 
@@ -27,7 +27,7 @@ type EntryFacts = {
   films: Readonly<Record<string, { rootId: string; title: string }>>;
   books: Readonly<Record<string, { id: string; title: string }>>;
   leftOut: readonly { path: string; isFolder: boolean }[];
-  issues: Readonly<Record<string, Said>>;
+  issues: Readonly<Record<string, Message>>;
 };
 
 type EntryDescription = {
@@ -36,12 +36,12 @@ type EntryDescription = {
   title: string | null;
   titleId: string | null;
   status: FileStatus | null;
-  reason: Said | null;
+  reason: Message | null;
   belongsTo: string | null;
   origin?: MediaOrigin;
 };
 
-const SHOW = 'series';
+const SHOW = "series";
 
 const SAMPLE = /(?:^|\/)(?:sample|minta)(?:\/|\.|$)|\.(?:sample|minta)\.[^.]+$/iu;
 
@@ -92,15 +92,15 @@ const describeReadFile = (
   const book = facts.books[entry.path];
 
   if (held !== undefined) {
-    return { ...nothing, mediaId: held.id, title: held.title, status: 'inLibrary' };
+    return { ...nothing, mediaId: held.id, title: held.title, status: "inLibrary" };
   }
 
   if (book !== undefined && isUploadableTo(library.kind, entry.path)) {
-    return { ...nothing, bookId: book.id, title: book.title, status: 'inLibrary' };
+    return { ...nothing, bookId: book.id, title: book.title, status: "inLibrary" };
   }
 
   if (isLeftOut) {
-    return { ...nothing, status: 'leftOut' };
+    return { ...nothing, status: "leftOut" };
   }
 
   if (!isUploadableTo(library.kind, entry.path)) {
@@ -111,7 +111,7 @@ const describeReadFile = (
 
   return {
     ...nothing,
-    status: issue === undefined ? 'notReadYet' : 'unreadable',
+    status: issue === undefined ? "notReadYet" : "unreadable",
     reason: issue ?? null,
   };
 };
@@ -147,7 +147,7 @@ const describeLibraryEntries = (
             ...nothing,
             bookId: book?.id ?? null,
             title: book?.title ?? null,
-            status: isLeftOut(entry.path) ? 'leftOut' : null,
+            status: isLeftOut(entry.path) ? "leftOut" : null,
           },
         ];
       }
@@ -161,16 +161,16 @@ const describeLibraryEntries = (
           {
             ...nothing,
             ...(show !== undefined
-              ? { title: show.title, titleId: [SHOW, library.id, show.seriesId].join(' ') }
+              ? { title: show.title, titleId: [SHOW, library.id, show.seriesId].join(" ") }
               : film !== undefined
                 ? { title: film.title, titleId: film.rootId }
                 : {}),
-            status: isLeftOut(entry.path) ? 'leftOut' : null,
+            status: isLeftOut(entry.path) ? "leftOut" : null,
           },
         ];
       }
 
-      if (library.kind === 'books' || library.kind === 'audiobooks' || library.kind === 'music') {
+      if (library.kind === "books" || library.kind === "audiobooks" || library.kind === "music") {
         return [entry.path, describeReadFile(entry, library, facts, isLeftOut(entry.path))];
       }
 
@@ -186,14 +186,14 @@ const describeLibraryEntries = (
             titleId:
               held.seriesTitle === null
                 ? held.rootId
-                : [SHOW, library.id, held.seriesId ?? held.seriesTitle].join(' '),
-            status: held.isExtra ? 'extra' : held.isMatched ? 'inLibrary' : 'unmatched',
+                : [SHOW, library.id, held.seriesId ?? held.seriesTitle].join(" "),
+            status: held.isExtra ? "extra" : held.isMatched ? "inLibrary" : "unmatched",
           },
         ];
       }
 
       if (isLeftOut(entry.path)) {
-        return [entry.path, { ...nothing, status: 'leftOut' }];
+        return [entry.path, { ...nothing, status: "leftOut" }];
       }
 
       const inLibrary = entry.path.slice(library.path.length);
@@ -206,19 +206,19 @@ const describeLibraryEntries = (
           {
             ...nothing,
             status: SAMPLE.test(inLibrary)
-              ? 'sample'
+              ? "sample"
               : isIgnoredPath(inLibrary)
-                ? 'skipped'
+                ? "skipped"
                 : issue === undefined
-                  ? 'notReadYet'
-                  : 'unreadable',
+                  ? "notReadYet"
+                  : "unreadable",
             reason: issue ?? null,
           },
         ];
       }
 
       if (!isSidecarName(entry.name)) {
-        return [entry.path, { ...nothing, status: 'notAVideo' }];
+        return [entry.path, { ...nothing, status: "notAVideo" }];
       }
 
       const video = videos.find(
@@ -231,7 +231,7 @@ const describeLibraryEntries = (
         entry.path,
         {
           ...nothing,
-          status: video === undefined ? 'orphaned' : 'sidecar',
+          status: video === undefined ? "orphaned" : "sidecar",
           belongsTo: video?.name ?? null,
         },
       ];

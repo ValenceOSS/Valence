@@ -1,15 +1,15 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchAppPasswords } from '@ValenceClient/plugins/fetchAppPasswords';
-import { fetchInstalledPlugins } from '@ValenceClient/plugins/fetchInstalledPlugins';
-import { fetchPluginCatalogue } from '@ValenceClient/plugins/fetchPluginCatalogue';
-import { fetchPluginContributions } from '@ValenceClient/plugins/fetchPluginContributions';
-import { fetchPluginHomeRowChoices } from '@ValenceClient/plugins/fetchPluginHomeRowChoices';
-import { fetchPluginHomeRows } from '@ValenceClient/plugins/fetchPluginHomeRows';
-import { fetchPluginRemoval } from '@ValenceClient/plugins/fetchPluginRemoval';
-import { fetchPluginSurface } from '@ValenceClient/plugins/fetchPluginSurface';
-import type { PluginPlace } from '@ValenceClient/plugins/PluginPlace';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchAppPasswords } from "@ValenceClient/plugins/fetchAppPasswords";
+import { fetchInstalledPlugins } from "@ValenceClient/plugins/fetchInstalledPlugins";
+import { fetchPluginCatalogue } from "@ValenceClient/plugins/fetchPluginCatalogue";
+import { fetchPluginContributions } from "@ValenceClient/plugins/fetchPluginContributions";
+import { fetchPluginHomeRowChoices } from "@ValenceClient/plugins/fetchPluginHomeRowChoices";
+import { fetchPluginHomeRows } from "@ValenceClient/plugins/fetchPluginHomeRows";
+import { fetchPluginRemoval } from "@ValenceClient/plugins/fetchPluginRemoval";
+import { fetchPluginSurface } from "@ValenceClient/plugins/fetchPluginSurface";
+import type { PluginPlace } from "@ValenceClient/plugins/PluginPlace";
 
-const PLUGINS = ['plugins'] as const;
+const PLUGINS = ["plugins"] as const;
 
 /**
  * The plugins this server has installed, for the admin area.
@@ -17,7 +17,7 @@ const PLUGINS = ['plugins'] as const;
  * @returns The query.
  */
 const installed = () =>
-  queryOptions({ queryKey: [...PLUGINS, 'installed'], queryFn: () => fetchInstalledPlugins() });
+  queryOptions({ queryKey: [...PLUGINS, "installed"], queryFn: () => fetchInstalledPlugins() });
 
 /**
  * The official catalogue, for the admin area.
@@ -26,7 +26,7 @@ const installed = () =>
  */
 const catalogue = () =>
   queryOptions({
-    queryKey: [...PLUGINS, 'catalogue'],
+    queryKey: [...PLUGINS, "catalogue"],
     queryFn: () => fetchPluginCatalogue(),
     staleTime: 300_000,
   });
@@ -38,7 +38,7 @@ const catalogue = () =>
  */
 const contributions = () =>
   queryOptions({
-    queryKey: [...PLUGINS, 'contributions'],
+    queryKey: [...PLUGINS, "contributions"],
     queryFn: () => fetchPluginContributions(),
     retry: false,
     staleTime: 60_000,
@@ -52,7 +52,7 @@ const contributions = () =>
  */
 const homeRows = () =>
   queryOptions({
-    queryKey: [...PLUGINS, 'homeRows'],
+    queryKey: [...PLUGINS, "homeRows"],
     queryFn: () => fetchPluginHomeRows(),
     retry: false,
     staleTime: 60_000,
@@ -66,7 +66,7 @@ const homeRows = () =>
  */
 const homeRowChoices = () =>
   queryOptions({
-    queryKey: [...PLUGINS, 'homeRowChoices'],
+    queryKey: [...PLUGINS, "homeRowChoices"],
     queryFn: () => fetchPluginHomeRowChoices(),
     retry: false,
   });
@@ -79,7 +79,7 @@ const homeRowChoices = () =>
  */
 const surface = (place: PluginPlace) =>
   queryOptions({
-    queryKey: [...PLUGINS, 'surface', place],
+    queryKey: [...PLUGINS, "surface", place],
     queryFn: () => fetchPluginSurface(place),
     retry: false,
   });
@@ -92,7 +92,7 @@ const surface = (place: PluginPlace) =>
  */
 const removal = (id: string) =>
   queryOptions({
-    queryKey: [...PLUGINS, 'removal', id],
+    queryKey: [...PLUGINS, "removal", id],
     queryFn: () => fetchPluginRemoval(id),
     staleTime: 0,
   });
@@ -105,7 +105,7 @@ const removal = (id: string) =>
  */
 const appPasswords = (pluginId: string) =>
   queryOptions({
-    queryKey: [...PLUGINS, 'appPasswords', pluginId],
+    queryKey: [...PLUGINS, "appPasswords", pluginId],
     queryFn: () => fetchAppPasswords(pluginId),
     retry: false,
     staleTime: 0,

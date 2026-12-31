@@ -1,4 +1,4 @@
-import type { KeptPluginTheme } from '@ValenceClient/plugins/KeptPluginThemeSchema';
+import type { KeptPluginTheme } from "@ValenceClient/plugins/KeptPluginThemeSchema";
 
 type Palette = {
   surface: string;

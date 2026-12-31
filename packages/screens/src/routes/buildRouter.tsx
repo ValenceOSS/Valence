@@ -1,104 +1,104 @@
-import { TITLE_TABS } from '@ValenceScreens/components/AdminArea/components/MediaPanel/TITLE_TABS';
+import { TITLE_TABS } from "@ValenceScreens/components/AdminArea/components/MediaPanel/TITLE_TABS";
 import {
   createRootRoute,
   createRoute,
   createRouter,
   lazyRouteComponent,
   redirect,
-} from '@tanstack/react-router';
-import { z } from 'zod';
-import { TITLE_SHOWS, TITLE_SORTS } from '@ValenceContracts/schemas/TitleList';
-import { ObservabilitySearchSchema } from '@ValenceClient/admin/ObservabilitySearchSchema';
-import { CatalogueTabSchema } from '@ValenceContracts/schemas/AdminCatalogue';
-import { readSearch } from '@ValenceClient/navigation/readSearch';
-import { ValenceRoot } from '@ValenceScreens/components/ValenceRoot/ValenceRoot';
-import { SignedIn } from '@ValenceScreens/components/SignedIn/SignedIn';
-import { ValenceShell } from '@ValenceScreens/components/ValenceShell/ValenceShell';
-import { HomePage } from '@ValenceScreens/components/HomePage/HomePage';
-import { scrollKeysByVisit } from '@ValenceScreens/routes/scrollKeysByVisit';
-import { restoresScrollBetweenPages } from '@ValenceScreens/routes/restoresScrollBetweenPages';
-import { PageProblem } from '@ValenceScreens/components/PageProblem/PageProblem';
-import { PageNotFound } from '@ValenceScreens/components/PageNotFound/PageNotFound';
-import { say } from '@ValenceI18n/say';
+} from "@tanstack/react-router";
+import { z } from "zod";
+import { TITLE_SHOWS, TITLE_SORTS } from "@ValenceContracts/schemas/TitleList";
+import { ObservabilitySearchSchema } from "@ValenceClient/admin/ObservabilitySearchSchema";
+import { CatalogueTabSchema } from "@ValenceContracts/schemas/AdminCatalogue";
+import { readSearch } from "@ValenceClient/navigation/readSearch";
+import { ValenceRoot } from "@ValenceScreens/components/ValenceRoot/ValenceRoot";
+import { SignedIn } from "@ValenceScreens/components/SignedIn/SignedIn";
+import { ValenceShell } from "@ValenceScreens/components/ValenceShell/ValenceShell";
+import { HomePage } from "@ValenceScreens/components/HomePage/HomePage";
+import { scrollKeysByVisit } from "@ValenceScreens/routes/scrollKeysByVisit";
+import { restoresScrollBetweenPages } from "@ValenceScreens/routes/restoresScrollBetweenPages";
+import { PageProblem } from "@ValenceScreens/components/PageProblem/PageProblem";
+import { PageNotFound } from "@ValenceScreens/components/PageNotFound/PageNotFound";
+import { t } from "@ValenceI18n/t";
 
 const SharePage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/SharePage/SharePage'),
-  'SharePage',
+  async () => import("@ValenceScreens/components/SharePage/SharePage"),
+  "SharePage",
 );
 
 const WelcomePage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/WelcomePage/WelcomePage'),
-  'WelcomePage',
+  async () => import("@ValenceScreens/components/WelcomePage/WelcomePage"),
+  "WelcomePage",
 );
 
 const WatchPage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/WatchPage/WatchPage'),
-  'WatchPage',
+  async () => import("@ValenceScreens/components/WatchPage/WatchPage"),
+  "WatchPage",
 );
 
 const BrowsePage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/BrowsePage/BrowsePage'),
-  'BrowsePage',
+  async () => import("@ValenceScreens/components/BrowsePage/BrowsePage"),
+  "BrowsePage",
 );
 
 const BooksPage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/BooksPage/BooksPage'),
-  'BooksPage',
+  async () => import("@ValenceScreens/components/BooksPage/BooksPage"),
+  "BooksPage",
 );
 
 const KeptPlayerPage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/KeptPlayerPage/KeptPlayerPage'),
-  'KeptPlayerPage',
+  async () => import("@ValenceScreens/components/KeptPlayerPage/KeptPlayerPage"),
+  "KeptPlayerPage",
 );
 
 const ReadPage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/ReadPage/ReadPage'),
-  'ReadPage',
+  async () => import("@ValenceScreens/components/ReadPage/ReadPage"),
+  "ReadPage",
 );
 
 const MusicPage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/MusicPage/MusicPage'),
-  'MusicPage',
+  async () => import("@ValenceScreens/components/MusicPage/MusicPage"),
+  "MusicPage",
 );
 
 const RequestsPage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/RequestsPage/RequestsPage'),
-  'RequestsPage',
+  async () => import("@ValenceScreens/components/RequestsPage/RequestsPage"),
+  "RequestsPage",
 );
 
 const CalendarPage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/CalendarPage/CalendarPage'),
-  'CalendarPage',
+  async () => import("@ValenceScreens/components/CalendarPage/CalendarPage"),
+  "CalendarPage",
 );
 
 const LiveTvPage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/LiveTvPage/LiveTvPage'),
-  'LiveTvPage',
+  async () => import("@ValenceScreens/components/LiveTvPage/LiveTvPage"),
+  "LiveTvPage",
 );
 
 const AdminPage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/AdminPage/AdminPage'),
-  'AdminPage',
+  async () => import("@ValenceScreens/components/AdminPage/AdminPage"),
+  "AdminPage",
 );
 
 const DeviceApproval = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/DeviceApproval/DeviceApproval'),
-  'DeviceApproval',
+  async () => import("@ValenceScreens/components/DeviceApproval/DeviceApproval"),
+  "DeviceApproval",
 );
 
 const PhoneSignIn = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/PhoneSignIn/PhoneSignIn'),
-  'PhoneSignIn',
+  async () => import("@ValenceScreens/components/PhoneSignIn/PhoneSignIn"),
+  "PhoneSignIn",
 );
 
 const ResetPasswordPage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/ResetPasswordPage/ResetPasswordPage'),
-  'ResetPasswordPage',
+  async () => import("@ValenceScreens/components/ResetPasswordPage/ResetPasswordPage"),
+  "ResetPasswordPage",
 );
 
-const BROWSABLE = ['/shows', '/films', '/new', '/favourites'] as const;
+const BROWSABLE = ["/shows", "/films", "/new", "/favourites"] as const;
 
-const ADMIN_DEFAULT_PANEL = 'overview';
+const ADMIN_DEFAULT_PANEL = "overview";
 
 const adminSearch = z.object({
   job: z.string().optional(),
@@ -107,10 +107,10 @@ const adminSearch = z.object({
   title: z.string().optional(),
   media: z.string().optional(),
   titleTab: z.enum(TITLE_TABS).optional().catch(undefined),
-  mediaView: z.enum(['titles', 'folders']).optional().catch(undefined),
+  mediaView: z.enum(["titles", "folders"]).optional().catch(undefined),
   season: z.coerce.number().int().nonnegative().optional().catch(undefined),
   episode: z.string().optional(),
-  part: z.enum(['season']).optional().catch(undefined),
+  part: z.enum(["season"]).optional().catch(undefined),
   library: z.string().optional().catch(undefined),
   find: z.string().optional().catch(undefined),
   quick: z.enum(TITLE_SHOWS).optional().catch(undefined),
@@ -150,14 +150,14 @@ const phoneSearch = z.object({
  * @param title - What this instance is called.
  * @returns The router, ready to hand to a provider.
  */
-const buildRouter = (title = say('common.valence')) => {
+const buildRouter = (title = t("common.valence")) => {
   const root = createRootRoute({ component: () => <ValenceRoot initialTitle={title} /> });
 
   const carries = { validateSearch: readSearch };
 
   const share = createRoute({
     getParentRoute: () => root,
-    path: '/share/$token',
+    path: "/share/$token",
     component: Object.assign(() => <SharePage name={title} />, {
       preload: async () => SharePage.preload?.(),
     }),
@@ -166,7 +166,7 @@ const buildRouter = (title = say('common.valence')) => {
 
   const reset = createRoute({
     getParentRoute: () => root,
-    path: '/reset-password',
+    path: "/reset-password",
     component: Object.assign(() => <ResetPasswordPage name={title} />, {
       preload: async () => ResetPasswordPage.preload?.(),
     }),
@@ -175,7 +175,7 @@ const buildRouter = (title = say('common.valence')) => {
 
   const welcome = createRoute({
     getParentRoute: () => root,
-    path: '/welcome/$token',
+    path: "/welcome/$token",
     component: Object.assign(() => <WelcomePage name={title} />, {
       preload: async () => WelcomePage.preload?.(),
     }),
@@ -183,36 +183,36 @@ const buildRouter = (title = say('common.valence')) => {
 
   const signedIn = createRoute({
     getParentRoute: () => root,
-    id: 'signed-in',
+    id: "signed-in",
     component: () => <SignedIn title={title} />,
   });
 
   const watch = createRoute({
     getParentRoute: () => signedIn,
-    path: '/watch/$mediaId',
+    path: "/watch/$mediaId",
     component: WatchPage,
     ...carries,
   });
 
   const kept = createRoute({
     getParentRoute: () => signedIn,
-    path: '/kept/$downloadId',
+    path: "/kept/$downloadId",
     component: KeptPlayerPage,
   });
 
   const read = createRoute({
     getParentRoute: () => signedIn,
-    path: '/read/$bookId',
+    path: "/read/$bookId",
     component: ReadPage,
     ...carries,
   });
 
   const adminIndex = createRoute({
     getParentRoute: () => signedIn,
-    path: '/admin',
+    path: "/admin",
     beforeLoad: () => {
       redirect({
-        to: '/admin/$panel',
+        to: "/admin/$panel",
         params: { panel: ADMIN_DEFAULT_PANEL },
         replace: true,
         throw: true,
@@ -222,14 +222,14 @@ const buildRouter = (title = say('common.valence')) => {
 
   const admin = createRoute({
     getParentRoute: () => signedIn,
-    path: '/admin/$panel',
+    path: "/admin/$panel",
     component: AdminPage,
     validateSearch: adminSearch,
   });
 
   const device = createRoute({
     getParentRoute: () => signedIn,
-    path: '/device',
+    path: "/device",
     component: Object.assign(() => <DeviceApproval name={title} />, {
       preload: async () => DeviceApproval.preload?.(),
     }),
@@ -237,7 +237,7 @@ const buildRouter = (title = say('common.valence')) => {
 
   const phone = createRoute({
     getParentRoute: () => signedIn,
-    path: '/phone-sign-in',
+    path: "/phone-sign-in",
     component: Object.assign(() => <PhoneSignIn name={title} />, {
       preload: async () => PhoneSignIn.preload?.(),
     }),
@@ -246,20 +246,20 @@ const buildRouter = (title = say('common.valence')) => {
 
   const shell = createRoute({
     getParentRoute: () => signedIn,
-    id: 'shell',
+    id: "shell",
     component: ValenceShell,
   });
 
   const sections = [
-    createRoute({ getParentRoute: () => shell, path: '/', component: HomePage, ...carries }),
-    createRoute({ getParentRoute: () => shell, path: '/read', component: BooksPage, ...carries }),
-    createRoute({ getParentRoute: () => shell, path: '/audio', component: MusicPage, ...carries }),
+    createRoute({ getParentRoute: () => shell, path: "/", component: HomePage, ...carries }),
+    createRoute({ getParentRoute: () => shell, path: "/read", component: BooksPage, ...carries }),
+    createRoute({ getParentRoute: () => shell, path: "/audio", component: MusicPage, ...carries }),
     createRoute({
       getParentRoute: () => shell,
-      path: '/music',
+      path: "/music",
       beforeLoad: ({ location }) => {
         redirect({
-          href: location.href.replace(/^\/music/u, '/audio'),
+          href: location.href.replace(/^\/music/u, "/audio"),
           replace: true,
           throw: true,
         });
@@ -267,36 +267,36 @@ const buildRouter = (title = say('common.valence')) => {
     }),
     createRoute({
       getParentRoute: () => shell,
-      path: '/requests',
+      path: "/requests",
       component: RequestsPage,
       ...carries,
     }),
     createRoute({
       getParentRoute: () => shell,
-      path: '/live',
+      path: "/live",
       component: LiveTvPage,
       ...carries,
     }),
     createRoute({
       getParentRoute: () => shell,
-      path: '/calendar',
+      path: "/calendar",
       component: CalendarPage,
       ...carries,
     }),
     createRoute({
       getParentRoute: () => shell,
-      path: '/search',
+      path: "/search",
       beforeLoad: ({ location }) => {
         const query = new URLSearchParams(location.searchStr);
 
-        query.set('search', 'open');
+        query.set("search", "open");
         redirect({ href: `/?${query.toString()}`, replace: true, throw: true });
       },
     }),
     ...BROWSABLE.map((path) =>
       createRoute({ getParentRoute: () => shell, path, component: BrowsePage, ...carries }),
     ),
-    createRoute({ getParentRoute: () => shell, path: '/$', component: PageNotFound, ...carries }),
+    createRoute({ getParentRoute: () => shell, path: "/$", component: PageNotFound, ...carries }),
   ];
 
   const scrollKeyOfVisit = scrollKeysByVisit();
@@ -321,11 +321,11 @@ const buildRouter = (title = say('common.valence')) => {
     defaultNotFoundComponent: PageNotFound,
     scrollRestoration: restoresScrollBetweenPages(scrollKeyOfVisit),
     getScrollRestorationKey: scrollKeyOfVisit,
-    scrollToTopSelectors: ['body'],
+    scrollToTopSelectors: ["body"],
   });
 };
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface Register {
     router: ReturnType<typeof buildRouter>;
   }

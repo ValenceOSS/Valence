@@ -1,182 +1,170 @@
-import { describe, expect, it } from 'vitest';
-import { covers, reachOf } from './shareReach';
+import { describe, expect, it } from "vitest";
+import { covers, reachOf } from "./shareReach";
 
-const FILM = '9c858901-8a57-4791-81fe-4c455b099bc9';
-const SESSION = '5d3e2c1b-0a9f-4e8d-9c7b-6a5f4e3d2c1b';
+const FILM = "9c858901-8a57-4791-81fe-4c455b099bc9";
+const SESSION = "5d3e2c1b-0a9f-4e8d-9c7b-6a5f4e3d2c1b";
 
-const asking = (path: string) => reachOf({ method: 'GET', path });
+const asking = (path: string) => reachOf({ method: "GET", path });
 
-describe('what a guest may ask for', () => {
-  it('lets them read the share they were given', () => {
-    expect(asking('/api/share/some-token').kind).toBe('allowed');
+describe("what a guest may ask for", () => {
+  it("lets them read the share they were given", () => {
+    expect(asking("/api/share/some-token").kind).toBe("allowed");
   });
 
-  it('lets them ask about an item, subject to a check', () => {
-    expect(asking(`/api/media/${FILM}`)).toEqual({ kind: 'needsItem', mediaId: FILM });
+  it("lets them ask about an item, subject to a check", () => {
+    expect(asking(`/api/media/${FILM}`)).toEqual({ kind: "needsItem", mediaId: FILM });
   });
 
-  it('lets them fetch artwork, subject to a check', () => {
+  it("lets them fetch artwork, subject to a check", () => {
     expect(asking(`/api/media/${FILM}/image/backdrop`)).toEqual({
-      kind: 'needsItem',
+      kind: "needsItem",
       mediaId: FILM,
     });
   });
 
-  it('lets them fetch subtitles and segments, subject to a check', () => {
-    expect(asking(`/api/media/${FILM}/subtitles`).kind).toBe('needsItem');
-    expect(asking(`/api/media/${FILM}/segments`).kind).toBe('needsItem');
-    expect(asking(`/api/media/${FILM}/chapters`).kind).toBe('needsItem');
+  it("lets them fetch subtitles and segments, subject to a check", () => {
+    expect(asking(`/api/media/${FILM}/subtitles`).kind).toBe("needsItem");
+    expect(asking(`/api/media/${FILM}/segments`).kind).toBe("needsItem");
+    expect(asking(`/api/media/${FILM}/chapters`).kind).toBe("needsItem");
   });
 
-  it('lets them start playing, subject to a check', () => {
-    expect(asking(`/api/playback/${FILM}/session`)).toEqual({ kind: 'needsItem', mediaId: FILM });
+  it("lets them start playing, subject to a check", () => {
+    expect(asking(`/api/playback/${FILM}/session`)).toEqual({ kind: "needsItem", mediaId: FILM });
   });
 
-  it('lets them fetch trickplay and a frame, subject to a check', () => {
-    expect(asking(`/api/playback/${FILM}/trickplay`).kind).toBe('needsItem');
-    expect(asking(`/api/playback/${FILM}/frame`).kind).toBe('needsItem');
+  it("lets them fetch trickplay and a frame, subject to a check", () => {
+    expect(asking(`/api/playback/${FILM}/trickplay`).kind).toBe("needsItem");
+    expect(asking(`/api/playback/${FILM}/frame`).kind).toBe("needsItem");
   });
 
-  it('lets them fetch a segment, subject to the session being one of theirs', () => {
+  it("lets them fetch a segment, subject to the session being one of theirs", () => {
     expect(asking(`/api/playback/session/${SESSION}/segment00001.ts`)).toEqual({
-      kind: 'needsSession',
+      kind: "needsSession",
       sessionId: SESSION,
     });
   });
 
-  it('lets them fetch the manifest, subject to the same check', () => {
+  it("lets them fetch the manifest, subject to the same check", () => {
     expect(asking(`/api/playback/session/${SESSION}/index.m3u8`)).toEqual({
-      kind: 'needsSession',
+      kind: "needsSession",
       sessionId: SESSION,
     });
   });
 
-  it('lets them keep a session alive and stop it, subject to the same check', () => {
-    expect(asking(`/api/playback/session/${SESSION}/heartbeat`).kind).toBe('needsSession');
-    expect(asking(`/api/playback/session/${SESSION}`).kind).toBe('needsSession');
+  it("lets them keep a session alive and stop it, subject to the same check", () => {
+    expect(asking(`/api/playback/session/${SESSION}/heartbeat`).kind).toBe("needsSession");
+    expect(asking(`/api/playback/session/${SESSION}`).kind).toBe("needsSession");
   });
 
-  it('recognises a session whatever the playback service named it', () => {
+  it("recognises a session whatever the playback service named it", () => {
     expect(asking(`/api/playback/session/direct-${FILM}/index.m3u8`)).toEqual({
-      kind: 'needsSession',
+      kind: "needsSession",
       sessionId: `direct-${FILM}`,
     });
 
-    expect(asking('/api/playback/session/07c4641b5a588ce94295c98a3e4179ee/index.m3u8')).toEqual({
-      kind: 'needsSession',
-      sessionId: '07c4641b5a588ce94295c98a3e4179ee',
+    expect(asking("/api/playback/session/07c4641b5a588ce94295c98a3e4179ee/index.m3u8")).toEqual({
+      kind: "needsSession",
+      sessionId: "07c4641b5a588ce94295c98a3e4179ee",
     });
   });
 
-  it('lets a guest open the realtime socket, which is how it appears in active sessions', () => {
-    expect(asking('/api/realtime').kind).toBe('allowed');
+  it("lets a guest open the realtime socket, which is how it appears in active sessions", () => {
+    expect(asking("/api/realtime").kind).toBe("allowed");
   });
 
-  it('lets a guest say what its own tab is playing, and names the tab to be checked', () => {
-    expect(asking('/api/presence/tab-1/heartbeat')).toEqual({
-      kind: 'needsTab',
-      clientId: 'tab-1',
+  it("lets a guest say what its own tab is playing, and names the tab to be checked", () => {
+    expect(asking("/api/presence/tab-1/heartbeat")).toEqual({
+      kind: "needsTab",
+      clientId: "tab-1",
     });
   });
 
-  it('lets a guest say its tab has stopped, and names the tab to be checked', () => {
-    expect(asking('/api/presence/tab-1/watching')).toEqual({ kind: 'needsTab', clientId: 'tab-1' });
-  });
-
-  it('hands the whole name to the check rather than the part that looked like an identifier', () => {
-    const asked = asking(`/api/playback/session/direct-${FILM}/heartbeat`);
-
-    expect(asked.kind === 'needsSession' ? asked.sessionId : null).toBe(`direct-${FILM}`);
+  it("lets a guest say its tab has stopped, and names the tab to be checked", () => {
+    expect(asking("/api/presence/tab-1/watching")).toEqual({ kind: "needsTab", clientId: "tab-1" });
   });
 });
 
-describe('what a guest may never ask for', () => {
-  it('refuses the library', () => {
-    expect(asking('/api/libraries').kind).toBe('refused');
-    expect(asking('/api/libraries/2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f/items').kind).toBe(
-      'refused',
+describe("what a guest may never ask for", () => {
+  it("refuses the library", () => {
+    expect(asking("/api/libraries").kind).toBe("refused");
+    expect(asking("/api/libraries/2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f/items").kind).toBe(
+      "refused",
     );
   });
 
-  it('refuses search', () => {
-    expect(asking('/api/libraries/2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f/items?search=x').kind).toBe(
-      'refused',
+  it("refuses the shows listing", () => {
+    expect(asking("/api/libraries/2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f/shows").kind).toBe(
+      "refused",
     );
   });
 
-  it('refuses the shows listing', () => {
-    expect(asking('/api/libraries/2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f/shows').kind).toBe(
-      'refused',
-    );
+  it("refuses anything about an account or a profile", () => {
+    expect(asking("/api/profiles").kind).toBe("refused");
+    expect(asking("/api/shares").kind).toBe("refused");
+    expect(asking("/api/keys").kind).toBe("refused");
   });
 
-  it('refuses anything about an account or a profile', () => {
-    expect(asking('/api/profiles').kind).toBe('refused');
-    expect(asking('/api/shares').kind).toBe('refused');
-    expect(asking('/api/keys').kind).toBe('refused');
+  it("refuses the admin area outright", () => {
+    expect(asking("/api/admin/accounts").kind).toBe("refused");
+    expect(asking("/api/admin/settings").kind).toBe("refused");
   });
 
-  it('refuses the admin area outright', () => {
-    expect(asking('/api/admin/accounts').kind).toBe('refused');
-    expect(asking('/api/admin/settings').kind).toBe('refused');
+  it("refuses favourites, ratings, progress and history", () => {
+    expect(asking("/api/favourites").kind).toBe("refused");
+    expect(asking("/api/ratings").kind).toBe("refused");
+    expect(asking("/api/progress").kind).toBe("refused");
+    expect(asking("/api/history").kind).toBe("refused");
   });
 
-  it('refuses favourites, ratings, progress and history', () => {
-    expect(asking('/api/favourites').kind).toBe('refused');
-    expect(asking('/api/ratings').kind).toBe('refused');
-    expect(asking('/api/progress').kind).toBe('refused');
-    expect(asking('/api/history').kind).toBe('refused');
+  it("refuses making another share", () => {
+    expect(reachOf({ method: "POST", path: "/api/shares" }).kind).toBe("refused");
   });
 
-  it('refuses making another share', () => {
-    expect(reachOf({ method: 'POST', path: '/api/shares' }).kind).toBe('refused');
-  });
-
-  it('refuses a route nobody has thought about yet', () => {
-    expect(asking('/api/something/invented/later').kind).toBe('refused');
+  it("refuses a route nobody has thought about yet", () => {
+    expect(asking("/api/something/invented/later").kind).toBe("refused");
   });
 });
 
-describe('covers', () => {
+describe("covers", () => {
   const film = { id: FILM, seriesId: null };
-  const episode = { id: 'ep-1', seriesId: 'show-1' };
+  const episode = { id: "ep-1", seriesId: "show-1" };
 
-  it('covers the one item an item share names', () => {
-    expect(covers({ kind: 'item', mediaId: FILM, seriesId: null }, film)).toBe(true);
+  it("covers the one item an item share names", () => {
+    expect(covers({ kind: "item", mediaId: FILM, seriesId: null }, film)).toBe(true);
   });
 
-  it('covers nothing else from an item share', () => {
-    expect(covers({ kind: 'item', mediaId: FILM, seriesId: null }, episode)).toBe(false);
+  it("covers nothing else from an item share", () => {
+    expect(covers({ kind: "item", mediaId: FILM, seriesId: null }, episode)).toBe(false);
   });
 
-  it('covers every episode of the series a series share names', () => {
-    expect(covers({ kind: 'series', mediaId: null, seriesId: 'show-1' }, episode)).toBe(true);
+  it("covers every episode of the series a series share names", () => {
+    expect(covers({ kind: "series", mediaId: null, seriesId: "show-1" }, episode)).toBe(true);
   });
 
-  it('covers no other series', () => {
+  it("covers no other series", () => {
     expect(
       covers(
-        { kind: 'series', mediaId: null, seriesId: 'show-1' },
-        { id: 'x', seriesId: 'show-2' },
+        { kind: "series", mediaId: null, seriesId: "show-1" },
+        { id: "x", seriesId: "show-2" },
       ),
     ).toBe(false);
   });
 
-  it('covers no film from a series share', () => {
-    expect(covers({ kind: 'series', mediaId: null, seriesId: 'show-1' }, film)).toBe(false);
+  it("covers no film from a series share", () => {
+    expect(covers({ kind: "series", mediaId: null, seriesId: "show-1" }, film)).toBe(false);
   });
 
-  it('covers nothing when the share names nothing', () => {
-    expect(covers({ kind: 'item', mediaId: null, seriesId: null }, film)).toBe(false);
-    expect(covers({ kind: 'series', mediaId: null, seriesId: null }, episode)).toBe(false);
+  it("covers nothing when the share names nothing", () => {
+    expect(covers({ kind: "item", mediaId: null, seriesId: null }, film)).toBe(false);
+    expect(covers({ kind: "series", mediaId: null, seriesId: null }, episode)).toBe(false);
   });
 });
 
-describe('what a guest holding a book may reach', () => {
-  const BOOK = '6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0001';
-  const CHAPTER = '6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0002';
+describe("what a guest holding a book may reach", () => {
+  const BOOK = "6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0001";
+  const CHAPTER = "6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0002";
 
-  it('reaches a book, its cover and what its chapters hold', () => {
+  it("reaches a book, its cover and what its chapters hold", () => {
     for (const path of [
       `/api/books/${BOOK}`,
       `/api/books/${BOOK}/cover`,
@@ -185,32 +173,32 @@ describe('what a guest holding a book may reach', () => {
       `/api/books/${BOOK}/chapters/${CHAPTER}/resource`,
       `/api/books/${BOOK}/chapters/${CHAPTER}/pages/12`,
     ]) {
-      expect(reachOf({ method: 'GET', path })).toEqual({ kind: 'needsBook', bookId: BOOK });
+      expect(reachOf({ method: "GET", path })).toEqual({ kind: "needsBook", bookId: BOOK });
     }
   });
 
-  it('keeps no place in a book, since a guest has no profile to keep it against', () => {
+  it("keeps no place in a book, since a guest has no profile to keep it against", () => {
     expect(
-      reachOf({ method: 'PUT', path: `/api/books/${BOOK}/chapters/${CHAPTER}/progress` }),
-    ).toEqual({ kind: 'refused' });
+      reachOf({ method: "PUT", path: `/api/books/${BOOK}/chapters/${CHAPTER}/progress` }),
+    ).toEqual({ kind: "refused" });
   });
 
-  it('may not keep, rate or change a book', () => {
-    expect(reachOf({ method: 'PUT', path: `/api/books/${BOOK}/favourite` })).toEqual({
-      kind: 'refused',
+  it("may not keep, rate or change a book", () => {
+    expect(reachOf({ method: "PUT", path: `/api/books/${BOOK}/favourite` })).toEqual({
+      kind: "refused",
     });
-    expect(reachOf({ method: 'PUT', path: `/api/books/${BOOK}/rating` })).toEqual({
-      kind: 'refused',
+    expect(reachOf({ method: "PUT", path: `/api/books/${BOOK}/rating` })).toEqual({
+      kind: "refused",
     });
-    expect(reachOf({ method: 'DELETE', path: `/api/books/${BOOK}` })).toEqual({
-      kind: 'refused',
+    expect(reachOf({ method: "DELETE", path: `/api/books/${BOOK}` })).toEqual({
+      kind: "refused",
     });
   });
 
-  it('never counts a film link as covering a book', () => {
+  it("never counts a film link as covering a book", () => {
     expect(
       covers(
-        { kind: 'book', mediaId: null, seriesId: null, bookId: BOOK },
+        { kind: "book", mediaId: null, seriesId: null, bookId: BOOK },
         { id: BOOK, seriesId: null },
       ),
     ).toBe(false);

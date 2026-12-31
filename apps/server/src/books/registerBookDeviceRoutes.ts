@@ -1,21 +1,21 @@
-import { deviceOwnerOf } from '@ValenceServer/devices/deviceOwnerOf';
+import { deviceOwnerOf } from "@ValenceServer/devices/deviceOwnerOf";
 import {
   reportNowListeningRoute,
   reportNowReadingRoute,
-} from '@ValenceServer/routes/BookDeviceRoute';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { BookDevices } from './createBookDevices';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/BookDeviceRoute";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { BookDevices } from "./createBookDevices";
+import { refuse } from "@ValenceI18n/refuse";
 
 type BookDeviceRouteOptions = {
   devices: BookDevices;
   viewerOf: (headers: Headers) => Promise<Viewer | null>;
 };
 
-const NOBODY = refuse('error.common.nobodyIsSignedIn');
+const NOBODY = refuse("error.common.nobodyIsSignedIn");
 
-const NOT_CONNECTED = refuse('error.common.thatDeviceIsNotConnected');
+const NOT_CONNECTED = refuse("error.common.thatDeviceIsNotConnected");
 
 /**
  * Hears what each device is doing with a book — the audiobook it is playing or the book it has open
@@ -35,7 +35,7 @@ const registerBookDeviceRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    const { clientId, nowListening } = context.req.valid('json');
+    const { clientId, nowListening } = context.req.valid("json");
 
     return devices.reportListening(owner, clientId, nowListening)
       ? context.json({ ok: true }, 200)
@@ -49,7 +49,7 @@ const registerBookDeviceRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    const { clientId, nowReading } = context.req.valid('json');
+    const { clientId, nowReading } = context.req.valid("json");
 
     return devices.reportReading(owner, clientId, nowReading)
       ? context.json({ ok: true }, 200)

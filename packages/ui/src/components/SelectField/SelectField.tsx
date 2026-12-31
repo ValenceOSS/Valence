@@ -1,10 +1,10 @@
-import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
-import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react/fill';
-import { useId } from 'react';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { cn } from '@ValenceUI/cn';
-import type { SelectFieldProps } from './SelectField.types';
+import { FIELD_TEXT } from "@ValenceUI/tokens/FIELD_TEXT";
+import { ChevronsUpDown as ChevronsUpDownIcon } from "@keyline-icons/react/fill";
+import { useId } from "react";
+import { Icon } from "@ValenceUI/Icon";
+import { OptionMenu } from "@ValenceUI/OptionMenu";
+import { cn } from "@ValenceUI/cn";
+import type { SelectFieldProps } from "./SelectField.types";
 
 /**
  * One choice in a form, made from a list rather than typed: labelled, described and refused the way
@@ -29,10 +29,10 @@ const SelectField = ({
   options,
   value,
   onSelect,
-  placeholder = '',
+  placeholder = "",
   description,
   error,
-  size = 'md',
+  size = "md",
   isLabelHidden = false,
   isDisabled = false,
   showsDetail = false,
@@ -42,8 +42,8 @@ const SelectField = ({
   const taken = options.find((option) => option.id === value);
 
   return (
-    <div data-slot="field" className={cn('flex min-w-0 flex-col gap-2', className)}>
-      <span id={labelId} className={cn(FIELD_TEXT.label, isLabelHidden ? 'sr-only' : '')}>
+    <div data-slot="field" className={cn("flex min-w-0 flex-col gap-2", className)}>
+      <span id={labelId} className={cn(FIELD_TEXT.label, isLabelHidden ? "sr-only" : "")}>
         {label}
       </span>
 
@@ -69,7 +69,7 @@ const SelectField = ({
         triggerShape="field"
         align="start"
         isDisabled={isDisabled}
-        {...(error === undefined ? {} : { className: 'border-destructive' })}
+        {...(error === undefined ? {} : { className: "border-destructive" })}
       />
 
       {error === undefined ? null : (
@@ -81,6 +81,6 @@ const SelectField = ({
   );
 };
 
-SelectField.displayName = 'SelectField';
+SelectField.displayName = "SelectField";
 
 export { SelectField };

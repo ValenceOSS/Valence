@@ -1,5 +1,5 @@
-import { TypedSearch } from './components/TypedSearch/TypedSearch';
-import type { SystemSearchProps } from './SystemSearch.types';
+import { TypedSearch } from "./components/TypedSearch/TypedSearch";
+import type { SystemSearchProps } from "./SystemSearch.types";
 
 /**
  * Search for a television's browser, which has no system search screen: a field typed into with
@@ -25,6 +25,6 @@ const SystemSearch = ({
   </TypedSearch>
 );
 
-SystemSearch.displayName = 'SystemSearch';
+SystemSearch.displayName = "SystemSearch";
 
 export { SystemSearch };

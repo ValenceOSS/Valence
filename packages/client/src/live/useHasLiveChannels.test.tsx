@@ -1,14 +1,19 @@
-import { act, renderHook, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useHasLiveChannels } from '@ValenceClient/live/useHasLiveChannels';
-import { aLiveChannel } from '@ValenceClient/testing/aLiveChannel';
-import type { ReactNode } from 'react';
-import type { LiveChannel } from '@ValenceContracts/schemas/LiveTv';
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useHasLiveChannels } from "@ValenceClient/live/useHasLiveChannels";
+import { aLiveChannel } from "@ValenceClient/testing/aLiveChannel";
+import type { ReactNode } from "react";
+import type { LiveChannel } from "@ValenceContracts/schemas/LiveTv";
 
 const readFromServer = vi.hoisted(() => vi.fn());
 
-vi.mock('@ValenceClient/query/readFromServer', () => ({ readFromServer }));
+const isKids = vi.hoisted(() => ({ now: false }));
+
+vi.mock("@ValenceClient/query/readFromServer", () => ({ readFromServer }));
+vi.mock("@ValenceClient/profiles/useIsWatchingKids", () => ({
+  useIsWatchingKids: () => isKids.now,
+}));
 
 const guideOf = (channels: LiveChannel[]) => ({ hasProxy: false, channels, programmes: [] });
 
@@ -31,16 +36,31 @@ const drawn = () => {
   return { hook, draws: () => draws };
 };
 
-describe('useHasLiveChannels', () => {
+describe("useHasLiveChannels", () => {
   beforeEach(() => {
     readFromServer.mockReset();
+    isKids.now = false;
+  });
+
+  it("never asks while a kids’ profile is watching, since live channels have no age limit", async () => {
+    isKids.now = true;
+    readFromServer.mockResolvedValue(guideOf([aLiveChannel()]));
+
+    const { hook } = drawn();
+
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(readFromServer).not.toHaveBeenCalled();
+    expect(hook.result.current).toBe(false);
   });
 
   afterEach(() => {
     vi.useRealTimers();
   });
 
-  it('says so once the guide has a channel', async () => {
+  it("says so once the guide has a channel", async () => {
     readFromServer.mockResolvedValue(guideOf([aLiveChannel()]));
 
     const { hook } = drawn();
@@ -50,7 +70,7 @@ describe('useHasLiveChannels', () => {
     });
   });
 
-  it('says not while the guide is empty', async () => {
+  it("says not while the guide is empty", async () => {
     readFromServer.mockResolvedValue(guideOf([]));
 
     const { hook } = drawn();
@@ -61,9 +81,9 @@ describe('useHasLiveChannels', () => {
     expect(hook.result.current).toBe(false);
   });
 
-  it('asks for the half hour now and moves on only when the next one comes', async () => {
-    vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
-    vi.setSystemTime(Date.parse('2026-10-28T20:58:00Z'));
+  it("asks for the half hour now and moves on only when the next one comes", async () => {
+    vi.useFakeTimers({ toFake: ["Date", "setInterval", "clearInterval"] });
+    vi.setSystemTime(Date.parse("2026-10-28T20:58:00Z"));
     readFromServer.mockResolvedValue(guideOf([aLiveChannel()]));
 
     const { hook, draws } = drawn();
@@ -78,8 +98,8 @@ describe('useHasLiveChannels', () => {
     expect(hook.result.current).toBe(true);
     expect(readFromServer).toHaveBeenLastCalledWith(
       `/api/live/guide?${new URLSearchParams({
-        from: '2026-10-28T20:30:00.000Z',
-        until: '2026-10-29T00:30:00.000Z',
+        from: "2026-10-28T20:30:00.000Z",
+        until: "2026-10-29T00:30:00.000Z",
       }).toString()}`,
       expect.anything(),
     );
@@ -98,8 +118,8 @@ describe('useHasLiveChannels', () => {
 
     expect(readFromServer).toHaveBeenLastCalledWith(
       `/api/live/guide?${new URLSearchParams({
-        from: '2026-10-28T21:00:00.000Z',
-        until: '2026-10-29T01:00:00.000Z',
+        from: "2026-10-28T21:00:00.000Z",
+        until: "2026-10-29T01:00:00.000Z",
       }).toString()}`,
       expect.anything(),
     );

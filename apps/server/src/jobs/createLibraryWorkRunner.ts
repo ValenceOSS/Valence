@@ -1,8 +1,8 @@
-import { lockFor } from '@ValenceServer/jobs/lockFor';
-import type { DatabaseWorkLock } from '@ValenceServer/jobs/createDatabaseWorkLock';
-import type { JobQueue } from '@ValenceServer/jobs/JobQueue';
-import type { WorkLock } from '@ValenceServer/jobs/createWorkLock';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { lockFor } from "@ValenceServer/jobs/lockFor";
+import type { DatabaseWorkLock } from "@ValenceServer/jobs/createDatabaseWorkLock";
+import type { JobQueue } from "@ValenceServer/jobs/JobQueue";
+import type { WorkLock } from "@ValenceServer/jobs/createWorkLock";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type LibraryWorkRunner = (
   kind: string,
@@ -14,7 +14,7 @@ type LibraryWorkRunner = (
 type CreateLibraryWorkRunnerOptions = {
   inProcess: WorkLock;
   acrossProcesses: DatabaseWorkLock;
-  jobs: Pick<JobQueue, 'enqueueAfter'>;
+  jobs: Pick<JobQueue, "enqueueAfter">;
   onDeferred: (kind: string, libraryId: string) => void;
 };
 

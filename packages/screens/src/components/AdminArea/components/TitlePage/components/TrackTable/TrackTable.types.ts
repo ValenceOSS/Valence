@@ -1,6 +1,6 @@
-import type { TitleFile } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { CatalogueTrack } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { TitlePart } from '@ValenceClient/requests/TitlePart.types';
+import type { TitleFile } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { CatalogueTrack } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { TitlePart } from "@ValenceClient/requests/TitlePart.types";
 
 type TrackTableProps = {
   tracks: readonly CatalogueTrack[];

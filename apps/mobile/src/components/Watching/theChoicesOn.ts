@@ -1,28 +1,28 @@
-import { describeAudioTrack } from '@ValenceCore/functions/describeTrack';
-import { listAvailableQualitySteps } from '@ValenceCore/functions/listAvailableQualitySteps';
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import { isAboveQuality } from '@ValenceContracts/functions/isAboveQuality';
-import { sharpestStepOf } from '@ValenceCore/functions/sharpestStepOf';
-import { originalLabel } from '@ValenceCore/functions/originalLabel';
-import { qualityStepCostsFor } from '@ValenceClient/playback/qualityStepCostsFor';
-import { stepsThatSaveNothing } from '@ValenceClient/playback/stepsThatSaveNothing';
-import { qualityStepDetail } from '@ValenceClient/playback/qualityStepDetail';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import { SUBTITLES_OFF } from '@ValenceClient/playback/fetchSubtitles';
-import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
-import type { MediaDetail } from '@ValenceContracts/schemas/Library';
-import { QualityPreferenceSchema } from '@ValenceClient/playback/qualityPreference';
-import type { QualityPreference } from '@ValenceClient/playback/qualityPreference';
-import { captionChoices } from '@ValenceClient/playback/captionChoices';
-import type { CaptionStyle } from '@ValenceClient/playback/captionStyle';
-import type { ASetOfChoices } from '@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types';
-import { say } from '@ValenceI18n/say';
+import { describeAudioTrack } from "@ValenceCore/functions/describeTrack";
+import { listAvailableQualitySteps } from "@ValenceCore/functions/listAvailableQualitySteps";
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import { isAboveQuality } from "@ValenceContracts/functions/isAboveQuality";
+import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
+import { originalLabel } from "@ValenceCore/functions/originalLabel";
+import { qualityStepCostsFor } from "@ValenceClient/playback/qualityStepCostsFor";
+import { stepsThatSaveNothing } from "@ValenceClient/playback/stepsThatSaveNothing";
+import { qualityStepDetail } from "@ValenceClient/playback/qualityStepDetail";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import { SUBTITLES_OFF } from "@ValenceClient/playback/fetchSubtitles";
+import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
+import type { MediaDetail } from "@ValenceContracts/schemas/Library";
+import { QualityPreferenceSchema } from "@ValenceClient/playback/qualityPreference";
+import type { QualityPreference } from "@ValenceClient/playback/qualityPreference";
+import { captionChoices } from "@ValenceClient/playback/captionChoices";
+import type { CaptionStyle } from "@ValenceClient/playback/captionStyle";
+import type { ASetOfChoices } from "@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types";
+import { t } from "@ValenceI18n/t";
 
-const AS_SENT = 'original';
+const AS_SENT = "original";
 
-const ADAPTIVE = 'auto';
+const ADAPTIVE = "auto";
 
 type WhatThereIsToChoose = {
   streams: readonly AudioStream[];
@@ -93,10 +93,10 @@ const theChoicesOn = ({
     subtitles.length === 0
       ? null
       : {
-          heading: say('common.subtitles'),
+          heading: t("common.subtitles"),
           chosen: chosenSubtitle,
           choices: [
-            { id: SUBTITLES_OFF, label: say('common.off') },
+            { id: SUBTITLES_OFF, label: t("common.off") },
             ...subtitles.map((track) => ({
               id: track.id,
               label: track.label,
@@ -121,7 +121,7 @@ const theChoicesOn = ({
   const audio: ASetOfChoices | null =
     streams.length > 1
       ? {
-          heading: say('common.audio'),
+          heading: t("common.audio"),
           chosen: (
             chosenAudio ??
             streams.find((one) => one.isDefault)?.index ??
@@ -146,25 +146,25 @@ const theChoicesOn = ({
     media === null
       ? null
       : {
-          heading: say('common.quality'),
+          heading: t("common.quality"),
           chosen: chosenQuality,
           choices: [
             {
               id: ADAPTIVE,
-              label: say('common.auto'),
-              detail: say('phone.watching.theChoicesOn.movesWithYourConnection'),
+              label: t("common.auto"),
+              detail: t("phone.watching.theChoicesOn.movesWithYourConnection"),
             },
-            isAboveQuality(sharpestStepOf(media)?.id ?? '144p', qualityLimit)
+            isAboveQuality(sharpestStepOf(media)?.id ?? "144p", qualityLimit)
               ? {
                   id: AS_SENT,
                   label: originalLabel(media),
-                  detail: say('common.aboveYourLimit'),
+                  detail: t("common.aboveYourLimit"),
                   isDisabled: true,
                 }
               : {
                   id: AS_SENT,
                   label: originalLabel(media),
-                  detail: say('phone.watching.theChoicesOn.asItIsOnTheServer'),
+                  detail: t("phone.watching.theChoicesOn.asItIsOnTheServer"),
                 },
             ...rungs.flatMap((rung) => {
               const step = QUALITY_STEPS.find((one) => one.id === rung);
@@ -176,7 +176,7 @@ const theChoicesOn = ({
               const isNoSmaller = savingNothing.includes(rung);
               const isAbove = isAboveQuality(rung, qualityLimit);
               const detail = isAbove
-                ? say('common.aboveYourLimit')
+                ? t("common.aboveYourLimit")
                 : qualityStepDetail({ cost: costs[rung], isNoSmaller });
 
               return [

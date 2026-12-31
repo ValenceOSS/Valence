@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
+import { z } from "zod";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 
 const SubtitleSpanSchema = z.object({
   text: z.string(),

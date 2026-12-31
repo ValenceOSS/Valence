@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { InfoHashSchema } from '@ValenceSDK/remoteFiles/InfoHashSchema';
+import { z } from "zod";
+import { InfoHashSchema } from "@ValenceSDK/remoteFiles/InfoHashSchema";
 
 const StreamSchema = z.object({
   key: z.string().min(1).max(200),

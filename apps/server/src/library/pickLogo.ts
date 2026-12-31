@@ -59,7 +59,7 @@ const pickLogo = (
   candidates: readonly LogoCandidate[],
   options: { language?: string; originalLanguage?: string | null } = {},
 ): LogoCandidate | null => {
-  const wanted = options.language ?? 'en';
+  const wanted = options.language ?? "en";
   const original = options.originalLanguage ?? null;
 
   const [best] = [...candidates].sort((left, right) => {

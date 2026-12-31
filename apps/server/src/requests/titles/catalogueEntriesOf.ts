@@ -1,31 +1,33 @@
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { askersOf } from '@ValenceContracts/functions/askersOf';
+import { hasRequestFailed } from "@ValenceContracts/functions/hasRequestFailed";
+import { isGoneFromTheLibrary } from "@ValenceContracts/functions/isGoneFromTheLibrary";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { askersOf } from "@ValenceContracts/functions/askersOf";
 import type {
   CatalogueEntry,
   CatalogueTab,
   TitleStatus,
-} from '@ValenceContracts/schemas/AdminCatalogue';
-import type { MediaRequest, MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import type { HeldTitle } from '@ValenceServer/requests/titles/HeldTitle';
-import { audibleBookIdOf } from '@ValenceContracts/functions/audibleBookIdOf';
+} from "@ValenceContracts/schemas/AdminCatalogue";
+import type { MediaRequest, MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
+import type { HeldTitle } from "@ValenceServer/requests/titles/HeldTitle";
+import { audibleBookIdOf } from "@ValenceContracts/functions/audibleBookIdOf";
 
 const TAB_OF: Readonly<Record<MediaRequestKind, CatalogueTab>> = {
-  film: 'films',
-  series: 'shows',
-  artist: 'music',
-  album: 'music',
-  song: 'music',
-  book: 'books',
-  bookSeries: 'books',
+  film: "films",
+  series: "shows",
+  artist: "music",
+  album: "music",
+  song: "music",
+  book: "books",
+  bookSeries: "books",
 };
 
-const ON_ITS_WAY = new Set<MediaRequest['items'][number]['state']>([
-  'chosen',
-  'downloading',
-  'filing',
+const ON_ITS_WAY = new Set<MediaRequest["items"][number]["state"]>([
+  "chosen",
+  "downloading",
+  "filing",
 ]);
 
-const HERE = new Set<MediaRequest['items'][number]['state']>(['filed', 'available']);
+const HERE = new Set<MediaRequest["items"][number]["state"]>(["filed", "available"]);
 
 /**
  * What a title is matched on between the library and the requests: its catalogue id, or for a
@@ -43,59 +45,66 @@ const matchKeyOf = (
   title: string,
   subtitle: string | null,
 ): string | null =>
-  kind === 'book'
-    ? `book:${nameKey((subtitle ?? '').split(',')[0] ?? '')}/${nameKey(title)}`
-    : catalogueId === null || catalogueId === ''
+  kind === "book"
+    ? `book:${nameKey((subtitle ?? "").split(",")[0] ?? "")}/${nameKey(title)}`
+    : catalogueId === null || catalogueId === ""
       ? null
       : `${kind}:${catalogueId}`;
 
 /**
  * Where a request stands, for the Catalogue's status: waiting on approval, failed somewhere,
- * downloading, still waiting its turn to be searched for or to come out, searched for without
- * anything being found, or in the library.
+ * downloading, gone from the library, still waiting its turn to be searched for or to come out,
+ * searched for without anything being found, or in the library.
  *
  * @param request - The request.
- * @returns Its status, or nothing for a refused one.
+ * @returns Its status, or nothing for a refused one; a film is gone only where its first version is.
  */
 const statusOfRequest = (request: MediaRequest): TitleStatus | null => {
-  if (request.approval === 'refused') {
+  if (request.approval === "refused") {
     return null;
   }
 
-  if (request.approval === 'awaiting') {
-    return 'toApprove';
+  if (request.approval === "awaiting") {
+    return "toApprove";
   }
 
   const { items } = request;
 
-  if (items.some((item) => item.state === 'failed')) {
-    return 'failed';
+  if (items.some((item) => item.state === "failed" && !isGoneFromTheLibrary(item))) {
+    return "failed";
   }
 
   if (items.some((item) => ON_ITS_WAY.has(item.state))) {
-    return 'downloading';
+    return "downloading";
+  }
+
+  if (
+    items.some((item) => (item.versionProfileId ?? null) === null && isGoneFromTheLibrary(item))
+  ) {
+    return hasRequestFailed(request) ? "failed" : "gone";
   }
 
   const wanted = items.filter(
-    (item) => item.isFollowed && (item.state === 'wanted' || item.state === 'searching'),
+    (item) => item.isFollowed && (item.state === "wanted" || item.state === "searching"),
   );
   const isNothingHere = items.length > 0 && !items.some((item) => HERE.has(item.state));
   const isStillToSearch = wanted.some(
-    (item) => item.state === 'searching' || item.lastSearchedAt === null,
+    (item) => item.state === "searching" || item.lastSearchedAt === null,
   );
 
   if (isStillToSearch || (isNothingHere && wanted.length === 0)) {
-    return 'queued';
+    return "queued";
   }
 
-  return wanted.length > 0 || isNothingHere ? 'missing' : 'library';
+  return wanted.length > 0 || isNothingHere ? "missing" : "library";
 };
 
 /**
  * The admin Catalogue: every title the libraries hold and every title asked for, one entry each,
  * with where it stands. A title held but never asked for is not followed. A refused request adds
  * nothing of its own, though what it was for may still be held. A title held in two libraries is
- * listed once. Films and series in an anime library are under Anime.
+ * listed once. A title gone from the library is sent as failed and marked gone beside it, as an app
+ * older than the server knows no such status. Films and series in an anime library are under Anime.
  *
  * @param held - What the libraries hold.
  * @param requests - Every request.
@@ -124,11 +133,11 @@ const catalogueEntriesOf = (
 
   for (const request of requests) {
     const catalogueId =
-      request.kind === 'artist' || request.kind === 'album'
+      request.kind === "artist" || request.kind === "album"
         ? request.musicBrainzId
-        : request.kind === 'book'
+        : request.kind === "book"
           ? null
-          : request.kind === 'bookSeries'
+          : request.kind === "bookSeries"
             ? (request.seriesAsin ?? null)
             : (request.tmdbId?.toString() ?? null);
     const key = matchKeyOf(request.kind, catalogueId, request.title, request.artistName);
@@ -143,20 +152,20 @@ const catalogueEntriesOf = (
     title: HeldTitle | null,
     request: MediaRequest | null,
   ): CatalogueEntry => {
-    const kind = title?.kind ?? request?.kind ?? 'film';
+    const kind = title?.kind ?? request?.kind ?? "film";
     const hereNow = request?.items.filter((item) => HERE.has(item.state)).length ?? 0;
     const heldNow = Math.max(title?.held ?? 0, hereNow);
     const status: TitleStatus =
-      request === null ? 'notFollowed' : (statusOfRequest(request) ?? 'notFollowed');
+      request === null ? "notFollowed" : (statusOfRequest(request) ?? "notFollowed");
     const libraryId = title?.libraryId ?? request?.libraryId ?? null;
     const isAnime =
-      (kind === 'series' || kind === 'film') &&
+      (kind === "series" || kind === "film") &&
       libraryId !== null &&
       animeLibraryIds.has(libraryId);
 
     return {
       key,
-      tab: isAnime ? 'anime' : TAB_OF[kind],
+      tab: isAnime ? "anime" : TAB_OF[kind],
       kind,
       catalogueId:
         title?.catalogueId ??
@@ -170,12 +179,13 @@ const catalogueEntriesOf = (
               : audibleBookIdOf(request.asin)) ??
             request.seriesAsin ??
             null)),
-      title: request?.title ?? title?.title ?? '',
+      title: request?.title ?? title?.title ?? "",
       subtitle: title?.subtitle ?? request?.artistName ?? null,
       year: request?.year ?? title?.year ?? null,
       art: title?.art ?? null,
       posterUrl: request?.posterUrl ?? null,
-      status,
+      status: status === "gone" ? "failed" : status,
+      ...(status === "gone" ? { isGone: true } : {}),
       held: heldNow,
       total: Math.max(heldNow, request?.items.length ?? 0, title === null ? 0 : 1),
       isAudio: title?.isAudio ?? false,

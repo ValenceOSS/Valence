@@ -1,4 +1,4 @@
-import type { ChosenProfiles } from './ChosenProfiles';
+import type { ChosenProfiles } from "./ChosenProfiles";
 
 /**
  * Which profile each session and API key acts as, held in memory for tests and for a server running

@@ -1,18 +1,18 @@
-import { z } from 'zod';
-import type { DevBuildCheck } from '@ValenceContracts/schemas/DevBuildCheck';
-import { saying } from '@ValenceI18n/saying';
+import { z } from "zod";
+import type { DevBuildCheck } from "@ValenceContracts/schemas/DevBuildCheck";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 const SHOWN_COMMITS = 50;
 
 const DevImageSchema = z.object({
   annotations: z.object({
-    'org.opencontainers.image.revision': z.string(),
-    'org.opencontainers.image.created': z.string().datetime().nullish(),
+    "org.opencontainers.image.revision": z.string(),
+    "org.opencontainers.image.created": z.string().datetime().nullish(),
   }),
 });
 
 const ComparisonSchema = z.object({
-  status: z.enum(['ahead', 'behind', 'diverged', 'identical']),
+  status: z.enum(["ahead", "behind", "diverged", "identical"]),
   ahead_by: z.number().int().nonnegative(),
 });
 
@@ -66,18 +66,18 @@ const checkDevBuild = async ({
   if (!image.ok) {
     return {
       ...nothing,
-      problem: saying('server.updates.checkDevBuild.theRegistryAnsweredStatus', {
+      problem: toMessage("server.updates.checkDevBuild.theRegistryAnsweredStatus", {
         status: image.status.toString(),
       }),
     };
   }
 
   const { annotations } = DevImageSchema.parse(await image.json());
-  const newest = annotations['org.opencontainers.image.revision'];
+  const newest = annotations["org.opencontainers.image.revision"];
   const found = {
     ...nothing,
     newest: newest.slice(0, commit.length),
-    builtAt: annotations['org.opencontainers.image.created'] ?? null,
+    builtAt: annotations["org.opencontainers.image.created"] ?? null,
   };
 
   if (newest.startsWith(commit)) {
@@ -91,8 +91,8 @@ const checkDevBuild = async ({
       ...found,
       problem:
         compared.status === 404
-          ? saying('server.updates.checkDevBuild.thisBuildIsNotOnGithub')
-          : saying('server.updates.checkDevBuild.githubAnsweredStatus', {
+          ? toMessage("server.updates.checkDevBuild.thisBuildIsNotOnGithub")
+          : toMessage("server.updates.checkDevBuild.githubAnsweredStatus", {
               status: compared.status.toString(),
             }),
     };
@@ -100,11 +100,11 @@ const checkDevBuild = async ({
 
   const comparison = ComparisonSchema.parse(await compared.json());
 
-  if (comparison.status === 'behind' || comparison.status === 'identical') {
+  if (comparison.status === "behind" || comparison.status === "identical") {
     return { ...found, newest: commit, builtAt: null };
   }
 
-  const isOffMain = comparison.status === 'diverged';
+  const isOffMain = comparison.status === "diverged";
 
   if (comparison.ahead_by === 0) {
     return { ...found, isOffMain };
@@ -120,7 +120,7 @@ const checkDevBuild = async ({
     behindBy: comparison.ahead_by,
     commits: commits.slice(0, comparison.ahead_by).map((one) => ({
       sha: one.sha.slice(0, commit.length),
-      subject: one.commit.message.split('\n')[0] ?? '',
+      subject: one.commit.message.split("\n")[0] ?? "",
       committedAt: one.commit.committer?.date ?? null,
       url: one.html_url,
     })),

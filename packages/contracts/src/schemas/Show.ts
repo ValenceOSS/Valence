@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { ArtworkAddressesSchema } from './ArtworkAddresses';
-import { MediaSummarySchema } from './Library';
+import { z } from "zod";
+import { ArtworkAddressesSchema } from "./ArtworkAddresses";
+import { MediaSummarySchema } from "./Library";
 
 const ShowSummarySchema = z.object({
   id: z.string().min(1),
@@ -46,6 +46,7 @@ const SeasonShapeSchema = z.object({
   overview: z.string().nullish(),
   posterUrl: z.string().nullish(),
   airDate: z.string().nullish(),
+  isFromAnotherShow: z.boolean().optional(),
   episodes: z.array(CatalogueEpisodeSchema).default([]),
 });
 
@@ -60,6 +61,7 @@ const ShowDetailSchema = ShowSummarySchema.extend({
   overview: z.string().nullish(),
   nextEpisode: NextEpisodeSchema.nullish(),
   tmdbId: z.number().int().positive().nullish(),
+  isInAnotherOrder: z.boolean().optional(),
 });
 
 const ShowListSchema = z.object({ shows: z.array(ShowSummarySchema) });

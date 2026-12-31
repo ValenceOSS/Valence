@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import type { ALoadingBarProps } from './ALoadingBar.types';
+import { useEffect, useState } from "react";
+import { Animated, StyleSheet, View } from "react-native";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import type { ALoadingBarProps } from "./ALoadingBar.types";
 
 const WIDE = 160;
 
@@ -12,7 +13,7 @@ const SLIDES_MS = 1400;
 
 const styles = StyleSheet.create({
   piece: { borderRadius: 2, height: 3, width: PIECE },
-  track: { borderRadius: 2, height: 3, overflow: 'hidden', width: WIDE },
+  track: { borderRadius: 2, height: 3, overflow: "hidden", width: WIDE },
 });
 
 /**
@@ -58,7 +59,10 @@ const ALoadingBar = ({ colour, isStill }: ALoadingBarProps) => {
             backgroundColor: colour,
             transform: [
               {
-                translateX: along.interpolate({ inputRange: [0, 1], outputRange: [-PIECE, WIDE] }),
+                translateX: along.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [-PIECE * DRAWN_LARGER, WIDE * DRAWN_LARGER],
+                }),
               },
             ],
           },
@@ -68,6 +72,6 @@ const ALoadingBar = ({ colour, isStill }: ALoadingBarProps) => {
   );
 };
 
-ALoadingBar.displayName = 'ALoadingBar';
+ALoadingBar.displayName = "ALoadingBar";
 
 export { ALoadingBar };

@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties } from "react";
 
 /**
  * Where the picture sits in the player, as `object-fit: contain` puts it: centred, and as large as
@@ -16,11 +16,11 @@ const pictureBox = (ratio: number | null): CSSProperties =>
   ratio === null
     ? { inset: 0 }
     : {
-        left: '50%',
-        top: '50%',
+        left: "50%",
+        top: "50%",
         width: `min(100cqw, calc(100cqh * ${ratio.toString()}))`,
         height: `min(100cqh, calc(100cqw / ${ratio.toString()}))`,
-        transform: 'translate(-50%, -50%)',
+        transform: "translate(-50%, -50%)",
       };
 
 export { pictureBox };

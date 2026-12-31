@@ -1,10 +1,10 @@
-import { act, renderHook } from '@testing-library/react-native';
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
-import { useTheMusic } from './useTheMusic';
+import { act, renderHook } from "@testing-library/react-native";
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
+import { useTheMusic } from "./useTheMusic";
 
-describe('useTheMusic', () => {
-  it('hands over the phone’s one player, and what it is doing as it changes', async () => {
+describe("useTheMusic", () => {
+  it("hands over the phone’s one player, and what it is doing as it changes", async () => {
     thePhonesMusicPlayer().stop();
     const { result } = await renderHook(() => useTheMusic());
 
@@ -17,7 +17,7 @@ describe('useTheMusic', () => {
     expect(result.current.state.current?.id).toBe(aTrack(1).id);
   });
 
-  it('leaves the song’s position alone unless asked to follow it', async () => {
+  it("leaves the song’s position alone unless asked to follow it", async () => {
     await act(() => {
       thePhonesMusicPlayer().play([aTrack(1), aTrack(2)], 0);
     });

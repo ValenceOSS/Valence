@@ -1,5 +1,5 @@
-import type { VideoPlayer } from 'expo-video';
-import type { ClipFraming } from '@ValenceClient/playback/ClipFraming';
+import type { VideoPlayer } from "expo-video";
+import type { ClipFraming } from "@ValenceClient/playback/ClipFraming";
 
 type AClipProps = {
   player: VideoPlayer;

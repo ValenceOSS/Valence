@@ -1,4 +1,4 @@
-import type { LibraryHealthReader } from './LibraryHealthReader';
+import type { LibraryHealthReader } from "./LibraryHealthReader";
 
 const NOTHING = { total: 0, items: [] };
 

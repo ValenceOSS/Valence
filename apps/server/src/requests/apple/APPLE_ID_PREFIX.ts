@@ -1,3 +1,3 @@
-const APPLE_ID_PREFIX = 'apple-';
+const APPLE_ID_PREFIX = "apple-";
 
 export { APPLE_ID_PREFIX };

@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { PersonFoundSchema } from '@ValenceContracts/schemas/PersonFound';
-import type { PersonFound } from '@ValenceContracts/schemas/PersonFound';
+import { z } from "zod";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { PersonFoundSchema } from "@ValenceContracts/schemas/PersonFound";
+import type { PersonFound } from "@ValenceContracts/schemas/PersonFound";
 
 const PeopleFoundSchema = z.object({ people: z.array(PersonFoundSchema) });
 
@@ -15,7 +15,7 @@ const PeopleFoundSchema = z.object({ people: z.array(PersonFoundSchema) });
 const findPeople = async (search: string): Promise<PersonFound[]> => {
   const looking = search.trim();
 
-  if (looking === '') {
+  if (looking === "") {
     return [];
   }
 

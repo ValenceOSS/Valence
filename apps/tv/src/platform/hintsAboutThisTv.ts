@@ -1,13 +1,13 @@
-import type { DeviceHints } from '@ValenceContracts/schemas/DeviceHints';
-import type { DeviceSystem } from '@ValenceContracts/schemas/DeviceIdentity';
-import { whichTv } from '@ValenceTv/native/whichTv';
-import { theTvsOwnName } from '@ValenceTv/platform/theTvsOwnName';
-import type { TvKind } from '@ValenceTv/platform/TvKind';
+import type { DeviceHints } from "@ValenceContracts/schemas/DeviceHints";
+import type { DeviceSystem } from "@ValenceContracts/schemas/DeviceIdentity";
+import { whichTv } from "@ValenceTv/native/whichTv";
+import { theTvsOwnName } from "@ValenceTv/platform/theTvsOwnName";
+import type { TvKind } from "@ValenceTv/platform/TvKind";
 
 const OUR_APPS: Readonly<Partial<Record<TvKind, DeviceSystem>>> = {
-  appleTv: 'tvos',
-  androidTv: 'androidTv',
-  fireTv: 'fireOs',
+  appleTv: "tvos",
+  androidTv: "androidTv",
+  fireTv: "fireOs",
 };
 
 /**
@@ -27,10 +27,10 @@ const hintsAboutThisTv = (
   const system = OUR_APPS[kind];
 
   if (system === undefined) {
-    return { app: 'browser' };
+    return { app: "browser" };
   }
 
-  return { app: 'tv', system, form: 'tv', ...(name === null ? {} : { name }) };
+  return { app: "tv", system, form: "tv", ...(name === null ? {} : { name }) };
 };
 
 export { hintsAboutThisTv };

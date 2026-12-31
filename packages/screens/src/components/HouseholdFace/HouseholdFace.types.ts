@@ -1,10 +1,10 @@
-import type { Household } from '@ValenceContracts/schemas/Household';
+import type { Household } from "@ValenceContracts/schemas/Household";
 
 type HouseholdFaceProps = {
   household: Household;
   accountId?: string;
   pending?: File | null;
-  shape?: 'circle' | 'tile';
+  shape?: "circle" | "tile";
   isLifted?: boolean;
   className?: string;
 };

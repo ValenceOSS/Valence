@@ -1,7 +1,7 @@
-import { getIosPushNotificationServiceEnvironmentAsync } from 'expo-application';
-import { getDevicePushTokenAsync, getPermissionsAsync } from 'expo-notifications';
-import { Platform } from 'react-native';
-import type { PhonePush } from '@ValenceContracts/schemas/Notification';
+import { getIosPushNotificationServiceEnvironmentAsync } from "expo-application";
+import { getDevicePushTokenAsync, getPermissionsAsync } from "expo-notifications";
+import { Platform } from "react-native";
+import type { PhonePush } from "@ValenceContracts/schemas/Notification";
 
 /**
  * Where Apple or Google can reach this phone with a push, without asking anybody anything: nothing
@@ -14,7 +14,7 @@ import type { PhonePush } from '@ValenceContracts/schemas/Notification';
  */
 const thisPhonesPushAddress = async (): Promise<PhonePush | null> => {
   if (
-    (Platform.OS !== 'ios' && Platform.OS !== 'android') ||
+    (Platform.OS !== "ios" && Platform.OS !== "android") ||
     !(await getPermissionsAsync()).granted
   ) {
     return null;
@@ -22,20 +22,20 @@ const thisPhonesPushAddress = async (): Promise<PhonePush | null> => {
 
   const token = await getDevicePushTokenAsync().catch(() => null);
 
-  if (token === null || typeof token.data !== 'string') {
+  if (token === null || typeof token.data !== "string") {
     return null;
   }
 
-  if (Platform.OS === 'android') {
-    return { platform: 'android', token: token.data, environment: 'production' };
+  if (Platform.OS === "android") {
+    return { platform: "android", token: token.data, environment: "production" };
   }
 
   const environment = await getIosPushNotificationServiceEnvironmentAsync().catch(() => null);
 
   return {
-    platform: 'apple',
+    platform: "apple",
     token: token.data,
-    environment: environment === 'development' ? 'sandbox' : 'production',
+    environment: environment === "development" ? "sandbox" : "production",
   };
 };
 

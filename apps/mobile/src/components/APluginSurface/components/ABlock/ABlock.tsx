@@ -1,33 +1,33 @@
-import { Linking, StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { ArrowUpRight } from '@keyline-icons/react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { HowFar } from '@ValenceMobile/components/HowFar/HowFar';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { AMediaBlock } from '@ValenceMobile/components/APluginSurface/components/AMediaBlock/AMediaBlock';
-import { ANoticeBlock } from '@ValenceMobile/components/APluginSurface/components/ANoticeBlock/ANoticeBlock';
-import { ARowBlock } from '@ValenceMobile/components/APluginSurface/components/ARowBlock/ARowBlock';
-import { ASelectBlock } from '@ValenceMobile/components/APluginSurface/components/ASelectBlock/ASelectBlock';
-import * as Keyline from '@keyline-icons/react-native/fill';
-import { glyphFor } from '@ValenceSDK/surface/glyphFor';
-import { pluginImageUrl } from '@ValenceClient/plugins/pluginImageUrl';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ABlockProps } from './ABlock.types';
-import { say } from '@ValenceI18n/say';
+import { Linking, StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { ArrowUpRight } from "@keyline-icons/react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { HowFar } from "@ValenceMobile/components/HowFar/HowFar";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { Toggle } from "@ValenceMobile/components/Toggle/Toggle";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { AMediaBlock } from "@ValenceMobile/components/APluginSurface/components/AMediaBlock/AMediaBlock";
+import { ANoticeBlock } from "@ValenceMobile/components/APluginSurface/components/ANoticeBlock/ANoticeBlock";
+import { ARowBlock } from "@ValenceMobile/components/APluginSurface/components/ARowBlock/ARowBlock";
+import { ASelectBlock } from "@ValenceMobile/components/APluginSurface/components/ASelectBlock/ASelectBlock";
+import * as Keyline from "@keyline-icons/react-native/fill";
+import { glyphFor } from "@ValenceSDK/surface/glyphFor";
+import { pluginImageUrl } from "@ValenceClient/plugins/pluginImageUrl";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ABlockProps } from "./ABlock.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   group: { gap: 12 },
   line: { height: StyleSheet.hairlineWidth },
-  picture: { aspectRatio: 16 / 9, borderRadius: 12, width: '100%' },
+  picture: { aspectRatio: 16 / 9, borderRadius: 12, width: "100%" },
   progress: { gap: 6 },
-  switched: { alignItems: 'center', flexDirection: 'row', gap: 12 },
+  switched: { alignItems: "center", flexDirection: "row", gap: 12 },
   switchedWords: { flex: 1, gap: 2 },
 });
 
-const TONES = { default: 'plain', muted: 'muted', danger: 'danger', success: 'accent' } as const;
+const TONES = { default: "plain", muted: "muted", danger: "danger", success: "accent" } as const;
 
 /**
  * One building block of a plugin page, drawn with the phone's own parts. Every word a plugin sends
@@ -56,23 +56,23 @@ const ABlock = ({
   const colours = useTheColours();
 
   switch (block.type) {
-    case 'heading':
+    case "heading":
       return <Words size="heading">{block.text}</Words>;
 
-    case 'text':
-      return <Words tone={TONES[block.tone ?? 'default']}>{block.text}</Words>;
+    case "text":
+      return <Words tone={TONES[block.tone ?? "default"]}>{block.text}</Words>;
 
-    case 'notice':
+    case "notice":
       return <ANoticeBlock tone={block.tone} title={block.title} text={block.text} />;
 
-    case 'row':
+    case "row":
       return <ARowBlock row={block} pluginId={pluginId} onAct={onAct} isActing={isActing} />;
 
-    case 'button':
+    case "button":
       return (
         <Button
-          tone={block.tone === 'primary' || block.tone === undefined ? 'bold' : 'ghost'}
-          isDestructive={block.tone === 'danger'}
+          tone={block.tone === "primary" || block.tone === undefined ? "bold" : "ghost"}
+          isDestructive={block.tone === "danger"}
           isWide
           isBusy={isActing}
           {...(block.icon === undefined ? {} : { icon: glyphFor(Keyline, block.icon) })}
@@ -84,7 +84,7 @@ const ABlock = ({
         </Button>
       );
 
-    case 'toggle': {
+    case "toggle": {
       const value = fields[block.field];
 
       return (
@@ -99,7 +99,7 @@ const ABlock = ({
           </View>
           <Toggle
             label={block.label}
-            isOn={typeof value === 'boolean' ? value : block.value}
+            isOn={typeof value === "boolean" ? value : block.value}
             isDisabled={isActing && block.action !== undefined}
             onToggle={(isOn) => {
               if (block.action === undefined) {
@@ -113,13 +113,13 @@ const ABlock = ({
       );
     }
 
-    case 'textField': {
+    case "textField": {
       const value = fields[block.field];
 
       return (
         <TextField
           label={block.label}
-          value={typeof value === 'string' ? value : ''}
+          value={typeof value === "string" ? value : ""}
           isSecret={block.isSecret === true}
           fills="none"
           {...(block.placeholder === undefined ? {} : { placeholder: block.placeholder })}
@@ -130,13 +130,13 @@ const ABlock = ({
       );
     }
 
-    case 'select': {
+    case "select": {
       const value = fields[block.field];
 
       return (
         <ASelectBlock
           label={block.label}
-          value={typeof value === 'string' ? value : ''}
+          value={typeof value === "string" ? value : ""}
           options={block.options}
           onChoose={(chosen) => {
             onField(block.field, chosen);
@@ -145,7 +145,7 @@ const ABlock = ({
       );
     }
 
-    case 'progress':
+    case "progress":
       return (
         <View style={styles.progress}>
           {block.label === undefined ? null : (
@@ -155,13 +155,13 @@ const ABlock = ({
           )}
           <HowFar
             fraction={block.value}
-            label={block.label ?? say('common.progress')}
+            label={block.label ?? t("common.progress")}
             thickness={4}
           />
         </View>
       );
 
-    case 'image':
+    case "image":
       return (
         <ARemotePicture
           uri={onThisServer(pluginImageUrl(pluginId, block.image))}
@@ -171,14 +171,14 @@ const ABlock = ({
         />
       );
 
-    case 'link':
+    case "link":
       return (
         <Button
           tone="ghost"
           icon={ArrowUpRight}
-          label={say('phone.aPluginSurface.aBlock.labelOpensInTheBrowser', { label: block.label })}
+          label={t("phone.aPluginSurface.aBlock.labelOpensInTheBrowser", { label: block.label })}
           onPress={() => {
-            if (block.url.startsWith('https://')) {
+            if (block.url.startsWith("https://")) {
               void Linking.openURL(block.url);
             }
           }}
@@ -187,13 +187,13 @@ const ABlock = ({
         </Button>
       );
 
-    case 'media':
+    case "media":
       return <AMediaBlock mediaId={block.mediaId} onLookAt={onLookAt} />;
 
-    case 'divider':
+    case "divider":
       return <View style={[styles.line, { backgroundColor: colours.border }]} />;
 
-    case 'section':
+    case "section":
       return (
         <View style={styles.group}>
           {block.title === undefined ? null : <Words size="heading">{block.title}</Words>}
@@ -213,7 +213,7 @@ const ABlock = ({
         </View>
       );
 
-    case 'list':
+    case "list":
       return (
         <View>
           {block.title === undefined ? null : <Words size="heading">{block.title}</Words>}
@@ -225,6 +225,6 @@ const ABlock = ({
   }
 };
 
-ABlock.displayName = 'ABlock';
+ABlock.displayName = "ABlock";
 
 export { ABlock };

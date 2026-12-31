@@ -1,10 +1,10 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { ActionRowProps } from './ActionRow.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { ActionRowProps } from "./ActionRow.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const ICON_SIZE = 30;
 
@@ -93,23 +93,23 @@ const ActionRow = ({
   </Focusable>
 );
 
-ActionRow.displayName = 'ActionRow';
+ActionRow.displayName = "ActionRow";
 
 const styles = StyleSheet.create({
   row: {
     width: tokens.ACTION_WIDTH,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.md,
     paddingHorizontal: tokens.space.md,
     paddingVertical: tokens.space.sm,
     borderRadius: tokens.radii.sm,
   },
-  focused: { backgroundColor: '#ffffff', borderRadius: tokens.radii.sm },
+  focused: { backgroundColor: "#ffffff", borderRadius: tokens.radii.sm },
   disabled: { opacity: 0.5 },
-  label: { fontFamily: FONT_FAMILIES.sans, flex: 1, fontSize: tokens.type.body, fontWeight: '500' },
+  label: { fontFamily: FONT_FAMILIES.sans, flex: 1, fontSize: tokens.type.body, fontWeight: "500" },
   lines: { flex: 1, gap: 2 },
-  labelLine: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: '500' },
+  labelLine: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: "500" },
   note: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small },
   detail: { fontFamily: FONT_FAMILIES.sans, flexShrink: 1, fontSize: tokens.type.small },
   blank: { width: ICON_SIZE, height: ICON_SIZE },

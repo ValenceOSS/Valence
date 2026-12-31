@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { SegmentKindSchema } from '@ValenceContracts/schemas/MediaSegment';
-import { SegmentOriginSchema } from '@ValenceContracts/schemas/SegmentMarker';
+import { z } from "zod";
+import { SegmentKindSchema } from "@ValenceContracts/schemas/MediaSegment";
+import { SegmentOriginSchema } from "@ValenceContracts/schemas/SegmentMarker";
 
 const HeldSegmentSchema = z.object({
   kind: SegmentKindSchema,

@@ -1,8 +1,8 @@
-import { Alert } from 'react-native';
-import { findByName } from '@ValenceClient/music/findByName';
-import type { AskedByName } from '@ValenceClient/music/findByName';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import { say } from '@ValenceI18n/say';
+import { Alert } from "react-native";
+import { findByName } from "@ValenceClient/music/findByName";
+import type { AskedByName } from "@ValenceClient/music/findByName";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
+import { t } from "@ValenceI18n/t";
 
 type WaysToOpen = {
   onArtist: (artistId: string) => void;
@@ -19,19 +19,19 @@ type WaysToOpen = {
  * @param ways - How to open an artist, an album and a page for asking.
  */
 const openByName = async (asked: AskedByName, ways: WaysToOpen): Promise<void> => {
-  const name = asked.kind === 'album' ? asked.album : asked.artist;
+  const name = asked.kind === "album" ? asked.album : asked.artist;
   const found = await findByName(asked);
 
   if (found === null) {
-    Alert.alert(say('screens.openByName.couldNotFind', { name }));
+    Alert.alert(t("screens.openByName.couldNotFind", { name }));
 
     return;
   }
 
   const { place } = found;
 
-  if ('view' in place) {
-    if (place.view.kind === 'artist') {
+  if ("view" in place) {
+    if (place.view.kind === "artist") {
       ways.onArtist(place.view.id);
     } else {
       ways.onAlbum(place.view.id);
@@ -41,7 +41,7 @@ const openByName = async (asked: AskedByName, ways: WaysToOpen): Promise<void> =
   }
 
   if (found.isArtistInstead) {
-    Alert.alert(say('screens.openByName.artistInstead', { album: name, artist: asked.artist }));
+    Alert.alert(t("screens.openByName.artistInstead", { album: name, artist: asked.artist }));
   }
 };
 

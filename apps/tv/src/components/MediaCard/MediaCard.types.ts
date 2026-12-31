@@ -1,7 +1,7 @@
-import type { View } from 'react-native';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { View } from "react-native";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
-type MediaCardShape = 'wide' | 'poster';
+type MediaCardShape = "wide" | "poster";
 
 type MediaCardProps = {
   media: MediaSummary;
@@ -11,6 +11,7 @@ type MediaCardProps = {
   watchedFraction?: number;
   unwatchedCount?: number;
   isEpisode?: boolean;
+  isOfProgramme?: boolean;
   hasPreferredFocus?: boolean;
   isUrgent?: boolean;
   width?: number;

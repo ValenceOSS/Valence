@@ -1,4 +1,4 @@
-import type { CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { CatalogueTitleDetail } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const STILL_READING_EVERY_MS = 1500;
 
@@ -19,7 +19,7 @@ const askableReadAgainIn = (
   reads: number,
   whileRequestedMs: number,
 ): number | false =>
-  title?.standing.status === 'requested'
+  title?.standing.status === "requested"
     ? whileRequestedMs
     : title?.isStillReading === true && reads < MOST_READS_WHILE_READING
       ? STILL_READING_EVERY_MS

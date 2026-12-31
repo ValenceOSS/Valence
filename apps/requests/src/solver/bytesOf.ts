@@ -5,6 +5,6 @@
  * @returns Its bytes.
  */
 const bytesOf = (dataUrl: string): Buffer =>
-  Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64');
+  Buffer.from(dataUrl.slice(dataUrl.indexOf(",") + 1), "base64");
 
 export { bytesOf };

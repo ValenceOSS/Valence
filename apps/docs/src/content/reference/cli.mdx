@@ -10,16 +10,25 @@ Valence has two kinds of command line. The first is for people running a server:
 
 The image contains the server, the web client and the media service. Its entrypoint, `docker-entrypoint.sh`, starts `valence-transcoder serve` and `node apps/server/dist/Main.js` side by side, and exits as soon as either stops, so the orchestrator restarts both together. The commands below run beside that, using the same environment as the server.
 
-| Command                             | What it does                                                 |
-| :---------------------------------- | :----------------------------------------------------------- |
-| `node apps/server/dist/Main.js`     | Starts the server. This is what the entrypoint runs.         |
-| `node apps/server/dist/Migrate.js`  | Brings the database up to date by hand.                      |
-| `node apps/server/dist/Rollback.js` | Lists the snapshots taken before upgrades, or restores one.  |
-| `valence-transcoder`                | The media service binary, on the `PATH` at `/usr/local/bin`. |
+| Command                             | What it does                                                       |
+| :---------------------------------- | :----------------------------------------------------------------- |
+| `node apps/server/dist/Main.js`     | Starts the server. This is what the entrypoint runs.               |
+| `node apps/server/dist/Migrate.js`  | Brings the database up to date by hand.                            |
+| `node apps/server/dist/Rollback.js` | Lists the snapshots taken before upgrades, or restores one.        |
+| `valence-transcoder`                | The media service binary, on the `PATH` at `/usr/local/bin`.       |
+| `setup-code`                        | Shows the code that sets up a server nobody has an account on yet. |
 
 The image runs `node` from `/app`, which is why the paths are relative to it.
 
 `Main.js`, `Migrate.js` and `Rollback.js` are the same commands on every database. Each is a small launcher that reads `DATABASE_URL` and starts the build for that kind of database: the image carries a Postgres build and a MySQL build of each, such as `Main.postgres.js` and `Main.mysql.js`, and the MySQL build serves MariaDB too. Run the launchers rather than those builds. A build started directly against the other kind of database refuses to run.
+
+### setup-code
+
+```bash
+docker compose exec valence setup-code
+```
+
+Prints the setup code the [setup wizard](/use/first-run) asks for, and nothing else. It reads the code the running server keeps in `setup-code`, beside the `PROFILE_IMAGE_DIR` folder (`/config/setup-code` by default), and never makes a new one. Once there is an account the file is gone, and the command prints `There is no setup code.` with the reasons to standard error and exits with status 1.
 
 ### Migrate.js
 
@@ -106,6 +115,7 @@ These are the commands the documentation uses. Run them in the folder that holds
 | `docker compose logs -f valence`                               | Follow the server's log, which includes the media service.                                                     |
 | `docker compose logs --tail 200 db`                            | The last 200 lines from the database.                                                                          |
 | `docker compose stop valence`                                  | Stop the server, for example before a rollback.                                                                |
+| `docker compose exec valence setup-code`                       | Show the setup code while nobody has an account.                                                               |
 | `docker compose exec valence node apps/server/dist/Migrate.js` | Run migrations by hand.                                                                                        |
 | `docker compose exec valence valence-transcoder capabilities`  | Inspect hardware acceleration.                                                                                 |
 | `docker compose exec db pg_dumpall -U valence`                 | Dump the whole Postgres database, as used when [upgrading Postgres](/reference/troubleshooting).               |

@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
-import { chapterPlaying } from '@ValenceClient/books/chapterPlaying';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import { useAudiobookPlayer } from '@ValenceClient/books/useAudiobookPlayer';
-import { theTvsListeningPlayer } from '@ValenceTv/books/theTvsListeningAudio';
-import type { AudiobookPlayerState } from '@ValenceClient/books/createAudiobookPlayer';
-import type { AudioMetadata } from 'expo-audio';
+import { useEffect } from "react";
+import { chapterPlaying } from "@ValenceClient/books/chapterPlaying";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import { useAudiobookPlayer } from "@ValenceClient/books/useAudiobookPlayer";
+import { theTvsListeningPlayer } from "@ValenceTv/books/theTvsListeningAudio";
+import type { AudiobookPlayerState } from "@ValenceClient/books/createAudiobookPlayer";
+import type { AudioMetadata } from "expo-audio";
 
 /**
  * What the system is told of a book as it plays: the chapter, who wrote it, and the book.
@@ -13,9 +13,9 @@ import type { AudioMetadata } from 'expo-audio';
  * @returns What to show.
  */
 const describeTheBook = (state: AudiobookPlayerState): AudioMetadata => ({
-  title: state.chapters[chapterPlaying(state)]?.title ?? state.book?.title ?? '',
-  artist: state.book?.authors?.join(', ') ?? '',
-  albumTitle: state.book?.title ?? '',
+  title: state.chapters[chapterPlaying(state)]?.title ?? state.book?.title ?? "",
+  artist: state.book?.authors?.join(", ") ?? "",
+  albumTitle: state.book?.title ?? "",
 });
 
 /**

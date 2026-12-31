@@ -1,10 +1,10 @@
-import { mkdir, readdir, stat } from 'node:fs/promises';
-import { homedir } from 'node:os';
-import type { DirectoryMade, DirectoryRead, FolderDisk } from '@ValenceServer/folders/FolderDisk';
+import { mkdir, readdir, stat } from "node:fs/promises";
+import { homedir } from "node:os";
+import type { DirectoryMade, DirectoryRead, FolderDisk } from "@ValenceServer/folders/FolderDisk";
 
-const MOUNT_PLACES = ['/Volumes', '/media', '/mnt', '/srv'] as const;
+const MOUNT_PLACES = ["/Volumes", "/media", "/mnt", "/srv"] as const;
 
-const DRIVE_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const DRIVE_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 /**
  * Reads the code a filesystem error carries, such as `ENOENT`, where it carries one.
@@ -13,7 +13,7 @@ const DRIVE_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
  * @returns The code, or nothing.
  */
 const codeOf = (error: Error): string | null =>
-  'code' in error && typeof error.code === 'string' ? error.code : null;
+  "code" in error && typeof error.code === "string" ? error.code : null;
 
 /**
  * Says whether something is a folder, following a link to where it leads. Anything that cannot be
@@ -54,7 +54,7 @@ const createFolderDisk = (platform: NodeJS.Platform = process.platform): FolderD
       const entries = await readdir(path, { withFileTypes: true });
 
       return {
-        kind: 'read',
+        kind: "read",
         entries: entries.map((entry) => ({
           name: entry.name,
           isDirectory: entry.isDirectory(),
@@ -64,7 +64,7 @@ const createFolderDisk = (platform: NodeJS.Platform = process.platform): FolderD
     } catch (error) {
       const code = error instanceof Error ? codeOf(error) : null;
 
-      return code === 'ENOENT' || code === 'ENOTDIR' ? { kind: 'missing' } : { kind: 'unreadable' };
+      return code === "ENOENT" || code === "ENOTDIR" ? { kind: "missing" } : { kind: "unreadable" };
     }
   },
   isDirectory: isFolderAt,
@@ -72,23 +72,23 @@ const createFolderDisk = (platform: NodeJS.Platform = process.platform): FolderD
     try {
       await mkdir(path);
 
-      return 'made';
+      return "made";
     } catch (error) {
       const code = error instanceof Error ? codeOf(error) : null;
 
-      if (code === 'EEXIST') {
-        return 'exists';
+      if (code === "EEXIST") {
+        return "exists";
       }
 
-      if (code === 'ENOENT' || code === 'ENOTDIR') {
-        return 'missing';
+      if (code === "ENOENT" || code === "ENOTDIR") {
+        return "missing";
       }
 
-      return code === 'EROFS' ? 'readOnly' : 'denied';
+      return code === "EROFS" ? "readOnly" : "denied";
     }
   },
   roots: async () => {
-    if (platform === 'win32') {
+    if (platform === "win32") {
       const drives = await Promise.all(
         DRIVE_LETTERS.map(async (letter) => {
           const drive = `${letter}:\\`;
@@ -104,7 +104,7 @@ const createFolderDisk = (platform: NodeJS.Platform = process.platform): FolderD
       MOUNT_PLACES.map(async (place) => ((await isFolderAt(place)) ? [place] : [])),
     );
 
-    return [...new Set(['/', homedir(), ...mounted.flat()])];
+    return [...new Set(["/", homedir(), ...mounted.flat()])];
   },
 });
 

@@ -1,7 +1,7 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const DecoderColourSchema = z.custom<VideoColorSpaceInit>(
-  (value) => typeof value === 'object' && value !== null,
+  (value) => typeof value === "object" && value !== null,
 );
 
 /**
@@ -16,9 +16,9 @@ const DecoderColourSchema = z.custom<VideoColorSpaceInit>(
  */
 const decoderColourOf = (isBt2020: boolean, isFullRange: boolean): VideoColorSpaceInit =>
   DecoderColourSchema.parse({
-    primaries: 'bt709',
-    transfer: 'iec61966-2-1',
-    matrix: isBt2020 ? 'bt2020-ncl' : 'bt709',
+    primaries: "bt709",
+    transfer: "iec61966-2-1",
+    matrix: isBt2020 ? "bt2020-ncl" : "bt709",
     fullRange: isFullRange,
   });
 

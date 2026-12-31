@@ -1,7 +1,7 @@
-import type { Me } from '@ValenceContracts/functions/isMyAsk';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { othersAskingOf } from '@ValenceClient/requests/othersAskingOf';
-import type { Requester } from '@ValenceContracts/schemas/MediaRequest';
+import type { Me } from "@ValenceContracts/functions/isMyAsk";
+import { t } from "@ValenceI18n/t";
+import { othersAskingOf } from "@ValenceClient/requests/othersAskingOf";
+import type { Requester } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * What cancelling a request leaves behind when others asked for it too: that it stays requested for
@@ -16,7 +16,7 @@ const describeOthersStillWanting = (askers: readonly Requester[], me: Me | null)
 
   return others === null
     ? null
-    : sayCount('common.othersStillWantIt', others.count, { names: others.names });
+    : t("common.othersStillWantIt", { names: others.names, count: others.count });
 };
 
 export { describeOthersStillWanting };

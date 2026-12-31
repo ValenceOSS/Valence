@@ -1,5 +1,5 @@
-import { SetupFlowFinishedSchema } from '@ValenceContracts/schemas/Setup';
-import { sendToServer } from '@ValenceClient/admin/sendToServer';
+import { SetupFlowFinishedSchema } from "@ValenceContracts/schemas/Setup";
+import { sendToServer } from "@ValenceClient/admin/sendToServer";
 
 /**
  * Tells the server the administrator is done with the steps that follow making their account, so
@@ -8,7 +8,7 @@ import { sendToServer } from '@ValenceClient/admin/sendToServer';
  * @returns Whether the server took it.
  */
 const finishSetupFlow = async (): Promise<boolean> =>
-  (await sendToServer('/api/setup/finish', { method: 'POST' }, SetupFlowFinishedSchema)).kind ===
-  'answered';
+  (await sendToServer("/api/setup/finish", { method: "POST" }, SetupFlowFinishedSchema)).kind ===
+  "answered";
 
 export { finishSetupFlow };

@@ -1,6 +1,6 @@
-import { say } from '@ValenceI18n/say';
+import { t } from "@ValenceI18n/t";
 
-const OUR_BUILDS = ['-Valence', '-Flux'];
+const OUR_BUILDS = ["-Valence", "-Flux"];
 
 /**
  * Says which FFmpeg the transcoder is using, in a line a person can quote in a bug report.
@@ -13,19 +13,19 @@ const OUR_BUILDS = ['-Valence', '-Flux'];
  * @returns The line to show, or null where there is nothing worth saying.
  */
 const describeFfmpeg = (banner: string | null): string | null => {
-  if (banner === null || !banner.startsWith('ffmpeg version')) {
+  if (banner === null || !banner.startsWith("ffmpeg version")) {
     return null;
   }
 
   const version = banner.split(/\s+/u)[2];
 
-  if (version === undefined || version === '') {
+  if (version === undefined || version === "") {
     return null;
   }
 
   return OUR_BUILDS.some((name) => banner.includes(name))
-    ? say('screens.adminArea.describeFfmpeg.fFmpegVersionTheBuildValenceShips', { version })
-    : say('screens.adminArea.describeFfmpeg.fFmpegVersionNotTheBuildValence', { version });
+    ? t("screens.adminArea.describeFfmpeg.fFmpegVersionTheBuildValenceShips", { version })
+    : t("screens.adminArea.describeFfmpeg.fFmpegVersionNotTheBuildValence", { version });
 };
 
 export { describeFfmpeg };

@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { ImportedList } from './ImportedSong';
-import { secondsOf } from './secondsOf';
-import { seconds } from './seconds';
+import { z } from "zod";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { ImportedList } from "./ImportedSong";
+import { secondsOf } from "./secondsOf";
+import { seconds } from "./seconds";
 
 const PlaylistSchema = z.object({
   playlist: z.object({
-    title: z.string().catch(''),
+    title: z.string().catch(""),
     track: z
       .array(
         z
@@ -45,7 +45,7 @@ const readListenBrainzPlaylist = async (
   const { title, track } = read.data.playlist;
 
   return {
-    name: title === '' ? null : title,
+    name: title === "" ? null : title,
     songs: track.flatMap((one) =>
       one === null
         ? []

@@ -1,14 +1,14 @@
-import { z } from 'zod';
-import { BookContentsSchema } from './Book';
+import { z } from "zod";
+import { BookContentsSchema } from "./Book";
 
 const TYPESET_KINDS = [
-  'title',
-  'heading',
-  'subheading',
-  'paragraph',
-  'quote',
-  'break',
-  'picture',
+  "title",
+  "heading",
+  "subheading",
+  "paragraph",
+  "quote",
+  "break",
+  "picture",
 ] as const;
 
 const TypesetRunSchema = z.object({
@@ -30,15 +30,15 @@ const TypesetBlockSchema = z.object({
   picture: TypesetPictureSchema.optional(),
 });
 
-const BookTextLineSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('head'), parts: z.number().int().nonnegative() }),
+const BookTextLineSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("head"), parts: z.number().int().nonnegative() }),
   z.object({
-    kind: z.literal('part'),
+    kind: z.literal("part"),
     part: z.number().int().nonnegative(),
     blocks: z.array(TypesetBlockSchema),
     html: z.string().optional(),
   }),
-  z.object({ kind: z.literal('end'), contents: BookContentsSchema.shape.contents }),
+  z.object({ kind: z.literal("end"), contents: BookContentsSchema.shape.contents }),
 ]);
 
 type TypesetRun = z.infer<typeof TypesetRunSchema>;

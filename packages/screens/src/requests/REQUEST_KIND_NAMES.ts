@@ -1,14 +1,14 @@
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import { say } from '@ValenceI18n/say';
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
+import { t } from "@ValenceI18n/t";
 
 const REQUEST_KIND_NAMES: Readonly<Record<MediaRequestKind, string>> = {
-  film: say('common.film'),
-  series: say('common.series'),
-  artist: say('common.artist'),
-  album: say('common.album'),
-  song: say('contracts.schemas.mediaKind.song'),
-  book: say('common.book'),
-  bookSeries: say('common.bookSeries'),
+  film: t("common.film"),
+  series: t("common.series"),
+  artist: t("common.artist"),
+  album: t("common.album"),
+  song: t("contracts.schemas.mediaKind.song"),
+  book: t("common.book"),
+  bookSeries: t("common.bookSeries"),
 };
 
 export { REQUEST_KIND_NAMES };

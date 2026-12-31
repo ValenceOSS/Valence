@@ -1,7 +1,7 @@
-import { createMiddleware } from 'hono/factory';
-import { z } from 'zod';
-import { refuse } from '@ValenceI18n/refuse';
-import { realEmailOf } from '@ValenceContracts/functions/realEmailOf';
+import { createMiddleware } from "hono/factory";
+import { z } from "zod";
+import { refuse } from "@ValenceI18n/refuse";
+import { realEmailOf } from "@ValenceContracts/functions/realEmailOf";
 
 const AddressedSchema = z
   .object({ email: z.string().optional(), newEmail: z.string().optional() })
@@ -16,7 +16,7 @@ const AddressedSchema = z
  */
 const createNoEmailBlock = () =>
   createMiddleware(async (context, next) => {
-    if (context.req.method === 'POST') {
+    if (context.req.method === "POST") {
       const body = await context.req.raw
         .clone()
         .json()
@@ -25,7 +25,7 @@ const createNoEmailBlock = () =>
       const named = read.success ? [read.data.email, read.data.newEmail] : [];
 
       if (named.some((address) => address !== undefined && realEmailOf(address) === null)) {
-        return context.json(refuse('error.account.thatAddressCannotBeUsed'), 400);
+        return context.json(refuse("error.account.thatAddressCannotBeUsed"), 400);
       }
     }
 

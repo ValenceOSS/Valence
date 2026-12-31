@@ -1,8 +1,8 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import type { TrustedKey } from '@ValenceContracts/schemas/Plugin';
-import { saying } from '@ValenceI18n/saying';
-import { publicKeyPemOf } from './publicKeyPemOf';
-import { readTrustedKeysVariable } from './readTrustedKeysVariable';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { TrustedKey } from "@ValenceContracts/schemas/Plugin";
+import { publicKeyPemOf } from "./publicKeyPemOf";
+import { readTrustedKeysVariable } from "./readTrustedKeysVariable";
 
 type Keys = Readonly<Record<string, string>>;
 
@@ -58,27 +58,29 @@ const createTrustedKeys = ({ official, variable, settings, log }: CreateTrustedK
 
   const save = async (
     keys: readonly TrustedKey[],
-  ): Promise<{ keys: ListedKey[] } | { problem: Said }> => {
+  ): Promise<{ keys: ListedKey[] } | { problem: Message }> => {
     const seen = new Set<string>();
     const saved: TrustedKey[] = [];
 
     for (const key of keys) {
       if (Object.hasOwn(official, key.id)) {
-        return { problem: saying('server.keys.trustedKeys.idIsOneOfValencesOwn', { id: key.id }) };
+        return {
+          problem: toMessage("server.keys.trustedKeys.idIsOneOfValencesOwn", { id: key.id }),
+        };
       }
 
       if (Object.hasOwn(fromVariable, key.id)) {
-        return { problem: saying('server.keys.trustedKeys.idIsAlreadySetBy', { id: key.id }) };
+        return { problem: toMessage("server.keys.trustedKeys.idIsAlreadySetBy", { id: key.id }) };
       }
 
       if (seen.has(key.id)) {
-        return { problem: saying('server.keys.trustedKeys.idIsListedTwice', { id: key.id }) };
+        return { problem: toMessage("server.keys.trustedKeys.idIsListedTwice", { id: key.id }) };
       }
 
       const publicKey = publicKeyPemOf(key.publicKey);
 
       if (publicKey === null) {
-        return { problem: saying('server.keys.trustedKeys.idIsNotAnEd25519', { id: key.id }) };
+        return { problem: toMessage("server.keys.trustedKeys.idIsNotAnEd25519", { id: key.id }) };
       }
 
       seen.add(key.id);

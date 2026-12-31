@@ -1,6 +1,6 @@
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { MusicItem } from '@ValenceTv/music/MusicItem';
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { MusicItem } from "@ValenceTv/music/MusicItem";
 
 /**
  * An audiobook in the library as a tile on a shelf of what somebody listens to: its cover and a line
@@ -12,7 +12,7 @@ import type { MusicItem } from '@ValenceTv/music/MusicItem';
  * @returns The tile's item.
  */
 const bookItem = (book: Book, detail: string, onOpen: (bookId: string) => void): MusicItem => ({
-  kind: 'book',
+  kind: "book",
   id: book.id,
   title: book.title,
   detail,

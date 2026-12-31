@@ -8,7 +8,7 @@
 const splitJellyfinUsername = (
   typed: string,
 ): { identifier: string; profileName: string | null } => {
-  const at = typed.indexOf('#');
+  const at = typed.indexOf("#");
 
   if (at === -1) {
     return { identifier: typed.trim(), profileName: null };
@@ -18,7 +18,7 @@ const splitJellyfinUsername = (
 
   return {
     identifier: typed.slice(0, at).trim(),
-    profileName: profileName === '' ? null : profileName,
+    profileName: profileName === "" ? null : profileName,
   };
 };
 

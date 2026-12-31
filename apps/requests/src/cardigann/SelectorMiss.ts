@@ -1,14 +1,14 @@
-import { SaidError } from '@ValenceI18n/SaidError';
-import { saying } from '@ValenceI18n/saying';
+import { MessageError } from "@ValenceI18n/MessageError";
+import { toMessage } from "@ValenceI18n/toMessage";
 
-class SelectorMiss extends SaidError {
+class SelectorMiss extends MessageError {
   public constructor(what: string | null) {
     super(
       what === null
-        ? saying('requests.cardigann.nothingMatchedAnyCase')
-        : saying('requests.cardigann.nothingMatched', { what }),
+        ? toMessage("requests.cardigann.nothingMatchedAnyCase")
+        : toMessage("requests.cardigann.nothingMatched", { what }),
     );
-    this.name = 'SelectorMiss';
+    this.name = "SelectorMiss";
   }
 }
 

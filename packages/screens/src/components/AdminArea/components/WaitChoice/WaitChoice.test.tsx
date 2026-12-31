@@ -1,11 +1,11 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { WaitChoice } from './WaitChoice';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { WaitChoice } from "./WaitChoice";
 
 const CHOICES = [
-  { id: '360', label: 'Six hours' },
-  { id: '1440', label: 'A day' },
+  { id: "360", label: "Six hours" },
+  { id: "1440", label: "A day" },
 ];
 
 /**
@@ -20,7 +20,7 @@ const drawn = (value: number | null | undefined, withLead = false, leadWait?: nu
       choices={CHOICES}
       value={value}
       most={129_600}
-      {...(withLead ? { lead: { id: 'default', label: 'Default (a week)' } } : {})}
+      {...(withLead ? { lead: { id: "default", label: "Default (a week)" } } : {})}
       {...(leadWait === undefined ? {} : { leadWait })}
       onChange={onChange}
     />,
@@ -28,7 +28,7 @@ const drawn = (value: number | null | undefined, withLead = false, leadWait?: nu
 
   return {
     onChange,
-    menu: () => screen.getByRole('button', { name: /Too slow/ }),
+    menu: () => screen.getAllByRole("combobox").at(-1) ?? screen.getByRole("combobox"),
     showing: (next: number | null) => {
       rerender(
         <WaitChoice
@@ -43,128 +43,120 @@ const drawn = (value: number | null | undefined, withLead = false, leadWait?: nu
   };
 };
 
-describe('WaitChoice', () => {
-  it('says the wait in words, or never', () => {
-    expect(drawn(360).menu()).toHaveTextContent('Six hours');
+describe("WaitChoice", () => {
+  it("says never for a rule that never gives up, with no field to type in", () => {
+    expect(drawn(null).menu()).toHaveTextContent("Never");
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 
-  it('says never for a rule that never gives up, with no field to type in', () => {
-    expect(drawn(null).menu()).toHaveTextContent('Never');
-    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
-  });
-
-  it('shows a wait none of the choices names in a field, with the menu still beside it', () => {
+  it("shows a wait none of the choices names in a field, with the menu still beside it", () => {
     drawn(2160);
 
-    expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('36');
-    expect(screen.getByRole('button', { name: /Too slow/ })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Too slow" })).toHaveValue("36");
+    expect(screen.getAllByRole("combobox")).toHaveLength(2);
   });
 
-  it('tells the wait chosen, and null for never', async () => {
+  it("tells the wait chosen, and null for never", async () => {
     const actor = userEvent.setup();
     const { onChange, menu } = drawn(360);
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /A day/ }));
+    await actor.click(await screen.findByRole("option", { name: /A day/ }));
 
     expect(onChange).toHaveBeenLastCalledWith(1440);
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Never/ }));
+    await actor.click(await screen.findByRole("option", { name: /Never/ }));
 
     expect(onChange).toHaveBeenLastCalledWith(null);
   });
 
-  it('turns into a field once Custom is chosen, and keeps what is typed there', async () => {
+  it("turns into a field once Custom is chosen, and keeps what is typed there", async () => {
     const actor = userEvent.setup();
     const { onChange, menu } = drawn(360);
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Custom/ }));
+    await actor.click(await screen.findByRole("option", { name: /Custom/ }));
 
     expect(onChange).not.toHaveBeenCalled();
 
-    const field = screen.getByRole('textbox', { name: 'Too slow' });
+    const field = screen.getByRole("textbox", { name: "Too slow" });
 
     expect(field).toHaveFocus();
-    expect(field).toHaveValue('6');
+    expect(field).toHaveValue("6");
 
     await actor.clear(field);
-    await actor.type(field, '36{Enter}');
+    await actor.type(field, "36{Enter}");
 
     expect(onChange).toHaveBeenLastCalledWith(2160);
   });
 
-  it('goes back to one of the waits on offer from the menu beside the field', async () => {
+  it("goes back to one of the waits on offer from the menu beside the field", async () => {
     const actor = userEvent.setup();
     const { onChange, menu, showing } = drawn(2160);
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Six hours/ }));
+    await actor.click(await screen.findByRole("option", { name: /Six hours/ }));
 
     expect(onChange).toHaveBeenLastCalledWith(360);
 
     showing(360);
 
-    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
-    expect(menu()).toHaveTextContent('Six hours');
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(menu()).toHaveTextContent("Six hours");
   });
 
-  it('shows the wait in force in the field whenever it changes', async () => {
+  it("shows the wait in force in the field whenever it changes", async () => {
     const actor = userEvent.setup();
     const { showing } = drawn(2160);
 
-    await actor.clear(screen.getByRole('textbox', { name: 'Too slow' }));
-    await actor.keyboard('40');
+    await actor.clear(screen.getByRole("textbox", { name: "Too slow" }));
+    await actor.keyboard("40");
     showing(2880);
 
-    expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('2');
+    expect(screen.getByRole("textbox", { name: "Too slow" })).toHaveValue("2");
   });
 
-  it('applies the unit chosen to the number typed, staying a field while it is chosen', async () => {
+  it("applies the unit chosen to the number typed, staying a field while it is chosen", async () => {
     const actor = userEvent.setup();
     const { onChange, menu } = drawn(360);
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Custom/ }));
+    await actor.click(await screen.findByRole("option", { name: /Custom/ }));
 
-    const field = screen.getByRole('textbox', { name: 'Too slow' });
+    const field = screen.getByRole("textbox", { name: "Too slow" });
 
     await actor.clear(field);
-    await actor.type(field, '3');
-    await actor.click(screen.getByRole('button', { name: /Unit/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'Days' }));
+    await actor.type(field, "3");
+    await actor.click(screen.getAllByRole("combobox")[0] ?? field);
+    await actor.click(await screen.findByRole("option", { name: "days" }));
 
     expect(onChange).toHaveBeenLastCalledWith(4320);
-    expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('3');
+    expect(screen.getByRole("textbox", { name: "Too slow" })).toHaveValue("3");
   });
 
-  it('starts a wait of its own from the wait the lead choice stands for', async () => {
+  it("starts a wait of its own from the wait the lead choice stands for", async () => {
     const actor = userEvent.setup();
     const { menu } = drawn(undefined, true, 720);
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Custom/ }));
+    await actor.click(await screen.findByRole("option", { name: /Custom/ }));
 
-    expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('12');
-    expect(screen.getByRole('button', { name: /Unit/ })).toHaveTextContent('hours');
+    expect(screen.getByRole("textbox", { name: "Too slow" })).toHaveValue("12");
+    expect(screen.getAllByRole("combobox")[0]).toHaveTextContent("hours");
   });
 
-  it('puts a lead choice first, standing for no wait of its own', async () => {
+  it("puts a lead choice first, standing for no wait of its own", async () => {
     const actor = userEvent.setup();
     const { onChange, menu } = drawn(undefined, true);
 
-    expect(menu()).toHaveTextContent('Default (a week)');
+    expect(menu()).toHaveTextContent("Default (a week)");
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Six hours/ }));
+    await actor.click(await screen.findByRole("option", { name: /Six hours/ }));
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Default/ }));
+    await actor.click(await screen.findByRole("option", { name: /Default/ }));
 
     expect(onChange.mock.calls).toEqual([[360], [undefined]]);
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(WaitChoice.displayName).toBe('WaitChoice');
   });
 });

@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
+import { z } from "zod";
+import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
 
-const GridSizePreferenceSchema = z.enum(['small', 'medium', 'large']);
+const GridSizePreferenceSchema = z.enum(["small", "medium", "large"]);
 
-const STORAGE_KEY = 'valence.gridSize';
+const STORAGE_KEY = "valence.gridSize";
 
-const DEFAULT_GRID_SIZE: MediaGridSize = 'medium';
+const DEFAULT_GRID_SIZE: MediaGridSize = "medium";
 
 /**
  * Reads how large this viewer likes the cards. Held on the device rather than on the profile, since

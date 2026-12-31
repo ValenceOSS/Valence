@@ -1,12 +1,12 @@
-import type { BuiltInClientKind } from '@ValenceContracts/schemas/DownloadClient';
-import { say } from '@ValenceI18n/say';
+import type { BuiltInClientKind } from "@ValenceContracts/schemas/DownloadClient";
+import { t } from "@ValenceI18n/t";
 
 const CLIENT_KIND_ABOUT: Readonly<Record<BuiltInClientKind, string>> = {
-  qbittorrent: say('screens.adminArea.downloadClientDialog.aboutQbittorrent'),
-  transmission: say('screens.adminArea.downloadClientDialog.aboutTransmission'),
-  sabnzbd: say('screens.adminArea.downloadClientDialog.aboutSabnzbd'),
-  nzbget: say('screens.adminArea.downloadClientDialog.aboutNzbget'),
-  direct: say('screens.adminArea.downloadClientDialog.aboutDirect'),
+  qbittorrent: t("screens.adminArea.downloadClientDialog.aboutQbittorrent"),
+  transmission: t("screens.adminArea.downloadClientDialog.aboutTransmission"),
+  sabnzbd: t("screens.adminArea.downloadClientDialog.aboutSabnzbd"),
+  nzbget: t("screens.adminArea.downloadClientDialog.aboutNzbget"),
+  direct: t("screens.adminArea.downloadClientDialog.aboutDirect"),
 };
 
 export { CLIENT_KIND_ABOUT };

@@ -1,24 +1,24 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
-import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
-import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
-import { useQuery } from '@tanstack/react-query';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { stillListening } from '@ValenceClient/books/stillListening';
-import { seriesIn } from '@ValenceClient/books/seriesIn';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { BookShelf } from '@ValenceTv/components/BookShelf/BookShelf';
-import { BookTile } from '@ValenceTv/components/BookTile/BookTile';
-import { useAudiobooks } from '@ValenceTv/books/useAudiobooks';
-import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
-import { useHandOff } from '@ValenceTv/navigation/useHandOff';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { BooksProps } from './Books.types';
-import { say } from '@ValenceI18n/say';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
+import type { NativeScrollEvent, NativeSyntheticEvent } from "react-native";
+import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { useQuery } from "@tanstack/react-query";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { stillListening } from "@ValenceClient/books/stillListening";
+import { seriesIn } from "@ValenceClient/books/seriesIn";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { BookShelf } from "@ValenceTv/components/BookShelf/BookShelf";
+import { BookTile } from "@ValenceTv/components/BookTile/BookTile";
+import { useAudiobooks } from "@ValenceTv/books/useAudiobooks";
+import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
+import { useHandOff } from "@ValenceTv/navigation/useHandOff";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { BooksProps } from "./Books.types";
+import { t } from "@ValenceI18n/t";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const ACROSS = 6;
 
@@ -34,7 +34,7 @@ const DRAWS_WITHIN_SCREENS = 1.5;
 
 const HEARS_SCROLL_EVERY_MS = 250;
 
-const IN_ORDER = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+const IN_ORDER = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
 /**
  * The picture a book lights the page with, where it has one.
@@ -67,7 +67,7 @@ const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksP
   const listening = useQuery(bookQueries.listening());
   const screen = useTheScreen();
   const room = useRoomToFill();
-  const upToBar = useHandOff('up', upTo);
+  const upToBar = useHandOff("up", upTo);
   const [featured, setFeatured] = useState<Book | null>(null);
   const [rowsDrawn, setRowsDrawn] = useState(ROWS_AT_FIRST);
   const resting = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -159,7 +159,7 @@ const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksP
   if (books.length === 0) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.empty}>{say('tv.books.thereAreNoAudiobooksHereYet')}</Text>
+        <Text style={styles.empty}>{t("tv.books.thereAreNoAudiobooksHereYet")}</Text>
       </View>
     );
   }
@@ -168,11 +168,11 @@ const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksP
     <View style={styles.page} onLayout={room.onLayout}>
       <View style={styles.hero}>
         <Text numberOfLines={1} style={styles.name}>
-          {shown?.title ?? say('common.books')}
+          {shown?.title ?? t("common.books")}
         </Text>
         {shown === null ? null : (
           <Text numberOfLines={1} style={styles.detail}>
-            {shown.authors?.join(', ') ?? ''}
+            {shown.authors?.join(", ") ?? ""}
           </Text>
         )}
       </View>
@@ -190,7 +190,7 @@ const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksP
         >
           {partway.length === 0 ? null : (
             <BookShelf
-              title={say('common.continueListening')}
+              title={t("common.continueListening")}
               books={partway}
               onOpen={onOpen}
               onFocus={restOnShelf}
@@ -199,7 +199,7 @@ const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksP
 
           {series.length === 0 ? null : (
             <BookShelf
-              title={say('common.bookSeries')}
+              title={t("common.bookSeries")}
               books={series}
               onOpen={onOpen}
               onOpenSeries={onOpenSeries}
@@ -208,7 +208,7 @@ const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksP
           )}
 
           <View style={styles.every}>
-            <Text style={styles.title}>{say('tv.books.everyAudiobook')}</Text>
+            <Text style={styles.title}>{t("tv.books.everyAudiobook")}</Text>
 
             <FocusGuide isRemembering={rowsRememberTheirPlace} style={styles.grid}>
               {books.slice(0, rowsDrawn * ACROSS).map((book, at) => (
@@ -239,11 +239,11 @@ const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksP
 
 const Books = memo(BooksPage);
 
-Books.displayName = 'Books';
+Books.displayName = "Books";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  waiting: { flex: 1, alignItems: "center", justifyContent: "center" },
   empty: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
   },
   hero: {
     height: HERO,
-    justifyContent: 'flex-end',
+    justifyContent: "flex-end",
     paddingHorizontal: tokens.space.edge,
     paddingBottom: tokens.space.lg,
     gap: tokens.space.xs,
@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
-    fontWeight: '800',
+    fontWeight: "800",
     maxWidth: 1300,
   },
   detail: {
@@ -274,12 +274,12 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },
   grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: tokens.space.lg,
     paddingHorizontal: tokens.space.edge,
     paddingTop: tokens.space.md,

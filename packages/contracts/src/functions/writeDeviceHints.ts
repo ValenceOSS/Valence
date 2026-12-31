@@ -1,4 +1,4 @@
-import type { DeviceHints } from '@ValenceContracts/schemas/DeviceHints';
+import type { DeviceHints } from "@ValenceContracts/schemas/DeviceHints";
 
 /**
  * Puts what a client says about its device into the one header it travels in, escaped so that a name

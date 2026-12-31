@@ -1,15 +1,16 @@
-import { isDirectPlay } from '@ValenceCore/functions/isDirectPlay';
-import { negotiatePlayback } from '@ValenceCore/functions/negotiatePlayback';
-import { languageToHear } from '@ValenceCore/functions/languageToHear';
-import { audioStreamInLanguage } from '@ValenceCore/functions/audioStreamInLanguage';
-import type { SubtitleBurnIn } from '@ValenceCore/functions/negotiatePlayback';
-import { resolveQualityStep } from '@ValenceCore/functions/resolveQualityStep';
-import type { QualityClamp } from '@ValenceCore/functions/resolveQualityStep';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import type { Converted } from '@ValenceContracts/schemas/Converted';
+import { isDirectPlay } from "@ValenceCore/functions/isDirectPlay";
+import { negotiatePlayback } from "@ValenceCore/functions/negotiatePlayback";
+import { languageToHear } from "@ValenceCore/functions/languageToHear";
+import { audioStreamInLanguage } from "@ValenceCore/functions/audioStreamInLanguage";
+import { audioStreamMatching } from "@ValenceCore/functions/audioStreamMatching";
+import type { SubtitleBurnIn } from "@ValenceCore/functions/negotiatePlayback";
+import { resolveQualityStep } from "@ValenceCore/functions/resolveQualityStep";
+import type { QualityClamp } from "@ValenceCore/functions/resolveQualityStep";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { AudioStream, MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import type { Converted } from "@ValenceContracts/schemas/Converted";
 
 type PlayableSource = {
   id: string;
@@ -28,9 +29,10 @@ type ChosenSource = {
 type ChooseSourceOptions = {
   sources: readonly PlayableSource[];
   profile: DeviceProfile;
-  requestedQuality?: QualityStepId | 'original';
+  requestedQuality?: QualityStepId | "original";
   preferredAudioLanguage?: string | null;
   askedAudioLanguage?: string | null;
+  chosenAudioStream?: AudioStream | null;
   chosenSubtitleStreamIndex?: number | null;
   subtitleBurnIn?: SubtitleBurnIn | null;
   pinnedSourceId?: string | null;
@@ -50,15 +52,20 @@ const weigh = (
   source: PlayableSource,
   {
     profile,
-    requestedQuality = 'original',
+    requestedQuality = "original",
     preferredAudioLanguage = null,
     askedAudioLanguage = null,
+    chosenAudioStream = null,
     chosenSubtitleStreamIndex = null,
     converted = null,
     subtitleBurnIn = null,
-  }: Omit<ChooseSourceOptions, 'sources' | 'pinnedSourceId' | 'neverSmaller'>,
+  }: Omit<ChooseSourceOptions, "sources" | "pinnedSourceId" | "neverSmaller">,
 ): ChosenSource => {
   const qualityClamp = resolveQualityStep(source.item, requestedQuality);
+  const chosenSound =
+    chosenAudioStream === null || source.isOriginal
+      ? chosenAudioStream
+      : audioStreamMatching(chosenAudioStream, source.item.audioStreams);
   const plan = negotiatePlayback(
     source.item,
     profile,
@@ -67,6 +74,7 @@ const weigh = (
     chosenSubtitleStreamIndex,
     converted,
     subtitleBurnIn,
+    chosenSound?.index,
   );
 
   return { source, plan, qualityClamp, isDirectPlay: isDirectPlay(plan, source.item) };
@@ -141,6 +149,9 @@ const pictureAsked = (weighed: readonly ChosenSource[]): number => {
  * never chosen over one with it — among the files `neverSmaller` allows, which the language never
  * overrules.
  *
+ * A soundtrack chosen in the original is weighed as itself there, and as the track standing for it in
+ * any other copy, so what is planned is always for the sound that plays.
+ *
  * `neverSmaller` bars a rendition from standing in where it would shrink the picture the request
  * asked for. Streaming does not want that — a phone is better served a 1080p copy than a 4K encode,
  * and nobody is promised anything. A download is: somebody who chose the original and was quoted
@@ -175,7 +186,7 @@ const chooseSource = ({
   );
   const weighed = heard.length === 0 ? tallEnough : heard;
   const withoutEncoding = weighed.filter(
-    (candidate) => candidate.plan.video.kind === 'passthrough',
+    (candidate) => candidate.plan.video.kind === "passthrough",
   );
   const best = [...withoutEncoding].sort(betterFirst)[0];
 

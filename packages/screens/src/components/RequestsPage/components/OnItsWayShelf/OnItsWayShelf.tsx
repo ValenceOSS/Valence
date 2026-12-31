@@ -1,23 +1,26 @@
-import { useMe } from '@ValenceClient/requests/useMe';
-import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
-import { useQuery } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import { Rail } from '@ValenceUI/Rail';
-import { RevealItem } from '@ValenceUI/RevealItem';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { progressOfRequest } from '@ValenceClient/requests/progressOfRequest';
-import { askersOf } from '@ValenceContracts/functions/askersOf';
-import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
-import { OnItsWayCard } from './components/OnItsWayCard/OnItsWayCard';
-import type { OnItsWayShelfProps } from './OnItsWayShelf.types';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayingAll } from '@ValenceI18n/sayingAll';
-import { sayingCount } from '@ValenceI18n/sayingCount';
+import { useMe } from "@ValenceClient/requests/useMe";
+import { nameOfAskerFor } from "@ValenceClient/requests/nameOfAskerFor";
+import { useQuery } from "@tanstack/react-query";
+import type { ReactNode } from "react";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { AvatarGroup } from "@ValenceLabs/core/components/AvatarGroup/AvatarGroup";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import { pictureOfProfile } from "@ValenceScreens/profiles/pictureOfProfile";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { progressOfRequest } from "@ValenceClient/requests/progressOfRequest";
+import { askersOf } from "@ValenceContracts/functions/askersOf";
+import { OnItsWayCard } from "./components/OnItsWayCard/OnItsWayCard";
+import { SeeAllButton } from "@ValenceScreens/components/RequestsPage/components/SeeAllButton/SeeAllButton";
+import type { OnItsWayShelfProps } from "./OnItsWayShelf.types";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
 
-const ARRIVED = new Set(['filed', 'available', 'refused']);
+const ARRIVED = new Set(["filed", "available", "refused"]);
 
 const FACES = 3;
 
@@ -42,7 +45,7 @@ const OnItsWayShelf = ({ onAsk, onOpenAll }: OnItsWayShelfProps) => {
   const faces = useQuery(profileQueries.everyone());
   const me = useMe();
   const progress = useQuery(
-    requestsQueries.requestProgress(coming.some((request) => request.state === 'downloading')),
+    requestsQueries.requestProgress(coming.some((request) => request.state === "downloading")),
   );
 
   const overlayOf = (request: MediaRequest): ReactNode => {
@@ -51,34 +54,31 @@ const OnItsWayShelf = ({ onAsk, onOpenAll }: OnItsWayShelfProps) => {
     const [first, ...rest] = names;
 
     return askers.length === 0 ? null : (
-      <span className="flex min-w-0 items-center gap-1.5 rounded-full bg-overlay py-0.5 ps-0.5 pe-2.5 text-xs font-medium text-on-scrim backdrop-blur-md">
-        <span className="flex shrink-0 -space-x-1.5">
+      <span className="flex min-w-0 items-center gap-1.5 rounded-full bg-void/60 py-0.5 ps-0.5 pe-2.5 text-xs font-medium text-cloud backdrop-blur-md">
+        <AvatarGroup label={names.join(", ")} size="xs" className="shrink-0">
           {askers.slice(0, FACES).map((asker) => {
             const face = faces.data?.find((profile) => profile.id === asker.faceProfileId);
+            const name = asker.askingProfile?.name ?? asker.name;
 
-            return face === undefined ? (
-              <span
-                key={`${asker.id}/${asker.askingProfile?.profileId ?? ''}`}
-                className="flex size-5 items-center justify-center rounded-full bg-subtle text-[0.625rem] font-semibold text-text ring-1 ring-overlay"
-              >
-                {((asker.askingProfile?.name ?? asker.name).trim()[0] ?? '?').toUpperCase()}
-              </span>
-            ) : (
-              <ProfileFace
-                key={`${asker.id}/${asker.askingProfile?.profileId ?? ''}`}
-                profile={face}
-                className="size-5 text-[0.625rem] ring-1 ring-overlay"
+            return (
+              <Avatar
+                key={`${asker.id}/${asker.askingProfile?.profileId ?? ""}`}
+                name={face?.name ?? name}
+                colour={face?.colour ?? PROFILE_COLOURS[0]}
+                src={pictureOfProfile(face)}
+                size="xs"
+                tooltip={false}
               />
             );
           })}
-        </span>
+        </AvatarGroup>
         <span className="truncate">
-          {say('common.askedByName', {
-            name: sayAgain(
-              sayingAll(
+          {t("common.askedByName", {
+            name: translateMessage(
+              toListMessage(
                 rest.length === 0
-                  ? [first ?? '']
-                  : [first ?? '', sayingCount('common.count.others', rest.length)],
+                  ? [first ?? ""]
+                  : [first ?? "", toMessage("common.count.others", { count: rest.length })],
               ),
             ),
           })}
@@ -92,21 +92,20 @@ const OnItsWayShelf = ({ onAsk, onOpenAll }: OnItsWayShelfProps) => {
   }
 
   return (
-    <Rail title={say('common.requested')} sizesCards cards="wide" onOpenTitle={onOpenAll}>
-      {coming.map((request, at) => (
-        <RevealItem key={request.id} index={at} className="shrink-0 snap-start">
-          <OnItsWayCard
-            request={request}
-            going={progressOfRequest(request, progress.data ?? [])}
-            overlayOf={overlayOf}
-            onAsk={onAsk}
-          />
-        </RevealItem>
+    <Rail title={t("common.requested")} cards="wide" action={<SeeAllButton onOpen={onOpenAll} />}>
+      {coming.map((request) => (
+        <OnItsWayCard
+          key={request.id}
+          request={request}
+          going={progressOfRequest(request, progress.data ?? [])}
+          overlayOf={overlayOf}
+          onAsk={onAsk}
+        />
       ))}
     </Rail>
   );
 };
 
-OnItsWayShelf.displayName = 'OnItsWayShelf';
+OnItsWayShelf.displayName = "OnItsWayShelf";
 
 export { OnItsWayShelf };

@@ -1,6 +1,6 @@
-import { instantOf } from '@ValenceClient/admin/instantOf';
-import type { ScheduleTrigger } from '@ValenceClient/admin/fetchAdmin';
-import { say } from '@ValenceI18n/say';
+import { instantOf } from "@ValenceClient/admin/instantOf";
+import type { ScheduleTrigger } from "@ValenceClient/admin/fetchAdmin";
+import { t } from "@ValenceI18n/t";
 
 type DescribeTriggerInZoneOptions = {
   trigger: ScheduleTrigger;
@@ -29,54 +29,54 @@ const describeTriggerInZone = ({
     return null;
   }
 
-  if (trigger.kind !== 'daily' && trigger.kind !== 'weekly') {
+  if (trigger.kind !== "daily" && trigger.kind !== "weekly") {
     return null;
   }
 
-  const here = new Intl.DateTimeFormat('en-CA', {
+  const here = new Intl.DateTimeFormat("en-CA", {
     timeZone: serverZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
   }).formatToParts(now);
 
   const read = (type: string): number => Number(here.find((part) => part.type === type)?.value);
 
   const dayShift =
-    trigger.kind === 'weekly'
+    trigger.kind === "weekly"
       ? (trigger.dayOfWeek -
-          new Date(Date.UTC(read('year'), read('month') - 1, read('day'))).getUTCDay() +
+          new Date(Date.UTC(read("year"), read("month") - 1, read("day"))).getUTCDay() +
           7) %
         7
       : 0;
 
   const wall = Date.UTC(
-    read('year'),
-    read('month') - 1,
-    read('day') + dayShift,
+    read("year"),
+    read("month") - 1,
+    read("day") + dayShift,
     trigger.hour,
     trigger.minute,
   );
 
   const instant = instantOf(wall, serverZone);
 
-  const clock = new Intl.DateTimeFormat('en-GB', {
+  const clock = new Intl.DateTimeFormat("en-GB", {
     timeZone: viewerZone,
-    hour: '2-digit',
-    minute: '2-digit',
+    hour: "2-digit",
+    minute: "2-digit",
     hour12: false,
   }).format(instant);
 
-  if (trigger.kind === 'daily') {
-    return say('client.admin.describeTriggerInZone.clockYourTime', { clock });
+  if (trigger.kind === "daily") {
+    return t("client.admin.describeTriggerInZone.clockYourTime", { clock });
   }
 
-  const day = new Intl.DateTimeFormat('en-GB', {
+  const day = new Intl.DateTimeFormat("en-GB", {
     timeZone: viewerZone,
-    weekday: 'long',
+    weekday: "long",
   }).format(instant);
 
-  return say('client.admin.describeTriggerInZone.dayAtClockYourTime', { day, clock });
+  return t("client.admin.describeTriggerInZone.dayAtClockYourTime", { day, clock });
 };
 
 export type { DescribeTriggerInZoneOptions };

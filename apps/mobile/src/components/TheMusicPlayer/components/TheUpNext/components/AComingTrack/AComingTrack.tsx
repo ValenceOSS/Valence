@@ -1,35 +1,35 @@
-import { MoreHorizontal, MusicNote } from '@keyline-icons/react-native';
-import { Sparkle as SparkleFilled } from '@keyline-icons/react-native/fill';
-import { memo } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AComingTrackProps } from './AComingTrack.types';
-import { say } from '@ValenceI18n/say';
+import { MoreHorizontal, MusicNote } from "@keyline-icons/react-native";
+import { Sparkle as SparkleFilled } from "@keyline-icons/react-native/fill";
+import { memo } from "react";
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AComingTrackProps } from "./AComingTrack.types";
+import { t } from "@ValenceI18n/t";
 
 const ART = 44;
 
 const styles = StyleSheet.create({
   art: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 6,
     height: ART,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
     width: ART,
   },
-  fills: { height: '100%', width: '100%' },
+  fills: { height: "100%", width: "100%" },
   menu: { padding: 10 },
-  picked: { alignItems: 'center', flexDirection: 'row', gap: 4 },
+  picked: { alignItems: "center", flexDirection: "row", gap: 4 },
   play: { flex: 1 },
-  row: { alignItems: 'center', flexDirection: 'row' },
+  row: { alignItems: "center", flexDirection: "row" },
   said: { flex: 1, gap: 2 },
-  track: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 6 },
+  track: { alignItems: "center", flexDirection: "row", gap: 12, paddingVertical: 6 },
 });
 
 /**
@@ -50,7 +50,7 @@ const OneComingTrack = ({ track, at, isPick, onPlay, onMenu }: AComingTrackProps
       <View style={styles.play}>
         <Button
           tone="bare"
-          label={say('common.playTitleNow', { title: track.title })}
+          label={t("common.playTitleNow", { title: track.title })}
           onPress={() => {
             onPlay(at);
           }}
@@ -72,15 +72,15 @@ const OneComingTrack = ({ track, at, isPick, onPlay, onMenu }: AComingTrackProps
                 <View style={styles.picked}>
                   <Icon of={SparkleFilled} size={10} colour={colours.accent} />
                   <Words size="small" tone="accent" lines={1}>
-                    {say('common.smartShuffle')}
+                    {t("common.smartShuffle")}
                   </Words>
                   <Words size="small" tone="muted" lines={1}>
-                    · {track.artists.map((artist) => artist.name).join(', ')}
+                    · {track.artists.map((artist) => artist.name).join(", ")}
                   </Words>
                 </View>
               ) : (
                 <Words size="small" tone="muted" lines={1}>
-                  {track.artists.map((artist) => artist.name).join(', ')}
+                  {track.artists.map((artist) => artist.name).join(", ")}
                 </Words>
               )}
             </View>
@@ -90,7 +90,7 @@ const OneComingTrack = ({ track, at, isPick, onPlay, onMenu }: AComingTrackProps
 
       <Button
         tone="bare"
-        label={say('common.moreForTitle', { title: track.title })}
+        label={t("common.moreForTitle", { title: track.title })}
         onPress={() => {
           onMenu(at, track.title);
         }}
@@ -105,6 +105,6 @@ const OneComingTrack = ({ track, at, isPick, onPlay, onMenu }: AComingTrackProps
 
 const AComingTrack = memo(OneComingTrack);
 
-AComingTrack.displayName = 'AComingTrack';
+AComingTrack.displayName = "AComingTrack";
 
 export { AComingTrack };

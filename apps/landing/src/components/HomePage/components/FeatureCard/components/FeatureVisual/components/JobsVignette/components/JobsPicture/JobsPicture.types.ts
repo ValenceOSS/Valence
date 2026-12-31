@@ -1,4 +1,4 @@
-import type { ProgressSummary } from '@ValenceScreens/components/AdminArea/components/JobRunner/summariseProgress';
+import type { ProgressSummary } from "@ValenceScreens/components/AdminArea/components/JobRunner/summariseProgress";
 
 type JobsPictureProps = {
   scan?: ProgressSummary | null;

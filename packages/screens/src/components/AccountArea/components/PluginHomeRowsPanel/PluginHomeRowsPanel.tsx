@@ -1,12 +1,13 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { chooseHomeRow } from '@ValenceClient/plugins/chooseHomeRow';
-import { say } from '@ValenceI18n/say';
+import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { chooseHomeRow } from "@ValenceClient/plugins/chooseHomeRow";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The rows the plugins on this server offer for the home page, each shown there only once this
@@ -25,25 +26,25 @@ const PluginHomeRowsPanel = () => {
   }
 
   return (
-    <PanelCard title={say('screens.accountArea.pluginHomeRowsPanel.homeRowsFromPlugins')} isFlush>
-      <SettingList isInset>
+    <Card title={t("screens.accountArea.pluginHomeRowsPanel.homeRowsFromPlugins")} padding="none">
+      <List inset>
         {rows.map((row) => {
           const key = `${row.pluginId}/${row.rowId}`;
 
           return (
-            <SettingRow
+            <ListRow
               key={key}
               title={row.title}
-              description={say('common.fromPluginName', { pluginName: row.pluginName })}
+              description={t("common.fromPluginName", { pluginName: row.pluginName })}
             >
               <Switch
-                label={say('screens.accountArea.pluginHomeRowsPanel.showTitleOnHome', {
+                label={t("screens.accountArea.pluginHomeRowsPanel.showTitleOnHome", {
                   title: row.title,
                 })}
-                isLabelHidden
-                isOn={row.isChosen}
+                hideLabel
+                checked={row.isChosen}
                 disabled={busy !== null}
-                onToggle={() => {
+                onCheckedChange={() => {
                   setBusy(key);
                   setProblem(null);
                   void chooseHomeRow(row.pluginId, row.rowId, !row.isChosen)
@@ -65,20 +66,16 @@ const PluginHomeRowsPanel = () => {
                     });
                 }}
               />
-            </SettingRow>
+            </ListRow>
           );
         })}
-      </SettingList>
 
-      {problem === null ? null : (
-        <p role="alert" className="px-5 pb-4 text-sm text-danger">
-          {problem}
-        </p>
-      )}
-    </PanelCard>
+        {problem === null ? null : <ListNote tone="error">{problem}</ListNote>}
+      </List>
+    </Card>
   );
 };
 
-PluginHomeRowsPanel.displayName = 'PluginHomeRowsPanel';
+PluginHomeRowsPanel.displayName = "PluginHomeRowsPanel";
 
 export { PluginHomeRowsPanel };

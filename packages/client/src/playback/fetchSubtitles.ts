@@ -1,7 +1,7 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { z } from 'zod';
-import { readLanguage } from '@ValenceCore/functions/describeTrack';
-import { selectForcedSubtitle } from '@ValenceCore/functions/selectForcedSubtitle';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { z } from "zod";
+import { readLanguage } from "@ValenceCore/functions/describeTrack";
+import { selectForcedSubtitle } from "@ValenceCore/functions/selectForcedSubtitle";
 
 const SubtitleTrackSchema = z.object({
   id: z.string(),
@@ -10,7 +10,7 @@ const SubtitleTrackSchema = z.object({
   format: z.string(),
   isForced: z.boolean(),
   isHearingImpaired: z.boolean(),
-  delivery: z.enum(['text', 'burnIn']).default('text'),
+  delivery: z.enum(["text", "burnIn"]).default("text"),
   streamIndex: z.number().int().nullable().default(null),
 });
 
@@ -18,7 +18,7 @@ const SubtitleListSchema = z.object({ tracks: z.array(SubtitleTrackSchema) });
 
 type SubtitleTrack = z.infer<typeof SubtitleTrackSchema>;
 
-const SUBTITLES_OFF = 'off';
+const SUBTITLES_OFF = "off";
 
 /**
  * Reads the subtitle tracks available for an item, from inside the container and from the files
@@ -90,7 +90,7 @@ const trackForLanguage = (
   }
 
   const readable = tracks.filter(
-    (track) => track.delivery === 'text' && readLanguage(track.language) === wanted,
+    (track) => track.delivery === "text" && readLanguage(track.language) === wanted,
   );
 
   return readable.find((track) => !track.isForced) ?? readable[0] ?? null;

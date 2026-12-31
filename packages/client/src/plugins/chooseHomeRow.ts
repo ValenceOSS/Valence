@@ -1,6 +1,6 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { pluginPath } from '@ValenceClient/plugins/pluginPath';
-import { say } from '@ValenceI18n/say';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { pluginPath } from "@ValenceClient/plugins/pluginPath";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Shows one of a plugin's rows on this profile's home page, or stops showing it.
@@ -12,9 +12,9 @@ import { say } from '@ValenceI18n/say';
  */
 const chooseHomeRow = async (pluginId: string, rowId: string, isChosen: boolean): Promise<void> => {
   await changeOnServer(
-    pluginPath(pluginId, 'home-rows', rowId),
-    { method: 'PUT', json: { isChosen } },
-    say('client.plugins.chooseHomeRow.thatRowCouldNotBeChanged'),
+    pluginPath(pluginId, "home-rows", rowId),
+    { method: "PUT", json: { isChosen } },
+    t("client.plugins.chooseHomeRow.thatRowCouldNotBeChanged"),
   );
 };
 

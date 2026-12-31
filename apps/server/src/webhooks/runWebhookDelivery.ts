@@ -1,9 +1,9 @@
-import { WebhookPayloadSchema } from '@ValenceContracts/schemas/Webhook';
-import type { WebhookBrand } from './WebhookBrand';
-import { deliverWebhook } from './deliverWebhook';
-import type { WebhookFetcher } from './deliverWebhook';
-import type { WebhookStore } from './WebhookStore';
-import { say } from '@ValenceI18n/say';
+import { WebhookPayloadSchema } from "@ValenceContracts/schemas/Webhook";
+import type { WebhookBrand } from "./WebhookBrand";
+import { deliverWebhook } from "./deliverWebhook";
+import type { WebhookFetcher } from "./deliverWebhook";
+import type { WebhookStore } from "./WebhookStore";
+import { t } from "@ValenceI18n/t";
 
 type RunWebhookDeliveryOptions = {
   subscriptions: WebhookStore;
@@ -41,7 +41,7 @@ const runWebhookDelivery = async ({
     await subscriptions.recordAttempt(subscriptionId, {
       ok: false,
       status: null,
-      error: say('server.webhooks.theQueuedEventCouldNotBe'),
+      error: t("server.webhooks.theQueuedEventCouldNotBe"),
     });
 
     return true;

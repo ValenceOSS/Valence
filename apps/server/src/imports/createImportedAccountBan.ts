@@ -1,6 +1,6 @@
-import { eq } from 'drizzle-orm';
-import { user } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { eq } from "drizzle-orm";
+import { user } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 /**
  * Builds what bans an account the import has just made for somebody who was disabled on the old

@@ -1,5 +1,5 @@
-import { describeListeningPlace } from '@ValenceClient/books/describeListeningPlace';
-import type { Book, BookListening } from '@ValenceContracts/schemas/Book';
+import { describeListeningPlace } from "@ValenceClient/books/describeListeningPlace";
+import type { Book, BookListening } from "@ValenceContracts/schemas/Book";
 
 type StillListening = {
   book: Book;

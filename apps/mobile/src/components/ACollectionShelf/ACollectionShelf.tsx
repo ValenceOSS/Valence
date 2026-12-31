@@ -1,11 +1,10 @@
-import { collectionCoverPath } from '@ValenceClient/collections/collectionCoverPath';
-import { APoster } from '@ValenceMobile/components/APoster/APoster';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import type { ACollectionShelfProps } from './ACollectionShelf.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { collectionCoverPath } from "@ValenceClient/collections/collectionCoverPath";
+import { APoster } from "@ValenceMobile/components/APoster/APoster";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import type { ACollectionShelfProps } from "./ACollectionShelf.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A shelf of the collections on the server — the sagas, box sets and bodies of work that belong
@@ -15,7 +14,7 @@ import { sayCount } from '@ValenceI18n/sayCount';
  * @param onLookAtCollection - Told which collection to open.
  */
 const ACollectionShelf = ({ collections, onLookAtCollection }: ACollectionShelfProps) => (
-  <AShelf title={say('common.collections')}>
+  <AShelf title={t("common.collections")}>
     {collections.map((collection) => {
       const cover = collectionCoverPath(collection);
 
@@ -31,7 +30,7 @@ const ACollectionShelf = ({ collections, onLookAtCollection }: ACollectionShelfP
           <APoster
             title={collection.name}
             artwork={cover === null ? null : onThisServer(cover)}
-            note={sayCount('common.count.titles', collection.entryCount)}
+            note={t("common.count.titles", { count: collection.entryCount })}
           />
         </Button>
       );
@@ -39,6 +38,6 @@ const ACollectionShelf = ({ collections, onLookAtCollection }: ACollectionShelfP
   </AShelf>
 );
 
-ACollectionShelf.displayName = 'ACollectionShelf';
+ACollectionShelf.displayName = "ACollectionShelf";
 
 export { ACollectionShelf };

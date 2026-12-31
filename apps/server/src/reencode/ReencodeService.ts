@@ -5,8 +5,8 @@ import type {
   ReencodeSettings,
   ReencodeStarted,
   ReviewSide,
-} from '@ValenceContracts/schemas/Reencode';
-import type { Rendition } from '@ValenceContracts/schemas/Rendition';
+} from "@ValenceContracts/schemas/Reencode";
+import type { Rendition } from "@ValenceContracts/schemas/Rendition";
 
 type ReencodeService = {
   estimate: (mediaIds: string[], settings: ReencodeSettings) => Promise<ReencodeEstimate>;

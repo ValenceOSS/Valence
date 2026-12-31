@@ -1,8 +1,8 @@
-import { MixArtwork } from '@ValenceScreens/components/MixArtwork/MixArtwork';
-import { ChartArtwork } from '@ValenceScreens/components/ChartArtwork/ChartArtwork';
-import { catalogueArtistPictureUrl } from '@ValenceClient/music/catalogueArtistPictureUrl';
-import { say } from '@ValenceI18n/say';
-import type { EditorsArtworkProps } from './EditorsArtwork.types';
+import { MixArtwork } from "@ValenceScreens/components/MixArtwork/MixArtwork";
+import { ChartArtwork } from "@ValenceScreens/components/ChartArtwork/ChartArtwork";
+import { catalogueArtistPictureUrl } from "@ValenceClient/music/catalogueArtistPictureUrl";
+import { t } from "@ValenceI18n/t";
+import type { EditorsArtworkProps } from "./EditorsArtwork.types";
 
 /**
  * The picture Valence draws for one of the editors' playlists, wherever it is shown — on its card,
@@ -14,10 +14,10 @@ import type { EditorsArtworkProps } from './EditorsArtwork.types';
 const EditorsArtwork = ({ playlist }: EditorsArtworkProps) =>
   playlist.chart === null ? (
     <MixArtwork
-      badge={say('common.playlist')}
+      badge={t("common.playlist")}
       mix={{
         id: playlist.id,
-        kind: 'mood',
+        kind: "mood",
         title: playlist.title,
         faces:
           playlist.leadArtist === null
@@ -43,6 +43,6 @@ const EditorsArtwork = ({ playlist }: EditorsArtworkProps) =>
     />
   );
 
-EditorsArtwork.displayName = 'EditorsArtwork';
+EditorsArtwork.displayName = "EditorsArtwork";
 
 export { EditorsArtwork };

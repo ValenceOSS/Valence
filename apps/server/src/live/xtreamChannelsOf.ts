@@ -1,7 +1,7 @@
-import { xtreamStreamAddressOf } from './xtreamStreamAddressOf';
-import type { XtreamLogin, XtreamStreamFormat } from '@ValenceContracts/schemas/LiveTv';
-import type { ParsedChannel } from './ParsedChannel';
-import type { XtreamLineup } from './readXtreamLineup';
+import { xtreamStreamAddressOf } from "./xtreamStreamAddressOf";
+import type { XtreamLogin, XtreamStreamFormat } from "@ValenceContracts/schemas/LiveTv";
+import type { ParsedChannel } from "./ParsedChannel";
+import type { XtreamLineup } from "./readXtreamLineup";
 
 /**
  * An Xtream provider's live channels as Valence's: those in the chosen categories, or all of them
@@ -23,7 +23,7 @@ const xtreamChannelsOf = (
   login: XtreamLogin,
   asking: { userAgent: string | null; streamFormat: XtreamStreamFormat } = {
     userAgent: null,
-    streamFormat: 'ts',
+    streamFormat: "ts",
   },
 ): ParsedChannel[] => {
   const names = new Map(lineup.categories.map((category) => [category.id, category.name]));

@@ -1,8 +1,8 @@
-import { sendTitleWork } from '@ValenceClient/admin/sendTitleWork';
-import type { TitleWorkAnswer } from '@ValenceClient/admin/sendTitleWork';
-import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
+import { sendTitleWork } from "@ValenceClient/admin/sendTitleWork";
+import type { TitleWorkAnswer } from "@ValenceClient/admin/sendTitleWork";
+import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
 
-type RefreshMode = 'details' | 'fields' | 'matchAgain' | 'artwork' | 'files';
+type RefreshMode = "details" | "fields" | "matchAgain" | "artwork" | "files";
 
 /**
  * Asks the catalogue again for a title: its details keeping its match and edits, some fields of it,
@@ -18,7 +18,7 @@ const refreshTitle = (
   mode: RefreshMode,
   fields: readonly TitleField[] = [],
 ): Promise<TitleWorkAnswer> =>
-  sendTitleWork(`/api/media/${mediaId}/refresh`, mode === 'fields' ? { mode, fields } : { mode });
+  sendTitleWork(`/api/media/${mediaId}/refresh`, mode === "fields" ? { mode, fields } : { mode });
 
 export type { RefreshMode };
 

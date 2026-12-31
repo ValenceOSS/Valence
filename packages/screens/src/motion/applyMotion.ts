@@ -1,4 +1,4 @@
-import type { Motion } from '@ValenceClient/shell/motion';
+import type { Motion } from "@ValenceClient/shell/motion";
 
 /**
  * Puts a chosen amount of movement on the document, where the stylesheet can see it.
@@ -19,13 +19,13 @@ import type { Motion } from '@ValenceClient/shell/motion';
  * @param root - The element to mark, which is the document's own in everything but a test.
  */
 const applyMotion = (motion: Motion, root: HTMLElement = document.documentElement): void => {
-  if (motion === 'system') {
-    delete root.dataset['motion'];
+  if (motion === "system") {
+    delete root.dataset["motion"];
 
     return;
   }
 
-  root.dataset['motion'] = motion;
+  root.dataset["motion"] = motion;
 };
 
 export { applyMotion };

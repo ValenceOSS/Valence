@@ -1,19 +1,19 @@
-import { useState } from 'react';
-import type { WebhookDelivery, WebhookSubscription } from '@ValenceContracts/schemas/Webhook';
-import { WebhooksPanel } from '@ValenceScreens/components/AdminArea/components/WebhooksPanel/WebhooksPanel';
-import { ShowcaseScope } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope';
-import { nothing } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing';
-import type { WebhooksPictureProps } from './WebhooksPicture.types';
+import { useState } from "react";
+import type { WebhookDelivery, WebhookSubscription } from "@ValenceContracts/schemas/Webhook";
+import { WebhooksPanel } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/WebhooksPanel";
+import { ShowcaseScope } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope";
+import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
+import type { WebhooksPictureProps } from "./WebhooksPicture.types";
 
-const DISCORD = '00000000-0000-4000-8000-00000000d15c';
+const DISCORD = "00000000-0000-4000-8000-00000000d15c";
 
-const HOME_ASSISTANT = '00000000-0000-4000-8000-0000000000a5';
+const HOME_ASSISTANT = "00000000-0000-4000-8000-0000000000a5";
 
-const FAILED_DELIVERY = '00000000-0000-4000-8000-0000000000f1';
+const FAILED_DELIVERY = "00000000-0000-4000-8000-0000000000f1";
 
-const ANSWERED_DELIVERY = '00000000-0000-4000-8000-0000000000f2';
+const ANSWERED_DELIVERY = "00000000-0000-4000-8000-0000000000f2";
 
-const SERVER_ERROR = 'The server answered 500 Internal Server Error';
+const SERVER_ERROR = "The server answered 500 Internal Server Error";
 
 const SECOND = 1000;
 
@@ -37,11 +37,11 @@ const before = (now: number, seconds: number): string =>
 const webhooksAt = (now: number, isAnswered: boolean): WebhookSubscription[] => [
   {
     id: DISCORD,
-    name: 'Discord announcements',
-    url: 'https://discord.example/api/webhooks/8137/valence',
-    preset: 'discord',
-    events: ['media.added', 'playback.started'],
-    filters: { mediaAdded: 'perScan', accounts: [], profiles: [], itemTypes: [] },
+    name: "Discord announcements",
+    url: "https://discord.example/api/webhooks/8137/valence",
+    preset: "discord",
+    events: ["media.added", "playback.started"],
+    filters: { mediaAdded: "perScan", accounts: [], profiles: [], itemTypes: [] },
     custom: null,
     reachesLocalNetwork: false,
     enabled: true,
@@ -52,11 +52,11 @@ const webhooksAt = (now: number, isAnswered: boolean): WebhookSubscription[] => 
   },
   {
     id: HOME_ASSISTANT,
-    name: 'Home Assistant',
-    url: 'http://homeassistant.lan/api/webhook/valence',
-    preset: 'generic',
-    events: ['playback.started', 'playback.stopped'],
-    filters: { mediaAdded: 'perScan', accounts: [], profiles: [], itemTypes: [] },
+    name: "Home Assistant",
+    url: "http://homeassistant.lan/api/webhook/valence",
+    preset: "generic",
+    events: ["playback.started", "playback.stopped"],
+    filters: { mediaAdded: "perScan", accounts: [], profiles: [], itemTypes: [] },
     custom: null,
     reachesLocalNetwork: true,
     enabled: true,
@@ -78,7 +78,7 @@ const deliveriesAt = (now: number, isAnswered: boolean): WebhookDelivery[] => [
   {
     id: FAILED_DELIVERY,
     subscriptionId: DISCORD,
-    event: 'media.added',
+    event: "media.added",
     attempts: isAnswered ? 4 : 3,
     firstAttemptAt: before(now, 300),
     lastAttemptAt: before(now, isAnswered ? 1 : 30),
@@ -89,7 +89,7 @@ const deliveriesAt = (now: number, isAnswered: boolean): WebhookDelivery[] => [
   {
     id: ANSWERED_DELIVERY,
     subscriptionId: DISCORD,
-    event: 'playback.started',
+    event: "playback.started",
     attempts: 1,
     firstAttemptAt: before(now, 3_600),
     lastAttemptAt: before(now, 3_600),
@@ -143,6 +143,6 @@ const WebhooksPicture = ({ isActed = false }: WebhooksPictureProps) => {
   );
 };
 
-WebhooksPicture.displayName = 'WebhooksPicture';
+WebhooksPicture.displayName = "WebhooksPicture";
 
 export { WebhooksPicture };

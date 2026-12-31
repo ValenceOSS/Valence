@@ -1,18 +1,20 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Switch } from '@ValenceUI/Switch';
-import { TextField } from '@ValenceUI/TextField';
-import { createPlaylist, updatePlaylist } from '@ValenceClient/music/fetchPlaylists';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { draftOfSongRules } from '@ValenceClient/smart/draftOfSongRules';
-import { songRulesOf } from '@ValenceClient/smart/songRulesOf';
-import { SmartRulesEditor } from '@ValenceScreens/components/SmartRulesEditor/SmartRulesEditor';
-import type { PlaylistDialogProps } from './PlaylistDialog.types';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { createPlaylist, updatePlaylist } from "@ValenceClient/music/fetchPlaylists";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { draftOfSongRules } from "@ValenceClient/smart/draftOfSongRules";
+import { songRulesOf } from "@ValenceClient/smart/songRulesOf";
+import { SmartRulesEditor } from "@ValenceScreens/components/SmartRulesEditor/SmartRulesEditor";
+import type { PlaylistDialogProps } from "./PlaylistDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Makes a playlist, or changes one: its name, what it is for, and whether its order means something.
@@ -36,8 +38,8 @@ const PlaylistDialog = ({
   isSmart: isNewSmart = false,
 }: PlaylistDialogProps) => {
   const cache = useQueryClient();
-  const [name, setName] = useState(playlist?.name ?? '');
-  const [description, setDescription] = useState(playlist?.description ?? '');
+  const [name, setName] = useState(playlist?.name ?? "");
+  const [description, setDescription] = useState(playlist?.description ?? "");
   const [isOrdered, setIsOrdered] = useState(playlist?.isOrdered ?? false);
   const [rules, setRules] = useState(() => draftOfSongRules(playlist?.rules ?? null));
   const [isSaving, setIsSaving] = useState(false);
@@ -48,11 +50,11 @@ const PlaylistDialog = ({
   const hasRulesItReads = playlist === undefined || playlist.rules !== null;
   const title = isSmart
     ? isNew
-      ? say('common.newSmartPlaylist')
-      : say('common.editSmartPlaylist')
+      ? t("common.newSmartPlaylist")
+      : t("common.editSmartPlaylist")
     : isNew
-      ? say('common.newPlaylist')
-      : say('common.editPlaylist');
+      ? t("common.newPlaylist")
+      : t("common.editPlaylist");
 
   const [wasOpen, setWasOpen] = useState(isOpen);
 
@@ -60,8 +62,8 @@ const PlaylistDialog = ({
     setWasOpen(isOpen);
 
     if (isOpen) {
-      setName(playlist?.name ?? '');
-      setDescription(playlist?.description ?? '');
+      setName(playlist?.name ?? "");
+      setDescription(playlist?.description ?? "");
       setIsOrdered(playlist?.isOrdered ?? false);
       setRules(draftOfSongRules(playlist?.rules ?? null));
       setProblem(null);
@@ -72,8 +74,8 @@ const PlaylistDialog = ({
   const save = async () => {
     const trimmed = name.trim();
 
-    if (trimmed === '') {
-      setProblem(say('common.aPlaylistNeedsAName'));
+    if (trimmed === "") {
+      setProblem(t("common.aPlaylistNeedsAName"));
 
       return;
     }
@@ -99,7 +101,7 @@ const PlaylistDialog = ({
         )?.id ?? null)
       : (await updatePlaylist(playlist.id, {
             name: trimmed,
-            description: description.trim() === '' ? null : description.trim(),
+            description: description.trim() === "" ? null : description.trim(),
             isOrdered,
             ...(smartRules === null ? {} : { rules: smartRules }),
           }))
@@ -109,9 +111,7 @@ const PlaylistDialog = ({
     setIsSaving(false);
 
     if (saved === null) {
-      setProblem(
-        isNew ? say('common.thatPlaylistCouldNotBeMade') : say('common.thatCouldNotBeSaved'),
-      );
+      setProblem(isNew ? t("common.thatPlaylistCouldNotBeMade") : t("common.thatCouldNotBeSaved"));
 
       return;
     }
@@ -122,65 +122,79 @@ const PlaylistDialog = ({
   };
 
   return (
-    <Dialog label={title} isOpen={isOpen} onClose={onClose}>
-      <DialogTitle title={title} />
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+      focusFirst
+    >
+      <DialogHeader>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-4">
-        <TextField
-          label={say('common.name')}
-          value={name}
-          hasFocusOnMount
-          {...(problem === null ? {} : { error: problem })}
-          onValueChange={(next) => {
-            setName(next);
-            setProblem(null);
-          }}
-        />
-
-        <TextField
-          label={say('common.description')}
-          value={description}
-          placeholder={say('common.description')}
-          onValueChange={setDescription}
-        />
-
-        {isSmart && !hasRulesItReads ? (
-          <p className="text-[0.8125rem] text-text-muted">
-            {say('common.theseRulesComeFromANewerValence')}
-          </p>
-        ) : isSmart ? (
-          <SmartRulesEditor of="songs" draft={rules} isChecked={isChecked} onChange={setRules} />
-        ) : (
-          <>
-            <Switch
-              label={say('common.theOrderMatters')}
-              isOn={isOrdered}
-              onToggle={() => {
-                setIsOrdered((was) => !was);
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          <Field label={t("common.name")} {...(problem === null ? {} : { error: problem })}>
+            <Input
+              value={name}
+              autoFocus
+              onValueChange={(next) => {
+                setName(next);
+                setProblem(null);
               }}
             />
+          </Field>
 
-            <p className="-mt-2 text-[0.8125rem] text-text-muted">
-              {say('common.forChaptersASeriesInRelease')}
+          <Field label={t("common.description")}>
+            <Input
+              value={description}
+              placeholder={t("common.description")}
+              onValueChange={setDescription}
+            />
+          </Field>
+
+          {isSmart && !hasRulesItReads ? (
+            <p className="text-[0.8125rem] text-muted">
+              {t("common.theseRulesComeFromANewerValence")}
             </p>
-          </>
-        )}
+          ) : isSmart ? (
+            <SmartRulesEditor of="songs" draft={rules} isChecked={isChecked} onChange={setRules} />
+          ) : (
+            <>
+              <Switch
+                label={t("common.theOrderMatters")}
+                checked={isOrdered}
+                onCheckedChange={() => {
+                  setIsOrdered((was) => !was);
+                }}
+              />
+
+              <p className="-mt-2 text-[0.8125rem] text-muted">
+                {t("common.forChaptersASeriesInRelease")}
+              </p>
+            </>
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
-          label: isNew ? say('common.create') : say('common.save'),
+          label: isNew ? t("common.create") : t("common.save"),
           onChoose: () => {
             void save();
           },
-          isLoading: isSaving,
+          loading: isSaving,
         }}
       />
     </Dialog>
   );
 };
 
-PlaylistDialog.displayName = 'PlaylistDialog';
+PlaylistDialog.displayName = "PlaylistDialog";
 
 export { PlaylistDialog };

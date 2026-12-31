@@ -1,4 +1,4 @@
-type GetStartedStepStatus = 'open' | 'done' | 'skipped';
+type GetStartedStepStatus = "open" | "done" | "skipped";
 
 type GetStartedStep = {
   id: string;

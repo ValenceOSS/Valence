@@ -1,7 +1,7 @@
-import { randomUUID } from 'node:crypto';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
-import { ArrAppDraftSchema, FulfillingArrAppKindSchema } from '@ValenceContracts/schemas/ArrApp';
+import { randomUUID } from "node:crypto";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { ArrAppDraftSchema, FulfillingArrAppKindSchema } from "@ValenceContracts/schemas/ArrApp";
 import type {
   ArrApp,
   ArrAppChange,
@@ -12,26 +12,26 @@ import type {
   ArrQueueApp,
   ArrQueueItem,
   ProwlarrImport,
-} from '@ValenceContracts/schemas/ArrApp';
-import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
-import type { ArrAppRecord, ArrAppStore } from '@ValenceRequests/arrApps/ArrAppRecord';
-import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
-import type { ProwlarrSync } from '@ValenceRequests/arrApps/createProwlarrSync';
-import { queueItemOf } from '@ValenceRequests/arrApps/queueItemOf';
-import { readArrChoices } from '@ValenceRequests/arrApps/readArrChoices';
-import { readArrQueue } from '@ValenceRequests/arrApps/readArrQueue';
-import { ArrStatusSchema } from '@ValenceRequests/arrApps/schemas/ArrStatusSchema';
+} from "@ValenceContracts/schemas/ArrApp";
+import { ArrAppFailure } from "@ValenceRequests/arrApps/ArrAppFailure";
+import type { ArrAppRecord, ArrAppStore } from "@ValenceRequests/arrApps/ArrAppRecord";
+import type { ArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import type { ProwlarrSync } from "@ValenceRequests/arrApps/createProwlarrSync";
+import { queueItemOf } from "@ValenceRequests/arrApps/queueItemOf";
+import { readArrChoices } from "@ValenceRequests/arrApps/readArrChoices";
+import { readArrQueue } from "@ValenceRequests/arrApps/readArrQueue";
+import { ArrStatusSchema } from "@ValenceRequests/arrApps/schemas/ArrStatusSchema";
 
 type CreateArrAppServiceOptions = {
   store: ArrAppStore;
-  connect: (app: ArrAppRecord) => Pick<ArrCaller, 'read'>;
-  prowlarr: Pick<ProwlarrSync, 'sync' | 'forget'>;
+  connect: (app: ArrAppRecord) => Pick<ArrCaller, "read">;
+  prowlarr: Pick<ProwlarrSync, "sync" | "forget">;
   now?: () => Date;
 };
 
-type Refused = { refused: Said };
+type Refused = { refused: Message };
 
-const UNASKABLE = saying('requests.arrApps.arrAppService.theAppCouldNotBeAsked');
+const UNASKABLE = toMessage("requests.arrApps.arrAppService.theAppCouldNotBeAsked");
 
 /**
  * An app as it may be shown: whether it has a key, and never what the key is.
@@ -44,7 +44,7 @@ const shown = (record: ArrAppRecord): ArrApp => ({
   name: record.name,
   kind: record.kind,
   url: record.url,
-  hasApiKey: record.apiKey !== '',
+  hasApiKey: record.apiKey !== "",
   remotePath: record.remotePath,
   localPath: record.localPath,
   isEnabled: record.isEnabled,
@@ -76,15 +76,15 @@ const createArrAppService = ({
 }: CreateArrAppServiceOptions) => {
   const tryOut = async (record: ArrAppRecord): Promise<ArrAppTest> => {
     try {
-      const status = await connect(record).read('/system/status', ArrStatusSchema);
+      const status = await connect(record).read("/system/status", ArrStatusSchema);
       const answering = status.appName?.toLowerCase() ?? record.kind;
 
       return answering === record.kind
         ? { isWorking: true, problem: null, problemCode: null, version: status.version }
         : {
             isWorking: false,
-            problem: saying('requests.arrApps.arrAppService.thatAddressIsAppNotKind', {
-              app: status.appName ?? '',
+            problem: toMessage("requests.arrApps.arrAppService.thatAddressIsAppNotKind", {
+              app: status.appName ?? "",
               kind: record.kind,
             }),
             problemCode: null,
@@ -93,7 +93,7 @@ const createArrAppService = ({
     } catch (error) {
       return {
         isWorking: false,
-        problem: error instanceof ArrAppFailure ? error.said : UNASKABLE,
+        problem: error instanceof ArrAppFailure ? error.translatable : UNASKABLE,
         problemCode: error instanceof ArrAppFailure ? error.problemCode : null,
         version: null,
       };
@@ -124,7 +124,7 @@ const createArrAppService = ({
       return await ask(record);
     } catch (error) {
       if (error instanceof ArrAppFailure) {
-        return { refused: error.said };
+        return { refused: error.translatable };
       }
 
       throw error;
@@ -161,7 +161,7 @@ const createArrAppService = ({
       const updated = await store.update(id, {
         ...Object.fromEntries(
           Object.entries(change).filter(
-            ([name, value]) => value !== undefined && !(name === 'apiKey' && value === ''),
+            ([name, value]) => value !== undefined && !(name === "apiKey" && value === ""),
           ),
         ),
         updatedAt: now().toISOString(),
@@ -173,7 +173,7 @@ const createArrAppService = ({
     remove: async (id: string): Promise<boolean> => {
       const record = await store.find(id);
 
-      if (record?.kind === 'prowlarr') {
+      if (record?.kind === "prowlarr") {
         await prowlarr.forget(record);
       }
 
@@ -201,7 +201,7 @@ const createArrAppService = ({
 
       return tryOut({
         ...read,
-        apiKey: read.apiKey === '' ? (kept?.apiKey ?? '') : read.apiKey,
+        apiKey: read.apiKey === "" ? (kept?.apiKey ?? "") : read.apiKey,
         id: kept?.id ?? randomUUID(),
         isWorking: null,
         version: null,
@@ -220,30 +220,33 @@ const createArrAppService = ({
         return kind.success
           ? readArrChoices(connect(record), kind.data)
           : Promise.resolve({
-              refused: saying('requests.arrApps.arrAppService.prowlarrTakesNoRequests'),
+              refused: toMessage("requests.arrApps.arrAppService.prowlarrTakesNoRequests"),
             });
       }),
 
     importIndexers: (id: string): Promise<ProwlarrImport | Refused | null> =>
       asking<ProwlarrImport>(id, (record) =>
-        record.kind === 'prowlarr'
+        record.kind === "prowlarr"
           ? prowlarr.sync(record)
           : Promise.resolve({
-              refused: saying('requests.arrApps.arrAppService.onlyProwlarrHasIndexersToImport'),
+              refused: toMessage("requests.arrApps.arrAppService.onlyProwlarrHasIndexersToImport"),
             }),
       ),
 
     syncProwlarr: async (): Promise<
-      Array<{ app: ArrAppRecord; outcome: ProwlarrImport | Said }>
+      Array<{ app: ArrAppRecord; outcome: ProwlarrImport | Message }>
     > => {
-      const synced: Array<{ app: ArrAppRecord; outcome: ProwlarrImport | Said }> = [];
+      const synced: Array<{ app: ArrAppRecord; outcome: ProwlarrImport | Message }> = [];
 
       for (const app of await store.list()) {
-        if (app.kind === 'prowlarr' && app.isEnabled) {
+        if (app.kind === "prowlarr" && app.isEnabled) {
           try {
             synced.push({ app, outcome: await prowlarr.sync(app) });
           } catch (error) {
-            synced.push({ app, outcome: error instanceof ArrAppFailure ? error.said : UNASKABLE });
+            synced.push({
+              app,
+              outcome: error instanceof ArrAppFailure ? error.translatable : UNASKABLE,
+            });
           }
         }
       }
@@ -273,7 +276,7 @@ const createArrAppService = ({
               return {
                 app: {
                   ...app,
-                  problem: error instanceof ArrAppFailure ? error.said : UNASKABLE,
+                  problem: error instanceof ArrAppFailure ? error.translatable : UNASKABLE,
                   problemCode: error instanceof ArrAppFailure ? error.problemCode : null,
                 },
                 items: [],

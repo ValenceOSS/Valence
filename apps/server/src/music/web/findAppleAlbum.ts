@@ -1,21 +1,21 @@
-import { z } from 'zod';
-import { findAppleArtist } from './findAppleArtist';
-import { appleEditionRank } from './appleEditionRank';
-import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
-import { webAlbumTitleKey } from './webAlbumTitleKey';
-import { webNameKey } from './webNameKey';
-import { splitArtists } from '@ValenceServer/music/splitArtists';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { MusicWeb } from './createMusicWeb';
+import { z } from "zod";
+import { findAppleArtist } from "./findAppleArtist";
+import { appleEditionRank } from "./appleEditionRank";
+import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
+import { webAlbumTitleKey } from "./webAlbumTitleKey";
+import { webNameKey } from "./webNameKey";
+import { splitArtists } from "@ValenceServer/music/splitArtists";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { MusicWeb } from "./createMusicWeb";
 
 const AlbumsSchema = z.object({
   results: z
     .array(
       z.object({
-        wrapperType: z.string().catch(''),
+        wrapperType: z.string().catch(""),
         collectionId: z.number().int().catch(0),
-        collectionName: z.string().catch(''),
-        artistName: z.string().catch(''),
+        collectionName: z.string().catch(""),
+        artistName: z.string().catch(""),
         collectionViewUrl: z.string().nullable().catch(null),
         artworkUrl100: z.string().nullable().catch(null),
         primaryGenreName: z.string().nullable().catch(null),
@@ -62,7 +62,7 @@ const findAppleAlbum = async (
     return (read.success ? read.data.results : [])
       .filter(
         (one) =>
-          one.wrapperType === 'collection' && webAlbumTitleKey(one.collectionName) === wanted,
+          one.wrapperType === "collection" && webAlbumTitleKey(one.collectionName) === wanted,
       )
       .toSorted(
         (one, other) =>
@@ -72,7 +72,7 @@ const findAppleAlbum = async (
       );
   };
   const credited = new Set(
-    [album.artistName, ...splitArtists([album.artistName], 'ampersandsAndCommas').slice(0, 1)].map(
+    [album.artistName, ...splitArtists([album.artistName], "ampersandsAndCommas").slice(0, 1)].map(
       webNameKey,
     ),
   );

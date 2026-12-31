@@ -1,13 +1,13 @@
-import { albumsOfMissingSongs } from '@ValenceServer/requests/missingAlbums/albumsOfMissingSongs';
-import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
-import type { PlaylistService } from '@ValenceServer/playlists/PlaylistService';
+import { albumsOfMissingSongs } from "@ValenceServer/requests/missingAlbums/albumsOfMissingSongs";
+import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
+import type { PlaylistService } from "@ValenceServer/playlists/PlaylistService";
 import type {
   MatchedAlbum,
   MissingAlbumMatch,
   MissingAlbumMatcher,
-} from '@ValenceServer/requests/missingAlbums/MissingAlbumMatcher';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+} from "@ValenceServer/requests/missingAlbums/MissingAlbumMatcher";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type Run = {
   keys: string;
@@ -52,12 +52,12 @@ const createMissingAlbumMatcher = ({
   onDone,
   now = () => Date.now(),
 }: {
-  playlists: Pick<PlaylistService, 'read'>;
+  playlists: Pick<PlaylistService, "read">;
   find: (
     songs: readonly PlaylistMissingSong[],
   ) => Promise<(MusicCatalogueHit | null | undefined)[]>;
   onDone: (
-    viewer: Extract<Viewer, { kind: 'account' }>,
+    viewer: Extract<Viewer, { kind: "account" }>,
     playlist: { id: string; name: string },
     tally: { found: number; albums: number },
   ) => void;
@@ -103,7 +103,7 @@ const createMissingAlbumMatcher = ({
 
   const work = async (
     run: Run,
-    viewer: Extract<Viewer, { kind: 'account' }>,
+    viewer: Extract<Viewer, { kind: "account" }>,
     playlist: { id: string; name: string },
   ) => {
     const startedAt = now();
@@ -137,7 +137,7 @@ const createMissingAlbumMatcher = ({
   };
 
   const start = async (
-    viewer: Extract<Viewer, { kind: 'account' }>,
+    viewer: Extract<Viewer, { kind: "account" }>,
     playlistId: string,
   ): Promise<Run | null> => {
     const read = await playlists.read(viewer, playlistId);
@@ -157,7 +157,7 @@ const createMissingAlbumMatcher = ({
     );
     const keys = grouped
       .map((album) => `${album.key}\u0000${album.songCount.toString()}`)
-      .join('\n');
+      .join("\n");
     const runKey = `${viewer.profileId ?? viewer.accountId}:${playlistId}`;
     const running = runs.get(runKey);
 

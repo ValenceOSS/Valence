@@ -1,10 +1,10 @@
-import { and, eq, notExists, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { hidden, library, libraryBlock, profileLibraryBlock } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { fromLinkedServersOnly } from '@ValenceServer/visibility/fromLinkedServersOnly';
-import { notStreamed } from '@ValenceServer/visibility/notStreamed';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { and, eq, notExists, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { hidden, library, libraryBlock, profileLibraryBlock } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { fromLinkedServersOnly } from "@ValenceServer/visibility/fromLinkedServersOnly";
+import { notStreamed } from "@ValenceServer/visibility/notStreamed";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**
  * Which libraries a viewer should be offered at all.
@@ -28,12 +28,12 @@ import type { Viewer } from '@ValenceServer/visibility/Viewer';
  * @returns The condition, or nothing where this viewer is offered everything.
  */
 const librariesVisibleToViewer = (db: AnyValenceDatabase, viewer: Viewer): SQL | undefined => {
-  if (viewer.kind === 'server') {
-    return notStreamed(db, 'library');
+  if (viewer.kind === "server") {
+    return notStreamed(db, "library");
   }
 
-  if (viewer.kind !== 'account') {
-    return and(notStreamed(db, 'library'), fromLinkedServersOnly(db, 'library'));
+  if (viewer.kind !== "account") {
+    return and(notStreamed(db, "library"), fromLinkedServersOnly(db, "library"));
   }
 
   const { accountId, profileId, isAdministrator } = viewer;
@@ -73,8 +73,8 @@ const librariesVisibleToViewer = (db: AnyValenceDatabase, viewer: Viewer): SQL |
         );
 
   return and(
-    notStreamed(db, 'library'),
-    fromLinkedServersOnly(db, 'library'),
+    notStreamed(db, "library"),
+    fromLinkedServersOnly(db, "library"),
     reachable,
     givenToTheProfile,
     unhidden,

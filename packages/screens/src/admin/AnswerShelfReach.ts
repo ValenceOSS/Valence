@@ -26,7 +26,7 @@ type AnswerDatabase = {
   createObjectStore: (name: string, options: { keyPath: string[] }) => AnswerShelfMaker;
   transaction: (
     name: string,
-    mode: 'readonly' | 'readwrite',
+    mode: "readonly" | "readwrite",
   ) => { objectStore: (name: string) => AnswerShelf };
 };
 

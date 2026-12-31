@@ -1,7 +1,7 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { ProfileLibrariesSchema } from '@ValenceContracts/schemas/ProfileLibraries';
-import type { ProfileLibrary } from '@ValenceContracts/schemas/ProfileLibraries';
-import { profilesAddress } from './profilesAddress';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { ProfileLibrariesSchema } from "@ValenceContracts/schemas/ProfileLibraries";
+import type { ProfileLibrary } from "@ValenceContracts/schemas/ProfileLibraries";
+import { profilesAddress } from "./profilesAddress";
 
 /**
  * Each library a profile's account reaches, and what the profile is held to in it.

@@ -1,7 +1,7 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
-type PausedMedia = Pick<MediaSummary, 'id' | 'title'> &
-  Partial<Pick<MediaSummary, 'seriesTitle' | 'seasonNumber' | 'episodeNumber' | 'hasLogo'>>;
+type PausedMedia = Pick<MediaSummary, "id" | "title"> &
+  Partial<Pick<MediaSummary, "seriesTitle" | "seasonNumber" | "episodeNumber" | "hasLogo">>;
 
 type StillWatchingAsk = {
   upNext: PausedMedia;

@@ -1,67 +1,70 @@
-import { Spinner } from '@ValenceUI/Spinner';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  keepPreviousData,
-  useInfiniteQuery,
-  useQuery,
-  useQueryClient,
-} from '@tanstack/react-query';
 import {
   Copy as CopyFilledIcon,
   Download as DownloadFilledIcon,
   Radio as RadioIcon,
   RefreshCw as RefreshCwIcon,
+  Search as SearchIcon,
   Terminal as TerminalIcon,
   X as XIcon,
-} from '@keyline-icons/react/fill';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { AppliedFilters } from '@ValenceUI/AppliedFilters';
-import { BarList } from '@ValenceUI/BarList';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { LogConsole } from '@ValenceScreens/components/ObservabilityPage/components/LogExplorer/components/LogConsole/LogConsole';
-import { Button } from '@ValenceUI/Button';
-import { HeadedSection } from '@ValenceUI/HeadedSection';
-import { Well } from '@ValenceUI/Well';
-import { FilterSplit } from '@ValenceUI/FilterSplit';
-import { Icon } from '@ValenceUI/Icon';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { ScopedField } from '@ValenceUI/ScopedField';
-import { cn } from '@ValenceUI/cn';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
-import { TimeBars } from '@ValenceUI/TimeBars';
-import { notify } from '@ValenceUI/notify';
-import { LOG_LEVELS, LOG_SOURCES } from '@ValenceContracts/schemas/Log';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { describeJobKind } from '@ValenceClient/admin/describeJobKind';
-import { describeLogDay, describeLogTime } from '@ValenceClient/admin/describeLogTime';
-import { describeLogSpan, describeLogTick } from '@ValenceClient/admin/describeLogTick';
-import { logLineAsText } from '@ValenceClient/admin/logLineAsText';
+} from "@keyline-icons/react/fill";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { AppliedFilters } from "@ValenceLabs/core/components/AppliedFilters/AppliedFilters";
+import { BarList } from "@ValenceScreens/components/BarList/BarList";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { LogConsole } from "@ValenceScreens/components/ObservabilityPage/components/LogExplorer/components/LogConsole/LogConsole";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { FilterSplit } from "@ValenceLabs/core/components/FilterSplit/FilterSplit";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { TimeBars } from "@ValenceLabs/graphs/components/TimeBars/TimeBars";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { LOG_LEVELS, LOG_SOURCES } from "@ValenceContracts/schemas/Log";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { describeJobKind } from "@ValenceClient/admin/describeJobKind";
+import { describeLogDay, describeLogTime } from "@ValenceClient/admin/describeLogTime";
+import { describeLogSpan, describeLogTick } from "@ValenceClient/admin/describeLogTick";
+import { logLineAsText } from "@ValenceClient/admin/logLineAsText";
 import {
   logFacetsQueryFor,
   logHistogramQueryFor,
   logQueryFor,
-} from '@ValenceClient/admin/logQueryFor';
-import { logsAsText } from '@ValenceClient/admin/logsAsText';
-import { logSearchFromView } from '@ValenceClient/admin/logSearchFromView';
-import { logViewFromSearch } from '@ValenceClient/admin/logViewFromSearch';
-import { logViewFromSelection } from '@ValenceClient/admin/logViewFromSelection';
-import { logFilterId, logViewSelection } from '@ValenceClient/admin/logViewSelection';
-import { useAnchoredNow } from '@ValenceScreens/admin/useAnchoredNow';
-import { downloadText } from '@ValenceScreens/admin/downloadText';
-import { applyTypedSearch } from '@ValenceScreens/admin/applyTypedSearch';
-import { describeLogLevel } from '@ValenceScreens/admin/describeLogLevel';
-import { LogDetailDialog } from '@ValenceScreens/components/ObservabilityPage/components/LogDetailDialog/LogDetailDialog';
-import { LogLine } from './components/LogLine/LogLine';
-import { timeRangeChoice } from '@ValenceScreens/components/ObservabilityPage/components/TimeRangeMenu/timeRangeChoice';
-import { LevelToggles } from '@ValenceScreens/components/ObservabilityPage/components/LevelToggles/LevelToggles';
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
-import type { LogView } from '@ValenceClient/admin/logView.types';
-import type { LogLevel, LogRecord, LogSort } from '@ValenceContracts/schemas/Log';
-import type { LogExplorerProps } from './LogExplorer.types';
-import { PanelCardMenu } from '@ValenceScreens/components/PanelCardMenu/PanelCardMenu';
-import { say } from '@ValenceI18n/say';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
+} from "@ValenceClient/admin/logQueryFor";
+import { logsAsText } from "@ValenceClient/admin/logsAsText";
+import { logSearchFromView } from "@ValenceClient/admin/logSearchFromView";
+import { logViewFromSearch } from "@ValenceClient/admin/logViewFromSearch";
+import { logViewFromSelection } from "@ValenceClient/admin/logViewFromSelection";
+import { logFilterId, logViewSelection } from "@ValenceClient/admin/logViewSelection";
+import { useAnchoredNow } from "@ValenceScreens/admin/useAnchoredNow";
+import { downloadText } from "@ValenceScreens/admin/downloadText";
+import { applyTypedSearch } from "@ValenceScreens/admin/applyTypedSearch";
+import { describeLogLevel } from "@ValenceScreens/admin/describeLogLevel";
+import { LogDetailDialog } from "@ValenceScreens/components/ObservabilityPage/components/LogDetailDialog/LogDetailDialog";
+import { LogLine } from "./components/LogLine/LogLine";
+import { timeRangeChoice } from "@ValenceScreens/components/ObservabilityPage/components/TimeRangeMenu/timeRangeChoice";
+import { LevelToggles } from "@ValenceScreens/components/ObservabilityPage/components/LevelToggles/LevelToggles";
+import type { FilterGroup } from "@ValenceLabs/core/components/FilterMenu/FilterMenu.types";
+import type { LogView } from "@ValenceClient/admin/logView.types";
+import type { LogLevel, LogRecord, LogSort } from "@ValenceContracts/schemas/Log";
+import type { LogExplorerProps } from "./LogExplorer.types";
+import { PanelCardMenu } from "@ValenceScreens/components/PanelCardMenu/PanelCardMenu";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 
 const LIVE_EVERY_MS = 3000;
 
@@ -69,24 +72,24 @@ const TYPING_MS = 350;
 
 const SORTS: readonly { id: LogSort; label: string; detail: string }[] = [
   {
-    id: 'newest',
-    label: say('common.newestFirst'),
-    detail: say('common.newestFirst'),
+    id: "newest",
+    label: t("common.newestFirst"),
+    detail: t("common.newestFirst"),
   },
   {
-    id: 'oldest',
-    label: say('common.oldestFirst'),
-    detail: say('common.oldestFirst'),
+    id: "oldest",
+    label: t("common.oldestFirst"),
+    detail: t("common.oldestFirst"),
   },
   {
-    id: 'severest',
-    label: say('screens.observabilityPage.logExplorer.mostSeriousFirst'),
-    detail: say('screens.observabilityPage.logExplorer.errorsThenWarnings'),
+    id: "severest",
+    label: t("screens.observabilityPage.logExplorer.mostSeriousFirst"),
+    detail: t("screens.observabilityPage.logExplorer.errorsThenWarnings"),
   },
   {
-    id: 'busiest',
-    label: say('screens.observabilityPage.logExplorer.mostRepeatedFirst'),
-    detail: say('screens.observabilityPage.logExplorer.whatKeepsHappening'),
+    id: "busiest",
+    label: t("screens.observabilityPage.logExplorer.mostRepeatedFirst"),
+    detail: t("screens.observabilityPage.logExplorer.whatKeepsHappening"),
   },
 ];
 
@@ -95,9 +98,9 @@ const writeToClipboard = async (text: string): Promise<void> => {
 };
 
 const LOCAL_ZONE =
-  new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' })
+  new Intl.DateTimeFormat(undefined, { timeZoneName: "short" })
     .formatToParts(new Date())
-    .find((part) => part.type === 'timeZoneName')?.value ?? '';
+    .find((part) => part.type === "timeZoneName")?.value ?? "";
 
 /**
  * Reads the server's log the way an operator investigates with it: a graph of what happened when,
@@ -227,7 +230,7 @@ const LogExplorer = ({
   const { hasNextPage, isFetchingNextPage, fetchNextPage } = askedLogs;
   const scroller = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLLIElement>(null);
-  const canWatchTheEnd = typeof IntersectionObserver !== 'undefined';
+  const canWatchTheEnd = typeof IntersectionObserver !== "undefined";
 
   useEffect(() => {
     const end = sentinel.current;
@@ -242,7 +245,7 @@ const LogExplorer = ({
           void fetchNextPage();
         }
       },
-      { root: scroller.current, rootMargin: '0px 0px 240px 0px' },
+      { root: scroller.current, rootMargin: "0px 0px 240px 0px" },
     );
 
     watcher.observe(end);
@@ -265,7 +268,7 @@ const LogExplorer = ({
   const withLevels = (filters: ReadonlySet<string>): LogView =>
     logViewFromSelection(
       view,
-      new Set([...filters, ...view.levels.map((level) => logFilterId('level', level))]),
+      new Set([...filters, ...view.levels.map((level) => logFilterId("level", level))]),
     );
 
   const toggleLevel = (level: LogLevel) => {
@@ -286,20 +289,23 @@ const LogExplorer = ({
     [definitions, view.jobKinds],
   );
   const labels = useMemo(
-    () => new Map(definitions.map((definition) => [definition.kind, sayAgain(definition.label)])),
+    () =>
+      new Map(
+        definitions.map((definition) => [definition.kind, translateMessage(definition.label)]),
+      ),
     [definitions],
   );
   const selection = useMemo(
-    () => new Set([...logViewSelection(view)].filter((id) => !id.startsWith('level:'))),
+    () => new Set([...logViewSelection(view)].filter((id) => !id.startsWith("level:"))),
     [view],
   );
   const groups = useMemo<FilterGroup[]>(() => {
     const identifiers = [
-      ['job', view.ids.jobId, say('common.job')],
-      ['library', view.ids.libraryId, say('common.library')],
-      ['media', view.ids.mediaId, say('common.media')],
-      ['session', view.ids.sessionId, say('common.session')],
-      ['request', view.ids.requestId, say('common.request')],
+      ["job", view.ids.jobId, t("common.job")],
+      ["library", view.ids.libraryId, t("common.library")],
+      ["media", view.ids.mediaId, t("common.media")],
+      ["session", view.ids.sessionId, t("common.session")],
+      ["request", view.ids.requestId, t("common.request")],
     ].flatMap(([key, value, name]) =>
       key === undefined || value === undefined || name === undefined
         ? []
@@ -308,24 +314,22 @@ const LogExplorer = ({
 
     return [
       {
-        name: say('common.source'),
+        name: t("common.source"),
         options: LOG_SOURCES.map((source) => ({
-          id: logFilterId('source', source),
+          id: logFilterId("source", source),
           label: source,
         })),
       },
       {
-        name: say('common.job'),
+        name: t("common.job"),
         options: kindOptions.map((kind) => ({
-          id: logFilterId('kind', kind),
+          id: logFilterId("kind", kind),
           label: describeJobKind(kind, labels),
         })),
       },
       ...(identifiers.length === 0
         ? []
-        : [
-            { name: say('screens.observabilityPage.logExplorer.identifier'), options: identifiers },
-          ]),
+        : [{ name: t("screens.observabilityPage.logExplorer.identifier"), options: identifiers }]),
     ];
   }, [kindOptions, labels, view.ids]);
 
@@ -333,7 +337,7 @@ const LogExplorer = ({
 
   const copyVisible = () => {
     void copy(logsAsText(records)).then(() => {
-      notify.worked(say('common.copiedToTheClipboard'));
+      worked(t("common.copiedToTheClipboard"));
     });
   };
 
@@ -348,7 +352,7 @@ const LogExplorer = ({
             <li
               key={`day-${record.id}`}
               role="separator"
-              className="bg-[var(--surface-hover)] px-3 py-1 text-[0.6875rem] font-medium text-text-muted"
+              className="bg-wash px-3 py-1 text-[0.6875rem] font-medium text-muted"
             >
               {describeLogDay(record.atMs)}
             </li>,
@@ -377,7 +381,7 @@ const LogExplorer = ({
         }}
         onCopy={() => {
           void copy(logLineAsText(record)).then(() => {
-            notify.worked(say('screens.observabilityPage.logExplorer.copiedTheLine'));
+            worked(t("screens.observabilityPage.logExplorer.copiedTheLine"));
           });
         }}
         onTrace={onTraceJob}
@@ -389,46 +393,32 @@ const LogExplorer = ({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <ScopedField
-          label={say('screens.observabilityPage.logExplorer.searchTheLog')}
-          isLabelHidden
-          placeholder={say('screens.observabilityPage.logExplorer.searchOrFilterWithLevelError')}
-          value={typed}
-          className="min-w-64 flex-1"
-          onValueChange={(next) => {
-            const applied = applyTypedSearch(next, view);
+        <div className="min-w-56 flex-1">
+          <Input
+            size="sm"
+            icon={SearchIcon}
+            type="search"
+            aria-label={t("screens.observabilityPage.logExplorer.searchTheLog")}
+            placeholder={t("screens.observabilityPage.logExplorer.searchOrFilterWithLevelError")}
+            value={typed}
+            onValueChange={(next) => {
+              const applied = applyTypedSearch(next, view);
 
-            setTyped(applied.typed);
+              setTyped(applied.typed);
 
-            if (applied.view !== view) {
-              said.current = applied.typed.trim();
-              onSearchChange(logSearchFromView(applied.view, applied.typed.trim()));
-              setAnchor();
-            }
-          }}
-          choices={[
-            timeRangeChoice(search, onSearchChange),
-            {
-              label: say('common.order'),
-              options: SORTS.map((sort) => ({
-                id: sort.id,
-                label: sort.label,
-                detail: sort.detail,
-              })),
-              value: view.sort,
-              onChange: (id) => {
-                const sort = SORTS.find((one) => one.id === id);
-
-                if (sort !== undefined) {
-                  change({ ...view, sort: sort.id });
-                }
-              },
-            },
-          ]}
-        />
+              if (applied.view !== view) {
+                said.current = applied.typed.trim();
+                onSearchChange(logSearchFromView(applied.view, applied.typed.trim()));
+                setAnchor();
+              }
+            }}
+          />
+        </div>
 
         <FilterSplit
-          label={say('screens.observabilityPage.logExplorer.filterTheLog')}
+          size="sm"
+          scope={timeRangeChoice(search, onSearchChange)}
+          label={t("screens.observabilityPage.logExplorer.filterTheLog")}
           groups={groups}
           selected={selection}
           onChange={(next) => {
@@ -436,16 +426,35 @@ const LogExplorer = ({
           }}
         />
 
-        <div className={JOINED_LOOKS.track}>
+        <div className="w-40 shrink-0">
+          <Select
+            size="sm"
+            aria-label={t("common.order")}
+            value={view.sort}
+            onValueChange={(id) => {
+              const sort = SORTS.find((one) => one.id === id);
+
+              if (sort !== undefined) {
+                change({ ...view, sort: sort.id });
+              }
+            }}
+          >
+            {SORTS.map((one) => (
+              <SelectItem key={one.id} value={one.id} detail={one.detail}>
+                {one.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </div>
+
+        <ButtonGroup
+          label={t("screens.observabilityPage.logExplorer.filterTheLog")}
+          variant="secondary"
+        >
           <Button
-            variant="bare"
-            size="none"
-            aria-pressed={isLive}
-            className={cn(
-              JOINED_LOOKS.segment,
-              'inline-flex items-center',
-              isLive ? 'bg-[var(--surface-active)]' : '',
-            )}
+            variant="secondary"
+            size="sm"
+            pressed={isLive}
             onClick={() => {
               if (!isLive) {
                 void cache.cancelQueries({ queryKey: logPages.queryKey }).then(() => {
@@ -459,40 +468,38 @@ const LogExplorer = ({
 
               setIsLive(!isLive);
             }}
+            icon={RadioIcon}
           >
-            <Icon of={RadioIcon} size={15} />
-            {say('common.live')}
+            {t("common.live")}
           </Button>
 
           <Button
-            variant="bare"
-            size="none"
-            label={say('screens.observabilityPage.logExplorer.readTheLogAgain')}
-            className={cn(JOINED_LOOKS.segment, 'inline-flex items-center px-2.5')}
+            variant="secondary"
+            size="sm"
+            label={t("screens.observabilityPage.logExplorer.readTheLogAgain")}
             onClick={() => {
               setAnchor();
             }}
-          >
-            <Icon of={RefreshCwIcon} size={16} />
-          </Button>
+            icon={RefreshCwIcon}
+          />
 
           <PanelCardMenu
-            isSegment
-            label={say('screens.mediaDetailDialog.moreToDoWithThis')}
+            size="sm"
+            label={t("screens.mediaDetailDialog.moreToDoWithThis")}
             groups={[
               {
                 items: [
                   {
-                    id: 'copy',
-                    label: say('screens.observabilityPage.logExplorer.copyTheseLines'),
-                    icon: <Icon of={CopyFilledIcon} size={15} />,
+                    id: "copy",
+                    label: t("screens.observabilityPage.logExplorer.copyTheseLines"),
+                    icon: CopyFilledIcon,
                     isDisabled: records.length === 0,
                     onChoose: copyVisible,
                   },
                   {
-                    id: 'download',
-                    label: say('screens.observabilityPage.logExplorer.downloadTheseLines'),
-                    icon: <Icon of={DownloadFilledIcon} size={15} />,
+                    id: "download",
+                    label: t("screens.observabilityPage.logExplorer.downloadTheseLines"),
+                    icon: DownloadFilledIcon,
                     isDisabled: records.length === 0,
                     onChoose: () => {
                       download(
@@ -504,22 +511,22 @@ const LogExplorer = ({
                 ],
               },
               {
-                name: say('common.view'),
+                name: t("common.view"),
                 items: [
                   {
-                    id: 'wrap',
+                    id: "wrap",
                     label: isWrapped
-                      ? say('screens.observabilityPage.logExplorer.cutLongLinesShort')
-                      : say('screens.observabilityPage.logExplorer.wrapLongLines'),
+                      ? t("screens.observabilityPage.logExplorer.cutLongLinesShort")
+                      : t("screens.observabilityPage.logExplorer.wrapLongLines"),
                     onChoose: () => {
                       setIsWrapped((was) => !was);
                     },
                   },
                   {
-                    id: 'time',
+                    id: "time",
                     label: hasTime
-                      ? say('screens.observabilityPage.logExplorer.hideTheTime')
-                      : say('screens.observabilityPage.logExplorer.showTheTime'),
+                      ? t("screens.observabilityPage.logExplorer.hideTheTime")
+                      : t("screens.observabilityPage.logExplorer.showTheTime"),
                     onChoose: () => {
                       setHasTime((was) => !was);
                     },
@@ -528,7 +535,7 @@ const LogExplorer = ({
               },
             ]}
           />
-        </div>
+        </ButtonGroup>
       </div>
 
       {applied.size === 0 && view.zoom === null ? null : (
@@ -560,7 +567,7 @@ const LogExplorer = ({
                 change({ ...view, zoom: null });
               }}
             >
-              {say('screens.observabilityPage.logExplorer.zoomedToFromMsUntilMs', {
+              {t("screens.observabilityPage.logExplorer.zoomedToFromMsUntilMs", {
                 fromMs: describeLogTime(view.zoom.fromMs),
                 untilMs: describeLogTime(view.zoom.untilMs),
               })}
@@ -570,7 +577,7 @@ const LogExplorer = ({
         </div>
       )}
 
-      <Well className="flex flex-col gap-3">
+      <Card look="well" className="flex flex-col gap-3">
         <LevelToggles
           histogram={histogram}
           levels={view.levels}
@@ -580,7 +587,9 @@ const LogExplorer = ({
 
         {histogram === undefined ? null : (
           <TimeBars
-            hasLegend={false}
+            empty={t("ui.timeBars.nothingInThisTime")}
+            pickHint={t("ui.timeBars.dragAcrossTheBarsToZoom")}
+            legend={false}
             bars={histogram.buckets.map((bucket) => ({
               atMs: bucket.atMs,
               values: {
@@ -596,7 +605,7 @@ const LogExplorer = ({
               colour: describeLogLevel(level).colour,
             }))}
             bucketMs={histogram.bucketMs}
-            label={say('screens.observabilityPage.logExplorer.howManyEventsTheLogHolds')}
+            label={t("screens.observabilityPage.logExplorer.howManyEventsTheLogHolds")}
             formatTick={(atMs) => describeLogTick(atMs, spanMs)}
             formatSpan={describeLogSpan}
             onPickRange={(fromMs, untilMs) => {
@@ -604,18 +613,15 @@ const LogExplorer = ({
             }}
           />
         )}
-      </Well>
+      </Card>
 
       <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <HeadedSection
-          isInset
-          title={say('screens.observabilityPage.logExplorer.logLines')}
+        <Section
+          inset
+          title={t("screens.observabilityPage.logExplorer.logLines")}
           actions={
             <div className="flex items-center gap-3">
-              <span
-                aria-live="polite"
-                className="text-xs tabular-nums text-text-muted max-sm:hidden"
-              >
+              <span aria-live="polite" className="text-xs tabular-nums text-muted max-sm:hidden">
                 <Sentence
                   words="screens.observabilityPage.logExplorer.showingShownOfTotal"
                   fillings={{
@@ -625,18 +631,17 @@ const LogExplorer = ({
                 />
               </span>
 
-              <SegmentedRow
-                label={say('common.view')}
+              <ToggleGroup
+                label={t("common.view")}
                 size="xs"
-                items={[
-                  { id: 'table', label: say('screens.logExplorer.asATable') },
-                  { id: 'console', label: say('screens.logExplorer.asTheConsole') },
-                ]}
-                value={isConsole ? 'console' : 'table'}
-                onSelect={(id) => {
-                  setIsConsole(id === 'console');
+                value={isConsole ? "console" : "table"}
+                onValueChange={(id) => {
+                  setIsConsole(id === "console");
                 }}
-              />
+              >
+                <Toggle value="table">{t("screens.logExplorer.asATable")}</Toggle>
+                <Toggle value="console">{t("screens.logExplorer.asTheConsole")}</Toggle>
+              </ToggleGroup>
             </div>
           }
         >
@@ -646,45 +651,42 @@ const LogExplorer = ({
               className="max-h-[70svh] overflow-y-auto overscroll-contain lg:absolute lg:inset-0 lg:max-h-none"
             >
               {askedLogs.isPending ? (
-                <p className="py-6 text-sm text-text-muted">
-                  {say('screens.observabilityPage.logExplorer.readingTheLog')}
+                <p className="py-6 text-sm text-muted">
+                  {t("screens.observabilityPage.logExplorer.readingTheLog")}
                 </p>
               ) : records.length === 0 ? (
-                <NothingHere
-                  of={TerminalIcon}
-                  title={say('screens.observabilityPage.logExplorer.noLogLinesMatchThis')}
-                  detail={say('screens.observabilityPage.logExplorer.tryALongerTimeRangeOr')}
+                <EmptyState
+                  size="compact"
+                  icon={TerminalIcon}
+                  title={t("screens.observabilityPage.logExplorer.noLogLinesMatchThis")}
+                  detail={t("screens.observabilityPage.logExplorer.tryALongerTimeRangeOr")}
                 />
               ) : (
                 <>
                   {isConsole ? <LogConsole records={records} isWrapped={isWrapped} /> : null}
                   <ul
-                    aria-label={say('screens.observabilityPage.logExplorer.logLines')}
-                    className="flex flex-col gap-0.5 [&>li:nth-child(even):not([class*='bg-'])]:bg-[var(--surface-hover)]/50"
+                    aria-label={t("screens.observabilityPage.logExplorer.logLines")}
+                    className="flex flex-col gap-0.5 [&>li:nth-child(even):not([class*='bg-'])]:bg-wash/50"
                   >
                     {isConsole ? null : (
                       <li
                         aria-hidden
-                        className="sticky top-0 z-10 flex gap-4 border-b border-[var(--surface-line)] bg-[var(--card-shell)] px-3 py-2.5 text-[0.8125rem] text-text-muted"
+                        className="sticky top-0 z-10 flex gap-4 border-b border-line bg-raised px-3 py-2.5 text-[0.8125rem] text-muted"
                       >
                         <span className="w-28 shrink-0">
-                          {say('screens.logExplorer.timeInZone', { zone: LOCAL_ZONE })}
+                          {t("screens.logExplorer.timeInZone", { zone: LOCAL_ZONE })}
                         </span>
-                        <span className="w-16 shrink-0">
-                          {say('screens.logDetailDialog.level')}
-                        </span>
-                        <span className="hidden w-24 shrink-0 sm:block">
-                          {say('common.source')}
-                        </span>
-                        <span>{say('screens.adminArea.sessionCard.message')}</span>
+                        <span className="w-24 shrink-0">{t("screens.logDetailDialog.level")}</span>
+                        <span className="hidden w-24 shrink-0 sm:block">{t("common.source")}</span>
+                        <span>{t("screens.adminArea.sessionCard.message")}</span>
                       </li>
                     )}
 
                     {isConsole ? null : lines}
 
-                    <li ref={sentinel} className="flex justify-center py-3 text-xs text-text-muted">
+                    <li ref={sentinel} className="flex justify-center py-3 text-xs text-muted">
                       {isFetchingNextPage ? (
-                        say('screens.observabilityPage.logExplorer.loadingMore')
+                        t("screens.observabilityPage.logExplorer.loadingMore")
                       ) : hasNextPage ? (
                         canWatchTheEnd && !isLive ? null : (
                           <Button
@@ -694,13 +696,13 @@ const LogExplorer = ({
                               void fetchNextPage();
                             }}
                           >
-                            {say('common.showMore')}
+                            {t("common.showMore")}
                           </Button>
                         )
                       ) : records.length < total ? (
-                        say('screens.observabilityPage.logExplorer.thatIsAsFarBackAs')
+                        t("screens.observabilityPage.logExplorer.thatIsAsFarBackAs")
                       ) : (
-                        say('screens.observabilityPage.logExplorer.thatIsEverything')
+                        t("screens.observabilityPage.logExplorer.thatIsEverything")
                       )}
                     </li>
                   </ul>
@@ -708,20 +710,20 @@ const LogExplorer = ({
               )}
             </div>
           </div>
-        </HeadedSection>
+        </Section>
 
         <div className="flex flex-col gap-6">
-          <HeadedSection isInset title={say('screens.observabilityPage.logExplorer.topSources')}>
+          <Section inset title={t("screens.observabilityPage.logExplorer.topSources")}>
             {askedFacets.isPending ? (
-              <Spinner isCentered size="sm" label={say('common.loading')} />
+              <Spinner center="area" size="sm" label={t("common.loading")} />
             ) : (
               <BarList
-                label={say('screens.observabilityPage.logExplorer.sourcesThatLoggedTheMost')}
-                heading={say('common.source')}
-                valueHeading={say('common.events')}
-                emptyMessage={say('screens.observabilityPage.logExplorer.nothingLoggedInThisTime')}
+                label={t("screens.observabilityPage.logExplorer.sourcesThatLoggedTheMost")}
+                heading={t("common.source")}
+                valueHeading={t("common.events")}
+                emptyMessage={t("screens.observabilityPage.logExplorer.nothingLoggedInThisTime")}
                 items={(askedFacets.data?.sources ?? []).map((facet) => ({
-                  id: logFilterId('source', facet.value),
+                  id: logFilterId("source", facet.value),
                   label: facet.value,
                   value: facet.events,
                 }))}
@@ -729,19 +731,19 @@ const LogExplorer = ({
                 onChoose={narrowTo}
               />
             )}
-          </HeadedSection>
+          </Section>
 
-          <HeadedSection isInset title={say('screens.observabilityPage.logExplorer.topJobs')}>
+          <Section inset title={t("screens.observabilityPage.logExplorer.topJobs")}>
             {askedFacets.isPending ? (
-              <Spinner isCentered size="sm" label={say('common.loading')} />
+              <Spinner center="area" size="sm" label={t("common.loading")} />
             ) : (
               <BarList
-                label={say('screens.observabilityPage.logExplorer.kindsOfJobThatLoggedThe')}
-                heading={say('common.job')}
-                valueHeading={say('common.events')}
-                emptyMessage={say('screens.observabilityPage.logExplorer.noJobLoggedInThisTime')}
+                label={t("screens.observabilityPage.logExplorer.kindsOfJobThatLoggedThe")}
+                heading={t("common.job")}
+                valueHeading={t("common.events")}
+                emptyMessage={t("screens.observabilityPage.logExplorer.noJobLoggedInThisTime")}
                 items={(askedFacets.data?.jobKinds ?? []).map((facet) => ({
-                  id: logFilterId('kind', facet.value),
+                  id: logFilterId("kind", facet.value),
                   label: describeJobKind(facet.value, labels),
                   value: facet.events,
                 }))}
@@ -749,7 +751,7 @@ const LogExplorer = ({
                 onChoose={narrowTo}
               />
             )}
-          </HeadedSection>
+          </Section>
         </div>
       </div>
 
@@ -768,6 +770,6 @@ const LogExplorer = ({
   );
 };
 
-LogExplorer.displayName = 'LogExplorer';
+LogExplorer.displayName = "LogExplorer";
 
 export { LogExplorer };

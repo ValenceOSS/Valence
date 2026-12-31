@@ -1,26 +1,26 @@
-import { theSheetsAsked } from '@ValenceMobile/platform/theSheetsAsked';
-import { renderHook, waitFor } from '@testing-library/react-native';
-import { fetchAlbum } from '@ValenceClient/music/fetchMusic';
-import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import { anAlbum } from '@ValenceMobile/testing/anAlbum';
-import { askWhichPlaylist } from '@ValenceMobile/music/askWhichPlaylist';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
-import { useAskAboutAnAlbum } from './useAskAboutAnAlbum';
+import { theSheetsAsked } from "@ValenceMobile/platform/theSheetsAsked";
+import { renderHook, waitFor } from "@testing-library/react-native";
+import { fetchAlbum } from "@ValenceClient/music/fetchMusic";
+import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import { anAlbum } from "@ValenceMobile/testing/anAlbum";
+import { askWhichPlaylist } from "@ValenceMobile/music/askWhichPlaylist";
+import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
+import { useAskAboutAnAlbum } from "./useAskAboutAnAlbum";
 
-jest.mock('@ValenceClient/music/fetchMusic', () => ({
-  ...jest.requireActual<object>('@ValenceClient/music/fetchMusic'),
+jest.mock("@ValenceClient/music/fetchMusic", () => ({
+  ...jest.requireActual<object>("@ValenceClient/music/fetchMusic"),
   fetchAlbum: jest.fn(),
 }));
 
-jest.mock('@ValenceClient/music/useMyPlaylists');
+jest.mock("@ValenceClient/music/useMyPlaylists");
 
-jest.mock('@ValenceMobile/music/askWhichPlaylist');
+jest.mock("@ValenceMobile/music/askWhichPlaylist");
 
-const ALBUM = { id: 'album', title: 'Even In Arcadia' };
+const ALBUM = { id: "album", title: "Even In Arcadia" };
 
 const pick = (label: string) => {
-  jest.spyOn(theSheetsAsked(), 'ask').mockImplementation((sheet, picked) => {
+  jest.spyOn(theSheetsAsked(), "ask").mockImplementation((sheet, picked) => {
     picked(sheet.options.indexOf(label));
   });
 };
@@ -38,21 +38,21 @@ beforeEach(() => {
   thePhonesMusicPlayer().stop();
 });
 
-describe('useAskAboutAnAlbum', () => {
-  it('offers what can be done with the album, named for it', async () => {
-    const sheet = jest.spyOn(theSheetsAsked(), 'ask').mockImplementation(jest.fn());
+describe("useAskAboutAnAlbum", () => {
+  it("offers what can be done with the album, named for it", async () => {
+    const sheet = jest.spyOn(theSheetsAsked(), "ask").mockImplementation(jest.fn());
 
     await asking();
 
     expect(sheet.mock.calls[0]?.[0]).toMatchObject({
-      title: 'Even In Arcadia',
-      options: ['Play', 'Shuffle', 'Play next', 'Add to queue', 'Add to playlist…', 'Cancel'],
+      title: "Even In Arcadia",
+      options: ["Play", "Shuffle", "Play next", "Add to queue", "Add to playlist…", "Cancel"],
       cancelButtonIndex: 5,
     });
   });
 
-  it('plays the album from its first song', async () => {
-    pick('Play');
+  it("plays the album from its first song", async () => {
+    pick("Play");
 
     await asking();
 
@@ -61,13 +61,13 @@ describe('useAskAboutAnAlbum', () => {
     });
   });
 
-  it('puts the album in a playlist, reading its songs only once one is chosen', async () => {
-    pick('Add to playlist…');
+  it("puts the album in a playlist, reading its songs only once one is chosen", async () => {
+    pick("Add to playlist…");
 
     await asking();
 
     expect(askWhichPlaylist).toHaveBeenCalledWith(
-      'Even In Arcadia',
+      "Even In Arcadia",
       expect.any(Function),
       [],
       expect.any(Function),

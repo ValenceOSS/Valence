@@ -1,15 +1,15 @@
-import { isSafeWebhookUrl } from '@ValenceServer/webhooks/isSafeWebhookUrl';
-import { PluginRefusalError } from '@ValenceServer/plugins/broker/PluginRefusalError';
-import { openPinnedRequest } from '@ValenceCore/network/openPinnedRequest';
-import { PinnedRequestRefusal } from '@ValenceCore/network/PinnedRequestRefusal';
-import type { Resolver, Transport } from '@ValenceCore/network/openPinnedRequest';
-import type { DevHost } from '@ValenceCore/network/readDevHosts';
+import { isSafeWebhookUrl } from "@ValenceServer/webhooks/isSafeWebhookUrl";
+import { PluginRefusalError } from "@ValenceServer/plugins/broker/PluginRefusalError";
+import { openPinnedRequest } from "@ValenceCore/network/openPinnedRequest";
+import { PinnedRequestRefusal } from "@ValenceCore/network/PinnedRequestRefusal";
+import type { Resolver, Transport } from "@ValenceCore/network/openPinnedRequest";
+import type { DevHost } from "@ValenceCore/network/readDevHosts";
 
 type PluginFetchInit = {
-  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | undefined;
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | undefined;
   headers?: Record<string, string> | undefined;
   body?: string | Buffer | undefined;
-  as?: 'text' | 'base64' | undefined;
+  as?: "text" | "base64" | undefined;
 };
 
 type PluginFetchResponse = {
@@ -20,7 +20,7 @@ type PluginFetchResponse = {
 
 type CreatePluginFetchOptions = {
   pluginId: string;
-  hosts: readonly string[] | 'any';
+  hosts: readonly string[] | "any";
   localOrigins?: readonly string[];
   isAllowedLocalAddress?: (address: string) => boolean;
   transport?: Transport;
@@ -74,35 +74,35 @@ const createPluginFetch = ({
 }: CreatePluginFetchOptions): { fetch: PluginFetch; fetchBytes: PluginFetchBytes } => {
   const refuse = (refusal: PinnedRequestRefusal): never => {
     switch (refusal.reason) {
-      case 'notHttps':
-        throw new PluginRefusalError('A plugin may only fetch https addresses.', {
+      case "notHttps":
+        throw new PluginRefusalError("A plugin may only fetch https addresses.", {
           cause: refusal,
         });
-      case 'credentials':
-        throw new PluginRefusalError('A plugin may not put credentials in an address.', {
+      case "credentials":
+        throw new PluginRefusalError("A plugin may not put credentials in an address.", {
           cause: refusal,
         });
-      case 'port':
-        throw new PluginRefusalError('A plugin may only fetch on the standard port.', {
+      case "port":
+        throw new PluginRefusalError("A plugin may only fetch on the standard port.", {
           cause: refusal,
         });
-      case 'host':
+      case "host":
         throw new PluginRefusalError(`This plugin may not reach ${refusal.hostname}.`, {
           cause: refusal,
         });
-      case 'resolvesPrivately':
+      case "resolvesPrivately":
         throw new PluginRefusalError(
           `${refusal.hostname} resolves somewhere a plugin may not reach.`,
           {
             cause: refusal,
           },
         );
-      case 'redirects':
-        throw new PluginRefusalError('The plugin’s request was redirected too many times.', {
+      case "redirects":
+        throw new PluginRefusalError("The plugin’s request was redirected too many times.", {
           cause: refusal,
         });
-      case 'slow':
-        throw new PluginRefusalError('The plugin’s request took too long.', { cause: refusal });
+      case "slow":
+        throw new PluginRefusalError("The plugin’s request took too long.", { cause: refusal });
     }
   };
 
@@ -113,7 +113,7 @@ const createPluginFetch = ({
     const parsed = URL.parse(address);
     const isLocal = parsed !== null && localOrigins.includes(parsed.origin);
 
-    if (!isLocal && parsed !== null && parsed.protocol === 'https:' && !isSafeWebhookUrl(address)) {
+    if (!isLocal && parsed !== null && parsed.protocol === "https:" && !isSafeWebhookUrl(address)) {
       throw new PluginRefusalError(`This plugin may not reach ${parsed.hostname}.`);
     }
 
@@ -159,7 +159,7 @@ const createPluginFetch = ({
 
         if (received > mostBytes) {
           answer.body.destroy();
-          throw new PluginRefusalError('The answer was larger than a plugin may read.');
+          throw new PluginRefusalError("The answer was larger than a plugin may read.");
         }
 
         parts.push(part);
@@ -182,7 +182,7 @@ const createPluginFetch = ({
       return {
         status: answer.status,
         headers: answer.headers,
-        text: answer.body.toString(init.as === 'base64' ? 'base64' : 'utf8'),
+        text: answer.body.toString(init.as === "base64" ? "base64" : "utf8"),
       };
     },
     fetchBytes: (address) => follow(address, {}),

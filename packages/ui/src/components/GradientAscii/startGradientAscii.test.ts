@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
-import { startGradientAscii } from './startGradientAscii';
-import type { GradientAsciiLook } from './GradientAscii.types';
+import { describe, expect, it } from "vitest";
+import { startGradientAscii } from "./startGradientAscii";
+import type { GradientAsciiLook } from "./GradientAscii.types";
 
 const LOOK: GradientAsciiLook = {
-  colours: ['#0a3f9e', '#0066ff'],
-  shape: 'horizon',
-  characters: ' .:',
+  colours: ["#0a3f9e", "#0066ff"],
+  shape: "horizon",
+  characters: " .:",
   cellSize: 18,
   density: 0.8,
   glyphOpacity: 0.85,
@@ -16,15 +16,15 @@ const LOOK: GradientAsciiLook = {
   speed: 1,
   gradientOpacity: 0.9,
   grain: 0.08,
-  fontFamily: 'monospace',
+  fontFamily: "monospace",
   isStill: false,
   isInteractive: true,
 };
 
-describe('startGradientAscii', () => {
-  it('draws nothing where the browser has no WebGL 2', () => {
-    const container = document.createElement('div');
-    const canvas = document.createElement('canvas');
+describe("startGradientAscii", () => {
+  it("draws nothing where the browser has no WebGL 2", () => {
+    const container = document.createElement("div");
+    const canvas = document.createElement("canvas");
 
     expect(startGradientAscii(container, canvas, () => LOOK)).toBeNull();
   });

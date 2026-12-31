@@ -1,16 +1,16 @@
-import type { CalendarState } from '@ValenceContracts/schemas/ReleaseCalendar';
-import type { RequestItemState } from '@ValenceContracts/schemas/MediaRequest';
+import type { CalendarState } from "@ValenceContracts/schemas/ReleaseCalendar";
+import type { RequestItemState } from "@ValenceContracts/schemas/MediaRequest";
 
 const STATE_OF_ITEM: Readonly<Record<RequestItemState, CalendarState>> = {
-  waiting: 'notOutYet',
-  wanted: 'wanted',
-  failed: 'wanted',
-  searching: 'downloading',
-  chosen: 'downloading',
-  downloading: 'downloading',
-  filing: 'downloading',
-  filed: 'downloading',
-  available: 'available',
+  waiting: "notOutYet",
+  wanted: "wanted",
+  failed: "wanted",
+  searching: "downloading",
+  chosen: "downloading",
+  downloading: "downloading",
+  filing: "downloading",
+  filed: "downloading",
+  available: "available",
 };
 
 /**

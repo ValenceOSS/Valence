@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Valence's own plan reason codes and playback modes, which its apps match on and no person reads */
-import { saying } from '@ValenceI18n/saying';
-import type { JellyfinContext } from '@ValenceClient/jellyfin/JellyfinContext';
-import type { JellyfinMediaSource } from '@ValenceClient/jellyfin/JellyfinSchemas';
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { JellyfinContext } from "@ValenceClient/jellyfin/JellyfinContext";
+import type { JellyfinMediaSource } from "@ValenceClient/jellyfin/JellyfinSchemas";
 
 /**
  * What Valence's apps are told when playback starts on a Jellyfin server: where to play it from,
@@ -21,22 +21,22 @@ const startedSessionOfJellyfin = (
   playSessionId: string,
   mediaId: string,
   jellyfinId: string,
-  context: Pick<JellyfinContext, 'address' | 'token'>,
+  context: Pick<JellyfinContext, "address" | "token">,
 ) => {
   const isDirect =
     source.SupportsDirectPlay === true ||
     source.TranscodingUrl === null ||
     source.TranscodingUrl === undefined;
   const reason = {
-    code: isDirect ? 'ClientSupportsSource' : 'ContainerNotSupported',
-    detail: saying(
+    code: isDirect ? "ClientSupportsSource" : "ContainerNotSupported",
+    detail: toMessage(
       isDirect
-        ? 'client.jellyfin.jellyfinSendsTheFileAsItIs'
-        : 'client.jellyfin.jellyfinConvertsTheFile',
+        ? "client.jellyfin.jellyfinSendsTheFileAsItIs"
+        : "client.jellyfin.jellyfinConvertsTheFile",
     ),
   };
   const query = new URLSearchParams({
-    static: 'true',
+    static: "true",
     MediaSourceId: source.Id,
     PlaySessionId: playSessionId,
     api_key: context.token,
@@ -46,21 +46,21 @@ const startedSessionOfJellyfin = (
     sessionId: playSessionId,
     delivery: isDirect
       ? {
-          kind: 'direct' as const,
+          kind: "direct" as const,
           url: `${context.address}/Videos/${jellyfinId}/stream?${query.toString()}`,
         }
       : {
-          kind: 'hls' as const,
-          manifestUrl: `${context.address}${source.TranscodingUrl ?? ''}`,
+          kind: "hls" as const,
+          manifestUrl: `${context.address}${source.TranscodingUrl ?? ""}`,
           dashUrl: null,
         },
-    mode: isDirect ? 'DirectPlay' : 'Transcode',
+    mode: isDirect ? "DirectPlay" : "Transcode",
     plan: {
       mediaId,
-      container: { kind: 'passthrough', reason },
-      video: { kind: 'passthrough', reason },
-      audio: { kind: 'passthrough', streamIndex: null, reason },
-      subtitles: { kind: 'none', reason },
+      container: { kind: "passthrough", reason },
+      video: { kind: "passthrough", reason },
+      audio: { kind: "passthrough", streamIndex: null, reason },
+      subtitles: { kind: "none", reason },
     },
     warnings: [],
     reuse: null,

@@ -6,6 +6,6 @@
  * @returns Whether a cookie set in the answer should be kept to HTTPS.
  */
 const isSecureRequest = (url: string, forwarded: string | undefined): boolean =>
-  new URL(url).protocol === 'https:' || forwarded?.split(',')[0]?.trim() === 'https';
+  new URL(url).protocol === "https:" || forwarded?.split(",")[0]?.trim() === "https";
 
 export { isSecureRequest };

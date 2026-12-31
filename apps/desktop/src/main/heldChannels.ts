@@ -1,16 +1,16 @@
-const EVERYTHING_HELD = 'valence.held.all';
+const EVERYTHING_HELD = "valence.held.all";
 
-const KEEP_ONE = 'valence.held.keep';
+const KEEP_ONE = "valence.held.keep";
 
-const DROP_ONE = 'valence.held.drop';
+const DROP_ONE = "valence.held.drop";
 
-const PAUSE_ONE = 'valence.held.pause';
+const PAUSE_ONE = "valence.held.pause";
 
-const WHAT_CHANGED = 'valence.held.changed';
+const WHAT_CHANGED = "valence.held.changed";
 
-const CAN_REACH_NOW = 'valence.reach.now';
+const CAN_REACH_NOW = "valence.reach.now";
 
-const REACH_CHANGED = 'valence.reach.changed';
+const REACH_CHANGED = "valence.reach.changed";
 
 export {
   CAN_REACH_NOW,

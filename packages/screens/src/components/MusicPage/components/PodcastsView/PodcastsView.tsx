@@ -1,26 +1,26 @@
-import { useState } from 'react';
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { Search as SearchIcon, Tag as TagIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { TextField } from '@ValenceUI/TextField';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
-import { podcastQueries } from '@ValenceClient/query/podcastQueries';
-import { PodcastGenreSchema } from '@ValenceContracts/schemas/PodcastGenre';
-import { PodcastEpisodeShelf } from '@ValenceScreens/components/PodcastEpisodeShelf/PodcastEpisodeShelf';
-import { PodcastShowShelf } from '@ValenceScreens/components/PodcastShowShelf/PodcastShowShelf';
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { PODCAST_GENRES } from '@ValenceScreens/podcasts/PODCAST_GENRES';
-import { useLoadsMoreNearTheEnd } from '@ValenceScreens/scrolling/useLoadsMoreNearTheEnd';
-import { SeeAllButton } from '@ValenceScreens/components/SeeAllButton/SeeAllButton';
-import { PodcastGenreShelf } from './components/PodcastGenreShelf/PodcastGenreShelf';
-import { say } from '@ValenceI18n/say';
-import type { PodcastsViewProps } from './PodcastsView.types';
+import { useState } from "react";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { Search as SearchIcon, Tag as TagIcon } from "@keyline-icons/react";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { podcastQueries } from "@ValenceClient/query/podcastQueries";
+import { PodcastGenreSchema } from "@ValenceContracts/schemas/PodcastGenre";
+import { PodcastEpisodeShelf } from "@ValenceScreens/components/PodcastEpisodeShelf/PodcastEpisodeShelf";
+import { PodcastShowShelf } from "@ValenceScreens/components/PodcastShowShelf/PodcastShowShelf";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { PODCAST_GENRES } from "@ValenceScreens/podcasts/PODCAST_GENRES";
+import { useLoadsMoreNearTheEnd } from "@ValenceScreens/scrolling/useLoadsMoreNearTheEnd";
+import { SeeAllButton } from "@ValenceScreens/components/SeeAllButton/SeeAllButton";
+import { PodcastGenreShelf } from "./components/PodcastGenreShelf/PodcastGenreShelf";
+import { t } from "@ValenceI18n/t";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { MusicMenuButton } from "@ValenceScreens/components/MusicMenuButton/MusicMenuButton";
+import { MusicTopBar } from "@ValenceScreens/components/MusicTopBar/MusicTopBar";
+import type { PodcastsViewProps } from "./PodcastsView.types";
 
-const EVERY = '';
+const EVERY = "every";
 
 const SHELVES_AT_ONCE = 4;
 
@@ -34,12 +34,12 @@ const SHELVES_AT_ONCE = 4;
  * @param chart - The chart shown whole — of every category, or of one — or null for the rows.
  */
 const PodcastsView = ({ chart = null }: PodcastsViewProps) => {
-  const genre = chart === 'top' ? null : chart;
+  const genre = chart === "top" ? null : chart;
   const isRows = chart === null;
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [shelves, setShelves] = useState(SHELVES_AT_ONCE);
   const { open } = useMusicNavigation();
-  const isSearching = query.trim() !== '';
+  const isSearching = query.trim() !== "";
   const mine = useQuery(podcastQueries.mine());
   const top = useInfiniteQuery({ ...podcastQueries.top(genre), enabled: !isSearching });
   const endOfTop = useLoadsMoreNearTheEnd(
@@ -68,111 +68,105 @@ const PodcastsView = ({ chart = null }: PodcastsViewProps) => {
   const chosen = PODCAST_GENRES.find((one) => one.id === genre);
 
   return (
-    <div className="flex flex-col gap-10 pt-6 pb-12">
-      <header className={`flex flex-col gap-4 ${MUSIC_LANES.page}`}>
-        <h1 className="text-4xl font-bold tracking-tight text-text">{say('common.podcasts')}</h1>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <TextField
-            label={say('screens.podcasts.searchPodcasts')}
-            isLabelHidden
-            isPill
+    <div className="flex flex-col gap-8 pb-12">
+      <MusicTopBar>
+        <Field
+          label={t("screens.podcasts.searchPodcasts")}
+          hideLabel
+          className="w-full sm:w-64 sm:flex-none"
+        >
+          <Input
             type="search"
-            size="md"
-            icon={<Icon of={SearchIcon} size={16} />}
-            placeholder={say('screens.podcasts.searchPodcasts')}
+            size="sm"
+            icon={SearchIcon}
+            placeholder={t("screens.podcasts.searchPodcasts")}
             value={query}
             onValueChange={setQuery}
-            className="w-full sm:w-auto sm:min-w-0 sm:max-w-80 sm:flex-[1_1_14rem]"
           />
+        </Field>
 
-          <div className={JOINED_LOOKS.track}>
-            <OptionMenu
-              label={say('screens.podcasts.chooseACategory')}
-              triggerShape="segment"
-              align="start"
-              trigger={
-                <>
-                  <Icon of={TagIcon} size={16} />
-                  {chosen?.label ?? say('screens.podcasts.everyCategory')}
-                </>
-              }
-              groups={[
-                {
-                  name: say('common.categories'),
-                  options: [
-                    { id: EVERY, label: say('screens.podcasts.everyCategory') },
-                    ...genres.map((one) => ({ id: one.id, label: one.label })),
-                  ],
-                  selectedId: genre ?? EVERY,
-                  onSelect: (id) => {
-                    const picked = PodcastGenreSchema.safeParse(id);
+        <ButtonGroup label={t("screens.podcasts.chooseACategory")} variant="secondary">
+          <MusicMenuButton
+            label={t("screens.podcasts.chooseACategory")}
+            icon={TagIcon}
+            shows={
+              genres.find((one) => one.id === genre)?.label ?? t("screens.podcasts.everyCategory")
+            }
+            choices={[
+              {
+                label: t("screens.adminArea.indexerCatalogueDialog.category"),
+                value: genre ?? EVERY,
+                options: [
+                  { id: EVERY, label: t("screens.podcasts.everyCategory") },
+                  ...genres.map((one) => ({ id: one.id, label: one.label })),
+                ],
+                onChange: (id) => {
+                  const picked = PodcastGenreSchema.safeParse(id);
 
-                    setQuery('');
-                    open(
-                      picked.success
-                        ? { kind: 'podcasts', chart: picked.data }
-                        : { kind: 'podcasts' },
-                    );
-                  },
+                  setQuery("");
+                  open(
+                    picked.success
+                      ? { kind: "podcasts", chart: picked.data }
+                      : { kind: "podcasts" },
+                  );
                 },
-              ]}
-            />
-          </div>
-        </div>
-      </header>
+              },
+            ]}
+          />
+        </ButtonGroup>
+      </MusicTopBar>
 
       {isSearching ? (
         found.data === undefined && found.isFetching ? (
-          <Spinner isPageCentered label={say('screens.podcasts.searchingPodcasts')} />
+          <Spinner center="page" label={t("screens.podcasts.searchingPodcasts")} />
         ) : (
           <PodcastShowShelf
-            heading={say('screens.podcasts.showsFound')}
+            heading={t("screens.podcasts.showsFound")}
             layout="grid"
             shows={found.data ?? []}
           />
         )
       ) : top.isPending && (!isRows || mine.isPending) ? (
-        <Spinner isPageCentered label={say('screens.podcasts.readingThePodcasts')} />
+        <Spinner center="page" label={t("screens.podcasts.readingThePodcasts")} />
       ) : (
         <>
           {isRows ? (
             <>
               <PodcastEpisodeShelf
-                heading={say('common.continueListening')}
+                heading={t("common.continueListening")}
                 episodes={mine.data?.continuing ?? []}
               />
               <PodcastEpisodeShelf
-                heading={say('common.newEpisodes')}
+                heading={t("common.newEpisodes")}
                 episodes={mine.data?.newest ?? []}
               />
               <PodcastShowShelf
-                heading={say('screens.podcasts.yourShows')}
+                heading={t("screens.podcasts.yourShows")}
                 shows={mine.data?.shows ?? []}
               />
             </>
           ) : null}
           {top.isError || (top.data !== undefined && topShows.length === 0) ? (
-            <CouldNotRead
-              said={say('common.theTopPodcastsCouldNotBeRead')}
-              isTryingAgain={top.isFetching}
+            <ErrorState
+              title={t("common.theTopPodcastsCouldNotBeRead")}
+              tryingAgain={top.isFetching}
               onTryAgain={() => {
                 void top.refetch();
               }}
             />
           ) : top.isPending ? (
-            <Spinner isPageCentered label={say('screens.podcasts.readingThePodcasts')} />
+            <Spinner center="page" label={t("screens.podcasts.readingThePodcasts")} />
           ) : (
             <PodcastShowShelf
-              heading={chosen?.label ?? say('common.topPodcasts')}
-              layout={isRows ? 'rail' : 'grid'}
+              heading={chosen?.label ?? t("common.topPodcasts")}
+              layout={isRows ? "rail" : "grid"}
               shows={topShows}
               {...(isRows
                 ? {
                     action: (
                       <SeeAllButton
-                        what={say('common.topPodcasts')}
-                        view={{ kind: 'podcasts', chart: 'top' }}
+                        what={t("common.topPodcasts")}
+                        view={{ kind: "podcasts", chart: "top" }}
                       />
                     ),
                   }
@@ -187,16 +181,16 @@ const PodcastsView = ({ chart = null }: PodcastsViewProps) => {
               {shelves < PODCAST_GENRES.length ? <div ref={endOfShelves} aria-hidden /> : null}
             </>
           ) : top.isFetchNextPageError ? (
-            <CouldNotRead
-              said={say('common.theTopPodcastsCouldNotBeRead')}
-              isTryingAgain={top.isFetchingNextPage}
+            <ErrorState
+              title={t("common.theTopPodcastsCouldNotBeRead")}
+              tryingAgain={top.isFetchingNextPage}
               onTryAgain={() => {
                 void top.fetchNextPage();
               }}
             />
           ) : top.hasNextPage ? (
             <div ref={endOfTop} className="flex justify-center">
-              <Spinner label={say('screens.podcasts.loadingMorePodcasts')} />
+              <Spinner label={t("screens.podcasts.loadingMorePodcasts")} />
             </div>
           ) : null}
         </>
@@ -205,6 +199,6 @@ const PodcastsView = ({ chart = null }: PodcastsViewProps) => {
   );
 };
 
-PodcastsView.displayName = 'PodcastsView';
+PodcastsView.displayName = "PodcastsView";
 
 export { PodcastsView };

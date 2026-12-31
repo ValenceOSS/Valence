@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from "react-native";
 
 const GRABBER_WIDE = 56;
 
@@ -6,11 +6,11 @@ const GRABBER_HIGH = 5;
 
 const styles = StyleSheet.create({
   grabber: {
-    alignSelf: 'center',
-    backgroundColor: 'rgba(128, 128, 128, 0.55)',
+    alignSelf: "center",
+    backgroundColor: "rgba(128, 128, 128, 0.55)",
     borderRadius: GRABBER_HIGH / 2,
     height: GRABBER_HIGH,
-    position: 'absolute',
+    position: "absolute",
     top: 6,
     width: GRABBER_WIDE,
   },
@@ -23,6 +23,6 @@ const styles = StyleSheet.create({
  */
 const AGrabber = () => <View pointerEvents="none" style={styles.grabber} />;
 
-AGrabber.displayName = 'AGrabber';
+AGrabber.displayName = "AGrabber";
 
 export { AGrabber };

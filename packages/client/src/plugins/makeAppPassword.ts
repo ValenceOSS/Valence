@@ -1,8 +1,8 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { pluginPath } from '@ValenceClient/plugins/pluginPath';
-import { MadeAppPasswordSchema } from '@ValenceContracts/schemas/Plugin';
-import type { MadeAppPassword } from '@ValenceContracts/schemas/Plugin';
-import { say } from '@ValenceI18n/say';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { pluginPath } from "@ValenceClient/plugins/pluginPath";
+import { MadeAppPasswordSchema } from "@ValenceContracts/schemas/Plugin";
+import type { MadeAppPassword } from "@ValenceContracts/schemas/Plugin";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Makes an app password for a plugin and answers with its secret, which the server shows only this
@@ -16,9 +16,9 @@ import { say } from '@ValenceI18n/say';
 const makeAppPassword = async (pluginId: string, label: string): Promise<MadeAppPassword> =>
   MadeAppPasswordSchema.parse(
     await changeOnServer(
-      pluginPath(pluginId, 'app-passwords'),
-      { method: 'POST', json: { label } },
-      say('client.plugins.makeAppPassword.thatAppPasswordCouldNotBeMade'),
+      pluginPath(pluginId, "app-passwords"),
+      { method: "POST", json: { label } },
+      t("client.plugins.makeAppPassword.thatAppPasswordCouldNotBeMade"),
     ),
   );
 

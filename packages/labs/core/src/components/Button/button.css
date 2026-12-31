@@ -1,0 +1,5 @@
+@keyframes v-btn-confirmed {
+  50% {
+    scale: 1.03;
+  }
+}

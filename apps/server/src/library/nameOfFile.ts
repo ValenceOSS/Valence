@@ -1,4 +1,4 @@
-import { tidyName } from './naming/tidyName';
+import { tidyName } from "./naming/tidyName";
 
 /**
  * Names one file the way somebody watching a scan would recognise it — the file's own name, without
@@ -11,11 +11,11 @@ import { tidyName } from './naming/tidyName';
  * @returns What to call it while it is being worked on.
  */
 const nameOfFile = (path: string): string => {
-  const base = path.slice(path.lastIndexOf('/') + 1);
-  const lastDot = base.lastIndexOf('.');
+  const base = path.slice(path.lastIndexOf("/") + 1);
+  const lastDot = base.lastIndexOf(".");
   const named = tidyName(lastDot > 0 ? base.slice(0, lastDot) : base);
 
-  return named === '' ? base : named;
+  return named === "" ? base : named;
 };
 
 export { nameOfFile };

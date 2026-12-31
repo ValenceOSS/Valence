@@ -1,15 +1,15 @@
-import { QualityProfileDraftSchema } from '@ValenceContracts/schemas/QualityProfile';
-import type { MusicQuality } from '@ValenceContracts/schemas/ParsedRelease';
+import { QualityProfileDraftSchema } from "@ValenceContracts/schemas/QualityProfile";
+import type { MusicQuality } from "@ValenceContracts/schemas/ParsedRelease";
 import type {
   ProfileKind,
   QualityProfile,
   QualitySize,
   ReleaseWait,
   VideoQualityId,
-} from '@ValenceContracts/schemas/QualityProfile';
-import type { FormatDraft } from './components/CustomFormats/CustomFormats.types';
-import { say } from '@ValenceI18n/say';
-import type { AnimeAudioPolicy } from '@ValenceContracts/schemas/AnimeAudioPolicy';
+} from "@ValenceContracts/schemas/QualityProfile";
+import type { FormatDraft } from "./components/CustomFormats/CustomFormats.types";
+import { t } from "@ValenceI18n/t";
+import type { AnimeAudioPolicy } from "@ValenceContracts/schemas/AnimeAudioPolicy";
 
 type ProfileForm = {
   name: string;
@@ -38,34 +38,34 @@ type ProfileForm = {
   accountIds: string[];
 };
 
-type ProfileTab = 'quality' | 'matching' | 'access';
+type ProfileTab = "quality" | "matching" | "access";
 
 const DEFAULTS = QualityProfileDraftSchema.parse({
-  name: say('screens.profileEditor.readProfileForm.new'),
-  kind: 'video',
+  name: t("screens.profileEditor.readProfileForm.new"),
+  kind: "video",
 });
 
 const A_NEW_PROFILE: ProfileForm = {
-  name: '',
-  kind: 'video',
+  name: "",
+  kind: "video",
   qualities: DEFAULTS.qualities,
   musicQualities: DEFAULTS.musicQualities,
-  smallestMb: '',
-  largestMb: '',
+  smallestMb: "",
+  largestMb: "",
   sizes: DEFAULTS.sizes,
   releaseWait: DEFAULTS.releaseWait,
-  preferredWords: '',
-  requiredWords: '',
-  bannedWords: '',
+  preferredWords: "",
+  requiredWords: "",
+  bannedWords: "",
   formats: [],
-  minFormatScore: '0',
-  upgradeUntilFormatScore: '',
+  minFormatScore: "0",
+  upgradeUntilFormatScore: "",
   isUpgrading: false,
   cutoff: null,
   upgradeUntilMusicQuality: null,
   libraryIds: [],
   preferredLanguage: null,
-  animeAudio: 'subbed',
+  animeAudio: "subbed",
   isDefault: false,
   isFallback: false,
   roleIds: [],
@@ -86,16 +86,16 @@ const formFor = (profile: QualityProfile | null): ProfileForm =>
         kind: profile.kind,
         qualities: profile.qualities,
         musicQualities: profile.musicQualities,
-        smallestMb: profile.smallestMb?.toString() ?? '',
-        largestMb: profile.largestMb?.toString() ?? '',
+        smallestMb: profile.smallestMb?.toString() ?? "",
+        largestMb: profile.largestMb?.toString() ?? "",
         sizes: profile.sizes,
         releaseWait: profile.releaseWait,
-        preferredWords: profile.preferredWords.join(', '),
-        requiredWords: profile.requiredWords.join(', '),
-        bannedWords: profile.bannedWords.join(', '),
+        preferredWords: profile.preferredWords.join(", "),
+        requiredWords: profile.requiredWords.join(", "),
+        bannedWords: profile.bannedWords.join(", "),
         formats: profile.formats.map((format) => ({ ...format, score: format.score.toString() })),
         minFormatScore: profile.minFormatScore.toString(),
-        upgradeUntilFormatScore: profile.upgradeUntilFormatScore?.toString() ?? '',
+        upgradeUntilFormatScore: profile.upgradeUntilFormatScore?.toString() ?? "",
         isUpgrading: profile.isUpgrading,
         cutoff: profile.cutoff,
         upgradeUntilMusicQuality: profile.upgradeUntilMusicQuality,

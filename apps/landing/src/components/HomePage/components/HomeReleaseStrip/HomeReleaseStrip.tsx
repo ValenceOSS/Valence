@@ -1,11 +1,11 @@
-import { Link } from '@tanstack/react-router';
-import { ArrowRight as ArrowRightIcon } from '@keyline-icons/react';
-import { Sparkles as SparklesIcon } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
-import { Icon } from '@ValenceUI/Icon';
-import { DitherGradient } from '@ValenceUI/DitherGradient';
-import { DITHER_STOPS } from '@ValenceUI/DitherGradient/DITHER_STOPS';
-import { CHANGELOG } from '@ValenceLanding/content/changelog/CHANGELOG';
+import { Link } from "@tanstack/react-router";
+import { ArrowRight as ArrowRightIcon } from "@keyline-icons/react";
+import { Sparkles as SparklesIcon } from "@keyline-icons/react/fill";
+import { Badge } from "@ValenceUI/Badge";
+import { Icon } from "@ValenceUI/Icon";
+import { DitherGradient } from "@ValenceUI/DitherGradient";
+import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
+import { CHANGELOG } from "@ValenceLanding/content/changelog/CHANGELOG";
 
 const NEWEST = CHANGELOG[0];
 
@@ -56,6 +56,6 @@ const HomeReleaseStrip = () =>
     </div>
   );
 
-HomeReleaseStrip.displayName = 'HomeReleaseStrip';
+HomeReleaseStrip.displayName = "HomeReleaseStrip";
 
 export { HomeReleaseStrip };

@@ -1,13 +1,13 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { usePluginSurface } from '@ValenceClient/plugins/usePluginSurface';
-import { PluginSurface } from '@ValenceTv/components/PluginSurface/PluginSurface';
-import { PluginNotice } from '@ValenceTv/components/PluginSurface/components/PluginNotice/PluginNotice';
-import { ScanToConnect } from '@ValenceTv/components/ScanToConnect/ScanToConnect';
-import { useScanToOpen } from '@ValenceTv/plugins/useScanToOpen';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { PluginPanelProps } from './PluginPanel.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { usePluginSurface } from "@ValenceClient/plugins/usePluginSurface";
+import { PluginSurface } from "@ValenceTv/components/PluginSurface/PluginSurface";
+import { PluginNotice } from "@ValenceTv/components/PluginSurface/components/PluginNotice/PluginNotice";
+import { ScanToConnect } from "@ValenceTv/components/ScanToConnect/ScanToConnect";
+import { useScanToOpen } from "@ValenceTv/plugins/useScanToOpen";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { PluginPanelProps } from "./PluginPanel.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const styles = StyleSheet.create({
   from: {
@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });
 
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
 const PluginPanel = ({ pluginId, pluginName, panelId, title, on, subjectId }: PluginPanelProps) => {
   const scanning = useScanToOpen();
   const panel = usePluginSurface(
-    { kind: 'panel', pluginId, panelId, on, subjectId },
+    { kind: "panel", pluginId, panelId, on, subjectId },
     scanning.host,
   );
 
@@ -56,7 +56,7 @@ const PluginPanel = ({ pluginId, pluginName, panelId, title, on, subjectId }: Pl
   return (
     <View style={styles.panel}>
       <Text style={styles.title}>{title}</Text>
-      <Text style={styles.from}>{say('common.fromPluginName', { pluginName })}</Text>
+      <Text style={styles.from}>{t("common.fromPluginName", { pluginName })}</Text>
       {panel.problem === null ? null : <PluginNotice tone="danger" text={panel.problem} />}
       {scanning.address === null ? (
         <PluginSurface
@@ -72,6 +72,6 @@ const PluginPanel = ({ pluginId, pluginName, panelId, title, on, subjectId }: Pl
   );
 };
 
-PluginPanel.displayName = 'PluginPanel';
+PluginPanel.displayName = "PluginPanel";
 
 export { PluginPanel };

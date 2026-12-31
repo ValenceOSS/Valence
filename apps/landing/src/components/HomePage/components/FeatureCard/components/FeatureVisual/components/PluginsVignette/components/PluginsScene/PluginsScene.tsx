@@ -1,6 +1,6 @@
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { PluginsPicture } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/PluginsVignette/components/PluginsPicture/PluginsPicture';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { PluginsPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/PluginsVignette/components/PluginsPicture/PluginsPicture";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
 
 const ACTS_AT = 62;
 
@@ -16,7 +16,7 @@ const PluginsScene = () => {
 
   return (
     <AbsoluteFill>
-      <div className="absolute inset-0" {...(isActed ? { 'data-acted': '' } : {})}>
+      <div className="absolute inset-0" {...(isActed ? { "data-acted": "" } : {})}>
         <PluginsPicture isUnderstood={isActed} />
       </div>
 
@@ -34,6 +34,6 @@ const PluginsScene = () => {
   );
 };
 
-PluginsScene.displayName = 'PluginsScene';
+PluginsScene.displayName = "PluginsScene";
 
 export { PluginsScene };

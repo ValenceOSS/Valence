@@ -1,4 +1,4 @@
-import type { CurlMatrix } from '@ValenceCore/functions/pageCurl.types';
+import type { CurlMatrix } from "@ValenceCore/functions/pageCurl.types";
 
 /**
  * One affine matrix that does what two do one after the other: the inner first, then the outer.

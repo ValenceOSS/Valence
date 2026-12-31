@@ -1,5 +1,5 @@
-import { SEASON_PREFIX_DIGITS } from '@ValenceServer/jellyfin/seasonPrefixOf';
-import { UNNUMBERED_SEASON } from '@ValenceServer/jellyfin/UNNUMBERED_SEASON';
+import { SEASON_PREFIX_DIGITS } from "@ValenceServer/jellyfin/seasonPrefixOf";
+import { UNNUMBERED_SEASON } from "@ValenceServer/jellyfin/UNNUMBERED_SEASON";
 
 /**
  * Reads a season identifier back into its programme's digits and the season's number.

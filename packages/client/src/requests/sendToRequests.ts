@@ -1,10 +1,10 @@
-import { readRefusal } from '@ValenceClient/admin/readRefusal';
-import type { Refusal } from '@ValenceClient/admin/readRefusal';
-import { say } from '@ValenceI18n/say';
+import { readRefusal } from "@ValenceClient/admin/readRefusal";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
+import { t } from "@ValenceI18n/t";
 
 type Sent<Value> = { value: Value | null; refusal: Refusal };
 
-const UNREACHABLE: Refusal = { message: say('common.theServerCouldNotBeReached') };
+const UNREACHABLE: Refusal = { message: t("common.theServerCouldNotBeReached") };
 
 /**
  * Sends something to the requesting routes, and reads the answer or why it was refused.
@@ -23,10 +23,10 @@ const sendToRequests = async <Value>(
 ): Promise<Sent<Value>> => {
   const response = await fetch(path, {
     method,
-    credentials: 'same-origin',
+    credentials: "same-origin",
     ...(body === undefined
       ? {}
-      : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+      : { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
   }).catch(() => null);
 
   if (response === null) {

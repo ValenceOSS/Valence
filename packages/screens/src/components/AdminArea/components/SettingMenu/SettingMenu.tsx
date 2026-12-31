@@ -1,11 +1,10 @@
-import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import type { SettingMenuProps } from './SettingMenu.types';
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import type { SettingMenuProps } from "./SettingMenu.types";
 
 /**
- * The menu a setting row answers with: the chosen option in a field-shaped button that opens the
- * rest, at the width every menu in a settings card shares.
+ * The menu a setting row answers with: the chosen option in a field that opens the rest, at the
+ * width every menu in a settings card shares.
  *
  * @param label - What the setting is.
  * @param value - The option chosen.
@@ -14,23 +13,26 @@ import type { SettingMenuProps } from './SettingMenu.types';
  * @param fallback - What to show where the value is none of the options.
  */
 const SettingMenu = ({ label, value, options, onSelect, fallback }: SettingMenuProps) => (
-  <OptionMenu
-    label={label}
-    groups={[{ name: label, selectedId: value, onSelect, options: [...options] }]}
-    trigger={
-      <>
-        <span className="truncate">
-          {options.find((option) => option.id === value)?.label ?? fallback ?? value}
-        </span>
-        <Icon of={ChevronsUpDownIcon} size={15} className="shrink-0" />
-      </>
-    }
-    triggerShape="field"
-    align="end"
+  <Select
+    aria-label={label}
+    size="sm"
+    value={options.some((option) => option.id === value) ? value : null}
+    placeholder={fallback ?? value}
+    onValueChange={(next) => {
+      if (next !== null) {
+        onSelect(next);
+      }
+    }}
     className="w-44 max-w-full"
-  />
+  >
+    {options.map((option) => (
+      <SelectItem key={option.id} value={option.id}>
+        {option.label}
+      </SelectItem>
+    ))}
+  </Select>
 );
 
-SettingMenu.displayName = 'SettingMenu';
+SettingMenu.displayName = "SettingMenu";
 
 export { SettingMenu };

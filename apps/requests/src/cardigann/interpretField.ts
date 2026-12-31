@@ -1,8 +1,8 @@
-import { readAnyDate } from '@ValenceRequests/cardigann/readAnyDate';
-import { readNumber } from '@ValenceRequests/cardigann/readNumber';
-import { readSize } from '@ValenceRequests/cardigann/readSize';
-import type { CategoryMap } from '@ValenceRequests/cardigann/createCategoryMap';
-import type { ReleaseDraft } from '@ValenceRequests/cardigann/ReleaseDraft';
+import { readAnyDate } from "@ValenceRequests/cardigann/readAnyDate";
+import { readNumber } from "@ValenceRequests/cardigann/readNumber";
+import { readSize } from "@ValenceRequests/cardigann/readSize";
+import type { CategoryMap } from "@ValenceRequests/cardigann/createCategoryMap";
+import type { ReleaseDraft } from "@ValenceRequests/cardigann/ReleaseDraft";
 
 type FieldContext = { baseUrl: string; categories: CategoryMap; nowMs: number };
 
@@ -55,14 +55,14 @@ const interpretField = (
   context: FieldContext,
 ): string | null => {
   switch (name) {
-    case 'download': {
-      if (value === '') {
+    case "download": {
+      if (value === "") {
         draft.downloadUrl = null;
 
         return null;
       }
 
-      if (value.startsWith('magnet:')) {
+      if (value.startsWith("magnet:")) {
         draft.magnetUrl = value;
 
         return value;
@@ -72,79 +72,79 @@ const interpretField = (
 
       return draft.downloadUrl;
     }
-    case 'magnet':
-      draft.magnetUrl = value === '' ? draft.magnetUrl : value;
+    case "magnet":
+      draft.magnetUrl = value === "" ? draft.magnetUrl : value;
 
       return value;
-    case 'infohash':
-      draft.infoHash = value === '' ? draft.infoHash : value;
+    case "infohash":
+      draft.infoHash = value === "" ? draft.infoHash : value;
 
       return value;
-    case 'details':
+    case "details":
       draft.infoUrl = resolve(value, context.baseUrl);
 
       return draft.infoUrl;
-    case 'comments': {
+    case "comments": {
       const url = resolve(value, context.baseUrl);
 
       draft.infoUrl ??= url;
 
       return url;
     }
-    case 'title':
-      draft.title = modifiers.includes('append') ? draft.title + value : value;
+    case "title":
+      draft.title = modifiers.includes("append") ? draft.title + value : value;
 
       return draft.title;
-    case 'description':
-      draft.description = modifiers.includes('append') ? draft.description + value : value;
+    case "description":
+      draft.description = modifiers.includes("append") ? draft.description + value : value;
 
       return draft.description;
-    case 'category':
-    case 'categorydesc': {
+    case "category":
+    case "categorydesc": {
       const found =
-        name === 'category'
+        name === "category"
           ? context.categories.fromTracker(value)
           : context.categories.fromDescription(value);
 
-      draft.categories = modifiers.includes('noappend')
+      draft.categories = modifiers.includes("noappend")
         ? found
         : [...new Set([...draft.categories, ...found])];
 
-      return draft.categories.join(',');
+      return draft.categories.join(",");
     }
-    case 'size':
+    case "size":
       draft.sizeBytes = readSize(value);
 
       return draft.sizeBytes?.toString() ?? null;
-    case 'seeders':
+    case "seeders":
       draft.seeders = peers(value);
 
       return draft.seeders?.toString() ?? null;
-    case 'leechers':
+    case "leechers":
       draft.leechers = peers(value);
 
       return draft.leechers?.toString() ?? null;
-    case 'grabs':
+    case "grabs":
       draft.grabs = readNumber(value, true);
 
       return draft.grabs?.toString() ?? null;
-    case 'date':
+    case "date":
       draft.publishedAt = readAnyDate(value, context.nowMs)?.toISOString() ?? null;
 
       return draft.publishedAt;
-    case 'downloadvolumefactor':
+    case "downloadvolumefactor":
       draft.downloadFactor = readNumber(value);
 
       return draft.downloadFactor?.toString() ?? null;
-    case 'uploadvolumefactor':
+    case "uploadvolumefactor":
       draft.uploadFactor = readNumber(value);
 
       return draft.uploadFactor?.toString() ?? null;
-    case 'minimumratio':
+    case "minimumratio":
       draft.minimumRatio = readNumber(value);
 
       return draft.minimumRatio?.toString() ?? null;
-    case 'minimumseedtime':
+    case "minimumseedtime":
       draft.minimumSeedSeconds = readNumber(value, true);
 
       return draft.minimumSeedSeconds?.toString() ?? null;

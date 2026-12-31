@@ -1,13 +1,13 @@
-import { PICTURE_SHADER } from './PICTURE_SHADER';
-import { fitWithin } from './fitWithin';
-import type { HdrSignal } from './HdrSignal';
+import { PICTURE_SHADER } from "./PICTURE_SHADER";
+import { fitWithin } from "./fitWithin";
+import type { HdrSignal } from "./HdrSignal";
 
 const SDR_WHITE_NITS = 203;
 
-const SIGNALS: Readonly<Record<'sdr' | HdrSignal, number>> = { sdr: 0, pq: 1, hlg: 2 };
+const SIGNALS: Readonly<Record<"sdr" | HdrSignal, number>> = { sdr: 0, pq: 1, hlg: 2 };
 
 type Grade = {
-  signal: 'sdr' | HdrSignal;
+  signal: "sdr" | HdrSignal;
   isWideGamut: boolean;
   sourcePeakNits: number;
   brightness: number;
@@ -53,13 +53,13 @@ const createPicturePresenter = async (
   onLost: () => void,
 ): Promise<PicturePresenter | null> => {
   const adapter =
-    'gpu' in navigator
-      ? await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' })
+    "gpu" in navigator
+      ? await navigator.gpu.requestAdapter({ powerPreference: "high-performance" })
       : null;
   const device = adapter === null ? null : await adapter.requestDevice().catch(() => null);
-  const drawn = device === null ? null : canvas.getContext('webgpu');
+  const drawn = device === null ? null : canvas.getContext("webgpu");
   const context =
-    typeof GPUCanvasContext !== 'undefined' && drawn instanceof GPUCanvasContext ? drawn : null;
+    typeof GPUCanvasContext !== "undefined" && drawn instanceof GPUCanvasContext ? drawn : null;
 
   if (device === null || context === null) {
     device?.destroy();
@@ -71,12 +71,12 @@ const createPicturePresenter = async (
   const format = navigator.gpu.getPreferredCanvasFormat();
   const module = device.createShaderModule({ code: PICTURE_SHADER });
   const pipeline = device.createRenderPipeline({
-    layout: 'auto',
-    vertex: { module, entryPoint: 'vertexMain' },
-    fragment: { module, entryPoint: 'fragmentMain', targets: [{ format }] },
-    primitive: { topology: 'triangle-list' },
+    layout: "auto",
+    vertex: { module, entryPoint: "vertexMain" },
+    fragment: { module, entryPoint: "fragmentMain", targets: [{ format }] },
+    primitive: { topology: "triangle-list" },
   });
-  const sampler = device.createSampler({ magFilter: 'linear', minFilter: 'linear' });
+  const sampler = device.createSampler({ magFilter: "linear", minFilter: "linear" });
   const grading = device.createBuffer({
     size: 32,
     usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
@@ -93,7 +93,7 @@ const createPicturePresenter = async (
   };
 
   writeGrade({
-    signal: 'sdr',
+    signal: "sdr",
     isWideGamut: false,
     sourcePeakNits: SDR_WHITE_NITS,
     brightness: 1,
@@ -101,7 +101,7 @@ const createPicturePresenter = async (
   });
   const largest = device.limits.maxTextureDimension2D;
 
-  context.configure({ device, format, alphaMode: 'opaque' });
+  context.configure({ device, format, alphaMode: "opaque" });
 
   void device.lost.then(() => {
     if (!life.isOver) {
@@ -120,10 +120,10 @@ const createPicturePresenter = async (
     }
   };
 
-  const named = `${adapter?.info.vendor ?? ''} ${adapter?.info.architecture ?? ''}`.trim();
+  const named = `${adapter?.info.vendor ?? ""} ${adapter?.info.architecture ?? ""}`.trim();
 
   return {
-    gpu: named === '' ? null : named,
+    gpu: named === "" ? null : named,
 
     grade: writeGrade,
 
@@ -141,8 +141,8 @@ const createPicturePresenter = async (
           {
             view: context.getCurrentTexture().createView(),
             clearValue: { r: 0, g: 0, b: 0, a: 1 },
-            loadOp: 'clear',
-            storeOp: 'store',
+            loadOp: "clear",
+            storeOp: "store",
           },
         ],
       });

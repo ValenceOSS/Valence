@@ -1,6 +1,6 @@
-import type { AudibleBook } from './AudibleBook';
-import type { AudiobookPreferenceStore } from './AudiobookPreferenceStore';
-import type { SeriesNews } from './SeriesNews';
+import type { AudibleBook } from "./AudibleBook";
+import type { AudiobookPreferenceStore } from "./AudiobookPreferenceStore";
+import type { SeriesNews } from "./SeriesNews";
 
 type CheckFollowedSeriesOptions = {
   store: AudiobookPreferenceStore;
@@ -33,7 +33,7 @@ const checkFollowedSeries = async ({
     if (books.length > 0 && seen.size > 0) {
       for (const book of books) {
         const was = seen.get(book.asin);
-        const change = was === undefined ? 'added' : was !== book.releaseDate ? 'dated' : null;
+        const change = was === undefined ? "added" : was !== book.releaseDate ? "dated" : null;
 
         if (change !== null) {
           told += 1;

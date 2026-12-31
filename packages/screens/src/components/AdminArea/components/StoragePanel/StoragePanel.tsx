@@ -1,29 +1,28 @@
-import { Cloud as EmptyCloudIcon } from '@keyline-icons/react/fill';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { useState } from 'react';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { Callout } from '@ValenceUI/Callout';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { notify } from '@ValenceUI/notify';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { BucketDialog } from '@ValenceScreens/components/AdminArea/components/StoragePanel/components/BucketDialog/BucketDialog';
-import { bucketQueries } from '@ValenceClient/query/bucketQueries';
-import { removeBucket } from '@ValenceClient/admin/fetchBuckets';
-import type { Bucket, BucketState } from '@ValenceContracts/schemas/Bucket';
-import type { BadgeTone } from '@ValenceUI/Badge.types';
-import { say } from '@ValenceI18n/say';
+import { Cloud as EmptyCloudIcon } from "@keyline-icons/react/fill";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { useState } from "react";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { BucketDialog } from "@ValenceScreens/components/AdminArea/components/StoragePanel/components/BucketDialog/BucketDialog";
+import { bucketQueries } from "@ValenceClient/query/bucketQueries";
+import { removeBucket } from "@ValenceClient/admin/fetchBuckets";
+import type { Bucket, BucketState } from "@ValenceContracts/schemas/Bucket";
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
+import { t } from "@ValenceI18n/t";
 
-const STATES: Record<BucketState['state'], { label: string; tone: BadgeTone }> = {
-  mounted: { label: say('screens.adminArea.storagePanel.mounted'), tone: 'success' },
-  mounting: { label: say('screens.adminArea.storagePanel.mounting'), tone: 'busy' },
-  failed: { label: say('screens.adminArea.storagePanel.notMounted'), tone: 'danger' },
-  unavailable: { label: say('screens.adminArea.storagePanel.cannotMountHere'), tone: 'warning' },
+const STATES: Record<BucketState["state"], { label: string; tone: BadgeTone }> = {
+  mounted: { label: t("screens.adminArea.storagePanel.mounted"), tone: "success" },
+  mounting: { label: t("screens.adminArea.storagePanel.mounting"), tone: "working" },
+  failed: { label: t("screens.adminArea.storagePanel.notMounted"), tone: "error" },
+  unavailable: { label: t("screens.adminArea.storagePanel.cannotMountHere"), tone: "warning" },
 };
 
 /**
@@ -38,7 +37,7 @@ const StoragePanel = () => {
   const [editing, setEditing] = useState<Bucket | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [removing, setRemoving] = useState<Bucket | null>(null);
-  const title = say('screens.adminArea.storagePanel.buckets');
+  const title = t("screens.adminArea.storagePanel.buckets");
 
   const refresh = () => {
     void cache.invalidateQueries({ queryKey: bucketQueries.key });
@@ -48,7 +47,7 @@ const StoragePanel = () => {
     const refused = await removeBucket(bucket.id);
 
     if (refused !== null) {
-      notify.failed(refused.message);
+      failed(refused.message);
 
       return;
     }
@@ -57,7 +56,7 @@ const StoragePanel = () => {
   };
 
   return (
-    <PanelCard
+    <Card
       title={title}
       actions={
         <Button
@@ -68,20 +67,22 @@ const StoragePanel = () => {
             setEditing(null);
             setIsOpen(true);
           }}
+          icon={PlusIcon}
         >
-          <Icon of={PlusIcon} size={16} />
-          {say('screens.adminArea.bucketDialog.addABucket')}
+          {t("screens.adminArea.bucketDialog.addABucket")}
         </Button>
       }
     >
-      <ConfirmDialog
-        isOpen={removing !== null}
-        isDestructive
-        title={say('screens.adminArea.storagePanel.removeThisBucket')}
-        detail={say('screens.adminArea.storagePanel.removeThisBucketDetail')}
-        confirmLabel={say('common.forget')}
-        onClose={() => {
-          setRemoving(null);
+      <AlertDialog
+        open={removing !== null}
+        destructive
+        title={t("screens.adminArea.storagePanel.removeThisBucket")}
+        detail={t("screens.adminArea.storagePanel.removeThisBucketDetail")}
+        confirmLabel={t("common.forget")}
+        onOpenChange={(open) => {
+          if (!open) {
+            setRemoving(null);
+          }
         }}
         onConfirm={() => {
           if (removing !== null) {
@@ -93,40 +94,40 @@ const StoragePanel = () => {
       />
 
       <div className="flex flex-col gap-4">
-        <p className="text-sm text-text-muted">
-          {say('screens.adminArea.storagePanel.mountsBuckets')}
-        </p>
+        <p className="text-sm text-muted">{t("screens.adminArea.storagePanel.mountsBuckets")}</p>
 
         {asked.isError ? (
-          <CouldNotRead
-            said={say('screens.adminArea.storagePanel.theBucketsCouldNotBeRead')}
-            isTryingAgain={asked.isFetching}
+          <ErrorState
+            tryAgainLabel={t("common.tryAgain")}
+            size="compact"
+            title={t("screens.adminArea.storagePanel.theBucketsCouldNotBeRead")}
+            tryingAgain={asked.isFetching}
             onTryAgain={() => {
               void asked.refetch();
             }}
           />
         ) : asked.isPending ? (
           <Spinner
-            isCentered
+            center="area"
             size="sm"
-            label={say('screens.adminArea.storagePanel.readingTheBuckets')}
+            label={t("screens.adminArea.storagePanel.readingTheBuckets")}
           />
         ) : (
           <>
             {asked.data.canMount ? null : (
-              <Callout
+              <Alert
                 tone="warning"
-                title={say('screens.adminArea.storagePanel.bucketsCannotBeMountedHere')}
+                title={t("screens.adminArea.storagePanel.bucketsCannotBeMountedHere")}
               >
-                {say('screens.adminArea.storagePanel.installRcloneAndFuse')}
-              </Callout>
+                {t("screens.adminArea.storagePanel.installRcloneAndFuse")}
+              </Alert>
             )}
 
             {asked.data.buckets.length === 0 ? (
-              <NothingHere
-                of={EmptyCloudIcon}
-                title={say('screens.adminArea.storagePanel.noBucketsYet')}
-                isCompact
+              <EmptyState
+                icon={EmptyCloudIcon}
+                title={t("screens.adminArea.storagePanel.noBucketsYet")}
+                size="compact"
               />
             ) : (
               <ul className="flex flex-col gap-2">
@@ -137,11 +138,9 @@ const StoragePanel = () => {
                   >
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="truncate font-medium text-text">{bucket.name}</span>
-                      <span className="truncate font-mono text-xs text-text-muted">
-                        {bucket.path}
-                      </span>
-                      {bucket.status.state === 'failed' ? (
-                        <span className="text-xs text-danger">{bucket.status.reason}</span>
+                      <span className="truncate font-mono text-xs text-muted">{bucket.path}</span>
+                      {bucket.status.state === "failed" ? (
+                        <span className="text-xs text-error">{bucket.status.reason}</span>
                       ) : null}
                     </span>
 
@@ -152,24 +151,24 @@ const StoragePanel = () => {
                     <Button
                       variant="ghost"
                       size="sm"
-                      label={say('common.changeName', { name: bucket.name })}
+                      aria-label={t("common.changeName", { name: bucket.name })}
                       onClick={() => {
                         setEditing(bucket);
                         setIsOpen(true);
                       }}
                     >
-                      {say('common.edit')}
+                      {t("common.edit")}
                     </Button>
 
                     <Button
                       variant="ghost"
                       size="sm"
-                      label={say('common.forgetName', { name: bucket.name })}
+                      aria-label={t("common.forgetName", { name: bucket.name })}
                       onClick={() => {
                         setRemoving(bucket);
                       }}
                     >
-                      {say('common.forget')}
+                      {t("common.forget")}
                     </Button>
                   </li>
                 ))}
@@ -187,10 +186,10 @@ const StoragePanel = () => {
         }}
         onSaved={refresh}
       />
-    </PanelCard>
+    </Card>
   );
 };
 
-StoragePanel.displayName = 'StoragePanel';
+StoragePanel.displayName = "StoragePanel";
 
 export { StoragePanel };

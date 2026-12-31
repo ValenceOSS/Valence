@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const FoundSchema = z.object({
   data: z.array(z.object({ id: z.number().int().positive(), name: z.string() })).catch([]),

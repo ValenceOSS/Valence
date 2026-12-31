@@ -1,6 +1,6 @@
-import { createAudioPlayer } from 'expo-audio';
-import { dressTheSystemsPlayer } from '@ValenceTv/audio/dressTheSystemsPlayer';
-import type { PreviewAudio } from '@ValenceClient/music/PreviewAudio';
+import { createAudioPlayer } from "expo-audio";
+import { dressTheSystemsPlayer } from "@ValenceTv/audio/dressTheSystemsPlayer";
+import type { PreviewAudio } from "@ValenceClient/music/PreviewAudio";
 
 const STATUS_EVERY_MS = 250;
 

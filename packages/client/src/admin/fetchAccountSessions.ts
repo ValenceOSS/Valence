@@ -1,10 +1,10 @@
-import { ReadDeviceSchema } from '@ValenceContracts/schemas/SignedInDevice';
-import type { ReadDevice } from '@ValenceContracts/schemas/SignedInDevice';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { readRefusal } from './readRefusal';
-import type { Refusal } from './readRefusal';
-import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { ReadDeviceSchema } from "@ValenceContracts/schemas/SignedInDevice";
+import type { ReadDevice } from "@ValenceContracts/schemas/SignedInDevice";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { readRefusal } from "./readRefusal";
+import type { Refusal } from "./readRefusal";
+import { z } from "zod";
+import { t } from "@ValenceI18n/t";
 
 const AccountSessionListSchema = z.object({ sessions: z.array(ReadDeviceSchema) });
 
@@ -32,12 +32,12 @@ const fetchAccountSessions = async (userId: string): Promise<AccountSession[]> =
  */
 const endAccountSession = async (userId: string, sessionId: string): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}/sessions/${sessionId}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -50,12 +50,12 @@ const endAccountSession = async (userId: string, sessionId: string): Promise<Ref
  */
 const signOutSession = async (clientId: string): Promise<Refusal> => {
   const response = await fetch(`/api/admin/sessions/${clientId}/sign-out`, {
-    method: 'POST',
-    credentials: 'same-origin',
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -67,12 +67,12 @@ const signOutSession = async (clientId: string): Promise<Refusal> => {
  */
 const endAccountSessions = async (userId: string): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}/sessions`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 

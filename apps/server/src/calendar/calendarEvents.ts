@@ -1,14 +1,14 @@
-import { nameOfAsker } from '@ValenceContracts/functions/nameOfAsker';
-import { say } from '@ValenceI18n/say';
-import type { CalendarEntry, CalendarState } from '@ValenceContracts/schemas/ReleaseCalendar';
-import type { ICalEvent } from '@ValenceServer/calendar/ICalEvent';
+import { nameOfAsker } from "@ValenceContracts/functions/nameOfAsker";
+import { t } from "@ValenceI18n/t";
+import type { CalendarEntry, CalendarState } from "@ValenceContracts/schemas/ReleaseCalendar";
+import type { ICalEvent } from "@ValenceServer/calendar/ICalEvent";
 
 const STATE_HANDLERS = {
-  available: 'common.inTheLibrary',
-  downloading: 'common.downloading',
-  wanted: 'client.requests.titleStatusNames.missing',
-  notOutYet: 'common.notOutYet',
-  notHeld: 'common.notInTheLibrary',
+  available: "common.inTheLibrary",
+  downloading: "common.downloading",
+  wanted: "client.requests.titleStatusNames.missing",
+  notOutYet: "common.notOutYet",
+  notHeld: "common.notInTheLibrary",
 } as const satisfies Record<CalendarState, string>;
 
 /**
@@ -20,7 +20,7 @@ const STATE_HANDLERS = {
  */
 const summaryOf = (entry: CalendarEntry): string => {
   if (entry.episode !== null) {
-    return say('server.calendar.calendarEvents.showSeasonEpisodeTitle', {
+    return t("server.calendar.calendarEvents.showSeasonEpisodeTitle", {
       show: entry.title,
       seasonNumber: entry.episode.seasonNumber.toString(),
       episodeNumber: entry.episode.episodeNumber.toString(),
@@ -29,13 +29,13 @@ const summaryOf = (entry: CalendarEntry): string => {
   }
 
   switch (entry.release) {
-    case 'cinema':
-      return say('server.calendar.calendarEvents.titleInCinemas', { title: entry.title });
-    case 'digital':
-      return say('server.calendar.calendarEvents.titleToBuyOrRent', { title: entry.title });
-    case 'physical':
-      return say('server.calendar.calendarEvents.titleOnDisc', { title: entry.title });
-    case 'airs':
+    case "cinema":
+      return t("server.calendar.calendarEvents.titleInCinemas", { title: entry.title });
+    case "digital":
+      return t("server.calendar.calendarEvents.titleToBuyOrRent", { title: entry.title });
+    case "physical":
+      return t("server.calendar.calendarEvents.titleOnDisc", { title: entry.title });
+    case "airs":
       return entry.title;
   }
 };
@@ -55,10 +55,10 @@ const calendarEvents = (entries: readonly CalendarEntry[], origin: string): ICal
     date: entry.date,
     summary: summaryOf(entry),
     description: [
-      say(STATE_HANDLERS[entry.state]),
+      t(STATE_HANDLERS[entry.state]),
       entry.requestedBy === null
         ? null
-        : say('common.askedByName', {
+        : t("common.askedByName", {
             name: nameOfAsker({
               profileName: entry.requestedBy.askingProfile?.name ?? null,
               household: entry.requestedBy.name,
@@ -66,7 +66,7 @@ const calendarEvents = (entries: readonly CalendarEntry[], origin: string): ICal
           }),
     ]
       .filter((line) => line !== null)
-      .join('\n'),
+      .join("\n"),
     url: `${origin}/calendar?on=${entry.date}`,
   }));
 

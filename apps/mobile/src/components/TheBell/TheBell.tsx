@@ -1,19 +1,19 @@
-import { Inbox, InboxDot } from '@keyline-icons/react-native';
-import { useQuery } from '@tanstack/react-query';
-import { StyleSheet, View } from 'react-native';
-import { notificationQueries } from '@ValenceClient/query/notificationQueries';
-import { AGlass } from '@ValenceMobile/components/AGlass/AGlass';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { hasLiquidGlass } from '@ValenceMobile/platform/hasLiquidGlass';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheBellProps } from './TheBell.types';
-import { say } from '@ValenceI18n/say';
+import { Inbox, InboxDot } from "@keyline-icons/react-native";
+import { useQuery } from "@tanstack/react-query";
+import { StyleSheet, View } from "react-native";
+import { notificationQueries } from "@ValenceClient/query/notificationQueries";
+import { AGlass } from "@ValenceMobile/components/AGlass/AGlass";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheBellProps } from "./TheBell.types";
+import { t } from "@ValenceI18n/t";
 
 const ROUND = 40;
 
 const styles = StyleSheet.create({
-  whole: { alignItems: 'center', height: ROUND, justifyContent: 'center', width: ROUND },
+  whole: { alignItems: "center", height: ROUND, justifyContent: "center", width: ROUND },
 });
 
 /**
@@ -33,8 +33,8 @@ const TheBell = ({ onPress }: TheBellProps) => {
       tone="bare"
       label={
         unread === 0
-          ? say('common.notifications')
-          : say('phone.theBell.notificationsUnreadUnread', { unread: unread.toString() })
+          ? t("common.notifications")
+          : t("phone.theBell.notificationsUnreadUnread", { unread: unread.toString() })
       }
       onPress={onPress}
     >
@@ -46,6 +46,6 @@ const TheBell = ({ onPress }: TheBellProps) => {
   );
 };
 
-TheBell.displayName = 'TheBell';
+TheBell.displayName = "TheBell";
 
 export { TheBell };

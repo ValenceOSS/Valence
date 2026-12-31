@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
+import { useEffect, useState } from "react";
+import { useLookedUpPicture } from "@ValenceClient/music/useLookedUpPicture";
 
 /**
  * Tries a picture that may not be there, and gives its address back once it has loaded.

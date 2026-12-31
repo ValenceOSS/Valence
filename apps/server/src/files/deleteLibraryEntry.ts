@@ -1,10 +1,10 @@
-import { lstat, rm } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
-import { diskRefusalOf } from '@ValenceServer/files/diskRefusalOf';
-import { libraryOf } from '@ValenceServer/files/libraryOf';
-import { staysInsideLibrary } from '@ValenceServer/files/staysInsideLibrary';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { LibraryEntryChange } from '@ValenceServer/files/LibraryEntryChange';
+import { lstat, rm } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { diskRefusalOf } from "@ValenceServer/files/diskRefusalOf";
+import { libraryOf } from "@ValenceServer/files/libraryOf";
+import { staysInsideLibrary } from "@ValenceServer/files/staysInsideLibrary";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { LibraryEntryChange } from "@ValenceServer/files/LibraryEntryChange";
 
 /**
  * Deletes a file, or a folder with everything in it, from inside a library. A library's own folder
@@ -24,18 +24,18 @@ const deleteLibraryEntry = async (
   const library = libraryOf(libraries, at);
 
   if (library !== null && at === resolve(library.path)) {
-    return { kind: 'root' };
+    return { kind: "root" };
   }
 
   if (library === null || !(await staysInsideLibrary(library, dirname(at)))) {
-    return { kind: 'outside' };
+    return { kind: "outside" };
   }
 
   try {
     await lstat(at);
     await rm(at, { recursive: true });
 
-    return { kind: 'changed', path: at, libraryIds: [library.id] };
+    return { kind: "changed", path: at, libraryIds: [library.id] };
   } catch (error) {
     return diskRefusalOf(error instanceof Error ? error : null);
   }

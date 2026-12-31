@@ -1,5 +1,5 @@
-import type { View } from 'react-native';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { View } from "react-native";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 type HomeProps = {
   viewerId: string;

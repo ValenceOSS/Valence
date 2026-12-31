@@ -1,11 +1,11 @@
-import { upsert } from '@ValenceDatabase/upsert';
+import { upsert } from "@ValenceDatabase/upsert";
 import {
   MUSIC_SOURCES_DEFAULTS,
   MusicSourceOrderSchema,
-} from '@ValenceContracts/schemas/MusicSources';
-import { musicSources } from '#dialect/Schema';
-import type { MusicSources } from '@ValenceContracts/schemas/MusicSources';
-import type { RequestsDatabase } from '#dialect/RequestsDatabase';
+} from "@ValenceContracts/schemas/MusicSources";
+import { musicSources } from "#dialect/Schema";
+import type { MusicSources } from "@ValenceContracts/schemas/MusicSources";
+import type { RequestsDatabase } from "#dialect/RequestsDatabase";
 
 type MusicSourceStore = {
   read: () => Promise<MusicSources>;

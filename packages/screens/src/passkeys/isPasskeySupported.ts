@@ -1,6 +1,6 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { whyNoPasskeysAt } from '@ValenceClient/session/whyNoPasskeysAt';
-import { say } from '@ValenceI18n/say';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { whyNoPasskeysAt } from "@ValenceClient/session/whyNoPasskeysAt";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Whether this browser's page can make and use passkeys itself, which needs the credential
@@ -10,9 +10,9 @@ import { say } from '@ValenceI18n/say';
  * @returns Whether the page can.
  */
 const isThePageAble = (): boolean =>
-  typeof window !== 'undefined' &&
+  typeof window !== "undefined" &&
   window.isSecureContext &&
-  typeof window.PublicKeyCredential === 'function' &&
+  typeof window.PublicKeyCredential === "function" &&
   whyNoPasskeysAt(window.location.origin) === null;
 
 /**
@@ -23,7 +23,7 @@ const isThePageAble = (): boolean =>
 const isPasskeySupported = (): boolean => {
   const passkeys = platformInUse().passkeys();
 
-  return passkeys.kind === 'in-the-page' ? isThePageAble() : passkeys.kind !== 'none';
+  return passkeys.kind === "in-the-page" ? isThePageAble() : passkeys.kind !== "none";
 };
 
 /**
@@ -36,24 +36,24 @@ const isPasskeySupported = (): boolean => {
 const describePasskeyUnavailability = (): string | null => {
   const passkeys = platformInUse().passkeys();
 
-  if (passkeys.kind === 'none') {
+  if (passkeys.kind === "none") {
     return passkeys.why;
   }
 
-  if (passkeys.kind === 'through-a-sign-in-page') {
-    return say('screens.passkeys.isPasskeySupported.passkeysAreAddedFromValenceIn');
+  if (passkeys.kind === "through-a-sign-in-page") {
+    return t("screens.passkeys.isPasskeySupported.passkeysAreAddedFromValenceIn");
   }
 
-  if (passkeys.kind === 'through-the-system') {
+  if (passkeys.kind === "through-the-system") {
     return null;
   }
 
-  if (typeof window === 'undefined') {
-    return say('screens.passkeys.isPasskeySupported.passkeysAreNotAvailableHere');
+  if (typeof window === "undefined") {
+    return t("screens.passkeys.isPasskeySupported.passkeysAreNotAvailableHere");
   }
 
   if (!window.isSecureContext) {
-    return say('screens.passkeys.isPasskeySupported.passkeysNeedASecureConnectionReach');
+    return t("screens.passkeys.isPasskeySupported.passkeysNeedASecureConnectionReach");
   }
 
   const unable = whyNoPasskeysAt(window.location.origin);
@@ -62,8 +62,8 @@ const describePasskeyUnavailability = (): string | null => {
     return unable;
   }
 
-  if (typeof window.PublicKeyCredential !== 'function') {
-    return say('screens.passkeys.isPasskeySupported.thisBrowserDoesNotSupportPasskeys');
+  if (typeof window.PublicKeyCredential !== "function") {
+    return t("screens.passkeys.isPasskeySupported.thisBrowserDoesNotSupportPasskeys");
   }
 
   return null;

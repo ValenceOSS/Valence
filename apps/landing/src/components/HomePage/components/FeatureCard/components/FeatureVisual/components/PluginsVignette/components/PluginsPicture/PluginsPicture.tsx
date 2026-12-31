@@ -1,26 +1,29 @@
-import type { InstallPreview } from '@ValenceContracts/schemas/Plugin';
-import { InstallReview } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/InstallReview/InstallReview';
-import { nothing } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing';
-import type { PluginsPictureProps } from './PluginsPicture.types';
+import { useState } from "react";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import type { InstallPreview } from "@ValenceContracts/schemas/Plugin";
+import { InstallReview } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/InstallReview/InstallReview";
+import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
+import type { PluginsPictureProps } from "./PluginsPicture.types";
 
 const PREVIEW: InstallPreview = {
-  token: 'lyrics',
-  permissionsHash: 'lyrics',
-  trust: 'unsigned',
+  token: "lyrics",
+  permissionsHash: "lyrics",
+  trust: "unsigned",
   warnings: [],
   replacesVersion: null,
   plugin: {
-    id: 'lyrics',
-    name: 'Lyrics',
-    version: '1.4.0',
-    description: 'Words for every song, in time with it.',
-    author: 'Sam',
+    id: "lyrics",
+    name: "Lyrics",
+    version: "1.4.0",
+    description: "Words for every song, in time with it.",
+    author: "Sam",
     homepage: null,
     iconUrl: null,
-    trust: 'unsigned',
+    trust: "unsigned",
+    isSuitableForChildren: false,
     permissions: [
-      { kind: 'network', hosts: ['lyrics.example'] },
-      { kind: 'library', access: 'read' },
+      { kind: "network", hosts: ["lyrics.example"] },
+      { kind: "library", access: "read" },
     ],
     pages: [],
     panels: [],
@@ -38,23 +41,27 @@ const PREVIEW: InstallPreview = {
  *
  * @param isUnderstood - Whether the risk has been understood.
  */
-const PluginsPicture = ({ isUnderstood = false }: PluginsPictureProps) => (
-  <div className="absolute -bottom-4 left-6 w-[36rem] text-left">
-    <div className="valence-card-shell flex flex-col rounded-2xl p-1 shadow-[var(--shadow-lifted)]">
-      <div className="valence-card-face flex flex-col overflow-hidden rounded-xl">
-        <InstallReview
-          preview={PREVIEW}
-          isUnderstood={isUnderstood}
-          onUnderstood={nothing}
-          isInstalling={false}
-          onCancel={nothing}
-          onInstall={nothing}
-        />
-      </div>
-    </div>
-  </div>
-);
+const PluginsPicture = ({ isUnderstood = false }: PluginsPictureProps) => {
+  const [frame, setFrame] = useState<HTMLDivElement | null>(null);
 
-PluginsPicture.displayName = 'PluginsPicture';
+  return (
+    <div ref={setFrame} className="absolute -bottom-4 left-0 h-[34rem] w-[40rem] text-left">
+      {frame === null ? null : (
+        <Dialog open instant onOpenChange={nothing} container={frame}>
+          <InstallReview
+            preview={PREVIEW}
+            isUnderstood={isUnderstood}
+            onUnderstood={nothing}
+            isInstalling={false}
+            onCancel={nothing}
+            onInstall={nothing}
+          />
+        </Dialog>
+      )}
+    </div>
+  );
+};
+
+PluginsPicture.displayName = "PluginsPicture";
 
 export { PluginsPicture };

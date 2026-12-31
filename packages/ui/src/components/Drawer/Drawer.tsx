@@ -1,5 +1,5 @@
-import { Dialog } from '@ValenceUI/Dialog';
-import type { DrawerProps } from './Drawer.types';
+import { Dialog } from "@ValenceUI/Dialog";
+import type { DrawerProps } from "./Drawer.types";
 
 /**
  * A dialog that rises from the foot of the screen rather than standing at its centre, for content
@@ -25,6 +25,6 @@ const Drawer = ({ label, isOpen, onClose, children, className }: DrawerProps) =>
   </Dialog>
 );
 
-Drawer.displayName = 'Drawer';
+Drawer.displayName = "Drawer";
 
 export { Drawer };

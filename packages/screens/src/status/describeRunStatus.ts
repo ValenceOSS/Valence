@@ -1,7 +1,7 @@
-import type { BadgeTone } from '@ValenceUI/Badge.types';
-import type { JobRunRecord } from '@ValenceContracts/schemas/JobRun';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
+import type { StatusTone } from "@ValenceClient/status/StatusTone";
+import type { JobRunRecord } from "@ValenceContracts/schemas/JobRun";
+import { t } from "@ValenceI18n/t";
+import { describeJobStatus } from "@ValenceScreens/status/describeJobStatus";
 
 /**
  * Says how a run of a job ended, marking one that finished but recorded issues along the way so it
@@ -11,12 +11,12 @@ import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
  * @returns The words and the tone to paint them in.
  */
 const describeRunStatus = (
-  run: Pick<JobRunRecord, 'status' | 'issueCount'>,
-): { label: string; tone: BadgeTone } => {
+  run: Pick<JobRunRecord, "status" | "issueCount">,
+): { label: string; tone: StatusTone } => {
   const issues = run.issueCount ?? 0;
 
-  return run.status === 'completed' && issues > 0
-    ? { label: sayCount('screens.status.doneWithIssues', issues), tone: 'warning' }
+  return run.status === "completed" && issues > 0
+    ? { label: t("screens.status.doneWithIssues", { count: issues }), tone: "warning" }
     : describeJobStatus(run.status);
 };
 

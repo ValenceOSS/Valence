@@ -1,8 +1,8 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
-import type { ArrRelease } from '@ValenceRequests/arrApps/schemas/ArrReleaseSchema';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
-import type { Judgement } from '@ValenceContracts/schemas/QualityProfile';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
+import type { ArrRelease } from "@ValenceRequests/arrApps/schemas/ArrReleaseSchema";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
+import type { Judgement } from "@ValenceContracts/schemas/QualityProfile";
 
 /**
  * A release a connected app found, as Valence lists one: its id carries the app's own indexer and
@@ -29,7 +29,7 @@ const releaseFromArr = (
       title: found.title,
       indexerId: appId,
       indexerName: found.indexer,
-      protocol: found.protocol === 'usenet' ? 'usenet' : 'torrent',
+      protocol: found.protocol === "usenet" ? "usenet" : "torrent",
       sizeBytes: found.size ?? null,
       seeders: found.seeders ?? null,
       leechers: found.leechers ?? null,
@@ -51,7 +51,7 @@ const releaseFromArr = (
       quality: found.qualityWeight ?? 0,
       score: found.customFormatScore ?? 0,
       isRejected: found.rejected,
-      rejections: found.rejections.map((rejection) => sayVerbatim(rejection)),
+      rejections: found.rejections.map((rejection) => verbatimMessage(rejection)),
       reasons: [],
     },
   };

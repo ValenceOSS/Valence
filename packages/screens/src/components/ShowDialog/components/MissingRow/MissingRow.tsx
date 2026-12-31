@@ -1,14 +1,13 @@
-import { useState } from 'react';
-import { Info as InfoIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { describeMissingEpisode } from '@ValenceClient/library/describeMissingEpisode';
-import { nameEpisodeOnTheWay } from '@ValenceClient/requests/nameEpisodeOnTheWay';
-import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
-import { MissingEpisodeDialog } from './components/MissingEpisodeDialog/MissingEpisodeDialog';
-import type { MissingRowProps } from './MissingRow.types';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { Info as InfoIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { describeMissingEpisode } from "@ValenceClient/library/describeMissingEpisode";
+import { nameEpisodeOnTheWay } from "@ValenceClient/requests/nameEpisodeOnTheWay";
+import { STATUS_BADGE_TONES } from "@ValenceScreens/requests/STATUS_BADGE_TONES";
+import { MissingEpisodeDialog } from "./components/MissingEpisodeDialog/MissingEpisodeDialog";
+import type { MissingRowProps } from "./MissingRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * An episode the catalogue says exists and this library does not have, drawn in place among the ones
@@ -49,17 +48,17 @@ const MissingRow = ({
   const [isReading, setIsReading] = useState(false);
   const named =
     title === undefined
-      ? say('screens.showDialog.missingRow.episodeEpisodeNumber', {
+      ? t("screens.showDialog.missingRow.episodeEpisodeNumber", {
           episodeNumber: episodeNumber.toString(),
         })
       : `${episodeNumber.toString()}. ${title}`;
-  const standing = describeMissingEpisode(airs ?? '', null);
-  const hasOverview = overview !== undefined && overview !== null && overview !== '';
+  const standing = describeMissingEpisode(airs ?? "", null);
+  const hasOverview = overview !== undefined && overview !== null && overview !== "";
 
   return (
     <div className="flex flex-wrap items-center gap-3 py-3">
       <span className="flex min-w-[min(100%,24rem)] flex-1 basis-96 items-center gap-4 text-start">
-        <span className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-lg bg-surface-raised ring-1 ring-dashed ring-line sm:w-36">
+        <span className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-[calc(20px*var(--round))] bg-wash ring-1 ring-border sm:w-36">
           {stillUrl === null || stillUrl === undefined ? null : (
             <img
               src={stillUrl}
@@ -71,8 +70,8 @@ const MissingRow = ({
         </span>
 
         <span className="flex min-w-0 flex-col gap-1">
-          <span className="truncate text-sm font-medium text-text-muted">{named}</span>
-          <span className="font-body text-xs text-text-muted">{standing}</span>
+          <span className="truncate text-sm font-medium text-muted">{named}</span>
+          <span className="text-xs text-muted">{standing}</span>
         </span>
       </span>
 
@@ -81,12 +80,13 @@ const MissingRow = ({
           {onTheWay === null ? null : (
             <Badge
               size="md"
+              soft
               tone={
-                onTheWay === 'downloading'
-                  ? STATUS_LOOK.working.tone
-                  : onTheWay === 'awaitingApproval'
-                    ? STATUS_LOOK.attention.tone
-                    : STATUS_LOOK.queued.tone
+                onTheWay === "downloading"
+                  ? STATUS_BADGE_TONES.busy
+                  : onTheWay === "awaitingApproval"
+                    ? STATUS_BADGE_TONES.warning
+                    : STATUS_BADGE_TONES.waiting
               }
             >
               {nameEpisodeOnTheWay(onTheWay)}
@@ -96,15 +96,12 @@ const MissingRow = ({
           {!hasOverview ? null : (
             <Button
               variant="secondary"
-              size="md"
-              isIconOnly
-              label={say('common.aboutTitle', { title: title ?? named })}
+              icon={InfoIcon}
+              label={t("common.aboutTitle", { title: title ?? named })}
               onClick={() => {
                 setIsReading(true);
               }}
-            >
-              <Icon of={InfoIcon} size={16} />
-            </Button>
+            />
           )}
         </span>
       )}
@@ -132,6 +129,6 @@ const MissingRow = ({
   );
 };
 
-MissingRow.displayName = 'MissingRow';
+MissingRow.displayName = "MissingRow";
 
 export { MissingRow };

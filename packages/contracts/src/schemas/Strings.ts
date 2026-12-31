@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const StringsSchema = z.record(z.string(), z.string());
 

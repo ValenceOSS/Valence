@@ -1,19 +1,18 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
 import {
   Calendar as CalendarIcon,
   Info as InfoIcon,
   Play as PlayFilledIcon,
   Stop as StopFilledIcon,
-} from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { describeTrigger } from '@ValenceClient/admin/describeTrigger';
-import { describeCountdown } from '@ValenceScreens/components/AdminArea/components/JobRunner/describeCountdown';
-import { ScanProgressBar } from '@ValenceScreens/components/AdminArea/components/ScanProgressBar/ScanProgressBar';
-import type { JobTrigger } from '@ValenceClient/admin/fetchAdmin';
-import type { JobRunnerRowProps } from './JobRunnerRow.types';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { describeTrigger } from "@ValenceClient/admin/describeTrigger";
+import { describeCountdown } from "@ValenceScreens/components/AdminArea/components/JobRunner/describeCountdown";
+import { ScanProgressBar } from "@ValenceScreens/components/AdminArea/components/ScanProgressBar/ScanProgressBar";
+import type { JobTrigger } from "@ValenceClient/admin/fetchAdmin";
+import type { JobRunnerRowProps } from "./JobRunnerRow.types";
 
 /**
  * Says when a job runs on its own in a few words: its first trigger, and how many more it has.
@@ -25,7 +24,7 @@ const describeSchedule = (triggers: JobTrigger[]): string => {
   const [first, ...rest] = triggers;
 
   if (first === undefined) {
-    return say('screens.jobRunner.jobRunnerRow.notScheduled');
+    return t("screens.jobRunner.jobRunnerRow.notScheduled");
   }
 
   const said = describeTrigger(first.trigger);
@@ -77,20 +76,22 @@ const JobRunnerRow = ({
           />
         ) : null}
 
-        <span className="truncate text-sm font-medium text-text">{sayAgain(definition.label)}</span>
+        <span className="truncate text-sm font-medium text-text">
+          {translateMessage(definition.label)}
+        </span>
       </span>
 
       {summary === null ? (
         <span
-          className={cn('truncate text-xs text-text-muted', isCompact ? 'leading-5' : '')}
-          title={sayAgain(definition.description)}
+          className={cn("truncate text-xs text-muted", isCompact ? "leading-5" : "")}
+          title={translateMessage(definition.description)}
         >
-          {sayAgain(definition.description)}
+          {translateMessage(definition.description)}
         </span>
       ) : (
-        <span className={cn('flex min-w-0 items-center gap-1', isCompact ? 'h-5' : '')}>
+        <span className={cn("flex min-w-0 items-center gap-1", isCompact ? "h-5" : "")}>
           <ScanProgressBar
-            label={sayAgain(definition.label)}
+            label={translateMessage(definition.label)}
             phase={summary.phase}
             processed={summary.processed}
             total={summary.total}
@@ -99,18 +100,16 @@ const JobRunnerRow = ({
           />
 
           <Button
-            variant="subtle"
-            size="none"
-            isIconOnly
-            label={say('screens.jobRunner.jobRunnerRow.whatLabelIsDoing', {
-              label: sayAgain(definition.label),
+            variant="ghost"
+            size="xs"
+            icon={InfoIcon}
+            label={t("screens.jobRunner.jobRunnerRow.whatLabelIsDoing", {
+              label: translateMessage(definition.label),
             })}
             onClick={() => {
               onWatch(definition);
             }}
-          >
-            <Icon of={InfoIcon} size={14} />
-          </Button>
+          />
         </span>
       )}
     </div>
@@ -122,59 +121,54 @@ const JobRunnerRow = ({
     <Button
       variant="secondary"
       size="xs"
-      className={isCompact ? 'min-w-0 justify-start' : 'w-full justify-start'}
-      label={say('screens.jobRunner.jobRunnerRow.editTheScheduleForLabel', {
-        label: sayAgain(definition.label),
+      className={isCompact ? "min-w-0 justify-start" : "w-full justify-start"}
+      aria-label={t("screens.jobRunner.jobRunnerRow.editTheScheduleForLabel", {
+        label: translateMessage(definition.label),
       })}
       onClick={() => {
         onOpenSchedule(definition.kind);
       }}
+      icon={CalendarIcon}
     >
-      <Icon of={CalendarIcon} size={13} tone="muted" />
       <span
-        className={cn(
-          'truncate tabular-nums',
-          triggers.length === 0 ? 'text-text-muted' : 'text-text',
-        )}
+        className={cn("truncate tabular-nums", triggers.length === 0 ? "text-muted" : "text-text")}
       >
         {describeSchedule(triggers)}
       </span>
     </Button>
   ) : (
-    <span className="truncate px-2 text-xs text-text-muted">
-      {say('screens.jobRunner.jobRunnerRow.runByHandOnly')}
+    <span className="truncate px-2 text-xs text-muted">
+      {t("screens.jobRunner.jobRunnerRow.runByHandOnly")}
     </span>
   );
 
   const action = isRunning ? (
     <Button
-      variant="ghost"
-      size="sm"
-      label={say('screens.jobRunner.jobRunnerRow.stopLabel', {
-        label: sayAgain(definition.label),
+      variant="secondary"
+      size="xs"
+      aria-label={t("screens.jobRunner.jobRunnerRow.stopLabel", {
+        label: translateMessage(definition.label),
       })}
-      hasTooltip={false}
       disabled={summary.isStopping}
       onClick={() => {
         onStop(definition);
       }}
+      icon={StopFilledIcon}
     >
-      <Icon of={StopFilledIcon} size={13} />
-      {summary.isStopping ? say('common.stopping2') : say('common.stop')}
+      {summary.isStopping ? t("common.stopping2") : t("common.stop")}
     </Button>
   ) : (
     <Button
-      variant="ghost"
-      size="sm"
-      label={say('common.runLabel', { label: sayAgain(definition.label) })}
-      hasTooltip={false}
+      variant="secondary"
+      size="xs"
+      aria-label={t("common.runLabel", { label: translateMessage(definition.label) })}
       disabled={isRunBlocked}
       onClick={() => {
         onRun(definition);
       }}
+      icon={PlayFilledIcon}
     >
-      <Icon of={PlayFilledIcon} size={13} />
-      {say('common.run')}
+      {t("common.run")}
     </Button>
   );
 
@@ -189,7 +183,7 @@ const JobRunnerRow = ({
           <span className="flex min-w-0 items-center gap-2">
             {schedule}
             {countdown === null ? null : (
-              <span className="shrink-0 text-xs tabular-nums text-text-muted">{countdown}</span>
+              <span className="shrink-0 text-xs tabular-nums text-muted">{countdown}</span>
             )}
           </span>
         </span>
@@ -201,9 +195,7 @@ const JobRunnerRow = ({
     <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_6.5rem_11rem_6rem]">
       {about}
 
-      <span className="hidden text-end text-xs tabular-nums text-text-muted sm:block">
-        {countdown}
-      </span>
+      <span className="hidden text-end text-xs tabular-nums text-muted sm:block">{countdown}</span>
 
       <span className="hidden min-w-0 justify-end sm:flex">{schedule}</span>
 
@@ -212,6 +204,6 @@ const JobRunnerRow = ({
   );
 };
 
-JobRunnerRow.displayName = 'JobRunnerRow';
+JobRunnerRow.displayName = "JobRunnerRow";
 
 export { JobRunnerRow };

@@ -1,16 +1,16 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Audible's own field values and query terms, read by Audible rather than by people */
-import { z } from 'zod';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { AudibleBook } from './AudibleBook';
-import type { AudibleMarket } from './audibleMarketOf';
+import { z } from "zod";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { AudibleBook } from "./AudibleBook";
+import type { AudibleMarket } from "./audibleMarketOf";
 
-const COVER_SIZE = '500';
+const COVER_SIZE = "500";
 
-const BOOKS = new Set(['SinglePartBook', 'MultiPartBook']);
+const BOOKS = new Set(["SinglePartBook", "MultiPartBook"]);
 
 const ADAPTATION = /\bdramati[sz]ed\b/iu;
 
-const ORDERS = { relevance: 'Relevance', bestSellers: 'BestSellers' } as const;
+const ORDERS = { relevance: "Relevance", bestSellers: "BestSellers" } as const;
 
 type AudibleSearch = {
   market: AudibleMarket;
@@ -74,10 +74,10 @@ const readAudibleBooks = async (web: MusicWeb, asked: AudibleSearch): Promise<Au
         ...(asked.title === undefined ? {} : { title: asked.title }),
         ...(asked.author === undefined ? {} : { author: asked.author }),
         ...(asked.narrator === undefined ? {} : { narrator: asked.narrator }),
-        ...(asked.asins === undefined ? {} : { asins: asked.asins.join(',') }),
+        ...(asked.asins === undefined ? {} : { asins: asked.asins.join(",") }),
         ...(asked.order === undefined ? {} : { products_sort_by: ORDERS[asked.order] }),
         ...(asked.limit === undefined ? {} : { num_results: asked.limit.toString() }),
-        response_groups: 'contributors,product_attrs,product_desc,media,series,category_ladders',
+        response_groups: "contributors,product_attrs,product_desc,media,series,category_ladders",
         image_sizes: COVER_SIZE,
       }).toString()}`,
     ),
@@ -87,7 +87,7 @@ const readAudibleBooks = async (web: MusicWeb, asked: AudibleSearch): Promise<Au
     ? read.data.products.flatMap((product) => {
         if (
           product === null ||
-          product.format_type === 'abridged' ||
+          product.format_type === "abridged" ||
           ADAPTATION.test(product.title) ||
           (product.content_delivery_type !== null &&
             product.content_delivery_type !== undefined &&
@@ -100,7 +100,7 @@ const readAudibleBooks = async (web: MusicWeb, asked: AudibleSearch): Promise<Au
         }
 
         const inSeries =
-          product.series?.find((one) => (one.sequence ?? '').trim() !== '') ??
+          product.series?.find((one) => (one.sequence ?? "").trim() !== "") ??
           product.series?.[0] ??
           null;
 
@@ -117,7 +117,7 @@ const readAudibleBooks = async (web: MusicWeb, asked: AudibleSearch): Promise<Au
                     asin: inSeries.asin,
                     name: inSeries.title,
                     position:
-                      (inSeries.sequence ?? '').trim() === '' ? null : (inSeries.sequence ?? null),
+                      (inSeries.sequence ?? "").trim() === "" ? null : (inSeries.sequence ?? null),
                   },
             releaseDate: product.release_date ?? null,
             runtimeMinutes:

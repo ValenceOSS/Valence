@@ -1,14 +1,14 @@
-import { BROWSER_USER_AGENT } from '@ValenceRequests/cardigann/BROWSER_USER_AGENT';
-import { randomUUID } from 'node:crypto';
-import iconv from 'iconv-lite';
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import { readBodyOrFail } from '@ValenceRequests/network/readBodyOrFail';
-import { isCloudflareChallenge } from '@ValenceRequests/cardigann/isCloudflareChallenge';
-import type { SiteRequest } from '@ValenceRequests/cardigann/SiteRequest';
-import type { SiteSession } from '@ValenceRequests/cardigann/SiteSession';
-import type { GuardFor } from '@ValenceRequests/network/GuardFor';
-import type { Solver } from '@ValenceRequests/solver/createSolver';
-import { saying } from '@ValenceI18n/saying';
+import { BROWSER_USER_AGENT } from "@ValenceRequests/cardigann/BROWSER_USER_AGENT";
+import { randomUUID } from "node:crypto";
+import iconv from "iconv-lite";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import { readBodyOrFail } from "@ValenceRequests/network/readBodyOrFail";
+import { isCloudflareChallenge } from "@ValenceRequests/cardigann/isCloudflareChallenge";
+import type { SiteRequest } from "@ValenceRequests/cardigann/SiteRequest";
+import type { SiteSession } from "@ValenceRequests/cardigann/SiteSession";
+import type { GuardFor } from "@ValenceRequests/network/GuardFor";
+import type { Solver } from "@ValenceRequests/solver/createSolver";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 type SiteFetch = (
   url: string,
@@ -16,7 +16,7 @@ type SiteFetch = (
     method: string;
     headers: Record<string, string>;
     body?: string;
-    redirect: 'manual';
+    redirect: "manual";
     signal: AbortSignal;
   },
 ) => Promise<Response>;
@@ -26,6 +26,7 @@ type SiteResponse = {
   url: string;
   redirectedTo: string | null;
   contentType: string | null;
+  retryAfter: string | null;
   body: string;
   bytes: Uint8Array;
 };
@@ -42,7 +43,7 @@ type SendOptions = {
 
 type CreateSiteClientOptions = {
   fetch: SiteFetch;
-  solver?: Pick<Solver, 'fetch'> | null;
+  solver?: Pick<Solver, "fetch"> | null;
   guard?: GuardFor;
 };
 
@@ -60,9 +61,9 @@ const MOST_BYTES = 10 * 1024 * 1024;
  * @returns The page as text.
  */
 const readText = (bytes: Uint8Array, contentType: string | null, encoding: string): string => {
-  const charset = /charset=([\w-]+)/i.exec(contentType ?? '')?.[1];
+  const charset = /charset=([\w-]+)/i.exec(contentType ?? "")?.[1];
   const chosen =
-    [charset, encoding].find((one) => one !== undefined && iconv.encodingExists(one)) ?? 'utf8';
+    [charset, encoding].find((one) => one !== undefined && iconv.encodingExists(one)) ?? "utf8";
 
   return iconv.decode(Buffer.from(bytes), chosen);
 };
@@ -75,24 +76,24 @@ const readText = (bytes: Uint8Array, contentType: string | null, encoding: strin
  */
 const keepCookies = (session: SiteSession, response: Response): void => {
   for (const line of response.headers.getSetCookie()) {
-    const [pair = '', ...attributes] = line.split(';');
-    const at = pair.indexOf('=');
+    const [pair = "", ...attributes] = line.split(";");
+    const at = pair.indexOf("=");
     const name = pair.slice(0, at).trim();
     const value = pair.slice(at + 1).trim();
     const isExpired = attributes.some((attribute) => {
-      const [key = '', text = ''] = attribute.split('=').map((part) => part.trim().toLowerCase());
+      const [key = "", text = ""] = attribute.split("=").map((part) => part.trim().toLowerCase());
 
       return (
-        (key === 'max-age' && Number(text) <= 0) ||
-        (key === 'expires' && Date.parse(text) < Date.now())
+        (key === "max-age" && Number(text) <= 0) ||
+        (key === "expires" && Date.parse(text) < Date.now())
       );
     });
 
-    if (name === '') {
+    if (name === "") {
       continue;
     }
 
-    if (isExpired || value === 'deleted') {
+    if (isExpired || value === "deleted") {
       delete session.cookies[name];
     } else {
       session.cookies[name] = value;
@@ -135,15 +136,15 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
   ): Promise<SiteResponse> => {
     if (solver === null) {
       throw new IndexerFailure(
-        saying('requests.cardigann.siteClient.theSiteIsBehindCloudflaresBrowser'),
-        'CloudflareCheckFailed',
+        toMessage("requests.cardigann.siteClient.theSiteIsBehindCloudflaresBrowser"),
+        "CloudflareCheckFailed",
       );
     }
 
     const { host } = new URL(request.url);
     const isTheSite =
       options.isTheSite ?? ((hostname: string) => hostname === new URL(from).hostname);
-    let solution: Awaited<ReturnType<Solver['fetch']>>;
+    let solution: Awaited<ReturnType<Solver["fetch"]>>;
 
     try {
       solution = await solver.fetch(
@@ -156,8 +157,8 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
       throw error instanceof IndexerFailure
         ? error
         : new IndexerFailure(
-            saying('requests.cardigann.siteClient.theBrowserThatGetsPastCloudflares'),
-            'CloudflareCheckFailed',
+            toMessage("requests.cardigann.siteClient.theBrowserThatGetsPastCloudflares"),
+            "CloudflareCheckFailed",
           );
     }
 
@@ -165,13 +166,14 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
     options.session.userAgent = solution.userAgent;
     throughTheBrowser.add(host);
 
-    const contentType = solution.headers['content-type'] ?? null;
+    const contentType = solution.headers["content-type"] ?? null;
 
     return {
       status: solution.status,
       url: solution.url,
       redirectedTo: solution.url === from ? null : solution.url,
       contentType,
+      retryAfter: solution.headers["retry-after"] ?? null,
       body: readText(solution.bytes, contentType, options.encoding),
       bytes: solution.bytes,
     };
@@ -191,36 +193,36 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
       const isOurs = isTheSite(new URL(current.url).hostname);
       const cookie = Object.entries(isOurs ? options.session.cookies : {})
         .map(([name, value]) => `${name}=${value}`)
-        .join('; ');
+        .join("; ");
       let response: Response;
 
       try {
         response = await reach(current.url, {
           method: current.method,
           headers: {
-            'user-agent': options.session.userAgent ?? BROWSER_USER_AGENT,
+            "user-agent": options.session.userAgent ?? BROWSER_USER_AGENT,
             accept:
-              'text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,*/*;q=0.7',
+              "text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,*/*;q=0.7",
             ...(options.referer === undefined || options.referer === null || !isOurs
               ? {}
               : { referer: options.referer }),
-            ...(cookie === '' ? {} : { cookie }),
+            ...(cookie === "" ? {} : { cookie }),
             ...(current.body === null
               ? {}
-              : { 'content-type': 'application/x-www-form-urlencoded' }),
+              : { "content-type": "application/x-www-form-urlencoded" }),
             ...(isOurs ? current.headers : {}),
           },
           ...(current.body === null ? {} : { body: current.body }),
-          redirect: 'manual',
+          redirect: "manual",
           signal: AbortSignal.timeout(options.timeoutSeconds * 1000),
         });
       } catch (error) {
         throw new IndexerFailure(
-          error instanceof Error && error.name === 'TimeoutError'
-            ? saying('requests.cardigann.siteClient.theSiteDidNotAnswerWithin', {
+          error instanceof Error && error.name === "TimeoutError"
+            ? toMessage("requests.cardigann.siteClient.theSiteDidNotAnswerWithin", {
                 timeoutSeconds: options.timeoutSeconds.toString(),
               })
-            : saying('requests.cardigann.siteClient.theSiteCouldNotBeReached'),
+            : toMessage("requests.cardigann.siteClient.theSiteCouldNotBeReached"),
         );
       }
 
@@ -228,7 +230,7 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
         keepCookies(options.session, response);
       }
 
-      const location = response.headers.get('location');
+      const location = response.headers.get("location");
 
       if (response.status >= 300 && response.status < 400 && location !== null) {
         const next = new URL(location, current.url).toString();
@@ -238,8 +240,9 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
             status: response.status,
             url: current.url,
             redirectedTo: next,
-            contentType: response.headers.get('content-type'),
-            body: '',
+            contentType: response.headers.get("content-type"),
+            retryAfter: response.headers.get("retry-after"),
+            body: "",
             bytes: new Uint8Array(),
           };
         }
@@ -253,7 +256,7 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
           ? { ...current, url: next }
           : {
               url: next,
-              method: 'GET',
+              method: "GET",
               body: null,
               headers: isOurs && isTheSite(new URL(next).hostname) ? current.headers : {},
             };
@@ -261,9 +264,9 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
       }
 
       const bytes = await readBodyOrFail(response, MOST_BYTES);
-      const body = readText(bytes, response.headers.get('content-type'), options.encoding);
+      const body = readText(bytes, response.headers.get("content-type"), options.encoding);
 
-      if (isCloudflareChallenge(response.status, response.headers.get('server'), body)) {
+      if (isCloudflareChallenge(response.status, response.headers.get("server"), body)) {
         return solve(current, options, request.url);
       }
 
@@ -271,13 +274,16 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
         status: response.status,
         url: current.url,
         redirectedTo: current.url === request.url ? null : current.url,
-        contentType: response.headers.get('content-type'),
+        contentType: response.headers.get("content-type"),
+        retryAfter: response.headers.get("retry-after"),
         body,
         bytes,
       };
     }
 
-    throw new IndexerFailure(saying('requests.cardigann.siteClient.theSiteRedirectedTooManyTimes'));
+    throw new IndexerFailure(
+      toMessage("requests.cardigann.siteClient.theSiteRedirectedTooManyTimes"),
+    );
   };
 
   return { send };

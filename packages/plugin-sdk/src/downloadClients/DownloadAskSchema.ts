@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { DownloadIdSchema } from './DownloadIdSchema';
+import { z } from "zod";
+import { DownloadIdSchema } from "./DownloadIdSchema";
 
 const DownloadAskSchema = z.object({ id: DownloadIdSchema });
 

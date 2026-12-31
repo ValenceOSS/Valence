@@ -1,18 +1,18 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { pluginImageUrl } from '@ValenceClient/plugins/pluginImageUrl';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
-import { TextField } from '@ValenceTv/components/TextField/TextField';
-import { PluginMedia } from '@ValenceTv/components/PluginSurface/components/PluginMedia/PluginMedia';
-import { PluginNotice } from '@ValenceTv/components/PluginSurface/components/PluginNotice/PluginNotice';
-import { PluginRow } from '@ValenceTv/components/PluginSurface/components/PluginRow/PluginRow';
-import * as Keyline from '@keyline-icons/react-native/fill';
-import { glyphFor } from '@ValenceSDK/surface/glyphFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { PluginBlockProps } from './PluginBlock.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { pluginImageUrl } from "@ValenceClient/plugins/pluginImageUrl";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
+import { TextField } from "@ValenceTv/components/TextField/TextField";
+import { PluginMedia } from "@ValenceTv/components/PluginSurface/components/PluginMedia/PluginMedia";
+import { PluginNotice } from "@ValenceTv/components/PluginSurface/components/PluginNotice/PluginNotice";
+import { PluginRow } from "@ValenceTv/components/PluginSurface/components/PluginRow/PluginRow";
+import * as Keyline from "@keyline-icons/react-native/fill";
+import { glyphFor } from "@ValenceSDK/surface/glyphFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { PluginBlockProps } from "./PluginBlock.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const styles = StyleSheet.create({
   group: { gap: tokens.space.sm },
@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   line: { backgroundColor: tokens.colours.line, height: 2 },
   picture: {
@@ -69,30 +69,30 @@ const PluginBlock = ({
   isActing,
 }: PluginBlockProps) => {
   switch (block.type) {
-    case 'heading':
+    case "heading":
       return <Text style={styles.heading}>{block.text}</Text>;
 
-    case 'text':
+    case "text":
       return (
-        <Text style={[styles.text, { color: INKS[block.tone ?? 'default'] }]}>{block.text}</Text>
+        <Text style={[styles.text, { color: INKS[block.tone ?? "default"] }]}>{block.text}</Text>
       );
 
-    case 'notice':
+    case "notice":
       return <PluginNotice tone={block.tone} title={block.title} text={block.text} />;
 
-    case 'row':
+    case "row":
       return <PluginRow row={block} pluginId={pluginId} onAct={onAct} isActing={isActing} />;
 
-    case 'button':
+    case "button":
       return (
         <Button
           label={block.label}
           variant={
-            block.tone === 'danger'
-              ? 'danger'
-              : block.tone === 'secondary'
-                ? 'secondary'
-                : 'primary'
+            block.tone === "danger"
+              ? "danger"
+              : block.tone === "secondary"
+                ? "secondary"
+                : "primary"
           }
           isLoading={isActing}
           {...(block.icon === undefined ? {} : { icon: glyphFor(Keyline, block.icon) })}
@@ -102,14 +102,14 @@ const PluginBlock = ({
         />
       );
 
-    case 'toggle': {
+    case "toggle": {
       const held = fields[block.field];
-      const isOn = typeof held === 'boolean' ? held : block.value;
+      const isOn = typeof held === "boolean" ? held : block.value;
 
       return (
         <Button
           label={block.label}
-          detail={isOn ? say('common.on') : say('common.off')}
+          detail={isOn ? t("common.on") : t("common.off")}
           variant="secondary"
           isWide
           isLoading={isActing && block.action !== undefined}
@@ -124,13 +124,13 @@ const PluginBlock = ({
       );
     }
 
-    case 'textField': {
+    case "textField": {
       const held = fields[block.field];
 
       return (
         <TextField
           label={block.label}
-          value={typeof held === 'string' ? held : ''}
+          value={typeof held === "string" ? held : ""}
           isSecret={block.isSecret === true}
           {...(block.placeholder === undefined ? {} : { placeholder: block.placeholder })}
           onChange={(text) => {
@@ -141,16 +141,16 @@ const PluginBlock = ({
       );
     }
 
-    case 'select': {
+    case "select": {
       const held = fields[block.field];
-      const value = typeof held === 'string' ? held : '';
+      const value = typeof held === "string" ? held : "";
       const at = block.options.findIndex((option) => option.value === value);
       const next = block.options[(at + 1) % block.options.length];
 
       return (
         <Button
           label={block.label}
-          detail={block.options[at]?.label ?? say('common.nothingChosen')}
+          detail={block.options[at]?.label ?? t("common.nothingChosen")}
           variant="secondary"
           isWide
           onPress={() => {
@@ -162,7 +162,7 @@ const PluginBlock = ({
       );
     }
 
-    case 'progress':
+    case "progress":
       return (
         <View style={styles.progress}>
           {block.label === undefined ? null : <Text style={styles.small}>{block.label}</Text>}
@@ -170,7 +170,7 @@ const PluginBlock = ({
         </View>
       );
 
-    case 'image':
+    case "image":
       return (
         <View accessible accessibilityLabel={block.alt}>
           <Artwork
@@ -181,20 +181,20 @@ const PluginBlock = ({
         </View>
       );
 
-    case 'link':
+    case "link":
       return (
         <Text style={styles.small}>
-          {say('tv.pluginSurface.pluginBlock.labelOpenThisOnYourPhone', { label: block.label })}
+          {t("tv.pluginSurface.pluginBlock.labelOpenThisOnYourPhone", { label: block.label })}
         </Text>
       );
 
-    case 'media':
+    case "media":
       return <PluginMedia mediaId={block.mediaId} />;
 
-    case 'divider':
+    case "divider":
       return <View style={styles.line} />;
 
-    case 'section':
+    case "section":
       return (
         <View style={styles.group}>
           {block.title === undefined ? null : <Text style={styles.heading}>{block.title}</Text>}
@@ -213,7 +213,7 @@ const PluginBlock = ({
         </View>
       );
 
-    case 'list':
+    case "list":
       return (
         <View style={styles.group}>
           {block.title === undefined ? null : <Text style={styles.heading}>{block.title}</Text>}
@@ -231,6 +231,6 @@ const PluginBlock = ({
   }
 };
 
-PluginBlock.displayName = 'PluginBlock';
+PluginBlock.displayName = "PluginBlock";
 
 export { PluginBlock };

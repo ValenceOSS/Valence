@@ -1,4 +1,4 @@
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 
 /**
  * Finds the marked stretch a moment falls in — the intro, a recap, the credits — so whatever is

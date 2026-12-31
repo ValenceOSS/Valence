@@ -1,8 +1,8 @@
 /* oxlint-disable valence/no-hard-coded-strings -- the source's own item types, fields, modes and element names, sent and matched rather than shown */
-import { MOST_SOURCE_ITEMS } from './MOST_SOURCE_ITEMS';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
-import { saying } from '@ValenceI18n/saying';
+import { MOST_SOURCE_ITEMS } from "./MOST_SOURCE_ITEMS";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { SegmentKind } from "@ValenceContracts/schemas/MediaSegment";
+import { toMessage } from "@ValenceI18n/toMessage";
 import {
   IntroSkipperTimestampsSchema,
   MediaBrowserFolderQuerySchema,
@@ -15,16 +15,16 @@ import {
   MediaBrowserSegmentsSchema,
   MediaBrowserUserQuerySchema,
   MediaBrowserUsersSchema,
-} from './MediaBrowserSchemas';
-import type { MediaBrowserFolder, MediaBrowserItem, MediaBrowserUser } from './MediaBrowserSchemas';
-import { SourceFailure } from './SourceFailure';
-import { ageCeilingOf } from './ageCeilingOf';
-import { allowedRatingNames } from './allowedRatingNames';
-import type { RatingStep } from './allowedRatingNames';
-import { dateOf } from './dateOf';
-import { isVersionAtLeast } from './isVersionAtLeast';
-import { providerIdsOf } from './providerIdsOf';
-import type { SourceCaller } from './createSourceCaller';
+} from "./MediaBrowserSchemas";
+import type { MediaBrowserFolder, MediaBrowserItem, MediaBrowserUser } from "./MediaBrowserSchemas";
+import { SourceFailure } from "./SourceFailure";
+import { ageCeilingOf } from "./ageCeilingOf";
+import { allowedRatingNames } from "./allowedRatingNames";
+import type { RatingStep } from "./allowedRatingNames";
+import { dateOf } from "./dateOf";
+import { isVersionAtLeast } from "./isVersionAtLeast";
+import { providerIdsOf } from "./providerIdsOf";
+import type { SourceCaller } from "./createSourceCaller";
 import type {
   SourceIdentity,
   SourceItem,
@@ -35,10 +35,10 @@ import type {
   SourceReader,
   SourceUser,
   SourceUserState,
-} from './SourceReader';
+} from "./SourceReader";
 
 type MediaBrowserReaderOptions = {
-  kind: 'jellyfin' | 'emby';
+  kind: "jellyfin" | "emby";
   caller: SourceCaller;
   regions: readonly string[];
   pageSize?: number;
@@ -49,41 +49,41 @@ const TICKS_PER_SECOND = 10_000_000;
 const PAGE_SIZE = 500;
 
 const ITEM_KINDS: Readonly<Record<string, SourceItemKind>> = {
-  movie: 'movie',
-  series: 'series',
-  episode: 'episode',
-  musicartist: 'artist',
-  musicalbum: 'album',
-  audio: 'track',
+  movie: "movie",
+  series: "series",
+  episode: "episode",
+  musicartist: "artist",
+  musicalbum: "album",
+  audio: "track",
 };
 
 const LIBRARY_KINDS: Readonly<Record<string, LibraryKind>> = {
-  movies: 'movies',
-  tvshows: 'shows',
-  music: 'music',
-  books: 'books',
-  audiobooks: 'audiobooks',
+  movies: "movies",
+  tvshows: "shows",
+  music: "music",
+  books: "books",
+  audiobooks: "audiobooks",
 };
 
 const TYPES_OF_LIBRARY: Readonly<Record<LibraryKind, string>> = {
-  movies: 'Movie',
-  shows: 'Series,Episode',
-  anime: 'Series,Episode',
-  music: 'MusicAlbum,Audio',
-  books: '',
-  audiobooks: '',
+  movies: "Movie",
+  shows: "Series,Episode",
+  anime: "Series,Episode",
+  music: "MusicAlbum,Audio",
+  books: "",
+  audiobooks: "",
 };
 
 const SEGMENT_KINDS: Readonly<Record<string, SegmentKind>> = {
-  intro: 'intro',
-  outro: 'credits',
-  recap: 'recap',
-  preview: 'preview',
+  intro: "intro",
+  outro: "credits",
+  recap: "recap",
+  preview: "preview",
 };
 
-const USER_STATE_TYPES = 'Movie,Episode,Audio,Series';
+const USER_STATE_TYPES = "Movie,Episode,Audio,Series";
 
-const STATE_FILTERS = ['IsPlayed', 'IsResumable', 'IsFavorite'] as const;
+const STATE_FILTERS = ["IsPlayed", "IsResumable", "IsFavorite"] as const;
 
 const INTRO_SKIPPER_GIVES_UP_AFTER = 5;
 
@@ -101,7 +101,7 @@ const createMediaBrowserReader = ({
   regions,
   pageSize = PAGE_SIZE,
 }: MediaBrowserReaderOptions): SourceReader => {
-  const prefix = kind === 'emby' ? '/emby' : '';
+  const prefix = kind === "emby" ? "/emby" : "";
   let identity: SourceIdentity | null = null;
   let everyone: MediaBrowserUser[] | null = null;
   let ratingTable: RatingStep[] | null = null;
@@ -114,23 +114,23 @@ const createMediaBrowserReader = ({
     }
 
     const info = await caller.json(`${prefix}/System/Info/Public`, MediaBrowserPublicInfoSchema);
-    const looksLikeJellyfin = (info.ProductName ?? '') !== '';
+    const looksLikeJellyfin = (info.ProductName ?? "") !== "";
 
-    if (kind === 'jellyfin' && !looksLikeJellyfin) {
-      throw new SourceFailure(saying('server.imports.mediaBrowserReader.thisLooksLikeEmby'));
+    if (kind === "jellyfin" && !looksLikeJellyfin) {
+      throw new SourceFailure(toMessage("server.imports.mediaBrowserReader.thisLooksLikeEmby"));
     }
 
-    if (kind === 'emby' && looksLikeJellyfin) {
-      throw new SourceFailure(saying('server.imports.mediaBrowserReader.thisLooksLikeJellyfin'));
+    if (kind === "emby" && looksLikeJellyfin) {
+      throw new SourceFailure(toMessage("server.imports.mediaBrowserReader.thisLooksLikeJellyfin"));
     }
 
     await caller.json(`${prefix}/System/Info`, MediaBrowserPublicInfoSchema);
 
     identity = {
       kind,
-      serverId: info.Id ?? '',
-      name: info.ServerName ?? (kind === 'emby' ? 'Emby' : 'Jellyfin'),
-      version: info.Version ?? '0',
+      serverId: info.Id ?? "",
+      name: info.ServerName ?? (kind === "emby" ? "Emby" : "Jellyfin"),
+      version: info.Version ?? "0",
     };
 
     return identity;
@@ -139,19 +139,19 @@ const createMediaBrowserReader = ({
   const version = async (): Promise<string> => (await identify()).version;
 
   const isModernJellyfin = async (major: number, minor: number): Promise<boolean> =>
-    kind === 'jellyfin' && isVersionAtLeast(await version(), major, minor);
+    kind === "jellyfin" && isVersionAtLeast(await version(), major, minor);
 
   const readUsers = async (): Promise<MediaBrowserUser[]> => {
     if (everyone !== null) {
       return everyone;
     }
 
-    if (kind === 'jellyfin') {
-      everyone = await caller.json('/Users', MediaBrowserUsersSchema);
+    if (kind === "jellyfin") {
+      everyone = await caller.json("/Users", MediaBrowserUsersSchema);
     } else {
-      const queried = await caller.jsonOrNothing('/emby/Users/Query', MediaBrowserUserQuerySchema);
+      const queried = await caller.jsonOrNothing("/emby/Users/Query", MediaBrowserUserQuerySchema);
 
-      everyone = queried?.Items ?? (await caller.json('/emby/Users', MediaBrowserUsersSchema));
+      everyone = queried?.Items ?? (await caller.json("/emby/Users", MediaBrowserUsersSchema));
     }
 
     return everyone;
@@ -162,7 +162,7 @@ const createMediaBrowserReader = ({
     const chosen = users.find((user) => user.Policy?.IsAdministrator === true) ?? users[0];
 
     if (chosen === undefined) {
-      throw new SourceFailure(saying('server.imports.mediaBrowserReader.thereIsNobodyOnIt'));
+      throw new SourceFailure(toMessage("server.imports.mediaBrowserReader.thereIsNobodyOnIt"));
     }
 
     return chosen.Id;
@@ -172,13 +172,13 @@ const createMediaBrowserReader = ({
     userId: string | null,
   ): Promise<{ path: string; query: Record<string, string> }> => {
     if (userId === null && (await isModernJellyfin(10, 9))) {
-      return { path: '/Items', query: {} };
+      return { path: "/Items", query: {} };
     }
 
     const who = userId ?? (await anAdministrator());
 
     if (await isModernJellyfin(10, 9)) {
-      return { path: '/Items', query: { UserId: who } };
+      return { path: "/Items", query: { UserId: who } };
     }
 
     return { path: `${prefix}/Users/${encodeURIComponent(who)}/Items`, query: {} };
@@ -198,7 +198,7 @@ const createMediaBrowserReader = ({
           ...query,
           StartIndex: start.toString(),
           Limit: pageSize.toString(),
-          EnableImages: 'false',
+          EnableImages: "false",
         },
       });
 
@@ -218,24 +218,24 @@ const createMediaBrowserReader = ({
       return folders;
     }
 
-    if (kind === 'jellyfin') {
-      folders = await caller.json('/Library/VirtualFolders', MediaBrowserFoldersSchema);
+    if (kind === "jellyfin") {
+      folders = await caller.json("/Library/VirtualFolders", MediaBrowserFoldersSchema);
     } else {
       const queried = await caller.jsonOrNothing(
-        '/emby/Library/VirtualFolders/Query',
+        "/emby/Library/VirtualFolders/Query",
         MediaBrowserFolderQuerySchema,
       );
 
       folders =
         queried?.Items ??
-        (await caller.json('/emby/Library/VirtualFolders', MediaBrowserFoldersSchema));
+        (await caller.json("/emby/Library/VirtualFolders", MediaBrowserFoldersSchema));
     }
 
     return folders;
   };
 
   const folderIdOf = (folder: MediaBrowserFolder): string =>
-    folder.ItemId ?? folder.Id ?? folder.Guid ?? folder.Name ?? '';
+    folder.ItemId ?? folder.Id ?? folder.Guid ?? folder.Name ?? "";
 
   const readRatingTable = async (): Promise<RatingStep[]> => {
     if (ratingTable !== null) {
@@ -257,22 +257,22 @@ const createMediaBrowserReader = ({
   };
 
   const sourceItemOf = (item: MediaBrowserItem, libraryId: string | null): SourceItem => {
-    const itemKind = ITEM_KINDS[item.Type.toLowerCase()] ?? 'other';
+    const itemKind = ITEM_KINDS[item.Type.toLowerCase()] ?? "other";
 
     return {
       id: item.Id,
       kind: itemKind,
       libraryId,
-      title: item.Name ?? '',
+      title: item.Name ?? "",
       year: item.ProductionYear ?? null,
       path: item.Path ?? null,
       ids: providerIdsOf(item.ProviderIds),
       seriesId: item.SeriesId ?? null,
-      seasonNumber: itemKind === 'episode' ? (item.ParentIndexNumber ?? null) : null,
-      episodeNumber: itemKind === 'episode' ? (item.IndexNumber ?? null) : null,
+      seasonNumber: itemKind === "episode" ? (item.ParentIndexNumber ?? null) : null,
+      episodeNumber: itemKind === "episode" ? (item.IndexNumber ?? null) : null,
       albumId: item.AlbumId ?? null,
-      discNumber: itemKind === 'track' ? (item.ParentIndexNumber ?? null) : null,
-      trackNumber: itemKind === 'track' ? (item.IndexNumber ?? null) : null,
+      discNumber: itemKind === "track" ? (item.ParentIndexNumber ?? null) : null,
+      trackNumber: itemKind === "track" ? (item.IndexNumber ?? null) : null,
       durationSeconds:
         item.RunTimeTicks === null || item.RunTimeTicks === undefined
           ? null
@@ -287,13 +287,13 @@ const createMediaBrowserReader = ({
     const enabled = policy?.EnabledFolders ?? [];
     const libraryAccess =
       policy?.EnableAllFolders === false
-        ? { kind: 'only' as const, libraryIds: enabled }
+        ? { kind: "only" as const, libraryIds: enabled }
         : blocked.size > 0
           ? {
-              kind: 'only' as const,
+              kind: "only" as const,
               libraryIds: (await readFolders()).map(folderIdOf).filter((id) => !blocked.has(id)),
             }
-          : { kind: 'all' as const };
+          : { kind: "all" as const };
     const maximum = policy?.MaxParentalRating ?? null;
     const unrated = new Set((policy?.BlockUnratedItems ?? []).map((one) => one.toLowerCase()));
     const ceiling =
@@ -308,7 +308,7 @@ const createMediaBrowserReader = ({
               ),
               regions,
             ),
-            allowsUnrated: !unrated.has('movie') && !unrated.has('series'),
+            allowsUnrated: !unrated.has("movie") && !unrated.has("series"),
           };
     const tag = user.PrimaryImageTag ?? null;
     const avatarUrl =
@@ -325,7 +325,7 @@ const createMediaBrowserReader = ({
       email: null,
       isAdministrator: policy?.IsAdministrator === true,
       isDisabled: policy?.IsDisabled === true,
-      access: 'readable',
+      access: "readable",
       libraryAccess,
       ceiling,
       avatarUrl,
@@ -340,8 +340,8 @@ const createMediaBrowserReader = ({
     const found: SourceMarker[] = [];
 
     for (const [mode, segment] of [
-      ['Introduction', 'intro'],
-      ['Credits', 'credits'],
+      ["Introduction", "intro"],
+      ["Credits", "credits"],
     ] as const) {
       const read = await caller
         .jsonOrNothing(
@@ -352,7 +352,7 @@ const createMediaBrowserReader = ({
         .catch(() => null);
 
       if (read === null) {
-        introSkipperMisses += mode === 'Introduction' ? 1 : 0;
+        introSkipperMisses += mode === "Introduction" ? 1 : 0;
 
         continue;
       }
@@ -372,30 +372,30 @@ const createMediaBrowserReader = ({
     const read = await caller.jsonOrNothing(
       `${prefix}/Users/${encodeURIComponent(admin)}/Items/${encodeURIComponent(item.id)}`,
       MediaBrowserItemSchema,
-      { query: { Fields: 'Chapters' } },
+      { query: { Fields: "Chapters" } },
     );
     const at = (type: string): number | null => {
       const chapter = (read?.Chapters ?? []).find(
-        (one) => (one.MarkerType ?? '').toLowerCase() === type,
+        (one) => (one.MarkerType ?? "").toLowerCase() === type,
       );
 
       return chapter === undefined ? null : chapter.StartPositionTicks / TICKS_PER_SECOND;
     };
     const found: SourceMarker[] = [];
-    const introStart = at('introstart');
-    const introEnd = at('introend');
-    const creditsStart = at('creditsstart');
+    const introStart = at("introstart");
+    const introEnd = at("introend");
+    const creditsStart = at("creditsstart");
     const end =
       read?.RunTimeTicks === null || read?.RunTimeTicks === undefined
         ? item.durationSeconds
         : read.RunTimeTicks / TICKS_PER_SECOND;
 
     if (introStart !== null && introEnd !== null && introEnd > introStart) {
-      found.push({ kind: 'intro', startSeconds: introStart, endSeconds: introEnd });
+      found.push({ kind: "intro", startSeconds: introStart, endSeconds: introEnd });
     }
 
     if (creditsStart !== null && end !== null && end > creditsStart) {
-      found.push({ kind: 'credits', startSeconds: creditsStart, endSeconds: end });
+      found.push({ kind: "credits", startSeconds: creditsStart, endSeconds: end });
     }
 
     return found;
@@ -413,8 +413,8 @@ const createMediaBrowserReader = ({
             UserId: ownerId,
             StartIndex: start.toString(),
             Limit: pageSize.toString(),
-            Fields: 'ProviderIds,Path',
-            EnableImages: 'false',
+            Fields: "ProviderIds,Path",
+            EnableImages: "false",
           },
         },
       );
@@ -439,22 +439,22 @@ const createMediaBrowserReader = ({
       (await readFolders()).map((folder) => ({
         id: folderIdOf(folder),
         name: folder.Name ?? folderIdOf(folder),
-        kind: LIBRARY_KINDS[(folder.CollectionType ?? '').toLowerCase()] ?? null,
+        kind: LIBRARY_KINDS[(folder.CollectionType ?? "").toLowerCase()] ?? null,
         locations: folder.Locations ?? [],
       })),
 
     items: async (library: SourceLibrary) => {
-      const types = library.kind === null ? '' : TYPES_OF_LIBRARY[library.kind];
+      const types = library.kind === null ? "" : TYPES_OF_LIBRARY[library.kind];
 
-      if (types === '') {
+      if (types === "") {
         return [];
       }
 
       const items = await readAllItems(null, {
         ParentId: library.id,
-        Recursive: 'true',
+        Recursive: "true",
         IncludeItemTypes: types,
-        Fields: 'ProviderIds,Path,DateCreated,ParentId',
+        Fields: "ProviderIds,Path,DateCreated,ParentId",
       });
 
       return items.map((item) => sourceItemOf(item, library.id));
@@ -465,11 +465,11 @@ const createMediaBrowserReader = ({
 
       for (const filter of STATE_FILTERS) {
         const items = await readAllItems(user.id, {
-          Recursive: 'true',
+          Recursive: "true",
           Filters: filter,
           IncludeItemTypes: USER_STATE_TYPES,
-          Fields: 'ProviderIds,Path',
-          EnableUserData: 'true',
+          Fields: "ProviderIds,Path",
+          EnableUserData: "true",
         });
 
         for (const item of items) {
@@ -498,23 +498,23 @@ const createMediaBrowserReader = ({
 
     favouriteArtists: async (user: SourceUser) => {
       const artists = await readAllItems(user.id, {
-        Recursive: 'true',
-        Filters: 'IsFavorite',
-        IncludeItemTypes: 'MusicArtist',
-        Fields: 'ProviderIds',
+        Recursive: "true",
+        Filters: "IsFavorite",
+        IncludeItemTypes: "MusicArtist",
+        Fields: "ProviderIds",
       });
 
       return artists.map((artist) => ({
-        name: artist.Name ?? '',
+        name: artist.Name ?? "",
         musicBrainzId: providerIdsOf(artist.ProviderIds).musicBrainzArtist,
       }));
     },
 
     collections: async () => {
       const boxSets = await readAllItems(null, {
-        Recursive: 'true',
-        IncludeItemTypes: 'BoxSet',
-        Fields: 'ProviderIds,Overview',
+        Recursive: "true",
+        IncludeItemTypes: "BoxSet",
+        Fields: "ProviderIds,Overview",
       });
       const admin = await anAdministrator();
       const collections = [];
@@ -522,7 +522,7 @@ const createMediaBrowserReader = ({
       for (const boxSet of boxSets) {
         const entries = await readAllItems(admin, {
           ParentId: boxSet.Id,
-          Fields: 'ProviderIds,Path',
+          Fields: "ProviderIds,Path",
         });
 
         collections.push({
@@ -541,8 +541,8 @@ const createMediaBrowserReader = ({
 
       for (const user of users) {
         const lists = await readAllItems(user.id, {
-          Recursive: 'true',
-          IncludeItemTypes: 'Playlist',
+          Recursive: "true",
+          IncludeItemTypes: "Playlist",
         });
 
         for (const list of lists) {
@@ -594,11 +594,11 @@ const createMediaBrowserReader = ({
     },
 
     markers: async (item: SourceItem) => {
-      if (item.kind !== 'movie' && item.kind !== 'episode') {
+      if (item.kind !== "movie" && item.kind !== "episode") {
         return [];
       }
 
-      if (kind === 'emby') {
+      if (kind === "emby") {
         return chapterMarkers(item);
       }
 
@@ -619,7 +619,7 @@ const createMediaBrowserReader = ({
         });
       }
 
-      return item.kind === 'episode' ? introSkipperMarkers(item.id) : [];
+      return item.kind === "episode" ? introSkipperMarkers(item.id) : [];
     },
 
     avatar: async (user: SourceUser) =>

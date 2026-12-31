@@ -1,6 +1,6 @@
-import { sendTitleWork } from '@ValenceClient/admin/sendTitleWork';
-import type { TitleWorkAnswer } from '@ValenceClient/admin/sendTitleWork';
-import type { ChooseSeasonSource } from '@ValenceContracts/schemas/SeasonSource';
+import { sendTitleWork } from "@ValenceClient/admin/sendTitleWork";
+import type { TitleWorkAnswer } from "@ValenceClient/admin/sendTitleWork";
+import type { ChooseSeasonSource } from "@ValenceContracts/schemas/SeasonSource";
 
 /**
  * Says a season is another catalogue entry's season, such as a revival the catalogue keeps as a
@@ -12,8 +12,8 @@ import type { ChooseSeasonSource } from '@ValenceContracts/schemas/SeasonSource'
  */
 const chooseSeasonSource = (
   mediaId: string,
-  source: ChooseSeasonSource['source'],
+  source: ChooseSeasonSource["source"],
 ): Promise<TitleWorkAnswer> =>
-  sendTitleWork(`/api/media/${mediaId}/season-source`, { source }, 'PUT');
+  sendTitleWork(`/api/media/${mediaId}/season-source`, { source }, "PUT");
 
 export { chooseSeasonSource };

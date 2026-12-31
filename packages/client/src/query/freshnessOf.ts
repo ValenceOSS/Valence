@@ -1,5 +1,5 @@
-import type { UseQueryResult } from '@tanstack/react-query';
-import type { Freshness } from '@ValenceClient/query/Freshness';
+import type { UseQueryResult } from "@tanstack/react-query";
+import type { Freshness } from "@ValenceClient/query/Freshness";
 
 /**
  * Whether what some answers already show is being checked against the server, and whether the last
@@ -10,7 +10,7 @@ import type { Freshness } from '@ValenceClient/query/Freshness';
  * @returns How fresh they are.
  */
 const freshnessOf = (
-  asked: readonly Pick<UseQueryResult, 'data' | 'isRefetchError'>[],
+  asked: readonly Pick<UseQueryResult, "data" | "isRefetchError">[],
   isLookingAgain: boolean,
 ): Freshness => ({
   isChecking: isLookingAgain && asked.some((one) => one.data !== undefined),

@@ -1,11 +1,11 @@
-import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
-import { JobsPicture } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/JobsVignette/components/JobsPicture/JobsPicture';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
-import type { ProgressSummary } from '@ValenceScreens/components/AdminArea/components/JobRunner/summariseProgress';
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { JobsPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/JobsVignette/components/JobsPicture/JobsPicture";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
+import type { ProgressSummary } from "@ValenceScreens/components/AdminArea/components/JobRunner/summariseProgress";
 
 const FPS = 30;
 
-const SHOWN_AT = Date.parse('2026-11-09T22:00:50.000Z');
+const SHOWN_AT = Date.parse("2026-11-09T22:00:50.000Z");
 
 const PRESSES_AT = 64;
 
@@ -18,11 +18,11 @@ const FILES = 312;
 const MISSING_THUMBNAILS = 18;
 
 const PASSING = [
-  'Harbour Lights - S02E04 - Low Tide.mkv',
-  'Northbound (2024).mkv',
-  'The Lantern Keepers (2021).mkv',
-  'Paper Moons - S01E07 - Tin Roof.mkv',
-  'Ember - S01E03 - Second Light.mkv',
+  "Harbour Lights - S02E04 - Low Tide.mkv",
+  "Northbound (2024).mkv",
+  "The Lantern Keepers (2021).mkv",
+  "Paper Moons - S01E07 - Tin Roof.mkv",
+  "Ember - S01E03 - Second Light.mkv",
 ];
 
 /**
@@ -41,16 +41,16 @@ const scanAt = (frame: number): ProgressSummary | null => {
   const processed = Math.round(
     isDrawing
       ? interpolate(frame, [DRAWS_AT, FINISHES_AT - 6], [0, MISSING_THUMBNAILS], {
-          extrapolateRight: 'clamp',
+          extrapolateRight: "clamp",
         })
       : interpolate(frame, [PRESSES_AT + 6, DRAWS_AT - 6], [0, FILES], {
-          extrapolateLeft: 'clamp',
-          extrapolateRight: 'clamp',
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
         }),
   );
 
   return {
-    phase: isDrawing ? 'trickplay' : 'probing',
+    phase: isDrawing ? "trickplay" : "probing",
     processed,
     total: isDrawing ? MISSING_THUMBNAILS : FILES,
     item: PASSING[Math.floor(frame / 9) % PASSING.length] ?? null,
@@ -71,7 +71,7 @@ const JobsScene = () => {
     <AbsoluteFill>
       <div
         className="absolute left-4 top-6 w-[37rem]"
-        {...(scan === null ? {} : { 'data-acted': '' })}
+        {...(scan === null ? {} : { "data-acted": "" })}
       >
         <JobsPicture scan={scan} now={SHOWN_AT + (frame / FPS) * 1000} />
       </div>
@@ -91,6 +91,6 @@ const JobsScene = () => {
   );
 };
 
-JobsScene.displayName = 'JobsScene';
+JobsScene.displayName = "JobsScene";
 
 export { JobsScene };

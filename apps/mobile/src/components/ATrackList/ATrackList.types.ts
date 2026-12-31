@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
-import type { QueueSource } from '@ValenceClient/music/playQueue';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
+import type { ReactNode } from "react";
+import type { QueueSource } from "@ValenceClient/music/playQueue";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import type { ScreenRows } from "@ValenceMobile/components/Screen/Screen.types";
 
 type ATrackListMissingSong = {
   key: string;

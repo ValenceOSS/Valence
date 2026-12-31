@@ -1,23 +1,23 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
 import {
   TitleEditOutcomeSchema,
   TitleHistorySchema,
   TitleMetadataSchema,
-} from '@ValenceContracts/schemas/TitleEdit';
+} from "@ValenceContracts/schemas/TitleEdit";
 import type {
   TitleEditOutcome,
   TitleEditRequest,
   TitleHistory,
   TitleMetadata,
-} from '@ValenceContracts/schemas/TitleEdit';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceContracts/schemas/TitleEdit";
+import { t } from "@ValenceI18n/t";
 
-type TitleScope = 'title' | 'season' | 'episode';
+type TitleScope = "title" | "season" | "episode";
 
 type TitleEditAnswer =
-  | { kind: 'saved'; outcome: TitleEditOutcome }
-  | { kind: 'refused'; reason: string };
+  | { kind: "saved"; outcome: TitleEditOutcome }
+  | { kind: "refused"; reason: string };
 
 /**
  * Builds the address of a title's metadata, as reached through one of its files.
@@ -27,7 +27,7 @@ type TitleEditAnswer =
  * @param rest - What follows, such as the history.
  * @returns The address.
  */
-const addressOf = (mediaId: string, scope: TitleScope, rest = ''): string =>
+const addressOf = (mediaId: string, scope: TitleScope, rest = ""): string =>
   `/api/media/${mediaId}/metadata${rest}?${new URLSearchParams({ scope }).toString()}`;
 
 /**
@@ -40,35 +40,35 @@ const addressOf = (mediaId: string, scope: TitleScope, rest = ''): string =>
  */
 const sendChange = async (
   path: string,
-  method: 'PATCH' | 'POST',
+  method: "PATCH" | "POST",
   body?: TitleEditRequest,
 ): Promise<TitleEditAnswer> => {
   const response = await fetch(path, {
     method,
-    credentials: 'same-origin',
+    credentials: "same-origin",
     ...(body === undefined
       ? {}
-      : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+      : { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
   }).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', reason: say('common.theServerCouldNotBeReached') };
+    return { kind: "refused", reason: t("common.theServerCouldNotBeReached") };
   }
 
   const answer = await response.json().catch(() => null);
   const saved = TitleEditOutcomeSchema.safeParse(answer);
 
   if (response.ok && saved.success) {
-    return { kind: 'saved', outcome: saved.data };
+    return { kind: "saved", outcome: saved.data };
   }
 
   const refused = RefusalSchema.safeParse(answer);
 
   return {
-    kind: 'refused',
+    kind: "refused",
     reason: refused.success
       ? refused.data.error
-      : say('client.admin.fetchCorrections.thatCouldNotBeChanged'),
+      : t("client.admin.fetchCorrections.thatCouldNotBeChanged"),
   };
 };
 
@@ -94,7 +94,7 @@ const editTitleMetadata = (
   mediaId: string,
   scope: TitleScope,
   request: TitleEditRequest,
-): Promise<TitleEditAnswer> => sendChange(addressOf(mediaId, scope), 'PATCH', request);
+): Promise<TitleEditAnswer> => sendChange(addressOf(mediaId, scope), "PATCH", request);
 
 /**
  * Reads the changes made to a title, newest first.
@@ -104,7 +104,7 @@ const editTitleMetadata = (
  * @returns The changes.
  */
 const fetchTitleHistory = (mediaId: string, scope: TitleScope): Promise<TitleHistory> =>
-  readFromServer(addressOf(mediaId, scope, '/history'), TitleHistorySchema);
+  readFromServer(addressOf(mediaId, scope, "/history"), TitleHistorySchema);
 
 /**
  * Undoes a change to a title.
@@ -119,7 +119,7 @@ const undoTitleChange = (
   scope: TitleScope,
   changeSetId: string,
 ): Promise<TitleEditAnswer> =>
-  sendChange(addressOf(mediaId, scope, `/history/${changeSetId}/undo`), 'POST');
+  sendChange(addressOf(mediaId, scope, `/history/${changeSetId}/undo`), "POST");
 
 export type { TitleScope, TitleEditAnswer };
 

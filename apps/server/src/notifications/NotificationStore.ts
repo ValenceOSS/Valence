@@ -1,16 +1,16 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from "@ValenceI18n/MessageSchema";
 import type {
   Notification,
   NotificationEvent,
   NotificationPicture,
   NotificationPreference,
   PhonePush,
-} from '@ValenceContracts/schemas/Notification';
+} from "@ValenceContracts/schemas/Notification";
 
 type NewNotification = {
   event: NotificationEvent;
-  title: Said;
-  body: Said;
+  title: Message;
+  body: Message;
   link: string | null;
   picture?: NotificationPicture | null;
 };
@@ -26,7 +26,7 @@ type PushEndpoint = {
 type Phone = PhonePush & { profileId: string | null };
 
 type NotificationStore = {
-  listWanting: (event: NotificationEvent, transport: 'inApp' | 'push') => Promise<string[]>;
+  listWanting: (event: NotificationEvent, transport: "inApp" | "push") => Promise<string[]>;
   notify: (
     recipients: readonly NotificationRecipient[],
     notification: NewNotification,

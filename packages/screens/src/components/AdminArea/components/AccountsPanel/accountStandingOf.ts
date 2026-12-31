@@ -1,6 +1,6 @@
-import type { Account } from '@ValenceContracts/schemas/Account';
+import type { Account } from "@ValenceContracts/schemas/Account";
 
-type AccountStandingKind = 'banned' | 'waiting' | 'expired' | 'cannotSignIn' | 'active';
+type AccountStandingKind = "banned" | "waiting" | "expired" | "cannotSignIn" | "active";
 
 /**
  * Where an account stands, as the accounts list shows it: banned, waiting for its owner to set it
@@ -11,18 +11,18 @@ type AccountStandingKind = 'banned' | 'waiting' | 'expired' | 'cannotSignIn' | '
  */
 const accountStandingOf = (account: Account): AccountStandingKind => {
   if (account.isBanned) {
-    return 'banned';
+    return "banned";
   }
 
   if (account.canSignIn) {
-    return 'active';
+    return "active";
   }
 
-  if (account.setup.state === 'waiting') {
-    return 'waiting';
+  if (account.setup.state === "waiting") {
+    return "waiting";
   }
 
-  return account.setup.state === 'expired' ? 'expired' : 'cannotSignIn';
+  return account.setup.state === "expired" ? "expired" : "cannotSignIn";
 };
 
 export type { AccountStandingKind };

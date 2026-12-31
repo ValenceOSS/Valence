@@ -1,0 +1,3 @@
+const KIDS_HIGHEST_AGE = 12;
+
+export { KIDS_HIGHEST_AGE };

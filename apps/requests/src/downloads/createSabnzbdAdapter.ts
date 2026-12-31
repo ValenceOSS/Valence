@@ -1,18 +1,18 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { createClientCaller } from '@ValenceRequests/downloads/createClientCaller';
-import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
-import { joinClientPath } from '@ValenceRequests/downloads/joinClientPath';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { createClientCaller } from "@ValenceRequests/downloads/createClientCaller";
+import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
+import { joinClientPath } from "@ValenceRequests/downloads/joinClientPath";
 import type {
   ClientFetch,
   ClientItem,
   ClientSettings,
   DownloadClientAdapter,
-} from '@ValenceRequests/downloads/DownloadClientAdapter';
-import type { QueuedDownloadState } from '@ValenceContracts/schemas/DownloadQueue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { saying } from '@ValenceI18n/saying';
+} from "@ValenceRequests/downloads/DownloadClientAdapter";
+import type { QueuedDownloadState } from "@ValenceContracts/schemas/DownloadQueue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const MEBIBYTE = 1024 * 1024;
 
@@ -50,7 +50,7 @@ const HistorySchema = z.object({
         name: z.string(),
         category: z.string(),
         status: z.string(),
-        fail_message: z.string().default(''),
+        fail_message: z.string().default(""),
         bytes: z.coerce.number(),
         storage: z.string().nullable().default(null),
       }),
@@ -59,12 +59,12 @@ const HistorySchema = z.object({
 });
 
 const QUEUE_STATES: Readonly<Record<string, QueuedDownloadState>> = {
-  Downloading: 'downloading',
-  Paused: 'paused',
-  Queued: 'queued',
-  Fetching: 'queued',
-  Grabbing: 'queued',
-  Propagating: 'queued',
+  Downloading: "downloading",
+  Paused: "paused",
+  Queued: "queued",
+  Fetching: "queued",
+  Grabbing: "queued",
+  Propagating: "queued",
 };
 
 /**
@@ -76,7 +76,7 @@ const QUEUE_STATES: Readonly<Record<string, QueuedDownloadState>> = {
  */
 const readTimeLeft = (text: string): number =>
   text
-    .split(':')
+    .split(":")
     .map(Number)
     .reverse()
     .reduce((total, part, index) => total + part * ([1, 60, 3600, 86_400][index] ?? 0), 0);
@@ -99,21 +99,21 @@ const createSabnzbdAdapter = (
   fetch: ClientFetch,
 ): DownloadClientAdapter => {
   const call = createClientCaller(fetch, settings.name);
-  const address = joinClientPath(settings.url, '/api');
+  const address = joinClientPath(settings.url, "/api");
 
   const read = async (response: Response) => {
     if (response.status === 401 || response.status === 403) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.sabnzbdAdapter.nameRefusedTheAPIKey', {
+        toMessage("requests.downloads.sabnzbdAdapter.nameRefusedTheAPIKey", {
           name: settings.name,
         }),
-        'DownloadClientLoginRefused',
+        "DownloadClientLoginRefused",
       );
     }
 
     if (!response.ok) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.clientAnsweredStatus', {
+        toMessage("requests.downloads.clientAnsweredStatus", {
           name: settings.name,
           status: response.status,
         }),
@@ -129,16 +129,16 @@ const createSabnzbdAdapter = (
       body = null;
     }
 
-    if (body === null || typeof body !== 'object') {
+    if (body === null || typeof body !== "object") {
       throw /api key/i.test(said)
         ? new DownloadClientFailure(
-            saying('requests.downloads.sabnzbdAdapter.nameRefusedTheAPIKey', {
+            toMessage("requests.downloads.sabnzbdAdapter.nameRefusedTheAPIKey", {
               name: settings.name,
             }),
-            'DownloadClientLoginRefused',
+            "DownloadClientLoginRefused",
           )
         : new DownloadClientFailure(
-            saying('requests.downloads.sabnzbdAdapter.nameAnsweredButNotAsSABnzbd', {
+            toMessage("requests.downloads.sabnzbdAdapter.nameAnsweredButNotAsSABnzbd", {
               name: settings.name,
             }),
           );
@@ -149,13 +149,13 @@ const createSabnzbdAdapter = (
     if (refusal.success) {
       throw /api key/i.test(refusal.data.error)
         ? new DownloadClientFailure(
-            saying('requests.downloads.sabnzbdAdapter.nameRefusedTheAPIKey', {
+            toMessage("requests.downloads.sabnzbdAdapter.nameRefusedTheAPIKey", {
               name: settings.name,
             }),
-            'DownloadClientLoginRefused',
+            "DownloadClientLoginRefused",
           )
         : new DownloadClientFailure(
-            saying('requests.downloads.clientSaid', {
+            toMessage("requests.downloads.clientSaid", {
               name: settings.name,
               said: refusal.data.error,
             }),
@@ -168,11 +168,11 @@ const createSabnzbdAdapter = (
   const ask = async (parameters: Record<string, string>) =>
     read(
       await call(
-        `${address}?${new URLSearchParams({ output: 'json', apikey: settings.apiKey, ...parameters }).toString()}`,
+        `${address}?${new URLSearchParams({ output: "json", apikey: settings.apiKey, ...parameters }).toString()}`,
       ),
     );
 
-  const queue = async () => QueueSchema.parse(await ask({ mode: 'queue', limit: '500' })).queue;
+  const queue = async () => QueueSchema.parse(await ask({ mode: "queue", limit: "500" })).queue;
 
   const isOurs = (category: string) =>
     settings.categories.some((one) => one.toLowerCase() === category.toLowerCase());
@@ -181,64 +181,64 @@ const createSabnzbdAdapter = (
     version: async () => {
       await queue();
 
-      return VersionSchema.parse(await ask({ mode: 'version' })).version;
+      return VersionSchema.parse(await ask({ mode: "version" })).version;
     },
 
     add: async (file, title, category) => {
-      if (file.kind === 'link') {
+      if (file.kind === "link") {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNoDirectDownloads', { name: settings.name }),
+          toMessage("common.nameTakesNoDirectDownloads", { name: settings.name }),
         );
       }
 
-      if (file.kind !== 'nzb') {
+      if (file.kind !== "nzb") {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNZBsNotTorrents', { name: settings.name }),
+          toMessage("common.nameTakesNZBsNotTorrents", { name: settings.name }),
         );
       }
 
-      const { categories } = CategoriesSchema.parse(await ask({ mode: 'get_cats' }));
+      const { categories } = CategoriesSchema.parse(await ask({ mode: "get_cats" }));
 
       if (!categories.some((one) => one.toLowerCase() === category.toLowerCase())) {
-        await ask({ mode: 'set_config', section: 'categories', keyword: category, name: category });
+        await ask({ mode: "set_config", section: "categories", keyword: category, name: category });
       }
 
       const form = new FormData();
 
-      form.append('mode', 'addfile');
-      form.append('output', 'json');
-      form.append('apikey', settings.apiKey);
-      form.append('cat', category);
-      form.append('nzbname', title);
+      form.append("mode", "addfile");
+      form.append("output", "json");
+      form.append("apikey", settings.apiKey);
+      form.append("cat", category);
+      form.append("nzbname", title);
       form.append(
-        'name',
-        new Blob([file.bytes.slice()], { type: 'application/x-nzb' }),
+        "name",
+        new Blob([file.bytes.slice()], { type: "application/x-nzb" }),
         `${title}.nzb`,
       );
 
       const added = AddedSchema.safeParse(
-        await read(await call(address, { method: 'POST', body: form })),
+        await read(await call(address, { method: "POST", body: form })),
       );
 
       if (!added.success) {
         throw new DownloadClientFailure(
-          saying('common.nameWouldNotTakeTheNZB', { name: settings.name }),
+          toMessage("common.nameWouldNotTakeTheNZB", { name: settings.name }),
         );
       }
 
-      return added.data.nzo_ids[0] ?? '';
+      return added.data.nzo_ids[0] ?? "";
     },
 
     list: async () => {
       const { kbpersec, slots } = await queue();
-      const { history } = HistorySchema.parse(await ask({ mode: 'history', limit: '500' }));
+      const { history } = HistorySchema.parse(await ask({ mode: "history", limit: "500" }));
       const ours = slots.filter((slot) => isOurs(slot.cat));
-      const downloading = ours.filter((slot) => QUEUE_STATES[slot.status] === 'downloading');
+      const downloading = ours.filter((slot) => QUEUE_STATES[slot.status] === "downloading");
       const speed = kbpersec * 1024;
 
       const queued = ours.map((slot): ClientItem => {
-        const state = QUEUE_STATES[slot.status] ?? 'processing';
-        const isTheOne = downloading.length === 1 && state === 'downloading';
+        const state = QUEUE_STATES[slot.status] ?? "processing";
+        const isTheOne = downloading.length === 1 && state === "downloading";
 
         return {
           remoteId: slot.nzo_id,
@@ -250,7 +250,7 @@ const createSabnzbdAdapter = (
           doneBytes: (slot.mb - slot.mbleft) * MEBIBYTE,
           downloadBytesPerSecond: isTheOne ? speed : null,
           uploadBytesPerSecond: null,
-          secondsLeft: state === 'downloading' ? readTimeLeft(slot.timeleft) : null,
+          secondsLeft: state === "downloading" ? readTimeLeft(slot.timeleft) : null,
           seeds: null,
           peers: null,
           uploadedBytes: null,
@@ -263,25 +263,25 @@ const createSabnzbdAdapter = (
         .filter((slot) => isOurs(slot.category))
         .map((slot): ClientItem => {
           const state =
-            slot.status === 'Completed'
-              ? 'done'
-              : slot.status === 'Failed'
-                ? 'failed'
-                : 'processing';
+            slot.status === "Completed"
+              ? "done"
+              : slot.status === "Failed"
+                ? "failed"
+                : "processing";
 
           return {
             remoteId: slot.nzo_id,
             title: slot.name,
             state,
             problem:
-              state === 'failed'
-                ? slot.fail_message === ''
-                  ? saying('requests.downloads.sabnzbdAdapter.sABnzbdCouldNotFinishIt')
-                  : sayVerbatim(slot.fail_message)
+              state === "failed"
+                ? slot.fail_message === ""
+                  ? toMessage("requests.downloads.sabnzbdAdapter.sABnzbdCouldNotFinishIt")
+                  : verbatimMessage(slot.fail_message)
                 : null,
-            progress: state === 'failed' ? 0 : 1,
+            progress: state === "failed" ? 0 : 1,
             sizeBytes: slot.bytes,
-            doneBytes: state === 'failed' ? null : slot.bytes,
+            doneBytes: state === "failed" ? null : slot.bytes,
             downloadBytesPerSecond: null,
             uploadBytesPerSecond: null,
             secondsLeft: null,
@@ -289,7 +289,7 @@ const createSabnzbdAdapter = (
             peers: null,
             uploadedBytes: null,
             seedingSeconds: null,
-            path: slot.storage === null || slot.storage === '' ? null : slot.storage,
+            path: slot.storage === null || slot.storage === "" ? null : slot.storage,
           };
         });
 
@@ -302,18 +302,18 @@ const createSabnzbdAdapter = (
     }),
 
     pause: async (id) => {
-      await ask({ mode: 'queue', name: 'pause', value: id });
+      await ask({ mode: "queue", name: "pause", value: id });
     },
 
     resume: async (id) => {
-      await ask({ mode: 'queue', name: 'resume', value: id });
+      await ask({ mode: "queue", name: "resume", value: id });
     },
 
     remove: async (id, deleteData) => {
-      const files = deleteData ? '1' : '0';
+      const files = deleteData ? "1" : "0";
 
-      await ask({ mode: 'queue', name: 'delete', value: id, del_files: files });
-      await ask({ mode: 'history', name: 'delete', value: id, del_files: files });
+      await ask({ mode: "queue", name: "delete", value: id, del_files: files });
+      await ask({ mode: "history", name: "delete", value: id, del_files: files });
     },
   };
 };

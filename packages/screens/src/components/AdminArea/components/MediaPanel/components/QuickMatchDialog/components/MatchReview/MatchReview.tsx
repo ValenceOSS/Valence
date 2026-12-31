@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Spinner } from '@ValenceUI/Spinner';
-import { scoreOfMatch } from '@ValenceClient/admin/scoreOfMatch';
-import { fetchTitleCandidates } from '@ValenceClient/admin/fetchTitleCandidates';
-import { correctMatch } from '@ValenceClient/library/fetchLibrary';
-import { CatalogueMatchList } from '@ValenceScreens/components/AdminArea/components/CatalogueMatchList/CatalogueMatchList';
-import type { CatalogueMatch } from '@ValenceClient/admin/fetchAdmin';
-import type { QuickMatchTitle } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/QuickMatchDialog/QuickMatchDialog.types';
-import type { MatchReviewProps } from './MatchReview.types';
-import { say } from '@ValenceI18n/say';
+import { useEffect, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { scoreOfMatch } from "@ValenceClient/admin/scoreOfMatch";
+import { fetchTitleCandidates } from "@ValenceClient/admin/fetchTitleCandidates";
+import { correctMatch } from "@ValenceClient/library/fetchLibrary";
+import { CatalogueMatchList } from "@ValenceScreens/components/AdminArea/components/CatalogueMatchList/CatalogueMatchList";
+import type { CatalogueMatch } from "@ValenceClient/admin/fetchAdmin";
+import type { QuickMatchTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/QuickMatchDialog/QuickMatchDialog.types";
+import type { MatchReviewProps } from "./MatchReview.types";
+import { t } from "@ValenceI18n/t";
 
-type Found = { kind: 'found'; matches: CatalogueMatch[] } | { kind: 'failed'; problem: string };
+type Found = { kind: "found"; matches: CatalogueMatch[] } | { kind: "failed"; problem: string };
 
 /**
  * A title as it is named in a list, with its year where known.
@@ -31,14 +31,14 @@ const namedWithYear = (name: string, year: number | null): string =>
 const findFor = async (title: QuickMatchTitle): Promise<Found> => {
   const found = await fetchTitleCandidates(title.name, title.kind, 1);
 
-  if ('problem' in found) {
-    return { kind: 'failed', problem: found.problem };
+  if ("problem" in found) {
+    return { kind: "failed", problem: found.problem };
   }
 
   const wanted = { title: title.name, year: title.year };
 
   return {
-    kind: 'found',
+    kind: "found",
     matches: found.matches
       .map((match) => ({ match, score: scoreOfMatch(wanted, match) }))
       .sort((one, other) => other.score - one.score)
@@ -92,7 +92,7 @@ const MatchReview = ({ titles, onMatched, onDone }: MatchReviewProps) => {
   const accept = async (one: QuickMatchTitle, match: CatalogueMatch): Promise<boolean> => {
     const corrected = await correctMatch(one.mediaId, match.externalId, one.kind);
 
-    if ('problem' in corrected) {
+    if ("problem" in corrected) {
       return false;
     }
 
@@ -106,7 +106,7 @@ const MatchReview = ({ titles, onMatched, onDone }: MatchReviewProps) => {
 
     for (const one of titles.slice(at)) {
       const answer = found.get(one.mediaId) ?? (await findFor(one));
-      const [best] = answer.kind === 'found' ? answer.matches : [];
+      const [best] = answer.kind === "found" ? answer.matches : [];
 
       if (best !== undefined) {
         await accept(one, best);
@@ -127,23 +127,23 @@ const MatchReview = ({ titles, onMatched, onDone }: MatchReviewProps) => {
         <span className="font-body text-sm font-medium text-text">
           {namedWithYear(title.name, title.year)}
         </span>
-        <span className="font-body text-xs tabular-nums text-text-muted">
-          {say('screens.adminArea.quickMatch.atOfCount', {
+        <span className="font-body text-xs tabular-nums text-muted">
+          {t("screens.adminArea.quickMatch.atOfCount", {
             at: (at + 1).toLocaleString(),
             count: titles.length.toLocaleString(),
           })}
         </span>
       </div>
-      <p className="font-body text-sm text-text-muted">
-        {say('screens.adminArea.quickMatch.chooseWhatItIs')}
+      <p className="font-body text-sm text-muted">
+        {t("screens.adminArea.quickMatch.chooseWhatItIs")}
       </p>
       {here === undefined ? (
-        <Spinner size="sm" label={say('screens.adminArea.quickMatch.lookingNow')} />
-      ) : here.kind === 'failed' ? (
-        <p className="font-body text-sm text-danger">{here.problem}</p>
+        <Spinner size="sm" label={t("screens.adminArea.quickMatch.lookingNow")} />
+      ) : here.kind === "failed" ? (
+        <p className="font-body text-sm text-error">{here.problem}</p>
       ) : here.matches.length === 0 ? (
-        <p className="font-body text-sm text-text-muted">
-          {say('screens.adminArea.fixMatchDialog.nothingCameBackForQuery', { query: title.name })}
+        <p className="font-body text-sm text-muted">
+          {t("screens.adminArea.fixMatchDialog.nothingCameBackForQuery", { query: title.name })}
         </p>
       ) : (
         <CatalogueMatchList
@@ -171,30 +171,30 @@ const MatchReview = ({ titles, onMatched, onDone }: MatchReviewProps) => {
             setAt(at - 1);
           }}
         >
-          {say('common.previous')}
+          {t("common.previous")}
         </Button>
         <Button variant="secondary" size="sm" disabled={isAcceptingRest} onClick={next}>
-          {say('common.skip')}
+          {t("common.skip")}
         </Button>
         <span className="flex-1" />
         <Button variant="ghost" size="sm" disabled={isAcceptingRest} onClick={onDone}>
-          {say('screens.adminArea.quickMatch.skipTheRest')}
+          {t("screens.adminArea.quickMatch.skipTheRest")}
         </Button>
         <Button
           variant="secondary"
           size="sm"
-          isLoading={isAcceptingRest}
+          loading={isAcceptingRest}
           onClick={() => {
             void acceptRest();
           }}
         >
-          {say('screens.adminArea.quickMatch.acceptTheBestFitForTheRest')}
+          {t("screens.adminArea.quickMatch.acceptTheBestFitForTheRest")}
         </Button>
       </div>
     </div>
   );
 };
 
-MatchReview.displayName = 'MatchReview';
+MatchReview.displayName = "MatchReview";
 
 export { MatchReview };

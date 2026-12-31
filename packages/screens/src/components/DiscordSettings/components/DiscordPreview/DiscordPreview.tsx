@@ -1,26 +1,27 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { Shuffle as ShuffleIcon } from '@keyline-icons/react';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { DiscordStatusCard } from '@ValenceUI/DiscordStatusCard';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { useDiscordSamples } from './useDiscordSamples';
-import { theDiscordPreview } from './theDiscordPreview';
-import { theCardOf } from './theCardOf';
-import type { PreviewState } from './theDiscordPreview';
-import type { DiscordPreviewProps } from './DiscordPreview.types';
-import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { Shuffle as ShuffleIcon } from "@keyline-icons/react";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { DiscordStatusCard } from "@ValenceScreens/components/DiscordSettings/components/DiscordStatusCard/DiscordStatusCard";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
+import { useDiscordSamples } from "./useDiscordSamples";
+import { theDiscordPreview } from "./theDiscordPreview";
+import { theCardOf } from "./theCardOf";
+import type { PreviewState } from "./theDiscordPreview";
+import type { DiscordPreviewProps } from "./DiscordPreview.types";
+import { theBuildInfo } from "@ValenceClient/about/theBuildInfo";
+import { t } from "@ValenceI18n/t";
 
 const STATES = [
-  { id: 'film', label: say('common.film') },
-  { id: 'episode', label: say('common.episode') },
-  { id: 'music', label: say('common.music') },
-  { id: 'paused', label: say('common.paused') },
-  { id: 'party', label: say('common.partyMenu.watchParty') },
-  { id: 'browsing', label: say('screens.discordPreview.browsing') },
+  { id: "film", label: t("common.film") },
+  { id: "episode", label: t("common.episode") },
+  { id: "music", label: t("common.music") },
+  { id: "paused", label: t("common.paused") },
+  { id: "party", label: t("common.partyMenu.watchParty") },
+  { id: "browsing", label: t("screens.discordPreview.browsing") },
 ] as const satisfies readonly { id: PreviewState; label: string }[];
 
 /**
@@ -34,7 +35,7 @@ const STATES = [
  * @param settings - The Discord settings as they would be saved.
  */
 const DiscordPreview = ({ settings }: DiscordPreviewProps) => {
-  const [state, setState] = useState<PreviewState>('film');
+  const [state, setState] = useState<PreviewState>("film");
   const [direction, setDirection] = useState<1 | -1>(1);
   const [now] = useState(Date.now);
   const samples = useDiscordSamples();
@@ -49,9 +50,8 @@ const DiscordPreview = ({ settings }: DiscordPreviewProps) => {
   );
 
   return (
-    <PanelCard
-      title={say('screens.adminArea.mediaTitlePage.showInTheApp')}
-      isFlush
+    <Card
+      title={t("screens.adminArea.mediaTitlePage.showInTheApp")}
       actions={
         <PanelCardAction
           icon={ShuffleIcon}
@@ -60,29 +60,33 @@ const DiscordPreview = ({ settings }: DiscordPreviewProps) => {
             samples.pickAgain();
           }}
         >
-          {say('screens.discordPreview.randomisePreviewMedia')}
+          {t("screens.discordPreview.randomisePreviewMedia")}
         </PanelCardAction>
       }
     >
       <div className="flex flex-col items-center gap-5 px-4 pb-5 pt-4">
-        <SegmentedRow
+        <ToggleGroup
           size="sm"
-          tone="accent"
-          label={say('screens.adminArea.mediaTitlePage.showInTheApp')}
-          items={STATES}
+          label={t("screens.adminArea.mediaTitlePage.showInTheApp")}
           value={state}
-          onSelect={(chosen) => {
+          onValueChange={(chosen) => {
             const from = STATES.findIndex((one) => one.id === state);
             const to = STATES.findIndex((one) => one.id === chosen);
 
             setDirection(to < from ? -1 : 1);
-            setState(STATES[to]?.id ?? 'film');
+            setState(STATES[to]?.id ?? "film");
           }}
-        />
+        >
+          {STATES.map((one) => (
+            <Toggle key={one.id} value={one.id}>
+              {one.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
 
         {activity === null ? (
-          <p className="py-6 text-sm text-text-muted">
-            {say('screens.discordPreview.nothingShowsOnDiscord')}
+          <p className="py-6 text-sm text-muted">
+            {t("screens.discordPreview.nothingShowsOnDiscord")}
           </p>
         ) : (
           <DiscordStatusCard
@@ -92,10 +96,10 @@ const DiscordPreview = ({ settings }: DiscordPreviewProps) => {
           />
         )}
       </div>
-    </PanelCard>
+    </Card>
   );
 };
 
-DiscordPreview.displayName = 'DiscordPreview';
+DiscordPreview.displayName = "DiscordPreview";
 
 export { DiscordPreview };

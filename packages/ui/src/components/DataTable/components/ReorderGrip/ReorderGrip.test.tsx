@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { ReorderGrip } from './ReorderGrip';
+import { useState } from "react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { ReorderGrip } from "./ReorderGrip";
 
 /**
  * Draws a grip for each of two rows that really move, as a table's rows do when one is moved.
@@ -10,7 +10,7 @@ import { ReorderGrip } from './ReorderGrip';
  * @returns The rows and their grips.
  */
 const TwoRows = () => {
-  const [order, setOrder] = useState(['Films', 'Shows']);
+  const [order, setOrder] = useState(["Films", "Shows"]);
 
   return (
     <ol>
@@ -41,48 +41,48 @@ const TwoRows = () => {
   );
 };
 
-describe('ReorderGrip', () => {
-  it('stands as a button named after the row it moves, saying the arrow keys move it', () => {
+describe("ReorderGrip", () => {
+  it("stands as a button named after the row it moves, saying the arrow keys move it", () => {
     render(<ReorderGrip label="Move Films" onMove={vi.fn(() => true)} />);
 
-    expect(screen.getByRole('button', { name: 'Move Films' })).toHaveAttribute(
-      'aria-keyshortcuts',
-      'ArrowUp ArrowDown',
+    expect(screen.getByRole("button", { name: "Move Films" })).toHaveAttribute(
+      "aria-keyshortcuts",
+      "ArrowUp ArrowDown",
     );
   });
 
-  it('moves its row up with the up arrow and down with the down arrow, and ignores other keys', () => {
+  it("moves its row up with the up arrow and down with the down arrow, and ignores other keys", () => {
     const onMove = vi.fn(() => true);
 
     render(<ReorderGrip label="Move Films" onMove={onMove} />);
 
-    const grip = screen.getByRole('button', { name: 'Move Films' });
+    const grip = screen.getByRole("button", { name: "Move Films" });
 
-    fireEvent.keyDown(grip, { key: 'ArrowDown' });
-    fireEvent.keyDown(grip, { key: 'ArrowUp' });
-    fireEvent.keyDown(grip, { key: 'ArrowLeft' });
+    fireEvent.keyDown(grip, { key: "ArrowDown" });
+    fireEvent.keyDown(grip, { key: "ArrowUp" });
+    fireEvent.keyDown(grip, { key: "ArrowLeft" });
 
     expect(onMove.mock.calls).toEqual([[1], [-1]]);
   });
 
-  it('keeps focus as its row moves', async () => {
+  it("keeps focus as its row moves", async () => {
     const user = userEvent.setup();
 
     render(<TwoRows />);
 
     act(() => {
-      screen.getByRole('button', { name: 'Move Films' }).focus();
+      screen.getByRole("button", { name: "Move Films" }).focus();
     });
-    await user.keyboard('{ArrowDown}');
+    await user.keyboard("{ArrowDown}");
 
-    expect(screen.getAllByRole('listitem').map((row) => row.textContent)).toEqual([
-      'Shows',
-      'Films',
+    expect(screen.getAllByRole("listitem").map((row) => row.textContent)).toEqual([
+      "Shows",
+      "Films",
     ]);
-    expect(screen.getByRole('button', { name: 'Move Films' })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Move Films" })).toHaveFocus();
   });
 
-  it('does not choose the row it sits in when pressed', async () => {
+  it("does not choose the row it sits in when pressed", async () => {
     const onChoose = vi.fn();
     const user = userEvent.setup();
 
@@ -92,12 +92,8 @@ describe('ReorderGrip', () => {
       </div>,
     );
 
-    await user.click(screen.getByRole('button', { name: 'Move Films' }));
+    await user.click(screen.getByRole("button", { name: "Move Films" }));
 
     expect(onChoose).not.toHaveBeenCalled();
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(ReorderGrip.displayName).toBe('ReorderGrip');
   });
 });

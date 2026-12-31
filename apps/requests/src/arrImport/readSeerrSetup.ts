@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
-import type { SeerrSetup, SourceRead } from '@ValenceRequests/arrImport/ArrSetup';
-import { seerrServerAddressOf } from '@ValenceRequests/arrImport/seerrServerAddressOf';
-import { SeerrArrServerSchema } from '@ValenceRequests/arrImport/schemas/SeerrArrServerSchema';
-import { SeerrRequestPageSchema } from '@ValenceRequests/arrImport/schemas/SeerrRequestPageSchema';
-import type { SeerrRequest } from '@ValenceRequests/arrImport/schemas/SeerrRequestPageSchema';
+import { z } from "zod";
+import type { ArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import type { SeerrSetup, SourceRead } from "@ValenceRequests/arrImport/ArrSetup";
+import { seerrServerAddressOf } from "@ValenceRequests/arrImport/seerrServerAddressOf";
+import { SeerrArrServerSchema } from "@ValenceRequests/arrImport/schemas/SeerrArrServerSchema";
+import { SeerrRequestPageSchema } from "@ValenceRequests/arrImport/schemas/SeerrRequestPageSchema";
+import type { SeerrRequest } from "@ValenceRequests/arrImport/schemas/SeerrRequestPageSchema";
 
 const PAGE = 100;
 
@@ -22,21 +22,21 @@ const SeerrServersSchema = z.array(SeerrArrServerSchema);
  * @returns What it knows.
  */
 const readSeerrSetup = async (
-  caller: Pick<ArrCaller, 'read'>,
+  caller: Pick<ArrCaller, "read">,
   source: SourceRead,
 ): Promise<SeerrSetup> => {
   const [radarrs, sonarrs] = await Promise.all([
-    caller.read('/settings/radarr', SeerrServersSchema),
-    caller.read('/settings/sonarr', SeerrServersSchema),
+    caller.read("/settings/radarr", SeerrServersSchema),
+    caller.read("/settings/sonarr", SeerrServersSchema),
   ]);
   const requests: SeerrRequest[] = [];
 
   for (let page = 0; page < MOST_PAGES; page += 1) {
-    const read = await caller.read('/request', SeerrRequestPageSchema, {
+    const read = await caller.read("/request", SeerrRequestPageSchema, {
       take: PAGE.toString(),
       skip: (page * PAGE).toString(),
-      filter: 'unavailable',
-      sort: 'added',
+      filter: "unavailable",
+      sort: "added",
     });
 
     requests.push(...read.results);
@@ -51,12 +51,12 @@ const readSeerrSetup = async (
     servers: [
       ...radarrs.map((server) => ({
         ...server,
-        kind: 'radarr' as const,
+        kind: "radarr" as const,
         url: seerrServerAddressOf(server),
       })),
       ...sonarrs.map((server) => ({
         ...server,
-        kind: 'sonarr' as const,
+        kind: "sonarr" as const,
         url: seerrServerAddressOf(server),
       })),
     ],

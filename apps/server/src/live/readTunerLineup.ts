@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import type { ParsedChannel } from './ParsedChannel';
+import { z } from "zod";
+import type { ParsedChannel } from "./ParsedChannel";
 
 const LineupSchema = z.array(
   z.object({
     GuideNumber: z.string(),
-    GuideName: z.string().default(''),
+    GuideName: z.string().default(""),
     URL: z.string().url(),
     DRM: z.number().optional(),
   }),
@@ -26,7 +26,7 @@ const readTunerLineup = async (
   fetcher: typeof fetch = fetch,
 ): Promise<ParsedChannel[] | null> => {
   try {
-    const response = await fetcher(`${address.replace(/\/+$/u, '')}/lineup.json`, {
+    const response = await fetcher(`${address.replace(/\/+$/u, "")}/lineup.json`, {
       signal: AbortSignal.timeout(WAITS_MS),
     });
     const read = LineupSchema.safeParse(response.ok ? await response.json() : null);
@@ -36,7 +36,7 @@ const readTunerLineup = async (
           .filter((channel) => channel.DRM !== 1)
           .map((channel) => ({
             number: channel.GuideNumber,
-            name: channel.GuideName === '' ? channel.GuideNumber : channel.GuideName,
+            name: channel.GuideName === "" ? channel.GuideNumber : channel.GuideName,
             group: null,
             logoUrl: null,
             guideId: channel.GuideNumber,

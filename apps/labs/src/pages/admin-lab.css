@@ -1,0 +1,17 @@
+.tb-bar {
+  display: flex;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-frame);
+  overflow-x: auto;
+}
+.ad-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+.ad-stats-1 {
+  grid-template-columns: minmax(0, 520px);
+}

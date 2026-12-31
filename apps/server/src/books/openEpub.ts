@@ -1,18 +1,18 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
-import { linkToBookPlace } from '@ValenceContracts/schemas/Book';
-import { cleanBookDocument } from './cleanBookDocument';
-import { imageTypeFor } from './imageTypeFor';
-import { readEpubContents } from './readEpubContents';
-import { insideTheBook, packagePathIn, readEpubPackage } from './readEpubPackage';
-import { readZipDirectory } from '@ValenceCore/zip/readZipDirectory';
-import { MOST_XML_BYTES } from './MOST_XML_BYTES';
-import { readZipEntry } from './readZipEntry';
-import type { ContentsPlace, ReflowBook, SpineEntry } from './BookFile';
-import type { ZipEntry } from '@ValenceCore/zip/readZipDirectory';
-import { say } from '@ValenceI18n/say';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { t } from "@ValenceI18n/t";
+import { linkToBookPlace } from "@ValenceContracts/schemas/Book";
+import { cleanBookDocument } from "./cleanBookDocument";
+import { imageTypeFor } from "./imageTypeFor";
+import { readEpubContents } from "./readEpubContents";
+import { insideTheBook, packagePathIn, readEpubPackage } from "./readEpubPackage";
+import { readZipDirectory } from "@ValenceCore/zip/readZipDirectory";
+import { MOST_XML_BYTES } from "./MOST_XML_BYTES";
+import { readZipEntry } from "./readZipEntry";
+import type { ContentsPlace, ReflowBook, SpineEntry } from "./BookFile";
+import type { ZipEntry } from "@ValenceCore/zip/readZipDirectory";
 
-const CONTAINER = 'META-INF/container.xml';
+const CONTAINER = "META-INF/container.xml";
 
 /**
  * Names a part of a book by where it comes, for a book whose table of contents does not name it.
@@ -21,7 +21,7 @@ const CONTAINER = 'META-INF/container.xml';
  * @returns What to call it.
  */
 const nameFor = (at: number): string =>
-  say('server.books.partNumbered', { number: (at + 1).toString() });
+  t("server.books.partNumbered", { number: (at + 1).toString() });
 
 /**
  * The folder a path inside the archive sits in.
@@ -30,7 +30,7 @@ const nameFor = (at: number): string =>
  * @returns Its folder, or nothing for a path at the root.
  */
 const folderOf = (href: string): string =>
-  href.includes('/') ? href.slice(0, href.lastIndexOf('/')) : '';
+  href.includes("/") ? href.slice(0, href.lastIndexOf("/")) : "";
 
 /**
  * Opens an ebook, which is a zip of documents that lay themselves out wherever they are shown.
@@ -54,13 +54,13 @@ const folderOf = (href: string): string =>
 const openEpub = async (
   path: string,
   addressFor: (href: string) => string | null,
-  onProblem?: (reason: Said) => void,
+  onProblem?: (reason: Message) => void,
 ): Promise<ReflowBook | null> => {
   const entries = await readZipDirectory(path);
 
   if (entries === null) {
     onProblem?.(
-      saying('server.books.unreadable.notAnArchive', { archive: 'ZIP', extension: 'epub' }),
+      toMessage("server.books.unreadable.notAnArchive", { archive: "ZIP", extension: "epub" }),
     );
 
     return null;
@@ -77,7 +77,7 @@ const openEpub = async (
     containerEntry === undefined ? null : await readZipEntry(path, containerEntry, MOST_XML_BYTES);
 
   if (containerBytes === null) {
-    onProblem?.(saying('server.books.unreadable.epubHasNoContainer'));
+    onProblem?.(toMessage("server.books.unreadable.epubHasNoContainer"));
 
     return null;
   }
@@ -88,7 +88,7 @@ const openEpub = async (
     packageEntry === undefined ? null : await readZipEntry(path, packageEntry, MOST_XML_BYTES);
 
   if (packageAt === null || packageBytes === null) {
-    onProblem?.(saying('server.books.unreadable.epubHasNoPackage'));
+    onProblem?.(toMessage("server.books.unreadable.epubHasNoPackage"));
 
     return null;
   }
@@ -96,7 +96,7 @@ const openEpub = async (
   const read = readEpubPackage(packageAt, new TextDecoder().decode(packageBytes));
 
   if (read.spine.length === 0) {
-    onProblem?.(saying('server.books.unreadable.epubHasNoChapters'));
+    onProblem?.(toMessage("server.books.unreadable.epubHasNoChapters"));
 
     return null;
   }
@@ -156,7 +156,7 @@ const openEpub = async (
   };
 
   return {
-    layout: 'reflow',
+    layout: "reflow",
     spine,
     ...(about === null ? {} : { about }),
     readContents: async () => {
@@ -164,9 +164,9 @@ const openEpub = async (
       const ncx = nav === null ? await readText(read.ncxHref, MOST_XML_BYTES) : null;
       const listed =
         nav !== null && read.navHref !== null
-          ? readEpubContents(read.navHref, nav, 'nav')
+          ? readEpubContents(read.navHref, nav, "nav")
           : ncx !== null && read.ncxHref !== null
-            ? readEpubContents(read.ncxHref, ncx, 'ncx')
+            ? readEpubContents(read.ncxHref, ncx, "ncx")
             : [];
 
       const places: ContentsPlace[] = listed.flatMap((entry) => {
@@ -199,7 +199,7 @@ const openEpub = async (
           return inside === null || !held.has(inside) ? null : addressFor(inside);
         },
         (href) => {
-          const hash = href.indexOf('#');
+          const hash = href.indexOf("#");
           const anchor = hash === -1 || hash === href.length - 1 ? null : href.slice(hash + 1);
 
           if (hash === 0) {

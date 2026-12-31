@@ -1,17 +1,19 @@
-import { collapseToShows } from '@ValenceCore/functions/collapseToShows';
-import { roundOrder } from '@ValenceCore/functions/roundOrder';
-import { titleKeyOf } from '@ValenceCore/functions/titleKeyOf';
-import { shelfTitle } from '@ValenceClient/library/shelfTitle';
-import type { HomeShelf } from '@ValenceContracts/schemas/HomeShelves';
-import { HOME_ROW_SIZE } from '@ValenceContracts/constants/HOME_ROW_SIZE';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { BecauseYouWatchedRow } from '@ValenceContracts/schemas/Likeness';
-import type { Season } from '@ValenceContracts/constants/SEASONS';
-import { SEASON_ROW_TITLES } from '@ValenceClient/library/SEASON_ROW_TITLES';
-import type { Rail, RailOpens } from '@ValenceClient/library/groupIntoRails';
-import { railOpensOf } from '@ValenceClient/library/railOpensOf';
-import { RESUMING } from '@ValenceClient/library/groupIntoRails';
-import { say } from '@ValenceI18n/say';
+import { collapseToShows } from "@ValenceCore/functions/collapseToShows";
+import { eachOnce } from "@ValenceClient/library/eachOnce";
+import { homeRow } from "@ValenceClient/library/homeRow";
+import { roundOrder } from "@ValenceCore/functions/roundOrder";
+import { titleKeyOf } from "@ValenceCore/functions/titleKeyOf";
+import { shelfTitle } from "@ValenceClient/library/shelfTitle";
+import type { HomeShelf } from "@ValenceContracts/schemas/HomeShelves";
+import { HOME_ROW_SIZE } from "@ValenceContracts/constants/HOME_ROW_SIZE";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { BecauseYouWatchedRow } from "@ValenceContracts/schemas/Likeness";
+import type { Season } from "@ValenceContracts/constants/SEASONS";
+import { SEASON_ROW_TITLES } from "@ValenceClient/library/SEASON_ROW_TITLES";
+import type { Rail, RailOpens } from "@ValenceClient/library/groupIntoRails";
+import { railOpensOf } from "@ValenceClient/library/railOpensOf";
+import { RESUMING } from "@ValenceClient/library/groupIntoRails";
+import { t } from "@ValenceI18n/t";
 
 type HomeRowsInput = {
   resuming: MediaSummary[];
@@ -37,38 +39,6 @@ type HomeRowsInput = {
 const ROW_LIMIT: number = HOME_ROW_SIZE.most;
 
 const MIN_ROW: number = HOME_ROW_SIZE.fewest;
-
-/**
- * Drops the second and later appearance of anything, keeping the order it was given in.
- *
- * @param items - What might hold the same thing twice.
- * @returns Each thing once.
- */
-const unique = (items: readonly MediaSummary[]): MediaSummary[] => [
-  ...new Map(items.map((media) => [media.id, media])).values(),
-];
-
-/**
- * One row, or none where there is too little in it to be worth a row of its own.
- *
- * @param id - What the row is known by.
- * @param title - What the row says it is.
- * @param items - What goes in it, best first.
- * @param isCollapsed - Whether a programme's episodes stand as one card for the programme.
- * @param fewest - How few it may hold and still be drawn.
- * @returns The row, or nothing.
- */
-const row = (
-  id: string,
-  title: string,
-  items: readonly MediaSummary[],
-  isCollapsed = true,
-  fewest = MIN_ROW,
-): Rail[] => {
-  const shown = (isCollapsed ? collapseToShows(unique(items)) : unique(items)).slice(0, ROW_LIMIT);
-
-  return shown.length < fewest ? [] : [{ id, title, items: shown, standsForShows: isCollapsed }];
-};
 
 /**
  * Rows that lead somewhere when their title is pressed, to the fuller page of what they were drawn
@@ -113,8 +83,10 @@ const categoryRows = (
   const placed = new Set<string>();
 
   return candidates.flatMap(({ id, title, items, opens = null, genre = null }) => {
-    const fresh = collapseToShows(unique(items)).filter((media) => !placed.has(titleKeyOf(media)));
-    const drawn = ofGenre(leadingTo(row(id, title, fresh), opens), genre);
+    const fresh = collapseToShows(eachOnce(items)).filter(
+      (media) => !placed.has(titleKeyOf(media)),
+    );
+    const drawn = ofGenre(leadingTo(homeRow(id, title, fresh), opens), genre);
 
     for (const media of drawn.flatMap((one) => one.items)) {
       placed.add(titleKeyOf(media));
@@ -142,7 +114,7 @@ const comeRoundAgain = (rows: readonly Rail[], count: number): Rail[] =>
 
         return drawn === undefined
           ? []
-          : [{ ...drawn, id: ['again', round.toString(), place.toString()].join(':') }];
+          : [{ ...drawn, id: ["again", round.toString(), place.toString()].join(":") }];
       }).flat();
 
 /**
@@ -199,31 +171,31 @@ const homeRows = ({
   ]);
 
   return [
-    ...row(RESUMING, say('common.continueWatching'), resuming, false, 1).map((rail) => ({
+    ...homeRow(RESUMING, t("common.continueWatching"), resuming, false, 1).map((rail) => ({
       ...rail,
       standsForShows: true,
     })),
-    ...row('recent', say('common.recentlyAdded'), recent, true, 1),
+    ...homeRow("recent", t("common.recentlyAdded"), recent, true, 1),
     ...(seasonal === null
       ? []
       : leadingTo(
-          row(
+          homeRow(
             `seasonal:${seasonal.season}`,
-            say(SEASON_ROW_TITLES[seasonal.season]),
+            t(SEASON_ROW_TITLES[seasonal.season]),
             seasonal.items,
           ),
-          { section: 'films', filters: `occasion:${seasonal.season}` },
+          { section: "films", filters: `occasion:${seasonal.season}` },
         )),
-    ...row('picked', say('client.library.homeRows.pickedForYou'), picked),
+    ...homeRow("picked", t("client.library.homeRows.pickedForYou"), picked),
     ...because.flatMap(({ watched, items }) =>
-      row(
+      homeRow(
         `because:${watched.seriesId ?? watched.mediaId}`,
-        say('client.library.homeRows.becauseYouWatchedTitle', { title: watched.title }),
+        t("client.library.homeRows.becauseYouWatchedTitle", { title: watched.title }),
         items,
       ),
     ),
-    ...row('acclaimed', say('client.library.homeRows.criticallyAcclaimed'), acclaimed),
-    ...fromPlugins.flatMap(({ id, title, items }) => row(id, title, items, true, 1)),
+    ...homeRow("acclaimed", t("client.library.homeRows.criticallyAcclaimed"), acclaimed),
+    ...fromPlugins.flatMap(({ id, title, items }) => homeRow(id, title, items, true, 1)),
     ...categories,
     ...comeRoundAgain(categories, again),
     ...shelves.flatMap(({ id, items, ...drawnFrom }) =>

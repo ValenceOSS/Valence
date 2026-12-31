@@ -1,4 +1,4 @@
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, eq, inArray } from "drizzle-orm";
 import {
   favouriteArtist,
   musicAlbum,
@@ -6,9 +6,9 @@ import {
   musicArtistAlias,
   musicTrack,
   musicTrackArtist,
-} from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { partsOfCredit } from '@ValenceCore/functions/partsOfCredit';
+} from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { partsOfCredit } from "@ValenceCore/functions/partsOfCredit";
 
 /**
  * Folds other artists into one, for an administrator who knows they are the same: their albums,

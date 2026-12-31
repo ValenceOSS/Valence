@@ -1,7 +1,7 @@
-import type { StatusTone } from '@ValenceClient/status/StatusTone';
-import type { CatalogueStanding } from '@ValenceContracts/schemas/CatalogueTitle';
-import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
-import { nameTheStanding } from '@ValenceClient/requests/nameTheStanding';
+import type { StatusTone } from "@ValenceClient/status/StatusTone";
+import type { CatalogueStanding } from "@ValenceContracts/schemas/CatalogueTitle";
+import { STATUS_LOOK } from "@ValenceClient/status/STATUS_LOOK";
+import { nameTheStanding } from "@ValenceClient/requests/nameTheStanding";
 
 /**
  * Says where a title stands, as a badge: in the library already, somewhere along being fetched, or

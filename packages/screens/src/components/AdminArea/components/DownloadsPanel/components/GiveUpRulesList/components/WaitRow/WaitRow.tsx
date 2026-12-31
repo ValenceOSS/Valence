@@ -1,6 +1,6 @@
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { WaitChoice } from '@ValenceScreens/components/AdminArea/components/WaitChoice/WaitChoice';
-import type { WaitRowProps } from './WaitRow.types';
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { WaitChoice } from "@ValenceScreens/components/AdminArea/components/WaitChoice/WaitChoice";
+import type { WaitRowProps } from "./WaitRow.types";
 
 /**
  * One kind of trouble a download can get into, and how long Valence waits before giving up on it:
@@ -15,7 +15,7 @@ import type { WaitRowProps } from './WaitRow.types';
  * @param onChange - Told the wait chosen, or null for never.
  */
 const WaitRow = ({ title, description, choices, value, most, onChange }: WaitRowProps) => (
-  <SettingRow title={title} description={description}>
+  <ListRow title={title} description={description}>
     <WaitChoice
       label={title}
       choices={choices}
@@ -27,9 +27,9 @@ const WaitRow = ({ title, description, choices, value, most, onChange }: WaitRow
         }
       }}
     />
-  </SettingRow>
+  </ListRow>
 );
 
-WaitRow.displayName = 'WaitRow';
+WaitRow.displayName = "WaitRow";
 
 export { WaitRow };

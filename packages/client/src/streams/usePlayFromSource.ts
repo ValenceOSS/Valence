@@ -1,12 +1,12 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { streamQueries } from '@ValenceClient/query/streamQueries';
-import { say } from '@ValenceI18n/say';
-import type { StreamOffer } from '@ValenceContracts/schemas/StreamOffer';
-import { fetchStreamOffers } from './fetchStreamOffers';
-import { pickStreamOffer } from './pickStreamOffer';
-import type { Screen } from './pickStreamOffer';
-import { playStream } from './playStream';
+import { useLayoutEffect, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { streamQueries } from "@ValenceClient/query/streamQueries";
+import { t } from "@ValenceI18n/t";
+import type { StreamOffer } from "@ValenceContracts/schemas/StreamOffer";
+import { fetchStreamOffers } from "./fetchStreamOffers";
+import { pickStreamOffer } from "./pickStreamOffer";
+import type { Screen } from "./pickStreamOffer";
+import { playStream } from "./playStream";
 
 /**
  * Playing a film straight from a source, the way the film's page offers it: Play looks for its
@@ -71,7 +71,7 @@ const usePlayFromSource = (
         return;
       }
 
-      if (played.kind === 'ready') {
+      if (played.kind === "ready") {
         setIsPickerOpen(false);
         onPlay(played.mediaId);
 
@@ -81,7 +81,7 @@ const usePlayFromSource = (
       const [next, ...rest] = fallbacks;
       const mayFallBack =
         next !== undefined &&
-        (played.kind === 'preparing' || (!played.isGone && !played.isForbidden));
+        (played.kind === "preparing" || (!played.isGone && !played.isForbidden));
 
       if (mayFallBack) {
         await play(next.id, rest, isLatest);
@@ -89,8 +89,8 @@ const usePlayFromSource = (
         return;
       }
 
-      if (played.kind === 'preparing') {
-        setProblem(say('client.streams.usePlayFromSource.theSourceIsStillGettingIt'));
+      if (played.kind === "preparing") {
+        setProblem(t("client.streams.usePlayFromSource.theSourceIsStillGettingIt"));
 
         return;
       }
@@ -148,7 +148,7 @@ const usePlayFromSource = (
 
           if (chosen === null) {
             if (found.offers.length === 0 && found.problems.length === 0) {
-              setProblem(say('client.streams.usePlayFromSource.noSourceHasThisFilmRight'));
+              setProblem(t("client.streams.usePlayFromSource.noSourceHasThisFilmRight"));
             } else {
               setIsPickerOpen(true);
             }
@@ -165,7 +165,7 @@ const usePlayFromSource = (
         })
         .catch(() => {
           if (isLatest()) {
-            setProblem(say('client.streams.usePlayFromSource.couldNotLookForSources'));
+            setProblem(t("client.streams.usePlayFromSource.couldNotLookForSources"));
           }
         })
         .finally(() => {

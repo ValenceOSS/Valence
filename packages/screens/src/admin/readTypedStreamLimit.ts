@@ -1,5 +1,5 @@
-import { KBPS_IN_A_MBPS } from '@ValenceCore/tokens/KBPS_IN_A_MBPS';
-import type { TypedStreamLimit } from '@ValenceScreens/components/AdminArea/components/StreamLimitCard/StreamLimitCard.types';
+import { KBPS_IN_A_MBPS } from "@ValenceCore/tokens/KBPS_IN_A_MBPS";
+import type { TypedStreamLimit } from "@ValenceScreens/components/AdminArea/components/StreamLimitCard/StreamLimitCard.types";
 
 /**
  * Reads one field as a whole number above nothing, or as no limit at all where it was left empty.
@@ -9,7 +9,7 @@ import type { TypedStreamLimit } from '@ValenceScreens/components/AdminArea/comp
  * @returns The limit, null for none, or undefined where what was typed is not a limit.
  */
 const limitOf = (typed: string, scale: number): number | null | undefined => {
-  if (typed.trim() === '') {
+  if (typed.trim() === "") {
     return null;
   }
 

@@ -6,8 +6,8 @@ const TILE_PX = 180;
  * @returns The tile as an image address, or nothing where the browser cannot draw it.
  */
 const drawGrain = (): string | null => {
-  const canvas = document.createElement('canvas');
-  const pen = canvas.getContext('2d');
+  const canvas = document.createElement("canvas");
+  const pen = canvas.getContext("2d");
 
   if (pen === null) {
     return null;
@@ -29,7 +29,7 @@ const drawGrain = (): string | null => {
 
   pen.putImageData(tile, 0, 0);
 
-  return canvas.toDataURL('image/png');
+  return canvas.toDataURL("image/png");
 };
 
 export { drawGrain };

@@ -1,30 +1,30 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { collapseToShows } from '@ValenceCore/functions/collapseToShows';
-import { useSettled } from '@ValenceClient/timing/useSettled';
-import { whySearchFailed } from '@ValenceClient/query/whySearchFailed';
-import { CatalogueShelf } from '@ValenceTv/components/CatalogueShelf/CatalogueShelf';
-import { MediaCard } from '@ValenceTv/components/MediaCard/MediaCard';
-import { MusicShelf } from '@ValenceTv/components/MusicShelf/MusicShelf';
-import { albumItem } from '@ValenceTv/music/albumItem';
-import { artistItem } from '@ValenceTv/music/artistItem';
-import { playlistItem } from '@ValenceTv/music/playlistItem';
-import { songItem } from '@ValenceTv/music/songItem';
-import { SystemSearch } from '@ValenceTv/components/SystemSearch/SystemSearch';
-import { useMayRequest } from '@ValenceTv/requests/useMayRequest';
-import { DiscoverPointer } from '@ValenceTv/screens/Search/components/DiscoverPointer/DiscoverPointer';
-import { DiscoverResults } from '@ValenceTv/screens/Search/components/DiscoverResults/DiscoverResults';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MusicItem } from '@ValenceTv/music/MusicItem';
-import type { SearchProps } from './Search.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { collapseToShows } from "@ValenceCore/functions/collapseToShows";
+import { useSettled } from "@ValenceClient/timing/useSettled";
+import { whySearchFailed } from "@ValenceClient/query/whySearchFailed";
+import { CatalogueShelf } from "@ValenceTv/components/CatalogueShelf/CatalogueShelf";
+import { MediaCard } from "@ValenceTv/components/MediaCard/MediaCard";
+import { MusicShelf } from "@ValenceTv/components/MusicShelf/MusicShelf";
+import { albumItem } from "@ValenceTv/music/albumItem";
+import { artistItem } from "@ValenceTv/music/artistItem";
+import { playlistItem } from "@ValenceTv/music/playlistItem";
+import { songItem } from "@ValenceTv/music/songItem";
+import { SystemSearch } from "@ValenceTv/components/SystemSearch/SystemSearch";
+import { useMayRequest } from "@ValenceTv/requests/useMayRequest";
+import { DiscoverPointer } from "@ValenceTv/screens/Search/components/DiscoverPointer/DiscoverPointer";
+import { DiscoverResults } from "@ValenceTv/screens/Search/components/DiscoverResults/DiscoverResults";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MusicItem } from "@ValenceTv/music/MusicItem";
+import type { SearchProps } from "./Search.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const SETTLES_AFTER_MS = 300;
 
@@ -32,7 +32,7 @@ const AT_MOST = 60;
 
 const ACROSS = 6;
 
-const WATCHABLE_KINDS = new Set(['film', 'series']);
+const WATCHABLE_KINDS = new Set(["film", "series"]);
 
 const FOLLOWED_EVERY_MS = 10_000;
 
@@ -52,7 +52,7 @@ const isWatchable = (title: CatalogueTitle): boolean => WATCHABLE_KINDS.has(titl
  * @returns How long to wait before looking again, or false to not look again.
  */
 const followWhileOnTheirWay = (titles: readonly CatalogueTitle[]): number | false =>
-  titles.some((title) => title.standing.status === 'requested') ? FOLLOWED_EVERY_MS : false;
+  titles.some((title) => title.standing.status === "requested") ? FOLLOWED_EVERY_MS : false;
 
 /**
  * Search, as the television searches everywhere else: its own keyboard along the top, and beneath
@@ -89,7 +89,7 @@ const Search = ({
   onOpenMusic,
   onPlayedMusic,
 }: SearchProps) => {
-  const [typed, setTyped] = useState('');
+  const [typed, setTyped] = useState("");
   const [room, setRoom] = useState<{ width: number; height: number } | null>(null);
   const asked = useSettled(typed.trim(), SETTLES_AFTER_MS);
   const mayRequest = useMayRequest();
@@ -98,31 +98,31 @@ const Search = ({
 
   const found = useQuery({
     ...libraryQueries.across(watchable, { search: asked, limit: AT_MOST }),
-    enabled: watchable.length > 0 && asked !== '',
+    enabled: watchable.length > 0 && asked !== "",
     placeholderData: (previous) => previous,
   });
 
   const discovery = useQuery({
-    ...requestsQueries.discover(mayRequest && asked === ''),
+    ...requestsQueries.discover(mayRequest && asked === ""),
     refetchInterval: (query) =>
       followWhileOnTheirWay((query.state.data?.shelves ?? []).flatMap((shelf) => shelf.titles)),
   });
 
   const films = useQuery({
-    ...requestsQueries.askableSearch(asked, 'film', mayRequest && asked !== ''),
+    ...requestsQueries.askableSearch(asked, "film", mayRequest && asked !== ""),
     placeholderData: (previous) => previous,
     refetchInterval: (query) => followWhileOnTheirWay(query.state.data ?? []),
   });
 
   const shows = useQuery({
-    ...requestsQueries.askableSearch(asked, 'series', mayRequest && asked !== ''),
+    ...requestsQueries.askableSearch(asked, "series", mayRequest && asked !== ""),
     placeholderData: (previous) => previous,
     refetchInterval: (query) => followWhileOnTheirWay(query.state.data ?? []),
   });
 
   const music = useQuery({
     ...musicQueries.search(asked),
-    enabled: hasMusic && asked !== '',
+    enabled: hasMusic && asked !== "",
     placeholderData: (previous) => previous,
   });
 
@@ -131,9 +131,9 @@ const Search = ({
   const musicShelves = useMemo(
     () =>
       [
-        { title: say('common.artists'), items: (music.data?.artists ?? []).map(artistItem) },
-        { title: say('common.albums'), items: (music.data?.albums ?? []).map(albumItem) },
-        { title: say('common.playlists'), items: (music.data?.playlists ?? []).map(playlistItem) },
+        { title: t("common.artists"), items: (music.data?.artists ?? []).map(artistItem) },
+        { title: t("common.albums"), items: (music.data?.albums ?? []).map(albumItem) },
+        { title: t("common.playlists"), items: (music.data?.playlists ?? []).map(playlistItem) },
       ].filter((shelf) => shelf.items.length > 0),
     [music.data],
   );
@@ -143,7 +143,7 @@ const Search = ({
       const at = songs.findIndex((track) => track.id === item.id);
 
       if (at !== -1) {
-        theMusicPlayer().play(songs, at, { source: { kind: 'search', id: null, name: asked } });
+        theMusicPlayer().play(songs, at, { source: { kind: "search", id: null, name: asked } });
         onPlayedMusic();
       }
     },
@@ -161,15 +161,15 @@ const Search = ({
   );
 
   const lackingFilms = useMemo(
-    () => (films.data ?? []).filter((title) => title.standing.status !== 'library'),
+    () => (films.data ?? []).filter((title) => title.standing.status !== "library"),
     [films.data],
   );
   const lackingShows = useMemo(
-    () => (shows.data ?? []).filter((title) => title.standing.status !== 'library'),
+    () => (shows.data ?? []).filter((title) => title.standing.status !== "library"),
     [shows.data],
   );
   const lacking = lackingFilms.length + lackingShows.length;
-  const isDiscovering = asked !== '' && discoveringFor === asked;
+  const isDiscovering = asked !== "" && discoveringFor === asked;
 
   const shelves = useMemo(
     () =>
@@ -191,14 +191,14 @@ const Search = ({
       : Math.floor((room.width - tokens.space.edge * 2 - tokens.space.md * (ACROSS - 1)) / ACROSS);
 
   const hasMusicFound = songItems.length > 0 || musicShelves.length > 0;
-  const isLooking = asked !== '' && (found.isLoading || music.isLoading);
+  const isLooking = asked !== "" && (found.isLoading || music.isLoading);
   const isEmpty =
-    asked !== '' && !isLooking && items.length === 0 && lacking === 0 && !hasMusicFound;
+    asked !== "" && !isLooking && items.length === 0 && lacking === 0 && !hasMusicFound;
   const failed = [found, music, films, shows].find((query) => query.isError);
 
   return (
     <SystemSearch
-      placeholder={hasMusic ? say('tv.search.filmsShowsAndMusic') : say('common.filmsAndShows')}
+      placeholder={hasMusic ? t("tv.search.filmsShowsAndMusic") : t("common.filmsAndShows")}
       onChangeText={setTyped}
       onResultsLayout={setRoom}
       upTo={upTo}
@@ -213,7 +213,7 @@ const Search = ({
             <View style={styles.middle}>
               <Text style={styles.nothing}>
                 {failed === undefined
-                  ? say('tv.search.nothingCalledAskedHere', { asked })
+                  ? t("tv.search.nothingCalledAskedHere", { asked })
                   : whySearchFailed(failed.error)}
               </Text>
             </View>
@@ -223,7 +223,7 @@ const Search = ({
               contentContainerStyle={styles.inside}
               showsVerticalScrollIndicator={false}
             >
-              {asked === ''
+              {asked === ""
                 ? shelves.map((shelf) => (
                     <CatalogueShelf
                       key={shelf.id}
@@ -250,7 +250,7 @@ const Search = ({
               {isDiscovering || rows.length === 0 ? null : (
                 <View style={styles.grid}>
                   {rows.map((row) => (
-                    <View key={row[0]?.id ?? 'row'} style={styles.row}>
+                    <View key={row[0]?.id ?? "row"} style={styles.row}>
                       {row.map((media) => (
                         <MediaCard
                           key={media.id}
@@ -265,11 +265,11 @@ const Search = ({
                 </View>
               )}
 
-              {asked === '' || isDiscovering || songItems.length === 0 ? null : (
-                <MusicShelf title={say('common.songs2')} items={songItems} onOpen={playSong} />
+              {asked === "" || isDiscovering || songItems.length === 0 ? null : (
+                <MusicShelf title={t("common.songs2")} items={songItems} onOpen={playSong} />
               )}
 
-              {asked === '' || isDiscovering
+              {asked === "" || isDiscovering
                 ? null
                 : musicShelves.map((shelf) => (
                     <MusicShelf
@@ -280,7 +280,7 @@ const Search = ({
                     />
                   ))}
 
-              {asked === '' || isDiscovering || lacking === 0 ? null : (
+              {asked === "" || isDiscovering || lacking === 0 ? null : (
                 <DiscoverPointer
                   asked={asked}
                   count={lacking}
@@ -299,10 +299,10 @@ const Search = ({
   );
 };
 
-Search.displayName = 'Search';
+Search.displayName = "Search";
 
 const styles = StyleSheet.create({
-  middle: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  middle: { flex: 1, alignItems: "center", justifyContent: "center" },
   nothing: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
   },
   inside: { paddingVertical: tokens.space.lg, gap: tokens.space.lg },
   grid: { paddingHorizontal: tokens.space.edge, gap: tokens.space.lg },
-  row: { flexDirection: 'row', gap: tokens.space.md },
+  row: { flexDirection: "row", gap: tokens.space.md },
 });
 
 export { Search };

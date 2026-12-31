@@ -1,20 +1,20 @@
-import { randomBytes } from 'node:crypto';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { isAbsolute, join, resolve, sep } from 'node:path';
-import { z } from 'zod';
-import { safeFileName } from '@ValenceCore/functions/safeFileName';
-import { saying } from '@ValenceI18n/saying';
-import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
+import { randomBytes } from "node:crypto";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { isAbsolute, join, resolve, sep } from "node:path";
+import { z } from "zod";
+import { safeFileName } from "@ValenceCore/functions/safeFileName";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
 import type {
   ClientItem,
   ClientSpeeds,
   DownloadClientAdapter,
-} from '@ValenceRequests/downloads/DownloadClientAdapter';
-import type { DownloadClientRecord } from '@ValenceRequests/downloads/DownloadClientRecord';
-import type { LinkFetcher } from '@ValenceRequests/downloads/createLinkFetcher';
-import type { SentToPlugin } from '@ValenceRequests/downloads/createPluginAdapter';
+} from "@ValenceRequests/downloads/DownloadClientAdapter";
+import type { DownloadClientRecord } from "@ValenceRequests/downloads/DownloadClientRecord";
+import type { LinkFetcher } from "@ValenceRequests/downloads/createLinkFetcher";
+import type { SentToPlugin } from "@ValenceRequests/downloads/createPluginAdapter";
 
-const NOTES = '.valence-direct';
+const NOTES = ".valence-direct";
 
 const NoteSchema = z.object({
   url: z.string().url(),
@@ -26,7 +26,7 @@ const NoteSchema = z.object({
 type Note = z.infer<typeof NoteSchema>;
 
 type CreateDirectAdapterOptions = {
-  client: Pick<DownloadClientRecord, 'id' | 'name' | 'localPath' | 'categories'>;
+  client: Pick<DownloadClientRecord, "id" | "name" | "localPath" | "categories">;
   fetcher: LinkFetcher;
   sent: () => Promise<SentToPlugin[]>;
 };
@@ -56,7 +56,9 @@ const createDirectAdapter = ({
   const root = (): string => {
     if (!isAbsolute(client.localPath)) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.pluginAdapter.clientHasNoFolderToSave', { client: client.name }),
+        toMessage("requests.downloads.pluginAdapter.clientHasNoFolderToSave", {
+          client: client.name,
+        }),
       );
     }
 
@@ -72,7 +74,7 @@ const createDirectAdapter = ({
       return known;
     }
 
-    const written = await readFile(join(root(), NOTES, `${remoteId}.json`), 'utf8').catch(
+    const written = await readFile(join(root(), NOTES, `${remoteId}.json`), "utf8").catch(
       () => null,
     );
     const read = written === null ? null : NoteSchema.safeParse(JSON.parse(written));
@@ -89,7 +91,7 @@ const createDirectAdapter = ({
   const folderOf = (one: SentToPlugin, note: Note): string | null => {
     const base = resolve(root(), note.category);
     const name = safeFileName(one.title);
-    const folder = resolve(base, name === '' ? one.remoteId : `${name} [${one.remoteId}]`);
+    const folder = resolve(base, name === "" ? one.remoteId : `${name} [${one.remoteId}]`);
 
     return folder.startsWith(`${root()}${sep}`) ? folder : null;
   };
@@ -104,7 +106,7 @@ const createDirectAdapter = ({
     const base = {
       remoteId: one.remoteId,
       title: one.title,
-      phase: 'local' as const,
+      phase: "local" as const,
       problem: null,
       sizeBytes: note.sizeBytes,
       uploadBytesPerSecond: null,
@@ -119,8 +121,8 @@ const createDirectAdapter = ({
     if (folder === null) {
       return {
         ...base,
-        state: 'failed',
-        problem: saying('requests.downloads.pluginAdapter.clientCannotSaveThisDownloadInside', {
+        state: "failed",
+        problem: toMessage("requests.downloads.pluginAdapter.clientCannotSaveThisDownloadInside", {
           client: client.name,
         }),
         progress: 0,
@@ -144,10 +146,10 @@ const createDirectAdapter = ({
     const state = fetcher.stateOf(keyOf(one.remoteId));
 
     switch (state?.phase) {
-      case 'done':
+      case "done":
         return {
           ...base,
-          state: 'done',
+          state: "done",
           phase: null,
           progress: 1,
           sizeBytes: state.totalBytes,
@@ -156,20 +158,20 @@ const createDirectAdapter = ({
           secondsLeft: null,
           path: state.path,
         };
-      case 'failed':
+      case "failed":
         return {
           ...base,
-          state: 'failed',
+          state: "failed",
           problem: state.problem,
           progress: 0,
           doneBytes: null,
           downloadBytesPerSecond: null,
           secondsLeft: null,
         };
-      case 'fetching':
+      case "fetching":
         return {
           ...base,
-          state: 'downloading',
+          state: "downloading",
           progress: state.totalBytes === 0 ? 0 : Math.min(1, state.doneBytes / state.totalBytes),
           doneBytes: state.doneBytes,
           downloadBytesPerSecond: state.bytesPerSecond,
@@ -178,11 +180,11 @@ const createDirectAdapter = ({
               ? null
               : Math.round((state.totalBytes - state.doneBytes) / state.bytesPerSecond),
         };
-      case 'waiting':
+      case "waiting":
       case undefined:
         return {
           ...base,
-          state: 'queued',
+          state: "queued",
           progress: 0,
           doneBytes: state?.doneBytes ?? 0,
           downloadBytesPerSecond: null,
@@ -195,19 +197,19 @@ const createDirectAdapter = ({
     version: async () => {
       await mkdir(join(root(), NOTES), { recursive: true });
 
-      return '';
+      return "";
     },
 
     add: async (file, _title, category) => {
-      if (file.kind !== 'link') {
+      if (file.kind !== "link") {
         throw new DownloadClientFailure(
-          saying('requests.downloads.directAdapter.nameOnlyTakesDirectDownloads', {
+          toMessage("requests.downloads.directAdapter.nameOnlyTakesDirectDownloads", {
             name: client.name,
           }),
         );
       }
 
-      const remoteId = randomBytes(8).toString('hex');
+      const remoteId = randomBytes(8).toString("hex");
       const note: Note = { url: file.url, name: file.name, sizeBytes: file.sizeBytes, category };
 
       await mkdir(join(root(), NOTES), { recursive: true });
@@ -238,7 +240,7 @@ const createDirectAdapter = ({
     pause: () =>
       Promise.reject(
         new DownloadClientFailure(
-          saying('requests.downloads.pluginAdapter.clientCannotPauseADownload', {
+          toMessage("requests.downloads.pluginAdapter.clientCannotPauseADownload", {
             client: client.name,
           }),
         ),
@@ -247,7 +249,7 @@ const createDirectAdapter = ({
     resume: () =>
       Promise.reject(
         new DownloadClientFailure(
-          saying('requests.downloads.pluginAdapter.clientCannotPauseADownload', {
+          toMessage("requests.downloads.pluginAdapter.clientCannotPauseADownload", {
             client: client.name,
           }),
         ),

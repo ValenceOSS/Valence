@@ -1,19 +1,19 @@
-import { Pause as PauseIcon, Play as PlayIcon } from '@keyline-icons/react/fill';
-import { X as XIcon } from '@keyline-icons/react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { fadeVariants, revealTransition } from '@ValenceUI/animations/reveal';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { PlayingBars } from '@ValenceScreens/components/PlayingBars/PlayingBars';
-import type { MusicMiniPlayerProps } from './MusicMiniPlayer.types';
-import { say } from '@ValenceI18n/say';
+import { Pause as PauseIcon, Play as PlayIcon } from "@keyline-icons/react/fill";
+import { X as XIcon } from "@keyline-icons/react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { PlayingBars } from "@ValenceScreens/components/PlayingBars/PlayingBars";
+import type { MusicMiniPlayerProps } from "./MusicMiniPlayer.types";
+import { t } from "@ValenceI18n/t";
 
 const ARRIVING = {
-  hidden: { opacity: 0, y: '20%' },
+  hidden: { opacity: 0, y: "20%" },
   shown: { opacity: 1, y: 0 },
-  gone: { opacity: 0, y: '20%' },
+  gone: { opacity: 0, y: "20%" },
 };
 
 /**
@@ -38,7 +38,7 @@ const ARRIVING = {
 const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlayerProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const isStill = prefersReducedMotion === true;
-  const arriving = revealTransition(prefersReducedMotion, 'heavy');
+  const arriving = revealTransition(prefersReducedMotion, "heavy");
 
   return (
     <AnimatePresence>
@@ -51,14 +51,14 @@ const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlay
         transition={arriving}
         className="pointer-events-none fixed bottom-4 start-4 z-40 pb-[env(safe-area-inset-bottom,0px)]"
       >
-        <div className="valence-card-shell pointer-events-auto">
-          <div className="valence-card-face valence-card-face--raised flex items-center gap-2 p-2 pe-3">
+        <div className="pointer-events-auto rounded-2xl bg-raised shadow-[var(--shadow-raise)] ring-1 ring-border">
+          <div className="flex items-center gap-2 p-2 pe-3">
             <Button
-              variant="bare"
-              size="none"
-              label={say('common.openTitle', { title: shown.title })}
-              hasTooltip={false}
-              className="flex min-w-0 items-center gap-2"
+              variant="plain"
+              morph={false}
+              tooltip={false}
+              aria-label={t("common.openTitle", { title: shown.title })}
+              className="flex h-auto min-w-0 items-center gap-2 p-0"
               onClick={onOpen}
             >
               <MusicArtwork
@@ -71,8 +71,8 @@ const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlay
                 <span className="max-w-36 truncate text-[0.8125rem] font-semibold text-text">
                   {shown.title}
                 </span>
-                <span className="max-w-36 truncate text-xs text-text-muted">
-                  {shown.artists.map((artist) => artist.name).join(', ')}
+                <span className="max-w-36 truncate text-xs text-muted">
+                  {shown.artists.map((artist) => artist.name).join(", ")}
                 </span>
               </span>
             </Button>
@@ -82,23 +82,21 @@ const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlay
             <Button
               variant="ghost"
               size="sm"
-              isIconOnly
-              label={shown.isPlaying ? say('common.pause') : say('common.play')}
+              shape="pill"
+              icon={shown.isPlaying ? PauseIcon : PlayIcon}
+              label={shown.isPlaying ? t("common.pause") : t("common.play")}
               onClick={onTogglePlay}
-            >
-              <Icon of={shown.isPlaying ? PauseIcon : PlayIcon} size={16} />
-            </Button>
+            />
 
             {onClose === null ? null : (
               <Button
                 variant="ghost"
                 size="sm"
-                isIconOnly
-                label={say('screens.musicMiniPlayer.stopAndClose')}
+                shape="pill"
+                icon={XIcon}
+                label={t("screens.musicMiniPlayer.stopAndClose")}
                 onClick={onClose}
-              >
-                <Icon of={XIcon} size={16} />
-              </Button>
+              />
             )}
           </div>
         </div>
@@ -107,6 +105,6 @@ const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlay
   );
 };
 
-MusicMiniPlayer.displayName = 'MusicMiniPlayer';
+MusicMiniPlayer.displayName = "MusicMiniPlayer";
 
 export { MusicMiniPlayer };

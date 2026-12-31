@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { TrustedKeySchema } from '@ValenceContracts/schemas/Plugin';
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import type { InstalledPlugins, TrustedKey } from '@ValenceContracts/schemas/Plugin';
-import { say } from '@ValenceI18n/say';
+import { z } from "zod";
+import { TrustedKeySchema } from "@ValenceContracts/schemas/Plugin";
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import type { InstalledPlugins, TrustedKey } from "@ValenceContracts/schemas/Plugin";
+import { t } from "@ValenceI18n/t";
 
 const SavedKeysSchema = z.object({
   keys: z.array(TrustedKeySchema.extend({ isFromVariable: z.boolean() })),
@@ -18,15 +18,15 @@ const SavedKeysSchema = z.object({
  */
 const saveTrustedKeys = async (
   keys: readonly TrustedKey[],
-): Promise<InstalledPlugins['trustedKeys']> =>
+): Promise<InstalledPlugins["trustedKeys"]> =>
   SavedKeysSchema.parse(
     await changeOnServer(
-      '/api/plugins/trusted-keys',
+      "/api/plugins/trusted-keys",
       {
-        method: 'PUT',
+        method: "PUT",
         json: { keys: keys.map((key) => ({ id: key.id, publicKey: key.publicKey })) },
       },
-      say('client.plugins.saveTrustedKeys.theKeysCouldNotBeSaved'),
+      t("client.plugins.saveTrustedKeys.theKeysCouldNotBeSaved"),
     ),
   ).keys;
 

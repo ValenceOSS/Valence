@@ -1,15 +1,15 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { savePlaysCatalogueTrailers, saveShowsCalendar } from '@ValenceClient/admin/fetchAdmin';
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { useSavedSetting } from '@ValenceScreens/admin/useSavedSetting';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { say } from '@ValenceI18n/say';
-import type { RequestPageCardProps } from './RequestPageCard.types';
+import { useQueryClient } from "@tanstack/react-query";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { savePlaysCatalogueTrailers, saveShowsCalendar } from "@ValenceClient/admin/fetchAdmin";
+import { aboutQueries } from "@ValenceClient/query/aboutQueries";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { useSavedSetting } from "@ValenceScreens/admin/useSavedSetting";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { t } from "@ValenceI18n/t";
+import type { RequestPageCardProps } from "./RequestPageCard.types";
 
 /**
  * How a title's request page looks: whether a muted trailer plays behind it, which needs trailers
@@ -21,27 +21,27 @@ import type { RequestPageCardProps } from './RequestPageCard.types';
 const RequestPageCard = ({ overview }: RequestPageCardProps) => {
   const cache = useQueryClient();
   const canPlay = overview?.settings.fetchesCatalogueTrailers ?? false;
-  const title = say('screens.adminArea.requestPageCard.backgroundTrailers');
+  const title = t("screens.adminArea.requestPageCard.backgroundTrailers");
 
   const [plays, changePlays] = useSavedSetting(
     overview?.settings.playsCatalogueTrailers ?? false,
     savePlaysCatalogueTrailers,
     {
-      done: say('screens.adminArea.settingsPanel.trailerPlayingSettingSaved'),
-      failed: say('screens.adminArea.settingsPanel.theTrailerPlayingSettingCouldNotBe'),
+      done: t("screens.adminArea.settingsPanel.trailerPlayingSettingSaved"),
+      failed: t("screens.adminArea.settingsPanel.theTrailerPlayingSettingCouldNotBe"),
       onSaved: () => {
         void cache.invalidateQueries({ queryKey: adminQueries.overview().queryKey });
       },
     },
   );
 
-  const calendarTitle = say('common.calendar');
+  const calendarTitle = t("common.calendar");
   const [showsCalendar, changeShowsCalendar] = useSavedSetting(
     overview?.settings.showsCalendar ?? false,
     saveShowsCalendar,
     {
-      done: say('screens.adminArea.requestPageCard.calendarSettingSaved'),
-      failed: say('screens.adminArea.requestPageCard.theCalendarSettingCouldNotBeSaved'),
+      done: t("screens.adminArea.requestPageCard.calendarSettingSaved"),
+      failed: t("screens.adminArea.requestPageCard.theCalendarSettingCouldNotBeSaved"),
       onSaved: () => {
         void cache.invalidateQueries({ queryKey: adminQueries.overview().queryKey });
         void cache.invalidateQueries({ queryKey: aboutQueries.server().queryKey });
@@ -50,52 +50,52 @@ const RequestPageCard = ({ overview }: RequestPageCardProps) => {
   );
 
   return (
-    <PanelCard title={say('screens.adminArea.requestPageCard.requestPage')} isFlush>
-      <SettingList isInset>
-        <SettingRow
+    <Card title={t("screens.adminArea.requestPageCard.requestPage")} padding="none">
+      <List inset>
+        <ListRow
           title={title}
           info={
             <PanelCardInfo
-              label={say('screens.adminArea.statStrip.aboutLabel', { label: title })}
-              detail={say('screens.adminArea.requestPageCard.backgroundTrailersAbout')}
+              label={t("screens.adminArea.statStrip.aboutLabel", { label: title })}
+              detail={t("screens.adminArea.requestPageCard.backgroundTrailersAbout")}
               align="start"
             />
           }
           description={
             canPlay
-              ? say('screens.adminArea.requestPageCard.backgroundTrailersDetail')
-              : say('screens.adminArea.requestPageCard.needsTrailersTurnedOn')
+              ? t("screens.adminArea.requestPageCard.backgroundTrailersDetail")
+              : t("screens.adminArea.requestPageCard.needsTrailersTurnedOn")
           }
         >
           <Switch
             label={title}
-            isLabelHidden
-            isOn={plays && canPlay}
+            hideLabel
+            checked={plays && canPlay}
             disabled={!canPlay}
-            onToggle={() => {
+            onCheckedChange={() => {
               changePlays(!plays);
             }}
           />
-        </SettingRow>
+        </ListRow>
 
-        <SettingRow
+        <ListRow
           title={calendarTitle}
-          description={say('screens.adminArea.requestPageCard.calendarDetail')}
+          description={t("screens.adminArea.requestPageCard.calendarDetail")}
         >
           <Switch
             label={calendarTitle}
-            isLabelHidden
-            isOn={showsCalendar}
-            onToggle={() => {
+            hideLabel
+            checked={showsCalendar}
+            onCheckedChange={() => {
               changeShowsCalendar(!showsCalendar);
             }}
           />
-        </SettingRow>
-      </SettingList>
-    </PanelCard>
+        </ListRow>
+      </List>
+    </Card>
   );
 };
 
-RequestPageCard.displayName = 'RequestPageCard';
+RequestPageCard.displayName = "RequestPageCard";
 
 export { RequestPageCard };

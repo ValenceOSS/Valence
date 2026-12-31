@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
-import { cardTintOf } from '@ValenceCore/functions/cardTintOf';
-import { readLights } from '@ValenceScreens/library/readLights';
-import { useIsDarkPage } from '@ValenceScreens/library/useIsDarkPage';
+import { useEffect, useState } from "react";
+import { useLookedUpPicture } from "@ValenceClient/music/useLookedUpPicture";
+import { cardTintOf } from "@ValenceCore/functions/cardTintOf";
+import { readLights } from "@ValenceScreens/library/readLights";
+import { useIsDarkPage } from "@ValenceScreens/library/useIsDarkPage";
 
 /**
  * The colour a title's dialog is tinted with on a dark page, as the phone tints a title's page:
@@ -28,7 +28,7 @@ const useArtworkTint = (asked: string | null): string | null => {
     let isCurrent = true;
     const picture = new Image();
 
-    picture.crossOrigin = 'anonymous';
+    picture.crossOrigin = "anonymous";
     picture.src = url;
     picture
       .decode()
@@ -36,7 +36,7 @@ const useArtworkTint = (asked: string | null): string | null => {
         if (isCurrent) {
           setTint(
             cardTintOf(
-              readLights(picture).map((light) => ({ colour: light.color, at: light.at ?? '' })),
+              readLights(picture).map((light) => ({ colour: light.color, at: light.at ?? "" })),
             ),
           );
         }

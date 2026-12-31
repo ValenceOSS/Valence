@@ -1,4 +1,4 @@
-import type { JobQueue } from '@ValenceServer/jobs/JobQueue';
+import type { JobQueue } from "@ValenceServer/jobs/JobQueue";
 
 /**
  * Answers with the job that will do this work, whether this call is what started it.
@@ -21,15 +21,15 @@ const jobBehindTheKey = async (
   started: string | null,
   kind: string,
   libraryId: string,
-  jobs: Pick<JobQueue, 'liveJob'>,
+  jobs: Pick<JobQueue, "liveJob">,
 ): Promise<{ jobId: string; state: string } | null> => {
   if (started !== null) {
-    return { jobId: started, state: 'queued' };
+    return { jobId: started, state: "queued" };
   }
 
   const running = await jobs.liveJob(kind, libraryId);
 
-  return running === null ? null : { jobId: running, state: 'running' };
+  return running === null ? null : { jobId: running, state: "running" };
 };
 
 export { jobBehindTheKey };

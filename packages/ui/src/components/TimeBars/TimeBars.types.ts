@@ -17,6 +17,7 @@ type TimeBarsProps = {
   isCompact?: boolean;
   hasLegend?: boolean;
   formatTick: (atMs: number) => string;
+  hasEveryTick?: boolean;
   formatSpan?: (fromMs: number, untilMs: number) => string;
   onPickRange?: (fromMs: number, untilMs: number) => void;
   className?: string;

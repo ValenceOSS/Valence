@@ -1,4 +1,4 @@
-import type { ArtistSeparators } from '@ValenceContracts/schemas/ArtistSeparators';
+import type { ArtistSeparators } from "@ValenceContracts/schemas/ArtistSeparators";
 
 const FEATURING = /\s+[([]?(?:feat\.?|ft\.?|featuring|with)\s+/i;
 
@@ -26,16 +26,16 @@ const MORE: Record<ArtistSeparators, RegExp | null> = {
  */
 const splitArtists = (
   tagged: readonly string[],
-  splitsOn: ArtistSeparators = 'listed',
+  splitsOn: ArtistSeparators = "listed",
 ): string[] => {
   const more = MORE[splitsOn];
   const named = tagged
-    .map((value) => value.slice(0, LONGEST_ARTIST).replace(/\s+/g, ' '))
+    .map((value) => value.slice(0, LONGEST_ARTIST).replace(/\s+/g, " "))
     .flatMap((value) => value.split(LISTED))
     .flatMap((value) => value.split(FEATURING))
     .flatMap((value) => (more === null ? [value] : value.split(more)))
-    .map((value) => value.replace(/^[([]|[)\]]$/g, '').trim())
-    .filter((value) => value !== '');
+    .map((value) => value.replace(/^[([]|[)\]]$/g, "").trim())
+    .filter((value) => value !== "");
 
   return named.filter(
     (value, at) => named.findIndex((other) => other.toLowerCase() === value.toLowerCase()) === at,

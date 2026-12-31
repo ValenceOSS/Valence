@@ -1,4 +1,4 @@
-import type { AudiobookPlayerState } from '@ValenceClient/books/createAudiobookPlayer';
+import type { AudiobookPlayerState } from "@ValenceClient/books/createAudiobookPlayer";
 
 /**
  * Which of a book's chapters is playing: the last one to have started by where the book has got to.

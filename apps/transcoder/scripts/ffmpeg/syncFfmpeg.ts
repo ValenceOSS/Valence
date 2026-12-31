@@ -1,17 +1,17 @@
-import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { envFileWithFfmpeg } from './envFileWithFfmpeg';
-import { pinnedFfmpegVersion } from './pinnedFfmpegVersion';
-import { planFfmpegDownload } from './planFfmpegDownload';
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { envFileWithFfmpeg } from "./envFileWithFfmpeg";
+import { pinnedFfmpegVersion } from "./pinnedFfmpegVersion";
+import { planFfmpegDownload } from "./planFfmpegDownload";
 
-const ROOT = join(import.meta.dirname, '..', '..', '..', '..');
+const ROOT = join(import.meta.dirname, "..", "..", "..", "..");
 
-const INSTALL_DIR = join(ROOT, '.ffmpeg');
+const INSTALL_DIR = join(ROOT, ".ffmpeg");
 
-const PAYLOAD = 'data.tar.xz';
+const PAYLOAD = "data.tar.xz";
 
-const say = (line: string): void => {
+const print = (line: string): void => {
   process.stdout.write(`${line}\n`);
 };
 
@@ -24,14 +24,14 @@ const say = (line: string): void => {
  * @throws If the command is missing or exits non-zero.
  */
 const run = (command: string, args: string[], cwd: string): void => {
-  const outcome = spawnSync(command, args, { cwd, stdio: 'inherit' });
+  const outcome = spawnSync(command, args, { cwd, stdio: "inherit" });
 
   if (outcome.error !== undefined) {
     throw new Error(`${command} is not on this machine, and the sync needs it to unpack a build.`);
   }
 
   if (outcome.status !== 0) {
-    throw new Error(`${command} ${args.join(' ')} failed.`);
+    throw new Error(`${command} ${args.join(" ")} failed.`);
   }
 };
 
@@ -42,7 +42,7 @@ const run = (command: string, args: string[], cwd: string): void => {
  * @returns Whether it ran.
  */
 const isAvailable = (command: string): boolean =>
-  spawnSync(command, ['--version'], { stdio: 'ignore' }).error === undefined;
+  spawnSync(command, ["--version"], { stdio: "ignore" }).error === undefined;
 
 /**
  * Unpacks a deb into the install directory, keeping the package's own layout.
@@ -54,24 +54,24 @@ const isAvailable = (command: string): boolean =>
  * @throws If neither dpkg-deb nor ar is installed.
  */
 const unpackDeb = (archive: string): void => {
-  if (isAvailable('dpkg-deb')) {
-    run('dpkg-deb', ['-x', archive, INSTALL_DIR], ROOT);
-  } else if (isAvailable('ar')) {
-    run('ar', ['x', archive, PAYLOAD], INSTALL_DIR);
-    run('tar', ['-xf', PAYLOAD], INSTALL_DIR);
+  if (isAvailable("dpkg-deb")) {
+    run("dpkg-deb", ["-x", archive, INSTALL_DIR], ROOT);
+  } else if (isAvailable("ar")) {
+    run("ar", ["x", archive, PAYLOAD], INSTALL_DIR);
+    run("tar", ["-xf", PAYLOAD], INSTALL_DIR);
     rmSync(join(INSTALL_DIR, PAYLOAD));
   } else {
     throw new Error(
       [
-        'Unpacking a deb needs dpkg-deb or ar, and this machine has neither.',
-        'Install binutils, or install the deb itself with apt.',
-      ].join('\n'),
+        "Unpacking a deb needs dpkg-deb or ar, and this machine has neither.",
+        "Install binutils, or install the deb itself with apt.",
+      ].join("\n"),
     );
   }
 };
 
 const version = pinnedFfmpegVersion(
-  readFileSync(join(ROOT, 'docker', 'server.Dockerfile'), 'utf8'),
+  readFileSync(join(ROOT, "docker", "server.Dockerfile"), "utf8"),
 );
 
 const plan = planFfmpegDownload({
@@ -80,19 +80,19 @@ const plan = planFfmpegDownload({
   version,
 });
 
-if (plan.kind === 'unsupported') {
+if (plan.kind === "unsupported") {
   process.stderr.write(`${plan.message}\n`);
   process.exit(1);
 }
 
-say(`valence-ffmpeg ${version} for ${process.platform} ${process.arch}`);
+print(`valence-ffmpeg ${version} for ${process.platform} ${process.arch}`);
 
 rmSync(INSTALL_DIR, { recursive: true, force: true });
 mkdirSync(INSTALL_DIR, { recursive: true });
 
 const archive = join(INSTALL_DIR, plan.fileName);
 
-say(`fetching ${plan.url}`);
+print(`fetching ${plan.url}`);
 
 const response = await fetch(plan.url);
 
@@ -100,28 +100,28 @@ if (!response.ok) {
   process.stderr.write(
     [
       `The release has no ${plan.fileName} (HTTP ${response.status}).`,
-      'Either the version pinned in the Dockerfile was never released, or that build did not',
-      'publish this platform.',
-    ].join('\n') + '\n',
+      "Either the version pinned in the Dockerfile was never released, or that build did not",
+      "publish this platform.",
+    ].join("\n") + "\n",
   );
   process.exit(1);
 }
 
 writeFileSync(archive, Buffer.from(await response.arrayBuffer()));
 
-if (plan.kind === 'tarball' || plan.kind === 'zip') {
-  run('tar', ['-xf', plan.fileName], INSTALL_DIR);
+if (plan.kind === "tarball" || plan.kind === "zip") {
+  run("tar", ["-xf", plan.fileName], INSTALL_DIR);
 } else {
   unpackDeb(archive);
 }
 
 rmSync(archive, { force: true });
 
-const packaged = join(INSTALL_DIR, 'usr', 'lib', 'valence-ffmpeg');
+const packaged = join(INSTALL_DIR, "usr", "lib", "valence-ffmpeg");
 
 const prefix = existsSync(packaged) ? packaged : INSTALL_DIR;
 
-const executable = process.platform === 'win32' ? '.exe' : '';
+const executable = process.platform === "win32" ? ".exe" : "";
 
 const ffmpeg = join(prefix, `ffmpeg${executable}`);
 
@@ -132,26 +132,26 @@ if (!existsSync(ffmpeg) || !existsSync(ffprobe)) {
   process.exit(1);
 }
 
-run(ffmpeg, ['-hide_banner', '-version'], ROOT);
+run(ffmpeg, ["-hide_banner", "-version"], ROOT);
 
-const envPath = join(ROOT, '.env');
+const envPath = join(ROOT, ".env");
 
 if (existsSync(envPath)) {
   const updated = envFileWithFfmpeg({
-    existing: readFileSync(envPath, 'utf8'),
+    existing: readFileSync(envPath, "utf8"),
     ffmpeg,
     ffprobe,
   });
 
   if (updated === undefined) {
-    say('.env already sets VALENCE_FFMPEG or VALENCE_FFPROBE, so it was left alone.');
-    say(`Point them at ${prefix} if that was not deliberate.`);
+    print(".env already sets VALENCE_FFMPEG or VALENCE_FFPROBE, so it was left alone.");
+    print(`Point them at ${prefix} if that was not deliberate.`);
   } else {
     writeFileSync(envPath, updated);
-    say('.env now points at this build.');
+    print(".env now points at this build.");
   }
 } else {
-  say('There is no .env yet. Copy .env.example to .env, then add:');
-  say(`  VALENCE_FFMPEG=${ffmpeg}`);
-  say(`  VALENCE_FFPROBE=${ffprobe}`);
+  print("There is no .env yet. Copy .env.example to .env, then add:");
+  print(`  VALENCE_FFMPEG=${ffmpeg}`);
+  print(`  VALENCE_FFPROBE=${ffprobe}`);
 }

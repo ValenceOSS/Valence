@@ -1,22 +1,22 @@
-import { RotateCcw, RotateCw } from '@keyline-icons/react-native';
-import { StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { APlayerCircle } from '@ValenceMobile/components/Watching/components/APlayerCircle/APlayerCircle';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import type { ASkipStepProps } from './ASkipStep.types';
-import { say } from '@ValenceI18n/say';
+import { RotateCcw, RotateCw } from "@keyline-icons/react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { APlayerCircle } from "@ValenceMobile/components/Watching/components/APlayerCircle/APlayerCircle";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import type { ASkipStepProps } from "./ASkipStep.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   howFar: {
     color: PLAYER_LOOK.colours.text,
     fontFamily: FONTS.sans.bold,
     fontSize: 13,
-    position: 'absolute',
+    position: "absolute",
   },
   howFarOnChip: { fontSize: 11 },
-  step: { alignItems: 'center', justifyContent: 'center', padding: 16 },
+  step: { alignItems: "center", justifyContent: "center", padding: 16 },
 });
 
 /**
@@ -35,8 +35,8 @@ const ASkipStep = ({ by, isOnChip = false, onSkip }: ASkipStepProps) => {
       tone="bare"
       label={
         by < 0
-          ? say('phone.watching.theControls.backASTEPSeconds', { A_STEP: howFar })
-          : say('phone.watching.theControls.forwardASTEPSeconds', { A_STEP: howFar })
+          ? t("phone.watching.theControls.backASTEPSeconds", { A_STEP: howFar })
+          : t("phone.watching.theControls.forwardASTEPSeconds", { A_STEP: howFar })
       }
       onPress={() => {
         onSkip(by);
@@ -61,6 +61,6 @@ const ASkipStep = ({ by, isOnChip = false, onSkip }: ASkipStepProps) => {
   );
 };
 
-ASkipStep.displayName = 'ASkipStep';
+ASkipStep.displayName = "ASkipStep";
 
 export { ASkipStep };

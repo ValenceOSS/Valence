@@ -1,37 +1,37 @@
-import { isVideoKind } from '@ValenceContracts/functions/isVideoKind';
-import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { byMediaId } from '@ValenceClient/playback/watchProgress';
-import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { Asked } from '@ValenceMobile/components/TheSearch/components/Asked/Asked';
-import { Discovered } from '@ValenceMobile/components/TheSearch/components/Discovered/Discovered';
-import { TheDiscoverPointer } from '@ValenceMobile/components/TheSearch/components/TheDiscoverPointer/TheDiscoverPointer';
-import { TheDiscoverResults } from '@ValenceMobile/components/TheSearch/components/TheDiscoverResults/TheDiscoverResults';
-import { TheResults } from '@ValenceMobile/components/TheSearch/components/TheResults/TheResults';
-import { TheSearchBox } from '@ValenceMobile/components/TheSearch/components/TheSearchBox/TheSearchBox';
-import { TheBookResults } from '@ValenceMobile/components/TheSearch/components/TheBookResults/TheBookResults';
-import { TheMusicResults } from '@ValenceMobile/components/TheSearch/components/TheMusicResults/TheMusicResults';
-import type { TheSearchProps } from './TheSearch.types';
-import { say } from '@ValenceI18n/say';
+import { isVideoKind } from "@ValenceContracts/functions/isVideoKind";
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { byMediaId } from "@ValenceClient/playback/watchProgress";
+import { watchedFraction } from "@ValenceContracts/schemas/WatchProgress";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { Asked } from "@ValenceMobile/components/TheSearch/components/Asked/Asked";
+import { Discovered } from "@ValenceMobile/components/TheSearch/components/Discovered/Discovered";
+import { TheDiscoverPointer } from "@ValenceMobile/components/TheSearch/components/TheDiscoverPointer/TheDiscoverPointer";
+import { TheDiscoverResults } from "@ValenceMobile/components/TheSearch/components/TheDiscoverResults/TheDiscoverResults";
+import { TheResults } from "@ValenceMobile/components/TheSearch/components/TheResults/TheResults";
+import { TheSearchBox } from "@ValenceMobile/components/TheSearch/components/TheSearchBox/TheSearchBox";
+import { TheBookResults } from "@ValenceMobile/components/TheSearch/components/TheBookResults/TheBookResults";
+import { TheMusicResults } from "@ValenceMobile/components/TheSearch/components/TheMusicResults/TheMusicResults";
+import type { TheSearchProps } from "./TheSearch.types";
+import { t } from "@ValenceI18n/t";
 
 const KINDS = [
-  { id: 'everything', label: say('common.everything') },
-  { id: 'films', label: say('common.films') },
-  { id: 'shows', label: say('common.shows') },
+  { id: "everything", label: t("common.everything") },
+  { id: "films", label: t("common.films") },
+  { id: "shows", label: t("common.shows") },
 ] as const;
 
-const MUSIC = { id: 'music', label: say('common.music') } as const;
+const MUSIC = { id: "music", label: t("common.music") } as const;
 
-const BOOKS = { id: 'books', label: say('common.books') } as const;
+const BOOKS = { id: "books", label: t("common.books") } as const;
 
 const SIDES = [
-  { id: 'discover', label: say('common.discover') },
-  { id: 'asked', label: say('common.requested') },
+  { id: "discover", label: t("common.discover") },
+  { id: "asked", label: t("common.requested") },
 ] as const;
 
 /**
@@ -77,10 +77,10 @@ const TheSearch = ({
 }: TheSearchProps) => {
   const libraries = useQuery(libraryQueries.all());
   const watched = useQuery(viewingQueries.progress());
-  const [typedHere, setSearchingFor] = useState('');
+  const [typedHere, setSearchingFor] = useState("");
   const isTypedAbove = typedAbove !== undefined;
   const searchingFor = typedAbove ?? typedHere;
-  const [kind, setKind] = useState<string>('everything');
+  const [kind, setKind] = useState<string>("everything");
   const [discoveringFor, setDiscoveringFor] = useState<string | null>(null);
   const howFarThrough = useMemo(() => {
     const howFar = byMediaId(watched.data ?? []);
@@ -98,8 +98,8 @@ const TheSearch = ({
         .map((library) => library.id),
     [libraries.data],
   );
-  const hasMusic = (libraries.data ?? []).some((library) => library.kind === 'music');
-  const hasBooks = (libraries.data ?? []).some((library) => library.kind === 'books');
+  const hasMusic = (libraries.data ?? []).some((library) => library.kind === "music");
+  const hasBooks = (libraries.data ?? []).some((library) => library.kind === "books");
 
   return (
     <Screen
@@ -111,32 +111,32 @@ const TheSearch = ({
 
       {isTypedAbove ? null : (
         <>
-          <Words size="title">{say('common.search')}</Words>
+          <Words size="title">{t("common.search")}</Words>
 
           <TheSearchBox
             placeholder={[
-              say('common.filmsProgrammesPeople'),
-              ...(hasMusic ? ['music'] : []),
-              ...(hasBooks ? ['books'] : []),
-            ].join(', ')}
+              t("common.filmsProgrammesPeople"),
+              ...(hasMusic ? ["music"] : []),
+              ...(hasBooks ? ["books"] : []),
+            ].join(", ")}
             onSettle={setSearchingFor}
           />
         </>
       )}
 
-      {searchingFor === '' ? (
+      {searchingFor === "" ? (
         onAsk === null ? (
-          <Words tone="muted">{say('phone.theSearch.everythingInEveryLibrary')}</Words>
+          <Words tone="muted">{t("phone.theSearch.everythingInEveryLibrary")}</Words>
         ) : (
           <>
             <SegmentedRow
-              label={say('common.whatToShow')}
+              label={t("common.whatToShow")}
               items={SIDES}
               value={side}
               onSelect={onSide}
             />
 
-            {side === 'asked' ? (
+            {side === "asked" ? (
               <Asked onAsk={onAsk} />
             ) : (
               <Discovered onAsk={onAsk} {...(onSeeAll === undefined ? {} : { onSeeAll })} />
@@ -155,17 +155,17 @@ const TheSearch = ({
       ) : (
         <>
           <SegmentedRow
-            label={say('common.whatToLookFor')}
+            label={t("common.whatToLookFor")}
             fills
             items={[...KINDS, ...(hasMusic ? [MUSIC] : []), ...(hasBooks ? [BOOKS] : [])]}
             value={kind}
             onSelect={setKind}
           />
 
-          {kind === 'music' || kind === 'books' ? null : (
+          {kind === "music" || kind === "books" ? null : (
             <TheResults
               asked={searchingFor}
-              kind={kind === 'films' || kind === 'shows' ? kind : null}
+              kind={kind === "films" || kind === "shows" ? kind : null}
               libraryIds={watchable}
               howFarThrough={howFarThrough}
               onLookAt={onLookAt}
@@ -173,21 +173,21 @@ const TheSearch = ({
             />
           )}
 
-          {hasMusic && (kind === 'everything' || kind === 'music') ? (
+          {hasMusic && (kind === "everything" || kind === "music") ? (
             <TheMusicResults
               asked={searchingFor}
-              isOnItsOwn={kind === 'music'}
+              isOnItsOwn={kind === "music"}
               onAlbum={onAlbum}
               onArtist={onArtist}
               onPlaylist={onPlaylist}
             />
           ) : null}
 
-          {hasBooks && (kind === 'everything' || kind === 'books') ? (
-            <TheBookResults asked={searchingFor} isOnItsOwn={kind === 'books'} onBook={onBook} />
+          {hasBooks && (kind === "everything" || kind === "books") ? (
+            <TheBookResults asked={searchingFor} isOnItsOwn={kind === "books"} onBook={onBook} />
           ) : null}
 
-          {onAsk === null || kind === 'music' || kind === 'books' ? null : (
+          {onAsk === null || kind === "music" || kind === "books" ? null : (
             <TheDiscoverPointer asked={searchingFor} onDiscover={setDiscoveringFor} />
           )}
         </>
@@ -196,6 +196,6 @@ const TheSearch = ({
   );
 };
 
-TheSearch.displayName = 'TheSearch';
+TheSearch.displayName = "TheSearch";
 
 export { TheSearch };

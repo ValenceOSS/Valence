@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type ADownloadCardProps = {
   title: string;
   artwork: string | null;
+  isWide?: boolean;
   facts: readonly string[];
   says: string;
   isFailed: boolean;

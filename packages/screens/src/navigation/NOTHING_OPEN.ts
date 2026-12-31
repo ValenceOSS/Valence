@@ -1,4 +1,4 @@
-import type { Place } from '@ValenceClient/navigation/readLocation';
+import type { Place } from "@ValenceClient/navigation/readLocation";
 
 const NOTHING_OPEN: Partial<Place> = {
   inspecting: null,

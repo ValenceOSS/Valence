@@ -1,21 +1,21 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
 
-import { useStayWithTheParty } from '@ValenceClient/party/useStayWithTheParty';
-import { useWhereToBegin } from '@ValenceClient/party/useWhereToBegin';
-import { usePreRoll } from '@ValenceClient/playback/usePreRoll';
-import { APreRoll } from '@ValenceMobile/components/APreRoll/APreRoll';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { Watching } from '@ValenceMobile/components/Watching/Watching';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { WatchingTogetherProps } from './WatchingTogether.types';
-import { say } from '@ValenceI18n/say';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { useStayWithTheParty } from "@ValenceClient/party/useStayWithTheParty";
+import { useWhereToBegin } from "@ValenceClient/party/useWhereToBegin";
+import { usePreRoll } from "@ValenceClient/playback/usePreRoll";
+import { APreRoll } from "@ValenceMobile/components/APreRoll/APreRoll";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { Watching } from "@ValenceMobile/components/Watching/Watching";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { WatchingTogetherProps } from "./WatchingTogether.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const styles = StyleSheet.create({
-  asking: { alignItems: 'center', backgroundColor: '#000000', flex: 1, justifyContent: 'center' },
+  asking: { alignItems: "center", backgroundColor: "#000000", flex: 1, justifyContent: "center" },
 });
 
 /**
@@ -32,6 +32,8 @@ const styles = StyleSheet.create({
  * @param mediaId - What to watch.
  * @param startSeconds - Where this account had got to, used outside a party.
  * @param onDone - Told they have stopped watching.
+ * @param onLookAtPerson - Told whose page to open, once they have left the film for it.
+ * @param onAlbum - Told which album to open, once they have left the film for it.
  * @param onPartyMovesTo - Told the party has moved on to another title, to watch it with them.
  */
 const WatchingTogether = ({
@@ -41,10 +43,12 @@ const WatchingTogether = ({
   startSeconds = 0,
   onDone,
   onPartyMovesTo,
+  onLookAtPerson,
+  onAlbum,
   ...rest
 }: WatchingTogetherProps) => {
   const colours = useTheColours();
-  const partyMediaId = watchParty.party?.kind === 'watch' ? watchParty.party.mediaId : null;
+  const partyMediaId = watchParty.party?.kind === "watch" ? watchParty.party.mediaId : null;
 
   useStayWithTheParty({ watchParty, invitedTo, mediaId, onMovedTo: onPartyMovesTo });
 
@@ -59,29 +63,31 @@ const WatchingTogether = ({
   const preRoll = usePreRoll(
     mediaId,
     mediaId === openedOn &&
-      beginning.kind !== 'wait' &&
+      beginning.kind !== "wait" &&
       beginning.atSeconds === 0 &&
       invitedTo === null &&
       partyMediaId === null,
   );
-  const stop = () => {
-    if (invitedTo !== null || watchParty.party?.kind === 'watch') {
+  const leaveTheParty = () => {
+    if (invitedTo !== null || watchParty.party?.kind === "watch") {
       watchParty.leave();
     }
-
+  };
+  const stop = () => {
+    leaveTheParty();
     onDone();
   };
 
-  if (beginning.kind === 'wait') {
+  if (beginning.kind === "wait") {
     return (
       <Screen centres onBack={stop}>
         <ASpinner colour={colours.textMuted} />
-        <Words tone="muted">{say('common.joiningTheWatchParty')}</Words>
+        <Words tone="muted">{t("common.joiningTheWatchParty")}</Words>
       </Screen>
     );
   }
 
-  if (preRoll.kind === 'asking') {
+  if (preRoll.kind === "asking") {
     return (
       <View style={styles.asking}>
         <ASpinner colour="#ffffff" size={PLAYER_LOOK.middle} />
@@ -89,7 +95,7 @@ const WatchingTogether = ({
     );
   }
 
-  if (preRoll.kind === 'clip') {
+  if (preRoll.kind === "clip") {
     return <APreRoll address={preRoll.address} onDone={preRoll.onDone} />;
   }
 
@@ -99,11 +105,27 @@ const WatchingTogether = ({
       mediaId={mediaId}
       startSeconds={beginning.atSeconds}
       onDone={stop}
+      {...(onLookAtPerson === undefined
+        ? {}
+        : {
+            onLookAtPerson: (personId: number) => {
+              leaveTheParty();
+              onLookAtPerson(personId);
+            },
+          })}
+      {...(onAlbum === undefined
+        ? {}
+        : {
+            onAlbum: (albumId: string) => {
+              leaveTheParty();
+              onAlbum(albumId);
+            },
+          })}
       watchParty={watchParty}
     />
   );
 };
 
-WatchingTogether.displayName = 'WatchingTogether';
+WatchingTogether.displayName = "WatchingTogether";
 
 export { WatchingTogether };

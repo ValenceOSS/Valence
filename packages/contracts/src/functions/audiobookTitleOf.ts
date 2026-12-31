@@ -7,9 +7,9 @@ const EDITION = /\s*[([](un)?abridged[)\]]\s*$/i;
  * @returns It cleaned, or nothing where nothing is left.
  */
 const cleanOf = (said: string | null | undefined): string | null => {
-  const cleaned = (said ?? '').replace(EDITION, '').trim();
+  const cleaned = (said ?? "").replace(EDITION, "").trim();
 
-  return cleaned === '' ? null : cleaned;
+  return cleaned === "" ? null : cleaned;
 };
 
 /**

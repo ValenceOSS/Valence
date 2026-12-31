@@ -1,9 +1,9 @@
-import { InfoNote } from '@ValenceUI/InfoNote';
-import { InfoRow } from '@ValenceUI/InfoRow';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { CoreMap } from '@ValenceScreens/components/AdminArea/components/CoreMap/CoreMap';
-import type { ProcessorInfoProps } from './ProcessorInfo.types';
-import { say } from '@ValenceI18n/say';
+import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
+import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { CoreMap } from "@ValenceScreens/components/AdminArea/components/CoreMap/CoreMap";
+import type { ProcessorInfoProps } from "./ProcessorInfo.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What the processor is: its model, how many cores and threads it has and how fast it runs, with
@@ -23,36 +23,36 @@ const ProcessorInfo = ({ hardware, percents, speedsMhz }: ProcessorInfoProps) =>
     <>
       {processor === null ? null : (
         <>
-          <InfoRow label={say('screens.adminArea.hardware.model')}>{processor.model}</InfoRow>
+          <ListFact label={t("screens.adminArea.hardware.model")}>{processor.model}</ListFact>
 
           {processor.cores === null ? null : (
-            <InfoRow label={say('screens.adminArea.hardware.cores')}>
+            <ListFact label={t("screens.adminArea.hardware.cores")}>
               <FormattedNumber value={processor.cores} />
-            </InfoRow>
+            </ListFact>
           )}
 
-          <InfoRow label={say('screens.adminArea.hardware.threads')}>
+          <ListFact label={t("screens.adminArea.hardware.threads")}>
             <FormattedNumber value={processor.threads} />
-          </InfoRow>
+          </ListFact>
 
           {processor.speedMhz === null ? null : (
-            <InfoRow label={say('screens.adminArea.hardware.topSpeed')}>
-              {say('screens.adminArea.hardware.gigahertz', {
+            <ListFact label={t("screens.adminArea.hardware.topSpeed")}>
+              {t("screens.adminArea.hardware.gigahertz", {
                 speed: (processor.speedMhz / 1000).toLocaleString(undefined, {
                   maximumFractionDigits: 2,
                 }),
               })}
-            </InfoRow>
+            </ListFact>
           )}
 
           {currentMhz === null ? null : (
-            <InfoRow label={say('screens.adminArea.hardware.currentSpeed')}>
-              {say('screens.adminArea.hardware.gigahertz', {
+            <ListFact label={t("screens.adminArea.hardware.currentSpeed")}>
+              {t("screens.adminArea.hardware.gigahertz", {
                 speed: (currentMhz / 1000).toLocaleString(undefined, {
                   maximumFractionDigits: 2,
                 }),
               })}
-            </InfoRow>
+            </ListFact>
           )}
 
           <CoreMap
@@ -64,13 +64,13 @@ const ProcessorInfo = ({ hardware, percents, speedsMhz }: ProcessorInfoProps) =>
         </>
       )}
 
-      {hardware.surroundings === 'virtualMachine' ? (
-        <InfoNote>{say('screens.adminArea.hardware.insideAVirtualMachine')}</InfoNote>
+      {hardware.surroundings === "virtualMachine" ? (
+        <ListNote>{t("screens.adminArea.hardware.insideAVirtualMachine")}</ListNote>
       ) : null}
     </>
   );
 };
 
-ProcessorInfo.displayName = 'ProcessorInfo';
+ProcessorInfo.displayName = "ProcessorInfo";
 
 export { ProcessorInfo };

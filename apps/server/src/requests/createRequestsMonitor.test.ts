@@ -1,11 +1,11 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { describe, expect, it, vi } from 'vitest';
-import { NO_WORK, SOLVER_NOT_USED } from '@ValenceContracts/schemas/Requests';
-import type { RequestsStatus, RequestsVpn } from '@ValenceContracts/schemas/Requests';
-import type { RequestsReading } from '@ValenceServer/requests/createRequestsClient';
-import { createRequestsMonitor } from './createRequestsMonitor';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { describe, expect, it, vi } from "vitest";
+import { NO_WORK, SOLVER_NOT_USED } from "@ValenceContracts/schemas/Requests";
+import type { RequestsStatus, RequestsVpn } from "@ValenceContracts/schemas/Requests";
+import type { RequestsReading } from "@ValenceServer/requests/createRequestsClient";
+import { createRequestsMonitor } from "./createRequestsMonitor";
 
-const NOW = new Date('2026-09-19T12:00:00.000Z');
+const NOW = new Date("2026-09-19T12:00:00.000Z");
 
 /**
  * A VPN that is up, down, or was never set up.
@@ -13,20 +13,20 @@ const NOW = new Date('2026-09-19T12:00:00.000Z');
 const aVpn = (isUp: boolean | null): RequestsVpn => ({
   isConfigured: isUp !== null,
   isUp,
-  publicAddress: isUp === true ? '203.0.113.7' : null,
-  country: isUp === true ? 'Netherlands' : null,
+  publicAddress: isUp === true ? "203.0.113.7" : null,
+  country: isUp === true ? "Netherlands" : null,
   checkedAt: isUp === null ? null : NOW.toISOString(),
-  problem: isUp === false ? sayVerbatim('The VPN tunnel is stopped') : null,
-  problemCode: isUp === false ? 'VpnDown' : null,
+  problem: isUp === false ? verbatimMessage("The VPN tunnel is stopped") : null,
+  problemCode: isUp === false ? "VpnDown" : null,
 });
 
 /**
  * The service answering, with its VPN as given.
  */
 const answered = (isUp: boolean | null): RequestsReading => ({
-  kind: 'answered',
+  kind: "answered",
   status: {
-    version: '0.4.0',
+    version: "0.4.0",
     vpn: aVpn(isUp),
     indexers: { total: 0, enabled: 0, failing: [] },
     solver: SOLVER_NOT_USED,
@@ -35,9 +35,9 @@ const answered = (isUp: boolean | null): RequestsReading => ({
 });
 
 const SILENT: RequestsReading = {
-  kind: 'silent',
-  reason: sayVerbatim('http://requests:8421 didn’t respond'),
-  problemCode: 'RequestsUnreachable',
+  kind: "silent",
+  reason: verbatimMessage("http://requests:8421 didn’t respond"),
+  problemCode: "RequestsUnreachable",
 };
 
 /**
@@ -52,7 +52,7 @@ const aMonitor = (...readings: RequestsReading[]) => {
     onVpnUp: vi.fn(),
   };
   const monitor = createRequestsMonitor({
-    address: 'http://requests:8421',
+    address: "http://requests:8421",
     client: { readStatus: () => Promise.resolve(readings.shift() ?? SILENT) },
     now: () => NOW,
     ...told,
@@ -61,12 +61,12 @@ const aMonitor = (...readings: RequestsReading[]) => {
   return { monitor, ...told };
 };
 
-describe('createRequestsMonitor', () => {
-  it('knows nothing before its first check', () => {
+describe("createRequestsMonitor", () => {
+  it("knows nothing before its first check", () => {
     const { monitor } = aMonitor();
 
     expect(monitor.overview()).toEqual({
-      address: 'http://requests:8421',
+      address: "http://requests:8421",
       isReachable: false,
       problem: null,
       problemCode: null,
@@ -76,19 +76,19 @@ describe('createRequestsMonitor', () => {
     });
   });
 
-  it('keeps what the service said about itself', async () => {
+  it("keeps what the service said about itself", async () => {
     const { monitor } = aMonitor(answered(true));
 
     expect(await monitor.check()).toBe(true);
     expect(monitor.overview()).toEqual({
-      address: 'http://requests:8421',
+      address: "http://requests:8421",
       isReachable: true,
       problem: null,
       problemCode: null,
       checkedAt: NOW.toISOString(),
       work: NO_WORK,
       status: {
-        version: '0.4.0',
+        version: "0.4.0",
         vpn: aVpn(true),
         indexers: { total: 0, enabled: 0, failing: [] },
         solver: SOLVER_NOT_USED,
@@ -97,7 +97,7 @@ describe('createRequestsMonitor', () => {
     });
   });
 
-  it('says why, once, when the service stops answering', async () => {
+  it("says why, once, when the service stops answering", async () => {
     const { monitor, onLost } = aMonitor(answered(null), SILENT, SILENT);
 
     await monitor.check();
@@ -106,17 +106,17 @@ describe('createRequestsMonitor', () => {
 
     expect(onLost).toHaveBeenCalledTimes(1);
     expect(onLost).toHaveBeenCalledWith(
-      'http://requests:8421 didn’t respond',
-      'RequestsUnreachable',
+      "http://requests:8421 didn’t respond",
+      "RequestsUnreachable",
     );
     expect(monitor.overview()).toMatchObject({
       isReachable: false,
-      problem: 'http://requests:8421 didn’t respond',
-      problemCode: 'RequestsUnreachable',
+      problem: "http://requests:8421 didn’t respond",
+      problemCode: "RequestsUnreachable",
     });
   });
 
-  it('says so when the service answers again', async () => {
+  it("says so when the service answers again", async () => {
     const { monitor, onRegained } = aMonitor(SILENT, answered(null));
 
     await monitor.check();
@@ -125,7 +125,7 @@ describe('createRequestsMonitor', () => {
     expect(onRegained).toHaveBeenCalledTimes(1);
   });
 
-  it('says it is answering the first time it does, and each time after it was silent', async () => {
+  it("says it is answering the first time it does, and each time after it was silent", async () => {
     const { monitor, onAnswering } = aMonitor(
       answered(null),
       answered(null),
@@ -144,7 +144,7 @@ describe('createRequestsMonitor', () => {
     expect(onAnswering).toHaveBeenCalledTimes(2);
   });
 
-  it('says why when the tunnel drops, and where it leaves from once it is back', async () => {
+  it("says why when the tunnel drops, and where it leaves from once it is back", async () => {
     const { monitor, onVpnDown, onVpnUp } = aMonitor(
       answered(true),
       answered(false),
@@ -155,11 +155,11 @@ describe('createRequestsMonitor', () => {
     await monitor.check();
     await monitor.check();
 
-    expect(onVpnDown).toHaveBeenCalledWith('The VPN tunnel is stopped', 'VpnDown');
+    expect(onVpnDown).toHaveBeenCalledWith("The VPN tunnel is stopped", "VpnDown");
     expect(onVpnUp).toHaveBeenCalledWith(aVpn(true));
   });
 
-  it('says a tunnel that is down from the start is down', async () => {
+  it("says a tunnel that is down from the start is down", async () => {
     const { monitor, onVpnDown } = aMonitor(answered(false));
 
     await monitor.check();
@@ -167,11 +167,11 @@ describe('createRequestsMonitor', () => {
     expect(onVpnDown).toHaveBeenCalledTimes(1);
   });
 
-  it('says a tunnel is down without a reason where gluetun gave none', async () => {
+  it("says a tunnel is down without a reason where gluetun gave none", async () => {
     const { monitor, onVpnDown } = aMonitor({
-      kind: 'answered',
+      kind: "answered",
       status: {
-        version: '0.4.0',
+        version: "0.4.0",
         vpn: { ...aVpn(false), problem: null, problemCode: null },
         indexers: { total: 0, enabled: 0, failing: [] },
         solver: SOLVER_NOT_USED,
@@ -181,10 +181,10 @@ describe('createRequestsMonitor', () => {
 
     await monitor.check();
 
-    expect(onVpnDown).toHaveBeenCalledWith('The VPN tunnel is down', 'VpnDown');
+    expect(onVpnDown).toHaveBeenCalledWith("The VPN tunnel is down", "VpnDown");
   });
 
-  it('says nothing about a VPN that was never set up', async () => {
+  it("says nothing about a VPN that was never set up", async () => {
     const { monitor, onVpnDown, onVpnUp } = aMonitor(answered(null), answered(null));
 
     await monitor.check();
@@ -194,7 +194,7 @@ describe('createRequestsMonitor', () => {
     expect(onVpnUp).not.toHaveBeenCalled();
   });
 
-  it('judges no tunnel while the service is silent', async () => {
+  it("judges no tunnel while the service is silent", async () => {
     const { monitor, onVpnDown } = aMonitor(answered(true), SILENT);
 
     await monitor.check();
@@ -203,21 +203,21 @@ describe('createRequestsMonitor', () => {
     expect(onVpnDown).not.toHaveBeenCalled();
   });
 
-  describe('indexers', () => {
+  describe("indexers", () => {
     const JACKETT = {
-      id: '0f8fad5b-d9cb-469f-a165-70867728950e',
-      name: 'Jackett',
-      problem: sayVerbatim('Timed out'),
-      problemCode: 'CloudflareCheckFailed' as const,
+      id: "0f8fad5b-d9cb-469f-a165-70867728950e",
+      name: "Jackett",
+      problem: verbatimMessage("Timed out"),
+      problemCode: "CloudflareCheckFailed" as const,
     };
 
     /**
      * The service answering with these indexers failing.
      */
     const failing = (...indexers: (typeof JACKETT)[]): RequestsReading => ({
-      kind: 'answered',
+      kind: "answered",
       status: {
-        version: '0.4.0',
+        version: "0.4.0",
         vpn: aVpn(null),
         indexers: { total: 2, enabled: 2, failing: indexers },
         solver: SOLVER_NOT_USED,
@@ -229,7 +229,7 @@ describe('createRequestsMonitor', () => {
       const onIndexerFailing = vi.fn();
       const onIndexerWorking = vi.fn();
       const monitor = createRequestsMonitor({
-        address: 'http://requests:8421',
+        address: "http://requests:8421",
         client: { readStatus: () => Promise.resolve(readings.shift() ?? SILENT) },
         onLost: vi.fn(),
         onRegained: vi.fn(),
@@ -242,7 +242,7 @@ describe('createRequestsMonitor', () => {
       return { monitor, onIndexerFailing, onIndexerWorking };
     };
 
-    it('says once, with why, when an indexer starts failing', async () => {
+    it("says once, with why, when an indexer starts failing", async () => {
       const { monitor, onIndexerFailing } = watching(failing(), failing(JACKETT), failing(JACKETT));
 
       await monitor.check();
@@ -251,13 +251,13 @@ describe('createRequestsMonitor', () => {
 
       expect(onIndexerFailing).toHaveBeenCalledTimes(1);
       expect(onIndexerFailing).toHaveBeenCalledWith({
-        name: 'Jackett',
-        problem: 'Timed out',
-        problemCode: 'CloudflareCheckFailed',
+        name: "Jackett",
+        problem: "Timed out",
+        problemCode: "CloudflareCheckFailed",
       });
     });
 
-    it('says once when it stops', async () => {
+    it("says once when it stops", async () => {
       const { monitor, onIndexerWorking } = watching(failing(JACKETT), failing(), failing());
 
       await monitor.check();
@@ -265,12 +265,12 @@ describe('createRequestsMonitor', () => {
       await monitor.check();
 
       expect(onIndexerWorking).toHaveBeenCalledTimes(1);
-      expect(onIndexerWorking).toHaveBeenCalledWith({ name: 'Jackett' });
+      expect(onIndexerWorking).toHaveBeenCalledWith({ name: "Jackett" });
     });
 
-    it('stays quiet about indexers where nobody is listening', async () => {
+    it("stays quiet about indexers where nobody is listening", async () => {
       const monitor = createRequestsMonitor({
-        address: 'http://requests:8421',
+        address: "http://requests:8421",
         client: {
           readStatus: vi
             .fn<() => Promise<RequestsReading>>()

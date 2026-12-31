@@ -1,5 +1,5 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const ProfileNewsSchema = z.object({ event: z.literal('favourites') });
+const ProfileNewsSchema = z.object({ event: z.literal("favourites") });
 
 export { ProfileNewsSchema };

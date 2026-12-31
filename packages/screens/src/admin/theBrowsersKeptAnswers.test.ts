@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { theBrowsersKeptAnswers } from './theBrowsersKeptAnswers';
+import { describe, expect, it } from "vitest";
+import { theBrowsersKeptAnswers } from "./theBrowsersKeptAnswers";
 import type {
   AnswerDatabase,
   AnswerShelf,
@@ -7,7 +7,7 @@ import type {
   Asking,
   KeptRecord,
   OpeningAnswers,
-} from './AnswerShelfReach';
+} from "./AnswerShelfReach";
 
 /**
  * A request to the fake database that answers on the next turn, as a browser's does.
@@ -19,7 +19,7 @@ const asking = <Answer>(answer: Answer): Asking<Answer> => {
   const request: Asking<Answer> = { result: answer, error: null, onsuccess: null, onerror: null };
 
   setTimeout(() => {
-    request.onsuccess?.(new Event('success'));
+    request.onsuccess?.(new Event("success"));
   }, 0);
 
   return request;
@@ -50,7 +50,7 @@ const aBrowserDatabase = () => {
       getAll: (accountId) =>
         asking(
           [...records.values()].filter(
-            (record) => 'accountId' in record && record.accountId === accountId,
+            (record) => "accountId" in record && record.accountId === accountId,
           ),
         ),
     }),
@@ -81,11 +81,11 @@ const aBrowserDatabase = () => {
       setTimeout(() => {
         if (shelves.size === 0) {
           request.onupgradeneeded?.(
-            Object.assign(new Event('upgradeneeded'), { oldVersion: 0, newVersion: 1 }),
+            Object.assign(new Event("upgradeneeded"), { oldVersion: 0, newVersion: 1 }),
           );
         }
 
-        request.onsuccess?.(new Event('success'));
+        request.onsuccess?.(new Event("success"));
       }, 0);
 
       return request;
@@ -95,63 +95,63 @@ const aBrowserDatabase = () => {
   return { reach, records, timesOpened: () => opened };
 };
 
-describe('theBrowsersKeptAnswers', () => {
-  it('reads back what was written, for the account it was written for', async () => {
+describe("theBrowsersKeptAnswers", () => {
+  it("reads back what was written, for the account it was written for", async () => {
     const browser = aBrowserDatabase();
     const kept = theBrowsersKeptAnswers(() => browser.reach);
 
-    await kept.write('account-1', 'libraries', '[1]');
-    await kept.write('account-2', 'libraries', '[2]');
+    await kept.write("account-1", "libraries", "[1]");
+    await kept.write("account-2", "libraries", "[2]");
 
-    await expect(kept.readAll('account-1')).resolves.toEqual([{ key: 'libraries', text: '[1]' }]);
+    await expect(kept.readAll("account-1")).resolves.toEqual([{ key: "libraries", text: "[1]" }]);
   });
 
-  it('writes over what an answer said before', async () => {
+  it("writes over what an answer said before", async () => {
     const browser = aBrowserDatabase();
     const kept = theBrowsersKeptAnswers(() => browser.reach);
 
-    await kept.write('account-1', 'libraries', '[1]');
-    await kept.write('account-1', 'libraries', '[2]');
+    await kept.write("account-1", "libraries", "[1]");
+    await kept.write("account-1", "libraries", "[2]");
 
-    await expect(kept.readAll('account-1')).resolves.toEqual([{ key: 'libraries', text: '[2]' }]);
+    await expect(kept.readAll("account-1")).resolves.toEqual([{ key: "libraries", text: "[2]" }]);
   });
 
-  it('forgets everything for everybody at once', async () => {
+  it("forgets everything for everybody at once", async () => {
     const browser = aBrowserDatabase();
     const kept = theBrowsersKeptAnswers(() => browser.reach);
 
-    await kept.write('account-1', 'libraries', '[1]');
+    await kept.write("account-1", "libraries", "[1]");
     await kept.forgetAll();
 
-    await expect(kept.readAll('account-1')).resolves.toEqual([]);
+    await expect(kept.readAll("account-1")).resolves.toEqual([]);
   });
 
-  it('opens the database once, however often it is asked', async () => {
+  it("opens the database once, however often it is asked", async () => {
     const browser = aBrowserDatabase();
     const kept = theBrowsersKeptAnswers(() => browser.reach);
 
-    await kept.write('account-1', 'a', '1');
-    await kept.write('account-1', 'b', '2');
-    await kept.readAll('account-1');
+    await kept.write("account-1", "a", "1");
+    await kept.write("account-1", "b", "2");
+    await kept.readAll("account-1");
 
     expect(browser.timesOpened()).toBe(1);
   });
 
-  it('passes over a record that is not one it wrote', async () => {
+  it("passes over a record that is not one it wrote", async () => {
     const browser = aBrowserDatabase();
     const kept = theBrowsersKeptAnswers(() => browser.reach);
 
-    browser.records.set('stray', { accountId: 'account-1', key: 1 });
+    browser.records.set("stray", { accountId: "account-1", key: 1 });
 
-    await expect(kept.readAll('account-1')).resolves.toEqual([]);
+    await expect(kept.readAll("account-1")).resolves.toEqual([]);
   });
 
-  it('answers as one that has kept nothing where the browser has no database to give', async () => {
+  it("answers as one that has kept nothing where the browser has no database to give", async () => {
     const kept = theBrowsersKeptAnswers(() => {
-      throw new Error('private window');
+      throw new Error("private window");
     });
 
-    await expect(kept.readAll('account-1')).resolves.toEqual([]);
-    await expect(kept.write('account-1', 'a', '1')).rejects.toThrow('private window');
+    await expect(kept.readAll("account-1")).resolves.toEqual([]);
+    await expect(kept.write("account-1", "a", "1")).rejects.toThrow("private window");
   });
 });

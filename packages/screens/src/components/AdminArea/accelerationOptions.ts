@@ -1,46 +1,46 @@
-import { say } from '@ValenceI18n/say';
+import { t } from "@ValenceI18n/t";
 
 const accelerationOptions = [
   {
-    id: '',
-    label: say('common.automatic'),
-    detail: say('screens.adminArea.accelerationOptions.useWhicheverTheMachineProvesIt'),
+    id: "",
+    label: t("common.automatic"),
+    detail: t("screens.adminArea.accelerationOptions.useWhicheverTheMachineProvesIt"),
   },
   {
-    id: 'vaapi',
-    label: say('screens.adminArea.accelerationOptions.vAAPI'),
-    detail: say('screens.adminArea.accelerationOptions.intelAndAMDOnLinux'),
+    id: "vaapi",
+    label: t("screens.adminArea.accelerationOptions.vAAPI"),
+    detail: t("screens.adminArea.accelerationOptions.intelAndAMDOnLinux"),
   },
-  { id: 'qsv', label: 'QuickSync', detail: say('screens.adminArea.accelerationOptions.intel') },
+  { id: "qsv", label: "QuickSync", detail: t("screens.adminArea.accelerationOptions.intel") },
   {
-    id: 'nvenc',
-    label: say('screens.adminArea.accelerationOptions.nVENC'),
-    detail: say('screens.adminArea.accelerationOptions.nVIDIA'),
-  },
-  {
-    id: 'amf',
-    label: say('screens.adminArea.accelerationOptions.aMF'),
-    detail: say('screens.adminArea.accelerationOptions.aMDNeedsTheProprietaryDriver'),
+    id: "nvenc",
+    label: t("screens.adminArea.accelerationOptions.nVENC"),
+    detail: t("screens.adminArea.accelerationOptions.nVIDIA"),
   },
   {
-    id: 'videotoolbox',
-    label: 'VideoToolbox',
-    detail: say('screens.adminArea.accelerationOptions.apple'),
+    id: "amf",
+    label: t("screens.adminArea.accelerationOptions.aMF"),
+    detail: t("screens.adminArea.accelerationOptions.aMDNeedsTheProprietaryDriver"),
   },
   {
-    id: 'rkmpp',
-    label: say('screens.adminArea.accelerationOptions.rKMPP'),
-    detail: say('screens.adminArea.accelerationOptions.rockchip'),
+    id: "videotoolbox",
+    label: "VideoToolbox",
+    detail: t("screens.adminArea.accelerationOptions.apple"),
   },
   {
-    id: 'mediafoundation',
-    label: say('screens.adminArea.accelerationOptions.mediaFoundation'),
-    detail: say('screens.adminArea.accelerationOptions.qualcommOnWindows'),
+    id: "rkmpp",
+    label: t("screens.adminArea.accelerationOptions.rKMPP"),
+    detail: t("screens.adminArea.accelerationOptions.rockchip"),
   },
   {
-    id: 'none',
-    label: say('common.softwareOnly'),
-    detail: say('screens.adminArea.accelerationOptions.neverUseTheHardware'),
+    id: "mediafoundation",
+    label: t("screens.adminArea.accelerationOptions.mediaFoundation"),
+    detail: t("screens.adminArea.accelerationOptions.qualcommOnWindows"),
+  },
+  {
+    id: "none",
+    label: t("common.softwareOnly"),
+    detail: t("screens.adminArea.accelerationOptions.neverUseTheHardware"),
   },
 ];
 

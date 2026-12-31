@@ -1,10 +1,9 @@
-import { SearchList as SearchListIcon } from '@keyline-icons/react';
-import { Search as SearchFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { nameSearchScope } from '@ValenceClient/requests/nameSearchScope';
-import type { SearchButtonsProps } from './SearchButtons.types';
-import { say } from '@ValenceI18n/say';
+import { SearchList as SearchListIcon } from "@keyline-icons/react";
+import { Search as SearchFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { nameSearchScope } from "@ValenceClient/requests/nameSearchScope";
+import type { SearchButtonsProps } from "./SearchButtons.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The two searches for one season or episode of a title, as a pair of quiet buttons: search for it
@@ -23,32 +22,28 @@ const SearchButtons = ({ scope, onSearch, onInteractiveSearch }: SearchButtonsPr
         <Button
           variant="ghost"
           size="sm"
-          isIconOnly
-          label={say('screens.adminArea.titlePage.searchForName', { name })}
+          label={t("screens.adminArea.titlePage.searchForName", { name })}
           onClick={() => {
             onSearch(scope);
           }}
-        >
-          <Icon of={SearchFilledIcon} size={15} />
-        </Button>
+          icon={SearchFilledIcon}
+        ></Button>
       )}
       {onInteractiveSearch === undefined ? null : (
         <Button
           variant="ghost"
           size="sm"
-          isIconOnly
-          label={say('screens.adminArea.titlePage.interactiveSearchForName', { name })}
+          label={t("screens.adminArea.titlePage.interactiveSearchForName", { name })}
           onClick={() => {
             onInteractiveSearch(scope);
           }}
-        >
-          <Icon of={SearchListIcon} size={15} />
-        </Button>
+          icon={SearchListIcon}
+        ></Button>
       )}
     </span>
   );
 };
 
-SearchButtons.displayName = 'SearchButtons';
+SearchButtons.displayName = "SearchButtons";
 
 export { SearchButtons };

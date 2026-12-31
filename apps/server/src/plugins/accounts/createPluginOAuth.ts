@@ -1,10 +1,10 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { createHash, randomBytes } from 'node:crypto';
-import { z } from 'zod';
-import type { AccountProvider } from '@ValenceSDK/manifest/AccountProviderSchema';
-import type { AccountTokens } from '@ValenceServer/plugins/broker/createPluginBroker';
-import type { ConnectionRecord, PluginStore } from '@ValenceServer/plugins/store/PluginStore';
-import { saying } from '@ValenceI18n/saying';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { createHash, randomBytes } from "node:crypto";
+import { z } from "zod";
+import type { AccountProvider } from "@ValenceSDK/manifest/AccountProviderSchema";
+import type { AccountTokens } from "@ValenceServer/plugins/broker/createPluginBroker";
+import type { ConnectionRecord, PluginStore } from "@ValenceServer/plugins/store/PluginStore";
 
 type Exchange = (
   pluginId: string,
@@ -40,7 +40,7 @@ type Pending = {
 
 type Finished =
   | { ok: true; pluginId: string; profileId: string; provider: string; returnTo: string | null }
-  | { ok: false; problem: Said; returnTo: string | null };
+  | { ok: false; problem: Message; returnTo: string | null };
 
 const TokenAnswerSchema = z.object({
   access_token: z.string().min(1).max(8000),
@@ -48,12 +48,12 @@ const TokenAnswerSchema = z.object({
   expires_in: z.coerce.number().int().positive().optional(),
 });
 
-const RefusalSchema = z.object({ error: z.enum(['invalid_grant', 'invalid_request']) });
+const RefusalSchema = z.object({ error: z.enum(["invalid_grant", "invalid_request"]) });
 
 type Traded =
-  | { kind: 'tokens'; tokens: z.infer<typeof TokenAnswerSchema> }
-  | { kind: 'refused' }
-  | { kind: 'failed'; status: number };
+  | { kind: "tokens"; tokens: z.infer<typeof TokenAnswerSchema> }
+  | { kind: "refused" }
+  | { kind: "failed"; status: number };
 
 const PENDING_FOR_MILLISECONDS = 10 * 60 * 1000;
 
@@ -110,18 +110,18 @@ const createPluginOAuth = ({
       client_id: credentials.clientId,
       ...(credentials.clientSecret === null ? {} : { client_secret: credentials.clientSecret }),
     });
-    const failed = { kind: 'failed', status: answered.status } as const;
+    const failed = { kind: "failed", status: answered.status } as const;
 
     try {
       if (answered.status >= 200 && answered.status < 300) {
         const read = TokenAnswerSchema.safeParse(JSON.parse(answered.text));
 
-        return read.success ? { kind: 'tokens', tokens: read.data } : failed;
+        return read.success ? { kind: "tokens", tokens: read.data } : failed;
       }
 
       return (answered.status === 400 || answered.status === 401) &&
         RefusalSchema.safeParse(JSON.parse(answered.text)).success
-        ? { kind: 'refused' }
+        ? { kind: "refused" }
         : failed;
     } catch {
       return failed;
@@ -173,18 +173,18 @@ const createPluginOAuth = ({
     }
 
     const traded = await trade(pluginId, provider, credentials, {
-      grant_type: 'refresh_token',
+      grant_type: "refresh_token",
       refresh_token: refresh,
       redirect_uri: redirectUri,
     });
 
-    if (traded.kind === 'failed') {
+    if (traded.kind === "failed") {
       throw new Error(
         `${provider.name} could not renew the connection just now (${traded.status.toString()}). Try again later.`,
       );
     }
 
-    if (traded.kind === 'refused') {
+    if (traded.kind === "refused") {
       const latest = await store.readConnection(pluginId, kept.profileId, provider.id);
 
       if (latest !== null && latest.refreshToken !== kept.refreshToken) {
@@ -213,26 +213,26 @@ const createPluginOAuth = ({
   };
 
   return {
-    begin: (asked: Omit<Pending, 'verifier' | 'expiresAt'>): string => {
+    begin: (asked: Omit<Pending, "verifier" | "expiresAt">): string => {
       forget();
 
-      const state = random(24).toString('base64url');
-      const verifier = random(48).toString('base64url');
-      const method = asked.provider.pkce ?? 'S256';
+      const state = random(24).toString("base64url");
+      const verifier = random(48).toString("base64url");
+      const method = asked.provider.pkce ?? "S256";
       const challenge =
-        method === 'plain' ? verifier : createHash('sha256').update(verifier).digest('base64url');
+        method === "plain" ? verifier : createHash("sha256").update(verifier).digest("base64url");
       const address = new URL(asked.provider.authorizeUrl);
 
       pending.set(state, { ...asked, verifier, expiresAt: now() + PENDING_FOR_MILLISECONDS });
-      address.searchParams.set('response_type', 'code');
-      address.searchParams.set('client_id', asked.credentials.clientId);
-      address.searchParams.set('redirect_uri', redirectUri);
-      address.searchParams.set('state', state);
-      address.searchParams.set('code_challenge', challenge);
-      address.searchParams.set('code_challenge_method', method);
+      address.searchParams.set("response_type", "code");
+      address.searchParams.set("client_id", asked.credentials.clientId);
+      address.searchParams.set("redirect_uri", redirectUri);
+      address.searchParams.set("state", state);
+      address.searchParams.set("code_challenge", challenge);
+      address.searchParams.set("code_challenge_method", method);
 
       if (asked.provider.scopes.length > 0) {
-        address.searchParams.set('scope', asked.provider.scopes.join(' '));
+        address.searchParams.set("scope", asked.provider.scopes.join(" "));
       }
 
       return address.toString();
@@ -245,7 +245,7 @@ const createPluginOAuth = ({
       if (started === undefined) {
         return {
           ok: false,
-          problem: saying('server.accounts.pluginOAuth.thatConnectionHadExpiredTryAgain'),
+          problem: toMessage("server.accounts.pluginOAuth.thatConnectionHadExpiredTryAgain"),
           returnTo: null,
         };
       }
@@ -255,22 +255,22 @@ const createPluginOAuth = ({
       if (started.browser !== answer.browser) {
         return {
           ok: false,
-          problem: saying('server.accounts.pluginOAuth.thatConnectionWasStartedSomewhereElse'),
+          problem: toMessage("server.accounts.pluginOAuth.thatConnectionWasStartedSomewhereElse"),
           returnTo: started.returnTo,
         };
       }
 
       const tokens = await trade(started.pluginId, started.provider, started.credentials, {
-        grant_type: 'authorization_code',
+        grant_type: "authorization_code",
         code: answer.code,
         redirect_uri: redirectUri,
         code_verifier: started.verifier,
       });
 
-      if (tokens.kind !== 'tokens') {
+      if (tokens.kind !== "tokens") {
         return {
           ok: false,
-          problem: saying('server.accounts.pluginOAuth.nameDidNotAcceptTheConnection', {
+          problem: toMessage("server.accounts.pluginOAuth.nameDidNotAcceptTheConnection", {
             name: started.provider.name,
           }),
           returnTo: started.returnTo,
@@ -340,7 +340,7 @@ const createPluginOAuth = ({
       try {
         const answered = await exchange(connection.pluginId, provider.revokeUrl, {
           token,
-          token_type_hint: refresh === null ? 'access_token' : 'refresh_token',
+          token_type_hint: refresh === null ? "access_token" : "refresh_token",
           client_id: credentials.clientId,
           ...(credentials.clientSecret === null ? {} : { client_secret: credentials.clientSecret }),
         });

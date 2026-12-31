@@ -1,7 +1,7 @@
-import { rm } from 'node:fs/promises';
-import { join } from 'node:path';
-import { PICTURE_FOLDERS } from './PICTURE_FOLDERS';
-import { processedNameOf } from './processedNameOf';
+import { rm } from "node:fs/promises";
+import { join } from "node:path";
+import { PICTURE_FOLDERS } from "./PICTURE_FOLDERS";
+import { processedNameOf } from "./processedNameOf";
 
 /**
  * Removes a kept picture: the original, the cleaned copy, and an upload still loose from before

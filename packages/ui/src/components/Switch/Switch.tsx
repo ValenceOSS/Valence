@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
-import * as RadixSwitch from '@radix-ui/react-switch';
-import { useAnimate, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import type { SwitchProps } from './Switch.types';
+import { useEffect, useRef } from "react";
+import * as RadixSwitch from "@radix-ui/react-switch";
+import { useAnimate, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import type { SwitchProps } from "./Switch.types";
 
 const STRETCH = 1.3;
 
@@ -35,11 +35,11 @@ const Switch = ({
   onToggle,
   icon,
   disabled = false,
-  tone = 'default',
+  tone = "default",
   describedBy,
   className,
 }: SwitchProps) => {
-  const isOverlay = tone === 'overlay';
+  const isOverlay = tone === "overlay";
   const [knob, animate] = useAnimate<HTMLSpanElement>();
   const prefersReducedMotion = useReducedMotionConfig();
   const wasOnRef = useRef(isOn);
@@ -64,53 +64,53 @@ const Switch = ({
       disabled={disabled}
       onCheckedChange={onToggle}
       data-slot="switch"
-      {...(isLabelHidden ? { 'aria-label': label } : {})}
-      {...(describedBy === undefined ? {} : { 'aria-describedby': describedBy })}
+      {...(isLabelHidden ? { "aria-label": label } : {})}
+      {...(describedBy === undefined ? {} : { "aria-describedby": describedBy })}
       className={cn(
         isLabelHidden
-          ? 'flex items-center outline-none'
-          : 'flex w-full items-center gap-3 text-start outline-none',
-        'focus-visible:focus-ring rounded-md',
-        'disabled:cursor-not-allowed disabled:opacity-50',
+          ? "flex items-center outline-none"
+          : "flex w-full items-center gap-3 text-start outline-none",
+        "focus-visible:focus-ring rounded-md",
+        "disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
     >
       {icon === undefined ? null : (
-        <span className={cn('shrink-0', isOverlay ? 'text-on-scrim/80' : 'text-text-muted')}>
+        <span className={cn("shrink-0", isOverlay ? "text-on-scrim/80" : "text-text-muted")}>
           {icon}
         </span>
       )}
 
       {isLabelHidden ? null : (
-        <span className={cn('flex-1', isLabelWrapped ? 'text-pretty' : 'truncate')}>{label}</span>
+        <span className={cn("flex-1", isLabelWrapped ? "text-pretty" : "truncate")}>{label}</span>
       )}
 
       <span
         className={cn(
-          'flex h-[26px] w-14 shrink-0 items-center rounded-pill border border-[var(--surface-line)] p-[2px]',
-          'transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-          'motion-reduce:transition-none',
+          "flex h-[26px] w-14 shrink-0 items-center rounded-pill border border-[var(--surface-line)] p-[2px]",
+          "transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]",
+          "motion-reduce:transition-none",
           isOn
             ? isOverlay
-              ? 'bg-on-scrim'
-              : 'bg-text'
+              ? "bg-on-scrim"
+              : "bg-text"
             : isOverlay
-              ? 'bg-on-scrim/25'
-              : 'bg-text-muted/25',
+              ? "bg-on-scrim/25"
+              : "bg-text-muted/25",
         )}
       >
         <RadixSwitch.Thumb
           ref={knob}
           className={cn(
-            'h-5 w-8 shrink-0 rounded-pill shadow-sm',
-            'transition-[translate] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-            'motion-reduce:transition-none',
-            isOn ? 'translate-x-[18px] origin-right' : 'translate-x-0 origin-left',
+            "h-5 w-8 shrink-0 rounded-pill shadow-sm",
+            "transition-[translate] duration-[var(--duration-fast)] ease-[var(--ease-out)]",
+            "motion-reduce:transition-none",
+            isOn ? "translate-x-[18px] origin-right" : "translate-x-0 origin-left",
             isOn
               ? isOverlay
-                ? 'bg-shade'
-                : 'bg-[color-mix(in_oklab,var(--color-text)_10%,var(--card-face))]'
-              : 'bg-on-scrim',
+                ? "bg-shade"
+                : "bg-[color-mix(in_oklab,var(--color-text)_10%,var(--card-face))]"
+              : "bg-on-scrim",
           )}
         />
       </span>
@@ -118,6 +118,6 @@ const Switch = ({
   );
 };
 
-Switch.displayName = 'Switch';
+Switch.displayName = "Switch";
 
 export { Switch };

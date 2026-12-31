@@ -7,7 +7,7 @@
  * @returns The month's short name.
  */
 const nameTheShortMonth = (day: string, locale?: string): string =>
-  new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' }).format(
+  new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" }).format(
     new Date(`${day}T00:00:00Z`),
   );
 

@@ -1,17 +1,17 @@
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { VALENCE_TOKENS } from '@ValenceUI/tokens';
-import type { HighlightRect } from '@ValenceUI/useSlidingHighlight';
-import type { HoverHighlightProps } from './HoverHighlight.types';
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import { VALENCE_TOKENS } from "@ValenceUI/tokens";
+import type { HighlightRect } from "@ValenceUI/useSlidingHighlight";
+import type { HoverHighlightProps } from "./HoverHighlight.types";
 
 const RADIUS_CLASSES = {
-  none: 'rounded-none',
-  xs: 'rounded-xs',
-  sm: 'rounded-sm',
-  md: 'rounded-md',
-  card: 'rounded-lg',
-  nested: 'rounded-lg',
-  pill: 'rounded-full',
+  none: "rounded-none",
+  xs: "rounded-xs",
+  sm: "rounded-sm",
+  md: "rounded-md",
+  card: "rounded-lg",
+  nested: "rounded-lg",
+  pill: "rounded-full",
 } as const;
 
 /**
@@ -35,7 +35,7 @@ const placeOf = (rect: HighlightRect) => ({
  * @param rect - Where the highlight should sit, or null to show none at all.
  * @param radius - How round its corners are, which should match the rows it moves between.
  */
-const HoverHighlight = ({ rect, radius = 'md' }: HoverHighlightProps) => {
+const HoverHighlight = ({ rect, radius = "md" }: HoverHighlightProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const isStill = prefersReducedMotion === true;
 
@@ -45,7 +45,7 @@ const HoverHighlight = ({ rect, radius = 'md' }: HoverHighlightProps) => {
         <motion.span
           aria-hidden
           className={cn(
-            'pointer-events-none absolute top-0 start-0 z-0 bg-[var(--surface-hover)]',
+            "pointer-events-none absolute top-0 start-0 z-0 bg-[var(--surface-hover)]",
             RADIUS_CLASSES[radius],
           )}
           initial={{ opacity: 0, ...placeOf(rect) }}
@@ -63,6 +63,6 @@ const HoverHighlight = ({ rect, radius = 'md' }: HoverHighlightProps) => {
   );
 };
 
-HoverHighlight.displayName = 'HoverHighlight';
+HoverHighlight.displayName = "HoverHighlight";
 
 export { HoverHighlight };

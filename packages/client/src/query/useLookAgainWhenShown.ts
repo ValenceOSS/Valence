@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { hashKey, useQueryClient } from '@tanstack/react-query';
-import type { QueryKey } from '@tanstack/react-query';
+import { useEffect, useRef, useState } from "react";
+import { hashKey, useQueryClient } from "@tanstack/react-query";
+import type { QueryKey } from "@tanstack/react-query";
 
 /**
  * Asks the server again for some answers each time the part of the page showing them comes into
@@ -19,7 +19,7 @@ const useLookAgainWhenShown = (isShown: boolean, queryKeys: readonly QueryKey[])
   const keys = useRef(queryKeys);
   const asked = useRef(new Set<string>());
   const [waiting, setWaiting] = useState(0);
-  const shown = queryKeys.map((queryKey) => hashKey(queryKey)).join('\n');
+  const shown = queryKeys.map((queryKey) => hashKey(queryKey)).join("\n");
 
   useEffect(() => {
     keys.current = queryKeys;
@@ -46,7 +46,7 @@ const useLookAgainWhenShown = (isShown: boolean, queryKeys: readonly QueryKey[])
 
     void Promise.all(
       unasked.map((queryKey) =>
-        answers.refetchQueries({ queryKey, type: 'active' }, { cancelRefetch: false }),
+        answers.refetchQueries({ queryKey, type: "active" }, { cancelRefetch: false }),
       ),
     ).finally(() => {
       setWaiting((count) => count - 1);

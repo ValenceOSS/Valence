@@ -1,73 +1,74 @@
-import { Badge } from '@ValenceUI/Badge';
-import { ObservabilitySearchSchema } from '@ValenceClient/admin/ObservabilitySearchSchema';
-import { mergeObservabilitySearch } from '@ValenceClient/admin/mergeObservabilitySearch';
-import { readObservabilityView } from '@ValenceScreens/components/ObservabilityPage/readObservabilityView';
-import { useNavigate, useParams, useSearch } from '@tanstack/react-router';
-import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { fadeVariants, stillTransition } from '@ValenceUI/animations/reveal';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { ObservabilitySearchSchema } from "@ValenceClient/admin/ObservabilitySearchSchema";
+import { mergeObservabilitySearch } from "@ValenceClient/admin/mergeObservabilitySearch";
+import { readObservabilityView } from "@ValenceScreens/components/ObservabilityPage/readObservabilityView";
+import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
 import {
   PanelLeft as PanelLeftIcon,
   PanelTop as PanelTopIcon,
   Pin as PinIcon,
   PinOff as PinOffIcon,
-} from '@keyline-icons/react';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
+} from "@keyline-icons/react";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 import {
   readAdminNavPlace,
   saveAdminNavPlace,
-} from '@ValenceScreens/navigation/adminNavPlacePreference';
-import { Sidebar } from '@ValenceUI/Sidebar';
-import { ResizablePanel } from '@ValenceUI/ResizablePanel';
-import { sidebarWidth } from '@ValenceScreens/navigation/sidebarWidth';
-import { SidebarToggle } from '@ValenceUI/SidebarToggle';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Tabs } from '@ValenceUI/Tabs';
-import { ADMIN_PAGE_ACTIONS } from '@ValenceScreens/components/AdminPage/ADMIN_PAGE_ACTIONS';
-import { ADMIN_NOTICES } from '@ValenceScreens/components/AdminPage/ADMIN_NOTICES';
-import { cn } from '@ValenceUI/cn';
-import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { AdminArea } from '@ValenceScreens/components/AdminArea/AdminArea';
-import { searchOfList } from './searchOfList';
-import { visibleAdminSections } from '@ValenceScreens/components/AdminArea/visibleAdminSections';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { describeAcceleration } from '@ValenceScreens/components/AdminArea/describeAcceleration';
-import { describeFfmpeg } from '@ValenceScreens/components/AdminArea/describeFfmpeg';
+} from "@ValenceScreens/navigation/adminNavPlacePreference";
+import { Sidebar } from "@ValenceLabs/core/components/Sidebar/Sidebar";
+import { Resizable } from "@ValenceLabs/core/components/Resizable/Resizable";
+import { sidebarWidth } from "@ValenceScreens/navigation/sidebarWidth";
+import { SidebarToggle } from "@ValenceLabs/core/components/SidebarToggle/SidebarToggle";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { TabNav } from "@ValenceLabs/core/components/TabNav/TabNav";
+import { ADMIN_PAGE_ACTIONS } from "@ValenceScreens/components/AdminPage/ADMIN_PAGE_ACTIONS";
+import { ADMIN_NOTICES } from "@ValenceScreens/components/AdminPage/ADMIN_NOTICES";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useMatchesMedia } from "@ValenceLabs/core/functions/useMatchesMedia";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { AdminArea } from "@ValenceScreens/components/AdminArea/AdminArea";
+import { searchOfList } from "./searchOfList";
+import { visibleAdminSections } from "@ValenceScreens/components/AdminArea/visibleAdminSections";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { describeAcceleration } from "@ValenceScreens/components/AdminArea/describeAcceleration";
+import { describeFfmpeg } from "@ValenceScreens/components/AdminArea/describeFfmpeg";
 import {
   readSidebarCollapsed,
   saveSidebarCollapsed,
-} from '@ValenceScreens/navigation/sidebarCollapsePreference';
+} from "@ValenceScreens/navigation/sidebarCollapsePreference";
 import {
   readSidebarFolds,
   saveSidebarFolds,
-} from '@ValenceScreens/navigation/sidebarFoldPreference';
-import { say } from '@ValenceI18n/say';
-import { useWindowBarOnTheFrame } from '@ValenceScreens/desktop/useWindowBarOnTheFrame';
-import { BrandMark } from '@ValenceScreens/components/BrandMark/BrandMark';
-import { setAdminSidebarControl } from '@ValenceScreens/desktop/adminSidebarControl';
-import { useAdminAttention } from '@ValenceScreens/admin/useAdminAttention';
-import { countsByPanel } from '@ValenceScreens/admin/countsByPanel';
-import { busyPanels } from '@ValenceScreens/admin/busyPanels';
-import { togglePinned } from '@ValenceScreens/admin/togglePinned';
+} from "@ValenceScreens/navigation/sidebarFoldPreference";
+import { t } from "@ValenceI18n/t";
+import { useWindowBarOnTheFrame } from "@ValenceScreens/desktop/useWindowBarOnTheFrame";
+import { BrandMark } from "@ValenceScreens/components/BrandMark/BrandMark";
+import { setAdminSidebarControl } from "@ValenceScreens/desktop/adminSidebarControl";
+import { useAdminAttention } from "@ValenceScreens/admin/useAdminAttention";
+import { countsByPanel } from "@ValenceScreens/admin/countsByPanel";
+import { busyPanels } from "@ValenceScreens/admin/busyPanels";
+import { togglePinned } from "@ValenceScreens/admin/togglePinned";
 import {
   readPinnedPanels,
   savePinnedPanels,
-} from '@ValenceScreens/navigation/pinnedPanelsPreference';
-import { AdminStatusFooter } from './components/AdminStatusFooter/AdminStatusFooter';
-import { isTheDesktopClient } from '@ValenceScreens/desktop/theDesktopShell';
-import { AdminSearch } from './components/AdminSearch/AdminSearch';
-import { WaitingOnYou } from './components/WaitingOnYou/WaitingOnYou';
-import { BarButtonGroup } from './components/BarButtonGroup/BarButtonGroup';
+} from "@ValenceScreens/navigation/pinnedPanelsPreference";
+import { AdminStatusFooter } from "./components/AdminStatusFooter/AdminStatusFooter";
+import { isTheDesktopClient } from "@ValenceScreens/desktop/theDesktopShell";
+import { AdminSearch } from "./components/AdminSearch/AdminSearch";
+import { WaitingOnYou } from "./components/WaitingOnYou/WaitingOnYou";
+import { BarButtonGroup } from "./components/BarButtonGroup/BarButtonGroup";
 
-const MARKS_PLACE = 'valence-admin-mark';
+const MARKS_PLACE = "valence-admin-mark";
 
-const ROOM_FOR_THE_SIDEBAR = '(min-width: 48rem)';
+const ROOM_FOR_THE_SIDEBAR = "(min-width: 48rem)";
 /**
  * The server, as a page of its own rather than something raised over whatever was on screen. Eleven
  * sections is too many for a row of tabs, so it is a sidebar, foldable the way any of them are, with
@@ -117,6 +118,7 @@ const AdminPage = () => {
   const observability = ObservabilitySearchSchema.parse(search);
   const view = readObservabilityView(observability.view, panel);
   const [isCollapsed, setIsCollapsed] = useState(readSidebarCollapsed);
+  const pickedFromAMenu = useRef(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [folds, setFolds] = useState(readSidebarFolds);
   const [pinned, setPinned] = useState(readPinnedPanels);
@@ -134,31 +136,43 @@ const AdminPage = () => {
   const items = sections.flatMap((section) => section.items);
   const showing =
     items.find(
-      (one) => one.id === (panel === 'logs' ? 'jobs' : panel === 'files' ? 'media' : panel),
-    )?.id ?? 'overview';
+      (one) => one.id === (panel === "logs" ? "jobs" : panel === "files" ? "media" : panel),
+    )?.id ?? "overview";
   const mediaList = {
     library: library ?? null,
-    search: find ?? '',
-    show: quick ?? 'all',
-    sort: order ?? 'title',
+    search: find ?? "",
+    show: quick ?? "all",
+    sort: order ?? "title",
     isDescending: desc === true,
     filters: filter ?? [],
   };
   const shownMediaView =
-    panel === 'files' || folder !== undefined ? 'folders' : (mediaView ?? 'titles');
-  const showingName = items.find((one) => one.id === showing)?.label ?? '';
+    panel === "files" || folder !== undefined ? "folders" : (mediaView ?? "titles");
+  const showingName = items.find((one) => one.id === showing)?.label ?? "";
   const showingGroup =
     sections.find((section) => section.items.some((one) => one.id === showing))?.label ?? null;
   const isPinned = pinned.includes(showing);
   const pinnedItems = pinned.flatMap((id) => items.filter((one) => one.id === id));
-  const withCount = <Item extends { id: string }>(item: Item) => ({
-    ...item,
+  const withCount = (item: { id: string; label: string; icon: Glyph; activeIcon: Glyph }) => ({
+    value: item.id,
+    label: item.label,
+    icon: item.icon,
+    activeIcon: item.activeIcon,
     href: `/admin/${item.id}`,
-    ...(busy.has(item.id) ? { isBusy: true } : {}),
     ...(counts[item.id] === undefined
       ? {}
-      : { count: counts[item.id]?.count ?? 0, isUrgent: counts[item.id]?.isUrgent ?? false }),
+      : { count: counts[item.id]?.count ?? 0, urgent: counts[item.id]?.isUrgent ?? false }),
   });
+
+  const fold = (id: string, isOpen: boolean) => {
+    setFolds((was) => {
+      const next = { ...was, [id]: isOpen };
+
+      saveSidebarFolds(next);
+
+      return next;
+    });
+  };
 
   const setClosed = (next: boolean) => {
     if (hasRoomForTheSidebar) {
@@ -191,21 +205,21 @@ const AdminPage = () => {
     }
 
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         setIsDrawerOpen(false);
       }
     };
 
-    window.addEventListener('keydown', closeOnEscape);
+    window.addEventListener("keydown", closeOnEscape);
 
     return () => {
-      window.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener("keydown", closeOnEscape);
     };
   }, [isDrawerOpen]);
 
   useEffect(() => {
     if (!isLoading && !mayAdminister) {
-      void go({ to: '/', replace: true });
+      void go({ to: "/", replace: true });
     }
   }, [isLoading, mayAdminister, go]);
 
@@ -220,7 +234,7 @@ const AdminPage = () => {
 
     setAdminSidebarControl({
       isOpen: !isClosed,
-      label: isClosed ? say('common.openTheSidebar') : say('common.closeTheSidebar'),
+      label: isClosed ? t("common.openTheSidebar") : t("common.closeTheSidebar"),
       onToggle: () => {
         if (hasRoomForTheSidebar) {
           setIsCollapsed(!isClosed);
@@ -241,7 +255,7 @@ const AdminPage = () => {
       panel={showing}
       onPanel={(next, search) => {
         void go({
-          to: '/admin/$panel',
+          to: "/admin/$panel",
           params: { panel: next },
           ...(search === undefined ? {} : { search }),
         });
@@ -250,7 +264,7 @@ const AdminPage = () => {
       observability={{ ...observability, ...(view === undefined ? {} : { view }) }}
       onObservabilityChange={(change) => {
         void go({
-          to: '/admin/$panel',
+          to: "/admin/$panel",
           params: { panel: showing },
           search: {
             ...(job === undefined ? {} : { job }),
@@ -260,14 +274,14 @@ const AdminPage = () => {
         });
       }}
       folder={folder ?? null}
-      catalogue={{ tab: tab ?? 'films', title: title ?? null }}
-      mediaTitle={media ?? (showing === 'media' ? (title ?? null) : null)}
-      webhook={webhook ?? (showing === 'webhooks' ? (title ?? null) : null)}
-      linkedServer={server ?? (showing === 'linking' ? (title ?? null) : null)}
+      catalogue={{ tab: tab ?? "films", title: title ?? null }}
+      mediaTitle={media ?? (showing === "media" ? (title ?? null) : null)}
+      webhook={webhook ?? (showing === "webhooks" ? (title ?? null) : null)}
+      linkedServer={server ?? (showing === "linking" ? (title ?? null) : null)}
       onCatalogue={(address) => {
         void go({
-          to: '/admin/$panel',
-          params: { panel: 'catalogue' },
+          to: "/admin/$panel",
+          params: { panel: "catalogue" },
           search: {
             tab: address.tab,
             ...(address.title === null ? {} : { title: address.title }),
@@ -277,8 +291,8 @@ const AdminPage = () => {
       mediaList={mediaList}
       onMediaList={(place) => {
         void go({
-          to: '/admin/$panel',
-          params: { panel: 'media' },
+          to: "/admin/$panel",
+          params: { panel: "media" },
           search: {
             ...(mediaView === undefined ? {} : { mediaView }),
             ...(folder === undefined ? {} : { folder }),
@@ -295,15 +309,15 @@ const AdminPage = () => {
         };
 
         void go({
-          to: '/admin/$panel',
-          params: { panel: 'media' },
+          to: "/admin/$panel",
+          params: { panel: "media" },
           search:
             id === null
               ? underneath
               : {
                   ...underneath,
                   media: id,
-                  ...(place === undefined || place.tab === 'details'
+                  ...(place === undefined || place.tab === "details"
                     ? {}
                     : { titleTab: place.tab }),
                   ...(place?.season === null || place?.season === undefined
@@ -312,86 +326,85 @@ const AdminPage = () => {
                   ...(place?.episode === null || place?.episode === undefined
                     ? {}
                     : { episode: place.episode }),
-                  ...(place?.isSeasonPage === true ? { part: 'season' as const } : {}),
+                  ...(place?.isSeasonPage === true ? { part: "season" as const } : {}),
                 },
         });
       }}
       mediaPlace={{
-        tab: titleTab ?? 'details',
+        tab: titleTab ?? "details",
         season: season ?? null,
         episode: episode ?? null,
-        isSeasonPage: part === 'season',
+        isSeasonPage: part === "season",
       }}
       onMediaPlace={(place) => {
         void go({
-          to: '/admin/$panel',
-          params: { panel: 'media' },
+          to: "/admin/$panel",
+          params: { panel: "media" },
           search: {
             ...(mediaView === undefined ? {} : { mediaView }),
             ...(folder === undefined ? {} : { folder }),
             ...searchOfList(mediaList),
             ...(media === undefined ? {} : { media }),
-            ...(place.tab === 'details' ? {} : { titleTab: place.tab }),
+            ...(place.tab === "details" ? {} : { titleTab: place.tab }),
             ...(place.season === null ? {} : { season: place.season }),
             ...(place.episode === null ? {} : { episode: place.episode }),
-            ...(place.isSeasonPage ? { part: 'season' as const } : {}),
+            ...(place.isSeasonPage ? { part: "season" as const } : {}),
           },
           replace:
-            place.episode === (episode ?? null) && place.isSeasonPage === (part === 'season'),
+            place.episode === (episode ?? null) && place.isSeasonPage === (part === "season"),
           resetScroll:
             place.season !== (season ?? null) ||
             place.episode !== (episode ?? null) ||
-            place.isSeasonPage !== (part === 'season'),
+            place.isSeasonPage !== (part === "season"),
         });
       }}
       onLinkedServer={(id) => {
         void go({
-          to: '/admin/$panel',
-          params: { panel: 'linking' },
+          to: "/admin/$panel",
+          params: { panel: "linking" },
           search: id === null ? {} : { server: id },
         });
       }}
       onWebhook={(id) => {
         void go({
-          to: '/admin/$panel',
-          params: { panel: 'webhooks' },
+          to: "/admin/$panel",
+          params: { panel: "webhooks" },
           search: id === null ? {} : { webhook: id },
         });
       }}
       onOpenFolder={(path) => {
         void go({
-          to: '/admin/$panel',
-          params: { panel: 'media' },
-          search: { mediaView: 'folders', folder: path },
+          to: "/admin/$panel",
+          params: { panel: "media" },
+          search: { mediaView: "folders", folder: path },
         });
       }}
       mediaView={shownMediaView}
       onMediaView={(view) => {
         void go({
-          to: '/admin/$panel',
-          params: { panel: 'media' },
+          to: "/admin/$panel",
+          params: { panel: "media" },
           search: {
             ...searchOfList(mediaList),
-            ...(view === 'titles' ? {} : { mediaView: view }),
+            ...(view === "titles" ? {} : { mediaView: view }),
           },
           replace: true,
         });
       }}
       onMediaFolder={(path) => {
         void go({
-          to: '/admin/$panel',
-          params: { panel: 'media' },
+          to: "/admin/$panel",
+          params: { panel: "media" },
           search: {
             ...searchOfList(mediaList),
-            mediaView: 'folders',
+            mediaView: "folders",
             ...(path === null ? {} : { folder: path }),
           },
-          replace: true,
         });
       }}
       onJobChange={(next) => {
         void go({
-          to: '/admin/$panel',
+          to: "/admin/$panel",
           params: { panel: showing },
           search: { ...observability, ...(next === null ? {} : { job: next }) },
         });
@@ -403,50 +416,49 @@ const AdminPage = () => {
     <Button
       variant="subtle"
       size="sm"
-      isIconOnly
       label={
-        navPlace === 'top'
-          ? say('screens.adminPage.putTheSectionsDownTheSide')
-          : say('screens.adminPage.putTheSectionsAcrossTheTop')
+        navPlace === "top"
+          ? t("screens.adminPage.putTheSectionsDownTheSide")
+          : t("screens.adminPage.putTheSectionsAcrossTheTop")
       }
       onClick={() => {
-        const next = navPlace === 'top' ? 'side' : 'top';
+        const next = navPlace === "top" ? "side" : "top";
 
         setNavPlace(next);
         saveAdminNavPlace(next);
       }}
       className="shrink-0"
-    >
-      <Icon of={navPlace === 'top' ? PanelLeftIcon : PanelTopIcon} size={15} />
-    </Button>
+      icon={navPlace === "top" ? PanelLeftIcon : PanelTopIcon}
+    />
   );
 
   if (isLoading || !mayAdminister) {
     return (
-      <div className="mt-[var(--valence-window-bar)] flex h-[calc(100dvh-var(--valence-window-bar))] items-center justify-center">
-        <Spinner size="lg" label={say('screens.adminPage.readingWhatYouMayDo')} />
+      <div className="mt-[var(--valence-bar-over-page)] flex h-[var(--valence-page-height)] items-center justify-center">
+        <Spinner size="lg" label={t("screens.adminPage.readingWhatYouMayDo")} />
       </div>
     );
   }
 
-  if (navPlace === 'top' && hasRoomForTheSidebar) {
+  if (navPlace === "top" && hasRoomForTheSidebar) {
     return (
       <Tabs
         value={showing}
         onValueChange={(next) => {
-          void go({ to: '/admin/$panel', params: { panel: next } });
+          void go({ to: "/admin/$panel", params: { panel: next } });
         }}
       >
-        <div className="mt-[var(--valence-window-bar)] flex min-h-[calc(100dvh-var(--valence-window-bar))] flex-col bg-[var(--frame-back)] [--admin-chrome:7.25rem]">
-          <header className="sticky top-[var(--valence-window-bar)] z-40 flex flex-col border-b border-[var(--surface-line)] bg-[color-mix(in_oklab,var(--frame-back)_72%,transparent)] backdrop-blur-xl backdrop-saturate-150">
-            <div className="flex h-16 items-center gap-1 border-b border-[var(--surface-line)] px-4 sm:px-6">
+        <div className="mt-[var(--valence-bar-over-page)] flex min-h-[var(--valence-page-height)] flex-col bg-surface [--admin-chrome:7.25rem]">
+          <header className="sticky top-[var(--valence-bar-over-page)] z-40 flex flex-col border-b border-line bg-[color-mix(in_oklab,var(--color-surface)_72%,transparent)] backdrop-blur-xl backdrop-saturate-150">
+            <div className="flex h-16 items-center gap-1 border-b border-line px-4 sm:px-6">
               <Button
-                variant="bare"
-                size="none"
-                label={say('screens.adminPage.backToValence')}
-                hasTooltip={false}
+                variant="plain"
+                morph={false}
+                label={t("screens.adminPage.backToValence")}
+                aria-label={t("screens.adminPage.backToValence")}
+                tooltip={false}
                 onClick={() => {
-                  void go({ to: '/' });
+                  void go({ to: "/" });
                 }}
                 className="flex items-center rounded-md coarse:min-h-11"
               >
@@ -461,14 +473,14 @@ const AdminPage = () => {
                     sections={sections}
                     isCompact={false}
                     onGo={(next) => {
-                      void go({ to: '/admin/$panel', params: { panel: next } });
+                      void go({ to: "/admin/$panel", params: { panel: next } });
                     }}
                   />
                 </span>
                 <BarButtonGroup>
                   <WaitingOnYou
                     onOpenPanel={(next) => {
-                      void go({ to: '/admin/$panel', params: { panel: next } });
+                      void go({ to: "/admin/$panel", params: { panel: next } });
                     }}
                   />
                   <div id={ADMIN_NOTICES} className="flex shrink-0 items-center empty:hidden" />
@@ -481,7 +493,7 @@ const AdminPage = () => {
                   latest={attention.latest}
                   isLatestADevBuild={attention.isLatestADevBuild}
                   onOpenUpdates={() => {
-                    void go({ to: '/admin/$panel', params: { panel: 'updates' } });
+                    void go({ to: "/admin/$panel", params: { panel: "updates" } });
                   }}
                   isInHeader
                 />
@@ -489,117 +501,97 @@ const AdminPage = () => {
               </span>
             </div>
 
-            <nav
-              aria-label={say('common.sections')}
-              className="valence-rail flex items-center gap-1 overflow-x-auto px-3 py-2"
-            >
-              {sections.map((section) => {
-                const [first] = section.items;
-
-                if (first === undefined) {
-                  return null;
+            <div className="flex items-center gap-3 overflow-x-auto px-3 py-2 [scrollbar-width:none]">
+              <TabNav
+                look="bar"
+                label={t("common.sections")}
+                value={
+                  sections.find((section) => section.items.some((item) => item.id === showing))
+                    ?.id ?? ""
                 }
-
-                const isHere = section.items.some((item) => item.id === showing);
-                const count = section.items.reduce(
-                  (sum, item) => sum + (counts[item.id]?.count ?? 0),
-                  0,
-                );
-                const isBusy = section.items.some((item) => busy.has(item.id));
-                const isUrgent = section.items.some(
-                  (item) => (counts[item.id]?.count ?? 0) > 0 && counts[item.id]?.isUrgent === true,
-                );
-                const name = section.label ?? first.label;
-                const nameOf = (item: (typeof section.items)[number]) =>
-                  item.label === say('screens.adminArea.adminSections.overview') &&
-                  section.label !== null
-                    ? section.label
-                    : item.label;
-                const area = (
-                  <Button
-                    variant="ghost"
-                    size="lg"
-                    isActive={isHere}
-                    {...(isHere ? { 'aria-current': 'page' as const } : {})}
-                    onClick={() => {
-                      void go({ to: '/admin/$panel', params: { panel: first.id } });
-                    }}
-                    className="shrink-0"
-                  >
-                    <Icon of={first.activeIcon} size={16} />
-                    {name}
-                    {count === 0 ? null : (
-                      <Badge size="count" tone={isUrgent ? 'danger' : 'quiet'}>
-                        {count.toLocaleString()}
-                      </Badge>
-                    )}
-                    {isBusy ? (
-                      <span className="flex scale-75 opacity-50">
-                        <Spinner size="xs" label={say('common.running')} />
-                      </span>
-                    ) : null}
-                  </Button>
-                );
-
-                return section.items.length < 2 ? (
-                  <span key={section.id} className="flex shrink-0">
-                    {area}
-                  </span>
-                ) : (
-                  <OptionMenu
-                    key={section.id}
-                    label={name}
-                    anchor={area}
-                    align="start"
-                    matchTriggerWidth={false}
-                    groups={[
-                      {
-                        name,
-                        options: section.items.map((item) => ({
-                          id: item.id,
-                          label: nameOf(item),
-                          icon: <Icon of={item.activeIcon} size={16} />,
-                          ...((counts[item.id]?.count ?? 0) === 0 && !busy.has(item.id)
-                            ? {}
-                            : {
-                                detail: (
-                                  <span className="flex items-center gap-2">
-                                    {(counts[item.id]?.count ?? 0) === 0 ? null : (
-                                      <Badge
-                                        size="count"
-                                        tone={
-                                          counts[item.id]?.isUrgent === true ? 'danger' : 'quiet'
-                                        }
-                                      >
-                                        {(counts[item.id]?.count ?? 0).toLocaleString()}
+                onNavigate={(place) => {
+                  if (pickedFromAMenu.current) {
+                    pickedFromAMenu.current = false;
+                    return;
+                  }
+                  const section = sections.find((one) => one.id === place);
+                  const [first] = section?.items ?? [];
+                  if (first === undefined || section?.items.some((item) => item.id === showing))
+                    return;
+                  void go({ to: "/admin/$panel", params: { panel: first.id } });
+                }}
+                items={sections.flatMap((section) => {
+                  const [first] = section.items;
+                  if (first === undefined) return [];
+                  const count = section.items.reduce(
+                    (sum, item) => sum + (counts[item.id]?.count ?? 0),
+                    0,
+                  );
+                  const isBusy = section.items.some((item) => busy.has(item.id));
+                  const isUrgent = section.items.some(
+                    (item) =>
+                      (counts[item.id]?.count ?? 0) > 0 && counts[item.id]?.isUrgent === true,
+                  );
+                  const nameOf = (item: (typeof section.items)[number]) =>
+                    item.label === t("screens.adminArea.adminSections.overview") &&
+                    section.label !== null
+                      ? section.label
+                      : item.label;
+                  return [
+                    {
+                      value: section.id,
+                      label: section.label ?? first.label,
+                      href: `/admin/${first.id}`,
+                      icon: first.activeIcon,
+                      badge:
+                        count > 0 ? (
+                          <Badge size="count" tone={isUrgent ? "error" : "quiet"}>
+                            {count.toLocaleString()}
+                          </Badge>
+                        ) : isBusy ? (
+                          <span className="flex scale-75 opacity-50">
+                            <Spinner size="xs" label={t("common.running")} />
+                          </span>
+                        ) : undefined,
+                      ...(section.items.length < 2
+                        ? {}
+                        : {
+                            menu: {
+                              label: section.label ?? first.label,
+                              value: showing,
+                              onValueChange: (id: string) => {
+                                pickedFromAMenu.current = true;
+                                void go({ to: "/admin/$panel", params: { panel: id } });
+                              },
+                              items: section.items.map((item) => {
+                                const waiting = counts[item.id]?.count ?? 0;
+                                return {
+                                  value: item.id,
+                                  label: nameOf(item),
+                                  href: `/admin/${item.id}`,
+                                  icon: item.activeIcon,
+                                  badge:
+                                    waiting > 0 ? (
+                                      <Badge size="count" tone="quiet">
+                                        {waiting.toLocaleString()}
                                       </Badge>
-                                    )}
-                                    {busy.has(item.id) ? (
-                                      <span className="flex opacity-60">
-                                        <Spinner size="sm" label={say('common.running')} />
-                                      </span>
-                                    ) : null}
-                                  </span>
-                                ),
+                                    ) : undefined,
+                                };
                               }),
-                        })),
-                        selectedId: showing,
-                        onSelect: (id) => {
-                          void go({ to: '/admin/$panel', params: { panel: id } });
-                        },
-                      },
-                    ]}
-                  />
-                );
-              })}
+                            },
+                          }),
+                    },
+                  ];
+                })}
+              />
 
               <span className="flex-1" />
               <h1 className="sr-only">{showingName}</h1>
               <div id={ADMIN_PAGE_ACTIONS} className="flex shrink-0 items-center gap-2" />
-            </nav>
+            </div>
           </header>
 
-          <div className="mx-2 mb-2 mt-2 flex min-w-0 flex-1 flex-col overflow-clip rounded-2xl border border-[var(--surface-line)] bg-[var(--frame-panel)] shadow-[var(--shadow-raised)] [--card-shell:var(--frame-card)]">
+          <div className="mx-2 mb-2 mt-2 flex min-w-0 flex-1 flex-col overflow-clip rounded-2xl border border-line bg-panel shadow-[var(--shadow-raise)]">
             <div className="flex-1 p-4">{area}</div>
           </div>
         </div>
@@ -611,10 +603,10 @@ const AdminPage = () => {
     <Tabs
       value={showing}
       onValueChange={(next) => {
-        void go({ to: '/admin/$panel', params: { panel: next } });
+        void go({ to: "/admin/$panel", params: { panel: next } });
       }}
     >
-      <div className="relative mt-[var(--valence-window-bar)] flex min-h-[calc(100dvh-var(--valence-window-bar))] bg-[var(--frame-back)] [--admin-chrome:3.5rem]">
+      <div className="relative mt-[var(--valence-bar-over-page)] flex min-h-[var(--valence-page-height)] bg-surface [--admin-chrome:3.5rem]">
         <AnimatePresence>
           {hasRoomForTheSidebar || !isDrawerOpen ? null : (
             <motion.div
@@ -627,9 +619,10 @@ const AdminPage = () => {
               className="fixed inset-x-0 bottom-0 top-[var(--valence-window-bar)] z-30"
             >
               <Button
-                variant="bare"
-                size="none"
-                label={say('common.closeTheSidebar')}
+                variant="plain"
+                morph={false}
+                tooltip={false}
+                label={t("common.closeTheSidebar")}
                 onClick={() => {
                   setIsDrawerOpen(false);
                 }}
@@ -645,88 +638,84 @@ const AdminPage = () => {
           inert={!hasRoomForTheSidebar && !isDrawerOpen}
           className={
             hasRoomForTheSidebar
-              ? 'sticky top-[var(--valence-window-bar)] z-30 h-[calc(100dvh-var(--valence-window-bar))] shrink-0 self-start'
+              ? "sticky top-[var(--valence-bar-over-page)] z-30 h-[var(--valence-page-height)] shrink-0 self-start"
               : cn(
-                  'fixed bottom-0 start-0 top-[var(--valence-window-bar)] z-40',
-                  'transition-[translate,box-shadow] duration-[var(--duration-slow)] ease-[var(--ease-out)] motion-reduce:transition-none',
-                  isDrawerOpen
-                    ? 'translate-x-0 shadow-[var(--shadow-lifted)]'
-                    : '-translate-x-full',
+                  "fixed bottom-0 start-0 top-[var(--valence-window-bar)] z-40",
+                  "transition-[translate,box-shadow] duration-300 ease-(--ease-out) motion-reduce:transition-none",
+                  isDrawerOpen ? "translate-x-0 shadow-[var(--shadow-raise)]" : "-translate-x-full",
                 )
           }
         >
-          <ResizablePanel
-            label={say('screens.adminPage.resizeTheSidebar')}
+          <Resizable
+            label={t("screens.adminPage.resizeTheSidebar")}
             edge="end"
             defaultWidth={sidebarWidth.read()}
             minWidth={sidebarWidth.narrowest}
             maxWidth={sidebarWidth.widest}
             onWidthChange={sidebarWidth.save}
-            isDisabled={!hasRoomForTheSidebar || isFolded}
+            disabled={!hasRoomForTheSidebar || isFolded}
             className="h-full w-auto"
           >
             <Sidebar
-              className="bg-[var(--frame-back)]"
-              label={say('common.server')}
-              brand={
+              className="bg-surface [--w:var(--panel-width)] [.v-resizable:not([data-phase=resting])_&]:[transition:none]"
+              label={t("common.server")}
+              header={
                 <Button
-                  variant="bare"
-                  size="none"
-                  label={say('screens.adminPage.backToValence')}
+                  variant="plain"
+                  morph={false}
+                  label={t("screens.adminPage.backToValence")}
+                  aria-label={t("screens.adminPage.backToValence")}
                   onClick={() => {
-                    void go({ to: '/' });
+                    void go({ to: "/" });
                   }}
-                  hasTooltip={false}
+                  tooltip={false}
                   className="flex items-center rounded-md coarse:min-h-11"
                 >
                   <BrandMark hasMark marksPlace={MARKS_PLACE} />
                 </Button>
+              }
+              lead={
+                <AdminSearch
+                  sections={sections}
+                  isCompact={isClosed}
+                  onGo={(next) => {
+                    void go({ to: "/admin/$panel", params: { panel: next } });
+                  }}
+                />
               }
               groups={[
                 ...(pinnedItems.length === 0
                   ? []
                   : [
                       {
-                        id: 'pinned',
-                        isOpen: folds.pinned ?? true,
-                        label: say('screens.observabilityPage.jobHistory.pinnedToTheTop'),
+                        id: "pinned",
+                        foldable: true,
+                        defaultOpen: folds.pinned ?? true,
+                        onOpenChange: (open: boolean) => {
+                          fold("pinned", open);
+                        },
+                        label: t("screens.observabilityPage.jobHistory.pinnedToTheTop"),
                         items: pinnedItems.map(withCount),
                       },
                     ]),
                 ...sections.map((section) => ({
                   id: section.id,
-                  isOpen:
+                  foldable: section.label !== null,
+                  defaultOpen:
                     folds[section.id] ??
                     (!section.isFoldedAtFirst || section.items.some((item) => item.id === showing)),
+                  onOpenChange: (open: boolean) => {
+                    fold(section.id, open);
+                  },
                   ...(section.label === null ? {} : { label: section.label }),
-                  count: section.items.reduce(
-                    (sum, item) => sum + (counts[item.id]?.count ?? 0),
-                    0,
-                  ),
                   items: section.items.map(withCount),
                 })),
               ]}
-              onGroupOpenChange={(id, isOpen) => {
-                const next = { ...folds, [id]: isOpen };
-
-                setFolds(next);
-                saveSidebarFolds(next);
-              }}
               value={showing}
-              onSelect={(next) => {
-                void go({ to: '/admin/$panel', params: { panel: next } });
+              onNavigate={(next) => {
+                void go({ to: "/admin/$panel", params: { panel: next } });
               }}
-              lead={
-                <AdminSearch
-                  sections={sections}
-                  isCompact={isClosed}
-                  onGo={(next) => {
-                    void go({ to: '/admin/$panel', params: { panel: next } });
-                  }}
-                />
-              }
-              isCollapsed={isFolded}
-              collapsedVariant="hidden"
+              state={isFolded ? "hidden" : "open"}
               footer={
                 <AdminStatusFooter
                   version={version}
@@ -735,27 +724,27 @@ const AdminPage = () => {
                   latest={attention.latest}
                   isLatestADevBuild={attention.isLatestADevBuild}
                   onOpenUpdates={() => {
-                    void go({ to: '/admin/$panel', params: { panel: 'updates' } });
+                    void go({ to: "/admin/$panel", params: { panel: "updates" } });
                   }}
                 />
               }
             />
-          </ResizablePanel>
+          </Resizable>
         </motion.div>
 
         <div
           inert={!hasRoomForTheSidebar && isDrawerOpen}
           className={cn(
-            'flex min-w-0 flex-1 flex-col overflow-clip border-[var(--surface-line)] bg-[var(--frame-panel)] [--card-shell:var(--frame-card)]',
-            'md:my-2 md:me-2 md:rounded-2xl md:border md:shadow-[var(--shadow-raised)]',
-            isCollapsed ? 'md:ms-2' : '',
+            "flex min-w-0 flex-1 flex-col overflow-clip border-line bg-panel",
+            "md:my-2 md:me-2 md:rounded-2xl md:border md:shadow-[var(--shadow-raise)]",
+            isCollapsed ? "md:ms-2" : "",
           )}
         >
-          <div className="sticky top-[var(--valence-window-bar)] z-40 flex min-h-14 items-center gap-3 border-b border-[var(--surface-line)] bg-[var(--frame-panel)] px-4 py-2.5">
+          <div className="sticky top-[var(--valence-bar-over-page)] z-40 flex min-h-14 items-center gap-3 border-b border-line bg-panel px-4 py-2.5">
             {isTheDesktopClient() ? null : (
               <SidebarToggle
                 isOpen={!isClosed}
-                label={isClosed ? say('common.openTheSidebar') : say('common.closeTheSidebar')}
+                label={isClosed ? t("common.openTheSidebar") : t("common.closeTheSidebar")}
                 onToggle={() => {
                   setClosed(!isClosed);
                 }}
@@ -764,7 +753,7 @@ const AdminPage = () => {
 
             <h1 className="flex min-w-0 flex-1 items-baseline gap-1.5 text-[0.9375rem]">
               {showingGroup === null || showingGroup === showingName ? null : (
-                <span className="shrink-0 text-text-muted">{showingGroup} /</span>
+                <span className="shrink-0 text-muted">{showingGroup} /</span>
               )}
               <span className="truncate font-sans font-semibold text-text">{showingName}</span>
             </h1>
@@ -773,7 +762,7 @@ const AdminPage = () => {
             <BarButtonGroup>
               <WaitingOnYou
                 onOpenPanel={(next) => {
-                  void go({ to: '/admin/$panel', params: { panel: next } });
+                  void go({ to: "/admin/$panel", params: { panel: next } });
                 }}
               />
               <div id={ADMIN_NOTICES} className="flex shrink-0 items-center empty:hidden" />
@@ -788,7 +777,7 @@ const AdminPage = () => {
                   latest={attention.latest}
                   isLatestADevBuild={attention.isLatestADevBuild}
                   onOpenUpdates={() => {
-                    void go({ to: '/admin/$panel', params: { panel: 'updates' } });
+                    void go({ to: "/admin/$panel", params: { panel: "updates" } });
                   }}
                   isInHeader
                 />
@@ -800,11 +789,10 @@ const AdminPage = () => {
             <Button
               variant="subtle"
               size="sm"
-              isIconOnly
               label={
                 isPinned
-                  ? say('screens.adminPage.unpinFromTheSidebar', { name: showingName })
-                  : say('screens.adminPage.pinToTheSidebar', { name: showingName })
+                  ? t("screens.adminPage.unpinFromTheSidebar", { name: showingName })
+                  : t("screens.adminPage.pinToTheSidebar", { name: showingName })
               }
               aria-pressed={isPinned}
               onClick={() => {
@@ -814,9 +802,8 @@ const AdminPage = () => {
                 savePinnedPanels(next);
               }}
               className="shrink-0"
-            >
-              <Icon of={isPinned ? PinOffIcon : PinIcon} size={15} />
-            </Button>
+              icon={isPinned ? PinOffIcon : PinIcon}
+            />
           </div>
 
           <div className="flex-1 p-4">{area}</div>
@@ -826,6 +813,6 @@ const AdminPage = () => {
   );
 };
 
-AdminPage.displayName = 'AdminPage';
+AdminPage.displayName = "AdminPage";
 
 export { AdminPage };

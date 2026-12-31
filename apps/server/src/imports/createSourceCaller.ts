@@ -1,12 +1,12 @@
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { saying } from '@ValenceI18n/saying';
-import { SourceFailure } from './SourceFailure';
-import type { SourcePicture } from './SourceReader';
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { SourceFailure } from "./SourceFailure";
+import type { SourcePicture } from "./SourceReader";
 
 type SourceFetch = (
   url: string,
-  init: { method: 'GET' | 'POST'; headers: Record<string, string>; signal: AbortSignal },
+  init: { method: "GET" | "POST"; headers: Record<string, string>; signal: AbortSignal },
 ) => Promise<Response>;
 
 type SourceReading<Value> = {
@@ -48,7 +48,7 @@ const createSourceCaller = ({
   headers,
   waitSeconds = WAIT_SECONDS,
 }: SourceCallerOptions) => {
-  const root = base.replace(/\/+$/, '');
+  const root = base.replace(/\/+$/, "");
 
   const addressOf = (path: string, query: Record<string, string>): string => {
     const address = new URL(/^https?:\/\//i.test(path) ? path : `${root}${path}`);
@@ -61,7 +61,7 @@ const createSourceCaller = ({
   };
 
   const call = async (
-    method: 'GET' | 'POST',
+    method: "GET" | "POST",
     path: string,
     { query = {}, headers: extra = {} }: SourceAsking,
   ): Promise<Response> => {
@@ -71,8 +71,8 @@ const createSourceCaller = ({
       const address = addressOf(path, query);
       const isOurs = new URL(address).origin === new URL(root).origin;
 
-      if (!isOurs && !address.toLowerCase().startsWith('https://')) {
-        throw new TypeError('That is not an address to ask');
+      if (!isOurs && !address.toLowerCase().startsWith("https://")) {
+        throw new TypeError("That is not an address to ask");
       }
 
       response = await fetch(address, {
@@ -82,22 +82,22 @@ const createSourceCaller = ({
       });
     } catch (error) {
       throw new SourceFailure(
-        error instanceof Error && error.name === 'TimeoutError'
-          ? saying('server.imports.sourceCaller.nameDidNotAnswerInTime', { name })
-          : saying('server.imports.sourceCaller.nameCouldNotBeReached', { name }),
+        error instanceof Error && error.name === "TimeoutError"
+          ? toMessage("server.imports.sourceCaller.nameDidNotAnswerInTime", { name })
+          : toMessage("server.imports.sourceCaller.nameCouldNotBeReached", { name }),
       );
     }
 
     if (response.status === 401 || response.status === 403) {
       throw new SourceFailure(
-        saying('server.imports.sourceCaller.nameRefusedTheKey', { name }),
+        toMessage("server.imports.sourceCaller.nameRefusedTheKey", { name }),
         response.status,
       );
     }
 
     if (!response.ok) {
       throw new SourceFailure(
-        saying('server.imports.sourceCaller.nameAnsweredStatusAtPath', {
+        toMessage("server.imports.sourceCaller.nameAnsweredStatusAtPath", {
           name,
           status: response.status.toString(),
           path,
@@ -114,15 +114,15 @@ const createSourceCaller = ({
     reading: SourceReading<Value>,
     asking: SourceAsking,
   ): Promise<Value> => {
-    const response = await call('GET', path, {
+    const response = await call("GET", path, {
       ...asking,
-      headers: { accept: 'application/json', ...asking.headers },
+      headers: { accept: "application/json", ...asking.headers },
     });
-    const text = await response.text().catch(() => '');
+    const text = await response.text().catch(() => "");
     let body: JsonValue = null;
 
     try {
-      body = text === '' ? null : JsonValueSchema.parse(JSON.parse(text));
+      body = text === "" ? null : JsonValueSchema.parse(JSON.parse(text));
     } catch {
       body = null;
     }
@@ -131,7 +131,7 @@ const createSourceCaller = ({
 
     if (!parsed.success) {
       throw new SourceFailure(
-        saying('server.imports.sourceCaller.nameAnsweredPathInAShapeValenceCannotRead', {
+        toMessage("server.imports.sourceCaller.nameAnsweredPathInAShapeValenceCannotRead", {
           name,
           path,
         }),
@@ -165,16 +165,16 @@ const createSourceCaller = ({
     },
 
     text: async (path: string, asking: SourceAsking = {}): Promise<string> =>
-      (await call('GET', path, asking)).text(),
+      (await call("GET", path, asking)).text(),
 
     picture: async (path: string, asking: SourceAsking = {}): Promise<SourcePicture | null> => {
-      const response = await call('GET', path, asking).catch(() => null);
+      const response = await call("GET", path, asking).catch(() => null);
 
       if (response === null) {
         return null;
       }
 
-      const contentType = response.headers.get('content-type') ?? '';
+      const contentType = response.headers.get("content-type") ?? "";
 
       if (!PICTURE_TYPES.test(contentType)) {
         return null;
@@ -184,7 +184,7 @@ const createSourceCaller = ({
     },
 
     switchAccount: async (path: string, asking: SourceAsking = {}): Promise<string> =>
-      (await call('POST', path, asking)).text(),
+      (await call("POST", path, asking)).text(),
   };
 };
 

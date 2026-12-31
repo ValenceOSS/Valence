@@ -1,6 +1,6 @@
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { ContractPicture } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ContractVignette/components/ContractPicture/ContractPicture';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { ContractPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ContractVignette/components/ContractPicture/ContractPicture";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
 
 const ACTS_AT = 66;
 
@@ -16,7 +16,7 @@ const ContractScene = () => {
 
   return (
     <AbsoluteFill>
-      <div className="absolute left-6 top-6" {...(isActed ? { 'data-acted': '' } : {})}>
+      <div className="absolute left-6 top-6" {...(isActed ? { "data-acted": "" } : {})}>
         <ContractPicture />
       </div>
 
@@ -34,6 +34,6 @@ const ContractScene = () => {
   );
 };
 
-ContractScene.displayName = 'ContractScene';
+ContractScene.displayName = "ContractScene";
 
 export { ContractScene };

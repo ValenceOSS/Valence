@@ -1,7 +1,7 @@
-import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
 
 type WhatIMayDo = {
   may: (permission: Permission) => boolean;

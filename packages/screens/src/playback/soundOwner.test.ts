@@ -1,12 +1,12 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { claimSound, forgetSoundClaims } from './soundOwner';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { claimSound, forgetSoundClaims } from "./soundOwner";
 
 afterEach(() => {
   forgetSoundClaims();
 });
 
-describe('claimSound', () => {
-  it('gives the sound to the only clip asking for it', () => {
+describe("claimSound", () => {
+  it("gives the sound to the only clip asking for it", () => {
     const hero = vi.fn();
 
     claimSound(hero);
@@ -14,7 +14,7 @@ describe('claimSound', () => {
     expect(hero).toHaveBeenLastCalledWith(true);
   });
 
-  it('hands it to whatever opened over the top', () => {
+  it("hands it to whatever opened over the top", () => {
     const hero = vi.fn();
     const dialog = vi.fn();
 
@@ -25,7 +25,7 @@ describe('claimSound', () => {
     expect(dialog).toHaveBeenLastCalledWith(true);
   });
 
-  it('hands it back when that goes away again', () => {
+  it("hands it back when that goes away again", () => {
     const hero = vi.fn();
     const dialog = vi.fn();
 
@@ -38,7 +38,7 @@ describe('claimSound', () => {
     expect(hero).toHaveBeenLastCalledWith(true);
   });
 
-  it('says nothing more to a clip that has already gone', () => {
+  it("says nothing more to a clip that has already gone", () => {
     const hero = vi.fn();
     const leave = claimSound(hero);
 
@@ -53,7 +53,7 @@ describe('claimSound', () => {
     expect(dialog).toHaveBeenLastCalledWith(true);
   });
 
-  it('passes it down the stack rather than to the oldest claim', () => {
+  it("passes it down the stack rather than to the oldest claim", () => {
     const hero = vi.fn();
     const show = vi.fn();
     const detail = vi.fn();
@@ -69,7 +69,7 @@ describe('claimSound', () => {
     expect(hero).toHaveBeenLastCalledWith(false);
   });
 
-  it('is unbothered by a claim being given up twice', () => {
+  it("is unbothered by a claim being given up twice", () => {
     const hero = vi.fn();
     const dialog = vi.fn();
     const leave = claimSound(hero);

@@ -1,4 +1,4 @@
-declare module 'virtual:plugin-catalogue' {
+declare module "virtual:plugin-catalogue" {
   type PluginCatalogueJson = {
     format: number;
     generatedAt: string;

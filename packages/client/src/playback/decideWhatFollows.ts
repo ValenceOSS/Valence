@@ -1,14 +1,15 @@
-import { shouldAskStillWatching } from '@ValenceContracts/schemas/StillWatching';
+import { shouldAskStillWatching } from "@ValenceContracts/schemas/StillWatching";
 
 type Following<Episode> =
-  | { kind: 'nothing' }
-  | { kind: 'ask'; episode: Episode }
-  | { kind: 'play'; episode: Episode };
+  | { kind: "nothing" }
+  | { kind: "ask"; episode: Episode }
+  | { kind: "play"; episode: Episode };
 
 type WhatFollows<Episode> = {
   following: Episode | null;
   carriedOn: number;
   askAfter: number;
+  playsOnByItself?: boolean;
 };
 
 /**
@@ -22,20 +23,23 @@ type WhatFollows<Episode> = {
  * @param following - The episode that would play next, or null where the series has run out.
  * @param carriedOn - How many episodes have followed on their own since somebody chose one.
  * @param askAfter - How many the profile allows before asking, or zero to never ask.
+ * @param playsOnByItself - Whether the next episode may start by itself at all, which it never does
+ *   for a kids’ profile.
  * @returns What should happen.
  */
 const decideWhatFollows = <Episode>({
   following,
   carriedOn,
   askAfter,
+  playsOnByItself = true,
 }: WhatFollows<Episode>): Following<Episode> => {
-  if (following === null) {
-    return { kind: 'nothing' };
+  if (following === null || !playsOnByItself) {
+    return { kind: "nothing" };
   }
 
   return shouldAskStillWatching(carriedOn, askAfter)
-    ? { kind: 'ask', episode: following }
-    : { kind: 'play', episode: following };
+    ? { kind: "ask", episode: following }
+    : { kind: "play", episode: following };
 };
 
 export type { Following, WhatFollows };

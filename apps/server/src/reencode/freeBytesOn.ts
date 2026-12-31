@@ -1,4 +1,4 @@
-import type { DiskUse } from '@ValenceServer/maintenance/DiskUse';
+import type { DiskUse } from "@ValenceServer/maintenance/DiskUse";
 
 /**
  * How much room is left on whichever disk a path lands on.
@@ -18,7 +18,7 @@ const freeBytesOn = (disks: readonly DiskUse[], path: string): number | null => 
     .filter(
       (disk) =>
         path === disk.mountPoint ||
-        path.startsWith(disk.mountPoint === '/' ? '/' : `${disk.mountPoint}/`),
+        path.startsWith(disk.mountPoint === "/" ? "/" : `${disk.mountPoint}/`),
     )
     .sort((left, right) => right.mountPoint.length - left.mountPoint.length);
 

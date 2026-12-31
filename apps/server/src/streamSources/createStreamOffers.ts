@@ -1,18 +1,18 @@
-import { randomBytes } from 'node:crypto';
-import { hashOfRelease } from '@ValenceCore/releases/hashOfRelease';
-import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
-import { RESOLUTIONS } from '@ValenceContracts/schemas/ParsedRelease';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
-import type { StreamOffer, StreamOffers } from '@ValenceContracts/schemas/StreamOffer';
-import { SaidError } from '@ValenceI18n/SaidError';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
-import { MOST_CANDIDATES } from '@ValenceSDK/sources/StreamsAskSchema';
-import type { StreamsAsk } from '@ValenceSDK/sources/StreamsAskSchema';
-import type { Stream } from '@ValenceSDK/sources/StreamSchema';
-import type { StreamTitle } from '@ValenceSDK/sources/StreamTitleSchema';
-import { createExpiringCache } from '@ValenceServer/library/createExpiringCache';
-import type { PluginSource } from '@ValenceServer/plugins/service/createContributionCalls';
+import { randomBytes } from "node:crypto";
+import { hashOfRelease } from "@ValenceCore/releases/hashOfRelease";
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
+import { RESOLUTIONS } from "@ValenceContracts/schemas/ParsedRelease";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
+import type { StreamOffer, StreamOffers } from "@ValenceContracts/schemas/StreamOffer";
+import { MessageError } from "@ValenceI18n/MessageError";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { MOST_CANDIDATES } from "@ValenceSDK/sources/StreamsAskSchema";
+import type { StreamsAsk } from "@ValenceSDK/sources/StreamsAskSchema";
+import type { Stream } from "@ValenceSDK/sources/StreamSchema";
+import type { StreamTitle } from "@ValenceSDK/sources/StreamTitleSchema";
+import { createExpiringCache } from "@ValenceServer/library/createExpiringCache";
+import type { PluginSource } from "@ValenceServer/plugins/service/createContributionCalls";
 
 type OfferedSource = { pluginId: string; sourceId: string; title: string };
 
@@ -26,7 +26,7 @@ type HeldOffer = {
 
 type CreateStreamOffersOptions = {
   sources: () => Promise<readonly OfferedSource[]>;
-  askSource: (pluginId: string, sourceId: string) => Pick<PluginSource, 'streams'>;
+  askSource: (pluginId: string, sourceId: string) => Pick<PluginSource, "streams">;
   searchReleases: (title: StreamTitle) => Promise<readonly Release[]>;
   patienceMs?: number;
   now?: () => number;
@@ -47,8 +47,8 @@ const PATIENCE_MS = 20_000;
  * @param releases - What the search found.
  * @returns The candidates.
  */
-const candidatesOf = (releases: readonly Release[]): StreamsAsk['candidates'] => {
-  const byHash = new Map<string, StreamsAsk['candidates'][number]>();
+const candidatesOf = (releases: readonly Release[]): StreamsAsk["candidates"] => {
+  const byHash = new Map<string, StreamsAsk["candidates"][number]>();
 
   for (const release of releases) {
     const infoHash = hashOfRelease(release);
@@ -114,15 +114,15 @@ const createStreamOffers = ({
   const ask = async (
     source: OfferedSource,
     title: StreamTitle,
-    candidates: StreamsAsk['candidates'],
-  ): Promise<{ streams: readonly Stream[]; problem: Said | null }> => {
+    candidates: StreamsAsk["candidates"],
+  ): Promise<{ streams: readonly Stream[]; problem: Message | null }> => {
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const late = new Promise<never>((_resolve, reject) => {
       timer = setTimeout(() => {
         reject(
-          new SaidError(
-            saying('server.streamSources.createStreamOffers.sourceDidNotAnswerInTime', {
+          new MessageError(
+            toMessage("server.streamSources.createStreamOffers.sourceDidNotAnswerInTime", {
               source: source.title,
             }),
           ),
@@ -141,9 +141,9 @@ const createStreamOffers = ({
       return {
         streams: [],
         problem:
-          error instanceof SaidError
-            ? error.said
-            : saying('server.streamSources.createStreamOffers.sourceDidNotAnswerInTime', {
+          error instanceof MessageError
+            ? error.translatable
+            : toMessage("server.streamSources.createStreamOffers.sourceDidNotAnswerInTime", {
                 source: source.title,
               }),
       };
@@ -167,7 +167,7 @@ const createStreamOffers = ({
     const offers = answers
       .flatMap(({ source, streams }) =>
         streams.map((stream): StreamOffer => {
-          const id = randomBytes(18).toString('base64url');
+          const id = randomBytes(18).toString("base64url");
           const parsed = parseReleaseName(stream.fileName ?? stream.name);
 
           held.set(id, {

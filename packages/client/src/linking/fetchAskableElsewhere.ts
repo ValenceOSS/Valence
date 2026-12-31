@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { AskableElsewhereSchema } from '@ValenceContracts/schemas/LinkSharing';
-import type { Askable } from '@ValenceClient/party/whoCanBeAsked';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { AskableElsewhereSchema } from "@ValenceContracts/schemas/LinkSharing";
+import type { Askable } from "@ValenceClient/party/whoCanBeAsked";
 
 /**
  * Reads the people from linked servers who have watched here and can be asked along to a party,
@@ -10,6 +10,6 @@ import type { Askable } from '@ValenceClient/party/whoCanBeAsked';
  * @returns The people.
  */
 const fetchAskableElsewhere = async (): Promise<Askable[]> =>
-  (await readFromServer('/api/linked-servers/people', AskableElsewhereSchema)).people;
+  (await readFromServer("/api/linked-servers/people", AskableElsewhereSchema)).people;
 
 export { fetchAskableElsewhere };

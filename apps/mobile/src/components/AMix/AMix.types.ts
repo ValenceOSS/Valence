@@ -1,4 +1,4 @@
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 type AMixProps = {
   mixId: string;
   onAlbum: (albumId: string) => void;

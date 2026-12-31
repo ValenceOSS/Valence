@@ -1,5 +1,5 @@
-import type { MissingSongToAsk } from '@ValenceClient/requests/MissingSongToAsk';
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
+import type { MissingSongToAsk } from "@ValenceClient/requests/MissingSongToAsk";
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
 
 /**
  * The albums some of the songs offered are on, as when those could not be asked for on their own.

@@ -1,12 +1,12 @@
-import { linkStateOf } from '@ValenceServer/origins/linkStateOf';
-import { originOf } from '@ValenceServer/origins/originOf';
-import type { FiledOrigin, MediaLink, MediaOrigin } from '@ValenceContracts/schemas/MediaOrigin';
-import type { MediaOriginStore } from '@ValenceServer/origins/MediaOriginStore';
+import { linkStateOf } from "@ValenceServer/origins/linkStateOf";
+import { originOf } from "@ValenceServer/origins/originOf";
+import type { FiledOrigin, MediaLink, MediaOrigin } from "@ValenceContracts/schemas/MediaOrigin";
+import type { MediaOriginStore } from "@ValenceServer/origins/MediaOriginStore";
 
 const MOST_ASKED_AT_ONCE = 500;
 
 type OriginSources = {
-  recorded: Pick<MediaOriginStore, 'read'>;
+  recorded: Pick<MediaOriginStore, "read">;
   filed: (paths: readonly string[]) => Promise<Record<string, FiledOrigin>>;
   linkOf?: (path: string) => Promise<MediaLink | null>;
 };

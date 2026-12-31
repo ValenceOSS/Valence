@@ -1,0 +1,7 @@
+@keyframes v-ss-name {
+  from {
+    opacity: 0;
+    translate: 0 40%;
+    filter: blur(2px);
+  }
+}

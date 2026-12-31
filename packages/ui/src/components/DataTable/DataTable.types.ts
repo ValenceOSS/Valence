@@ -1,6 +1,6 @@
-import type { ColumnDef, RowData } from '@tanstack/react-table';
-import type { ReactNode } from 'react';
-import type { dataTableFeatures } from './dataTableFeatures';
+import type { ColumnDef, RowData } from "@tanstack/react-table";
+import type { ReactNode } from "react";
+import type { dataTableFeatures } from "./dataTableFeatures";
 
 type DataTableSorting = {
   id: string;
@@ -31,7 +31,7 @@ type DataTableProps<Row extends RowData> = {
   isVirtual?: boolean;
   onReachEnd?: () => void;
   canOpen?: (row: Row) => boolean;
-  height?: 'compact' | 'short' | 'fill' | 'parent' | 'fills' | 'whole';
+  height?: "compact" | "short" | "fill" | "parent" | "fills" | "whole";
   sorting?: DataTableSorting | null;
   onSortingChange?: (sorting: DataTableSorting | null) => void;
   sortsHeldRows?: boolean;

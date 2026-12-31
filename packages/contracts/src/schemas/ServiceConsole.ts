@@ -1,8 +1,8 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const ConsoleLineSchema = z.object({
   atMs: z.number().int().nonnegative(),
-  level: z.enum(['info', 'warn', 'error']),
+  level: z.enum(["info", "warn", "error"]),
   message: z.string(),
 });
 

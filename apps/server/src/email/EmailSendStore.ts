@@ -1,11 +1,11 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import type { EmailKind, EmailSend } from '@ValenceContracts/schemas/EmailSend';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { EmailKind, EmailSend } from "@ValenceContracts/schemas/EmailSend";
 
 type EmailSendRecord = {
   kind: EmailKind;
   recipient: string;
   idempotencyKey: string;
-  failure: Said | null;
+  failure: Message | null;
 };
 
 type EmailSendStore = {

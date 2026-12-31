@@ -1,4 +1,4 @@
-import { AUDIBLE_BOOK_ID_PREFIX } from '@ValenceContracts/constants/AUDIBLE_BOOK_ID_PREFIX';
+import { AUDIBLE_BOOK_ID_PREFIX } from "@ValenceContracts/constants/AUDIBLE_BOOK_ID_PREFIX";
 
 /**
  * The id a book from Audible is listed under, as its page is opened by.

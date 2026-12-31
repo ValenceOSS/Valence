@@ -1,4 +1,4 @@
-import type { ReencodeMode } from '@ValenceContracts/schemas/Reencode';
+import type { ReencodeMode } from "@ValenceContracts/schemas/Reencode";
 
 type Weighable = {
   sizeBytes: number;
@@ -28,7 +28,7 @@ type Projection = {
 const projectDiskAfter = (candidates: readonly Weighable[], mode: ReencodeMode): Projection => {
   const nowBytes = candidates.reduce((total, one) => total + one.sizeBytes, 0);
 
-  if (mode === 'keep') {
+  if (mode === "keep") {
     return {
       nowBytes,
       afterBytes: candidates.reduce(

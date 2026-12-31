@@ -1,17 +1,17 @@
-import { randomBytes, randomUUID } from 'node:crypto';
-import { and, desc, eq, gt, inArray, isNotNull, isNull, ne } from 'drizzle-orm';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { account, accountSetupLink, user } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { realEmailOf } from '@ValenceContracts/functions/realEmailOf';
-import { deriveUsername } from '@ValenceServer/auth/deriveUsername';
-import { hashSetupToken } from '@ValenceServer/accounts/setupLinks/hashSetupToken';
-import { setupStateOf } from '@ValenceServer/accounts/setupLinks/setupStateOf';
+import { randomBytes, randomUUID } from "node:crypto";
+import { and, desc, eq, gt, inArray, isNotNull, isNull, ne } from "drizzle-orm";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { account, accountSetupLink, user } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { realEmailOf } from "@ValenceContracts/functions/realEmailOf";
+import { deriveUsername } from "@ValenceServer/auth/deriveUsername";
+import { hashSetupToken } from "@ValenceServer/accounts/setupLinks/hashSetupToken";
+import { setupStateOf } from "@ValenceServer/accounts/setupLinks/setupStateOf";
 import type {
   Redemption,
   SetupLinkService,
   SetupStanding,
-} from '@ValenceServer/accounts/setupLinks/SetupLinkService';
+} from "@ValenceServer/accounts/setupLinks/SetupLinkService";
 
 type SetupLinkServiceOptions = {
   db: AnyValenceDatabase;
@@ -23,7 +23,7 @@ const TOKEN_BYTES = 32;
 
 const DAY_MILLISECONDS = 86_400_000;
 
-const CREDENTIAL = 'credential';
+const CREDENTIAL = "credential";
 
 /**
  * Keeps the setup links that let somebody into an account an administrator made for them: one live
@@ -46,7 +46,7 @@ const createDatabaseSetupLinkService = ({
    * @returns The link.
    */
   const linkFor = (token: string, origin?: string): string =>
-    `${(origin ?? address).replace(/\/+$/, '')}/welcome/${token}`;
+    `${(origin ?? address).replace(/\/+$/, "")}/welcome/${token}`;
 
   /**
    * Finds the live link a token belongs to, with the account it opens.
@@ -160,7 +160,7 @@ const createDatabaseSetupLinkService = ({
 
   return {
     issue: async (userId, { lifetimeDays, by, origin }) => {
-      const token = randomBytes(TOKEN_BYTES).toString('base64url');
+      const token = randomBytes(TOKEN_BYTES).toString("base64url");
       const issuedAt = now();
       const expiresAt = new Date(issuedAt.getTime() + lifetimeDays * DAY_MILLISECONDS);
 
@@ -179,7 +179,7 @@ const createDatabaseSetupLinkService = ({
 
     linkFor,
 
-    stateOf: async (userId) => (await statesOf([userId])).get(userId)?.state ?? 'none',
+    stateOf: async (userId) => (await statesOf([userId])).get(userId)?.state ?? "none",
 
     isAwaitingFirstUse: async (userId) => {
       const rows = await db
@@ -229,7 +229,7 @@ const createDatabaseSetupLinkService = ({
       const found = await findLive(token);
 
       if (found === null) {
-        return { kind: 'gone' };
+        return { kind: "gone" };
       }
 
       const mayRename = found.username === null || !(await hasPassword(found.userId));
@@ -239,8 +239,8 @@ const createDatabaseSetupLinkService = ({
           ? asked
           : undefined;
 
-      if (found.username === null && (username === undefined || username === '')) {
-        return { kind: 'needsUsername' };
+      if (found.username === null && (username === undefined || username === "")) {
+        return { kind: "needsUsername" };
       }
 
       if (username !== undefined) {
@@ -251,14 +251,14 @@ const createDatabaseSetupLinkService = ({
           .limit(1);
 
         if (holder !== undefined) {
-          return { kind: 'taken', field: 'username' };
+          return { kind: "taken", field: "username" };
         }
       }
 
       const email =
         realEmailOf(found.email) === null ? changes.email?.trim().toLowerCase() : undefined;
 
-      if (email !== undefined && email !== '') {
+      if (email !== undefined && email !== "") {
         const [holder] = await db
           .select({ id: user.id })
           .from(user)
@@ -266,7 +266,7 @@ const createDatabaseSetupLinkService = ({
           .limit(1);
 
         if (holder !== undefined) {
-          return { kind: 'taken', field: 'email' };
+          return { kind: "taken", field: "email" };
         }
       }
 
@@ -285,7 +285,7 @@ const createDatabaseSetupLinkService = ({
         );
 
         if (claimed === 0) {
-          return { kind: 'gone' };
+          return { kind: "gone" };
         }
 
         await transaction
@@ -294,15 +294,15 @@ const createDatabaseSetupLinkService = ({
             ...(username === undefined
               ? {}
               : { username: username.toLowerCase(), displayUsername: username }),
-            ...(email === undefined || email === '' ? {} : { email }),
+            ...(email === undefined || email === "" ? {} : { email }),
             updatedAt: now(),
           })
           .where(eq(user.id, found.userId));
 
         return {
-          kind: 'redeemed',
+          kind: "redeemed",
           userId: found.userId,
-          username: username?.toLowerCase() ?? found.username ?? '',
+          username: username?.toLowerCase() ?? found.username ?? "",
         };
       });
     },

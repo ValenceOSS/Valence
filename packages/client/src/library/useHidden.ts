@@ -1,22 +1,22 @@
-import { useMemo, useRef, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { setHidden } from '@ValenceClient/library/fetchHidden';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import type { Hidden } from '@ValenceContracts/schemas/Hidden';
-import type { HiddenSubject } from '@ValenceClient/library/fetchHidden';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { hidingSubjectOf } from '@ValenceClient/library/hidingSubjectOf';
+import { useMemo, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { setHidden } from "@ValenceClient/library/fetchHidden";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import type { Hidden } from "@ValenceContracts/schemas/Hidden";
+import type { HiddenSubject } from "@ValenceClient/library/fetchHidden";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { hidingSubjectOf } from "@ValenceClient/library/hidingSubjectOf";
 
 type Asked = HiddenSubject &
-  Pick<Hidden, 'title'> &
-  Partial<Pick<Hidden, 'artworkMediaId' | 'libraryKind' | 'libraryFlavour'>>;
+  Pick<Hidden, "title"> &
+  Partial<Pick<Hidden, "artworkMediaId" | "libraryKind" | "libraryFlavour">>;
 
 type Hiding = {
   entries: Hidden[];
   isHidden: (subject: HiddenSubject) => boolean;
   asking: Asked | null;
-  ask: (media: Pick<MediaSummary, 'id' | 'title' | 'seriesId' | 'seriesTitle'>) => void;
+  ask: (media: Pick<MediaSummary, "id" | "title" | "seriesId" | "seriesTitle">) => void;
   askLibrary: (
     libraryId: string,
     name: string,
@@ -118,7 +118,7 @@ const useHidden = (watcherId: string | null): Hiding => {
     },
     askLibrary: (libraryId, name, look) => {
       const asked: Asked = {
-        kind: 'library',
+        kind: "library",
         subjectId: libraryId,
         title: name,
         artworkMediaId: null,

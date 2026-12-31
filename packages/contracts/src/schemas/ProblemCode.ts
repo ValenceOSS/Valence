@@ -1,20 +1,20 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const PROBLEM_CODES = [
-  'MayNotWriteToLibrary',
-  'CannotSeeDownload',
-  'CloudflareRefusesAddress',
-  'CloudflareCheckFailed',
-  'IndexerFailing',
-  'VpnDown',
-  'VpnKeyRefused',
-  'RequestsUnreachable',
-  'RequestsSecretRefused',
-  'DownloadClientUnreachable',
-  'DownloadClientLoginRefused',
-  'ArrAppUnreachable',
-  'ArrAppKeyRefused',
-  'DownloadNeverWritten',
+  "MayNotWriteToLibrary",
+  "CannotSeeDownload",
+  "CloudflareRefusesAddress",
+  "CloudflareCheckFailed",
+  "IndexerFailing",
+  "VpnDown",
+  "VpnKeyRefused",
+  "RequestsUnreachable",
+  "RequestsSecretRefused",
+  "DownloadClientUnreachable",
+  "DownloadClientLoginRefused",
+  "ArrAppUnreachable",
+  "ArrAppKeyRefused",
+  "DownloadNeverWritten",
 ] as const;
 
 const ProblemCodeSchema = z.enum(PROBLEM_CODES);

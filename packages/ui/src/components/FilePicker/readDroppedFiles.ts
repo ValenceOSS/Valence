@@ -22,7 +22,7 @@ type Dropped = {
  * @returns The same file, now carrying its path.
  */
 const withPath = (file: File, path: string): File => {
-  Object.defineProperty(file, 'webkitRelativePath', { value: path, configurable: true });
+  Object.defineProperty(file, "webkitRelativePath", { value: path, configurable: true });
 
   return file;
 };
@@ -86,7 +86,7 @@ const filesBelow = async (entry: DroppedEntry): Promise<File[]> => {
   if (entry.isFile) {
     const file = await readFile(entry);
 
-    return file === null ? [] : [withPath(file, entry.fullPath.replace(/^\//, ''))];
+    return file === null ? [] : [withPath(file, entry.fullPath.replace(/^\//, ""))];
   }
 
   if (entry.isDirectory) {
@@ -120,7 +120,7 @@ const readDroppedFiles = async (transfer: Dropped): Promise<File[]> => {
   const found = (await Promise.all(entries.map(filesBelow))).flat();
 
   return found.map((file) =>
-    file.webkitRelativePath.split('/').length === 1 ? withPath(file, '') : file,
+    file.webkitRelativePath.split("/").length === 1 ? withPath(file, "") : file,
   );
 };
 

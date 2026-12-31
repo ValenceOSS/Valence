@@ -1,17 +1,16 @@
-import { useState } from 'react';
-import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { cn } from '@ValenceUI/cn';
-import { Icon } from '@ValenceUI/Icon';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { groupCategories } from './groupCategories';
-import type { CategoryPickerProps } from './CategoryPicker.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { useState } from "react";
+import { ChevronDown as ChevronDownIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
+import { groupCategories } from "./groupCategories";
+import type { CategoryPickerProps } from "./CategoryPicker.types";
+import { t } from "@ValenceI18n/t";
 
-const TURNS = 'transition-transform duration-[var(--duration-fast)] motion-reduce:transition-none';
+const TURNS = "transition-transform duration-[var(--duration-fast)] motion-reduce:transition-none";
 
 /**
  * Which of an indexer's categories it searches, as one row of its settings saying how many are
@@ -35,12 +34,12 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
 
   return (
     <div className="flex flex-col">
-      <SettingRow
-        title={say('common.categories')}
+      <ListRow
+        title={t("common.categories")}
         info={
           <SettingInfo
-            name={say('common.categories')}
-            detail={say('screens.adminArea.indexerDialog.onlySearchTheseChooseNoneTo')}
+            name={t("common.categories")}
+            detail={t("screens.adminArea.indexerDialog.onlySearchTheseChooseNoneTo")}
           />
         }
       >
@@ -53,11 +52,11 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
           }}
         >
           {chosen.length === 0
-            ? say('common.all')
-            : sayCount('common.count.selected', chosen.length)}
-          <Icon of={ChevronDownIcon} size={14} className={cn(TURNS, isOpen ? 'rotate-180' : '')} />
+            ? t("common.all")
+            : t("common.count.selected", { count: chosen.length })}
+          <Icon of={ChevronDownIcon} size={14} className={cn(TURNS, isOpen ? "rotate-180" : "")} />
         </Button>
-      </SettingRow>
+      </ListRow>
 
       {isOpen ? (
         <ul className="valence-well my-3 flex flex-col divide-y divide-[var(--surface-line)] rounded-xl">
@@ -74,7 +73,7 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
                   <Checkbox
                     label={group.name}
                     checked={isWhole}
-                    isMixed={count > 0 && !isWhole}
+                    indeterminate={count > 0 && !isWhole}
                     onCheckedChange={() => {
                       choose(ids, !isWhole);
                     }}
@@ -83,24 +82,23 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
 
                   {hasMembers ? (
                     <>
-                      <span className="text-xs text-text-muted tabular-nums">
-                        {say('common.doneOfTotal', {
+                      <span className="text-xs text-muted tabular-nums">
+                        {t("common.doneOfTotal", {
                           done: count.toString(),
                           total: ids.length.toString(),
                         })}
                       </span>
                       <Button
                         variant="subtle"
-                        size="none"
-                        isIconOnly
-                        hasTooltip={false}
+                        size="xs"
+                        tooltip={false}
                         aria-expanded={isGroupOpen}
-                        label={
+                        aria-label={
                           isGroupOpen
-                            ? say('screens.adminArea.mediaRequestsPanel.hideWhatTitleIsMadeOf', {
+                            ? t("screens.adminArea.mediaRequestsPanel.hideWhatTitleIsMadeOf", {
                                 title: group.name,
                               })
-                            : say('screens.adminArea.mediaRequestsPanel.showWhatTitleIsMadeOf', {
+                            : t("screens.adminArea.mediaRequestsPanel.showWhatTitleIsMadeOf", {
                                 title: group.name,
                               })
                         }
@@ -120,7 +118,7 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
                         <Icon
                           of={ChevronDownIcon}
                           size={16}
-                          className={cn(TURNS, isGroupOpen ? '' : '-rotate-90')}
+                          className={cn(TURNS, isGroupOpen ? "" : "-rotate-90")}
                         />
                       </Button>
                     </>
@@ -150,6 +148,6 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
   );
 };
 
-CategoryPicker.displayName = 'CategoryPicker';
+CategoryPicker.displayName = "CategoryPicker";
 
 export { CategoryPicker };

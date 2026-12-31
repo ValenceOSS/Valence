@@ -1,11 +1,11 @@
-import { say } from '@ValenceI18n/say';
-import type { Dialect } from './Dialect';
+import { t } from "@ValenceI18n/t";
+import type { Dialect } from "./Dialect";
 
 const DIALECTS: Readonly<Record<string, Dialect>> = {
-  'postgres:': 'postgres',
-  'postgresql:': 'postgres',
-  'mysql:': 'mysql',
-  'mariadb:': 'mysql',
+  "postgres:": "postgres",
+  "postgresql:": "postgres",
+  "mysql:": "mysql",
+  "mariadb:": "mysql",
 };
 
 /**
@@ -21,7 +21,7 @@ const dialectOfUrl = (databaseUrl: string): Dialect => {
   const dialect = DIALECTS[protocol];
 
   if (dialect === undefined) {
-    throw new Error(say('database.urlIsForAnotherDatabase', { protocol }));
+    throw new Error(t("database.urlIsForAnotherDatabase", { protocol }));
   }
 
   return dialect;

@@ -1,6 +1,6 @@
-import { getRealtimeClient } from '@ValenceClient/realtime/getRealtimeClient';
-import { PlaybackEventSchema } from '@ValenceContracts/schemas/MusicRemote';
-import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
+import { getRealtimeClient } from "@ValenceClient/realtime/getRealtimeClient";
+import { PlaybackEventSchema } from "@ValenceContracts/schemas/MusicRemote";
+import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
 
 /**
  * Hears that this person's devices have changed — one opened or closed, or said it is playing or
@@ -14,11 +14,11 @@ import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClien
  * @returns The function that stops listening.
  */
 const watchDeviceChanges = (
-  which: 'musicDevicesChanged' | 'videoDevicesChanged',
+  which: "musicDevicesChanged" | "videoDevicesChanged",
   onChanged: () => void,
   client: RealtimeClient = getRealtimeClient(),
 ): (() => void) =>
-  client.subscribe('playback', (event) => {
+  client.subscribe("playback", (event) => {
     const parsed = PlaybackEventSchema.safeParse(event.payload);
 
     if (parsed.success && parsed.data.kind === which) {

@@ -1,11 +1,11 @@
-import { FlatList, StyleSheet, Text } from 'react-native';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { TrackRow } from '@ValenceTv/components/TrackRow/TrackRow';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { QueuePanelProps } from './QueuePanel.types';
-import { say } from '@ValenceI18n/say';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { FlatList, StyleSheet, Text } from "react-native";
+import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
+import { TrackRow } from "@ValenceTv/components/TrackRow/TrackRow";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { QueuePanelProps } from "./QueuePanel.types";
+import { t } from "@ValenceI18n/t";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const WIDTH = 820;
 
@@ -21,12 +21,10 @@ const WIDTH = 820;
 const QueuePanel = ({ upcoming, picks, onJump }: QueuePanelProps) => (
   <FocusGuide style={styles.panel} trapsLeft trapsRight trapsUp trapsDown>
     <FadeIn>
-      <Text style={styles.title}>{say('common.upNext')}</Text>
+      <Text style={styles.title}>{t("common.upNext")}</Text>
 
       {upcoming.length === 0 ? (
-        <Text style={styles.empty}>
-          {say('tv.nowPlaying.queuePanel.nothingPlaysAfterThisSong')}
-        </Text>
+        <Text style={styles.empty}>{t("tv.nowPlaying.queuePanel.nothingPlaysAfterThisSong")}</Text>
       ) : (
         <FlatList
           data={upcoming}
@@ -51,24 +49,24 @@ const QueuePanel = ({ upcoming, picks, onJump }: QueuePanelProps) => (
   </FocusGuide>
 );
 
-QueuePanel.displayName = 'QueuePanel';
+QueuePanel.displayName = "QueuePanel";
 
 const styles = StyleSheet.create({
   panel: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     right: 0,
     bottom: 0,
     width: WIDTH,
     paddingTop: tokens.space.xl,
     paddingHorizontal: tokens.space.lg,
-    backgroundColor: 'rgba(12,12,12,0.92)',
+    backgroundColor: "rgba(12,12,12,0.92)",
   },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
-    fontWeight: '700',
+    fontWeight: "700",
     marginBottom: tokens.space.md,
     paddingHorizontal: tokens.space.md,
   },

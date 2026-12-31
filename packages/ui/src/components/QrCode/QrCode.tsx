@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { toDataURL } from 'qrcode';
-import { cn } from '@ValenceUI/cn';
-import type { QrCodeProps } from './QrCode.types';
+import { useEffect, useState } from "react";
+import { toDataURL } from "qrcode";
+import { cn } from "@ValenceUI/cn";
+import type { QrCodeProps } from "./QrCode.types";
 
 const DEFAULT_SIZE = 192;
 
@@ -41,7 +41,7 @@ const QrCode = ({ value, label, size = DEFAULT_SIZE, className }: QrCodeProps) =
   if (dataUrl === null) {
     return (
       <div
-        className={cn('rounded-md border border-border bg-surface-raised', className)}
+        className={cn("rounded-md border border-border bg-surface-raised", className)}
         style={{ width: size, height: size }}
       />
     );
@@ -53,11 +53,11 @@ const QrCode = ({ value, label, size = DEFAULT_SIZE, className }: QrCodeProps) =
       alt={label}
       width={size}
       height={size}
-      className={cn('rounded-md border border-border bg-on-scrim p-2', className)}
+      className={cn("rounded-md border border-border bg-on-scrim p-2", className)}
     />
   );
 };
 
-QrCode.displayName = 'QrCode';
+QrCode.displayName = "QrCode";
 
 export { QrCode };

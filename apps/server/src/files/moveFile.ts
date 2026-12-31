@@ -1,5 +1,5 @@
-import { copyFile, mkdir, rename, rm } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { copyFile, mkdir, rename, rm } from "node:fs/promises";
+import { dirname } from "node:path";
 
 /**
  * Moves one file, renaming it where both places are on one disk and copying it across then
@@ -14,7 +14,7 @@ const moveFile = async (from: string, to: string): Promise<void> => {
   try {
     await rename(from, to);
   } catch (error) {
-    if (!(error instanceof Error) || !('code' in error) || error.code !== 'EXDEV') {
+    if (!(error instanceof Error) || !("code" in error) || error.code !== "EXDEV") {
       throw error;
     }
 

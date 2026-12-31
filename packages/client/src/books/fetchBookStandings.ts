@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { BookStandingListSchema } from '@ValenceContracts/schemas/BookStanding';
-import type { BookStanding } from '@ValenceContracts/schemas/BookStanding';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { BookStandingListSchema } from "@ValenceContracts/schemas/BookStanding";
+import type { BookStanding } from "@ValenceContracts/schemas/BookStanding";
 
 /**
  * Reads where the watching profile has left its books: finished, put aside for later, or taken out
@@ -9,6 +9,6 @@ import type { BookStanding } from '@ValenceContracts/schemas/BookStanding';
  * @returns The standings, the latest first.
  */
 const fetchBookStandings = async (): Promise<BookStanding[]> =>
-  (await readFromServer('/api/book-standings', BookStandingListSchema)).standings;
+  (await readFromServer("/api/book-standings", BookStandingListSchema)).standings;
 
 export { fetchBookStandings };

@@ -1,25 +1,28 @@
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, StyleSheet, View, useWindowDimensions } from 'react-native';
-import type { ComponentRef } from 'react';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { ALayersMark } from '@ValenceMobile/components/ALayersMark/ALayersMark';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { pictureOnThisServer } from '@ValenceMobile/platform/pictureOnThisServer';
-import { readRememberedAppearance } from '@ValenceClient/appearance/readRememberedAppearance';
-import { NO_BRAND } from '@ValenceContracts/schemas/Brand';
-import { ALoadingBar } from '@ValenceMobile/components/ALoadingBar/ALoadingBar';
-import { THE_MARKS_PLACE } from '@ValenceMobile/components/ACarriedMark/THE_MARKS_PLACE';
-import { AWordOpening } from '@ValenceMobile/components/ASplash/components/AWordOpening/AWordOpening';
-import { THE_SPLASH_LANDS } from '@ValenceMobile/components/ASplash/THE_SPLASH_LANDS';
-import { LOCKUP } from '@ValenceMobile/theme/LOCKUP';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import type { ARectOnScreen } from '@ValenceMobile/hooks/useArrivingFrom.types';
-import type { ASplashProps } from './ASplash.types';
-import { say } from '@ValenceI18n/say';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Animated, Platform, StyleSheet, View, useWindowDimensions } from "react-native";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { ALayersMark } from "@ValenceMobile/components/ALayersMark/ALayersMark";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
+import { readRememberedAppearance } from "@ValenceClient/appearance/readRememberedAppearance";
+import { NO_BRAND } from "@ValenceContracts/schemas/Brand";
+import { ALoadingBar } from "@ValenceMobile/components/ALoadingBar/ALoadingBar";
+import { ACarried } from "@ValenceMobile/components/ACarried/ACarried";
+import { TheMark } from "@ValenceMobile/components/TheMark/TheMark";
+import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
+import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
+import { AWordOpening } from "@ValenceMobile/components/ASplash/components/AWordOpening/AWordOpening";
+import { THE_SPLASH_LANDS } from "@ValenceMobile/components/ASplash/THE_SPLASH_LANDS";
+import { THE_SPLASH_HOLDS_THE_MARK } from "@ValenceMobile/components/ASplash/THE_SPLASH_HOLDS_THE_MARK";
+import { LOCKUP } from "@ValenceMobile/theme/LOCKUP";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import type { ARectOnScreen } from "@ValenceMobile/carrying/makeTheCarried.types";
+import type { ASplashProps } from "./ASplash.types";
+import { t } from "@ValenceI18n/t";
 
-const GROUND = { dark: '#1c1c1c', light: '#ffffff' } as const;
+const GROUND = { dark: "#1c1c1c", light: "#ffffff" } as const;
 
 const MARK_HIGH = 36;
 
@@ -33,7 +36,7 @@ const CARD_OPENS_MS = 1200;
 
 const INSET = 12;
 
-const SCREEN_ROUND = 62;
+const SCREEN_ROUND = Platform.OS === "ios" && Platform.isPad ? 30 : 62;
 
 const CARD_ROUND = SCREEN_ROUND - INSET;
 
@@ -51,28 +54,27 @@ const BAR_FROM_THE_FOOT = 64;
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: CARD_ROUND,
     bottom: 0,
     left: 0,
-    overflow: 'hidden',
-    position: 'absolute',
+    overflow: "hidden",
+    position: "absolute",
     right: 0,
     top: 0,
   },
-  clip: { overflow: 'hidden', position: 'absolute' },
+  clip: { overflow: "hidden", position: "absolute" },
   face: {
-    alignItems: 'center',
+    alignItems: "center",
     bottom: 0,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
-  fixed: { position: 'absolute' },
+  fixed: { position: "absolute" },
   logo: { borderRadius: 8, height: MARK_HIGH, width: MARK_HIGH },
-  bar: { alignItems: 'center', left: 0, position: 'absolute', right: 0 },
-  row: { alignItems: 'center', flexDirection: 'row' },
+  bar: { alignItems: "center", left: 0, position: "absolute", right: 0 },
+  row: { alignItems: "center", flexDirection: "row" },
 });
 
 /**
@@ -85,8 +87,9 @@ const styles = StyleSheet.create({
  * Once the name has opened and held a moment, the ground around the card fades to
  * show the page, the mark flies off to its place on the page, the name fades, and where the home
  * has a featured card the splash card's edges and corners draw in onto it before fading over it.
- * Inset, its corners follow the screen's own, as a card inside a phone's rounded screen should. The mark is held until then,
- * so the page's own mark waits for it rather than showing twice.
+ * Inset, its corners follow the screen's own, as a card inside a phone's rounded screen should. The
+ * mark is the first place Valence's mark is shown, so the page's own mark waits for it rather than
+ * showing twice, and is carried on to the page's from here.
  *
  * Where the server was given a name and logo of its own, the last ones this phone was told of are
  * shown in place of Valence's, since the splash comes up before the server can be asked again.
@@ -98,15 +101,13 @@ const styles = StyleSheet.create({
 const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
   const { width, height } = useWindowDimensions();
   const isStill = usePrefersStillness();
-  const way = useContext(THE_MARKS_PLACE);
-  const colours = theColours[isDark ? 'dark' : 'light'];
+  const colours = theColours[isDark ? "dark" : "light"];
   const [brand] = useState(() => readRememberedAppearance()?.brand ?? NO_BRAND);
-  const name = brand.name ?? say('common.valence');
+  const name = brand.name ?? t("common.valence");
   const [hasLanded, setHasLanded] = useState(false);
   const [hasArrived, setHasArrived] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
   const [risen] = useState(() => new Animated.Value(0));
-  const [markHere] = useState(() => new Animated.Value(1));
   const [barShown] = useState(() => new Animated.Value(1));
   const [ground] = useState(() => new Animated.Value(1));
   const [cardShown] = useState(() => new Animated.Value(1));
@@ -114,13 +115,13 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
   const [left] = useState(() => new Animated.Value(0));
   const [right] = useState(() => new Animated.Value(0));
   const [bottom] = useState(() => new Animated.Value(0));
-  const [round] = useState(() => new Animated.Value(SCREEN_ROUND));
+  const [round] = useState(() => new Animated.Value(CARD_ROUND));
   const [faceShown] = useState(() => new Animated.Value(1));
   const [drawnIn] = useState(() => new Animated.Value(0));
   const [opening] = useState(() => new Animated.Value(0));
   const [wordWide, setWordWide] = useState(0);
   const [follows] = useState(() => ({
-    markShown: Animated.multiply(risen, markHere),
+    markShown: risen,
     markRises: risen.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }),
     left: Animated.multiply(left, -1),
     top: Animated.multiply(top, -1),
@@ -146,12 +147,15 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
     () => opening.interpolate({ inputRange: [0, 1], outputRange: [wordWide / 2, 0] }),
     [opening, wordWide],
   );
-  const markAt = useRef<ComponentRef<typeof View>>(null);
   const hasLeft = useRef(false);
 
-  useEffect(() => {
-    way.hold();
-  }, [way]);
+  useLayoutEffect(() => {
+    THE_SPLASH_HOLDS_THE_MARK.isHeld = true;
+
+    return () => {
+      THE_SPLASH_HOLDS_THE_MARK.isHeld = false;
+    };
+  }, []);
 
   useEffect(() => {
     Animated.timing(risen, {
@@ -229,23 +233,9 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
     }
 
     hasLeft.current = true;
+    THE_SPLASH_HOLDS_THE_MARK.isHeld = false;
 
-    const handOn = (from: ARectOnScreen | null) => {
-      way.release(from ?? { x: 0, y: 0, width: 0, height: 0 });
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          markHere.setValue(0);
-        });
-      });
-    };
-
-    if (markAt.current === null) {
-      handOn(null);
-    } else {
-      markAt.current.measureInWindow((x, y, wide, high) => {
-        handOn({ x, y, width: wide, height: high });
-      });
-    }
+    THE_CARRIED.carry([MARK_TAG]);
 
     Animated.timing(faceShown, {
       toValue: 0,
@@ -319,8 +309,6 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
     }
   }, [
     isLeaving,
-    way,
-    markHere,
     ground,
     faceShown,
     round,
@@ -338,14 +326,14 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
   return (
     <View
       style={StyleSheet.absoluteFill}
-      pointerEvents={isLeaving ? 'none' : 'auto'}
+      pointerEvents={isLeaving ? "none" : "auto"}
       accessibilityRole="progressbar"
-      accessibilityLabel={say('common.loading')}
+      accessibilityLabel={t("common.loading")}
     >
       <Animated.View
         style={[
           StyleSheet.absoluteFill,
-          { backgroundColor: GROUND[isDark ? 'dark' : 'light'], opacity: ground },
+          { backgroundColor: GROUND[isDark ? "dark" : "light"], opacity: ground },
         ]}
       />
 
@@ -358,6 +346,7 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
               style={[
                 styles.card,
                 {
+                  borderRadius: CARD_ROUND,
                   backgroundColor: colours.surface,
                   transform: [{ scaleX: scales.across }, { scaleY: scales.down }],
                 },
@@ -374,30 +363,30 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
               >
                 <Animated.View style={[styles.row, { transform: [{ translateX: slides }] }]}>
                   <Animated.View
-                    ref={markAt}
-                    collapsable={false}
                     style={{
                       opacity: follows.markShown,
                       transform: [{ translateY: follows.markRises }],
                     }}
                   >
-                    {brand.logo === null ? (
-                      <ALayersMark
-                        width={MARK_HIGH * WIDER_BY}
-                        height={MARK_HIGH}
-                        ink={colours.text}
-                        isAnimated
-                        loops={!isReady}
-                        label={say('common.valence')}
-                      />
-                    ) : (
-                      <ARemotePicture
-                        uri={pictureOnThisServer(brand.logo)}
-                        fit="contain"
-                        style={styles.logo}
-                        label={name}
-                      />
-                    )}
+                    <ACarried tag={MARK_TAG} draws={() => <TheMark high={MARK_HIGH} />}>
+                      {brand.logo === null ? (
+                        <ALayersMark
+                          width={MARK_HIGH * WIDER_BY}
+                          height={MARK_HIGH}
+                          ink={colours.text}
+                          isAnimated
+                          loops={!isReady}
+                          label={t("common.valence")}
+                        />
+                      ) : (
+                        <ARemotePicture
+                          uri={pictureOnThisServer(brand.logo)}
+                          fit="contain"
+                          style={styles.logo}
+                          label={name}
+                        />
+                      )}
+                    </ACarried>
                   </Animated.View>
 
                   <AWordOpening
@@ -432,6 +421,6 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
   );
 };
 
-ASplash.displayName = 'ASplash';
+ASplash.displayName = "ASplash";
 
 export { ASplash };

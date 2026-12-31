@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { ICON_NAMES } from './ICON_NAMES';
+import { z } from "zod";
+import { ICON_NAMES } from "./ICON_NAMES";
 
 const IconNameSchema = z.enum(ICON_NAMES);
 

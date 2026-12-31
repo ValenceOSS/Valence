@@ -1,16 +1,16 @@
-import { Radio } from '@keyline-icons/react-native';
-import { useQuery } from '@tanstack/react-query';
-import { usePlayStation } from '@ValenceClient/radio/usePlayStation';
-import { radioQueries } from '@ValenceClient/query/radioQueries';
-import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { RadioStation } from '@ValenceContracts/schemas/RadioStation';
-import type { PartOfAudio } from '@ValenceMobile/music/PartOfAudio';
-import { say } from '@ValenceI18n/say';
+import { Radio } from "@keyline-icons/react-native";
+import { useQuery } from "@tanstack/react-query";
+import { usePlayStation } from "@ValenceClient/radio/usePlayStation";
+import { radioQueries } from "@ValenceClient/query/radioQueries";
+import { AMusicTile } from "@ValenceMobile/components/AMusicTile/AMusicTile";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { RadioStation } from "@ValenceContracts/schemas/RadioStation";
+import type { PartOfAudio } from "@ValenceMobile/music/PartOfAudio";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The radio part of the audio tab: the stations this profile keeps and played lately and those
@@ -24,8 +24,8 @@ const useRadioPart = (isWanted: boolean): PartOfAudio => {
   const colours = useTheColours();
   const playStation = usePlayStation();
   const mine = useQuery({ ...radioQueries.mine(), enabled: isWanted });
-  const popular = useQuery({ ...radioQueries.search({ order: 'clickcount' }), enabled: isWanted });
-  const rising = useQuery({ ...radioQueries.search({ order: 'trend' }), enabled: isWanted });
+  const popular = useQuery({ ...radioQueries.search({ order: "clickcount" }), enabled: isWanted });
+  const rising = useQuery({ ...radioQueries.search({ order: "trend" }), enabled: isWanted });
 
   const aStation = (station: RadioStation, side?: number) => (
     <AMusicTile
@@ -54,13 +54,13 @@ const useRadioPart = (isWanted: boolean): PartOfAudio => {
     above: (
       <>
         {mine.isPending && popular.isPending ? <ASpinner colour={colours.textMuted} /> : null}
-        {shelfOf(say('common.yourStations'), mine.data?.favourites ?? [])}
-        {shelfOf(say('common.playedLately'), mine.data?.recent ?? [])}
-        {shelfOf(say('common.rising'), rising.data ?? [])}
-        <Words size="heading">{say('common.mostListenedTo')}</Words>
+        {shelfOf(t("common.yourStations"), mine.data?.favourites ?? [])}
+        {shelfOf(t("common.playedLately"), mine.data?.recent ?? [])}
+        {shelfOf(t("common.rising"), rising.data ?? [])}
+        <Words size="heading">{t("common.mostListenedTo")}</Words>
         {popular.isError ? (
           <>
-            <Words tone="muted">{say('common.theStationsCouldNotBeRead')}</Words>
+            <Words tone="muted">{t("common.theStationsCouldNotBeRead")}</Words>
             <Button
               tone="quiet"
               isBusy={popular.isFetching}
@@ -68,7 +68,7 @@ const useRadioPart = (isWanted: boolean): PartOfAudio => {
                 void popular.refetch();
               }}
             >
-              {say('common.tryAgain')}
+              {t("common.tryAgain")}
             </Button>
           </>
         ) : null}

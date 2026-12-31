@@ -1,5 +1,5 @@
 type SendRequest = {
-  method: 'POST' | 'PUT';
+  method: "POST" | "PUT";
   body: Blob;
   signal?: AbortSignal | undefined;
 };
@@ -23,7 +23,7 @@ type SendBody = (
 const sendBody: SendBody = async (address, { method, body, signal }, onSent) => {
   const request: RequestInit = {
     method,
-    headers: { 'content-type': 'application/octet-stream' },
+    headers: { "content-type": "application/octet-stream" },
     body,
     signal: signal ?? null,
   };

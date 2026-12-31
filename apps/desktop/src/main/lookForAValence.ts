@@ -1,4 +1,4 @@
-import { net } from 'electron';
+import { net } from "electron";
 
 const PORT = 8420;
 
@@ -33,7 +33,7 @@ const isAValence = async (
 ): Promise<boolean> => {
   try {
     const answered = await net.fetch(`${address}/api/health`, {
-      headers: { accept: 'application/json' },
+      headers: { accept: "application/json" },
       signal: AbortSignal.timeout(allowMs),
     });
 

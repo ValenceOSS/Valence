@@ -1,6 +1,5 @@
-import type { Share } from '@ValenceContracts/schemas/Share';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import type { Share } from "@ValenceContracts/schemas/Share";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says how often a link has been opened, against its allowance where it has one. The plural follows
@@ -14,14 +13,14 @@ const saidOpened = (share: Share): string => {
   const opened = share.views.toString();
 
   if (share.viewCap === null) {
-    return sayCount('common.count.times', share.views);
+    return t("common.count.times", { count: share.views });
   }
 
   const cap = share.viewCap.toString();
 
   return share.viewCap === 1
-    ? say('client.sharing.saidOpened.openedOf1Time', { opened })
-    : say('client.sharing.saidOpened.openedOfCapTimes', { opened, cap });
+    ? t("client.sharing.saidOpened.openedOf1Time", { opened })
+    : t("client.sharing.saidOpened.openedOfCapTimes", { opened, cap });
 };
 
 export { saidOpened };

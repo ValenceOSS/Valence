@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { ChevronDown as ChevronDownIcon } from "@keyline-icons/react";
 import {
   BookOpen as BookOpenIcon,
   ClipboardList as ClipboardListIcon,
@@ -17,18 +17,18 @@ import {
   Server as ServerIcon,
   Smartphone as SmartphoneIcon,
   Tv as TvIcon,
-} from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Link } from '@ValenceUI/Link';
-import { cn } from '@ValenceUI/cn';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { readReleaseNotes } from '@ValenceScreens/admin/readReleaseNotes';
-import { say } from '@ValenceI18n/say';
-import type { ReleaseSection } from '@ValenceScreens/admin/readReleaseNotes';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
-import type { ReleaseEntryProps } from './ReleaseEntry.types';
+} from "@keyline-icons/react/fill";
+import { Badge } from "@ValenceUI/Badge";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { Link } from "@ValenceUI/Link";
+import { cn } from "@ValenceUI/cn";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import { readReleaseNotes } from "@ValenceScreens/admin/readReleaseNotes";
+import { t } from "@ValenceI18n/t";
+import type { ReleaseSection } from "@ValenceScreens/admin/readReleaseNotes";
+import type { IconGlyph } from "@ValenceUI/Icon.types";
+import type { ReleaseEntryProps } from "./ReleaseEntry.types";
 
 const SCOPE_ICONS: Record<string, IconGlyph> = {
   auth: LockIcon,
@@ -54,12 +54,12 @@ const SCOPE_ICONS: Record<string, IconGlyph> = {
  * @returns Its mark, or a generic one for a part without its own.
  */
 const iconOfScope = (scope: string): IconGlyph =>
-  SCOPE_ICONS[scope.split(',')[0]?.trim() ?? ''] ?? CodeIcon;
+  SCOPE_ICONS[scope.split(",")[0]?.trim() ?? ""] ?? CodeIcon;
 
-const SECTION_NAMES: Record<Exclude<ReleaseSection['kind'], 'written'>, string> = {
-  added: say('common.added'),
-  fixed: say('screens.adminArea.updatesPanel.releaseEntry.fixed'),
-  other: say('screens.adminArea.updatesPanel.releaseEntry.otherChanges'),
+const SECTION_NAMES: Record<Exclude<ReleaseSection["kind"], "written">, string> = {
+  added: t("common.added"),
+  fixed: t("screens.adminArea.updatesPanel.releaseEntry.fixed"),
+  other: t("screens.adminArea.updatesPanel.releaseEntry.otherChanges"),
 };
 
 /**
@@ -85,10 +85,10 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
         aria-expanded={isOpen}
         label={
           isOpen
-            ? say('screens.adminArea.updatesPanel.releaseEntry.hideWhatChangedInVersion', {
+            ? t("screens.adminArea.updatesPanel.releaseEntry.hideWhatChangedInVersion", {
                 version: release.version,
               })
-            : say('screens.adminArea.updatesPanel.releaseEntry.showWhatChangedInVersion', {
+            : t("screens.adminArea.updatesPanel.releaseEntry.showWhatChangedInVersion", {
                 version: release.version,
               })
         }
@@ -102,8 +102,8 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
           of={ChevronDownIcon}
           size={16}
           className={cn(
-            'shrink-0 text-text-muted transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none',
-            isOpen ? '' : '-rotate-90',
+            "shrink-0 text-text-muted transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none",
+            isOpen ? "" : "-rotate-90",
           )}
         />
 
@@ -111,11 +111,11 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
 
         {release.isCurrent ? (
           <Badge size="sm" tone="quiet">
-            {say('common.thisServer')}
+            {t("common.thisServer")}
           </Badge>
         ) : release.isNewer ? (
           <Badge size="sm" tone="warning">
-            {say('screens.adminArea.updatesPanel.releaseEntry.newer')}
+            {t("screens.adminArea.updatesPanel.releaseEntry.newer")}
           </Badge>
         ) : null}
 
@@ -130,7 +130,7 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
         {isOpen ? (
           <motion.div
             initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
+            animate={{ height: "auto", opacity: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
             transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
             className="overflow-hidden"
@@ -138,29 +138,29 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
             <div className="flex flex-col gap-4 pt-1 pe-2 pb-4 ps-[2.125rem] max-sm:ps-0">
               {notes.length === 0 ? (
                 <p className="text-sm text-text-muted">
-                  {say('screens.adminArea.updatesPanel.releaseEntry.noNotesForThisRelease')}
+                  {t("screens.adminArea.updatesPanel.releaseEntry.noNotesForThisRelease")}
                 </p>
               ) : (
                 notes.map((section) => (
                   <section
-                    key={section.kind === 'written' ? section.heading : section.kind}
+                    key={section.kind === "written" ? section.heading : section.kind}
                     className="flex flex-col gap-2"
                   >
-                    {section.kind === 'written' && section.heading === '' ? null : (
+                    {section.kind === "written" && section.heading === "" ? null : (
                       <h3 className="text-[0.8125rem] font-medium text-text">
-                        {section.kind === 'written' ? section.heading : SECTION_NAMES[section.kind]}
+                        {section.kind === "written" ? section.heading : SECTION_NAMES[section.kind]}
                       </h3>
                     )}
 
                     <ul className="flex list-disc flex-col gap-2 ps-5 text-sm text-text-muted marker:text-text-muted/60">
                       {(openSections.has(
-                        section.kind === 'written' ? section.heading : section.kind,
+                        section.kind === "written" ? section.heading : section.kind,
                       )
                         ? section.points
                         : section.points.slice(0, 10)
                       ).map((point) => (
                         <li
-                          key={`${point.scope ?? ''}${point.text}`}
+                          key={`${point.scope ?? ""}${point.text}`}
                           className="leading-relaxed [overflow-wrap:anywhere]"
                         >
                           {point.scope === null ? null : (
@@ -181,7 +181,7 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
                               href={point.pull.url}
                               className="ms-1.5 text-xs tabular-nums text-text-muted"
                             >
-                              {say('screens.adminArea.updatesPanel.releaseEntry.pullNumber', {
+                              {t("screens.adminArea.updatesPanel.releaseEntry.pullNumber", {
                                 number: point.pull.number,
                               })}
                             </Link>
@@ -189,7 +189,7 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
 
                           {point.author === null ? null : (
                             <span className="ms-1.5 text-xs text-text-muted">
-                              {say('screens.adminArea.updatesPanel.releaseEntry.byAuthor', {
+                              {t("screens.adminArea.updatesPanel.releaseEntry.byAuthor", {
                                 name: point.author,
                               })}
                             </span>
@@ -200,7 +200,7 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
 
                     {section.points.length <= 10 ||
                     openSections.has(
-                      section.kind === 'written' ? section.heading : section.kind,
+                      section.kind === "written" ? section.heading : section.kind,
                     ) ? null : (
                       <Button
                         variant="ghost"
@@ -210,12 +210,12 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
                           setOpenSections(
                             new Set([
                               ...openSections,
-                              section.kind === 'written' ? section.heading : section.kind,
+                              section.kind === "written" ? section.heading : section.kind,
                             ]),
                           );
                         }}
                       >
-                        {say('screens.adminArea.releaseEntry.showAllCount', {
+                        {t("screens.adminArea.releaseEntry.showAllCount", {
                           count: section.points.length.toString(),
                         })}
                       </Button>
@@ -225,7 +225,7 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
               )}
 
               <Link href={release.url} className="self-start text-sm">
-                {say('screens.adminArea.updatesPanel.readItOnGitHub')}
+                {t("screens.adminArea.updatesPanel.readItOnGitHub")}
               </Link>
             </div>
           </motion.div>
@@ -235,6 +235,6 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
   );
 };
 
-ReleaseEntry.displayName = 'ReleaseEntry';
+ReleaseEntry.displayName = "ReleaseEntry";
 
 export { ReleaseEntry };

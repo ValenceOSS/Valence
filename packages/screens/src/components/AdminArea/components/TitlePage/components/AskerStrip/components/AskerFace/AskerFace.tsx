@@ -1,6 +1,6 @@
-import { cn } from '@ValenceUI/cn';
-import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
-import type { AskerFaceProps } from './AskerFace.types';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { AccountFace } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace";
+import type { AskerFaceProps } from "./AskerFace.types";
 
 /**
  * The face of somebody who asked for a title: their account's, or their initial where they have no
@@ -16,18 +16,18 @@ const AskerFace = ({ asker, accounts, size }: AskerFaceProps) => {
   return (
     <span
       className={cn(
-        'flex shrink-0 overflow-hidden rounded-full ring-2 ring-[var(--card-face)]',
-        size === 'sm' ? 'size-6 [&>*]:size-6' : 'size-8',
+        "flex shrink-0 overflow-hidden rounded-full",
+        size === "sm" ? "size-6 [&>*]:size-6" : "size-8",
       )}
     >
       {account === undefined ? (
         <span
           className={cn(
-            'flex size-full items-center justify-center rounded-full bg-subtle font-semibold text-text',
-            size === 'sm' ? 'text-[0.625rem]' : 'text-sm',
+            "flex size-full items-center justify-center rounded-full bg-subtle font-semibold text-text",
+            size === "sm" ? "text-[0.625rem]" : "text-sm",
           )}
         >
-          {((asker.askingProfile?.name ?? asker.name).trim()[0] ?? '?').toUpperCase()}
+          {((asker.askingProfile?.name ?? asker.name).trim()[0] ?? "?").toUpperCase()}
         </span>
       ) : (
         <AccountFace account={account} />
@@ -36,6 +36,6 @@ const AskerFace = ({ asker, accounts, size }: AskerFaceProps) => {
   );
 };
 
-AskerFace.displayName = 'AskerFace';
+AskerFace.displayName = "AskerFace";
 
 export { AskerFace };

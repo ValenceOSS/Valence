@@ -1,8 +1,9 @@
-import { STILL_WATCHING_DEFAULT } from '@ValenceContracts/schemas/StillWatching';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { fitProfileName } from './fitProfileName';
-import type { Household } from '@ValenceContracts/schemas/Household';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
+import { STILL_WATCHING_DEFAULT } from "@ValenceContracts/schemas/StillWatching";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import { fitProfileName } from "./fitProfileName";
+import type { Household } from "@ValenceContracts/schemas/Household";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**
  * Draws an account that holds no profile yet as a face on the way in, under the id kept for it
@@ -29,10 +30,11 @@ const faceBeforeAnyProfile = (
   prefersBestCopy: false,
   showsSeasonalRows: true,
   skipsIntros: false,
+  showsOnScreen: true,
   language: null,
   isOwner: true,
   hasPin: false,
-  mayRequest: true,
+  ...NO_PROFILE_CONTROLS,
   createdAt,
   updatedAt: face.updatedAt,
   pictureUrl: `/api/profiles/${wayInId}/household?v=${encodeURIComponent(face.updatedAt)}`,

@@ -1,23 +1,23 @@
-import { randomUUID } from 'node:crypto';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { sendWebPush } from './sendWebPush';
+import { randomUUID } from "node:crypto";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { t } from "@ValenceI18n/t";
+import { sendWebPush } from "./sendWebPush";
 import type {
   NotificationEvent,
   NotificationPicture,
-} from '@ValenceContracts/schemas/Notification';
-import type { NotificationRecipient, NotificationStore } from './NotificationStore';
-import type { VapidKeys, WebPushSender } from './sendWebPush';
-import type { PushDeliveries } from './createPushDeliveries';
-import type { PushRelay } from './createPushRelay';
-import { say } from '@ValenceI18n/say';
-import { isPublicWebAddress } from '@ValenceServer/live/isPublicWebAddress';
-import type { Resolve } from '@ValenceServer/live/isPublicWebAddress';
+} from "@ValenceContracts/schemas/Notification";
+import type { NotificationRecipient, NotificationStore } from "./NotificationStore";
+import type { VapidKeys, WebPushSender } from "./sendWebPush";
+import type { PushDeliveries } from "./createPushDeliveries";
+import type { PushRelay } from "./createPushRelay";
+import { isPublicWebAddress } from "@ValenceServer/live/isPublicWebAddress";
+import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
 
 type NotifyHouseholdOptions = {
   store: NotificationStore;
   event: NotificationEvent;
-  title: Said;
-  body: Said;
+  title: Message;
+  body: Message;
   link: string | null;
   picture?: NotificationPicture | null;
   vapid: VapidKeys | null;
@@ -79,7 +79,7 @@ const notifyHousehold = async ({
     );
 
   try {
-    const wantInApp = meant(await store.listWanting(event, 'inApp'));
+    const wantInApp = meant(await store.listWanting(event, "inApp"));
 
     await store.notify(
       wantInApp.flatMap((userId): NotificationRecipient[] => {
@@ -97,7 +97,7 @@ const notifyHousehold = async ({
     }
 
     const wantPush =
-      vapid === null && phones === undefined ? [] : meant(await store.listWanting(event, 'push'));
+      vapid === null && phones === undefined ? [] : meant(await store.listWanting(event, "push"));
 
     for (const userId of wantPush) {
       const profiles = profilesOf?.get(userId) ?? [];
@@ -120,7 +120,7 @@ const notifyHousehold = async ({
             { event, title, body, link },
           );
 
-          if ((await phones.relay.wake(phone, deliveryId)) === 'gone') {
+          if ((await phones.relay.wake(phone, deliveryId)) === "gone") {
             await store.removePhone(userId, phone.token);
           }
         }
@@ -141,7 +141,7 @@ const notifyHousehold = async ({
             send,
           );
 
-          if (outcome === 'gone') {
+          if (outcome === "gone") {
             await store.removePushEndpoint(userId, endpoint.endpoint);
           }
         }
@@ -151,7 +151,7 @@ const notifyHousehold = async ({
     onProblem?.(
       error instanceof Error
         ? error.message
-        : say('server.notifications.notifyHousehold.theHouseholdCouldNotBeTold'),
+        : t("server.notifications.notifyHousehold.theHouseholdCouldNotBeTold"),
     );
   }
 };

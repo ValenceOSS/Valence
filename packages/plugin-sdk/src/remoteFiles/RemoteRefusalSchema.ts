@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { REMOTE_REFUSAL_REASONS } from './REMOTE_REFUSAL_REASONS';
+import { z } from "zod";
+import { REMOTE_REFUSAL_REASONS } from "./REMOTE_REFUSAL_REASONS";
 
 const RemoteRefusalSchema = z.object({
   reason: z.enum(REMOTE_REFUSAL_REASONS),
@@ -8,7 +8,7 @@ const RemoteRefusalSchema = z.object({
 
 type RemoteRefusal = z.infer<typeof RemoteRefusalSchema>;
 
-type RemoteRefusalReason = RemoteRefusal['reason'];
+type RemoteRefusalReason = RemoteRefusal["reason"];
 
 export type { RemoteRefusal, RemoteRefusalReason };
 

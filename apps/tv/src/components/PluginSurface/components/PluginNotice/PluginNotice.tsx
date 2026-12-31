@@ -1,8 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { PluginNoticeProps } from './PluginNotice.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { PluginNoticeProps } from "./PluginNotice.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const styles = StyleSheet.create({
   notice: {
@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });
 
@@ -30,16 +30,16 @@ const styles = StyleSheet.create({
  */
 const PluginNotice = ({ tone, title, text }: PluginNoticeProps) => {
   const ink =
-    tone === 'danger'
+    tone === "danger"
       ? tokens.colours.danger
-      : tone === 'success'
+      : tone === "success"
         ? tokens.colours.success
         : tokens.colours.accent;
 
   return (
     <View
       accessible
-      accessibilityRole={tone === 'danger' || tone === 'warning' ? 'alert' : 'summary'}
+      accessibilityRole={tone === "danger" || tone === "warning" ? "alert" : "summary"}
       style={[
         styles.notice,
         { backgroundColor: withAlpha(ink, 0.12), borderColor: withAlpha(ink, 0.4) },
@@ -51,6 +51,6 @@ const PluginNotice = ({ tone, title, text }: PluginNoticeProps) => {
   );
 };
 
-PluginNotice.displayName = 'PluginNotice';
+PluginNotice.displayName = "PluginNotice";
 
 export { PluginNotice };

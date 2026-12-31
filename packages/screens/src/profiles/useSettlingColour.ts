@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import type { ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
+import { useEffect, useRef, useState } from "react";
+import type { ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
 
 const COLOUR_SETTLES_AFTER = 500;
 

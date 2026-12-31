@@ -1,11 +1,11 @@
-import { useRef, useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { TextFieldProps } from './TextField.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useRef, useState } from "react";
+import { StyleSheet, Text, TextInput, View } from "react-native";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { TextFieldProps } from "./TextField.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
-const HIDDEN_AS = '•';
+const HIDDEN_AS = "•";
 
 const LIFTS_TO = 1.02;
 
@@ -38,7 +38,7 @@ const TextField = ({
   isSecret = false,
   placeholder,
   hasPreferredFocus = false,
-  keyboardType = 'default',
+  keyboardType = "default",
 }: TextFieldProps) => {
   const typing = useRef<TextInput>(null);
   const [typed, setTyped] = useState(value);
@@ -58,8 +58,8 @@ const TextField = ({
       >
         {(isFocused) => (
           <View style={[styles.box, isFocused && styles.focused]}>
-            <Text numberOfLines={1} style={[styles.text, shown === '' && styles.placeholder]}>
-              {shown === '' ? (placeholder ?? '') : shown}
+            <Text numberOfLines={1} style={[styles.text, shown === "" && styles.placeholder]}>
+              {shown === "" ? (placeholder ?? "") : shown}
             </Text>
           </View>
         )}
@@ -86,19 +86,19 @@ const TextField = ({
   );
 };
 
-TextField.displayName = 'TextField';
+TextField.displayName = "TextField";
 
 const styles = StyleSheet.create({
-  field: { gap: tokens.space.xs, alignSelf: 'stretch' },
+  field: { gap: tokens.space.xs, alignSelf: "stretch" },
   label: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   box: {
     height: 88,
-    justifyContent: 'center',
+    justifyContent: "center",
     paddingHorizontal: tokens.space.md,
     borderRadius: tokens.radii.md,
     borderWidth: 2,
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   focused: { borderColor: tokens.colours.text, backgroundColor: tokens.colours.active },
   text: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.text, fontSize: tokens.type.body },
   placeholder: { color: tokens.colours.muted },
-  typing: { position: 'absolute', width: 1, height: 1, opacity: 0 },
+  typing: { position: "absolute", width: 1, height: 1, opacity: 0 },
 });
 
 export { TextField };

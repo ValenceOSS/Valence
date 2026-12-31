@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
-const STORAGE_KEY = 'valence.getStarted';
+const STORAGE_KEY = "valence.getStarted";
 
 const ProgressSchema = z.object({
   done: z.array(z.string()).default([]),

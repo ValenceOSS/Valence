@@ -1,7 +1,7 @@
-import { chooseTheLayout } from '@ValenceClient/platform/chooseTheLayout';
-import { runsTheWebApp } from '@ValenceCore/functions/runsTheWebApp';
-import { LAYOUT_ON_TRIAL_COOKIE } from '@ValenceCore/functions/LAYOUT_ON_TRIAL_COOKIE';
-import type { toTheDesktopLayout as onTheTelevision } from '@ValenceTv/platform/toTheDesktopLayout';
+import { chooseTheLayout } from "@ValenceClient/platform/chooseTheLayout";
+import { runsTheWebApp } from "@ValenceCore/functions/runsTheWebApp";
+import { LAYOUT_ON_TRIAL_COOKIE } from "@ValenceCore/functions/LAYOUT_ON_TRIAL_COOKIE";
+import type { toTheDesktopLayout as onTheTelevision } from "@ValenceTv/platform/toTheDesktopLayout";
 
 /**
  * How to switch this television's browser to the web app's layout, from now on, where the web app
@@ -20,7 +20,7 @@ const toTheDesktopLayout: typeof onTheTelevision = (
   runsTheWebApp(userAgent)
     ? () => {
         page.cookie = `${LAYOUT_ON_TRIAL_COOKIE}=1; path=/; samesite=lax`;
-        chooseTheLayout('web', page);
+        chooseTheLayout("web", page);
       }
     : null;
 

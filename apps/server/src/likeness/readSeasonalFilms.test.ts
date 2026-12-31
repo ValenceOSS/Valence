@@ -1,12 +1,12 @@
-import { eq } from 'drizzle-orm';
-import { describe, expect, it } from 'vitest';
-import { mediaItem, viewerProfile } from '#dialect/Schema';
-import { aHousehold } from '@ValenceServer/testing/aHousehold';
-import { aMediaItemRow } from '@ValenceServer/testing/aMediaItemRow';
-import { indexLikeness } from './indexLikeness';
-import type { Likeness, TitleKind } from './Likeness';
-import { readSeasonalFilms } from './readSeasonalFilms';
-import { OCCASION_KEYWORDS } from '@ValenceServer/library/OCCASION_KEYWORDS';
+import { eq } from "drizzle-orm";
+import { describe, expect, it } from "vitest";
+import { mediaItem, viewerProfile } from "#dialect/Schema";
+import { aHousehold } from "@ValenceServer/testing/aHousehold";
+import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
+import { indexLikeness } from "./indexLikeness";
+import type { Likeness, TitleKind } from "./Likeness";
+import { readSeasonalFilms } from "./readSeasonalFilms";
+import { OCCASION_KEYWORDS } from "@ValenceServer/library/OCCASION_KEYWORDS";
 
 const STARTING_POSTGRES_MS = 60_000;
 
@@ -39,11 +39,11 @@ const known = (kind: TitleKind, catalogueId: string, likeness: Likeness) => ({
 });
 
 const INDEX = indexLikeness([
-  known('film', '100', keyedBy(OCCASION_KEYWORDS.christmas.christmas)),
-  known('film', '101', keyedBy(OCCASION_KEYWORDS.christmas.santaClaus, 42)),
-  known('film', '102', keyedBy(OCCASION_KEYWORDS.halloween.halloween)),
-  known('film', '103', keyedBy(42)),
-  known('series', '104', keyedBy(OCCASION_KEYWORDS.christmas.christmas)),
+  known("film", "100", keyedBy(OCCASION_KEYWORDS.christmas.christmas)),
+  known("film", "101", keyedBy(OCCASION_KEYWORDS.christmas.santaClaus, 42)),
+  known("film", "102", keyedBy(OCCASION_KEYWORDS.halloween.halloween)),
+  known("film", "103", keyedBy(42)),
+  known("series", "104", keyedBy(OCCASION_KEYWORDS.christmas.christmas)),
 ]);
 
 /**
@@ -56,107 +56,107 @@ const aFestiveHousehold = async () => {
   const household = await aHousehold();
 
   await household.db.insert(mediaItem).values([
-    { ...aMediaItemRow('elf', 'films'), externalId: '100', rating: 6.5 },
-    { ...aMediaItemRow('elf-4k', 'films'), externalId: '100', rating: 6.5 },
-    { ...aMediaItemRow('santa', 'films'), externalId: '101', rating: 8 },
-    { ...aMediaItemRow('pumpkin', 'films'), externalId: '102', rating: 9 },
-    { ...aMediaItemRow('plain', 'films'), externalId: '103', rating: 9 },
-    { ...aMediaItemRow('special', 'films'), externalId: '104', seriesTitle: 'A Show' },
+    { ...aMediaItemRow("elf", "films"), externalId: "100", rating: 6.5 },
+    { ...aMediaItemRow("elf-4k", "films"), externalId: "100", rating: 6.5 },
+    { ...aMediaItemRow("santa", "films"), externalId: "101", rating: 8 },
+    { ...aMediaItemRow("pumpkin", "films"), externalId: "102", rating: 9 },
+    { ...aMediaItemRow("plain", "films"), externalId: "103", rating: 9 },
+    { ...aMediaItemRow("special", "films"), externalId: "104", seriesTitle: "A Show" },
   ]);
 
   return household;
 };
 
-describe('readSeasonalFilms', { timeout: STARTING_POSTGRES_MS }, () => {
-  it('reads the films of the season, best rated first, each film once', async () => {
+describe("readSeasonalFilms", { timeout: STARTING_POSTGRES_MS }, () => {
+  it("reads the films of the season, best rated first, each film once", async () => {
     const { db, viewer } = await aFestiveHousehold();
 
     const films = await readSeasonalFilms({
       db,
       viewer,
       index: INDEX,
-      season: 'christmas',
+      season: "christmas",
       limit: 10,
     });
 
-    expect(films.map((film) => film.id)).toStrictEqual(['santa', 'elf']);
+    expect(films.map((film) => film.id)).toStrictEqual(["santa", "elf"]);
   });
 
-  it('reads another season by its own keywords', async () => {
+  it("reads another season by its own keywords", async () => {
     const { db, viewer } = await aFestiveHousehold();
 
     const films = await readSeasonalFilms({
       db,
       viewer,
       index: INDEX,
-      season: 'halloween',
+      season: "halloween",
       limit: 10,
     });
 
-    expect(films.map((film) => film.id)).toStrictEqual(['pumpkin']);
+    expect(films.map((film) => film.id)).toStrictEqual(["pumpkin"]);
   });
 
-  it('leaves out a film with a genre the profile keeps off its home page', async () => {
+  it("leaves out a film with a genre the profile keeps off its home page", async () => {
     const { db, viewer } = await aFestiveHousehold();
 
     await db
       .update(mediaItem)
-      .set({ genres: ['Animation'] })
-      .where(eq(mediaItem.id, 'santa'));
+      .set({ genres: ["Animation"] })
+      .where(eq(mediaItem.id, "santa"));
 
     const films = await readSeasonalFilms({
       db,
       viewer,
       index: INDEX,
-      season: 'christmas',
+      season: "christmas",
       limit: 10,
-      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Animation'], leftOutSections: [] },
+      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ["Animation"], leftOutSections: [] },
     });
 
-    expect(films.map((film) => film.id)).toStrictEqual(['elf']);
+    expect(films.map((film) => film.id)).toStrictEqual(["elf"]);
   });
 
-  it('takes no more than asked for', async () => {
+  it("takes no more than asked for", async () => {
     const { db, viewer } = await aFestiveHousehold();
 
     const films = await readSeasonalFilms({
       db,
       viewer,
       index: INDEX,
-      season: 'christmas',
+      season: "christmas",
       limit: 1,
     });
 
-    expect(films.map((film) => film.id)).toStrictEqual(['santa']);
+    expect(films.map((film) => film.id)).toStrictEqual(["santa"]);
   });
 
-  it('reads nothing for a profile that turned the seasonal rows off', async () => {
+  it("reads nothing for a profile that turned the seasonal rows off", async () => {
     const { db, viewer } = await aFestiveHousehold();
 
     await db
       .update(viewerProfile)
       .set({ showsSeasonalRows: false })
-      .where(eq(viewerProfile.id, 'pat'));
+      .where(eq(viewerProfile.id, "pat"));
 
     const films = await readSeasonalFilms({
       db,
       viewer,
       index: INDEX,
-      season: 'christmas',
+      season: "christmas",
       limit: 10,
     });
 
     expect(films).toStrictEqual([]);
   });
 
-  it('reads the films for somebody watching without a profile', async () => {
+  it("reads the films for somebody watching without a profile", async () => {
     const { db } = await aFestiveHousehold();
 
     const films = await readSeasonalFilms({
       db,
-      viewer: { kind: 'account', accountId: 'account', profileId: null, isAdministrator: true },
+      viewer: { kind: "account", accountId: "account", profileId: null, isAdministrator: true },
       index: INDEX,
-      season: 'christmas',
+      season: "christmas",
       limit: 10,
     });
 

@@ -1,10 +1,10 @@
-import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { pathInLibrary } from '@ValenceScreens/components/AdminArea/pathInLibrary';
-import { folderOfUnreadable } from './folderOfUnreadable';
-import { nameOfUnreadable } from './nameOfUnreadable';
-import type { ShelfItem } from './ShelfItem.types';
+import type { UnreadableFile } from "@ValenceContracts/schemas/LibraryHealth";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { pathInLibrary } from "@ValenceScreens/components/AdminArea/pathInLibrary";
+import { folderOfUnreadable } from "./folderOfUnreadable";
+import { nameOfUnreadable } from "./nameOfUnreadable";
+import type { ShelfItem } from "./ShelfItem.types";
 
 /**
  * A file a scan could not add to a shelf of books or albums, or a folder it could not open, as a row
@@ -24,8 +24,8 @@ const shelfItemOfUnreadable = (
   id: `unreadable:${file.path}`,
   name: nameOfUnreadable(file, libraryPath),
   year: null,
-  detail: say('screens.adminArea.mediaPanel.notInTheLibraryReason', {
-    reason: sayAgain(file.reason),
+  detail: t("screens.adminArea.mediaPanel.notInTheLibraryReason", {
+    reason: translateMessage(file.reason),
   }),
   cover: null,
   isSquare,

@@ -1,11 +1,11 @@
-import { useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { Image } from 'expo-image';
-import { thumbnailAt } from '@ValenceClient/playback/fetchTrickplay';
-import { onTheServer } from '@ValenceTv/platform/theServersOrigin';
-import { signedHeadersFor } from '@ValenceTv/platform/theSessionToken';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { TrickplayThumbProps } from './TrickplayThumb.types';
+import { useMemo } from "react";
+import { StyleSheet, View } from "react-native";
+import { Image } from "expo-image";
+import { thumbnailAt } from "@ValenceClient/playback/fetchTrickplay";
+import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
+import { signedHeadersFor } from "@ValenceTv/platform/theSessionToken";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { TrickplayThumbProps } from "./TrickplayThumb.types";
 
 /**
  * The picture at a moment in a title, cut from the sprite sheets the server keeps of it: the sheet
@@ -51,7 +51,7 @@ const TrickplayThumb = ({ trickplay, seconds, width }: TrickplayThumbProps) => {
         cachePolicy="memory-disk"
         contentFit="fill"
         style={{
-          position: 'absolute',
+          position: "absolute",
           width: sheet.width * grows,
           height: sheet.height * grows,
           left: -tile.x * grows,
@@ -62,15 +62,15 @@ const TrickplayThumb = ({ trickplay, seconds, width }: TrickplayThumbProps) => {
   );
 };
 
-TrickplayThumb.displayName = 'TrickplayThumb';
+TrickplayThumb.displayName = "TrickplayThumb";
 
 const styles = StyleSheet.create({
   window: {
-    overflow: 'hidden',
+    overflow: "hidden",
     borderRadius: tokens.radii.lg,
     backgroundColor: tokens.colours.raised,
     borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.9)',
+    borderColor: "rgba(255,255,255,0.9)",
   },
 });
 

@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { Animated } from 'react-native';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import type { ARisingProps } from './ARising.types';
+import { useEffect, useState } from "react";
+import { Animated } from "react-native";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import type { ARisingProps } from "./ARising.types";
 
 const RISES_BY = 18;
 
@@ -66,11 +66,11 @@ const ARising = ({
   return (
     <Animated.View
       style={{
-        ...(stretches ? { alignSelf: 'stretch' } : {}),
+        ...(stretches ? { alignSelf: "stretch" } : {}),
         opacity: arriving.interpolate({
           inputRange: [0, 1],
           outputRange: [0, 1],
-          extrapolate: 'clamp',
+          extrapolate: "clamp",
         }),
         transform: [
           {
@@ -87,6 +87,6 @@ const ARising = ({
   );
 };
 
-ARising.displayName = 'ARising';
+ARising.displayName = "ARising";
 
 export { ARising };

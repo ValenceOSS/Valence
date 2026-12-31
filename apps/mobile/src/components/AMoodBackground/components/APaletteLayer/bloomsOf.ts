@@ -1,5 +1,5 @@
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ALight } from '@ValenceMobile/components/AMoodBackground/AMoodBackground.types';
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ALight } from "@ValenceMobile/components/AMoodBackground/AMoodBackground.types";
 
 const ACROSS = 6;
 
@@ -45,11 +45,11 @@ const bloomsOf = (palette: readonly ALight[]): string | null => {
     );
 
     return [
-      `radial-gradient(ellipse ${REACH_ACROSS.toString()}% ${REACH_DOWN.toString()}% at ${light.at}, ${stops.join(', ')}, transparent ${GONE_AT.toString()}%)`,
+      `radial-gradient(ellipse ${REACH_ACROSS.toString()}% ${REACH_DOWN.toString()}% at ${light.at}, ${stops.join(", ")}, transparent ${GONE_AT.toString()}%)`,
     ];
   });
 
-  return blooms.length === 0 ? null : blooms.reverse().join(', ');
+  return blooms.length === 0 ? null : blooms.reverse().join(", ");
 };
 
 export { bloomsOf };

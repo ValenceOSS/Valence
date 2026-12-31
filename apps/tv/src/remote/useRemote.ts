@@ -1,7 +1,7 @@
-import { useCallback } from 'react';
-import { Platform, useTVEventHandler } from 'react-native';
-import type { HWEvent } from 'react-native';
-import { readTheRemote } from '@ValenceTv/remote/readTheRemote';
+import { useCallback } from "react";
+import { Platform, useTVEventHandler } from "react-native";
+import type { HWEvent } from "react-native";
+import { readTheRemote } from "@ValenceTv/remote/readTheRemote";
 
 /**
  * Tells a screen what the remote's buttons do, said the same way on every television: what the Siri
@@ -13,7 +13,7 @@ import { readTheRemote } from '@ValenceTv/remote/readTheRemote';
 const useRemote = (hear: (event: HWEvent) => void): void => {
   const read = useCallback(
     (event: HWEvent) => {
-      hear(Platform.OS === 'android' ? readTheRemote(event) : event);
+      hear(Platform.OS === "android" ? readTheRemote(event) : event);
     },
     [hear],
   );

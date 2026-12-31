@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import type { LockSession } from '@ValenceServer/jobs/createDatabaseWorkLock';
+import { z } from "zod";
+import type { LockSession } from "@ValenceServer/jobs/createDatabaseWorkLock";
 
 type LockClient = {
   query: (text: string, values: (string | number)[]) => Promise<{ rows: object[] }>;
-  on: (event: 'error', listener: () => void) => void;
+  on: (event: "error", listener: () => void) => void;
 };
 
 type LockPool = {
@@ -12,9 +12,9 @@ type LockPool = {
 
 const VALENCE_LIBRARY_WORK = 0x56414c45;
 
-const TAKE = 'select pg_try_advisory_lock($1, hashtext($2)) as locked';
+const TAKE = "select pg_try_advisory_lock($1, hashtext($2)) as locked";
 
-const RELEASE = 'select pg_advisory_unlock($1, hashtext($2)) as locked';
+const RELEASE = "select pg_advisory_unlock($1, hashtext($2)) as locked";
 
 const ANSWER = z.object({ rows: z.tuple([z.object({ locked: z.boolean() })]) });
 

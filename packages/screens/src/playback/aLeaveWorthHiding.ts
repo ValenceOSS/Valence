@@ -11,6 +11,6 @@
  * @param pointerType - What kind of pointer left, as the event reports it.
  * @returns Whether to hide the controls because of it.
  */
-const aLeaveWorthHiding = (pointerType: string): boolean => pointerType === 'mouse';
+const aLeaveWorthHiding = (pointerType: string): boolean => pointerType === "mouse";
 
 export { aLeaveWorthHiding };

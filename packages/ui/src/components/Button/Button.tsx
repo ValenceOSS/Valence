@@ -1,9 +1,9 @@
-import { cn } from '@ValenceUI/cn';
-import { buttonStyles } from './buttonStyles';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import type { ButtonProps } from './Button.types';
-import { say } from '@ValenceI18n/say';
+import { cn } from "@ValenceUI/cn";
+import { buttonStyles } from "./buttonStyles";
+import { Spinner } from "@ValenceUI/Spinner";
+import { Tooltip } from "@ValenceUI/Tooltip";
+import type { ButtonProps } from "./Button.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The one place a `<button>` is written. Everything pressable in Valence is this or composes it, which
@@ -35,8 +35,8 @@ import { say } from '@ValenceI18n/say';
  */
 const Button = ({
   children,
-  variant = 'confirm',
-  size = 'md',
+  variant = "confirm",
+  size = "md",
   isLoading = false,
   isPill = false,
   joins,
@@ -48,19 +48,19 @@ const Button = ({
   label,
   className,
   disabled,
-  type = 'button',
+  type = "button",
   ...rest
 }: ButtonProps) => {
   const isDisabled = disabled === true || isLoading;
-  const isBare = variant === 'bare';
+  const isBare = variant === "bare";
 
   const control = (
     <button
       type={type}
       disabled={isDisabled}
       aria-busy={isLoading}
-      {...(label === undefined ? {} : { 'aria-label': label })}
-      {...(isActive ? { 'aria-pressed': true } : {})}
+      {...(label === undefined ? {} : { "aria-label": label })}
+      {...(isActive ? { "aria-pressed": true } : {})}
       data-slot="button"
       className={cn(
         buttonStyles({
@@ -69,25 +69,22 @@ const Button = ({
           isIconOnly,
           shape:
             isBare && !isPill
-              ? 'bare'
+              ? "bare"
               : isPill
-                ? 'pill'
-                : joins === 'next'
-                  ? 'joinsNext'
-                  : joins === 'previous'
-                    ? 'joinsPrevious'
-                    : 'square',
+                ? "pill"
+                : joins === "next"
+                  ? "joinsNext"
+                  : joins === "previous"
+                    ? "joinsPrevious"
+                    : "square",
         }),
-        isActive && !isBare ? 'bg-active' : '',
+        isActive && !isBare ? "bg-active" : "",
         className,
       )}
       {...rest}
     >
       {isLoading ? (
-        <Spinner
-          size={size === 'lg' || size === 'xl' ? 'md' : 'sm'}
-          label={say('common.working')}
-        />
+        <Spinner size={size === "lg" || size === "xl" ? "md" : "sm"} label={t("common.working")} />
       ) : null}
       {children}
     </button>
@@ -108,6 +105,6 @@ const Button = ({
   );
 };
 
-Button.displayName = 'Button';
+Button.displayName = "Button";
 
 export { Button };

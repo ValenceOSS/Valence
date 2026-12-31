@@ -1,22 +1,22 @@
-import { markdownMarkup } from './markdownMarkup';
-import { noticeBodyOf } from './noticeBodyOf';
-import type { WebhookNotice, WebhookTone } from './webhookNoticeFor';
+import { markdownMarkup } from "./markdownMarkup";
+import { noticeBodyOf } from "./noticeBodyOf";
+import type { WebhookNotice, WebhookTone } from "./webhookNoticeFor";
 
-type AppriseType = 'info' | 'success' | 'warning' | 'failure';
+type AppriseType = "info" | "success" | "warning" | "failure";
 
 const TYPES: Record<WebhookTone, AppriseType> = {
-  failure: 'warning',
-  attention: 'warning',
-  arrival: 'success',
-  viewing: 'info',
-  quiet: 'info',
+  failure: "warning",
+  attention: "warning",
+  arrival: "success",
+  viewing: "info",
+  quiet: "info",
 };
 
 type AppriseMessage = {
   title: string;
   body: string;
   type: AppriseType;
-  format: 'markdown';
+  format: "markdown";
 };
 
 /**
@@ -32,10 +32,10 @@ const appriseMessageFor = (notice: WebhookNotice): AppriseMessage => {
   const body = noticeBodyOf(notice, markdownMarkup);
 
   return {
-    title: body === '' ? '' : notice.title,
-    body: body === '' ? markdownMarkup.escape(notice.title) : body,
-    type: notice.isUrgent ? 'failure' : TYPES[notice.tone],
-    format: 'markdown',
+    title: body === "" ? "" : notice.title,
+    body: body === "" ? markdownMarkup.escape(notice.title) : body,
+    type: notice.isUrgent ? "failure" : TYPES[notice.tone],
+    format: "markdown",
   };
 };
 

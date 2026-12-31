@@ -1,19 +1,19 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { createPartyClient } from './createPartyClient';
-import { whereTheRoomIs } from '@ValenceCore/functions/whereTheRoomIs';
-import { whoIsHoldingUp } from '@ValenceCore/functions/whoIsHoldingUp';
-import { getRealtimeClient } from '@ValenceClient/realtime/getRealtimeClient';
-import { profileLetGo } from '@ValenceClient/profiles/profileLetGo';
-import type { PartyClient } from './createPartyClient';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPartyClient } from "./createPartyClient";
+import { whereTheRoomIs } from "@ValenceCore/functions/whereTheRoomIs";
+import { whoIsHoldingUp } from "@ValenceCore/functions/whoIsHoldingUp";
+import { getRealtimeClient } from "@ValenceClient/realtime/getRealtimeClient";
+import { profileLetGo } from "@ValenceClient/profiles/profileLetGo";
+import type { PartyClient } from "./createPartyClient";
 import type {
   PartyChatLine,
   PartyKind,
   PartyRole,
   SequencedCommand,
   WatchParty,
-} from '@ValenceContracts/schemas/WatchParty';
-import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceContracts/schemas/WatchParty";
+import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
+import { t } from "@ValenceI18n/t";
 
 const ASK_THE_CLOCK_EVERY_MS = 5000;
 
@@ -40,8 +40,8 @@ type WatchPartyState = {
   open: (mediaId: string, kind?: PartyKind, isPlaying?: boolean) => void;
   join: (partyId: string, password?: string) => void;
   leave: () => void;
-  send: PartyClient['send'];
-  report: PartyClient['report'];
+  send: PartyClient["send"];
+  report: PartyClient["report"];
   setRole: (connectionId: string, role: PartyRole) => void;
   remove: (connectionId: string) => void;
   ask: (profileId: string) => void;
@@ -178,7 +178,7 @@ const useWatchParty = (client: RealtimeClient = getRealtimeClient()): WatchParty
         },
         onNotice: (told) => {
           setNotice(
-            say('client.party.useWatchParty.byNameRemovedYouFromTheWatch', { byName: told.byName }),
+            t("client.party.useWatchParty.byNameRemovedYouFromTheWatch", { byName: told.byName }),
           );
         },
       },
@@ -279,11 +279,11 @@ const useWatchParty = (client: RealtimeClient = getRealtimeClient()): WatchParty
     [leave],
   );
 
-  const send = useCallback<PartyClient['send']>((next) => {
+  const send = useCallback<PartyClient["send"]>((next) => {
     partyRef.current?.send(next);
   }, []);
 
-  const report = useCallback<PartyClient['report']>((where) => {
+  const report = useCallback<PartyClient["report"]>((where) => {
     partyRef.current?.report(where);
   }, []);
 
@@ -321,7 +321,7 @@ const useWatchParty = (client: RealtimeClient = getRealtimeClient()): WatchParty
   const write = useCallback((text: string) => {
     const said = text.trim();
 
-    if (said !== '') {
+    if (said !== "") {
       partyRef.current?.chat(said);
     }
   }, []);

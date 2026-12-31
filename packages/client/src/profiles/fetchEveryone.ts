@@ -1,11 +1,11 @@
-import { askTheServer } from '@ValenceClient/session/askTheServer';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { z } from 'zod';
-import { WayInSchema } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { say } from '@ValenceI18n/say';
-import { whySignInWasRefused } from '@ValenceClient/session/whySignInWasRefused';
-import { readJson } from '@ValenceCore/functions/readJson';
+import { askTheServer } from "@ValenceClient/session/askTheServer";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { z } from "zod";
+import { WayInSchema } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { t } from "@ValenceI18n/t";
+import { whySignInWasRefused } from "@ValenceClient/session/whySignInWasRefused";
+import { readJson } from "@ValenceCore/functions/readJson";
 
 const TwoFactorPendingSchema = z.object({ twoFactorRedirect: z.literal(true) });
 
@@ -19,7 +19,7 @@ const RefusalCodeSchema = z.object({ code: z.string() });
 const fetchEveryone = async (): Promise<
   (ViewerProfile & { pictureUrl?: string | undefined })[]
 > => {
-  return (await readFromServer('/api/profiles/everyone', WayInSchema)).profiles;
+  return (await readFromServer("/api/profiles/everyone", WayInSchema)).profiles;
 };
 
 /**
@@ -43,32 +43,32 @@ const fetchEveryone = async (): Promise<
 const signInAsProfile = async (
   profileId: string,
   password: string,
-): Promise<{ kind: 'signedIn' } | { kind: 'needsCode' } | { kind: 'refused'; reason: string }> => {
+): Promise<{ kind: "signedIn" } | { kind: "needsCode" } | { kind: "refused"; reason: string }> => {
   const response = await askTheServer(`/api/profiles/${profileId}/sign-in`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ password }),
   }).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: "refused", reason: t("common.valenceCouldNotBeReached") };
   }
 
-  const body = await response.text().catch(() => '');
+  const body = await response.text().catch(() => "");
 
   if (!response.ok) {
     return {
-      kind: 'refused',
+      kind: "refused",
       reason: whySignInWasRefused(
         RefusalCodeSchema.safeParse(readJson(body)).data?.code,
-        say('client.profiles.fetchEveryone.thatPasswordDidNotWork'),
+        t("client.profiles.fetchEveryone.thatPasswordDidNotWork"),
       ),
     };
   }
 
-  return TwoFactorPendingSchema.safeParse(JSON.parse(body === '' ? 'null' : body)).success
-    ? { kind: 'needsCode' }
-    : { kind: 'signedIn' };
+  return TwoFactorPendingSchema.safeParse(JSON.parse(body === "" ? "null" : body)).success
+    ? { kind: "needsCode" }
+    : { kind: "signedIn" };
 };
 
 export { fetchEveryone, signInAsProfile };

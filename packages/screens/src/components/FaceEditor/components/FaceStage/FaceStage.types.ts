@@ -1,5 +1,5 @@
-import type { Avatar, PhotoFrame, ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
-import type { PictureTone } from '@ValenceCore/pictures/PictureTone';
+import type { Avatar, PhotoFrame, ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
+import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
 
 type FaceStageProps = {
   name: string;

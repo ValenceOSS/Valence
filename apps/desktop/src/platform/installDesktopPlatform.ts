@@ -1,19 +1,19 @@
-import { carryTheDevice } from '@ValenceClient/platform/carryTheDevice';
-import { theBrowsersKeptAnswers } from '@ValenceScreens/admin/theBrowsersKeptAnswers';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { theBrowserAudio } from '@ValenceScreens/music/theBrowserAudio';
-import { theBrowsersListeningAudio } from '@ValenceScreens/listening/theBrowsersListeningAudio';
-import { theDesktopsStore } from '@ValenceDesktop/platform/theDesktopsStore';
-import { describeThisDesktop } from '@ValenceDesktop/platform/describeThisDesktop';
-import { thisWindowsId } from '@ValenceDesktop/platform/thisWindowsId';
-import { theDesktopsSocket } from '@ValenceDesktop/platform/theDesktopsSocket';
-import { theDesktopsHeldFiles } from '@ValenceDesktop/platform/theDesktopsHeldFiles';
-import { theDesktopsListeningFiles } from '@ValenceDesktop/platform/theDesktopsListeningFiles';
-import { theDesktopsReach } from '@ValenceDesktop/platform/theDesktopsReach';
-import { notifyLocally, setUnreadBadge } from '@ValenceDesktop/platform/theDesktopsNotifications';
-import { theDesktopsPasskeys } from '@ValenceDesktop/platform/theDesktopsPasskeys';
-import { say } from '@ValenceI18n/say';
+import { carryTheDevice } from "@ValenceClient/platform/carryTheDevice";
+import { theBrowsersKeptAnswers } from "@ValenceScreens/admin/theBrowsersKeptAnswers";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { theKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { theBrowserAudio } from "@ValenceScreens/music/theBrowserAudio";
+import { theBrowsersListeningAudio } from "@ValenceScreens/listening/theBrowsersListeningAudio";
+import { theDesktopsStore } from "@ValenceDesktop/platform/theDesktopsStore";
+import { describeThisDesktop } from "@ValenceDesktop/platform/describeThisDesktop";
+import { thisWindowsId } from "@ValenceDesktop/platform/thisWindowsId";
+import { theDesktopsSocket } from "@ValenceDesktop/platform/theDesktopsSocket";
+import { theDesktopsHeldFiles } from "@ValenceDesktop/platform/theDesktopsHeldFiles";
+import { theDesktopsListeningFiles } from "@ValenceDesktop/platform/theDesktopsListeningFiles";
+import { theDesktopsReach } from "@ValenceDesktop/platform/theDesktopsReach";
+import { notifyLocally, setUnreadBadge } from "@ValenceDesktop/platform/theDesktopsNotifications";
+import { theDesktopsPasskeys } from "@ValenceDesktop/platform/theDesktopsPasskeys";
+import { t } from "@ValenceI18n/t";
 
 const PICK_UP_DOWNLOADS_AFTER = 3000;
 
@@ -35,10 +35,10 @@ const installDesktopPlatform = (): void => {
     describeThisDevice: () => {
       const name = window.valence.about.computerName;
 
-      return { app: 'desktop', ...(name === null ? {} : { name }) };
+      return { app: "desktop", ...(name === null ? {} : { name }) };
     },
     thisClientId: thisWindowsId,
-    thisClientKind: () => 'desktop',
+    thisClientKind: () => "desktop",
     canKeepFiles: () => true,
     held: theDesktopsHeldFiles(),
     listeningFiles: theDesktopsListeningFiles(),
@@ -51,7 +51,7 @@ const installDesktopPlatform = (): void => {
         version,
         isADevBuild,
         commit,
-        runsOn: say('desktop.platform.installDesktopPlatform.archElectronElectronChromiumChrome', {
+        runsOn: t("desktop.platform.installDesktopPlatform.archElectronElectronChromiumChrome", {
           arch,
           electron,
           chrome,

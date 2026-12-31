@@ -1,6 +1,6 @@
-import { averageColourOf } from '@ValenceCore/functions/averageColourOf';
-import { deepTintOf } from '@ValenceCore/functions/deepTintOf';
-import type { readPictureTint as onTheTelevision } from '@ValenceTv/platform/readPictureTint';
+import { averageColourOf } from "@ValenceCore/functions/averageColourOf";
+import { deepTintOf } from "@ValenceCore/functions/deepTintOf";
+import type { readPictureTint as onTheTelevision } from "@ValenceTv/platform/readPictureTint";
 
 const ACROSS = 8;
 
@@ -17,7 +17,7 @@ const smallCopyOf = (path: string, page: Document): string => {
   const address = new URL(path, page.baseURI);
 
   if (address.origin === new URL(page.baseURI).origin && LIBRARY_PICTURE.test(address.pathname)) {
-    address.searchParams.set('size', 'small');
+    address.searchParams.set("size", "small");
   }
 
   return address.toString();
@@ -39,15 +39,15 @@ const readPictureTint: typeof onTheTelevision = (
   page: Document = document,
 ): Promise<string | null> =>
   new Promise((resolve) => {
-    const picture = page.createElement('img');
+    const picture = page.createElement("img");
 
-    picture.addEventListener('load', () => {
-      const canvas = page.createElement('canvas');
+    picture.addEventListener("load", () => {
+      const canvas = page.createElement("canvas");
 
       canvas.width = ACROSS;
       canvas.height = ACROSS;
 
-      const pen = canvas.getContext('2d');
+      const pen = canvas.getContext("2d");
 
       if (pen === null) {
         resolve(null);
@@ -65,7 +65,7 @@ const readPictureTint: typeof onTheTelevision = (
         resolve(null);
       }
     });
-    picture.addEventListener('error', () => {
+    picture.addEventListener("error", () => {
       resolve(null);
     });
     picture.src = smallCopyOf(path, page);

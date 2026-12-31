@@ -729,6 +729,62 @@
       "when": 1797278954447,
       "tag": "0103_artists_keep_where_their_picture_came_from",
       "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "5",
+      "when": 1797378143159,
+      "tag": "0104_profiles_keep_screen_time",
+      "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "5",
+      "when": 1797382208910,
+      "tag": "0105_profiles_can_be_for_kids",
+      "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "5",
+      "when": 1797553929596,
+      "tag": "0106_pins_are_four_digits",
+      "breakpoints": true
+    },
+    {
+      "idx": 107,
+      "version": "5",
+      "when": 1798134227475,
+      "tag": "0107_profiles_have_a_look",
+      "breakpoints": true
+    },
+    {
+      "idx": 108,
+      "version": "5",
+      "when": 1798406823702,
+      "tag": "0108_plugins_for_children",
+      "breakpoints": true
+    },
+    {
+      "idx": 109,
+      "version": "5",
+      "when": 1798419589310,
+      "tag": "0109_copies_for_searching",
+      "breakpoints": true
+    },
+    {
+      "idx": 110,
+      "version": "5",
+      "when": 1798465771707,
+      "tag": "0110_better_chapter_titles",
+      "breakpoints": true
+    },
+    {
+      "idx": 111,
+      "version": "5",
+      "when": 1798637499841,
+      "tag": "0111_who_is_on_screen",
+      "breakpoints": true
     }
   ]
 }

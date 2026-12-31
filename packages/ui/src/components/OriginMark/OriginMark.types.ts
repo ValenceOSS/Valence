@@ -1,7 +1,7 @@
 type OriginMarkProps = {
   initial: string;
   colour: string;
-  ink: 'dark' | 'light';
+  ink: "dark" | "light";
   label: string;
   pictureUrl?: string | null;
   className?: string;

@@ -1,10 +1,10 @@
-import { say } from '@ValenceI18n/say';
+import { t } from "@ValenceI18n/t";
 
 const TRIGGER_TYPES = [
-  { id: 'daily', label: say('screens.adminArea.addTriggerDialog.daily') },
-  { id: 'weekly', label: say('common.weekly') },
-  { id: 'interval', label: say('screens.adminArea.addTriggerDialog.onAnInterval') },
-  { id: 'startup', label: say('common.onApplicationStartup') },
+  { id: "daily", label: t("screens.adminArea.addTriggerDialog.daily") },
+  { id: "weekly", label: t("common.weekly") },
+  { id: "interval", label: t("screens.adminArea.addTriggerDialog.onAnInterval") },
+  { id: "startup", label: t("common.onApplicationStartup") },
 ] as const;
 
 export { TRIGGER_TYPES };

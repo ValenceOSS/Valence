@@ -1,7 +1,7 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { PluginContributionsSchema } from '@ValenceContracts/schemas/Plugin';
-import type { PluginContributions } from '@ValenceContracts/schemas/Plugin';
-import { PANEL_PLACES } from '@ValenceSDK/manifest/PANEL_PLACES';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { PluginContributionsSchema } from "@ValenceContracts/schemas/Plugin";
+import type { PluginContributions } from "@ValenceContracts/schemas/Plugin";
+import { PANEL_PLACES } from "@ValenceSDK/manifest/PANEL_PLACES";
 
 /**
  * What the plugins that are on add for whoever is asking: pages, panels and themes, with panels
@@ -12,7 +12,7 @@ import { PANEL_PLACES } from '@ValenceSDK/manifest/PANEL_PLACES';
  */
 const fetchPluginContributions = (): Promise<PluginContributions> =>
   readFromServer(
-    `/api/plugins/contributions?places=${PANEL_PLACES.join(',')}`,
+    `/api/plugins/contributions?places=${PANEL_PLACES.join(",")}`,
     PluginContributionsSchema,
   );
 

@@ -1,5 +1,5 @@
-import { albumNamed } from '@ValenceClient/requests/albumNamed';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
+import { albumNamed } from "@ValenceClient/requests/albumNamed";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**
  * Picks which of the catalogue's albums is the one wanted: one with the same title, then one whose

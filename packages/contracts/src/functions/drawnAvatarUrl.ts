@@ -9,7 +9,7 @@
  */
 const drawnAvatarUrl = (style: string, seed: string, colour: string | null = null): string =>
   `/api/profiles/avatars/${style}?seed=${encodeURIComponent(seed)}${
-    colour === null ? '' : `&colour=${encodeURIComponent(colour)}`
+    colour === null ? "" : `&colour=${encodeURIComponent(colour)}`
   }`;
 
 export { drawnAvatarUrl };

@@ -1,27 +1,27 @@
-import { Icon } from '@ValenceUI/Icon';
-import { Bin as BinIcon, Key as KeyIcon, PenLine as PenLineIcon } from '@keyline-icons/react';
-import { Check as CheckFilledIcon } from '@keyline-icons/react/fill';
-import { useCallback, useEffect, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { ScopedField } from '@ValenceUI/ScopedField';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { TextField } from '@ValenceUI/TextField';
-import { describePasskeyUnavailability } from '@ValenceScreens/passkeys/isPasskeySupported';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Bin as BinIcon, Key as KeyIcon, PenLine as PenLineIcon } from "@keyline-icons/react";
+import { Check as CheckFilledIcon } from "@keyline-icons/react/fill";
+import { useCallback, useEffect, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { describePasskeyUnavailability } from "@ValenceScreens/passkeys/isPasskeySupported";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 import {
   deletePasskey,
   isThisSessionConfirmed,
   listPasskeys,
   registerPasskey,
   renamePasskey,
-} from '@ValenceClient/session/auth';
-import { ConfirmItIsYou } from '@ValenceScreens/components/PasskeySetup/components/ConfirmItIsYou/ConfirmItIsYou';
-import type { Passkey } from '@ValenceContracts/schemas/Passkey';
-import type { PasskeySetupProps } from './PasskeySetup.types';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceClient/session/auth";
+import { ConfirmItIsYou } from "@ValenceScreens/components/PasskeySetup/components/ConfirmItIsYou/ConfirmItIsYou";
+import type { Passkey } from "@ValenceContracts/schemas/Passkey";
+import type { PasskeySetupProps } from "./PasskeySetup.types";
+import { t } from "@ValenceI18n/t";
 
-const DEFAULT_NAME = say('common.thisDevice');
+const DEFAULT_NAME = t("common.thisDevice");
 
 /**
  * Lets somebody enrol a passkey on this device and remove ones they no longer have, once they have
@@ -40,7 +40,7 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
   const [isAdding, setIsAdding] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [renamingId, setRenamingId] = useState<string | null>(null);
-  const [renameValue, setRenameValue] = useState('');
+  const [renameValue, setRenameValue] = useState("");
   const [removing, setRemoving] = useState<Passkey | null>(null);
   const [isRemoving, setIsRemoving] = useState(false);
   const [isConfirmed, setIsConfirmed] = useState(true);
@@ -52,7 +52,7 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
     try {
       setPasskeys(await listPasskeys());
     } catch {
-      setMessage(say('screens.passkeySetup.couldNotLoadYourPasskeys'));
+      setMessage(t("screens.passkeySetup.couldNotLoadYourPasskeys"));
     } finally {
       setIsLoading(false);
     }
@@ -75,19 +75,19 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
     setIsAdding(true);
 
     try {
-      const outcome = await registerPasskey(name.trim() === '' ? DEFAULT_NAME : name.trim());
+      const outcome = await registerPasskey(name.trim() === "" ? DEFAULT_NAME : name.trim());
 
-      if (outcome.kind === 'failed') {
+      if (outcome.kind === "failed") {
         setMessage(outcome.reason);
 
         return;
       }
 
-      if (outcome.kind === 'cancelled') {
+      if (outcome.kind === "cancelled") {
         return;
       }
 
-      if (outcome.kind === 'unconfirmed') {
+      if (outcome.kind === "unconfirmed") {
         setIsConfirmed(false);
 
         return;
@@ -106,14 +106,14 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
 
     const next = renameValue.trim();
 
-    if (next === '') {
-      setMessage(say('screens.passkeySetup.giveThePasskeyAName'));
+    if (next === "") {
+      setMessage(t("screens.passkeySetup.giveThePasskeyAName"));
 
       return;
     }
 
     if (!(await renamePasskey(passkey.id, next))) {
-      setMessage(say('screens.passkeySetup.thatPasskeyCouldNotBeRenamed'));
+      setMessage(t("screens.passkeySetup.thatPasskeyCouldNotBeRenamed"));
 
       return;
     }
@@ -133,7 +133,7 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
     setRemoving(null);
 
     if (!isRemoved) {
-      setMessage(say('screens.passkeySetup.thatPasskeyCouldNotBeRemoved'));
+      setMessage(t("screens.passkeySetup.thatPasskeyCouldNotBeRemoved"));
 
       return;
     }
@@ -144,30 +144,30 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
 
   return (
     <div className="flex flex-col">
-      <SettingRow
-        title={say('common.passkeys')}
-        description={unavailable ?? say('screens.passkeySetup.signInWithTheFaceFingerprint')}
+      <ListRow
+        title={t("common.passkeys")}
+        description={unavailable ?? t("screens.passkeySetup.signInWithTheFaceFingerprint")}
       >
-        <span className="text-sm text-text-muted">
+        <span className="text-sm text-text/60">
           {isLoading
-            ? say('screens.passkeySetup.reading')
+            ? t("screens.passkeySetup.reading")
             : passkeys.length === 0
-              ? say('screens.passkeySetup.noneYet')
-              : say('screens.passkeySetup.lengthOnThisAccount', {
+              ? t("screens.passkeySetup.noneYet")
+              : t("screens.passkeySetup.lengthOnThisAccount", {
                   length: passkeys.length.toString(),
                 })}
         </span>
-      </SettingRow>
+      </ListRow>
 
-      <div className="flex flex-col gap-4 pb-5">
+      <div className="flex flex-col gap-4 empty:hidden [&:not(:empty)]:pb-4">
         {message === null ? null : (
-          <p role="alert" className="text-sm text-danger">
+          <p role="alert" className="text-sm text-error">
             {message}
           </p>
         )}
 
         {isLoading || passkeys.length === 0 ? null : (
-          <ul className="flex flex-col divide-y divide-[var(--surface-line)] rounded-xl border border-[var(--surface-line)]">
+          <ul className="flex flex-col divide-y divide-line rounded-[calc(16px*var(--round))] border border-line">
             {passkeys.map((passkey) => (
               <li key={passkey.id} className="flex min-h-12 items-center gap-3 px-3 py-2">
                 {renamingId === passkey.id ? (
@@ -179,16 +179,12 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
                       void rename(passkey);
                     }}
                   >
-                    <TextField
-                      label={say('common.passkeyName')}
-                      value={renameValue}
-                      onValueChange={setRenameValue}
-                      className="flex-1"
-                    />
+                    <Field label={t("common.passkeyName")} className="flex-1">
+                      <Input value={renameValue} onValueChange={setRenameValue} />
+                    </Field>
 
-                    <Button type="submit">
-                      <Icon of={CheckFilledIcon} size={16} />
-                      {say('common.save')}
+                    <Button type="submit" variant="primary" icon={CheckFilledIcon} morph={false}>
+                      {t("common.save")}
                     </Button>
 
                     <Button
@@ -198,7 +194,7 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
                         setRenamingId(null);
                       }}
                     >
-                      {say('common.cancel')}
+                      {t("common.cancel")}
                     </Button>
                   </form>
                 ) : (
@@ -206,39 +202,35 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
                     <span className="flex min-w-0 flex-1 items-center gap-2.5 text-sm font-medium text-text">
                       <Icon of={KeyIcon} size={16} tone="muted" className="shrink-0" />
                       <span className="truncate">
-                        {passkey.name ?? say('screens.passkeySetup.unnamedPasskey')}
+                        {passkey.name ?? t("screens.passkeySetup.unnamedPasskey")}
                       </span>
                     </span>
 
                     <span className="flex shrink-0 items-center gap-0.5">
                       <Button
-                        isIconOnly
                         variant="ghost"
                         size="sm"
-                        label={say('common.renameName', {
-                          name: passkey.name ?? say('screens.passkeySetup.unnamedPasskey'),
+                        icon={PenLineIcon}
+                        label={t("common.renameName", {
+                          name: passkey.name ?? t("screens.passkeySetup.unnamedPasskey"),
                         })}
                         onClick={() => {
                           setRenamingId(passkey.id);
-                          setRenameValue(passkey.name ?? '');
+                          setRenameValue(passkey.name ?? "");
                         }}
-                      >
-                        <Icon of={PenLineIcon} size={16} />
-                      </Button>
+                      />
 
                       <Button
-                        isIconOnly
-                        variant="ghost"
+                        variant="error"
                         size="sm"
-                        label={say('common.forgetName', {
-                          name: passkey.name ?? say('screens.passkeySetup.unnamedPasskey'),
+                        icon={BinIcon}
+                        label={t("common.forgetName", {
+                          name: passkey.name ?? t("screens.passkeySetup.unnamedPasskey"),
                         })}
                         onClick={() => {
                           setRemoving(passkey);
                         }}
-                      >
-                        <Icon of={BinIcon} size={16} tone="danger" />
-                      </Button>
+                      />
                     </span>
                   </>
                 )}
@@ -261,43 +253,56 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
               void add();
             }}
           >
-            <ScopedField
-              label={say('common.passkeyName')}
-              isLabelHidden
-              placeholder={say('common.passkeyName')}
-              type="text"
-              value={name}
-              onValueChange={setName}
-              submit={{ label: say('common.addAPasskey'), icon: KeyIcon, isBusy: isAdding }}
-            />
+            <Field label={t("common.passkeyName")} hideLabel>
+              <Input
+                placeholder={t("common.passkeyName")}
+                value={name}
+                onValueChange={setName}
+                end={
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="sm"
+                    icon={KeyIcon}
+                    morph={false}
+                    loading={isAdding}
+                  >
+                    {t("common.addAPasskey")}
+                  </Button>
+                }
+              />
+            </Field>
           </form>
-        ) : whereTheyAreAdded.kind === 'through-a-sign-in-page' ? (
+        ) : whereTheyAreAdded.kind === "through-a-sign-in-page" ? (
           <div>
             <Button
               variant="secondary"
               size="md"
+              icon={KeyIcon}
+              morph={false}
               onClick={() => {
                 whereTheyAreAdded.addOne();
               }}
             >
-              <Icon of={KeyIcon} size={16} />
-              {say('screens.passkeySetup.addInYourBrowser')}
+              {t("screens.passkeySetup.addInYourBrowser")}
             </Button>
           </div>
         ) : null}
       </div>
 
-      <ConfirmDialog
-        title={say('common.removeName', {
-          name: removing?.name ?? say('screens.passkeySetup.unnamedPasskey'),
+      <AlertDialog
+        title={t("common.removeName", {
+          name: removing?.name ?? t("screens.passkeySetup.unnamedPasskey"),
         })}
-        detail={say('phone.theAccount.theSecurity.itWillNoLongerSignYou')}
-        confirmLabel={say('common.removeIt')}
-        isDestructive
-        isBusy={isRemoving}
-        isOpen={removing !== null}
-        onClose={() => {
-          setRemoving(null);
+        detail={t("phone.theAccount.theSecurity.itWillNoLongerSignYou")}
+        confirmLabel={t("common.removeIt")}
+        destructive
+        busy={isRemoving}
+        open={removing !== null}
+        onOpenChange={(isOpen) => {
+          if (!isOpen) {
+            setRemoving(null);
+          }
         }}
         onConfirm={() => {
           if (removing !== null) {
@@ -309,6 +314,6 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
   );
 };
 
-PasskeySetup.displayName = 'PasskeySetup';
+PasskeySetup.displayName = "PasskeySetup";
 
 export { PasskeySetup };

@@ -1,4 +1,4 @@
-import type { InstallPreview } from '@ValenceContracts/schemas/Plugin';
+import type { InstallPreview } from "@ValenceContracts/schemas/Plugin";
 
 type InstallReviewDialogProps = {
   preview: InstallPreview | null;

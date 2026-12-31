@@ -1,9 +1,9 @@
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { MusicPreferencesSchema } from '@ValenceContracts/schemas/MusicPreferences';
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { MusicPreferencesSchema } from "@ValenceContracts/schemas/MusicPreferences";
 import type {
   MusicPreferences,
   MusicPreferencesChange,
-} from '@ValenceContracts/schemas/MusicPreferences';
+} from "@ValenceContracts/schemas/MusicPreferences";
 
 /**
  * Changes some of what this profile chose for its music, leaving the rest as it was.
@@ -14,9 +14,9 @@ import type {
 const saveMusicPreferences = async (
   change: MusicPreferencesChange,
 ): Promise<MusicPreferences | null> => {
-  const response = await fetch('/api/music/preferences', {
-    method: 'PATCH',
-    headers: { 'content-type': 'application/json', accept: 'application/json' },
+  const response = await fetch("/api/music/preferences", {
+    method: "PATCH",
+    headers: { "content-type": "application/json", accept: "application/json" },
     body: JSON.stringify(change),
   }).catch(() => null);
 

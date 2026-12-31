@@ -1,4 +1,4 @@
-import type { BucketState, BucketTest, StoredBucket } from '@ValenceContracts/schemas/Bucket';
+import type { BucketState, BucketTest, StoredBucket } from "@ValenceContracts/schemas/Bucket";
 
 type BucketMounts = {
   canMount: () => Promise<boolean>;

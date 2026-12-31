@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { CircleCheck as CircleCheckIcon, Copy as CopyIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { ServerFace } from '@ValenceScreens/components/ServerFace/ServerFace';
-import { groupFingerprint } from '@ValenceClient/linking/groupFingerprint';
-import { say } from '@ValenceI18n/say';
-import type { ServerCallingCardProps } from './ServerCallingCard.types';
+import { useState } from "react";
+import { CircleCheck as CircleCheckIcon, Copy as CopyIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { ServerFace } from "@ValenceScreens/components/ServerFace/ServerFace";
+import { groupFingerprint } from "@ValenceClient/linking/groupFingerprint";
+import { t } from "@ValenceI18n/t";
+import type { ServerCallingCardProps } from "./ServerCallingCard.types";
 
 /**
  * A server as it introduces itself: its face large on a wash of its colour, its name, where it is
@@ -56,9 +56,9 @@ const ServerCallingCard = ({
         <span className="flex items-center gap-1 text-xs text-text-muted">
           <code className="select-all font-mono">{groupFingerprint(fingerprint)}</code>
           <PanelCardInfo
-            label={say('screens.adminArea.linkedServersPanel.aboutTheFingerprint')}
+            label={t("screens.adminArea.linkedServersPanel.aboutTheFingerprint")}
             align="start"
-            detail={say('screens.adminArea.linkedServersPanel.bothAdminsCanCompareThis')}
+            detail={t("screens.adminArea.linkedServersPanel.bothAdminsCanCompareThis")}
           />
           <Button
             isIconOnly
@@ -66,8 +66,8 @@ const ServerCallingCard = ({
             size="xs"
             label={
               hasCopied
-                ? say('common.copied')
-                : say('screens.adminArea.linkedServersPanel.copyTheFingerprint')
+                ? t("common.copied")
+                : t("screens.adminArea.linkedServersPanel.copyTheFingerprint")
             }
             onClick={() => {
               void navigator.clipboard.writeText(fingerprint).then(() => {
@@ -85,6 +85,6 @@ const ServerCallingCard = ({
   );
 };
 
-ServerCallingCard.displayName = 'ServerCallingCard';
+ServerCallingCard.displayName = "ServerCallingCard";
 
 export { ServerCallingCard };

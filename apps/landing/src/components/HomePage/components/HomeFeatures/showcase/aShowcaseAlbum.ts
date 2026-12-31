@@ -1,5 +1,5 @@
-import type { MusicAlbum } from '@ValenceContracts/schemas/Music';
-import { SHOWCASE_MUSIC_LIBRARY } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_MUSIC_LIBRARY';
+import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
+import { SHOWCASE_MUSIC_LIBRARY } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_MUSIC_LIBRARY";
 
 /**
  * An album in the landing's still music library, its cover served from the landing under the
@@ -23,11 +23,11 @@ const aShowcaseAlbum = (
   trackCount: number,
   artistSerial = serial,
 ): MusicAlbum => ({
-  id: `00000000-0000-4000-8000-0000000001${serial.toString().padStart(2, '0')}`,
+  id: `00000000-0000-4000-8000-0000000001${serial.toString().padStart(2, "0")}`,
   libraryId: SHOWCASE_MUSIC_LIBRARY.id,
   title,
   artist: {
-    id: `00000000-0000-4000-8000-0000000002${artistSerial.toString().padStart(2, '0')}`,
+    id: `00000000-0000-4000-8000-0000000002${artistSerial.toString().padStart(2, "0")}`,
     name: artist,
     pictureUrl: null,
   },
@@ -39,7 +39,7 @@ const aShowcaseAlbum = (
   durationSeconds: trackCount * 225,
   sizeBytes: trackCount * 32_000_000,
   isExplicit: false,
-  addedAt: `2026-12-${(28 - serial).toString().padStart(2, '0')}T00:00:00.000Z`,
+  addedAt: `2026-12-${(28 - serial).toString().padStart(2, "0")}T00:00:00.000Z`,
 });
 
 export { aShowcaseAlbum };

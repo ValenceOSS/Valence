@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { ArrImportSourceKind } from '@ValenceContracts/schemas/ArrImport';
-import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
-import type { ArrAppRecord } from '@ValenceRequests/arrApps/ArrAppRecord';
-import { saying } from '@ValenceI18n/saying';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { describeNetworkFailure } from '@ValenceRequests/network/describeNetworkFailure';
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { ArrImportSourceKind } from "@ValenceContracts/schemas/ArrImport";
+import { ArrAppFailure } from "@ValenceRequests/arrApps/ArrAppFailure";
+import type { ArrAppRecord } from "@ValenceRequests/arrApps/ArrAppRecord";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { describeNetworkFailure } from "@ValenceRequests/network/describeNetworkFailure";
 
 type ArrFetch = (
   url: string,
@@ -27,15 +27,15 @@ type ArrAsking = {
   body?: JsonValue;
 };
 
-type ArrCalled = Pick<ArrAppRecord, 'name' | 'url' | 'apiKey'> & { kind: ArrImportSourceKind };
+type ArrCalled = Pick<ArrAppRecord, "name" | "url" | "apiKey"> & { kind: ArrImportSourceKind };
 
 const API_ROOTS: Readonly<Record<ArrImportSourceKind, string>> = {
-  radarr: '/api/v3',
-  sonarr: '/api/v3',
-  lidarr: '/api/v1',
-  prowlarr: '/api/v1',
-  overseerr: '/api/v1',
-  jellyseerr: '/api/v1',
+  radarr: "/api/v3",
+  sonarr: "/api/v3",
+  lidarr: "/api/v1",
+  prowlarr: "/api/v1",
+  overseerr: "/api/v1",
+  jellyseerr: "/api/v1",
 };
 
 const WAIT_SECONDS = 20;
@@ -58,9 +58,9 @@ const complaintIn = (body: JsonValue): string | null => {
     return null;
   }
 
-  return 'message' in read.data
+  return "message" in read.data
     ? read.data.message
-    : read.data.map((one) => one.errorMessage).join(' ');
+    : read.data.map((one) => one.errorMessage).join(" ");
 };
 
 /**
@@ -83,7 +83,7 @@ const createArrCaller = (fetch: ArrFetch, app: ArrCalled, waitSeconds = WAIT_SEC
     reader: ArrReader<Value>,
     { query = {}, body }: ArrAsking,
   ): Promise<Value> => {
-    const address = new URL(`${app.url.replace(/\/+$/, '')}${API_ROOTS[app.kind]}${path}`);
+    const address = new URL(`${app.url.replace(/\/+$/, "")}${API_ROOTS[app.kind]}${path}`);
 
     for (const [key, value] of Object.entries(query)) {
       address.searchParams.set(key, value);
@@ -95,40 +95,40 @@ const createArrCaller = (fetch: ArrFetch, app: ArrCalled, waitSeconds = WAIT_SEC
       response = await fetch(address.toString(), {
         method,
         headers: {
-          'X-Api-Key': app.apiKey,
-          accept: 'application/json',
-          ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+          "X-Api-Key": app.apiKey,
+          accept: "application/json",
+          ...(body === undefined ? {} : { "content-type": "application/json" }),
         },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         signal: AbortSignal.timeout(waitSeconds * 1000),
       });
     } catch (error) {
       throw new ArrAppFailure(
-        error instanceof Error && error.name === 'TimeoutError'
-          ? saying('requests.downloads.clientCaller.nameDidNotAnswerWithinWaitSeconds', {
+        error instanceof Error && error.name === "TimeoutError"
+          ? toMessage("requests.downloads.clientCaller.nameDidNotAnswerWithinWaitSeconds", {
               name,
               waitSeconds: waitSeconds.toString(),
             })
-          : saying('requests.downloads.clientCaller.nameCouldNotBeReachedBecause', {
+          : toMessage("requests.downloads.clientCaller.nameCouldNotBeReachedBecause", {
               name,
               detail: error instanceof Error ? describeNetworkFailure(error) : String(error),
             }),
-        'ArrAppUnreachable',
+        "ArrAppUnreachable",
       );
     }
 
     if (response.status === 401 || response.status === 403) {
       throw new ArrAppFailure(
-        saying('requests.arrApps.arrCaller.nameRefusedItsApiKey', { name }),
-        'ArrAppKeyRefused',
+        toMessage("requests.arrApps.arrCaller.nameRefusedItsApiKey", { name }),
+        "ArrAppKeyRefused",
       );
     }
 
-    const text = await response.text().catch(() => '');
+    const text = await response.text().catch(() => "");
     let read: JsonValue = null;
 
     try {
-      read = text === '' ? null : JsonValueSchema.parse(JSON.parse(text));
+      read = text === "" ? null : JsonValueSchema.parse(JSON.parse(text));
     } catch {
       read = null;
     }
@@ -138,14 +138,14 @@ const createArrCaller = (fetch: ArrFetch, app: ArrCalled, waitSeconds = WAIT_SEC
 
       throw new ArrAppFailure(
         complaint === null
-          ? saying('requests.arrApps.arrCaller.nameAnsweredStatus', {
+          ? toMessage("requests.arrApps.arrCaller.nameAnsweredStatus", {
               name,
               status: response.status.toString(),
             })
-          : saying('requests.arrApps.arrCaller.nameAnsweredStatusComplaint', {
+          : toMessage("requests.arrApps.arrCaller.nameAnsweredStatusComplaint", {
               name,
               status: response.status.toString(),
-              complaint: sayVerbatim(complaint),
+              complaint: verbatimMessage(complaint),
             }),
         null,
         response.status,
@@ -156,7 +156,7 @@ const createArrCaller = (fetch: ArrFetch, app: ArrCalled, waitSeconds = WAIT_SEC
 
     if (!parsed.success) {
       throw new ArrAppFailure(
-        saying('requests.arrApps.arrCaller.nameAnsweredInAShapeValenceCannotRead', { name }),
+        toMessage("requests.arrApps.arrCaller.nameAnsweredInAShapeValenceCannotRead", { name }),
       );
     }
 
@@ -168,17 +168,17 @@ const createArrCaller = (fetch: ArrFetch, app: ArrCalled, waitSeconds = WAIT_SEC
       path: string,
       reader: ArrReader<Value>,
       query: Record<string, string> = {},
-    ): Promise<Value> => ask('GET', path, reader, { query }),
+    ): Promise<Value> => ask("GET", path, reader, { query }),
 
     send: <Value>(
-      method: 'POST' | 'PUT',
+      method: "POST" | "PUT",
       path: string,
       body: JsonValue,
       reader: ArrReader<Value>,
     ): Promise<Value> => ask(method, path, reader, { body }),
 
     remove: async (path: string, query: Record<string, string> = {}): Promise<void> => {
-      await ask('DELETE', path, JsonValueSchema, { query });
+      await ask("DELETE", path, JsonValueSchema, { query });
     },
   };
 };

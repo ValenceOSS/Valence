@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { albumHitOf } from '@ValenceServer/requests/musicBrainz/albumHitOf';
-import { escapedForMusicBrainz } from '@ValenceServer/requests/musicBrainz/escapedForMusicBrainz';
-import { MusicBrainzReleaseGroupSchema } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema';
-import { artistPictureUrl } from '@ValenceServer/requests/musicBrainz/artistPictureUrl';
-import { yearOfDate } from '@ValenceServer/requests/musicBrainz/yearOfDate';
-import type { MusicCatalogueHit, MusicCatalogueKind } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { albumHitOf } from "@ValenceServer/requests/musicBrainz/albumHitOf";
+import { escapedForMusicBrainz } from "@ValenceServer/requests/musicBrainz/escapedForMusicBrainz";
+import { MusicBrainzReleaseGroupSchema } from "@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema";
+import { artistPictureUrl } from "@ValenceServer/requests/musicBrainz/artistPictureUrl";
+import { yearOfDate } from "@ValenceServer/requests/musicBrainz/yearOfDate";
+import type { MusicCatalogueHit, MusicCatalogueKind } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const MOST_HITS = 15;
 
@@ -16,8 +16,8 @@ const ArtistsSchema = z.object({
         .object({
           id: z.string().uuid(),
           name: z.string(),
-          disambiguation: z.string().catch(''),
-          'life-span': z
+          disambiguation: z.string().catch(""),
+          "life-span": z
             .object({ begin: z.string().nullable().catch(null) })
             .catch({ begin: null }),
         })
@@ -28,7 +28,7 @@ const ArtistsSchema = z.object({
 });
 
 const ReleaseGroupsSchema = z.object({
-  'release-groups': z.array(MusicBrainzReleaseGroupSchema.nullable().catch(null)).catch([]),
+  "release-groups": z.array(MusicBrainzReleaseGroupSchema.nullable().catch(null)).catch([]),
 });
 
 /**
@@ -48,15 +48,15 @@ const searchMusicCatalogue = async (
 ): Promise<MusicCatalogueHit[]> => {
   const words = query.trim();
 
-  if (words === '') {
+  if (words === "") {
     return [];
   }
 
   const found = await web.json(
-    `https://musicbrainz.org/ws/2/${kind === 'artist' ? 'artist' : 'release-group'}/?query=${encodeURIComponent(escapedForMusicBrainz(words))}&fmt=json&limit=${MOST_HITS.toString()}`,
+    `https://musicbrainz.org/ws/2/${kind === "artist" ? "artist" : "release-group"}/?query=${encodeURIComponent(escapedForMusicBrainz(words))}&fmt=json&limit=${MOST_HITS.toString()}`,
   );
 
-  if (kind === 'artist') {
+  if (kind === "artist") {
     const read = ArtistsSchema.safeParse(found);
 
     return read.success
@@ -65,13 +65,13 @@ const searchMusicCatalogue = async (
             ? []
             : [
                 {
-                  kind: 'artist' as const,
+                  kind: "artist" as const,
                   musicBrainzId: artist.id,
                   title: artist.name,
                   artist: null,
-                  disambiguation: artist.disambiguation === '' ? null : artist.disambiguation,
+                  disambiguation: artist.disambiguation === "" ? null : artist.disambiguation,
                   type: null,
-                  year: yearOfDate(artist['life-span'].begin),
+                  year: yearOfDate(artist["life-span"].begin),
                   coverUrl: artistPictureUrl(artist.name),
                 },
               ],
@@ -82,7 +82,7 @@ const searchMusicCatalogue = async (
   const read = ReleaseGroupsSchema.safeParse(found);
 
   return read.success
-    ? read.data['release-groups'].flatMap((group) => (group === null ? [] : [albumHitOf(group)]))
+    ? read.data["release-groups"].flatMap((group) => (group === null ? [] : [albumHitOf(group)]))
     : [];
 };
 

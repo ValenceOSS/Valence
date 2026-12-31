@@ -1,4 +1,4 @@
-import type { Announcement } from '@ValenceContracts/schemas/Announcement';
+import type { Announcement } from "@ValenceContracts/schemas/Announcement";
 
 /**
  * Whether an announcement is still meant to be shown: it is, until the moment it was set to end,

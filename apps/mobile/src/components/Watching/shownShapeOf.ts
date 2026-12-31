@@ -1,4 +1,4 @@
-import type { ABox } from '@ValenceMobile/components/Watching/howBigToDrawIt';
+import type { ABox } from "@ValenceMobile/components/Watching/howBigToDrawIt";
 
 type Listed = {
   width: number;
@@ -25,7 +25,7 @@ const shownShapeOf = (listed: Listed | null, played: ABox | null): ABox | null =
     return played;
   }
 
-  const [across = 1, down = 1] = (listed.videoPixelAspect ?? '1/1').split(/[/:]/u).map(Number);
+  const [across = 1, down = 1] = (listed.videoPixelAspect ?? "1/1").split(/[/:]/u).map(Number);
   const stretch =
     Number.isFinite(across) && Number.isFinite(down) && across > 0 && down > 0 ? across / down : 1;
   const isTurned = Math.abs(listed.videoRotationDegrees ?? 0) % 180 === 90;

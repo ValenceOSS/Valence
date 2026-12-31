@@ -1,5 +1,5 @@
-import { isAccessToken } from '@ValenceServer/library/createCatalogueMetadataProvider';
-const DEFAULT_BASE_URL = 'https://api.themoviedb.org/3';
+import { isAccessToken } from "@ValenceServer/library/createCatalogueMetadataProvider";
+const DEFAULT_BASE_URL = "https://api.themoviedb.org/3";
 
 type Fetcher = (
   url: string,
@@ -35,7 +35,7 @@ const checkCatalogueConnectivity = async ({
 
   const key = await readApiKey();
 
-  if (key === null || key === '') {
+  if (key === null || key === "") {
     return false;
   }
 

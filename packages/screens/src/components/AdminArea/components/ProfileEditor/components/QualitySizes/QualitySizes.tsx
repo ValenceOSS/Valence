@@ -1,16 +1,16 @@
-import { Button } from '@ValenceUI/Button';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
 import {
   RECOMMENDED_QUALITY_SIZES,
   VIDEO_QUALITIES,
-} from '@ValenceContracts/schemas/QualityProfile';
-import { QUALITY_NAMES } from '@ValenceScreens/components/AdminArea/QUALITY_NAMES';
-import { videoQualityIdOf } from '@ValenceContracts/functions/videoQualityIdOf';
-import { SizeField } from '@ValenceScreens/components/AdminArea/components/ProfileEditor/components/SizeField/SizeField';
-import type { QualitySize } from '@ValenceContracts/schemas/QualityProfile';
-import type { QualitySizesProps } from './QualitySizes.types';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceContracts/schemas/QualityProfile";
+import { QUALITY_NAMES } from "@ValenceScreens/components/AdminArea/QUALITY_NAMES";
+import { videoQualityIdOf } from "@ValenceContracts/functions/videoQualityIdOf";
+import { SizeField } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/components/SizeField/SizeField";
+import type { QualitySize } from "@ValenceContracts/schemas/QualityProfile";
+import type { QualitySizesProps } from "./QualitySizes.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The smallest and largest a release may be for each quality the profile takes, an hour of it, the
@@ -42,7 +42,7 @@ const QualitySizes = ({ label, detail, qualities, sizes, onChange }: QualitySize
 
   return (
     <div className="flex flex-col">
-      <SettingRow title={label} info={<SettingInfo name={label} detail={detail} />}>
+      <ListRow title={label} info={<SettingInfo name={label} detail={detail} />}>
         <Button
           variant="secondary"
           size="sm"
@@ -50,24 +50,24 @@ const QualitySizes = ({ label, detail, qualities, sizes, onChange }: QualitySize
             onChange([...RECOMMENDED_QUALITY_SIZES]);
           }}
         >
-          {say('screens.profileEditor.qualitySizes.useTRaSHsRecommendedSizes')}
+          {t("screens.profileEditor.qualitySizes.useTRaSHsRecommendedSizes")}
         </Button>
-      </SettingRow>
+      </ListRow>
 
       {shown.length === 0 ? (
-        <p className="pb-3 font-body text-sm text-text-muted">
-          {say('screens.profileEditor.qualitySizes.allowAQualityToSetItsSize')}
+        <p className="pb-3 font-body text-sm text-muted">
+          {t("screens.profileEditor.qualitySizes.allowAQualityToSetItsSize")}
         </p>
       ) : (
         <div className="valence-well mb-3 flex flex-col rounded-xl px-3.5 py-2">
-          <div className="grid grid-cols-[1fr_10rem_10rem] items-center gap-3 pb-1.5 text-xs text-text-muted">
+          <div className="grid grid-cols-[1fr_10rem_10rem] items-center gap-3 pb-1.5 text-xs text-muted">
             <span />
-            <span>{say('screens.profileEditor.qualitySizes.smallest')}</span>
-            <span>{say('screens.profileEditor.qualitySizes.largest')}</span>
+            <span>{t("screens.profileEditor.qualitySizes.smallest")}</span>
+            <span>{t("screens.profileEditor.qualitySizes.largest")}</span>
           </div>
 
           <ul
-            aria-label={say('screens.profileEditor.qualitySizes.sizesForEachQuality')}
+            aria-label={t("screens.profileEditor.qualitySizes.sizesForEachQuality")}
             className="flex flex-col divide-y divide-[var(--surface-line)]"
           >
             {shown.map((quality) => {
@@ -86,7 +86,7 @@ const QualitySizes = ({ label, detail, qualities, sizes, onChange }: QualitySize
                   <span className="truncate text-sm font-medium text-text">{name}</span>
 
                   <SizeField
-                    label={say('screens.profileEditor.qualitySizes.smallestForName', { name })}
+                    label={t("screens.profileEditor.qualitySizes.smallestForName", { name })}
                     megabytes={size.minMb}
                     onChange={(minMb) => {
                       change({ ...size, minMb });
@@ -94,7 +94,7 @@ const QualitySizes = ({ label, detail, qualities, sizes, onChange }: QualitySize
                   />
 
                   <SizeField
-                    label={say('screens.profileEditor.qualitySizes.largestForName', { name })}
+                    label={t("screens.profileEditor.qualitySizes.largestForName", { name })}
                     megabytes={size.maxMb}
                     onChange={(maxMb) => {
                       change({ ...size, maxMb });
@@ -102,8 +102,8 @@ const QualitySizes = ({ label, detail, qualities, sizes, onChange }: QualitySize
                   />
 
                   {isBackwards ? (
-                    <p role="alert" className="col-span-3 text-xs text-danger">
-                      {say('screens.profileEditor.readProfileForm.theLargestSizeHasToBe')}
+                    <p role="alert" className="col-span-3 text-xs text-error">
+                      {t("screens.profileEditor.readProfileForm.theLargestSizeHasToBe")}
                     </p>
                   ) : null}
                 </li>
@@ -116,6 +116,6 @@ const QualitySizes = ({ label, detail, qualities, sizes, onChange }: QualitySize
   );
 };
 
-QualitySizes.displayName = 'QualitySizes';
+QualitySizes.displayName = "QualitySizes";
 
 export { QualitySizes };

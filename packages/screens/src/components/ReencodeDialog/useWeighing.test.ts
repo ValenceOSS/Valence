@@ -1,13 +1,13 @@
-import { renderHook, waitFor } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-import type { ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
-import { useWeighing } from './useWeighing';
+import { renderHook, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
+import { useWeighing } from "./useWeighing";
 
 const settings: ReencodeSettings = {
-  mode: 'replace',
-  quality: '1080p',
-  videoCodec: 'hevc',
-  audio: 'keep',
+  mode: "replace",
+  quality: "1080p",
+  videoCodec: "hevc",
+  audio: "keep",
 };
 
 const rest = () =>
@@ -15,24 +15,24 @@ const rest = () =>
     setTimeout(resolve, 400);
   });
 
-describe('useWeighing', () => {
-  it('asks once the choosing has stopped', async () => {
+describe("useWeighing", () => {
+  it("asks once the choosing has stopped", async () => {
     const onWeigh = vi.fn();
 
     renderHook(() => {
-      useWeighing(true, ['a'], settings, onWeigh);
+      useWeighing(true, ["a"], settings, onWeigh);
     });
 
     await waitFor(() => {
-      expect(onWeigh).toHaveBeenCalledWith(['a'], settings);
+      expect(onWeigh).toHaveBeenCalledWith(["a"], settings);
     });
   });
 
-  it('asks nothing while nothing is being chosen', async () => {
+  it("asks nothing while nothing is being chosen", async () => {
     const onWeigh = vi.fn();
 
     renderHook(() => {
-      useWeighing(false, ['a'], settings, onWeigh);
+      useWeighing(false, ["a"], settings, onWeigh);
     });
 
     await rest();
@@ -40,9 +40,9 @@ describe('useWeighing', () => {
     expect(onWeigh).not.toHaveBeenCalled();
   });
 
-  it('does not ask again merely because the caller handed back a new function', async () => {
+  it("does not ask again merely because the caller handed back a new function", async () => {
     const onWeigh = vi.fn();
-    const ids = ['a'];
+    const ids = ["a"];
 
     const { rerender } = renderHook(
       ({ ask }: { ask: (mediaIds: string[], chosen: ReencodeSettings) => void }) => {
@@ -72,21 +72,21 @@ describe('useWeighing', () => {
     expect(onWeigh).toHaveBeenCalledTimes(1);
   });
 
-  it('asks once for a burst of choosing rather than once per change', async () => {
+  it("asks once for a burst of choosing rather than once per change", async () => {
     const onWeigh = vi.fn();
 
     const { rerender } = renderHook(
       ({ ids }: { ids: string[] }) => {
         useWeighing(true, ids, settings, onWeigh);
       },
-      { initialProps: { ids: ['a'] } },
+      { initialProps: { ids: ["a"] } },
     );
 
-    rerender({ ids: ['a', 'b'] });
-    rerender({ ids: ['a', 'b', 'c'] });
+    rerender({ ids: ["a", "b"] });
+    rerender({ ids: ["a", "b", "c"] });
 
     await waitFor(() => {
-      expect(onWeigh).toHaveBeenCalledWith(['a', 'b', 'c'], settings);
+      expect(onWeigh).toHaveBeenCalledWith(["a", "b", "c"], settings);
     });
 
     expect(onWeigh).toHaveBeenCalledTimes(1);

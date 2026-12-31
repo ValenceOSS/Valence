@@ -1,7 +1,7 @@
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
-import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
+import type { PlaybackProblem } from "@ValenceContracts/schemas/PlaybackProblem";
 
 type WatchingProps = {
   mediaId: string;
@@ -15,6 +15,8 @@ type WatchingProps = {
   willCarryOn?: boolean;
   kept?: HeldFile;
   watchParty?: WatchPartyState;
+  onLookAtPerson?: (personId: number) => void;
+  onAlbum?: (albumId: string) => void;
 };
 
 type StoppedBy = { problem: PlaybackProblem; cause: string | null };

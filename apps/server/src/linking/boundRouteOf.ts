@@ -7,7 +7,7 @@
  * @returns Its path.
  */
 const boundRouteOf = (route: string): string => {
-  const path = route.split('?')[0] ?? '';
+  const path = route.split("?")[0] ?? "";
 
   try {
     return decodeURIComponent(path);

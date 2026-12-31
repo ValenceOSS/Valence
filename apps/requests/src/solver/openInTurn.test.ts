@@ -1,13 +1,13 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createGate } from '@ValenceRequests/solver/createGate';
-import { openInTurn } from './openInTurn';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createGate } from "@ValenceRequests/solver/createGate";
+import { openInTurn } from "./openInTurn";
 
 afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('openInTurn', () => {
-  it('opens one thing at a time', async () => {
+describe("openInTurn", () => {
+  it("opens one thing at a time", async () => {
     const opening = createGate(1);
     let open = 0;
     let most = 0;
@@ -27,7 +27,7 @@ describe('openInTurn', () => {
     expect(most).toBe(1);
   });
 
-  it('gives the turn up where opening takes too long, and closes what opens after', async () => {
+  it("gives the turn up where opening takes too long, and closes what opens after", async () => {
     vi.useFakeTimers();
 
     const opening = createGate(1);
@@ -43,7 +43,7 @@ describe('openInTurn', () => {
         }),
       1000,
     );
-    const failing = expect(stuck).rejects.toThrow('The browser didn’t open a tab in time');
+    const failing = expect(stuck).rejects.toThrow("The browser didn’t open a tab in time");
 
     await vi.advanceTimersByTimeAsync(1000);
     await failing;

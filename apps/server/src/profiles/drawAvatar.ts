@@ -1,10 +1,10 @@
-import { Avatar, Style } from '@dicebear/core';
-import adventurer from '@dicebear/styles/adventurer.json' with { type: 'json' };
-import bottts from '@dicebear/styles/bottts.json' with { type: 'json' };
-import funEmoji from '@dicebear/styles/fun-emoji.json' with { type: 'json' };
-import lorelei from '@dicebear/styles/lorelei.json' with { type: 'json' };
-import notionists from '@dicebear/styles/notionists.json' with { type: 'json' };
-import thumbs from '@dicebear/styles/thumbs.json' with { type: 'json' };
+import { Avatar, Style } from "@dicebear/core";
+import adventurer from "@dicebear/styles/adventurer.json" with { type: "json" };
+import bottts from "@dicebear/styles/bottts.json" with { type: "json" };
+import funEmoji from "@dicebear/styles/fun-emoji.json" with { type: "json" };
+import lorelei from "@dicebear/styles/lorelei.json" with { type: "json" };
+import notionists from "@dicebear/styles/notionists.json" with { type: "json" };
+import thumbs from "@dicebear/styles/thumbs.json" with { type: "json" };
 
 /**
  * Draws one avatar in a style from its seed, on a colour where it is given one. The drawing fills
@@ -18,7 +18,7 @@ const drawnIn =
   (seed: string, colour: string | null): string =>
     new Avatar(style, {
       seed,
-      ...(colour === null ? {} : { backgroundColor: [colour.replace('#', '')] }),
+      ...(colour === null ? {} : { backgroundColor: [colour.replace("#", "")] }),
     }).toString();
 
 const AVATAR_STYLES = {

@@ -1,5 +1,5 @@
-import { createMiddleware } from 'hono/factory';
-import { refuse } from '@ValenceI18n/refuse';
+import { createMiddleware } from "hono/factory";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Keeps better-auth's one-time tokens out of reach over the network.
@@ -13,7 +13,7 @@ import { refuse } from '@ValenceI18n/refuse';
  */
 const createOneTimeTokenBlock = () =>
   createMiddleware((context) =>
-    Promise.resolve(context.json(refuse('error.phone.aPhoneSignsInAtApi'), 404)),
+    Promise.resolve(context.json(refuse("error.phone.aPhoneSignsInAtApi"), 404)),
   );
 
 export { createOneTimeTokenBlock };

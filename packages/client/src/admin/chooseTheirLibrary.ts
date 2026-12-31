@@ -1,7 +1,7 @@
-import { sendToLinking } from './sendToLinking';
-import { TheirLibraryChoiceSchema } from '@ValenceContracts/schemas/LinkSharing';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
-import type { TheirLibraryChoice } from '@ValenceContracts/schemas/LinkSharing';
+import { sendToLinking } from "./sendToLinking";
+import { TheirLibraryChoiceSchema } from "@ValenceContracts/schemas/LinkSharing";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
+import type { TheirLibraryChoice } from "@ValenceContracts/schemas/LinkSharing";
 
 /**
  * Takes one library a linked server shares into this server, or leaves it out.
@@ -18,7 +18,7 @@ const chooseTheirLibrary = (
 ): Promise<Sent<TheirLibraryChoice | null>> =>
   sendToLinking(
     `/${encodeURIComponent(id)}/their-libraries/${encodeURIComponent(libraryId)}`,
-    'PUT',
+    "PUT",
     TheirLibraryChoiceSchema,
     { isTaken },
   );

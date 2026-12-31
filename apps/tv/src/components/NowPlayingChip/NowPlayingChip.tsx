@@ -1,21 +1,21 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import { useAudiobookPlayer } from '@ValenceClient/books/useAudiobookPlayer';
-import { useWhatIsHeard } from '@ValenceClient/books/useWhatIsHeard';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Glass } from '@ValenceTv/components/Glass/Glass';
-import { MusicCover } from '@ValenceTv/components/MusicCover/MusicCover';
-import { PlayingBars } from '@ValenceTv/components/PlayingBars/PlayingBars';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { NowPlayingChipProps } from './NowPlayingChip.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import { useAudiobookPlayer } from "@ValenceClient/books/useAudiobookPlayer";
+import { useWhatIsHeard } from "@ValenceClient/books/useWhatIsHeard";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { useWhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Glass } from "@ValenceTv/components/Glass/Glass";
+import { MusicCover } from "@ValenceTv/components/MusicCover/MusicCover";
+import { PlayingBars } from "@ValenceTv/components/PlayingBars/PlayingBars";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { NowPlayingChipProps } from "./NowPlayingChip.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const COVER = 56;
 
@@ -38,10 +38,10 @@ const NowPlayingChip = ({ onOpen, ref }: NowPlayingChipProps) => {
   const heard = useWhatIsHeard();
   const { book } = reading;
   const shown =
-    heard === 'book' && book !== null
+    heard === "book" && book !== null
       ? {
           title: book.title,
-          detail: book.authors?.join(', ') ?? '',
+          detail: book.authors?.join(", ") ?? "",
           isPlaying: reading.isPlaying,
           cover: (
             <View style={styles.cover}>
@@ -55,7 +55,7 @@ const NowPlayingChip = ({ onOpen, ref }: NowPlayingChipProps) => {
         ? null
         : {
             title: song.title,
-            detail: song.artists.map((artist) => artist.name).join(', '),
+            detail: song.artists.map((artist) => artist.name).join(", "),
             isPlaying: song.isPlaying,
             cover: (
               <MusicCover
@@ -75,7 +75,7 @@ const NowPlayingChip = ({ onOpen, ref }: NowPlayingChipProps) => {
     <Glass cornerRadius={tokens.radii.round} style={styles.glass}>
       <Focusable
         ref={ref}
-        label={say('tv.nowPlayingChip.nowPlayingTitle', { title: shown.title })}
+        label={t("tv.nowPlayingChip.nowPlayingTitle", { title: shown.title })}
         scale={1.06}
         onPress={() => {
           onOpen(heard);
@@ -111,25 +111,25 @@ const NowPlayingChip = ({ onOpen, ref }: NowPlayingChipProps) => {
   );
 };
 
-NowPlayingChip.displayName = 'NowPlayingChip';
+NowPlayingChip.displayName = "NowPlayingChip";
 
 const styles = StyleSheet.create({
   glass: { borderRadius: tokens.radii.round },
   chip: {
     width: WIDTH,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.sm,
     padding: tokens.space.xs,
     paddingRight: tokens.space.md,
     borderRadius: tokens.radii.round,
   },
-  focused: { backgroundColor: '#ffffff', borderRadius: tokens.radii.round },
+  focused: { backgroundColor: "#ffffff", borderRadius: tokens.radii.round },
   cover: {
     width: COVER,
     height: COVER,
     borderRadius: COVER / 2,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
   },
   words: { flex: 1 },
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   artists: {
     fontFamily: FONT_FAMILIES.sans,

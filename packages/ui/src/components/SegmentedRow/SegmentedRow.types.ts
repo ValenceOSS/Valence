@@ -1,4 +1,4 @@
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { IconGlyph } from "@ValenceUI/Icon.types";
 
 type SegmentedItem = {
   id: string;
@@ -8,9 +8,9 @@ type SegmentedItem = {
   iconClassName?: string;
 };
 
-type SegmentedSize = 'xs' | 'sm' | 'md';
+type SegmentedSize = "xs" | "sm" | "md";
 
-type SegmentedTone = 'inverted' | 'accent';
+type SegmentedTone = "inverted" | "accent" | "card";
 
 type SegmentedRowProps = {
   label: string;

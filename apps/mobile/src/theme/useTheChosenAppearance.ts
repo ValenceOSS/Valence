@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
-import { Appearance } from 'react-native';
-import { useTheme } from '@ValenceClient/shell/useTheme';
+import { useEffect } from "react";
+import { Appearance } from "react-native";
+import { useTheme } from "@ValenceClient/shell/useTheme";
 
 /**
  * Tells the system which appearance somebody chose, so what the system draws for the app follows it
@@ -15,7 +15,7 @@ const useTheChosenAppearance = (): void => {
   const { theme } = useTheme();
 
   useEffect(() => {
-    Appearance.setColorScheme(theme === 'system' ? 'unspecified' : theme);
+    Appearance.setColorScheme(theme === "system" ? "unspecified" : theme);
   }, [theme]);
 };
 

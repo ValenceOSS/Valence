@@ -1,12 +1,12 @@
-import { cuesOfScript } from '@ValenceServer/subtitles/cuesOfScript';
-import { readFile } from 'node:fs/promises';
-import { toWebVtt } from '@ValenceCore/functions/toWebVtt';
-import { isStyledSubtitle } from '@ValenceContracts/functions/isStyledSubtitle';
-import { decodeSubtitle } from '@ValenceServer/subtitles/decodeSubtitle';
-import { describeSubtitleLabel } from '@ValenceServer/subtitles/describeSubtitleLabel';
-import { trackId } from '@ValenceServer/subtitles/SubtitleService';
-import type { SubtitleService } from '@ValenceServer/subtitles/SubtitleService';
-import type { FetchedSubtitleStore } from './createFetchedSubtitleStore';
+import { cuesOfScript } from "@ValenceServer/subtitles/cuesOfScript";
+import { readFile } from "node:fs/promises";
+import { toWebVtt } from "@ValenceCore/functions/toWebVtt";
+import { isStyledSubtitle } from "@ValenceContracts/functions/isStyledSubtitle";
+import { decodeSubtitle } from "@ValenceServer/subtitles/decodeSubtitle";
+import { describeSubtitleLabel } from "@ValenceServer/subtitles/describeSubtitleLabel";
+import { trackId } from "@ValenceServer/subtitles/SubtitleService";
+import type { SubtitleService } from "@ValenceServer/subtitles/SubtitleService";
+import type { FetchedSubtitleStore } from "./createFetchedSubtitleStore";
 
 /**
  * The subtitles Valence fetched, as tracks a player can choose: each read from Valence's own data,
@@ -41,7 +41,7 @@ const createFetchedSubtitleService = (store: FetchedSubtitleStore): SubtitleServ
         format: entry.format,
         isForced: false,
         isHearingImpaired: entry.isHearingImpaired,
-        delivery: 'text' as const,
+        delivery: "text" as const,
         streamIndex: null,
       })),
 

@@ -1,4 +1,4 @@
-import type { Occasion } from '@ValenceContracts/constants/OCCASIONS';
+import type { Occasion } from "@ValenceContracts/constants/OCCASIONS";
 
 const OCCASION_KEYWORDS = {
   valentinesDay: {

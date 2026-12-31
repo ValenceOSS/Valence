@@ -1,4 +1,4 @@
-import type { StyleProp, ViewStyle } from 'react-native';
+import type { StyleProp, ViewStyle } from "react-native";
 
 type APageScrubberProps = {
   pictures: readonly string[];
@@ -10,7 +10,7 @@ type APageScrubberProps = {
   style: StyleProp<ViewStyle>;
 };
 
-type NativePageScrubberProps = Omit<APageScrubberProps, 'onPage' | 'onScrubbing'> & {
+type NativePageScrubberProps = Omit<APageScrubberProps, "onPage" | "onScrubbing"> & {
   breadth: number;
   tall: number;
   onPage: (event: { nativeEvent: { page: number } }) => void;

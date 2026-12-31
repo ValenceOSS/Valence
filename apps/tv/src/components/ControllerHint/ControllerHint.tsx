@@ -5,6 +5,6 @@
  */
 const ControllerHint = () => null;
 
-ControllerHint.displayName = 'ControllerHint';
+ControllerHint.displayName = "ControllerHint";
 
 export { ControllerHint };

@@ -1,22 +1,26 @@
-import { Bin as BinIcon } from '@keyline-icons/react';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { startListening } from '@ValenceClient/books/startListening';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import { describeKeptListening } from '@ValenceClient/downloads/describeKeptListening';
-import { sourceOfKeptMusic } from '@ValenceClient/downloads/sourceOfKeptMusic';
-import { standingOfKeptListening } from '@ValenceClient/downloads/standingOfKeptListening';
-import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import type { KeptListening } from '@ValenceContracts/schemas/KeptListening';
-import { say } from '@ValenceI18n/say';
+import {
+  Bin as BinIcon,
+  Pause as PauseFilledIcon,
+  Play as PlayFilledIcon,
+} from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { startListening } from "@ValenceClient/books/startListening";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import { describeKeptListening } from "@ValenceClient/downloads/describeKeptListening";
+import { sourceOfKeptMusic } from "@ValenceClient/downloads/sourceOfKeptMusic";
+import { standingOfKeptListening } from "@ValenceClient/downloads/standingOfKeptListening";
+import { theKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { useKeptListening } from "@ValenceClient/downloads/useKeptListening";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import type { KeptListening } from "@ValenceContracts/schemas/KeptListening";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The albums, playlists, liked songs and audiobooks this device keeps, each with how far it has
@@ -32,7 +36,7 @@ const KeptListeningList = () => {
   }
 
   const play = (kept: KeptListening) => {
-    if (kept.kind === 'audiobook' && kept.book !== null) {
+    if (kept.kind === "audiobook" && kept.book !== null) {
       void startListening({ book: kept.book, chapters: kept.chapters }, theAudiobookPlayer());
 
       return;
@@ -42,12 +46,8 @@ const KeptListeningList = () => {
   };
 
   return (
-    <section className="flex flex-col">
-      <header className="px-5 pb-2 pt-5">
-        <h3 className="text-xs font-medium text-text-muted">{say('common.musicAndAudiobooks')}</h3>
-      </header>
-
-      <SettingList isInset>
+    <Card title={t("common.musicAndAudiobooks")} padding="sm">
+      <List inset>
         {shelf.here.map((kept) => {
           const standing = standingOfKeptListening(
             shelf,
@@ -57,8 +57,9 @@ const KeptListeningList = () => {
           const description = describeKeptListening(standing);
 
           return (
-            <SettingRow
+            <ListRow
               key={`${kept.kind}-${kept.id}`}
+              inline
               title={kept.title}
               description={[
                 kept.byline,
@@ -66,71 +67,67 @@ const KeptListeningList = () => {
                 standing.bytes > 0 ? formatBytes(standing.bytes) : null,
               ]
                 .filter((part) => part !== null)
-                .join(' · ')}
+                .join(" · ")}
             >
-              {standing.state === 'here' ? null : (
-                <ProgressBar
+              {standing.state === "here" ? null : (
+                <Progress
+                  thin
                   value={standing.filesInAll === 0 ? 0 : standing.filesHere / standing.filesInAll}
                   max={1}
-                  label={say('common.howFarTitleHasDownloaded', { title: kept.title })}
+                  label={t("common.howFarTitleHasDownloaded", { title: kept.title })}
                   className="w-28"
                 />
               )}
 
-              {standing.filesHere === 0 ? null : (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  isIconOnly
-                  label={say('common.playTitle', { title: kept.title })}
-                  onClick={() => {
-                    play(kept);
-                  }}
-                >
-                  <Icon of={PlayFilledIcon} size={16} />
-                </Button>
-              )}
-
-              {description.next === 'remove' ? null : (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  isIconOnly
-                  label={
-                    description.next === 'pause'
-                      ? say('common.pauseTitle', { title: kept.title })
-                      : say('common.carryOnFetchingTitle', { title: kept.title })
-                  }
-                  onClick={() => {
-                    void theKeptListening().pause(kept.kind, kept.id, description.next === 'pause');
-                  }}
-                >
-                  <Icon
-                    of={description.next === 'pause' ? PauseFilledIcon : PlayFilledIcon}
-                    size={16}
+              <ButtonGroup label={kept.title}>
+                {standing.filesHere === 0 ? null : (
+                  <Button
+                    size="sm"
+                    label={t("common.playTitle", { title: kept.title })}
+                    onClick={() => {
+                      play(kept);
+                    }}
+                    icon={PlayFilledIcon}
                   />
-                </Button>
-              )}
+                )}
 
-              <Button
-                variant="ghost"
-                size="sm"
-                isIconOnly
-                label={say('common.removeTitleFromThisDevice', { title: kept.title })}
-                onClick={() => {
-                  void theKeptListening().drop(kept.kind, kept.id);
-                }}
-              >
-                <Icon of={BinIcon} size={16} />
-              </Button>
-            </SettingRow>
+                {description.next === "remove" ? null : (
+                  <Button
+                    size="sm"
+                    label={
+                      description.next === "pause"
+                        ? t("common.pauseTitle", { title: kept.title })
+                        : t("common.carryOnFetchingTitle", { title: kept.title })
+                    }
+                    onClick={() => {
+                      void theKeptListening().pause(
+                        kept.kind,
+                        kept.id,
+                        description.next === "pause",
+                      );
+                    }}
+                    icon={description.next === "pause" ? PauseFilledIcon : PlayFilledIcon}
+                  />
+                )}
+
+                <Button
+                  variant="error"
+                  size="sm"
+                  label={t("common.removeTitleFromThisDevice", { title: kept.title })}
+                  onClick={() => {
+                    void theKeptListening().drop(kept.kind, kept.id);
+                  }}
+                  icon={BinIcon}
+                />
+              </ButtonGroup>
+            </ListRow>
           );
         })}
-      </SettingList>
-    </section>
+      </List>
+    </Card>
   );
 };
 
-KeptListeningList.displayName = 'KeptListeningList';
+KeptListeningList.displayName = "KeptListeningList";
 
 export { KeptListeningList };

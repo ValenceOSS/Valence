@@ -1,4 +1,4 @@
-import type { CatalogueBrowse } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { CatalogueBrowse } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**
  * How an address names a whole list to browse: the kind, the list, and the studio where one was
@@ -8,6 +8,6 @@ import type { CatalogueBrowse } from '@ValenceContracts/schemas/CatalogueTitle';
  * @returns What the address carries.
  */
 const viewOfBrowsing = (browsing: CatalogueBrowse): string =>
-  [browsing.kind, browsing.list, ...(browsing.studio === null ? [] : [browsing.studio])].join(':');
+  [browsing.kind, browsing.list, ...(browsing.studio === null ? [] : [browsing.studio])].join(":");
 
 export { viewOfBrowsing };

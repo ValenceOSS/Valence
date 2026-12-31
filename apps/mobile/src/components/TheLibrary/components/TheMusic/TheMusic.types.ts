@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type AudioPlaces = {
   onAlbum: (albumId: string) => void;
@@ -8,7 +8,7 @@ type AudioPlaces = {
   onMix: (mixId: string) => void;
   onBook: (bookId: string) => void;
   onPodcast: (showKey: string) => void;
-  onAsk: (about: 'album' | 'book', id: string) => void;
+  onAsk: (about: "album" | "book", id: string) => void;
 };
 
 type TheMusicProps = AudioPlaces & {

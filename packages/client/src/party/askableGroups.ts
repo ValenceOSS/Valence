@@ -1,4 +1,4 @@
-import type { Askable } from './whoCanBeAsked';
+import type { Askable } from "./whoCanBeAsked";
 
 type AskableGroup<Person extends Askable> = {
   server: { id: string; name: string } | null;

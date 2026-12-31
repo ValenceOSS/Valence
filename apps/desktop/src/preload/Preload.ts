@@ -1,8 +1,8 @@
-import { contextBridge, ipcRenderer } from 'electron';
-import type { IpcRendererEvent } from 'electron';
-import { markTheDocument } from '@ValenceDesktop/preload/markTheDocument';
-import { drawUnreadBadge } from '@ValenceDesktop/preload/drawUnreadBadge';
-import { z } from 'zod';
+import { contextBridge, ipcRenderer } from "electron";
+import type { IpcRendererEvent } from "electron";
+import { markTheDocument } from "@ValenceDesktop/preload/markTheDocument";
+import { drawUnreadBadge } from "@ValenceDesktop/preload/drawUnreadBadge";
+import { z } from "zod";
 import {
   FOUND_A_VALENCE,
   IS_THIS_A_VALENCE,
@@ -11,11 +11,11 @@ import {
   WHAT_IS_IT_CALLED,
   WHAT_IS_NEARBY,
   WHAT_WAS_FOUND,
-} from '@ValenceDesktop/main/discoveryChannels';
-import { NearbyValenceSchema } from '@ValenceContracts/schemas/NearbyValence';
-import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+} from "@ValenceDesktop/main/discoveryChannels";
+import { NearbyValenceSchema } from "@ValenceContracts/schemas/NearbyValence";
+import type { NearbyValence } from "@ValenceContracts/schemas/NearbyValence";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import {
   CAN_REACH_NOW,
   DROP_ONE,
@@ -24,14 +24,14 @@ import {
   PAUSE_ONE,
   REACH_CHANGED,
   WHAT_CHANGED,
-} from '@ValenceDesktop/main/heldChannels';
+} from "@ValenceDesktop/main/heldChannels";
 import {
   DROP_LISTENING,
   FETCH_LISTENING,
   HAS_LISTENING,
   LISTENING_PROGRESS,
   STOP_LISTENING,
-} from '@ValenceDesktop/main/listeningChannels';
+} from "@ValenceDesktop/main/listeningChannels";
 import {
   CHANGE_SERVER,
   NOW_WATCHING,
@@ -39,25 +39,25 @@ import {
   GO_TO_THE_SERVER,
   READ_EVERYTHING,
   WRITE_ONE,
-} from '@ValenceDesktop/main/preferenceChannels';
+} from "@ValenceDesktop/main/preferenceChannels";
 import {
   FORGET_THIS_LAUNCH,
   READ_THIS_LAUNCH,
   WRITE_THIS_LAUNCH,
-} from '@ValenceDesktop/main/launchChannels';
+} from "@ValenceDesktop/main/launchChannels";
 import {
   DOWNLOAD_THE_UPDATE,
   UPDATE_CHANGED,
   WHAT_UPDATE_IS_KNOWN,
-} from '@ValenceDesktop/main/updateChannels';
-import { DesktopUpdateSchema } from '@ValenceContracts/schemas/DesktopUpdate';
-import { keepTheLatest } from '@ValenceDesktop/preload/keepTheLatest';
+} from "@ValenceDesktop/main/updateChannels";
+import { DesktopUpdateSchema } from "@ValenceContracts/schemas/DesktopUpdate";
+import { keepTheLatest } from "@ValenceDesktop/preload/keepTheLatest";
 import {
   WHAT_THIS_COMPUTER_IS_CALLED,
   WHAT_VERSION_THIS_IS,
   IS_IT_A_DEV_BUILD,
-} from '@ValenceDesktop/main/aboutChannels';
-import { SET_UNREAD_BADGE } from '@ValenceDesktop/main/notificationChannels';
+} from "@ValenceDesktop/main/aboutChannels";
+import { SET_UNREAD_BADGE } from "@ValenceDesktop/main/notificationChannels";
 import {
   CLOSE_THE_WINDOW,
   FRAME_CHANGED,
@@ -65,27 +65,27 @@ import {
   MINIMISE_THE_WINDOW,
   SHOW_THE_WINDOW_CONTROLS,
   WHAT_THE_FRAME_IS,
-} from '@ValenceDesktop/main/windowChannels';
-import { WindowFrameSchema } from '@ValenceContracts/schemas/WindowFrame';
+} from "@ValenceDesktop/main/windowChannels";
+import { WindowFrameSchema } from "@ValenceContracts/schemas/WindowFrame";
 import {
   ADD_ONE_IN_THE_BROWSER,
   ASK_FOR_A_PASSKEY,
   MAKE_A_PASSKEY,
   SIGN_IN_ON_A_PAGE,
-} from '@ValenceDesktop/main/passkeyChannels';
-import { AskReplySchema } from '@ValenceDesktop/main/AskReply';
-import { MakeReplySchema } from '@ValenceDesktop/main/MakeReply';
-import { HandBackReplySchema } from '@ValenceDesktop/main/HandBackReply';
-import type { PasskeyCreationOptions } from '@ValenceContracts/schemas/PasskeyCreationOptions';
-import type { PasskeyRequestOptions } from '@ValenceContracts/schemas/PasskeyRequestOptions';
-import { say } from '@ValenceI18n/say';
-import { KEEP_THE_SCREEN_ON } from '@ValenceDesktop/main/screenChannels';
+} from "@ValenceDesktop/main/passkeyChannels";
+import { AskReplySchema } from "@ValenceDesktop/main/AskReply";
+import { MakeReplySchema } from "@ValenceDesktop/main/MakeReply";
+import { HandBackReplySchema } from "@ValenceDesktop/main/HandBackReply";
+import type { PasskeyCreationOptions } from "@ValenceContracts/schemas/PasskeyCreationOptions";
+import type { PasskeyRequestOptions } from "@ValenceContracts/schemas/PasskeyRequestOptions";
+import { t } from "@ValenceI18n/t";
+import { KEEP_THE_SCREEN_ON } from "@ValenceDesktop/main/screenChannels";
 
 const HeldSchema = z.record(z.string(), z.string()).catch({});
 
 const UNANSWERED = {
-  kind: 'failed',
-  reason: say('desktop.preload.preload.thisAppDidNotAnswerAbout'),
+  kind: "failed",
+  reason: t("desktop.preload.preload.thisAppDidNotAnswerAbout"),
 } as const;
 
 const held = HeldSchema.parse(ipcRenderer.sendSync(READ_EVERYTHING));
@@ -99,7 +99,7 @@ const NearbySchema = z.array(NearbyValenceSchema).catch([]);
 const alreadyNearby = NearbySchema.parse(ipcRenderer.sendSync(WHAT_IS_NEARBY));
 
 const theUpdate = keepTheLatest(
-  DesktopUpdateSchema.catch({ kind: 'none' }).parse(ipcRenderer.sendSync(WHAT_UPDATE_IS_KNOWN)),
+  DesktopUpdateSchema.catch({ kind: "none" }).parse(ipcRenderer.sendSync(WHAT_UPDATE_IS_KNOWN)),
 );
 
 ipcRenderer.on(UPDATE_CHANGED, (_event: IpcRendererEvent, said: JsonValue) => {
@@ -127,7 +127,7 @@ ipcRenderer.on(FRAME_CHANGED, (_event: IpcRendererEvent, said: JsonValue) => {
 const canReachNow = (): boolean =>
   z.boolean().catch(true).parse(ipcRenderer.sendSync(CAN_REACH_NOW));
 
-const thisVersion = z.string().catch('').parse(ipcRenderer.sendSync(WHAT_VERSION_THIS_IS));
+const thisVersion = z.string().catch("").parse(ipcRenderer.sendSync(WHAT_VERSION_THIS_IS));
 
 const isThisADevBuild = z.boolean().catch(false).parse(ipcRenderer.sendSync(IS_IT_A_DEV_BUILD));
 
@@ -137,28 +137,28 @@ const computerName = z
   .catch(null)
   .parse(ipcRenderer.sendSync(WHAT_THIS_COMPUTER_IS_CALLED));
 
-markTheDocument(document, process.platform);
+markTheDocument(document, process.platform, held["valence.theme"]);
 
-document.addEventListener('valence:change-server', () => {
+document.addEventListener("valence:change-server", () => {
   ipcRenderer.send(CHANGE_SERVER);
 });
 
 new MutationObserver(() => {
   ipcRenderer.send(
     SHOW_THE_WINDOW_CONTROLS,
-    document.querySelector('html')?.dataset['valenceWatching'] !== 'hidden',
+    document.querySelector("html")?.dataset["valenceWatching"] !== "hidden",
   );
-}).observe(document, { subtree: true, attributeFilter: ['data-valence-watching'] });
+}).observe(document, { subtree: true, attributeFilter: ["data-valence-watching"] });
 
-document.addEventListener('valence:keep-the-screen-on', (event) => {
+document.addEventListener("valence:keep-the-screen-on", (event) => {
   ipcRenderer.send(KEEP_THE_SCREEN_ON, event instanceof CustomEvent && event.detail === true);
 });
 
-document.addEventListener('valence:now-watching', (event) => {
+document.addEventListener("valence:now-watching", (event) => {
   ipcRenderer.send(NOW_WATCHING, event instanceof CustomEvent ? event.detail : null);
 });
 
-contextBridge.exposeInMainWorld('valence', {
+contextBridge.exposeInMainWorld("valence", {
   preferences: {
     held,
     write: (key: string, value: string) => {
@@ -275,7 +275,7 @@ contextBridge.exposeInMainWorld('valence', {
   },
   notifications: {
     setBadge: (count: number) => {
-      if (process.platform !== 'win32') {
+      if (process.platform !== "win32") {
         ipcRenderer.send(SET_UNREAD_BADGE, count, null);
 
         return;
@@ -287,7 +287,7 @@ contextBridge.exposeInMainWorld('valence', {
     },
   },
   passkeys: {
-    way: process.platform === 'win32' ? 'system' : 'page',
+    way: process.platform === "win32" ? "system" : "page",
     ask: async (options: PasskeyRequestOptions) =>
       AskReplySchema.catch(UNANSWERED).parse(
         await ipcRenderer.invoke(ASK_FOR_A_PASSKEY, options).catch(() => UNANSWERED),

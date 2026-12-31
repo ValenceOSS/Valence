@@ -1,4 +1,4 @@
-import type { CurlLeaf, CurlPoint } from '@ValenceCore/functions/pageCurl.types';
+import type { CurlLeaf, CurlPoint } from "@ValenceCore/functions/pageCurl.types";
 
 /**
  * Pulls a point back to the nearest point no further than a distance from a centre.
@@ -29,7 +29,7 @@ const within = (point: CurlPoint, centre: CurlPoint, radius: number): CurlPoint 
  * @returns Where the corner can actually go.
  */
 const clampCurl = (leaf: CurlLeaf, corner: CurlPoint, pointer: CurlPoint): CurlPoint => {
-  const spineX = leaf.spine === 'left' ? leaf.x : leaf.x + leaf.width;
+  const spineX = leaf.spine === "left" ? leaf.x : leaf.x + leaf.width;
   const otherY = corner.y === leaf.y ? leaf.y + leaf.height : leaf.y;
   const hinged = within(pointer, { x: spineX, y: corner.y }, leaf.width);
 

@@ -1,15 +1,15 @@
-import { copyFile, link, mkdir } from 'node:fs/promises';
-import { basename, dirname, extname, isAbsolute, join, normalize } from 'node:path';
-import { AUDIOBOOK_FILE_EXTENSIONS } from '@ValenceContracts/constants/AUDIOBOOK_FILE_EXTENSIONS';
-import { BOOK_FILE_FORMATS } from '@ValenceContracts/constants/BOOK_FILE_FORMATS';
-import { readZipDirectory } from '@ValenceCore/zip/readZipDirectory';
-import { unpackZipEntry } from '@ValenceCore/zip/unpackZipEntry';
-import { extensionOf } from '@ValenceRequests/mediaRequests/extensionOf';
-import type { DownloadedFile } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
+import { copyFile, link, mkdir } from "node:fs/promises";
+import { basename, dirname, extname, isAbsolute, join, normalize } from "node:path";
+import { AUDIOBOOK_FILE_EXTENSIONS } from "@ValenceContracts/constants/AUDIOBOOK_FILE_EXTENSIONS";
+import { BOOK_FILE_FORMATS } from "@ValenceContracts/constants/BOOK_FILE_FORMATS";
+import { readZipDirectory } from "@ValenceCore/zip/readZipDirectory";
+import { unpackZipEntry } from "@ValenceCore/zip/unpackZipEntry";
+import { extensionOf } from "@ValenceRequests/mediaRequests/extensionOf";
+import type { DownloadedFile } from "@ValenceRequests/mediaRequests/findDownloadedFiles";
 
-const UNPACKED = '.valence-unpacked';
+const UNPACKED = ".valence-unpacked";
 
-const PICTURES: ReadonlySet<string> = new Set(['jpg', 'jpeg', 'png', 'webp']);
+const PICTURES: ReadonlySet<string> = new Set(["jpg", "jpeg", "png", "webp"]);
 
 const FEWEST_PAGES = 5;
 
@@ -22,9 +22,9 @@ type Unpacked = { files: DownloadedFile[]; folders: string[] };
  * @returns Whether it stays inside.
  */
 const staysInside = (name: string): boolean => {
-  const plain = normalize(name.replaceAll('\\', '/'));
+  const plain = normalize(name.replaceAll("\\", "/"));
 
-  return !isAbsolute(plain) && !plain.split('/').includes('..');
+  return !isAbsolute(plain) && !plain.split("/").includes("..");
 };
 
 /**
@@ -38,7 +38,7 @@ const staysInside = (name: string): boolean => {
  * @returns The download's files with each zip's books in its place, and the folders made for them.
  */
 const unpackBookZips = async (files: readonly DownloadedFile[]): Promise<Unpacked> => {
-  const zips = files.filter((file) => extensionOf(file.name) === 'zip');
+  const zips = files.filter((file) => extensionOf(file.name) === "zip");
   const unpacked: DownloadedFile[] = [];
   const folders = new Set<string>();
 
@@ -71,11 +71,11 @@ const unpackBookZips = async (files: readonly DownloadedFile[]): Promise<Unpacke
     }
 
     for (const entry of [...books, ...pages]) {
-      if (entry.name.endsWith('/') || !staysInside(entry.name)) {
+      if (entry.name.endsWith("/") || !staysInside(entry.name)) {
         continue;
       }
 
-      const to = join(into, named, normalize(entry.name.replaceAll('\\', '/')));
+      const to = join(into, named, normalize(entry.name.replaceAll("\\", "/")));
 
       if (await unpackZipEntry(zip.path, entry, to)) {
         unpacked.push({ path: to, name: basename(to), sizeBytes: entry.uncompressedSize });
@@ -84,7 +84,7 @@ const unpackBookZips = async (files: readonly DownloadedFile[]): Promise<Unpacke
   }
 
   return {
-    files: [...files.filter((file) => extensionOf(file.name) !== 'zip'), ...unpacked],
+    files: [...files.filter((file) => extensionOf(file.name) !== "zip"), ...unpacked],
     folders: [...folders],
   };
 };

@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { linkingQueries } from '@ValenceClient/query/linkingQueries';
-import type { LinkedServerFace } from '@ValenceContracts/schemas/LinkSharing';
-import { say } from '@ValenceI18n/say';
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { linkingQueries } from "@ValenceClient/query/linkingQueries";
+import type { LinkedServerFace } from "@ValenceContracts/schemas/LinkSharing";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Where anything in a library comes from, where that is another server: that server's name, colour
@@ -27,7 +27,7 @@ const useOriginOf = () => {
       : {
           ...face,
           initial: face.name.trim().slice(0, 1).toUpperCase(),
-          label: say('common.fromName', { name: face.name }),
+          label: t("common.fromName", { name: face.name }),
         };
   };
 };

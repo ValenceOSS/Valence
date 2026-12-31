@@ -1,6 +1,6 @@
-import type { IconName } from '@ValenceSDK/surface/IconNameSchema';
-import type { PluginContributions } from '@ValenceContracts/schemas/Plugin';
-import type { SessionUser } from '@ValenceContracts/schemas/Session';
+import type { IconName } from "@ValenceSDK/surface/IconNameSchema";
+import type { PluginContributions } from "@ValenceContracts/schemas/Plugin";
+import type { SessionUser } from "@ValenceContracts/schemas/Session";
 
 type PluginAccountPage = {
   id: string;
@@ -15,8 +15,9 @@ type AccountAreaProps = {
   user: SessionUser;
   panel: string;
   onChanged: () => void;
+  onCustomise?: () => void;
   pluginPages?: readonly PluginAccountPage[];
-  appPlugins?: PluginContributions['apps'];
+  appPlugins?: PluginContributions["apps"];
 };
 
 export type { AccountAreaProps, PluginAccountPage };

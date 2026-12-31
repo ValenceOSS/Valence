@@ -1,99 +1,99 @@
-import { Suspense, useRef } from 'react';
-import { useInView } from 'motion/react';
-import { lazyNamed } from '@ValenceLanding/lazyNamed';
-import type { Preloadable } from '@ValenceLanding/lazyNamed';
-import { cn } from '@ValenceUI/cn';
-import { IsometricStage } from '@ValenceLanding/components/IsometricStage/IsometricStage';
-import type { FeatureVisualKind, FeatureVisualProps } from './FeatureVisual.types';
+import { Suspense, useRef } from "react";
+import { useInView } from "motion/react";
+import { lazyNamed } from "@ValenceLanding/lazyNamed";
+import type { Preloadable } from "@ValenceLanding/lazyNamed";
+import { cn } from "@ValenceUI/cn";
+import { IsometricStage } from "@ValenceLanding/components/IsometricStage/IsometricStage";
+import type { FeatureVisualKind, FeatureVisualProps } from "./FeatureVisual.types";
 
 const DevicesVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/DevicesVignette/DevicesVignette'),
-  'DevicesVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/DevicesVignette/DevicesVignette"),
+  "DevicesVignette",
 );
 
 const HdrVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/HdrVignette/HdrVignette'),
-  'HdrVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/HdrVignette/HdrVignette"),
+  "HdrVignette",
 );
 
 const ReaderVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ReaderVignette/ReaderVignette'),
-  'ReaderVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ReaderVignette/ReaderVignette"),
+  "ReaderVignette",
 );
 
 const PartyVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/PartyVignette/PartyVignette'),
-  'PartyVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/PartyVignette/PartyVignette"),
+  "PartyVignette",
 );
 
 const OfflineVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/OfflineVignette/OfflineVignette'),
-  'OfflineVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/OfflineVignette/OfflineVignette"),
+  "OfflineVignette",
 );
 
 const NotificationsVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/NotificationsVignette/NotificationsVignette'),
-  'NotificationsVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/NotificationsVignette/NotificationsVignette"),
+  "NotificationsVignette",
 );
 
 const JobsVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/JobsVignette/JobsVignette'),
-  'JobsVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/JobsVignette/JobsVignette"),
+  "JobsVignette",
 );
 
 const WebhooksVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/WebhooksVignette/WebhooksVignette'),
-  'WebhooksVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/WebhooksVignette/WebhooksVignette"),
+  "WebhooksVignette",
 );
 
 const SetupVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SetupVignette/SetupVignette'),
-  'SetupVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SetupVignette/SetupVignette"),
+  "SetupVignette",
 );
 
 const ContractVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ContractVignette/ContractVignette'),
-  'ContractVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ContractVignette/ContractVignette"),
+  "ContractVignette",
 );
 
 const ApiKeysVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ApiKeysVignette/ApiKeysVignette'),
-  'ApiKeysVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ApiKeysVignette/ApiKeysVignette"),
+  "ApiKeysVignette",
 );
 
 const PluginsVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/PluginsVignette/PluginsVignette'),
-  'PluginsVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/PluginsVignette/PluginsVignette"),
+  "PluginsVignette",
 );
 
 const TerminalVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/TerminalVignette/TerminalVignette'),
-  'TerminalVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/TerminalVignette/TerminalVignette"),
+  "TerminalVignette",
 );
 
 const HouseholdVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/HouseholdVignette/HouseholdVignette'),
-  'HouseholdVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/HouseholdVignette/HouseholdVignette"),
+  "HouseholdVignette",
 );
 
 const AuthVignette = lazyNamed(
   () =>
-    import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/AuthVignette/AuthVignette'),
-  'AuthVignette',
+    import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/AuthVignette/AuthVignette"),
+  "AuthVignette",
 );
 
 const VIGNETTES: Record<FeatureVisualKind, Preloadable> = {
@@ -114,7 +114,7 @@ const VIGNETTES: Record<FeatureVisualKind, Preloadable> = {
   auth: AuthVignette,
 };
 
-const TOUCHABLE: ReadonlySet<FeatureVisualKind> = new Set(['reader']);
+const TOUCHABLE: ReadonlySet<FeatureVisualKind> = new Set(["reader"]);
 
 /**
  * A feature shown rather than illustrated: a small, true-to-life piece of the product doing the
@@ -129,7 +129,7 @@ const FeatureVisual = ({ kind }: FeatureVisualProps) => {
   const Vignette = VIGNETTES[kind];
   const isTouchable = TOUCHABLE.has(kind);
   const frameRef = useRef<HTMLDivElement>(null);
-  const isNear = useInView(frameRef, { once: true, margin: '400px' });
+  const isNear = useInView(frameRef, { once: true, margin: "400px" });
 
   return (
     <div
@@ -137,8 +137,8 @@ const FeatureVisual = ({ kind }: FeatureVisualProps) => {
       aria-hidden
       {...(isTouchable ? {} : { inert: true })}
       className={cn(
-        'relative h-full select-none overflow-hidden mask-x-from-90% mask-b-from-85%',
-        isTouchable ? '' : 'pointer-events-none',
+        "relative h-full select-none overflow-hidden mask-x-from-90% mask-b-from-85%",
+        isTouchable ? "" : "pointer-events-none",
       )}
     >
       <IsometricStage>
@@ -152,6 +152,6 @@ const FeatureVisual = ({ kind }: FeatureVisualProps) => {
   );
 };
 
-FeatureVisual.displayName = 'FeatureVisual';
+FeatureVisual.displayName = "FeatureVisual";
 
 export { FeatureVisual };

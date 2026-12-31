@@ -1,14 +1,14 @@
-import { z } from 'zod';
-import { SESSION_MESSAGE_MAX_LENGTH } from '@ValenceContracts/schemas/SessionMessage';
-import { say } from '@ValenceI18n/say';
+import { z } from "zod";
+import { SESSION_MESSAGE_MAX_LENGTH } from "@ValenceContracts/schemas/SessionMessage";
+import { t } from "@ValenceI18n/t";
 
 const SessionMessageFormSchema = z.object({
   text: z
     .string()
     .trim()
-    .min(1, { error: say('screens.adminArea.sessionMessageDialog.writeWhatToTellThem') })
+    .min(1, { error: t("screens.adminArea.sessionMessageDialog.writeWhatToTellThem") })
     .max(SESSION_MESSAGE_MAX_LENGTH, {
-      error: say('screens.adminArea.sessionMessageDialog.thatIsTooLongToFit'),
+      error: t("screens.adminArea.sessionMessageDialog.thatIsTooLongToFit"),
     }),
 });
 

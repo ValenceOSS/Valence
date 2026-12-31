@@ -1,4 +1,4 @@
-import type { NavItem, NavSection } from '@ValenceDocs/content/DocPage.types';
+import type { NavItem, NavSection } from "@ValenceDocs/content/DocPage.types";
 
 type Neighbours = { previous: NavItem | null; next: NavItem | null };
 

@@ -1,5 +1,5 @@
-import { UPLOAD_PICTURE } from './UPLOAD_PICTURE';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
+import { UPLOAD_PICTURE } from "./UPLOAD_PICTURE";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**
  * The address a picture an administrator uploaded is chosen and kept under, carrying the shape it is
@@ -11,7 +11,7 @@ import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
  */
 const uploadPictureAddress = (
   id: string,
-  cropping: { kind: 'poster' | 'backdrop'; frame: PhotoFrame } | null = null,
+  cropping: { kind: "poster" | "backdrop"; frame: PhotoFrame } | null = null,
 ): string =>
   cropping === null
     ? `${UPLOAD_PICTURE}${id}`

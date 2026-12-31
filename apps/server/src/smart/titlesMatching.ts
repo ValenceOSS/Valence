@@ -14,30 +14,30 @@ import {
   min,
   or,
   sql,
-} from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { nullsLast } from '@ValenceDatabase/nullsLast';
-import { qualified } from '@ValenceDatabase/qualified';
-import { library, mediaItem, rating, series, watchProgress } from '#dialect/Schema';
-import { MOST_SMART_ENTRIES } from '@ValenceContracts/schemas/SmartRules';
-import { yourStars } from '@ValenceServer/library/yourStars';
-import { isNotATrack } from '@ValenceServer/music/isNotATrack';
-import { librariesVisibleToViewer } from '@ValenceServer/visibility/librariesVisibleToViewer';
-import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
-import { daysBefore } from './daysBefore';
-import { hasAnyGenre } from './hasAnyGenre';
-import { shuffledBy } from './shuffledBy';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+} from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { nullsLast } from "@ValenceDatabase/nullsLast";
+import { qualified } from "@ValenceDatabase/qualified";
+import { library, mediaItem, rating, series, watchProgress } from "#dialect/Schema";
+import { MOST_SMART_ENTRIES } from "@ValenceContracts/schemas/SmartRules";
+import { yourStars } from "@ValenceServer/library/yourStars";
+import { isNotATrack } from "@ValenceServer/music/isNotATrack";
+import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";
+import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
+import { daysBefore } from "./daysBefore";
+import { hasAnyGenre } from "./hasAnyGenre";
+import { shuffledBy } from "./shuffledBy";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type {
   TitleOrder,
   TitleRule,
   TitleRules,
   WatchedState,
-} from '@ValenceContracts/schemas/SmartRules';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+} from "@ValenceContracts/schemas/SmartRules";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type SmartTitle = {
-  kind: 'film' | 'series';
+  kind: "film" | "series";
   id: string;
   addedAt: Date;
 };
@@ -63,7 +63,7 @@ const titlesMatching = async (
   db: AnyValenceDatabase,
   { listId, viewer, profileId, rules, now }: TitlesAsked,
 ): Promise<SmartTitle[]> => {
-  const theirs = profileId ?? '';
+  const theirs = profileId ?? "";
   const limit = rules.limit ?? MOST_SMART_ENTRIES;
   const seen = and(visibleToViewer(db, viewer), librariesVisibleToViewer(db, viewer));
   const progress = and(
@@ -73,27 +73,27 @@ const titlesMatching = async (
 
   const filmWatched = (state: WatchedState): SQL | undefined => {
     switch (state) {
-      case 'unwatched':
+      case "unwatched":
         return isNull(watchProgress.id);
-      case 'inProgress':
+      case "inProgress":
         return and(isNotNull(watchProgress.id), eq(watchProgress.isFinished, false));
-      case 'finished':
+      case "finished":
         return eq(watchProgress.isFinished, true);
-      case 'notFinished':
+      case "notFinished":
         return or(isNull(watchProgress.id), eq(watchProgress.isFinished, false));
     }
   };
 
   const filmCondition = (rule: TitleRule): SQL | undefined => {
     switch (rule.kind) {
-      case 'genre':
+      case "genre":
         return hasAnyGenre(mediaItem.genres, rule.anyOf, rule.isNegated);
-      case 'released':
+      case "released":
         return and(
           rule.from === null ? undefined : gte(mediaItem.year, rule.from),
           rule.to === null ? undefined : lte(mediaItem.year, rule.to),
         );
-      case 'runtime':
+      case "runtime":
         return and(
           rule.atLeastMinutes === null
             ? undefined
@@ -102,17 +102,17 @@ const titlesMatching = async (
             ? undefined
             : lte(mediaItem.durationSeconds, rule.atMostMinutes * 60),
         );
-      case 'watched':
+      case "watched":
         return filmWatched(rule.state);
-      case 'rating':
+      case "rating":
         return gte(mediaItem.rating, rule.atLeast);
-      case 'yourStars':
+      case "yourStars":
         return gte(yourStars(theirs), rule.atLeast);
-      case 'added':
+      case "added":
         return gte(mediaItem.addedAt, daysBefore(now, rule.withinDays));
-      case 'library':
+      case "library":
         return inArray(mediaItem.libraryId, [...rule.anyOf]);
-      case 'ageRating':
+      case "ageRating":
         return lte(mediaItem.certificationAge, rule.atMost);
     }
   };
@@ -129,79 +129,79 @@ const titlesMatching = async (
 
   const seriesWatched = (state: WatchedState): SQL | undefined => {
     switch (state) {
-      case 'unwatched':
+      case "unwatched":
         return eq(started, 0);
-      case 'inProgress':
+      case "inProgress":
         return and(gt(started, 0), lt(finished, episodes));
-      case 'finished':
+      case "finished":
         return and(gt(episodes, 0), eq(finished, episodes));
-      case 'notFinished':
+      case "notFinished":
         return lt(finished, episodes);
     }
   };
 
   const seriesCondition = (rule: TitleRule): SQL | undefined => {
     switch (rule.kind) {
-      case 'genre':
+      case "genre":
         return rule.isNegated
           ? sql`not (${anyEpisode(hasAnyGenre(mediaItem.genres, rule.anyOf, false))})`
           : anyEpisode(hasAnyGenre(mediaItem.genres, rule.anyOf, false));
-      case 'released':
+      case "released":
         return and(
           rule.from === null ? undefined : gte(min(mediaItem.year), rule.from),
           rule.to === null ? undefined : lte(min(mediaItem.year), rule.to),
         );
-      case 'runtime':
+      case "runtime":
         return sql`false`;
-      case 'watched':
+      case "watched":
         return seriesWatched(rule.state);
-      case 'rating':
+      case "rating":
         return gte(max(mediaItem.rating), rule.atLeast);
-      case 'yourStars':
+      case "yourStars":
         return gte(seriesStars, rule.atLeast);
-      case 'added':
+      case "added":
         return gte(
           max(mediaItem.addedAt),
           sql.param(daysBefore(now, rule.withinDays), mediaItem.addedAt),
         );
-      case 'library':
+      case "library":
         return anyEpisode(inArray(mediaItem.libraryId, [...rule.anyOf]));
-      case 'ageRating':
+      case "ageRating":
         return lte(max(mediaItem.certificationAge), rule.atMost);
     }
   };
 
   const filmOrder = (order: TitleOrder): SQL[] => {
     switch (order) {
-      case 'random':
+      case "random":
         return [asc(shuffledBy(mediaItem.id, listId, now))];
-      case 'added':
+      case "added":
         return [desc(mediaItem.addedAt)];
-      case 'released':
-        return [nullsLast(mediaItem.year, 'desc')];
-      case 'title':
+      case "released":
+        return [nullsLast(mediaItem.year, "desc")];
+      case "title":
         return [];
-      case 'rating':
-        return [nullsLast(mediaItem.rating, 'desc')];
-      case 'yourStars':
-        return [nullsLast(yourStars(theirs), 'desc')];
+      case "rating":
+        return [nullsLast(mediaItem.rating, "desc")];
+      case "yourStars":
+        return [nullsLast(yourStars(theirs), "desc")];
     }
   };
 
   const seriesOrder = (order: TitleOrder): SQL[] => {
     switch (order) {
-      case 'random':
+      case "random":
         return [asc(shuffledBy(series.id, listId, now))];
-      case 'added':
+      case "added":
         return [desc(max(mediaItem.addedAt))];
-      case 'released':
-        return [nullsLast(min(mediaItem.year), 'desc')];
-      case 'title':
+      case "released":
+        return [nullsLast(min(mediaItem.year), "desc")];
+      case "title":
         return [];
-      case 'rating':
-        return [nullsLast(max(mediaItem.rating), 'desc')];
-      case 'yourStars':
-        return [nullsLast(seriesStars, 'desc')];
+      case "rating":
+        return [nullsLast(max(mediaItem.rating), "desc")];
+      case "yourStars":
+        return [nullsLast(seriesStars, "desc")];
     }
   };
 
@@ -225,7 +225,7 @@ const titlesMatching = async (
       .orderBy(...filmOrder(rules.order), asc(mediaItem.title), asc(mediaItem.id))
       .limit(limit);
 
-    return rows.map((row) => ({ kind: 'film' as const, ...row }));
+    return rows.map((row) => ({ kind: "film" as const, ...row }));
   };
 
   const programmes = async (): Promise<SmartTitle[]> => {
@@ -242,11 +242,11 @@ const titlesMatching = async (
       .limit(limit);
 
     return rows.flatMap((row) =>
-      row.addedAt === null ? [] : [{ kind: 'series' as const, ...row, addedAt: row.addedAt }],
+      row.addedAt === null ? [] : [{ kind: "series" as const, ...row, addedAt: row.addedAt }],
     );
   };
 
-  return rules.holds === 'films' ? films() : programmes();
+  return rules.holds === "films" ? films() : programmes();
 };
 
 export type { SmartTitle, TitlesAsked };

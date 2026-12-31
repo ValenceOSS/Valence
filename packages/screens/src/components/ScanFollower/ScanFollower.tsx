@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { readScanState } from '@ValenceClient/library/fetchLibrary';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import type { ScanFollowerProps } from './ScanFollower.types';
-import { usePageIsShown } from '@ValenceScreens/visibility/usePageIsShown';
+import { useEffect, useState } from "react";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { readScanState } from "@ValenceClient/library/fetchLibrary";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import type { ScanFollowerProps } from "./ScanFollower.types";
+import { usePageIsShown } from "@ValenceScreens/visibility/usePageIsShown";
 
 type Seen = {
   state: string;
@@ -15,7 +15,7 @@ type Seen = {
 
 const EVERY_MILLISECONDS = 1000;
 
-const SETTLED = new Set(['completed', 'failed', 'unknown']);
+const SETTLED = new Set(["completed", "failed", "unknown"]);
 
 /**
  * Follows the scan of one library made for an import, live, until it finishes.
@@ -26,7 +26,7 @@ const SETTLED = new Set(['completed', 'failed', 'unknown']);
  */
 const ScanFollower = ({ jobId, name, onSettled }: ScanFollowerProps) => {
   const [seen, setSeen] = useState<Seen>({
-    state: 'queued',
+    state: "queued",
     phase: null,
     processed: null,
     total: null,
@@ -52,7 +52,7 @@ const ScanFollower = ({ jobId, name, onSettled }: ScanFollowerProps) => {
           if (isLive) {
             setSeen({
               state: read.state,
-              phase: read.phase === null ? null : sayAgain(read.phase),
+              phase: read.phase === null ? null : translateMessage(read.phase),
               processed: read.processed,
               total: read.total,
             });
@@ -75,23 +75,23 @@ const ScanFollower = ({ jobId, name, onSettled }: ScanFollowerProps) => {
   return (
     <div className="flex flex-col gap-2">
       <span className="truncate text-xs text-text-muted">
-        {seen.state === 'completed'
-          ? say('screens.importWizard.scanFollower.scanned')
-          : seen.state === 'failed'
-            ? say('screens.importWizard.scanFollower.theScanFailed')
-            : (seen.phase ?? say('common.queued'))}
+        {seen.state === "completed"
+          ? t("screens.importWizard.scanFollower.scanned")
+          : seen.state === "failed"
+            ? t("screens.importWizard.scanFollower.theScanFailed")
+            : (seen.phase ?? t("common.queued"))}
       </span>
 
-      <ProgressBar
-        isFull
-        label={say('screens.importWizard.scanFollower.scanningName', { name })}
-        value={seen.state === 'completed' ? 100 : fraction}
+      <Progress
+        full
+        label={t("screens.importWizard.scanFollower.scanningName", { name })}
+        value={seen.state === "completed" ? 100 : fraction}
         max={100}
       />
     </div>
   );
 };
 
-ScanFollower.displayName = 'ScanFollower';
+ScanFollower.displayName = "ScanFollower";
 
 export { ScanFollower };

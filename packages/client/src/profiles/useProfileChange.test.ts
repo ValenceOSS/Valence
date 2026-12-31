@@ -1,14 +1,14 @@
-import { act, waitFor } from '@testing-library/react';
-import { useQueryClient } from '@tanstack/react-query';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
-import { renderHookInACache } from '@ValenceClient/testing/renderHookInACache';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { useProfileChange } from './useProfileChange';
+import { act, waitFor } from "@testing-library/react";
+import { useQueryClient } from "@tanstack/react-query";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
+import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { useProfileChange } from "./useProfileChange";
 
-const PROFILE = aViewerProfile({ id: 'pat', name: 'Pat', skipsIntros: false });
+const PROFILE = aViewerProfile({ id: "pat", name: "Pat", skipsIntros: false });
 
 /**
  * The hook, in a cache that already holds the profile watching.
@@ -25,7 +25,7 @@ const drawn = () => {
 
   return {
     result,
-    readAgain: vi.spyOn(result.current.cache, 'invalidateQueries'),
+    readAgain: vi.spyOn(result.current.cache, "invalidateQueries"),
     watching: () =>
       result.current.cache.getQueryData<ViewerProfile>(profileQueries.watching().queryKey),
   };
@@ -35,11 +35,11 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('useProfileChange', () => {
-  it('shows a change at once, keeps it, and reads the profile again', async () => {
+describe("useProfileChange", () => {
+  it("shows a change at once, keeps it, and reads the profile again", async () => {
     const fetchMock = vi.fn(() => Promise.resolve(new Response(null, { status: 200 })));
 
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal("fetch", fetchMock);
 
     const { result, readAgain, watching } = drawn();
     let isKept = false;
@@ -53,16 +53,16 @@ describe('useProfileChange', () => {
 
     expect(isKept).toBe(true);
     expect(fetchMock).toHaveBeenCalledWith(
-      '/api/profiles/pat',
-      expect.objectContaining({ method: 'PATCH' }),
+      "/api/profiles/pat",
+      expect.objectContaining({ method: "PATCH" }),
     );
     expect(readAgain).toHaveBeenCalledWith({ queryKey: profileQueries.key });
     expect(readAgain).not.toHaveBeenCalledWith({ queryKey: libraryQueries.seasonalFilmsKey });
   });
 
-  it('reads the seasonal rows again where those were turned on or off', async () => {
+  it("reads the seasonal rows again where those were turned on or off", async () => {
     vi.stubGlobal(
-      'fetch',
+      "fetch",
       vi.fn(() => Promise.resolve(new Response(null, { status: 200 }))),
     );
 
@@ -75,9 +75,9 @@ describe('useProfileChange', () => {
     expect(readAgain).toHaveBeenCalledWith({ queryKey: libraryQueries.seasonalFilmsKey });
   });
 
-  it('says so where the server would not keep it, and reads what it holds again', async () => {
+  it("says so where the server would not keep it, and reads what it holds again", async () => {
     vi.stubGlobal(
-      'fetch',
+      "fetch",
       vi.fn(() => Promise.resolve(new Response(null, { status: 500 }))),
     );
 
@@ -92,14 +92,14 @@ describe('useProfileChange', () => {
     expect(readAgain).toHaveBeenCalledWith({ queryKey: profileQueries.key });
   });
 
-  it('keeps quick changes in order, each sending what came before it', async () => {
+  it("keeps quick changes in order, each sending what came before it", async () => {
     const sent: string[] = [];
     let letTheFirstLand = (): void => undefined;
 
     vi.stubGlobal(
-      'fetch',
+      "fetch",
       vi.fn((_path: string, init?: RequestInit) => {
-        sent.push(typeof init?.body === 'string' ? init.body : '');
+        sent.push(typeof init?.body === "string" ? init.body : "");
 
         return sent.length === 1
           ? new Promise<Response>((land) => {
@@ -116,7 +116,7 @@ describe('useProfileChange', () => {
     let second = Promise.resolve(false);
 
     act(() => {
-      first = result.current.change({ name: 'Patricia' });
+      first = result.current.change({ name: "Patricia" });
       second = result.current.change({ skipsIntros: true });
     });
 
@@ -134,10 +134,10 @@ describe('useProfileChange', () => {
     );
   });
 
-  it('changes nothing before the profile watching has been read', async () => {
+  it("changes nothing before the profile watching has been read", async () => {
     const fetchMock = vi.fn();
 
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal("fetch", fetchMock);
 
     const { result } = renderHookInACache(() => useProfileChange());
     let isKept = true;

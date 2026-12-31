@@ -1,5 +1,5 @@
-import type { BookListening, BookReading } from '@ValenceContracts/schemas/Book';
-import type { BooksSummary } from '@ValenceContracts/schemas/HistorySummary';
+import type { BookListening, BookReading } from "@ValenceContracts/schemas/Book";
+import type { BooksSummary } from "@ValenceContracts/schemas/HistorySummary";
 
 /**
  * Sums up a profile's books and audiobooks: the books it finished and is still part way through,

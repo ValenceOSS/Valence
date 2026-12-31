@@ -1,4 +1,4 @@
-name: 'Release: Build and publish'
+name: "Release: Build and publish"
 
 # Cuts a release, started by hand from the Actions tab once release-please's pull request says what
 # it should be. Everything is built and tested from that pull request before anything is published,
@@ -40,7 +40,7 @@ permissions:
 
 jobs:
   candidate:
-    name: 'Release: Find the release pull request'
+    name: "Release: Find the release pull request"
     if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
     permissions:
@@ -91,7 +91,7 @@ jobs:
   # never run on it. It is started here by hand, which runs every job rather than only what changed,
   # and its result is also the check main's ruleset asks for before the merge below.
   ci:
-    name: 'Release: CI passed on this commit'
+    name: "Release: CI passed on this commit"
     needs: candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -145,7 +145,7 @@ jobs:
   # This is also where the pull request gate's speed is paid back. Those tests do not run on every
   # branch, so a release is the moment they must.
   verify-rust:
-    name: 'Test: Transcoder with FFmpeg'
+    name: "Test: Transcoder with FFmpeg"
     needs: candidate
     runs-on: ubuntu-24.04
     # Read only, and the checkout's token not left behind, in this job and in the native transcoder
@@ -206,7 +206,7 @@ jobs:
   # The version is handed over rather than read off the ref, which here is a commit on the release
   # pull request with no semver in it to find.
   image-valence:
-    name: 'Build: Image (valence)'
+    name: "Build: Image (valence)"
     needs: [candidate, ci, verify-rust]
     permissions:
       contents: read
@@ -228,7 +228,7 @@ jobs:
       version: ${{ needs.candidate.outputs.version }}
 
   image-requests:
-    name: 'Build: Image (valence-requests)'
+    name: "Build: Image (valence-requests)"
     needs: [candidate, ci, verify-rust]
     permissions:
       contents: read
@@ -250,7 +250,7 @@ jobs:
       version: ${{ needs.candidate.outputs.version }}
 
   artefacts:
-    name: 'Build: Release files'
+    name: "Build: Release files"
     needs: [candidate, ci, verify-rust]
     runs-on: ubuntu-24.04
     steps:
@@ -304,12 +304,13 @@ jobs:
   #
   # Both architectures on one Apple silicon runner: Intel is a cross-compile, and macOS runners cost
   # ten times a Linux one. The FFmpeg is valence-ffmpeg's portable build, statically linked, so the
-  # folder needs nothing else installed. It runs on the Macs APPLE_RUNNER names, which build it in
-  # under three minutes with no wait, and on GitHub's macOS image where that is not set.
+  # folder needs nothing else installed. It runs on the Mac SLOW_MAC_RUNNER names, which builds it
+  # in a few minutes with no wait and is always on, so a release never waits on a laptop, and on
+  # GitHub's macOS image where that is not set.
   transcoder-mac:
-    name: 'Build: Transcoder for macOS'
+    name: "Build: Transcoder for macOS"
     needs: [candidate, ci, verify-rust]
-    runs-on: ${{ vars.APPLE_RUNNER || 'macos-26' }}
+    runs-on: ${{ vars.SLOW_MAC_RUNNER || 'macos-26' }}
     permissions:
       contents: read
     env:
@@ -368,7 +369,7 @@ jobs:
   # (VAL-338). One folder holding the transcoder and valence-ffmpeg's portable build, which it
   # finds beside itself as ffmpeg.exe and ffprobe.exe, for x64 and for Windows on Arm.
   transcoder-windows:
-    name: 'Build: Transcoder for Windows (${{ matrix.arch }})'
+    name: "Build: Transcoder for Windows (${{ matrix.arch }})"
     needs: [candidate, ci, verify-rust]
     runs-on: ${{ matrix.runner }}
     permissions:
@@ -434,7 +435,7 @@ jobs:
   # the most expensive thing a release does and there is no point starting them for a release that is
   # already going to fail.
   desktop:
-    name: 'Build: Desktop app'
+    name: "Build: Desktop app"
     needs: [candidate, ci, verify-rust]
     uses: ./.github/workflows/desktop.yml
     secrets: inherit
@@ -447,7 +448,7 @@ jobs:
   # code nothing above built, so the run stops and is started again once release-please has caught
   # the pull request up.
   merge:
-    name: 'Release: Merge the release pull request'
+    name: "Release: Merge the release pull request"
     if: inputs.merge
     needs:
       [
@@ -483,7 +484,7 @@ jobs:
   # pull request side is release-please.yml's. Started with the default token, the merge above starts
   # no workflow of its own, so nothing else races this to the tag.
   tag:
-    name: 'Release: Tag it and create the release'
+    name: "Release: Tag it and create the release"
     needs: [candidate, merge]
     runs-on: ubuntu-24.04
     permissions:
@@ -510,7 +511,7 @@ jobs:
 
   # The images built above, by digest, now tagged with the release's version and latest.
   images:
-    name: 'Deploy: Tag the images'
+    name: "Deploy: Tag the images"
     needs: [tag, image-valence, image-requests]
     runs-on: ubuntu-24.04
     permissions:
@@ -539,7 +540,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
   publish:
-    name: 'Release: Publish'
+    name: "Release: Publish"
     needs: [candidate, tag, artefacts, transcoder-mac, transcoder-windows, desktop]
     permissions:
       contents: write
@@ -604,7 +605,7 @@ jobs:
   # release carries under a desktop or mobile extension is listed, and a heading with nothing under
   # it is left out, so the announcement never promises a build that was not made.
   announce:
-    name: 'Deploy: Announce on Discord'
+    name: "Deploy: Announce on Discord"
     needs: [candidate, images, publish]
     runs-on: ubuntu-24.04
     steps:
@@ -672,7 +673,7 @@ jobs:
   # and so the Fire TV APK has a release to be attached to. Each family runs only once it has been
   # switched on; see apps.yml.
   apps:
-    name: 'Deploy: App stores'
+    name: "Deploy: App stores"
     needs: [candidate, publish]
     uses: ./.github/workflows/apps.yml
     secrets: inherit

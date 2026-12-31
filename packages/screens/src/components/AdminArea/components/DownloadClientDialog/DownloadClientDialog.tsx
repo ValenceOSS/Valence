@@ -1,91 +1,92 @@
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
-import { notify } from '@ValenceUI/notify';
-import { useQuery } from '@tanstack/react-query';
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { X as XIcon } from '@keyline-icons/react/fill';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
-import { stepSlide } from '@ValenceUI/animations/stepSlide';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import { Button } from '@ValenceUI/Button';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Form } from '@ValenceUI/Form';
-import { Icon } from '@ValenceUI/Icon';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { TabRow } from '@ValenceUI/TabRow';
-import { Tabs } from '@ValenceUI/Tabs';
-import { TextField } from '@ValenceUI/TextField';
+import { translateMessageIfAny } from "@ValenceI18n/translateMessageIfAny";
+import { t } from "@ValenceI18n/t";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { useZodForm } from "@ValenceClient/forms/useZodForm";
+import { AnimatedHeight } from "@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight";
+import { stepSlide } from "@ValenceLabs/core/animations/stepSlide";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
 import {
   addDownloadClient,
   changeDownloadClient,
   tryDownloadClient,
-} from '@ValenceClient/requests/fetchDownloadClients';
-import { DOWNLOAD_CATEGORY_KINDS } from '@ValenceContracts/schemas/DownloadClient';
-import { GIVE_UP_MOST } from '@ValenceContracts/schemas/GiveUpRules';
-import { ChoiceRow } from '@ValenceScreens/components/ChoiceRow/ChoiceRow';
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
-import { TryItButton } from '@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton';
-import { downloadClientFormSchema } from './downloadClientFormSchema';
-import { CLIENT_KIND_ABOUT } from './CLIENT_KIND_ABOUT';
-import { DOWNLOAD_CLIENT_LOOKS } from '@ValenceScreens/components/AdminArea/DOWNLOAD_CLIENT_LOOKS';
-import { DOWNLOAD_CLIENT_TABS } from './DOWNLOAD_CLIENT_TABS';
-import { tabWithProblem } from './tabWithProblem';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
-import { metadataWaitChoices } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/metadataWaitChoices';
-import { slowWaitChoices } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/slowWaitChoices';
-import { stalledWaitChoices } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/stalledWaitChoices';
-import { WaitChoice } from '@ValenceScreens/components/AdminArea/components/WaitChoice/WaitChoice';
-import { nameOfWait } from '@ValenceScreens/admin/nameOfWait';
-import { giveUpRulesOf } from './giveUpRulesOf';
-import { withOwnRule } from './withOwnRule';
+} from "@ValenceClient/requests/fetchDownloadClients";
+import { DOWNLOAD_CATEGORY_KINDS } from "@ValenceContracts/schemas/DownloadClient";
+import { GIVE_UP_MOST } from "@ValenceContracts/schemas/GiveUpRules";
+import { ChoiceRow } from "@ValenceScreens/components/ChoiceRow/ChoiceRow";
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
+import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
+import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES";
+import { TryItButton } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton";
+import { downloadClientFormSchema } from "./downloadClientFormSchema";
+import { CLIENT_KIND_ABOUT } from "./CLIENT_KIND_ABOUT";
+import { DOWNLOAD_CLIENT_LOOKS } from "@ValenceScreens/components/AdminArea/DOWNLOAD_CLIENT_LOOKS";
+import { DOWNLOAD_CLIENT_TABS } from "./DOWNLOAD_CLIENT_TABS";
+import { tabWithProblem } from "./tabWithProblem";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingChoice";
+import { metadataWaitChoices } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/metadataWaitChoices";
+import { slowWaitChoices } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/slowWaitChoices";
+import { stalledWaitChoices } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/stalledWaitChoices";
+import { WaitChoice } from "@ValenceScreens/components/AdminArea/components/WaitChoice/WaitChoice";
+import { nameOfWait } from "@ValenceScreens/admin/nameOfWait";
+import { giveUpRulesOf } from "./giveUpRulesOf";
+import { withOwnRule } from "./withOwnRule";
 import {
   CLIENT_KINDS,
   choosingKind,
   choosingPluginClient,
   formFor,
   keyOfPluginClient,
-} from './readDownloadClientForm';
-import type { ReactNode } from 'react';
-import type { BrandMarkName } from '@ValenceUI/BrandGlyph.types';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
-import type { TryVerdict } from '@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types';
-import type { DownloadClientForm, OfferedClient } from './readDownloadClientForm';
-import type { DownloadClientTab } from './DOWNLOAD_CLIENT_TABS';
-import type { DownloadClientDialogProps } from './DownloadClientDialog.types';
-import { say } from '@ValenceI18n/say';
+} from "./readDownloadClientForm";
+import type { ReactNode } from "react";
+import type { BrandMarkName } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph.types";
+import type { IconGlyph } from "@ValenceLabs/core/components/Icon/Icon.types";
+import type { TryVerdict } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types";
+import type { DownloadClientForm, OfferedClient } from "./readDownloadClientForm";
+import type { DownloadClientTab } from "./DOWNLOAD_CLIENT_TABS";
+import type { DownloadClientDialogProps } from "./DownloadClientDialog.types";
 
 const WAIT_RULES = {
   metadataMinutes: {
-    title: say('screens.downloadsPanel.giveUpRulesList.missingMetadata'),
-    description: say('screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat'),
+    title: t("screens.downloadsPanel.giveUpRulesList.missingMetadata"),
+    description: t("screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat"),
     choices: metadataWaitChoices,
     most: GIVE_UP_MOST.metadataMinutes,
   },
   stalledMinutes: {
-    title: say('common.stalled'),
-    description: say('screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending'),
+    title: t("common.stalled"),
+    description: t("screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending"),
     choices: stalledWaitChoices,
     most: GIVE_UP_MOST.stalledMinutes,
   },
   slowMinutes: {
-    title: say('screens.downloadsPanel.giveUpRulesList.tooSlow'),
-    description: say('screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged'),
+    title: t("screens.downloadsPanel.giveUpRulesList.tooSlow"),
+    description: t("screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged"),
     choices: slowWaitChoices,
     most: GIVE_UP_MOST.slowMinutes,
   },
 } as const;
 
-const FOLLOWS_THE_DEFAULT = 'default';
+const FOLLOWS_THE_DEFAULT = "default";
 
 type ClientChoice = {
   key: string;
@@ -130,13 +131,13 @@ const choicesOf = (offered: readonly OfferedClient[]): ClientChoice[] => [
     return {
       key,
       label: one.title,
-      about: say('screens.adminArea.downloadClientDialog.aboutPluginClient', {
+      about: t("screens.adminArea.downloadClientDialog.aboutPluginClient", {
         plugin: one.pluginName,
       }),
       icon: DOWNLOAD_CLIENT_LOOKS.plugin.icon,
       colour: DOWNLOAD_CLIENT_LOOKS.plugin.colour,
       choose: (form: DownloadClientForm, all: readonly OfferedClient[]) => {
-        const asPlugin = { ...form, ...choosingKind(form, 'plugin', all) };
+        const asPlugin = { ...form, ...choosingKind(form, "plugin", all) };
 
         return { ...asPlugin, ...choosingPluginClient(asPlugin, all, key) };
       },
@@ -176,7 +177,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
   const [shownFor, setShownFor] = useState(client);
   const [wasOpen, setWasOpen] = useState(isOpen);
   const [isChoosing, setIsChoosing] = useState(client === null);
-  const [tab, setTab] = useState<DownloadClientTab>('connection');
+  const [tab, setTab] = useState<DownloadClientTab>("connection");
   const [direction, setDirection] = useState(1);
   const [problem, setProblem] = useState<string | null>(null);
   const [isTrying, setIsTrying] = useState(false);
@@ -196,13 +197,13 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
       : changeDownloadClient(client.id, draft));
 
     if (value === null) {
-      return refusal?.message ?? say('common.thatCouldNotBeSaved');
+      return refusal?.message ?? t("common.thatCouldNotBeSaved");
     }
 
-    notify.worked(
+    worked(
       client === null
-        ? say('common.addedName', { name: value.name })
-        : say('common.savedName', { name: value.name }),
+        ? t("common.addedName", { name: value.name })
+        : t("common.savedName", { name: value.name }),
     );
     onSaved(value);
     onClose();
@@ -221,7 +222,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
     setShownFor(client);
     form.reset(formFor(client));
     setIsChoosing(client === null);
-    setTab('connection');
+    setTab("connection");
     setDirection(1);
     setProblem(null);
     setVerdict(null);
@@ -233,9 +234,9 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
   const defaults = useQuery({ ...requestsQueries.giveUpRules(), enabled: isOpen }).data ?? null;
   const offered = contributions.data?.downloadClients ?? [];
   const choices = choicesOf(offered);
-  const isSabnzbd = values.kind === 'sabnzbd';
-  const isPlugin = values.kind === 'plugin';
-  const keepsFilesHere = isPlugin || values.kind === 'direct';
+  const isSabnzbd = values.kind === "sabnzbd";
+  const isPlugin = values.kind === "plugin";
+  const keepsFilesHere = isPlugin || values.kind === "direct";
   const pluginChosen = values.plugin;
   const offeredNow =
     pluginChosen === null
@@ -279,7 +280,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
 
   const choose = (choice: ClientChoice) => {
     change(choice.choose(values, offered));
-    setTab('connection');
+    setTab("connection");
     setDirection(1);
     setIsChoosing(false);
   };
@@ -319,14 +320,14 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
           return;
         }
 
-        setVerdict(value?.isWorking === true ? 'working' : 'failing');
+        setVerdict(value?.isWorking === true ? "working" : "failing");
         setVersion(value?.version ?? null);
         setProblem(
           value === null
-            ? (refusal?.message ?? say('common.itCouldNotBeTried'))
+            ? (refusal?.message ?? t("common.itCouldNotBeTried"))
             : value.isWorking
               ? null
-              : (sayAgainIfAny(value.problem) ?? say('common.itDidNotAnswer')),
+              : (translateMessageIfAny(value.problem) ?? t("common.itDidNotAnswer")),
         );
       })
       .finally(() => {
@@ -339,27 +340,27 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
   const isWorking = isTrying || form.isSubmitting;
 
   const title = isChoosing
-    ? say('common.addADownloadClient')
+    ? t("common.addADownloadClient")
     : client === null
-      ? say('screens.adminArea.indexerDialog.addName', {
-          name: chosen?.label ?? say('common.client'),
+      ? t("screens.adminArea.indexerDialog.addName", {
+          name: chosen?.label ?? t("common.client"),
         })
-      : say('common.editName', { name: client.name });
+      : t("common.editName", { name: client.name });
   const secretDetail = (isKept: boolean, what: string) =>
     isKept
-      ? say('screens.adminArea.downloadClientDialog.aWhatIsKeptTypeA', { what })
-      : say('screens.adminArea.downloadClientDialog.leaveThisEmptyForAClient', { what });
+      ? t("screens.adminArea.downloadClientDialog.aWhatIsKeptTypeA", { what })
+      : t("screens.adminArea.downloadClientDialog.leaveThisEmptyForAClient", { what });
 
   const tabLabels: Readonly<Record<DownloadClientTab, string>> = {
-    connection: keepsFilesHere ? say('common.client') : say('common.connection'),
+    connection: keepsFilesHere ? t("common.client") : t("common.connection"),
     categories:
-      values.kind === 'transmission'
-        ? say('screens.adminArea.downloadClientDialog.labels')
+      values.kind === "transmission"
+        ? t("screens.adminArea.downloadClientDialog.labels")
         : keepsFilesHere
-          ? say('screens.adminArea.folderBrowser.folders')
-          : say('common.categories'),
-    downloads: say('common.downloads'),
-    rules: say('screens.adminArea.downloadsPanel.rules'),
+          ? t("screens.adminArea.folderBrowser.folders")
+          : t("common.categories"),
+    downloads: t("common.downloads"),
+    rules: t("screens.adminArea.downloadsPanel.rules"),
   };
 
   const applying = giveUpRulesOf(values.kind, values.plugin);
@@ -368,7 +369,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
     const shown = WAIT_RULES[rule];
 
     return (
-      <SettingRow key={rule} title={shown.title} description={shown.description}>
+      <ListRow key={rule} title={shown.title} description={shown.description}>
         <WaitChoice
           label={shown.title}
           choices={shown.choices}
@@ -379,8 +380,8 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
             id: FOLLOWS_THE_DEFAULT,
             label:
               defaults === null
-                ? say('common.default')
-                : say('screens.adminArea.downloadClientDialog.defaultValue', {
+                ? t("common.default")
+                : t("screens.adminArea.downloadClientDialog.defaultValue", {
                     value: nameOfWait(defaults[rule], shown.choices),
                   }),
           }}
@@ -388,102 +389,109 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
             change({ giveUpRules: withOwnRule(values.giveUpRules, rule, next) });
           }}
         />
-      </SettingRow>
+      </ListRow>
     );
   };
 
   const keepingName = (refuses: boolean) =>
-    refuses ? say('common.removeIt') : say('screens.adminArea.downloadClientDialog.letItDownload');
+    refuses ? t("common.removeIt") : t("screens.adminArea.downloadClientDialog.letItDownload");
 
   const filesRow = (
-    <SettingRow
+    <ListRow
       key="refusesUnknownFiles"
-      title={say('screens.downloadsPanel.giveUpRulesList.nothingToImport')}
-      description={say('screens.adminArea.downloadClientDialog.aTorrentWithNothingToImport')}
+      title={t("screens.downloadsPanel.giveUpRulesList.nothingToImport")}
+      description={t("screens.adminArea.downloadClientDialog.aTorrentWithNothingToImport")}
     >
       <SettingChoice
-        label={say('screens.downloadsPanel.giveUpRulesList.nothingToImport')}
+        label={t("screens.downloadsPanel.giveUpRulesList.nothingToImport")}
         options={[
           {
             id: FOLLOWS_THE_DEFAULT,
             label:
               defaults === null
-                ? say('common.default')
-                : say('screens.adminArea.downloadClientDialog.defaultValue', {
+                ? t("common.default")
+                : t("screens.adminArea.downloadClientDialog.defaultValue", {
                     value: keepingName(defaults.refusesUnknownFiles),
                   }),
           },
-          { id: 'remove', label: keepingName(true) },
-          { id: 'keep', label: keepingName(false) },
+          { id: "remove", label: keepingName(true) },
+          { id: "keep", label: keepingName(false) },
         ]}
         selectedId={
           values.giveUpRules.refusesUnknownFiles === undefined
             ? FOLLOWS_THE_DEFAULT
             : values.giveUpRules.refusesUnknownFiles
-              ? 'remove'
-              : 'keep'
+              ? "remove"
+              : "keep"
         }
         onSelect={(id) => {
           change({
             giveUpRules: withOwnRule(
               values.giveUpRules,
-              'refusesUnknownFiles',
-              id === FOLLOWS_THE_DEFAULT ? undefined : id === 'remove',
+              "refusesUnknownFiles",
+              id === FOLLOWS_THE_DEFAULT ? undefined : id === "remove",
             ),
           });
         }}
       />
-    </SettingRow>
+    </ListRow>
   );
 
   const textRow = (
-    key: 'name' | 'url' | 'username' | 'password' | 'apiKey' | 'remotePath' | 'localPath',
+    key: "name" | "url" | "username" | "password" | "apiKey" | "remotePath" | "localPath",
     label: string,
     shape: {
       detail?: string;
       description?: ReactNode;
-      type?: 'url' | 'password';
+      type?: "url" | "password";
       placeholder?: string;
       autoComplete?: string;
       width?: string;
       isRequired?: boolean;
     },
   ) => (
-    <SettingRow
+    <ListRow
       title={label}
       {...(shape.detail === undefined
         ? {}
         : { info: <SettingInfo name={label} detail={shape.detail} /> })}
       {...(shape.description === undefined ? {} : { description: shape.description })}
     >
-      <TextField
-        label={label}
-        isLabelHidden
-        size="sm"
-        className={shape.width ?? 'w-56'}
-        {...field(key)}
-        {...(shape.type === undefined ? {} : { type: shape.type })}
-        {...(shape.placeholder === undefined ? {} : { placeholder: shape.placeholder })}
-        {...(shape.autoComplete === undefined ? {} : { autoComplete: shape.autoComplete })}
-        {...(shape.isRequired === true ? { required: true } : {})}
-      />
-    </SettingRow>
+      <Field label={label} hideLabel className={shape.width ?? "w-56"} error={field(key).error}>
+        <Input
+          size="sm"
+          {...field(key)}
+          {...(shape.type === undefined ? {} : { type: shape.type })}
+          {...(shape.placeholder === undefined ? {} : { placeholder: shape.placeholder })}
+          {...(shape.autoComplete === undefined ? {} : { autoComplete: shape.autoComplete })}
+          {...(shape.isRequired === true ? { required: true } : {})}
+        />
+      </Field>
+    </ListRow>
   );
 
   const folderRow = textRow(
-    'localPath',
-    say('screens.adminArea.downloadClientDialog.whereItSavesDownloads'),
+    "localPath",
+    t("screens.adminArea.downloadClientDialog.whereItSavesDownloads"),
     {
       detail: isPlugin
-        ? say('screens.adminArea.downloadClientDialog.whereAPluginsDownloadsAreCopied')
-        : say('screens.adminArea.downloadClientDialog.whereTheRequestsServiceSavesWhat'),
-      placeholder: '/downloads',
+        ? t("screens.adminArea.downloadClientDialog.whereAPluginsDownloadsAreCopied")
+        : t("screens.adminArea.downloadClientDialog.whereTheRequestsServiceSavesWhat"),
+      placeholder: "/downloads",
       isRequired: true,
     },
   );
 
   return (
-    <DialogCompanion label={title} isOpen={isOpen} onClose={onClose}>
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
       <Tabs
         value={tab}
         onValueChange={(next) => {
@@ -492,52 +500,48 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
           }
         }}
       >
-        <DialogTitle
-          size="compact"
-          className={isChoosing ? '' : 'border-b-0 pb-0'}
-          title={title}
-          detail={
-            isChoosing || chosen === null
-              ? say('screens.adminArea.downloadClientDialog.valenceHandsTorrentsToQBittorrentOr')
-              : chosen.about
+        <DialogHeader
+          compact
+          close
+          closeLabel={t("common.close")}
+          below={
+            isChoosing ? null : (
+              <TabList label={t("common.whatToChange")} look="underline" size="sm">
+                {DOWNLOAD_CLIENT_TABS.map((id) => (
+                  <Tab key={id} value={id}>
+                    {tabLabels[id]}
+                  </Tab>
+                ))}
+              </TabList>
+            )
           }
-          {...(isChoosing || chosen === null
-            ? {}
-            : { icon: <IconTile of={chosen.icon} colour={chosen.colour} /> })}
-          {...(isChoosing
-            ? {}
-            : {
-                below: (
-                  <TabRow
-                    tone="underlined"
-                    size="sm"
-                    label={say('common.whatToChange')}
-                    value={tab}
-                    groups={[
-                      { items: DOWNLOAD_CLIENT_TABS.map((id) => ({ id, label: tabLabels[id] })) },
-                    ]}
-                    className="-mx-5 px-5"
-                  />
-                ),
-              })}
         >
-          <Button
-            isIconOnly
-            variant="ghost"
-            size="sm"
-            label={say('common.close')}
-            onClick={onClose}
-          >
-            <Icon of={XIcon} size={16} />
-          </Button>
-        </DialogTitle>
+          <div className="flex items-center gap-3">
+            {isChoosing || chosen === null ? null : (
+              <IconTile of={chosen.icon} colour={chosen.colour} />
+            )}
+            <div className="flex min-w-0 flex-col">
+              <DialogTitle>{title}</DialogTitle>
+              <DialogSubtitle>
+                {isChoosing || chosen === null
+                  ? t("screens.adminArea.downloadClientDialog.valenceHandsTorrentsToQBittorrentOr")
+                  : chosen.about}
+              </DialogSubtitle>
+            </div>
+          </div>
+        </DialogHeader>
 
-        <Form label={title} onSubmit={form.submit} isDialog>
+        <Form
+          aria-label={title}
+          onSubmit={form.submit}
+          noValidate
+          className="flex min-h-0 max-w-none flex-1 flex-col"
+        >
           <DialogContent>
             <AnimatedHeight>
               <AnimatePresence mode="popLayout" custom={direction} initial={false}>
                 <motion.div
-                  key={isChoosing ? 'choosing' : tab}
+                  key={isChoosing ? "choosing" : tab}
                   custom={direction}
                   variants={stepSlide(prefersReducedMotion)}
                   initial="enter"
@@ -549,7 +553,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                   {isChoosing ? (
                     <div
                       role="group"
-                      aria-label={say('screens.adminArea.downloadClientDialog.whatToAdd')}
+                      aria-label={t("screens.adminArea.downloadClientDialog.whatToAdd")}
                       className="flex flex-col gap-1"
                     >
                       {choices.map((one) => (
@@ -566,176 +570,177 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                     </div>
                   ) : null}
 
-                  {!isChoosing && tab === 'connection' ? (
+                  {!isChoosing && tab === "connection" ? (
                     <>
-                      <SettingList>
-                        <SettingRow title={say('common.enabled')}>
+                      <List>
+                        <ListRow title={t("common.enabled")}>
                           <Switch
-                            label={say('common.enabled')}
-                            isLabelHidden
-                            isOn={values.isEnabled}
-                            onToggle={() => {
+                            label={t("common.enabled")}
+                            hideLabel
+                            checked={values.isEnabled}
+                            onCheckedChange={() => {
                               change({ isEnabled: !values.isEnabled });
                             }}
                           />
-                        </SettingRow>
+                        </ListRow>
 
-                        {textRow('name', say('common.name'), {
-                          placeholder: chosen?.label ?? '',
+                        {textRow("name", t("common.name"), {
+                          placeholder: chosen?.label ?? "",
                           isRequired: true,
                         })}
 
                         {isPlugin ? (
-                          <SettingRow title={say('common.plugin')}>
-                            <span className="text-sm text-text-muted">
-                              {offeredNow?.pluginName ?? pluginChosen?.id ?? ''}
+                          <ListRow title={t("common.plugin")}>
+                            <span className="text-sm text-muted">
+                              {offeredNow?.pluginName ?? pluginChosen?.id ?? ""}
                             </span>
-                          </SettingRow>
+                          </ListRow>
                         ) : null}
 
                         {keepsFilesHere
                           ? folderRow
-                          : textRow('url', say('common.address'), {
-                              detail: say(
-                                'screens.adminArea.downloadClientDialog.whereTheRequestsServiceReachesIt',
+                          : textRow("url", t("common.address"), {
+                              detail: t(
+                                "screens.adminArea.downloadClientDialog.whereTheRequestsServiceReachesIt",
                               ),
-                              type: 'url',
+                              type: "url",
                               placeholder:
-                                CLIENT_KINDS.find((one) => one.id === values.kind)?.address ?? '',
-                              width: 'w-64',
+                                CLIENT_KINDS.find((one) => one.id === values.kind)?.address ?? "",
+                              width: "w-64",
                               isRequired: true,
                             })}
 
                         {keepsFilesHere ? null : isSabnzbd ? (
-                          textRow('apiKey', say('common.aPIKey'), {
-                            description: say(
-                              'screens.adminArea.downloadClientDialog.valueItIsUnderConfigGeneral',
-                              { value: secretDetail(client?.hasApiKey === true, 'key') },
+                          textRow("apiKey", t("common.aPIKey"), {
+                            description: t(
+                              "screens.adminArea.downloadClientDialog.valueItIsUnderConfigGeneral",
+                              { value: secretDetail(client?.hasApiKey === true, "key") },
                             ),
-                            type: 'password',
-                            autoComplete: 'off',
+                            type: "password",
+                            autoComplete: "off",
                           })
                         ) : (
                           <>
-                            {textRow('username', say('common.username'), { autoComplete: 'off' })}
-                            {textRow('password', say('common.password'), {
-                              description: secretDetail(client?.hasPassword === true, 'password'),
-                              type: 'password',
-                              autoComplete: 'new-password',
+                            {textRow("username", t("common.username"), { autoComplete: "off" })}
+                            {textRow("password", t("common.password"), {
+                              description: secretDetail(client?.hasPassword === true, "password"),
+                              type: "password",
+                              autoComplete: "new-password",
                             })}
                           </>
                         )}
-                      </SettingList>
+                      </List>
 
                       {isOffMeanwhile ? (
-                        <p role="alert" className="text-sm text-danger">
-                          {say('screens.adminArea.downloadClientDialog.noPluginThatIsOnOffers')}
+                        <p role="alert" className="text-sm text-error">
+                          {t("screens.adminArea.downloadClientDialog.noPluginThatIsOnOffers")}
                         </p>
                       ) : null}
                     </>
                   ) : null}
 
-                  {!isChoosing && tab === 'categories' ? (
+                  {!isChoosing && tab === "categories" ? (
                     <>
-                      <p className="text-sm text-text-muted">
-                        {values.kind === 'transmission'
-                          ? say('screens.adminArea.downloadClientDialog.theLabelValencePutsOnWhat')
+                      <p className="text-sm text-muted">
+                        {values.kind === "transmission"
+                          ? t("screens.adminArea.downloadClientDialog.theLabelValencePutsOnWhat")
                           : keepsFilesHere
-                            ? say(
-                                'screens.adminArea.downloadClientDialog.theFolderEachLibraryTypeGoesInto',
+                            ? t(
+                                "screens.adminArea.downloadClientDialog.theFolderEachLibraryTypeGoesInto",
                               )
-                            : say(
-                                'screens.adminArea.downloadClientDialog.whereValenceFilesWhatItSends',
+                            : t(
+                                "screens.adminArea.downloadClientDialog.whereValenceFilesWhatItSends",
                               )}
                       </p>
 
-                      <SettingList>
+                      <List>
                         {DOWNLOAD_CATEGORY_KINDS.map((libraryKind) => (
-                          <SettingRow
+                          <ListRow
                             key={libraryKind}
                             title={LIBRARY_KIND_NAMES[libraryKind].label}
-                            icon={<Icon of={LIBRARY_KIND_NAMES[libraryKind].icon} size={16} />}
+                            icon={LIBRARY_KIND_NAMES[libraryKind].icon}
                           >
-                            <TextField
+                            <Field
                               label={LIBRARY_KIND_NAMES[libraryKind].label}
-                              isLabelHidden
-                              size="sm"
+                              hideLabel
                               className="w-56"
-                              value={values.categories[libraryKind]}
-                              onValueChange={(category) => {
-                                change({
-                                  categories: { ...values.categories, [libraryKind]: category },
-                                });
-                              }}
-                              required
-                            />
-                          </SettingRow>
+                            >
+                              <Input
+                                size="sm"
+                                value={values.categories[libraryKind]}
+                                onValueChange={(category) => {
+                                  change({
+                                    categories: { ...values.categories, [libraryKind]: category },
+                                  });
+                                }}
+                                required
+                              />
+                            </Field>
+                          </ListRow>
                         ))}
-                      </SettingList>
+                      </List>
                     </>
                   ) : null}
 
-                  {!isChoosing && tab === 'downloads' ? (
-                    <SettingList>
+                  {!isChoosing && tab === "downloads" ? (
+                    <List>
                       {keepsFilesHere ? null : (
                         <>
                           {textRow(
-                            'remotePath',
-                            say('screens.adminArea.downloadClientDialog.asTheClientSeesIt'),
+                            "remotePath",
+                            t("screens.adminArea.downloadClientDialog.asTheClientSeesIt"),
                             {
-                              detail: say(
-                                'screens.adminArea.downloadClientDialog.onlyWhereTheClientAndValence',
+                              detail: t(
+                                "screens.adminArea.downloadClientDialog.onlyWhereTheClientAndValence",
                               ),
-                              placeholder: '/downloads',
+                              placeholder: "/downloads",
                             },
                           )}
                           {textRow(
-                            'localPath',
-                            say('screens.adminArea.downloadClientDialog.asValenceSeesIt'),
-                            { placeholder: '/downloads' },
+                            "localPath",
+                            t("screens.adminArea.downloadClientDialog.asValenceSeesIt"),
+                            { placeholder: "/downloads" },
                           )}
                         </>
                       )}
 
-                      <SettingRow
-                        title={say('common.priority')}
+                      <ListRow
+                        title={t("common.priority")}
                         info={
                           <SettingInfo
-                            name={say('common.priority')}
-                            detail={say(
-                              'screens.adminArea.downloadClientDialog.theLowestIsSentReleasesFirst',
+                            name={t("common.priority")}
+                            detail={t(
+                              "screens.adminArea.downloadClientDialog.theLowestIsSentReleasesFirst",
                             )}
                           />
                         }
                       >
-                        <TextField
-                          label={say('common.priority')}
-                          isLabelHidden
-                          size="sm"
+                        <Field
+                          label={t("common.priority")}
+                          hideLabel
                           className="w-28"
-                          type="number"
-                          min={1}
-                          max={50}
-                          {...field('priority')}
-                        />
-                      </SettingRow>
-                    </SettingList>
+                          error={field("priority").error}
+                        >
+                          <Input size="sm" type="number" min={1} max={50} {...field("priority")} />
+                        </Field>
+                      </ListRow>
+                    </List>
                   ) : null}
 
-                  {!isChoosing && tab === 'rules' ? (
+                  {!isChoosing && tab === "rules" ? (
                     <>
-                      <p className="text-sm text-text-muted">
-                        {say('screens.adminArea.downloadClientDialog.eachRuleFollowsTheRulesPage')}
-                        {applying.includes('stalledMinutes')
-                          ? ''
-                          : ` ${say('screens.adminArea.downloadClientDialog.onlyATorrentCanStall')}`}
+                      <p className="text-sm text-muted">
+                        {t("screens.adminArea.downloadClientDialog.eachRuleFollowsTheRulesPage")}
+                        {applying.includes("stalledMinutes")
+                          ? ""
+                          : ` ${t("screens.adminArea.downloadClientDialog.onlyATorrentCanStall")}`}
                       </p>
 
-                      <SettingList>
+                      <List>
                         {applying.map((rule) =>
-                          rule === 'refusesUnknownFiles' ? filesRow : waitRow(rule),
+                          rule === "refusesUnknownFiles" ? filesRow : waitRow(rule),
                         )}
-                      </SettingList>
+                      </List>
                     </>
                   ) : null}
                 </motion.div>
@@ -743,11 +748,11 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
             </AnimatedHeight>
 
             <p role="status" className="sr-only">
-              {verdict !== 'working'
-                ? ''
+              {verdict !== "working"
+                ? ""
                 : version === null
-                  ? say('screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking')
-                  : say('screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion', {
+                  ? t("screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking")
+                  : t("screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion", {
                       version,
                     })}
             </p>
@@ -759,29 +764,29 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                 key="footer"
                 className="shrink-0 overflow-hidden"
                 initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
+                animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={revealTransition(prefersReducedMotion)}
               >
                 <DialogFooter
-                  note={problem ?? form.problem ?? form.errorOf('categories') ?? null}
+                  note={problem ?? form.problem ?? form.errorOf("categories") ?? undefined}
                   {...(client === null
                     ? {
                         dismiss: {
-                          label: say('common.back'),
+                          label: t("common.back"),
                           onChoose: back,
-                          isDisabled: isWorking,
+                          disabled: isWorking,
                         },
                       }
                     : {})}
                   confirm={{
                     label:
                       client === null
-                        ? say('screens.adminArea.downloadClientDialog.addClient')
-                        : say('common.save'),
-                    isSubmit: true,
-                    isLoading: form.isSubmitting,
-                    isDisabled:
+                        ? t("screens.adminArea.downloadClientDialog.addClient")
+                        : t("common.save"),
+                    submit: true,
+                    loading: form.isSubmitting,
+                    disabled:
                       isTrying ||
                       isOffMeanwhile ||
                       !form.isValid ||
@@ -800,10 +805,10 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
           </AnimatePresence>
         </Form>
       </Tabs>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 
-DownloadClientDialog.displayName = 'DownloadClientDialog';
+DownloadClientDialog.displayName = "DownloadClientDialog";
 
 export { DownloadClientDialog };

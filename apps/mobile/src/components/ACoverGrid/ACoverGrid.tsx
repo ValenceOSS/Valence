@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ACoverGridProps } from './ACoverGrid.types';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ACoverGridProps } from "./ACoverGrid.types";
 
 const styles = StyleSheet.create({
-  fills: { height: '100%', width: '100%' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', height: '100%', width: '100%' },
-  quarter: { height: '50%', width: '50%' },
-  standIn: { alignItems: 'center', height: '100%', justifyContent: 'center', width: '100%' },
+  fills: { height: "100%", width: "100%" },
+  grid: { flexDirection: "row", flexWrap: "wrap", height: "100%", width: "100%" },
+  quarter: { height: "50%", width: "50%" },
+  standIn: { alignItems: "center", height: "100%", justifyContent: "center", width: "100%" },
 });
 
 /**
@@ -54,6 +54,6 @@ const ACoverGrid = ({ albumIds, standIn, iconSize }: ACoverGridProps) => {
   );
 };
 
-ACoverGrid.displayName = 'ACoverGrid';
+ACoverGrid.displayName = "ACoverGrid";
 
 export { ACoverGrid };

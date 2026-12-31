@@ -1,14 +1,14 @@
-import { useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { findSubtitles } from '@ValenceClient/library/findSubtitles';
-import { keepFoundSubtitle } from '@ValenceClient/library/keepFoundSubtitle';
-import { languageName } from '@ValenceClient/playback/languageName';
-import { SUBTITLE_LANGUAGES } from '@ValenceContracts/constants/SUBTITLE_LANGUAGES';
-import { say } from '@ValenceI18n/say';
-import type { Kept } from '@ValenceClient/library/keepFoundSubtitle';
-import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
-import type { FoundSubtitle } from '@ValenceContracts/schemas/SubtitleFinding';
+import { useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { findSubtitles } from "@ValenceClient/library/findSubtitles";
+import { readSubtitleFinding } from "@ValenceClient/library/readSubtitleFinding";
+import { keepFoundSubtitle } from "@ValenceClient/library/keepFoundSubtitle";
+import { languageName } from "@ValenceClient/playback/languageName";
+import { SUBTITLE_LANGUAGES } from "@ValenceContracts/constants/SUBTITLE_LANGUAGES";
+import { t } from "@ValenceI18n/t";
+import type { Kept } from "@ValenceClient/library/keepFoundSubtitle";
+import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
+import type { FoundSubtitle } from "@ValenceContracts/schemas/SubtitleFinding";
 
 /**
  * A search of the subtitle sites for one film or episode, as a player on the phone or the
@@ -29,17 +29,23 @@ const useSubtitleSearch = (
   tracks: readonly SubtitleTrack[] | null,
   isLooking: boolean,
 ) => {
-  const setup = useQuery({ ...adminQueries.subtitleSetup(), retry: false, enabled: isLooking });
-  const preferred = setup.data?.languages ?? [];
+  const finding = useQuery({
+    queryKey: ["subtitles", "finding", mediaId],
+    queryFn: () => readSubtitleFinding(mediaId),
+    enabled: isLooking,
+    retry: false,
+    staleTime: 0,
+  });
+  const preferred = finding.data?.languages ?? [];
   const [chosen, setChosen] = useState<string | null>(null);
   const [taking, setTaking] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const isTaking = useRef(false);
-  const language = chosen ?? preferred[0] ?? 'en';
+  const language = chosen ?? preferred[0] ?? "en";
   const found = useQuery({
-    queryKey: ['subtitles', 'found', mediaId, language],
+    queryKey: ["subtitles", "found", mediaId, language],
     queryFn: () => findSubtitles(mediaId, language),
-    enabled: isLooking && !setup.isPending,
+    enabled: isLooking && !finding.isPending,
     retry: false,
     staleTime: 0,
   });
@@ -69,13 +75,13 @@ const useSubtitleSearch = (
         tracks,
       );
 
-      if (kept.kind === 'refused') {
+      if (kept.kind === "refused") {
         setProblem(kept.problem);
       }
 
       return kept;
     } catch {
-      setProblem(say('common.theServerCouldNotBeReached'));
+      setProblem(t("common.theServerCouldNotBeReached"));
 
       return null;
     } finally {

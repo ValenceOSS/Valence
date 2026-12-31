@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { isMap, isNode, isScalar, parseDocument } from 'yaml';
-import { CardigannDefinitionSchema } from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
-import { JsonNodeSchema } from '@ValenceRequests/cardigann/JsonNodeSchema';
-import type { CardigannDefinition } from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
+import { z } from "zod";
+import { isMap, isNode, isScalar, parseDocument } from "yaml";
+import { CardigannDefinitionSchema } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
+import { JsonNodeSchema } from "@ValenceRequests/cardigann/JsonNodeSchema";
+import type { CardigannDefinition } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
 
 const OuterSchema = z.looseObject({ search: z.looseObject({}) });
 
@@ -20,10 +20,10 @@ const OuterSchema = z.looseObject({ search: z.looseObject({}) });
 const readDefinition = (yaml: string): CardigannDefinition | null => {
   try {
     const document = parseDocument(yaml, { uniqueKeys: false });
-    const fields = document.getIn(['search', 'fields'], true);
+    const fields = document.getIn(["search", "fields"], true);
     const pairs = isMap(fields)
       ? fields.items.map((pair) => [
-          isScalar(pair.key) ? String(pair.key.value) : '',
+          isScalar(pair.key) ? String(pair.key.value) : "",
           isNode(pair.value) ? JsonNodeSchema.parse(pair.value.toJSON()) : null,
         ])
       : [];

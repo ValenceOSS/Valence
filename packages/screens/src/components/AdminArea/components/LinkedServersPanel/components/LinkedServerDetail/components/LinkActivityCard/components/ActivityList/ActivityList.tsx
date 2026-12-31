@@ -1,12 +1,12 @@
-import { Badge } from '@ValenceUI/Badge';
-import { DataTable } from '@ValenceUI/DataTable';
-import { saidWhen } from '@ValenceClient/format/saidWhen';
-import { FEDERATION_ACTION_NAMES } from '@ValenceClient/linking/FEDERATION_ACTION_NAMES';
-import { FEDERATION_OUTCOME_NAMES } from '@ValenceClient/linking/FEDERATION_OUTCOME_NAMES';
-import { say } from '@ValenceI18n/say';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import type { FederationActivity } from '@ValenceContracts/schemas/LinkSharing';
-import type { ActivityListProps } from './ActivityList.types';
+import { Badge } from "@ValenceUI/Badge";
+import { DataTable } from "@ValenceUI/DataTable";
+import { saidWhen } from "@ValenceClient/format/saidWhen";
+import { FEDERATION_ACTION_NAMES } from "@ValenceClient/linking/FEDERATION_ACTION_NAMES";
+import { FEDERATION_OUTCOME_NAMES } from "@ValenceClient/linking/FEDERATION_OUTCOME_NAMES";
+import { t } from "@ValenceI18n/t";
+import type { DataTableColumn } from "@ValenceUI/DataTable.types";
+import type { FederationActivity } from "@ValenceContracts/schemas/LinkSharing";
+import type { ActivityListProps } from "./ActivityList.types";
 
 /**
  * A record of what one server asked another for, as a table like the audit log: who asked, what
@@ -20,16 +20,16 @@ import type { ActivityListProps } from './ActivityList.types';
 const ActivityList = ({ entries, itself, someone }: ActivityListProps) => {
   const columns: DataTableColumn<FederationActivity>[] = [
     {
-      id: 'person',
-      header: say('common.person'),
+      id: "person",
+      header: t("common.person"),
       accessorFn: (entry) => (entry.personId === null ? itself : (entry.personName ?? someone)),
       cell: ({ getValue }) => (
         <span className="truncate font-medium text-text">{String(getValue())}</span>
       ),
     },
     {
-      id: 'asked',
-      header: say('screens.adminArea.linkedServersPanel.askedFor'),
+      id: "asked",
+      header: t("screens.adminArea.linkedServersPanel.askedFor"),
       accessorFn: (entry) => FEDERATION_ACTION_NAMES[entry.action],
       cell: ({ row }) => (
         <span className="flex min-w-0 flex-col">
@@ -41,25 +41,25 @@ const ActivityList = ({ entries, itself, someone }: ActivityListProps) => {
       ),
     },
     {
-      id: 'outcome',
-      header: say('common.status'),
+      id: "outcome",
+      header: t("common.status"),
       accessorFn: (entry) => FEDERATION_OUTCOME_NAMES[entry.outcome],
       cell: ({ row }) => (
-        <Badge tone={row.original.outcome === 'allowed' ? 'success' : 'danger'}>
+        <Badge tone={row.original.outcome === "allowed" ? "success" : "danger"}>
           {FEDERATION_OUTCOME_NAMES[row.original.outcome]}
         </Badge>
       ),
     },
     {
-      id: 'times',
+      id: "times",
       meta: { hidesOnPhones: true },
-      header: say('screens.adminArea.linkedServersPanel.times'),
+      header: t("screens.adminArea.linkedServersPanel.times"),
       accessorFn: (entry) => entry.count,
       cell: ({ row }) => <span className="tabular-nums text-text-muted">{row.original.count}</span>,
     },
     {
-      id: 'when',
-      header: say('screens.observabilityPage.jobHistory.when'),
+      id: "when",
+      header: t("screens.observabilityPage.jobHistory.when"),
       accessorFn: (entry) => entry.at,
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-text-muted">{saidWhen(row.original.at)}</span>
@@ -69,16 +69,16 @@ const ActivityList = ({ entries, itself, someone }: ActivityListProps) => {
 
   return (
     <DataTable
-      label={say('screens.adminArea.adminSections.activity')}
+      label={t("screens.adminArea.adminSections.activity")}
       columns={columns}
       rows={[...entries]}
       getRowId={(entry) => entry.id}
       pageSize={10}
-      emptyMessage={say('common.nothingYet')}
+      emptyMessage={t("common.nothingYet")}
     />
   );
 };
 
-ActivityList.displayName = 'ActivityList';
+ActivityList.displayName = "ActivityList";
 
 export { ActivityList };

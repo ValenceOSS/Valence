@@ -12,11 +12,11 @@ const VERSION_PATTERN = /^ARG\s+VALENCE_FFMPEG_VERSION=(?<version>\S+)\s*$/mu;
  * @throws If the Dockerfile no longer declares the version.
  */
 const pinnedFfmpegVersion = (dockerfile: string): string => {
-  const found = VERSION_PATTERN.exec(dockerfile)?.groups?.['version'];
+  const found = VERSION_PATTERN.exec(dockerfile)?.groups?.["version"];
 
   if (found === undefined) {
     throw new Error(
-      'The Dockerfile declares no ARG VALENCE_FFMPEG_VERSION, so there is no pinned version to install.',
+      "The Dockerfile declares no ARG VALENCE_FFMPEG_VERSION, so there is no pinned version to install.",
     );
   }
 

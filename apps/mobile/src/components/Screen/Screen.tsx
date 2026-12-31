@@ -6,8 +6,11 @@ import {
   useMemo,
   useRef,
   useState,
-} from 'react';
-import type { ComponentRef } from 'react';
+} from "react";
+import { useWhereTheClockIs } from "@ValenceMobile/hooks/useWhereTheClockIs";
+import { CLOCK_LINE } from "@ValenceMobile/platform/CLOCK_LINE";
+import { CLOCK_ROW_HIGH } from "@ValenceMobile/platform/CLOCK_ROW_HIGH";
+import type { ComponentRef } from "react";
 import {
   Animated,
   DeviceEventEmitter,
@@ -16,22 +19,26 @@ import {
   TextInput,
   View,
   useWindowDimensions,
-} from 'react-native';
-import type { FlatList, GestureResponderEvent, ScrollViewInstance } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { FIELD_FOCUSED } from '@ValenceMobile/components/Screen/FIELD_FOCUSED';
-import { SCROLLED_BY } from '@ValenceMobile/components/Screen/SCROLLED_BY';
-import { BRINGS_INTO_VIEW } from '@ValenceMobile/components/Screen/BRINGS_INTO_VIEW';
-import { BackArrow } from '@ValenceMobile/components/BackArrow/BackArrow';
-import { CARD_SCROLL } from '@ValenceMobile/components/APageStack/CARD_SCROLL';
-import { IS_A_CARD } from '@ValenceMobile/components/APageStack/IS_A_CARD';
-import { TABS_FOLLOW_SCROLLING } from '@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING';
-import { TheTopBar } from '@ValenceMobile/components/Screen/components/TheTopBar/TheTopBar';
-import type { ScreenProps } from './Screen.types';
+} from "react-native";
+import type { FlatList, GestureResponderEvent, ScrollViewInstance } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { FIELD_FOCUSED } from "@ValenceMobile/components/Screen/FIELD_FOCUSED";
+import { SCROLLED_BY } from "@ValenceMobile/components/Screen/SCROLLED_BY";
+import { BRINGS_INTO_VIEW } from "@ValenceMobile/components/Screen/BRINGS_INTO_VIEW";
+import { BackArrow } from "@ValenceMobile/components/BackArrow/BackArrow";
+import { CARD_SCROLL } from "@ValenceMobile/components/APageStack/CARD_SCROLL";
+import { IS_A_CARD } from "@ValenceMobile/components/APageStack/IS_A_CARD";
+import { TABS_FOLLOW_SCROLLING } from "@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING";
+import { TheTopBar } from "@ValenceMobile/components/Screen/components/TheTopBar/TheTopBar";
+import { useNarrowSide } from "@ValenceMobile/components/Screen/useNarrowSide";
+import type { ScreenProps } from "./Screen.types";
 
 const CLEAR_OF_THE_ARROW = 56;
+
+const UNDER_THE_CLOCK_ARROW = 36;
 
 const CLEAR_OF_THE_CROSS = 72;
 
@@ -45,6 +52,8 @@ const PAST_THE_TITLE = 40;
 
 const SCROLLED = 4;
 
+const SETTLES_WITHIN_MS = 1200;
+
 const CORNER_ON_A_CARD = 14;
 
 const ROOM_BELOW_THE_FIELD = 120;
@@ -54,10 +63,11 @@ const SPEED_OVER = 100;
 const NO_ROWS: readonly number[] = [];
 
 const styles = StyleSheet.create({
-  centred: { flex: 1, gap: 16, justifyContent: 'center' },
-  centredScrolling: { flexGrow: 1, justifyContent: 'center' },
-  corner: { position: 'absolute', right: 12 },
-  foot: { alignItems: 'center', left: SCREEN_EDGE, position: 'absolute', right: SCREEN_EDGE },
+  aside: { justifyContent: "center", position: "absolute" },
+  centred: { flex: 1, gap: 16, justifyContent: "center" },
+  centredScrolling: { flexGrow: 1, justifyContent: "center" },
+  corner: { position: "absolute", right: 12 },
+  foot: { alignItems: "center", left: SCREEN_EDGE, position: "absolute", right: SCREEN_EDGE },
   inside: { gap: 20, paddingHorizontal: SCREEN_EDGE },
   row: { paddingHorizontal: SCREEN_EDGE },
   whole: { flex: 1 },
@@ -69,7 +79,11 @@ const styles = StyleSheet.create({
  *
  * The insets are asked for rather than guessed with a fixed inset, because the notch, the status
  * bar and the home indicator are different sizes on every device and a guess is wrong on all but
- * the one it was measured against.
+ * the one it was measured against. That goes for the sides too, where a folding phone runs its
+ * status down one edge, so nothing on the page sits under it; a head still runs edge to edge.
+ * Where a folding phone keeps its clock at the right of the top row instead, the way back goes up
+ * into the empty rest of that row, level with the clock, with the bar's title beside it, and the
+ * page starts that much higher.
  *
  * A page that scrolls makes room for the keyboard and, as it opens or as another field is chosen
  * while it is open, scrolls the field being typed in clear of it with room to spare beneath, so the
@@ -92,20 +106,39 @@ const styles = StyleSheet.create({
  * stretching once it has come to rest; a finger that drags it up to its top and keeps pulling
  * carries on by dragging the card.
  *
- * @param corner - What floats in the top right, across from the way back, staying put as it scrolls.
+ * @param corner - What floats in the top right, across from the way back, staying put as it
+ *   scrolls.
  * @param isSeeThrough - Whether it leaves its own colour off, because something behind it draws the
  *   ground — the lights the way in keeps lit from one of its screens to the next.
  * @param scrolls - Whether there is more of it than fits.
  * @param goesBackDown - Whether the way back points down, for a page that rose from below.
+ * @param risesBesideTheArrow - Whether the page starts level with a way back in the clock's row,
+ *   for a page that keeps clear of it on its own.
  * @param onScrolled - Told whether the page has been scrolled from its top, for whatever sits over
  *   it and changes once it has. Under the tabs, the tabs are told how far it has scrolled too, so
  *   they can tuck in as it goes down and come out again as it comes back up.
  * @param centres - Whether the little there is belongs in the middle, which a page that scrolls
  *   keeps until there is more of it than fits. One that does not scroll keeps the same room above
  *   and below, so what is in it sits in the true middle rather than below the way back.
+ * @param isNarrow - Whether all of it is narrow and in the middle, as a step of the way in is, so
+ *   it keeps the middle of the whole screen rather than making room down a side for what a folding
+ *   phone runs down it, which only reaches into a corner such a page leaves empty. On a screen
+ *   wider than a phone it keeps to about a phone's width, rather than stretching across it.
+ * @param holdsStillWhileItFits - Whether a page that scrolls stays put, rather than bouncing under
+ *   the finger, while all of it fits, scrolling only once there is more of it than the screen.
  * @param rows - A long run of rows for a page that scrolls, drawn after what is on it only as they
  *   come near the screen, each the same width as the rest of the page.
  * @param afterRows - What follows those rows.
+ * @param aside - A column held still down the left, as wide as it says and that far from the rest,
+ *   while everything else scrolls beside it.
+ * @param showing - Which of several pages drawn in turn on the one screen is showing, as a card's
+ *   parts are, and how far down it is to be shown: the screen goes there as one takes another's
+ *   place, and again as more of it is laid out until it can reach it.
+ * @param onScrolledTo - Told how far the page is scrolled as it scrolls, for whatever keeps where
+ *   each of its pages was left.
+ * @param startsAt - How far down a page that scrolls opens, for one somebody comes back to where
+ *   they left it: it goes there as it opens, and again as more of it is laid out or the room it
+ *   has changes, until it can reach it.
  */
 const Screen = ({
   children,
@@ -117,14 +150,22 @@ const Screen = ({
   isSeeThrough = false,
   scrolls = false,
   centres = false,
+  isNarrow = false,
+  holdsStillWhileItFits = false,
   onBack,
   goesBackDown = false,
+  risesBesideTheArrow = false,
   onScrolled,
   rows,
   afterRows,
+  aside,
+  showing,
+  onScrolledTo,
+  startsAt,
 }: ScreenProps) => {
   const colours = useTheColours();
   const room = useSafeAreaInsets();
+  const clockTakes = useWhereTheClockIs();
   const isACard = useContext(IS_A_CARD);
   const tellCard = useContext(CARD_SCROLL);
   const tellTabs = useContext(TABS_FOLLOW_SCROLLING);
@@ -136,17 +177,72 @@ const Screen = ({
   const barFrom =
     head === undefined ? PAST_THE_TITLE : Math.max(headTall - room.top - BAR_REACH, 0);
   const ground = {
-    backgroundColor: behind === undefined && !isSeeThrough ? colours.surface : 'transparent',
+    backgroundColor: behind === undefined && !isSeeThrough ? colours.surface : "transparent",
   };
+  const { height: screenTall } = useWindowDimensions();
+  const narrowSide = useNarrowSide();
+  const sides = isNarrow
+    ? { paddingLeft: narrowSide, paddingRight: narrowSide }
+    : {
+        paddingLeft:
+          SCREEN_EDGE_DRAWN + room.left + (aside === undefined ? 0 : aside.wide + aside.apart),
+        paddingRight: SCREEN_EDGE_DRAWN + room.right,
+      };
+  const isArrowBesideTheClock = clockTakes !== null && onBack !== undefined && !isACard;
   const spacing = {
-    paddingBottom: room.bottom + SCREEN_EDGE + (foot === undefined ? 0 : ROOM_FOR_THE_FOOT),
-    paddingTop:
-      room.top +
-      (onBack === undefined ? SCREEN_EDGE : isACard ? CLEAR_OF_THE_CROSS : CLEAR_OF_THE_ARROW),
+    paddingBottom: room.bottom + SCREEN_EDGE_DRAWN + (foot === undefined ? 0 : ROOM_FOR_THE_FOOT),
+    paddingTop: isArrowBesideTheClock
+      ? risesBesideTheArrow
+        ? CLOCK_LINE - CLOCK_ROW_HIGH / 2
+        : Math.max(room.top + SCREEN_EDGE_DRAWN, CLOCK_LINE + UNDER_THE_CLOCK_ARROW)
+      : room.top +
+        (onBack === undefined
+          ? SCREEN_EDGE_DRAWN
+          : isACard
+            ? CLEAR_OF_THE_CROSS
+            : CLEAR_OF_THE_ARROW),
   };
 
   const scroller = useRef<ScrollViewInstance>(null);
-  const { height: screenTall } = useWindowDimensions();
+  const goingTo = useRef<number | null>(null);
+  const showingName = showing?.name;
+  const showingAt = showing?.at ?? 0;
+  const wasShowing = useRef(showingName);
+
+  useLayoutEffect(() => {
+    if (showingName === undefined || showingName === wasShowing.current) {
+      return undefined;
+    }
+
+    wasShowing.current = showingName;
+    goingTo.current = showingAt;
+    scroller.current?.scrollTo({ y: showingAt, animated: false });
+
+    const settled = setTimeout(() => {
+      goingTo.current = null;
+    }, SETTLES_WITHIN_MS);
+
+    return () => {
+      clearTimeout(settled);
+    };
+  }, [showingName, showingAt]);
+  useLayoutEffect(() => {
+    if (startsAt === undefined || startsAt <= 0) {
+      return undefined;
+    }
+
+    goingTo.current = startsAt;
+    scroller.current?.scrollTo({ y: startsAt, animated: false });
+
+    const settled = setTimeout(() => {
+      goingTo.current = null;
+    }, SETTLES_WITHIN_MS);
+
+    return () => {
+      clearTimeout(settled);
+    };
+  }, [startsAt]);
+
   const bringIntoView = useCallback(
     (view: ComponentRef<typeof View>) => {
       const inner = scroller.current?.getInnerViewRef() ?? null;
@@ -168,7 +264,7 @@ const Screen = ({
     [rowCount],
   );
   const isHeadless = head === undefined;
-  const latest = useRef({ barFrom, headTall, isHeadless, onScrolled });
+  const latest = useRef({ barFrom, headTall, isHeadless, onScrolled, onScrolledTo });
   const wasScrolled = useRef<boolean | null>(null);
   const wasAtTop = useRef(true);
   const isGliding = useRef(false);
@@ -178,12 +274,14 @@ const Screen = ({
   const pulledBy = useRef(0);
 
   useLayoutEffect(() => {
-    latest.current = { barFrom, headTall, isHeadless, onScrolled };
+    latest.current = { barFrom, headTall, isHeadless, onScrolled, onScrolledTo };
   });
 
   const tellScrolled = useCallback(
     (y: number) => {
       const isScrolled = y > SCROLLED;
+
+      latest.current.onScrolledTo?.(y);
 
       tellTabs?.(y);
 
@@ -334,11 +432,11 @@ const Screen = ({
       );
     };
 
-    const shown = Keyboard.addListener('keyboardDidShow', ({ endCoordinates }) => {
+    const shown = Keyboard.addListener("keyboardDidShow", ({ endCoordinates }) => {
       keyboardTop = endCoordinates.screenY;
       clearTheField();
     });
-    const hidden = Keyboard.addListener('keyboardDidHide', () => {
+    const hidden = Keyboard.addListener("keyboardDidHide", () => {
       keyboardTop = null;
     });
     const focused = DeviceEventEmitter.addListener(FIELD_FOCUSED, clearTheField);
@@ -352,7 +450,18 @@ const Screen = ({
 
   const atTheFoot =
     foot === undefined ? null : (
-      <View style={[styles.foot, { bottom: room.bottom + FOOT_ABOVE_THE_EDGE }]}>{foot}</View>
+      <View
+        style={[
+          styles.foot,
+          {
+            bottom: room.bottom + FOOT_ABOVE_THE_EDGE,
+            left: sides.paddingLeft,
+            right: sides.paddingRight,
+          },
+        ]}
+      >
+        {foot}
+      </View>
     );
 
   const scrolling = {
@@ -360,13 +469,40 @@ const Screen = ({
     showsVerticalScrollIndicator: false,
     scrollEventThrottle: 16,
     automaticallyAdjustKeyboardInsets: true,
-    keyboardShouldPersistTaps: 'handled',
-    keyboardDismissMode: 'interactive',
+    alwaysBounceVertical: !holdsStillWhileItFits,
+    keyboardShouldPersistTaps: "handled",
+    ...(startsAt === undefined ? {} : { contentOffset: { x: 0, y: startsAt } }),
+    keyboardDismissMode: "interactive",
     ...(hasBar
       ? { onScroll: withBar }
-      : onScrolled === undefined && tellCard === null && tellTabs === null
+      : onScrolled === undefined &&
+          onScrolledTo === undefined &&
+          tellCard === null &&
+          tellTabs === null
         ? {}
         : { onScroll: followAlone }),
+    ...(showing === undefined && startsAt === undefined
+      ? {}
+      : {
+          onContentSizeChange: (_wide: number, tall: number) => {
+            const target = goingTo.current;
+
+            if (target === null) {
+              return;
+            }
+
+            scroller.current?.scrollTo({ y: target, animated: false });
+
+            if (tall >= target + screenTall) {
+              goingTo.current = null;
+            }
+          },
+          onLayout: () => {
+            if (goingTo.current !== null) {
+              scroller.current?.scrollTo({ y: goingTo.current, animated: false });
+            }
+          },
+        }),
     ...(tellCard === null ? {} : glides),
     bounces: tellCard === null || !isAtTop,
   } as const;
@@ -392,7 +528,11 @@ const Screen = ({
         keyExtractor={(at) => rows.keyOf(at)}
         renderItem={({ item: at }) => (
           <View
-            style={[styles.row, at > 0 && rows.apart !== undefined && { paddingTop: rows.apart }]}
+            style={[
+              styles.row,
+              sides,
+              at > 0 && rows.apart !== undefined && { paddingTop: rows.apart },
+            ]}
           >
             {rows.draw(at)}
           </View>
@@ -403,7 +543,7 @@ const Screen = ({
         ListHeaderComponent={
           <>
             {headOnTop}
-            <View style={styles.inside}>
+            <View style={[styles.inside, sides]}>
               {children}
               {rowCount > 0 ? <View /> : null}
             </View>
@@ -412,7 +552,7 @@ const Screen = ({
         ListFooterComponent={
           <>
             {afterRows === undefined ? null : (
-              <View style={styles.inside}>
+              <View style={[styles.inside, sides]}>
                 <View />
                 {afterRows}
               </View>
@@ -428,7 +568,7 @@ const Screen = ({
           {...scrolling}
           contentContainerStyle={
             head === undefined
-              ? [styles.inside, spacing, centres && styles.centredScrolling]
+              ? [styles.inside, sides, spacing, centres && styles.centredScrolling]
               : { paddingBottom: spacing.paddingBottom }
           }
         >
@@ -437,7 +577,7 @@ const Screen = ({
           ) : (
             <>
               {headOnTop}
-              <View style={styles.inside}>{children}</View>
+              <View style={[styles.inside, sides]}>{children}</View>
             </>
           )}
           {atTheFoot}
@@ -449,6 +589,7 @@ const Screen = ({
           styles.whole,
           ground,
           styles.inside,
+          sides,
           centres
             ? { paddingVertical: Math.max(spacing.paddingTop, spacing.paddingBottom) }
             : spacing,
@@ -460,7 +601,7 @@ const Screen = ({
       </View>
     );
 
-  if (onBack === undefined && behind === undefined) {
+  if (onBack === undefined && behind === undefined && aside === undefined) {
     return page;
   }
 
@@ -468,10 +609,38 @@ const Screen = ({
     <View style={[styles.whole, isSeeThrough ? null : { backgroundColor: colours.surface }]}>
       {behind}
       {page}
+      {aside === undefined ? null : (
+        <View
+          pointerEvents="box-none"
+          style={[
+            styles.aside,
+            {
+              bottom: spacing.paddingBottom,
+              left: SCREEN_EDGE_DRAWN + room.left,
+              top: spacing.paddingTop,
+              width: aside.wide,
+            },
+          ]}
+        >
+          {aside.drawn}
+        </View>
+      )}
       {hasBar ? (
-        <TheTopBar title={title} scrolled={scrolled} from={barFrom} isPast={isPast} />
+        <TheTopBar
+          title={title}
+          scrolled={scrolled}
+          from={barFrom}
+          isPast={isPast}
+          clockTakes={isArrowBesideTheClock ? clockTakes : null}
+        />
       ) : null}
-      {onBack === undefined ? null : <BackArrow onBack={onBack} pointsDown={goesBackDown} />}
+      {onBack === undefined ? null : (
+        <BackArrow
+          onBack={onBack}
+          pointsDown={goesBackDown}
+          isBesideTheClock={isArrowBesideTheClock}
+        />
+      )}
       {corner === undefined ? null : (
         <View style={[styles.corner, { top: isACard ? CORNER_ON_A_CARD : room.top + 4 }]}>
           {corner}
@@ -481,6 +650,6 @@ const Screen = ({
   );
 };
 
-Screen.displayName = 'Screen';
+Screen.displayName = "Screen";
 
 export { Screen };

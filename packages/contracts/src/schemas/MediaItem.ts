@@ -1,47 +1,47 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const VideoRangeSchema = z.enum(['SDR', 'HDR10', 'HDR10Plus', 'HLG', 'DolbyVision']);
+const VideoRangeSchema = z.enum(["SDR", "HDR10", "HDR10Plus", "HLG", "DolbyVision"]);
 
 const KNOWN_VIDEO_CODECS = [
-  'h264',
-  'hevc',
-  'av1',
-  'vp9',
-  'vp8',
-  'mpeg2',
-  'vc1',
-  'mpeg4',
-  'mpeg1video',
+  "h264",
+  "hevc",
+  "av1",
+  "vp9",
+  "vp8",
+  "mpeg2",
+  "vc1",
+  "mpeg4",
+  "mpeg1video",
 ] as const;
 
 const VideoCodecSchema = z
   .string()
   .min(1)
   .describe(
-    'What the demuxer calls this encoding. Any name is accepted, because a library holds whatever it holds and a codec nobody listed is still a file somebody wants to watch. A name no client claims simply never direct-plays.',
+    "What the demuxer calls this encoding. Any name is accepted, because a library holds whatever it holds and a codec nobody listed is still a file somebody wants to watch. A name no client claims simply never direct-plays.",
   );
 
 const AudioCodecSchema = z
   .string()
   .min(1)
-  .describe('What the demuxer calls this encoding. Open for the same reason as the video codec.');
+  .describe("What the demuxer calls this encoding. Open for the same reason as the video codec.");
 
 const ContainerSchema = z
   .string()
   .min(1)
   .describe(
-    'What the demuxer calls this format, or `unknown` where Valence has no name for it. Open for the same reason as the video codec.',
+    "What the demuxer calls this format, or `unknown` where Valence has no name for it. Open for the same reason as the video codec.",
   );
 
 const SubtitleFormatSchema = z.enum([
-  'srt',
-  'webvtt',
-  'ass',
-  'ssa',
-  'vobsub',
-  'pgs',
-  'dvbsub',
-  'unknown',
+  "srt",
+  "webvtt",
+  "ass",
+  "ssa",
+  "vobsub",
+  "pgs",
+  "dvbsub",
+  "unknown",
 ]);
 
 const AudioStreamSchema = z.object({
@@ -60,7 +60,7 @@ const AudioStreamSchema = z.object({
     .positive()
     .nullish()
     .describe(
-      'How many kilobits a second this track carries, where the file says. Absent where it does not, which a Matroska file written by anything but mkvmerge often does not, and where the file was read before Valence asked.',
+      "How many kilobits a second this track carries, where the file says. Absent where it does not, which a Matroska file written by anything but mkvmerge often does not, and where the file was read before Valence asked.",
     ),
 });
 
@@ -81,7 +81,7 @@ const MediaItemSchema = z.object({
   videoCodec: VideoCodecSchema,
   videoRange: VideoRangeSchema,
   videoRangeBase: VideoRangeSchema.nullish().describe(
-    'What a player that cannot read this file\u2019s dynamic metadata sees underneath it. The same as the range itself for anything with nothing extra to ignore. Dolby Vision profile 8.1 declares an HDR10 base and HDR10+ is HDR10 with per-scene metadata added, so an HDR10 screen shows either correctly on its own \u2014 which is why a server that reads this sends the file untouched where one that does not re-encodes it. Absent where a file predates knowing, which is read as nothing but its own range.',
+    "What a player that cannot read this file\u2019s dynamic metadata sees underneath it. The same as the range itself for anything with nothing extra to ignore. Dolby Vision profile 8.1 declares an HDR10 base and HDR10+ is HDR10 with per-scene metadata added, so an HDR10 screen shows either correctly on its own \u2014 which is why a server that reads this sends the file untouched where one that does not re-encodes it. Absent where a file predates knowing, which is read as nothing but its own range.",
   ),
   videoBitDepth: z
     .number()
@@ -89,13 +89,13 @@ const MediaItemSchema = z.object({
     .positive()
     .default(8)
     .describe(
-      'How many bits each colour sample carries. Eight where a file predates knowing. A client that plays a codec at eight bits may refuse it at ten, so this decides whether the source can be copied.',
+      "How many bits each colour sample carries. Eight where a file predates knowing. A client that plays a codec at eight bits may refuse it at ten, so this decides whether the source can be copied.",
     ),
   canCopySegments: z
     .boolean()
     .default(true)
     .describe(
-      'Whether this source can be delivered by copying it. False when its own keyframes cannot yield segments a player will take, either because a decoder cannot start at them or because avoiding those makes the segments far too long. True where a file predates knowing, which is what Valence assumed anyway.',
+      "Whether this source can be delivered by copying it. False when its own keyframes cannot yield segments a player will take, either because a decoder cannot start at them or because avoiding those makes the segments far too long. True where a file predates knowing, which is what Valence assumed anyway.",
     ),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
@@ -107,7 +107,7 @@ const MediaItemSchema = z.object({
     .positive()
     .nullish()
     .describe(
-      'The codec level as the codec numbers it. H.264 calls level 5.1 fifty-one and HEVC calls level 2.1 sixty-three, so it is only comparable against a limit for the same codec.',
+      "The codec level as the codec numbers it. H.264 calls level 5.1 fifty-one and HEVC calls level 2.1 sixty-three, so it is only comparable against a limit for the same codec.",
     ),
   videoFrameRate: z.number().positive().nullish(),
   videoIsInterlaced: z.boolean().default(false),
@@ -117,20 +117,20 @@ const MediaItemSchema = z.object({
     .positive()
     .nullish()
     .describe(
-      'How many frames the decoder must keep. Only meaningful for H.264: ffprobe reports a flat 1 for HEVC whatever the stream holds, so a ceiling never refuses an HEVC source.',
+      "How many frames the decoder must keep. Only meaningful for H.264: ffprobe reports a flat 1 for HEVC whatever the stream holds, so a ceiling never refuses an HEVC source.",
     ),
   videoCodecTag: z
     .string()
     .nullish()
     .describe(
-      'What the container marks this encoding as, where it marks it at all. The thing that decides whether an HEVC stream can be handed to a player untouched: `hvc1` keeps the parameter sets in the configuration record, where a decoder looks before it decodes anything, while `hev1` allows them in the stream instead, which Safari refuses and Chromium draws nothing from. Absent where the container carries no such field \u2014 every Matroska file, since the tag is an ISO base media file concern \u2014 and also where a file predates knowing, which is read as neither.',
+      "What the container marks this encoding as, where it marks it at all. The thing that decides whether an HEVC stream can be handed to a player untouched: `hvc1` keeps the parameter sets in the configuration record, where a decoder looks before it decodes anything, while `hev1` allows them in the stream instead, which Safari refuses and Chromium draws nothing from. Absent where the container carries no such field \u2014 every Matroska file, since the tag is an ISO base media file concern \u2014 and also where a file predates knowing, which is read as neither.",
     ),
   videoPixelAspect: z
     .string()
     .nullish()
-    .describe('The pixel shape where it is not square, as a ratio like 4/3. Absent means square.'),
+    .describe("The pixel shape where it is not square, as a ratio like 4/3. Absent means square."),
   videoRotationDegrees: z.number().int().nullish(),
-  audioStreams: z.array(AudioStreamSchema).describe('Every audio track. A silent video has none.'),
+  audioStreams: z.array(AudioStreamSchema).describe("Every audio track. A silent video has none."),
   subtitleStreams: z.array(SubtitleStreamSchema),
 });
 

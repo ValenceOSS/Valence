@@ -1,7 +1,7 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { Download, DownloadQuality, Holding } from '@ValenceContracts/schemas/Download';
-import type { TranscoderStreamedFile } from '@ValenceServer/transcoder/TranscoderClient';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { Download, DownloadQuality, Holding } from "@ValenceContracts/schemas/Download";
+import type { TranscoderStreamedFile } from "@ValenceServer/transcoder/TranscoderClient";
 
 type DownloadOption = {
   quality: DownloadQuality;
@@ -25,7 +25,7 @@ type FollowedDownload = {
   accountId: string;
   download: Download;
   isNowReady: boolean;
-  problem: Said | null;
+  problem: Message | null;
 };
 
 type DownloadService = {

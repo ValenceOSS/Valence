@@ -1,4 +1,4 @@
-import type { PlacedDevice } from '@ValenceContracts/schemas/TranscodeDevice';
+import type { PlacedDevice } from "@ValenceContracts/schemas/TranscodeDevice";
 
 type DeviceLoadListProps = {
   devices: readonly PlacedDevice[];

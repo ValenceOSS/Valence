@@ -1,7 +1,7 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from "@ValenceI18n/MessageSchema";
 
 type FilesJudged = {
-  refusal: Said | null;
+  refusal: Message | null;
   skipping: readonly string[];
   letting?: readonly string[];
 };

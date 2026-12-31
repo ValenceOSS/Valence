@@ -1,13 +1,12 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { Alert as AlertIcon, Check as CheckIcon, Minus as MinusIcon } from '@keyline-icons/react';
-import { Callout } from '@ValenceUI/Callout';
-import { Icon } from '@ValenceUI/Icon';
-import { revealItemVariants, staggerVariants } from '@ValenceUI/animations/reveal';
-import { cn } from '@ValenceUI/cn';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { WelcomeToValence } from '@ValenceScreens/components/WelcomeToValence/WelcomeToValence';
-import type { DoneStepProps } from './DoneStep.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { Alert as AlertIcon, Check as CheckIcon, Minus as MinusIcon } from "@keyline-icons/react";
+import { Callout } from "@ValenceUI/Callout";
+import { Icon } from "@ValenceUI/Icon";
+import { revealItemVariants, staggerVariants } from "@ValenceUI/animations/reveal";
+import { cn } from "@ValenceUI/cn";
+import { t } from "@ValenceI18n/t";
+import { WelcomeToValence } from "@ValenceScreens/components/WelcomeToValence/WelcomeToValence";
+import type { DoneStepProps } from "./DoneStep.types";
 
 /**
  * The end of setting up, drawn as every first sign-in ends, with the household's name back at them,
@@ -39,57 +38,59 @@ const DoneStep = ({
       ? []
       : [
           {
-            id: 'account',
+            id: "account",
             isDone: true,
-            text: say('screens.setupWizard.doneStep.yourAccountUsername', { username }),
+            text: t("screens.setupWizard.doneStep.yourAccountUsername", { username }),
           },
         ]),
     ...(origins.length === 0
       ? []
       : [
           {
-            id: 'access',
+            id: "access",
             isDone: true,
-            text: sayCount('screens.setupWizard.doneStep.countTrustedAddresses', origins.length),
+            text: t("screens.setupWizard.doneStep.countTrustedAddresses", {
+              count: origins.length,
+            }),
           },
         ]),
     ...(hasCatalogueKey === null
       ? []
       : [
           {
-            id: 'catalogue',
+            id: "catalogue",
             isDone: hasCatalogueKey,
             text: hasCatalogueKey
-              ? say('screens.setupWizard.doneStep.aCatalogueKeyIsSet')
-              : say('screens.setupWizard.doneStep.noCatalogueKeyYet'),
+              ? t("screens.setupWizard.doneStep.aCatalogueKeyIsSet")
+              : t("screens.setupWizard.doneStep.noCatalogueKeyYet"),
           },
         ]),
     {
-      id: 'libraries',
+      id: "libraries",
       isDone: libraryCount > 0,
       text:
         libraryCount > 0
-          ? sayCount('common.count.libraries', libraryCount)
-          : say('screens.setupWizard.doneStep.noLibrariesYet'),
+          ? t("common.count.libraries", { count: libraryCount })
+          : t("screens.setupWizard.doneStep.noLibrariesYet"),
     },
     ...(imported === null
       ? []
       : [
           {
-            id: 'import',
+            id: "import",
             isDone: true,
             text:
-              imported === 'server'
-                ? say('screens.setupWizard.doneStep.importedFromYourOldServer')
-                : imported === 'requests'
-                  ? say('screens.setupWizard.doneStep.yourRequestingAppsAreConnected')
-                  : say('screens.setupWizard.doneStep.startedFresh'),
+              imported === "server"
+                ? t("screens.setupWizard.doneStep.importedFromYourOldServer")
+                : imported === "requests"
+                  ? t("screens.setupWizard.doneStep.yourRequestingAppsAreConnected")
+                  : t("screens.setupWizard.doneStep.startedFresh"),
           },
         ]),
   ];
 
   return (
-    <WelcomeToValence name={say('common.valence')} onFinished={onFinish}>
+    <WelcomeToValence name={t("common.valence")} onFinished={onFinish}>
       <div className="flex flex-col gap-5">
         <motion.ul
           variants={staggerVariants}
@@ -107,10 +108,10 @@ const DoneStep = ({
               <Icon
                 of={line.isDone ? CheckIcon : MinusIcon}
                 size={16}
-                {...(line.isDone ? {} : { tone: 'muted' as const })}
+                {...(line.isDone ? {} : { tone: "muted" as const })}
               />
 
-              <span className={cn('text-sm', line.isDone ? 'text-text' : 'text-text-muted')}>
+              <span className={cn("text-sm", line.isDone ? "text-text" : "text-text-muted")}>
                 {line.text}
               </span>
             </motion.li>
@@ -121,9 +122,9 @@ const DoneStep = ({
           <Callout
             tone="warning"
             icon={AlertIcon}
-            title={say('screens.setupWizard.doneStep.startValenceAgain')}
+            title={t("screens.setupWizard.doneStep.startValenceAgain")}
           >
-            {say('screens.setupWizard.doneStep.theHttpsChoiceHoldsOnceItStartsAgain')}
+            {t("screens.setupWizard.doneStep.theHttpsChoiceHoldsOnceItStartsAgain")}
           </Callout>
         ) : null}
       </div>
@@ -131,6 +132,6 @@ const DoneStep = ({
   );
 };
 
-DoneStep.displayName = 'DoneStep';
+DoneStep.displayName = "DoneStep";
 
 export { DoneStep };

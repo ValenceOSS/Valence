@@ -1,123 +1,123 @@
-import { z } from 'zod';
-import { DATABASE_ENV } from '@ValenceDatabase/DATABASE_ENV';
-import { defaultMediaJobs } from '@ValenceServer/env/defaultMediaJobs';
-import { say } from '@ValenceI18n/say';
-import { TELEMETRY_ADDRESS } from '@ValenceServer/telemetry/TELEMETRY_ADDRESS';
-import { PUSH_RELAY_ADDRESS } from '@ValenceServer/notifications/PUSH_RELAY_ADDRESS';
+import { z } from "zod";
+import { DATABASE_ENV } from "@ValenceDatabase/DATABASE_ENV";
+import { defaultMediaJobs } from "@ValenceServer/env/defaultMediaJobs";
+import { t } from "@ValenceI18n/t";
+import { TELEMETRY_ADDRESS } from "@ValenceServer/telemetry/TELEMETRY_ADDRESS";
+import { PUSH_RELAY_ADDRESS } from "@ValenceServer/notifications/PUSH_RELAY_ADDRESS";
 
-const DEVELOPMENT_SECRET = 'development-secret-change-me-in-production';
+const DEVELOPMENT_SECRET = "development-secret-change-me-in-production";
 
-const PLACEHOLDER_MARK = 'change-me';
+const PLACEHOLDER_MARK = "change-me";
 
 const EnvSchema = z.object({
-  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().positive().default(8420),
-  DATABASE_URL: z.string().url().default('postgres://valence:valence@localhost:5432/valence'),
+  DATABASE_URL: z.string().url().default("postgres://valence:valence@localhost:5432/valence"),
   ...DATABASE_ENV,
   MIGRATE_ON_START: z
-    .enum(['true', 'false'])
-    .default('true')
-    .transform((value) => value === 'true'),
+    .enum(["true", "false"])
+    .default("true")
+    .transform((value) => value === "true"),
   BACKUP_BEFORE_MIGRATE: z
-    .enum(['true', 'false'])
-    .default('true')
-    .transform((value) => value === 'true'),
-  BACKUP_DIR: z.string().min(1).default('/config/backups'),
+    .enum(["true", "false"])
+    .default("true")
+    .transform((value) => value === "true"),
+  BACKUP_DIR: z.string().min(1).default("/config/backups"),
   BACKUPS_KEPT: z.coerce.number().int().positive().default(3),
   CHECK_FOR_UPDATES: z
-    .enum(['true', 'false'])
-    .default('true')
-    .transform((value) => value === 'true'),
+    .enum(["true", "false"])
+    .default("true")
+    .transform((value) => value === "true"),
   BETTER_AUTH_SECRET: z
-    .union([z.literal('').transform(() => DEVELOPMENT_SECRET), z.string().min(32)])
+    .union([z.literal("").transform(() => DEVELOPMENT_SECRET), z.string().min(32)])
     .default(DEVELOPMENT_SECRET),
-  BETTER_AUTH_URL: z.string().url().default('http://localhost:8420'),
+  BETTER_AUTH_URL: z.string().url().default("http://localhost:8420"),
   DEMO_ACCOUNTS: z
     .string()
-    .default('')
+    .default("")
     .transform((value) =>
       value
-        .split(',')
+        .split(",")
         .map((username) => username.trim().toLowerCase())
         .filter((username) => username.length > 0),
     ),
   TRUSTED_ORIGINS: z
     .string()
-    .default('http://localhost:5173')
+    .default("http://localhost:5173")
     .transform((value) =>
       value
-        .split(',')
+        .split(",")
         .map((origin) => origin.trim())
         .filter((origin) => origin.length > 0),
     ),
   TRUSTED_PROXIES: z
     .string()
-    .default('127.0.0.0/8, ::1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, fc00::/7')
+    .default("127.0.0.0/8, ::1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, fc00::/7")
     .transform((value) =>
       value
-        .split(',')
+        .split(",")
         .map((range) => range.trim())
         .filter((range) => range.length > 0),
     ),
   COOKIE_SECURE: z
-    .enum(['true', 'false', ''])
+    .enum(["true", "false", ""])
     .optional()
-    .transform((value) => (value === undefined || value === '' ? undefined : value === 'true')),
-  TRANSCODER_URL: z.string().min(1).default('unix:/run/valence-transcoder.sock'),
-  VALENCE_DEV_HOSTS: z.string().default(''),
+    .transform((value) => (value === undefined || value === "" ? undefined : value === "true")),
+  TRANSCODER_URL: z.string().min(1).default("unix:/run/valence-transcoder.sock"),
+  VALENCE_DEV_HOSTS: z.string().default(""),
   TRANSCODER_SECRET: z
     .string()
     .trim()
-    .pipe(z.union([z.literal(''), z.string().min(32)]))
-    .default(''),
+    .pipe(z.union([z.literal(""), z.string().min(32)]))
+    .default(""),
   REQUESTS_URL: z
     .string()
-    .default('')
-    .transform((value) => value.trim().replace(/\/+$/, '')),
-  REQUESTS_SECRET: z.string().default(''),
+    .default("")
+    .transform((value) => value.trim().replace(/\/+$/, "")),
+  REQUESTS_SECRET: z.string().default(""),
   MEDIA_JOBS: z.coerce.number().int().positive().default(defaultMediaJobs()),
-  CATALOGUE_API_KEY: z.string().default(''),
+  CATALOGUE_API_KEY: z.string().default(""),
   LIVE_TV_PROXY: z
     .string()
-    .default('')
+    .default("")
     .transform((value) => value.trim()),
-  IMAGE_CACHE_DIR: z.string().default('/cache/images'),
+  IMAGE_CACHE_DIR: z.string().default("/cache/images"),
   ARTWORK_URL: z
     .string()
-    .default('')
-    .transform((value) => value.trim().replace(/\/+$/u, '')),
-  PROFILE_IMAGE_DIR: z.string().default('/config/profiles'),
+    .default("")
+    .transform((value) => value.trim().replace(/\/+$/u, "")),
+  PROFILE_IMAGE_DIR: z.string().default("/config/profiles"),
   SUBTITLE_DIR: z.string().optional(),
-  VALENCE_BUCKET_ROOT: z.string().default('/buckets'),
-  VALENCE_BUCKET_CACHE: z.string().default('/cache/buckets'),
-  VALENCE_RCLONE: z.string().default('rclone'),
-  VALENCE_VERSION: z.string().default('0.0.0'),
+  VALENCE_BUCKET_ROOT: z.string().default("/buckets"),
+  VALENCE_BUCKET_CACHE: z.string().default("/cache/buckets"),
+  VALENCE_RCLONE: z.string().default("rclone"),
+  VALENCE_VERSION: z.string().default("0.0.0"),
   VALENCE_COMMIT: z.string().optional(),
   VALENCE_PLUGIN_CATALOGUE_URL: z
     .string()
     .url()
-    .default('https://valenceoss.github.io/valence-plugins/catalogue.json'),
-  VALENCE_PLUGIN_TRUSTED_KEYS: z.string().default(''),
+    .default("https://valenceoss.github.io/valence-plugins/catalogue.json"),
+  VALENCE_PLUGIN_TRUSTED_KEYS: z.string().default(""),
   AUTH_RATE_LIMIT_ENABLED: z
-    .enum(['true', 'false'])
-    .default('true')
-    .transform((value) => value === 'true'),
+    .enum(["true", "false"])
+    .default("true")
+    .transform((value) => value === "true"),
   AUTH_RATE_LIMIT_WINDOW_SECONDS: z.coerce.number().int().positive().default(60),
   AUTH_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(60),
   ANNOUNCE_ON_NETWORK: z
-    .enum(['true', 'false'])
-    .default('true')
-    .transform((value) => value === 'true'),
-  IOS_APP_STORE_ID: z.string().regex(/^\d*$/u).default('6815748526'),
-  SMTP_URL: z.string().default(''),
-  SMTP_FROM: z.string().default(''),
-  VALENCE_TELEMETRY: z.string().default(''),
-  DO_NOT_TRACK: z.string().default(''),
+    .enum(["true", "false"])
+    .default("true")
+    .transform((value) => value === "true"),
+  IOS_APP_STORE_ID: z.string().regex(/^\d*$/u).default("6815748526"),
+  SMTP_URL: z.string().default(""),
+  SMTP_FROM: z.string().default(""),
+  VALENCE_TELEMETRY: z.string().default(""),
+  DO_NOT_TRACK: z.string().default(""),
   VALENCE_TELEMETRY_URL: z.string().url().default(TELEMETRY_ADDRESS),
   VALENCE_PUSH_RELAY_URL: z.string().url().default(PUSH_RELAY_ADDRESS),
-  VALENCE_YT_DLP: z.string().min(1).default('yt-dlp'),
-  VALENCE_YT_DLP_COOKIES: z.string().default(''),
-  VALENCE_FFMPEG: z.string().min(1).default('ffmpeg'),
+  VALENCE_YT_DLP: z.string().min(1).default("yt-dlp"),
+  VALENCE_YT_DLP_COOKIES: z.string().default(""),
+  VALENCE_FFMPEG: z.string().min(1).default("ffmpeg"),
 });
 
 type Env = z.infer<typeof EnvSchema>;
@@ -143,10 +143,10 @@ const readEnv = (source: NodeJS.ProcessEnv): Env => {
   const env = EnvSchema.parse(source);
 
   if (
-    env.NODE_ENV === 'production' &&
+    env.NODE_ENV === "production" &&
     env.BETTER_AUTH_SECRET.toLowerCase().includes(PLACEHOLDER_MARK)
   ) {
-    throw new Error(say('server.env.aPlaceholderSecretInProduction'));
+    throw new Error(t("server.env.aPlaceholderSecretInProduction"));
   }
 
   return env;

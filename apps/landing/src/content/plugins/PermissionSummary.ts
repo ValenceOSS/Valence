@@ -1,6 +1,6 @@
 type PermissionSummary = {
   id: string;
-  kind: 'account' | 'library' | 'viewing' | 'playlists' | 'requests';
+  kind: "account" | "library" | "viewing" | "playlists" | "requests";
   label: string;
 };
 

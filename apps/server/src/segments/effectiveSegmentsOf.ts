@@ -1,7 +1,7 @@
-import { SEGMENT_KINDS } from '@ValenceContracts/schemas/MediaSegment';
-import { SEGMENT_ORIGINS } from '@ValenceContracts/schemas/SegmentMarker';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
-import type { HeldSegment } from './HeldSegment';
+import { SEGMENT_KINDS } from "@ValenceContracts/schemas/MediaSegment";
+import { SEGMENT_ORIGINS } from "@ValenceContracts/schemas/SegmentMarker";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
+import type { HeldSegment } from "./HeldSegment";
 
 /**
  * Picks, for each kind of stretch, the one a player skips: a marker set by hand over one imported,
@@ -26,7 +26,7 @@ const effectiveSegmentsOf = (held: readonly HeldSegment[]): MediaSegment[] =>
         kind,
         startSeconds: chosen.startSeconds,
         endSeconds: chosen.endSeconds,
-        source: chosen.source === 'chapter' ? 'fingerprint' : chosen.source,
+        source: chosen.source === "chapter" ? "fingerprint" : chosen.source,
       },
     ];
   }).toSorted((a, b) => a.startSeconds - b.startSeconds);

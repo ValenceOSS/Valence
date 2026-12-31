@@ -1,14 +1,14 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { MarkedWords } from '@ValenceMobile/components/MarkedWords/MarkedWords';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import type { TheNoticeProps } from './TheNotice.types';
-import { say } from '@ValenceI18n/say';
+import { StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { MarkedWords } from "@ValenceMobile/components/MarkedWords/MarkedWords";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import type { TheNoticeProps } from "./TheNotice.types";
+import { t } from "@ValenceI18n/t";
 
-const OVER_THE_PICTURE = '#ffffff';
+const OVER_THE_PICTURE = "#ffffff";
 
-const BEHIND_IT = 'rgba(20, 20, 20, 0.88)';
+const BEHIND_IT = "rgba(20, 20, 20, 0.88)";
 
 const styles = StyleSheet.create({
   dismiss: {
@@ -18,15 +18,15 @@ const styles = StyleSheet.create({
     opacity: 0.75,
   },
   act: { color: OVER_THE_PICTURE, fontSize: 14, fontFamily: FONTS.sans.semibold },
-  place: { alignItems: 'center', left: 0, position: 'absolute', right: 0 },
+  place: { alignItems: "center", left: 0, position: "absolute", right: 0 },
   said: { color: OVER_THE_PICTURE, flexShrink: 1, fontFamily: FONTS.sans.semibold, fontSize: 15 },
   sitting: {
-    alignItems: 'center',
+    alignItems: "center",
     backgroundColor: BEHIND_IT,
-    borderColor: 'rgba(255, 255, 255, 0.25)',
+    borderColor: "rgba(255, 255, 255, 0.25)",
     borderRadius: 12,
     borderWidth: 1,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 16,
     maxWidth: 560,
     paddingHorizontal: 18,
@@ -59,14 +59,14 @@ const TheNotice = ({ says, isFormatted = false, onDismiss, action }: TheNoticePr
             <Text style={styles.act}>{action.label}</Text>
           </Button>
         )}
-        <Button tone="bare" label={say('common.dismiss')} onPress={onDismiss}>
-          <Text style={styles.dismiss}>{say('common.dismiss')}</Text>
+        <Button tone="bare" label={t("common.dismiss")} onPress={onDismiss}>
+          <Text style={styles.dismiss}>{t("common.dismiss")}</Text>
         </Button>
       </View>
     </View>
   );
 };
 
-TheNotice.displayName = 'TheNotice';
+TheNotice.displayName = "TheNotice";
 
 export { TheNotice };

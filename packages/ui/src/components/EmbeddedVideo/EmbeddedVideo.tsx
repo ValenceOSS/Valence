@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import type { EmbeddedVideoProps } from './EmbeddedVideo.types';
+import { cn } from "@ValenceUI/cn";
+import type { EmbeddedVideoProps } from "./EmbeddedVideo.types";
 
 /**
  * The one place an `<iframe>` is written: a picture Valence does not hold, played by somebody else's
@@ -25,10 +25,10 @@ const EmbeddedVideo = ({ label, src, className }: EmbeddedVideoProps) => (
     sandbox="allow-scripts allow-same-origin allow-presentation"
     allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
     allowFullScreen
-    className={cn('aspect-video w-full border-0 bg-shade', className)}
+    className={cn("aspect-video w-full border-0 bg-shade", className)}
   />
 );
 
-EmbeddedVideo.displayName = 'EmbeddedVideo';
+EmbeddedVideo.displayName = "EmbeddedVideo";
 
 export { EmbeddedVideo };

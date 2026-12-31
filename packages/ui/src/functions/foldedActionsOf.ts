@@ -1,5 +1,5 @@
-import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
-import type { ActionBarAction } from '@ValenceUI/ActionBar.types';
+import type { ActionMenuGroup } from "@ValenceUI/ActionMenu.types";
+import type { ActionBarAction } from "@ValenceUI/ActionBar.types";
 
 /**
  * Lays actions out as the groups of a menu they have been folded into: plain actions run together

@@ -1,5 +1,5 @@
-import type { Permission } from '@ValenceSDK/manifest/PermissionSchema';
-import { say } from '@ValenceI18n/say';
+import type { Permission } from "@ValenceSDK/manifest/PermissionSchema";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What a permission lets a plugin do, in words an administrator deciding whether to install it can
@@ -10,110 +10,110 @@ import { say } from '@ValenceI18n/say';
  */
 const describePermission = (permission: Permission): { title: string; detail: string } => {
   switch (permission.kind) {
-    case 'network':
+    case "network":
       return {
-        title: say('client.plugins.describePermission.talkToOtherWebsites'),
-        detail: say('client.plugins.describePermission.onlyValueOverHTTPSAndNever', {
-          value: permission.hosts.join(', '),
+        title: t("client.plugins.describePermission.talkToOtherWebsites"),
+        detail: t("client.plugins.describePermission.onlyValueOverHTTPSAndNever", {
+          value: permission.hosts.join(", "),
         }),
       };
-    case 'links':
+    case "links":
       return {
-        title: say('client.plugins.describePermission.downloadFilesFromOtherWebsites'),
-        detail: say('client.plugins.describePermission.onlyValueOverHTTPSThisServerDownloads', {
-          value: permission.hosts.join(', '),
+        title: t("client.plugins.describePermission.downloadFilesFromOtherWebsites"),
+        detail: t("client.plugins.describePermission.onlyValueOverHTTPSThisServerDownloads", {
+          value: permission.hosts.join(", "),
         }),
       };
-    case 'local':
+    case "local":
       return {
-        title: say('client.plugins.describePermission.reachAServiceOnYourNetwork'),
-        detail: say('client.plugins.describePermission.onlyTheAddressYouGiveIt'),
+        title: t("client.plugins.describePermission.reachAServiceOnYourNetwork"),
+        detail: t("client.plugins.describePermission.onlyTheAddressYouGiveIt"),
       };
-    case 'library':
-      return permission.access === 'everything'
+    case "library":
+      return permission.access === "everything"
         ? {
-            title: say('client.plugins.describePermission.readEveryLibrary'),
-            detail: say('client.plugins.describePermission.seeEverythingInEveryLibraryIncluding'),
+            title: t("client.plugins.describePermission.readEveryLibrary"),
+            detail: t("client.plugins.describePermission.seeEverythingInEveryLibraryIncluding"),
           }
         : {
-            title: say('client.plugins.describePermission.readYourLibrary'),
-            detail: say('client.plugins.describePermission.seeWhichTitlesEpisodesAndMusic'),
+            title: t("client.plugins.describePermission.readYourLibrary"),
+            detail: t("client.plugins.describePermission.seeWhichTitlesEpisodesAndMusic"),
           };
-    case 'viewing':
+    case "viewing":
       if (permission.household === true) {
-        return permission.access === 'write'
+        return permission.access === "write"
           ? {
-              title: say('client.plugins.describePermission.changeWhatEverybodyHasWatched'),
-              detail: say('client.plugins.describePermission.hearWhenAnybodyWatchesAndChange'),
+              title: t("client.plugins.describePermission.changeWhatEverybodyHasWatched"),
+              detail: t("client.plugins.describePermission.hearWhenAnybodyWatchesAndChange"),
             }
           : {
-              title: say('client.plugins.describePermission.seeWhatEverybodyWatches'),
-              detail: say('client.plugins.describePermission.hearWhenAnybodyWatchesAndRead'),
+              title: t("client.plugins.describePermission.seeWhatEverybodyWatches"),
+              detail: t("client.plugins.describePermission.hearWhenAnybodyWatchesAndRead"),
             };
       }
 
-      return permission.access === 'write'
+      return permission.access === "write"
         ? {
-            title: say('client.plugins.describePermission.changeWhatPeopleHaveWatched'),
-            detail: say('client.plugins.describePermission.readAndChangeWhatSomebodyHas'),
+            title: t("client.plugins.describePermission.changeWhatPeopleHaveWatched"),
+            detail: t("client.plugins.describePermission.readAndChangeWhatSomebodyHas"),
           }
         : {
-            title: say('client.plugins.describePermission.seeWhatPeopleHaveWatched'),
-            detail: say('client.plugins.describePermission.readWhatSomebodyHasWatchedFor'),
+            title: t("client.plugins.describePermission.seeWhatPeopleHaveWatched"),
+            detail: t("client.plugins.describePermission.readWhatSomebodyHasWatchedFor"),
           };
-    case 'requests':
+    case "requests":
       return {
-        title: say('client.plugins.describePermission.askForNewTitles'),
-        detail: say('client.plugins.describePermission.makeRequestsOnSomebodysBehalfWith'),
+        title: t("client.plugins.describePermission.askForNewTitles"),
+        detail: t("client.plugins.describePermission.makeRequestsOnSomebodysBehalfWith"),
       };
-    case 'playlists':
-      return permission.access === 'write'
+    case "playlists":
+      return permission.access === "write"
         ? {
-            title: say('client.plugins.describePermission.makeAndChangePlaylists'),
-            detail: say('client.plugins.describePermission.createPlaylistsAndAddSongsTo'),
+            title: t("client.plugins.describePermission.makeAndChangePlaylists"),
+            detail: t("client.plugins.describePermission.createPlaylistsAndAddSongsTo"),
           }
         : {
-            title: say('client.plugins.describePermission.seePlaylists'),
-            detail: say('client.plugins.describePermission.readThePlaylistsOfPeopleWho'),
+            title: t("client.plugins.describePermission.seePlaylists"),
+            detail: t("client.plugins.describePermission.readThePlaylistsOfPeopleWho"),
           };
-    case 'storage':
+    case "storage":
       return {
-        title: say('client.plugins.describePermission.keepItsOwnNotes'),
-        detail: say('client.plugins.describePermission.storeUpToValueMBOf', {
+        title: t("client.plugins.describePermission.keepItsOwnNotes"),
+        detail: t("client.plugins.describePermission.storeUpToValueMBOf", {
           value: Math.ceil(permission.quotaBytes / 1_000_000).toString(),
         }),
       };
-    case 'accounts':
+    case "accounts":
       return {
-        title: say('client.plugins.describePermission.connectToOtherAccounts'),
-        detail: say('client.plugins.describePermission.letPeopleSignInToValue', {
-          value: permission.providers.map((provider) => provider.name).join(' and '),
+        title: t("client.plugins.describePermission.connectToOtherAccounts"),
+        detail: t("client.plugins.describePermission.letPeopleSignInToValue", {
+          value: permission.providers.map((provider) => provider.name).join(" and "),
         }),
       };
-    case 'notifications':
+    case "notifications":
       return {
-        title: say('client.plugins.describePermission.sendNotifications'),
-        detail: say('client.plugins.describePermission.tellPeopleThingsInValencesOwn'),
+        title: t("client.plugins.describePermission.sendNotifications"),
+        detail: t("client.plugins.describePermission.tellPeopleThingsInValencesOwn"),
       };
-    case 'emits':
+    case "emits":
       return {
-        title: say('client.plugins.describePermission.tellYourWebhooksThings'),
-        detail: say('client.plugins.describePermission.sendTheEventsItListsTo'),
+        title: t("client.plugins.describePermission.tellYourWebhooksThings"),
+        detail: t("client.plugins.describePermission.sendTheEventsItListsTo"),
       };
-    case 'webhooks':
+    case "webhooks":
       return {
-        title: say('client.plugins.describePermission.receiveWebhooks'),
-        detail: say('client.plugins.describePermission.letOutsideServicesSendItMessages'),
+        title: t("client.plugins.describePermission.receiveWebhooks"),
+        detail: t("client.plugins.describePermission.letOutsideServicesSendItMessages"),
       };
-    case 'routes':
+    case "routes":
       return permission.public
         ? {
-            title: say('client.plugins.describePermission.answerAnybodyOutsideValence'),
-            detail: say('client.plugins.describePermission.giveAnAddressAnybodyCanReach'),
+            title: t("client.plugins.describePermission.answerAnybodyOutsideValence"),
+            detail: t("client.plugins.describePermission.giveAnAddressAnybodyCanReach"),
           }
         : {
-            title: say('client.plugins.describePermission.answerAppsOutsideValence'),
-            detail: say('client.plugins.describePermission.giveAppsAnAddressOnThisServer'),
+            title: t("client.plugins.describePermission.answerAppsOutsideValence"),
+            detail: t("client.plugins.describePermission.giveAppsAnAddressOnThisServer"),
           };
   }
 };

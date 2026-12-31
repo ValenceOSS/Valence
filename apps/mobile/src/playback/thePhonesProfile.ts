@@ -1,7 +1,7 @@
-import { Dimensions, PixelRatio, Platform } from 'react-native';
-import { DeviceProfileSchema } from '@ValenceContracts/schemas/DeviceProfile';
-import { describeThisPhone } from '@ValenceMobile/platform/describeThisPhone';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
+import { Dimensions, PixelRatio, Platform } from "react-native";
+import { DeviceProfileSchema } from "@ValenceContracts/schemas/DeviceProfile";
+import { describeThisPhone } from "@ValenceMobile/platform/describeThisPhone";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 
 const EVERY_CHANNEL_IT_DECODES = 8;
 
@@ -32,7 +32,9 @@ const H264_LEVEL = 52;
  * handed six channels puts them around somebody wearing AirPods, and a phone handed two has
  * nothing to place. Folding down for the speakers is something iOS does anyway, and it does it
  * knowing what it is playing out of. Surround that has to be converted, DTS above all, which no
- * Apple player decodes, is asked for as Dolby Digital Plus, the codec Apple wants surround in.
+ * Apple player decodes, is asked for as Dolby Digital Plus, the codec Apple wants surround in. Where
+ * the film carries the same soundtrack in a format the phone plays, that one is asked for before any
+ * is converted, though it may have fewer channels, which speakers and headphones make little of.
  *
  * Android is held to less, by the same rule. Its phones are not one phone: which decoders one has
  * depends on who made it, ten-bit HEVC and HDR are missing from plenty, and Dolby audio is only
@@ -44,9 +46,9 @@ const H264_LEVEL = 52;
  * @returns What to negotiate with.
  */
 const thePhonesProfile = (): DeviceProfile => {
-  const screen = Dimensions.get('screen');
+  const screen = Dimensions.get("screen");
   const density = PixelRatio.get();
-  const isAndroid = Platform.OS === 'android';
+  const isAndroid = Platform.OS === "android";
 
   return DeviceProfileSchema.parse({
     schemaVersion: 1,
@@ -54,26 +56,27 @@ const thePhonesProfile = (): DeviceProfile => {
     maxWidth: Math.round(Math.max(screen.width, screen.height) * density),
     maxHeight: Math.round(Math.min(screen.width, screen.height) * density),
     maxAudioChannels: EVERY_CHANNEL_IT_DECODES,
-    ...(isAndroid ? {} : { surroundAudioCodec: 'eac3' }),
-    supportedVideoRanges: isAndroid ? ['SDR'] : ['SDR', 'HDR10', 'HLG'],
-    tenBitVideoCodecs: isAndroid ? [] : ['hevc'],
+    ...(isAndroid ? {} : { surroundAudioCodec: "eac3" }),
+    prefersUntouchedSound: true,
+    supportedVideoRanges: isAndroid ? ["SDR"] : ["SDR", "HDR10", "HLG"],
+    tenBitVideoCodecs: isAndroid ? [] : ["hevc"],
     maxVideoLevels: { h264: H264_LEVEL, hevc: HEVC_LEVEL },
     canPlayInterlaced: false,
     unsupportedAudioProfiles: [],
-    supportedSubtitleFormats: ['webvtt'],
+    supportedSubtitleFormats: ["webvtt"],
     directPlayProfiles: [
       {
-        container: 'mp4',
-        videoCodecs: ['h264', 'hevc'],
-        audioCodecs: isAndroid ? ['aac'] : ['aac', 'ac3', 'eac3'],
+        container: "mp4",
+        videoCodecs: ["h264", "hevc"],
+        audioCodecs: isAndroid ? ["aac"] : ["aac", "ac3", "eac3"],
       },
     ],
     transcodingProfiles: [
       {
-        container: isAndroid ? 'ts' : 'mp4',
-        videoCodec: 'h264',
-        audioCodec: 'aac',
-        protocol: 'hls',
+        container: isAndroid ? "ts" : "mp4",
+        videoCodec: "h264",
+        audioCodec: "aac",
+        protocol: "hls",
       },
     ],
   });

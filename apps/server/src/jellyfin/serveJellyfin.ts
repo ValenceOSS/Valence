@@ -1,11 +1,11 @@
-import { createJellyfinApp } from '@ValenceServer/jellyfin/createJellyfinApp';
-import { JELLYFIN_BASE_PATH } from '@ValenceServer/jellyfin/JELLYFIN_BASE_PATH';
-import { jellyfinBackendOf } from '@ValenceServer/jellyfin/jellyfinBackendOf';
-import { jellyfinRouteOf } from '@ValenceServer/jellyfin/jellyfinRouteOf';
-import { lowerKeysOf } from '@ValenceServer/jellyfin/lowerKeysOf';
-import { readJellyfinClient } from '@ValenceServer/jellyfin/readJellyfinClient';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
+import { createJellyfinApp } from "@ValenceServer/jellyfin/createJellyfinApp";
+import { JELLYFIN_BASE_PATH } from "@ValenceServer/jellyfin/JELLYFIN_BASE_PATH";
+import { jellyfinBackendOf } from "@ValenceServer/jellyfin/jellyfinBackendOf";
+import { jellyfinRouteOf } from "@ValenceServer/jellyfin/jellyfinRouteOf";
+import { lowerKeysOf } from "@ValenceServer/jellyfin/lowerKeysOf";
+import { readJellyfinClient } from "@ValenceServer/jellyfin/readJellyfinClient";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
 
 const MOST_BODY_BYTES = 1_000_000;
 
@@ -27,7 +27,7 @@ const serveJellyfin = (app: OpenAPIHono, context: AppContext): void => {
   app.all(`${JELLYFIN_BASE_PATH}/*`, async (asked) => {
     const raw = asked.req.raw;
     const url = new URL(raw.url);
-    const hasBody = raw.method !== 'GET' && raw.method !== 'HEAD';
+    const hasBody = raw.method !== "GET" && raw.method !== "HEAD";
     const body = hasBody ? await raw.arrayBuffer() : null;
 
     if (body !== null && body.byteLength > MOST_BODY_BYTES) {

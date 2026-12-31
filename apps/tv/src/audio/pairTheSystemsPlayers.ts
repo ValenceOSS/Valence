@@ -1,6 +1,6 @@
-import { dressTheSystemsPlayer } from '@ValenceTv/audio/dressTheSystemsPlayer';
-import type { AudioPlayer } from 'expo-audio';
-import type { SystemsAudio } from '@ValenceTv/audio/dressTheSystemsPlayer';
+import { dressTheSystemsPlayer } from "@ValenceTv/audio/dressTheSystemsPlayer";
+import type { AudioPlayer } from "expo-audio";
+import type { SystemsAudio } from "@ValenceTv/audio/dressTheSystemsPlayer";
 
 const FADE_STEP_MS = 50;
 
@@ -72,7 +72,7 @@ const pairTheSystemsPlayers = (
     if (before !== undefined) {
       before.audio.pause();
       before.audio.volume = 0;
-      before.audio.src = next?.src ?? '';
+      before.audio.src = next?.src ?? "";
     }
 
     const after = now();
@@ -107,18 +107,18 @@ const pairTheSystemsPlayers = (
     void after.audio.play();
     playing = 1 - playing;
     onSwap(after.system);
-    tell('advanced');
+    tell("advanced");
 
     if (!Number.isNaN(after.audio.duration)) {
-      tell('loadedmetadata');
-      tell('canplay');
+      tell("loadedmetadata");
+      tell("canplay");
     }
 
-    tell('playing');
+    tell("playing");
 
     if (seconds <= 0) {
       before.audio.pause();
-      before.audio.src = '';
+      before.audio.src = "";
 
       return;
     }
@@ -150,7 +150,7 @@ const pairTheSystemsPlayers = (
   };
 
   sides.forEach((side, at) => {
-    side.audio.addEventListener('timeupdate', () => {
+    side.audio.addEventListener("timeupdate", () => {
       const length = fadeLength();
 
       if (at !== playing || next === null || fading !== null || length <= 0) {
@@ -161,7 +161,7 @@ const pairTheSystemsPlayers = (
         moveOn(length);
       }
     });
-    side.audio.addEventListener('ended', () => {
+    side.audio.addEventListener("ended", () => {
       if (at === playing && next !== null) {
         moveOn(0);
       }
@@ -181,7 +181,7 @@ const pairTheSystemsPlayers = (
     hooked.add(type);
     sides.forEach((side, at) => {
       side.audio.addEventListener(type, () => {
-        if (at !== playing || (type === 'ended' && next !== null)) {
+        if (at !== playing || (type === "ended" && next !== null)) {
           return;
         }
 
@@ -192,7 +192,7 @@ const pairTheSystemsPlayers = (
 
   return {
     get src() {
-      return now()?.audio.src ?? '';
+      return now()?.audio.src ?? "";
     },
     set src(path: string) {
       finishTheFade();
@@ -200,8 +200,8 @@ const pairTheSystemsPlayers = (
 
       const waiting = other();
 
-      if (waiting !== undefined && waiting.audio.src !== '') {
-        waiting.audio.src = '';
+      if (waiting !== undefined && waiting.audio.src !== "") {
+        waiting.audio.src = "";
       }
 
       const side = now();
@@ -273,7 +273,7 @@ const pairTheSystemsPlayers = (
         return;
       }
 
-      next = src === '' ? null : { src, volume: volume ?? loudness };
+      next = src === "" ? null : { src, volume: volume ?? loudness };
 
       if (waiting === undefined || fading !== null) {
         return;

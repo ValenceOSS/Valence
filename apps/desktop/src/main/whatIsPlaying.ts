@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import { DiscordLookSchema } from '@ValenceContracts/schemas/DiscordPresence';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { z } from "zod";
+import { DiscordLookSchema } from "@ValenceContracts/schemas/DiscordPresence";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const LookSchema = DiscordLookSchema.catch(DiscordLookSchema.parse({}));
 
-const WhatIsPlayingSchema = z.discriminatedUnion('kind', [
+const WhatIsPlayingSchema = z.discriminatedUnion("kind", [
   z.object({
-    kind: z.literal('watching'),
+    kind: z.literal("watching"),
     title: z.string().min(1).max(200),
     series: z.string().min(1).max(200).nullable(),
     season: z.number().int().min(0).max(1000).nullable(),
@@ -27,7 +27,7 @@ const WhatIsPlayingSchema = z.discriminatedUnion('kind', [
     look: LookSchema,
   }),
   z.object({
-    kind: z.literal('listening'),
+    kind: z.literal("listening"),
     title: z.string().min(1).max(200),
     artists: z.array(z.string().min(1).max(200)).max(20),
     startedAt: z.number().int().nonnegative(),
@@ -41,7 +41,7 @@ const WhatIsPlayingSchema = z.discriminatedUnion('kind', [
       .catch(null),
     look: LookSchema,
   }),
-  z.object({ kind: z.literal('browsing'), look: LookSchema }),
+  z.object({ kind: z.literal("browsing"), look: LookSchema }),
 ]);
 
 /**

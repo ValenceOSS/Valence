@@ -6,7 +6,7 @@
  */
 const downloadFile = (name: string, file: Blob): void => {
   const address = URL.createObjectURL(file);
-  const link = document.createElement('a');
+  const link = document.createElement("a");
 
   link.href = address;
   link.download = name;

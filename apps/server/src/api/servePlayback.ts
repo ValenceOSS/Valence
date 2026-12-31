@@ -1,10 +1,10 @@
-import { canonicalIdOf } from '@ValenceServer/visibility/canonicalIdOf';
-import { refuseWith } from '@ValenceI18n/refuseWith';
-import { qualityUnderCeiling } from '@ValenceContracts/functions/qualityUnderCeiling';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import { streamsOf } from '@ValenceServer/streams/streamsOf';
-import { underTheCeiling } from '@ValenceServer/streams/underTheCeiling';
-import type { PreviewRead, StartedSession } from '@ValenceServer/playback/PlaybackService';
+import { canonicalIdOf } from "@ValenceServer/visibility/canonicalIdOf";
+import { refuseWith } from "@ValenceI18n/refuseWith";
+import { qualityUnderCeiling } from "@ValenceContracts/functions/qualityUnderCeiling";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import { streamsOf } from "@ValenceServer/streams/streamsOf";
+import { underTheCeiling } from "@ValenceServer/streams/underTheCeiling";
+import type { PreviewRead, StartedSession } from "@ValenceServer/playback/PlaybackService";
 import {
   explainRoute,
   startRoute,
@@ -20,25 +20,26 @@ import {
   beginRoute,
   problemRoute,
   noteRoute,
-} from '@ValenceServer/routes/PlaybackRoute';
-import { describeTheStart } from '@ValenceServer/playback/describeTheStart';
-import { describeTheNote } from '@ValenceServer/playback/describeTheNote';
-import { SHARE_COOKIE } from '@ValenceServer/sharing/createShareGate';
-import { getCookie } from 'hono/cookie';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import { describePlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
-import { reasonsOfPlan } from '@ValenceServer/statistics/reasonsOfPlan';
-import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
-import { deviceOfRequest } from '@ValenceServer/devices/deviceOfRequest';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
-import { ClientKindSchema } from '@ValenceContracts/schemas/ClientKind';
-import { CLIENT_KIND_HEADER } from '@ValenceContracts/constants/CLIENT_KIND_HEADER';
-import { say } from '@ValenceI18n/say';
-import { createRateLimiter } from '@ValenceServer/linking/createRateLimiter';
-import { createDirectTickets } from '@ValenceServer/linking/content/createDirectTickets';
-import { PLAYBACK_PROBLEMS } from '@ValenceContracts/schemas/PlaybackProblem';
-import { PLAYBACK_STOPPED_IN_THE_LOG } from '@ValenceContracts/constants/PLAYBACK_STOPPED_IN_THE_LOG';
+} from "@ValenceServer/routes/PlaybackRoute";
+import { describeTheStart } from "@ValenceServer/playback/describeTheStart";
+import { describeTheNote } from "@ValenceServer/playback/describeTheNote";
+import { SHARE_COOKIE } from "@ValenceServer/sharing/createShareGate";
+import { getCookie } from "hono/cookie";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import { describePlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
+import { reasonsOfPlan } from "@ValenceServer/statistics/reasonsOfPlan";
+import { nameTheClient } from "@ValenceCore/functions/nameTheClient";
+import { deviceOfRequest } from "@ValenceServer/devices/deviceOfRequest";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
+import { screenTimeRefusalFor } from "@ValenceServer/screenTime/screenTimeRefusalFor";
+import { ClientKindSchema } from "@ValenceContracts/schemas/ClientKind";
+import { CLIENT_KIND_HEADER } from "@ValenceContracts/constants/CLIENT_KIND_HEADER";
+import { t } from "@ValenceI18n/t";
+import { createRateLimiter } from "@ValenceServer/linking/createRateLimiter";
+import { createDirectTickets } from "@ValenceServer/linking/content/createDirectTickets";
+import { PLAYBACK_PROBLEMS } from "@ValenceContracts/schemas/PlaybackProblem";
+import { PLAYBACK_STOPPED_IN_THE_LOG } from "@ValenceContracts/constants/PLAYBACK_STOPPED_IN_THE_LOG";
 
 const READIED_FOR_MS = 10 * 60 * 1000;
 
@@ -48,7 +49,7 @@ const REPORTS_WITHIN_MS = 10 * 60 * 1000;
 
 const NOTES_AT_MOST = 60;
 
-const TRICKPLAY_CACHING = 'private, max-age=86400';
+const TRICKPLAY_CACHING = "private, max-age=86400";
 
 /**
  * Registers the playback endpoints.
@@ -67,6 +68,7 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
     forwardedFileHeaders,
     neverKeep,
     readProfileId,
+    screenTimeClock,
     isTheSessionOfWhoeverIsAsking,
     isTheDeviceOfWhoeverIsAsking,
     streamLimitOf,
@@ -82,7 +84,7 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
   const mayNotPlayFromSources = async (mediaId: string, headers: Headers): Promise<boolean> =>
     streaming !== null &&
     (await streaming.isStreamed(mediaId)) &&
-    !(await requires(headers, 'sources.play'));
+    !(await requires(headers, "sources.play"));
   const mayReport = createRateLimiter({ most: REPORTS_AT_MOST, withinMs: REPORTS_WITHIN_MS });
   const mayNote = createRateLimiter({ most: NOTES_AT_MOST, withinMs: REPORTS_WITHIN_MS });
   const castTickets = createDirectTickets<{ sessionId: string }>();
@@ -106,8 +108,8 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
   const limitOf = streamLimitOf;
 
   app.openapi(explainRoute, async (context) => {
-    const { mediaId } = context.req.valid('param');
-    const { deviceProfile, requestedQuality, audioLanguage } = context.req.valid('json');
+    const { mediaId } = context.req.valid("param");
+    const { deviceProfile, requestedQuality, audioLanguage } = context.req.valid("json");
 
     const limit = await limitOf(context.req.raw.headers);
     const explanation = await playback.explain(
@@ -118,7 +120,7 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
     );
 
     if (explanation === null) {
-      return context.json(refuse('error.common.noSuchMediaItem'), 404);
+      return context.json(refuse("error.common.noSuchMediaItem"), 404);
     }
 
     return context.json(explanation, 200);
@@ -163,7 +165,7 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
 
     const kind = ClientKindSchema.safeParse(headers.get(CLIENT_KIND_HEADER));
 
-    telemetry.notePlayback(kind.success ? kind.data : 'browser', clientId ?? session.sessionId);
+    telemetry.notePlayback(kind.success ? kind.data : "browser", clientId ?? session.sessionId);
 
     const isTheirOwnDevice = await isTheDeviceOfWhoeverIsAsking(headers, clientId);
 
@@ -179,10 +181,10 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
           episodeNumber: item.metadata.episodeNumber ?? null,
           hasPoster: item.metadata.hasPoster,
           hasBackdrop: item.metadata.hasBackdrop,
-          mode: session.delivery.kind === 'direct' ? 'direct' : 'transcode',
+          mode: session.delivery.kind === "direct" ? "direct" : "transcode",
           reuse: session.reuse,
           hardware: session.hardware ?? null,
-          transcoderSessionId: session.delivery.kind === 'hls' ? session.sessionId : null,
+          transcoderSessionId: session.delivery.kind === "hls" ? session.sessionId : null,
           plan: session.plan,
         });
       }
@@ -190,7 +192,7 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
   };
 
   app.openapi(startRoute, async (context) => {
-    const { mediaId } = context.req.valid('param');
+    const { mediaId } = context.req.valid("param");
     const {
       deviceProfile,
       clientId,
@@ -207,13 +209,28 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
       startedBecause,
       refusedOrigins,
       audioLanguage,
-    } = context.req.valid('json');
+    } = context.req.valid("json");
 
     if (await mayNotPlayFromSources(mediaId, context.req.raw.headers)) {
       return context.json(
-        { ...refuse('error.streams.youMayNotPlayFilmsFrom'), problem: 'unreadable' as const },
+        { ...refuse("error.streams.youMayNotPlayFilmsFrom"), problem: "unreadable" as const },
         403,
       );
+    }
+
+    const overScreenTime =
+      isReadiedAhead === true
+        ? null
+        : await screenTimeRefusalFor(
+            screenTimeClock,
+            await readProfileId(context.req.raw.headers),
+            clientId ?? null,
+            "video",
+            mediaId,
+          );
+
+    if (overScreenTime !== null) {
+      return context.json({ ...overScreenTime, problem: "stopped" as const }, 403);
     }
 
     const limit = await limitOf(context.req.raw.headers);
@@ -225,10 +242,10 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
     ) {
       return context.json(
         {
-          ...refuse('error.playback.thisAccountIsAlreadyStreaming', {
+          ...refuse("error.playback.thisAccountIsAlreadyStreaming", {
             count: limit.maxStreams.toString(),
           }),
-          problem: 'tooManyStreams' as const,
+          problem: "tooManyStreams" as const,
         },
         429,
       );
@@ -252,26 +269,26 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
       limit?.maxQuality ?? undefined,
     );
 
-    if (outcome.kind === 'notFound') {
+    if (outcome.kind === "notFound") {
       return context.json(
-        { ...refuse('error.common.noSuchMediaItem'), problem: 'missing' as const },
+        { ...refuse("error.common.noSuchMediaItem"), problem: "missing" as const },
         404,
       );
     }
 
-    if (outcome.kind === 'unsupported') {
+    if (outcome.kind === "unsupported") {
       return context.json(
-        { ...refuseWith(outcome.reason), problem: 'unconvertible' as const },
+        { ...refuseWith(outcome.reason), problem: "unconvertible" as const },
         422,
       );
     }
 
-    if (outcome.kind === 'failed') {
+    if (outcome.kind === "failed") {
       return context.json({ ...refuseWith(outcome.reason), problem: outcome.problem }, 500);
     }
 
     log?.info(
-      'playback',
+      "playback",
       describeTheStart({
         startSeconds: startSeconds ?? 0,
         mode: describePlaybackMode(outcome.session.plan),
@@ -320,26 +337,26 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(sessionFileRoute, async (context) => {
-    const { sessionId, name } = context.req.valid('param');
+    const { sessionId, name } = context.req.valid("param");
 
     if (!(await isTheSessionOfWhoeverIsAsking(context.req.raw.headers, sessionId))) {
-      return context.json(refuse('error.playback.thatSessionBelongsToSomebodyElse'), 403);
+      return context.json(refuse("error.playback.thatSessionBelongsToSomebodyElse"), 403);
     }
 
     const file = await playback.readSessionFile(sessionId, name);
 
     if (file === null) {
-      return context.json(refuse('error.playback.noSuchSessionOrSegment'), 404);
+      return context.json(refuse("error.playback.noSuchSessionOrSegment"), 404);
     }
 
     return context.body(file.body, 200, forwardedFileHeaders(file, neverKeep()));
   });
 
   app.openapi(castRoute, async (context) => {
-    const { sessionId } = context.req.valid('param');
+    const { sessionId } = context.req.valid("param");
 
     if (!(await isTheSessionOfWhoeverIsAsking(context.req.raw.headers, sessionId))) {
-      return context.json(refuse('error.playback.thatSessionBelongsToSomebodyElse'), 403);
+      return context.json(refuse("error.playback.thatSessionBelongsToSomebodyElse"), 403);
     }
 
     const account = await readAccount(context.req.raw.headers);
@@ -352,121 +369,133 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(castFileRoute, async (context) => {
-    const { ticket, name } = context.req.valid('param');
+    const { ticket, name } = context.req.valid("param");
     const ticketed = castTickets.read(ticket);
     const file =
       ticketed === null ? null : await playback.readSessionFile(ticketed.sessionId, name);
 
     if (file === null) {
-      return context.json(refuse('error.playback.noSuchSessionOrSegment'), 404);
+      return context.json(refuse("error.playback.noSuchSessionOrSegment"), 404);
     }
 
     return context.body(file.body, 200, forwardedFileHeaders(file, neverKeep()));
   });
 
   app.openapi(directFileRoute, async (context) => {
-    const { mediaId } = context.req.valid('param');
-    const { rendition } = context.req.valid('query');
-    const range = context.req.header('range') ?? null;
+    const { mediaId } = context.req.valid("param");
+    const { rendition } = context.req.valid("query");
+    const range = context.req.header("range") ?? null;
 
     if (await mayNotPlayFromSources(mediaId, context.req.raw.headers)) {
-      return context.json(refuse('error.streams.youMayNotPlayFilmsFrom'), 403);
+      return context.json(refuse("error.streams.youMayNotPlayFilmsFrom"), 403);
+    }
+
+    const overScreenTime = await screenTimeRefusalFor(
+      screenTimeClock,
+      await readProfileId(context.req.raw.headers),
+      null,
+      "video",
+      mediaId,
+    );
+
+    if (overScreenTime !== null) {
+      return context.json({ ...overScreenTime, problem: "stopped" as const }, 403);
     }
 
     const limit = await limitOf(context.req.raw.headers);
 
     if (limit !== null && !(await playback.fitsLimit(mediaId, rendition ?? null, limit))) {
-      return context.json(refuse('error.playback.thatIsAboveTheQualityYou'), 403);
+      return context.json(refuse("error.playback.thatIsAboveTheQualityYou"), 403);
     }
 
     const file = await playback.readDirectFile(mediaId, range, rendition ?? null);
 
     if (file === null) {
-      return context.json(refuse('error.common.noSuchMediaItem'), 404);
+      return context.json(refuse("error.common.noSuchMediaItem"), 404);
     }
 
     return context.body(file.body, file.status === 206 ? 206 : 200, forwardedFileHeaders(file));
   });
 
   app.openapi(trickplayRoute, async (context) => {
-    const { mediaId } = context.req.valid('param');
+    const { mediaId } = context.req.valid("param");
 
     try {
       const thumbnails = await playback.trickplay(mediaId);
 
       if (thumbnails === null) {
-        return context.json(refuse('error.common.noSuchMediaItem'), 404);
+        return context.json(refuse("error.common.noSuchMediaItem"), 404);
       }
 
       return context.json(thumbnails, 200);
     } catch {
-      return context.json(refuse('error.playback.theThumbnailsCouldNotBeRendered'), 500);
+      return context.json(refuse("error.playback.theThumbnailsCouldNotBeRendered"), 500);
     }
   });
 
   app.openapi(frameRoute, async (context) => {
-    const { mediaId } = context.req.valid('param');
-    const { seconds, width } = context.req.valid('query');
+    const { mediaId } = context.req.valid("param");
+    const { seconds, width } = context.req.valid("query");
 
     const frame = await playback.readFrame(mediaId, seconds, width);
 
     if (frame === null) {
-      return context.json(refuse('error.common.noFrameThere'), 404);
+      return context.json(refuse("error.common.noFrameThere"), 404);
     }
 
     return context.body(frame, 200, {
-      'content-type': 'image/jpeg',
-      'cache-control': say('server.playback.publicMaxAge31536000Immutable'),
+      "content-type": "image/jpeg",
+      "cache-control": t("server.playback.publicMaxAge31536000Immutable"),
     });
   });
 
-  app.get('/api/media/:mediaId/preview', async (context) => {
-    const mediaId = context.req.param('mediaId');
+  app.get("/api/media/:mediaId/preview", async (context) => {
+    const mediaId = context.req.param("mediaId");
 
     if (canonicalIdOf(mediaId) !== mediaId) {
-      return context.json(refuse('error.common.noSuchItem'), 404);
+      return context.json(refuse("error.common.noSuchItem"), 404);
     }
 
     const read = await playback
-      .readPreview(mediaId, context.req.header('range') ?? null)
-      .catch((): PreviewRead => ({ kind: 'absent' }));
+      .readPreview(mediaId, context.req.header("range") ?? null)
+      .catch((): PreviewRead => ({ kind: "absent" }));
 
-    if (read.kind === 'pending') {
-      return context.json({ status: 'generating' }, 202, { 'cache-control': 'no-store' });
+    if (read.kind === "pending") {
+      return context.json({ status: "generating" }, 202, { "cache-control": "no-store" });
     }
 
-    if (read.kind === 'absent') {
-      return context.json(refuse('error.playback.noPreviewYet'), 404);
+    if (read.kind === "absent") {
+      return context.json(refuse("error.playback.noPreviewYet"), 404);
     }
 
     return context.body(
       read.file.body,
       read.file.status === 206 ? 206 : 200,
-      forwardedFileHeaders(read.file, { 'cache-control': 'public, max-age=86400' }),
+      forwardedFileHeaders(read.file, { "cache-control": "public, max-age=86400" }),
     );
   });
 
   app.openapi(trickplayFileRoute, async (context) => {
-    const { trickplayId, name } = context.req.valid('param');
+    const { trickplayId, name } = context.req.valid("param");
 
     const file = await playback.readTrickplayFile(trickplayId, name);
 
     if (file === null) {
-      return context.json(refuse('error.playback.noSuchThumbnails'), 404);
+      return context.json(refuse("error.playback.noSuchThumbnails"), 404);
     }
 
     return context.body(file.body, 200, {
-      'content-type': file.contentType,
-      'cache-control': TRICKPLAY_CACHING,
+      "content-type": file.contentType,
+      "cache-control": TRICKPLAY_CACHING,
     });
   });
 
   app.openapi(stopRoute, async (context) => {
-    const { sessionId } = context.req.valid('param');
-    const { clientId } = context.req.valid('query');
+    const { sessionId } = context.req.valid("param");
+    const { clientId } = context.req.valid("query");
 
     if (!(await isTheDeviceOfWhoeverIsAsking(context.req.raw.headers, clientId))) {
-      return context.json(refuse('error.common.thatIsNotYourDevice'), 403);
+      return context.json(refuse("error.common.thatIsNotYourDevice"), 403);
     }
 
     const stopped = await playback.stop(sessionId, clientId);
@@ -488,28 +517,28 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if (!stopped) {
-      return context.json(refuse('error.playback.noSuchSession'), 404);
+      return context.json(refuse("error.playback.noSuchSession"), 404);
     }
 
     return context.body(null, 204);
   });
 
   app.openapi(problemRoute, async (context) => {
-    const { clientId } = context.req.valid('query');
-    const report = context.req.valid('json');
+    const { clientId } = context.req.valid("query");
+    const report = context.req.valid("json");
 
     if (!(await isTheDeviceOfWhoeverIsAsking(context.req.raw.headers, clientId))) {
-      return context.json(refuse('error.common.thatIsNotYourDevice'), 403);
+      return context.json(refuse("error.common.thatIsNotYourDevice"), 403);
     }
 
-    const reporter = (await readAccount(context.req.raw.headers))?.id ?? 'nobody';
+    const reporter = (await readAccount(context.req.raw.headers))?.id ?? "nobody";
 
     if (!mayReport(reporter)) {
-      return context.json(refuse('error.playback.tooManyProblemReports'), 429);
+      return context.json(refuse("error.playback.tooManyProblemReports"), 429);
     }
 
     log?.warn(
-      'playback',
+      "playback",
       `${PLAYBACK_STOPPED_IN_THE_LOG}: error ${PLAYBACK_PROBLEMS[report.problem].code.toString()} (${report.problem})`,
       {
         detail: report.details,
@@ -521,26 +550,26 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(noteRoute, async (context) => {
-    const { clientId } = context.req.valid('query');
-    const note = context.req.valid('json');
+    const { clientId } = context.req.valid("query");
+    const note = context.req.valid("json");
 
     if (!(await isTheDeviceOfWhoeverIsAsking(context.req.raw.headers, clientId))) {
-      return context.json(refuse('error.common.thatIsNotYourDevice'), 403);
+      return context.json(refuse("error.common.thatIsNotYourDevice"), 403);
     }
 
-    const noter = (await readAccount(context.req.raw.headers))?.id ?? 'nobody';
+    const noter = (await readAccount(context.req.raw.headers))?.id ?? "nobody";
 
     if (!mayNote(noter)) {
-      return context.json(refuse('error.playback.tooManyNotes'), 429);
+      return context.json(refuse("error.playback.tooManyNotes"), 429);
     }
 
     log?.info(
-      'playback',
+      "playback",
       describeTheNote(
         note,
         nameTheClient(deviceOfRequest(context.req.raw.headers).identity).message,
       ),
-      note.kind === 'caughtUp'
+      note.kind === "caughtUp"
         ? undefined
         : { context: { mediaId: note.mediaId, sessionId: note.sessionId } },
     );
@@ -549,29 +578,29 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(heartbeatRoute, async (context) => {
-    const { sessionId } = context.req.valid('param');
-    const { clientId } = context.req.valid('query');
-    const { isPlaying } = context.req.valid('json');
+    const { sessionId } = context.req.valid("param");
+    const { clientId } = context.req.valid("query");
+    const { isPlaying } = context.req.valid("json");
 
     if (!(await isTheDeviceOfWhoeverIsAsking(context.req.raw.headers, clientId))) {
-      return context.json(refuse('error.common.thatIsNotYourDevice'), 403);
+      return context.json(refuse("error.common.thatIsNotYourDevice"), 403);
     }
 
     const known = await playback.heartbeat(sessionId, isPlaying);
 
     if (!known) {
-      return context.json(refuse('error.playback.noSuchSession'), 404);
+      return context.json(refuse("error.playback.noSuchSession"), 404);
     }
 
     return context.body(null, 204);
   });
 
   app.openapi(beginRoute, async (context) => {
-    const { sessionId } = context.req.valid('param');
-    const { clientId } = context.req.valid('query');
+    const { sessionId } = context.req.valid("param");
+    const { clientId } = context.req.valid("query");
 
     if (!(await isTheSessionOfWhoeverIsAsking(context.req.raw.headers, sessionId))) {
-      return context.json(refuse('error.playback.thatSessionBelongsToSomebodyElse'), 403);
+      return context.json(refuse("error.playback.thatSessionBelongsToSomebodyElse"), 403);
     }
 
     const readied = readiedAhead.get(sessionId);
@@ -585,7 +614,21 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if (readied === undefined) {
-      return context.json(refuse('error.playback.noSuchSession'), 404);
+      return context.json(refuse("error.playback.noSuchSession"), 404);
+    }
+
+    const overScreenTime = await screenTimeRefusalFor(
+      screenTimeClock,
+      readied.startedBy,
+      clientId ?? readied.clientId ?? null,
+      "video",
+      readied.mediaId,
+    );
+
+    if (overScreenTime !== null) {
+      await playback.stop(readied.session.sessionId);
+
+      return context.json({ ...overScreenTime, problem: "stopped" as const }, 403);
     }
 
     await announce(

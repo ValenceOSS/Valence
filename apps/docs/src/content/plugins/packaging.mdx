@@ -46,15 +46,15 @@ Valence refuses a package over any of these when it is uploaded or fetched, and 
 Your code runs in a sandbox with no module loader, so it must be one file with everything it needs inside it, including the SDK. The template bundles with esbuild:
 
 ```ts
-import { build } from 'esbuild';
+import { build } from "esbuild";
 
 await build({
-  entryPoints: ['src/plugin.ts'],
+  entryPoints: ["src/plugin.ts"],
   bundle: true,
-  format: 'iife',
-  platform: 'neutral',
-  target: 'es2023',
-  outfile: 'dist/plugin.js',
+  format: "iife",
+  platform: "neutral",
+  target: "es2023",
+  outfile: "dist/plugin.js",
   minify: true,
 });
 ```
@@ -107,10 +107,10 @@ Builds `site/catalogue.json` from every `.vplugin` in a folder, signs each packa
 The tool is a thin wrapper around functions in `@ValenceSDK/package/`: `packPlugin`, `readPluginPackage`, `signBytes`, `verifySignature` and `sha256Of`. `readPluginPackage` is the same check Valence makes when a package is uploaded.
 
 ```ts
-import { readFileSync } from 'node:fs';
-import { readPluginPackage } from '@ValenceSDK/package/readPluginPackage';
+import { readFileSync } from "node:fs";
+import { readPluginPackage } from "@ValenceSDK/package/readPluginPackage";
 
-const read = readPluginPackage(readFileSync('anilist-1.0.0.vplugin'));
+const read = readPluginPackage(readFileSync("anilist-1.0.0.vplugin"));
 
 console.log(read.ok ? read.plugin.manifest.version : read.problem);
 ```

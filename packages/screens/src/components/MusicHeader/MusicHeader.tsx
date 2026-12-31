@@ -1,19 +1,21 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { revealTransition, revealVariants, staggerVariants } from '@ValenceUI/animations/reveal';
-import { cn } from '@ValenceUI/cn';
-import { MusicBackdrop } from '@ValenceScreens/components/MusicBackdrop/MusicBackdrop';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import type { MusicHeaderProps } from './MusicHeader.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import { staggerVariants } from "@ValenceLabs/core/animations/staggerVariants";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { MusicBackdrop } from "@ValenceScreens/components/MusicBackdrop/MusicBackdrop";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import type { MusicHeaderProps } from "./MusicHeader.types";
 
 const SQUARES_ON_ARTWORK = [
-  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:flex [&_:is(button,label):not([data-music-play],[data-music-play]_*)]:size-[3.25rem]',
-  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:items-center [&_:is(button,label):not([data-music-play],[data-music-play]_*)]:justify-center',
-  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:rounded-[0.875rem] [&_:is(button,label):not([data-music-play],[data-music-play]_*)]:text-[var(--on-page-control)]',
-  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:bg-[color-mix(in_oklab,var(--title-tint,var(--page-control))_var(--page-control-tint-share),var(--page-control))]',
-  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:hover-hover:hover:bg-[var(--page-control-hover)]',
-  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:active:scale-[0.96]',
-  'md:[&_[data-music-play]]:me-auto md:[&_[data-music-play]]:w-[21rem]',
-].join(' ');
+  "[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:flex [&_:is(button,label):not([data-music-play],[data-music-play]_*)]:size-[3.25rem]",
+  "[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:items-center [&_:is(button,label):not([data-music-play],[data-music-play]_*)]:justify-center",
+  "[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:rounded-[0.875rem] [&_:is(button,label):not([data-music-play],[data-music-play]_*)]:text-[var(--on-page-control)]",
+  "[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:bg-[color-mix(in_oklab,var(--title-tint,var(--page-control))_var(--page-control-tint-share),var(--page-control))]",
+  "[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:pointer-fine:hover:bg-[var(--page-control-hover)]",
+  "[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:active:scale-[0.96]",
+  "md:[&_[data-music-play]]:me-auto md:[&_[data-music-play]]:w-[21rem]",
+].join(" ");
 
 /**
  * The head of an album, an artist or a list of songs, as a page: a wide banner of its picture, or
@@ -36,7 +38,7 @@ const MusicHeader = ({
   title,
   artwork,
   backdrop = null,
-  backdropLook = 'melted',
+  backdropLook = "melted",
   details,
   actions,
   faces = [],
@@ -49,7 +51,7 @@ const MusicHeader = ({
   return (
     <header className="@container flex flex-col">
       <div className="relative isolate flex min-h-[clamp(18rem,44vh,26rem)] items-end overflow-hidden rounded-[1rem]">
-        <MusicBackdrop src={backdrop} look={hasFaces ? 'melted' : backdropLook} />
+        <MusicBackdrop src={backdrop} look={hasFaces ? "melted" : backdropLook} />
 
         {hasFaces ? (
           <div
@@ -60,8 +62,8 @@ const MusicHeader = ({
               <span
                 key={`${face.label}-${at.toString()}`}
                 className={cn(
-                  'block shrink-0 overflow-hidden rounded-full border-[0.4rem] border-[var(--frame-panel)] first:ms-0',
-                  at === 1 ? 'z-10 -ms-[8cqi] w-[40cqi] translate-y-[10%]' : 'w-[30cqi] -ms-[8cqi]',
+                  "block shrink-0 overflow-hidden rounded-full border-[0.4rem] border-[var(--frame-panel)] first:ms-0",
+                  at === 1 ? "z-10 -ms-[8cqi] w-[40cqi] translate-y-[10%]" : "w-[30cqi] -ms-[8cqi]",
                 )}
               >
                 <MusicArtwork src={face.src} label={face.label} shape="round" className="w-full" />
@@ -85,7 +87,7 @@ const MusicHeader = ({
             <motion.div
               variants={rises}
               transition={moves}
-              className="hidden w-40 shrink-0 shadow-[var(--shadow-raised)] sm:block lg:w-52"
+              className="hidden w-40 shrink-0 shadow-[var(--shadow-raise)] sm:block lg:w-52"
             >
               {artwork}
             </motion.div>
@@ -124,7 +126,7 @@ const MusicHeader = ({
       {actions === undefined ? null : (
         <div
           className={cn(
-            'flex flex-wrap items-center gap-2 px-2 pt-5 pb-6 sm:px-3',
+            "flex flex-wrap items-center gap-2 px-2 pt-5 pb-6 sm:px-3",
             SQUARES_ON_ARTWORK,
           )}
         >
@@ -135,6 +137,6 @@ const MusicHeader = ({
   );
 };
 
-MusicHeader.displayName = 'MusicHeader';
+MusicHeader.displayName = "MusicHeader";
 
 export { MusicHeader };

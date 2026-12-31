@@ -1,7 +1,7 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { randomId } from '@ValenceClient/platform/randomId';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { randomId } from "@ValenceClient/platform/randomId";
 
-const KEY = 'valence.tv.id';
+const KEY = "valence.tv.id";
 
 /**
  * Which television this is, made the first time it is asked and kept from then on.
@@ -17,7 +17,7 @@ const thisTvsId = (): string => {
   const store = platformInUse().store;
   const held = store.read(KEY);
 
-  if (held !== null && held !== '') {
+  if (held !== null && held !== "") {
     return held;
   }
 

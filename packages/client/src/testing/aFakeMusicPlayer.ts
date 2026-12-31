@@ -1,6 +1,6 @@
-import { vi } from 'vitest';
-import { aFakeMusicPlayerWith } from '@ValenceClient/testing/aFakeMusicPlayerWith';
-import type { MusicPlayer, MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
+import { vi } from "vitest";
+import { aFakeMusicPlayerWith } from "@ValenceClient/testing/aFakeMusicPlayerWith";
+import type { MusicPlayer, MusicPlayerState } from "@ValenceClient/music/createMusicPlayer";
 
 /**
  * A music player that plays nothing and records what it was told, with Vitest's spies.

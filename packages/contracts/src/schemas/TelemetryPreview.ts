@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { TelemetryReportSchema } from './TelemetryReport';
+import { z } from "zod";
+import { TelemetryReportSchema } from "./TelemetryReport";
 
-const TELEMETRY_HELD_OFF_REASONS = ['setting', 'environment', 'setup'] as const;
+const TELEMETRY_HELD_OFF_REASONS = ["setting", "environment", "setup"] as const;
 
 const TelemetryHeldOffReasonSchema = z.enum(TELEMETRY_HELD_OFF_REASONS);
 

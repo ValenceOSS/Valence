@@ -1,12 +1,13 @@
-import { fireEvent, render, userEvent } from '@testing-library/react-native';
-import { dismissDevice } from '@ValenceClient/video/controlledDevice';
-import { AVideoRemoteBar } from './AVideoRemoteBar';
-import type { VideoRemote } from '@ValenceClient/video/useVideoRemote';
-import type { VideoNowWatching } from '@ValenceContracts/schemas/VideoRemote';
+import { fireEvent, render, userEvent } from "@testing-library/react-native";
+import { dismissDevice } from "@ValenceClient/video/controlledDevice";
+import { t } from "@ValenceI18n/t";
+import { AVideoRemoteBar } from "./AVideoRemoteBar";
+import type { VideoRemote } from "@ValenceClient/video/useVideoRemote";
+import type { VideoNowWatching } from "@ValenceContracts/schemas/VideoRemote";
 
 const WATCHING: VideoNowWatching = {
-  mediaId: '00000000-0000-4000-8000-000000000001',
-  title: 'Arrival',
+  mediaId: "00000000-0000-4000-8000-000000000001",
+  title: "Arrival",
   subtitle: null,
   hasBackdrop: true,
   positionSeconds: 60,
@@ -28,31 +29,31 @@ const mockRemote: { current: VideoRemote } = {
   current: { device: null, watching: null, positionSeconds: 0, send: mockSend, release: jest.fn() },
 };
 
-const mockHeard: { current: 'music' | 'book' | null } = { current: null };
+const mockHeard: { current: "music" | "book" | null } = { current: null };
 
-jest.mock('@ValenceClient/video/useVideoRemote', () => ({
+jest.mock("@ValenceClient/video/useVideoRemote", () => ({
   useVideoRemote: () => mockRemote.current,
 }));
 
-jest.mock('@ValenceClient/books/useWhatIsHeard', () => ({
+jest.mock("@ValenceClient/books/useWhatIsHeard", () => ({
   useWhatIsHeard: () => mockHeard.current,
 }));
 
-jest.mock('@ValenceClient/video/controlledDevice', () => ({ dismissDevice: jest.fn() }));
+jest.mock("@ValenceClient/video/controlledDevice", () => ({ dismissDevice: jest.fn() }));
 
-jest.mock('@ValenceMobile/books/thePhonesAudiobookPlayer', () => ({
-  thePhonesAudiobookPlayer: () => ({}),
+jest.mock("@ValenceMobile/hooks/useThePhonesAudiobookPlayer", () => ({
+  useThePhonesAudiobookPlayer: () => null,
 }));
 
-jest.mock('@ValenceMobile/hooks/usePictureLights', () => ({ usePictureLights: () => [] }));
+jest.mock("@ValenceMobile/hooks/usePictureLights", () => ({ usePictureLights: () => [] }));
 
-jest.mock('@ValenceMobile/music/thePhonesMusicPlayer', () => ({
-  thePhonesMusicPlayer: () => ({}),
+jest.mock("@ValenceMobile/hooks/useThePhonesMusicPlayer", () => ({
+  useThePhonesMusicPlayer: () => null,
 }));
 
 const controlling = (watching: VideoNowWatching | null) => {
   mockRemote.current = {
-    device: { clientId: 'tv', label: 'Living room' },
+    device: { clientId: "tv", label: "Living room" },
     watching,
     positionSeconds: 60,
     send: mockSend,
@@ -73,63 +74,84 @@ beforeEach(() => {
   };
 });
 
-describe('AVideoRemoteBar', () => {
-  it('draws nothing while the phone controls nothing', async () => {
+describe("AVideoRemoteBar", () => {
+  it("draws nothing while the phone controls nothing", async () => {
     const drawn = await render(<AVideoRemoteBar onOpen={jest.fn()} />);
 
     expect(drawn.toJSON()).toBeNull();
   });
 
-  it('says what is playing and where, opening the remote when pressed', async () => {
+  it("says what is playing and where, opening the remote when pressed", async () => {
     controlling(WATCHING);
     const onOpen = jest.fn();
     const drawn = await render(<AVideoRemoteBar onOpen={onOpen} />);
 
-    expect(drawn.getByText('Arrival')).toBeTruthy();
-    expect(drawn.getByText('Living room')).toBeTruthy();
+    expect(drawn.getByText("Arrival")).toBeTruthy();
+    expect(drawn.getByText("Living room")).toBeTruthy();
 
-    await userEvent.press(drawn.getByLabelText('Open the remote for Living room'));
+    await userEvent.press(drawn.getByLabelText("Open the remote for Living room"));
 
     expect(onOpen).toHaveBeenCalled();
   });
 
-  it('pauses the television from the bar', async () => {
+  it("pauses the television from the bar", async () => {
     controlling(WATCHING);
     const drawn = await render(<AVideoRemoteBar onOpen={jest.fn()} />);
 
-    await userEvent.press(drawn.getByLabelText('Pause'));
+    await userEvent.press(drawn.getByLabelText("Pause"));
 
-    expect(mockSend).toHaveBeenCalledWith({ kind: 'pause' });
+    expect(mockSend).toHaveBeenCalledWith({ kind: "pause" });
   });
 
-  it('shrinks to a pill naming the television while the phone plays music of its own', async () => {
+  it("shrinks to a pill naming the television while the phone plays music of its own", async () => {
     controlling(WATCHING);
-    mockHeard.current = 'music';
+    mockHeard.current = "music";
     const onOpen = jest.fn();
     const drawn = await render(<AVideoRemoteBar onOpen={onOpen} />);
 
-    expect(drawn.queryByText('Arrival')).toBeNull();
-    expect(drawn.queryByLabelText('Pause')).toBeNull();
-    expect(drawn.getByText('Living room')).toBeTruthy();
+    expect(drawn.queryByText("Arrival")).toBeNull();
+    expect(drawn.queryByLabelText("Pause")).toBeNull();
+    expect(drawn.getByText("Living room")).toBeTruthy();
 
-    await userEvent.press(drawn.getByLabelText('Open the remote for Living room'));
+    await userEvent.press(drawn.getByLabelText("Open the remote for Living room"));
 
     expect(onOpen).toHaveBeenCalled();
   });
 
-  it('puts the remote away for a screen reader without stopping the film', async () => {
+  it("stays the whole bar beside the tabs while the phone plays music of its own", async () => {
+    controlling(WATCHING);
+    mockHeard.current = "music";
+    const drawn = await render(<AVideoRemoteBar onOpen={jest.fn()} isBeside />);
+
+    expect(drawn.getByText("Arrival")).toBeTruthy();
+    expect(drawn.getByText("Living room")).toBeTruthy();
+    expect(drawn.getByLabelText(t("common.pause"))).toBeTruthy();
+  });
+
+  it("stays the whole bar beside the tabs while the phone reads a book aloud", async () => {
+    controlling(WATCHING);
+    mockHeard.current = "book";
+    const drawn = await render(<AVideoRemoteBar onOpen={jest.fn()} isBeside />);
+
+    await userEvent.press(drawn.getByLabelText(t("common.pause")));
+
+    expect(drawn.getByText("Arrival")).toBeTruthy();
+    expect(mockSend).toHaveBeenCalledWith({ kind: "pause" });
+  });
+
+  it("puts the remote away for a screen reader without stopping the film", async () => {
     controlling(WATCHING);
     const drawn = await render(<AVideoRemoteBar onOpen={jest.fn()} />);
 
     await fireEvent(
-      drawn.getByLabelText('Open the remote for Living room'),
-      'accessibilityAction',
+      drawn.getByLabelText("Open the remote for Living room"),
+      "accessibilityAction",
       {
-        nativeEvent: { actionName: 'dismiss' },
+        nativeEvent: { actionName: "dismiss" },
       },
     );
 
-    expect(dismissDevice).toHaveBeenCalledWith('tv');
+    expect(dismissDevice).toHaveBeenCalledWith("tv");
     expect(mockSend).not.toHaveBeenCalled();
   });
 });

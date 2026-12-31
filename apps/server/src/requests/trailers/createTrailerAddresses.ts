@@ -1,6 +1,6 @@
-import type { PictureFraming } from './PictureFraming';
-import type { TrailerAddresses } from './TrailerAddresses';
-import type { TrailerAnswer } from './TrailerAnswer';
+import type { PictureFraming } from "./PictureFraming";
+import type { TrailerAddresses } from "./TrailerAddresses";
+import type { TrailerAnswer } from "./TrailerAnswer";
 
 const KEPT_WHERE_NO_EXPIRY_IS_SAID = 3 * 60 * 60 * 1000;
 
@@ -90,7 +90,7 @@ const createTrailerAddresses = ({
     try {
       return await ask(youTubeId);
     } catch (problem) {
-      return { kind: 'failed', why: String(problem) };
+      return { kind: "failed", why: String(problem) };
     } finally {
       const next = queued.shift();
 
@@ -116,7 +116,7 @@ const createTrailerAddresses = ({
 
     const answer = await inTurn(youTubeId);
 
-    if (answer.kind === 'failed') {
+    if (answer.kind === "failed") {
       onProblem?.(youTubeId, answer.why);
       known.set(title, { url: null, until: now() + FAILURE_KEPT_FOR });
 
@@ -137,7 +137,7 @@ const createTrailerAddresses = ({
     return answer.url;
   };
 
-  const find: TrailerAddresses['find'] = (title, readYouTubeId) => {
+  const find: TrailerAddresses["find"] = (title, readYouTubeId) => {
     const held = known.get(title);
 
     if (held !== undefined && held.until > now()) {

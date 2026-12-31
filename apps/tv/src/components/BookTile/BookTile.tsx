@@ -1,14 +1,14 @@
-import { memo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { placeInSeries } from '@ValenceClient/books/placeInSeries';
-import { CornerPill } from '@ValenceTv/components/CornerPill/CornerPill';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { BookTileProps } from './BookTile.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { memo } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { placeInSeries } from "@ValenceClient/books/placeInSeries";
+import { CornerPill } from "@ValenceTv/components/CornerPill/CornerPill";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { BookTileProps } from "./BookTile.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const WIDTH = 220;
 
@@ -56,7 +56,7 @@ const BookTileCard = ({
     <Focusable
       label={[name ?? book.title, place?.label ?? null, countLabel ?? null]
         .filter((part) => part !== null)
-        .join(', ')}
+        .join(", ")}
       shadow={{ height, cornerRadius: tokens.radii.md }}
       scale={1.1}
       hasPreferredFocus={hasPreferredFocus}
@@ -87,7 +87,7 @@ const BookTileCard = ({
 
           {count === undefined ? null : (
             <CornerPill
-              word={count > 99 ? '99+' : count.toString()}
+              word={count > 99 ? "99+" : count.toString()}
               {...(countLabel === undefined ? {} : { label: countLabel })}
             />
           )}
@@ -99,7 +99,7 @@ const BookTileCard = ({
           {name ?? book.title}
         </Text>
         <Text numberOfLines={1} style={styles.detail}>
-          {detail ?? book.authors?.join(', ') ?? ''}
+          {detail ?? book.authors?.join(", ") ?? ""}
         </Text>
       </View>
     </Focusable>
@@ -108,28 +108,28 @@ const BookTileCard = ({
 
 const BookTile = memo(BookTileCard);
 
-BookTile.displayName = 'BookTile';
+BookTile.displayName = "BookTile";
 
 const styles = StyleSheet.create({
   cover: {
     borderRadius: tokens.radii.md,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
-    justifyContent: 'flex-end',
+    justifyContent: "flex-end",
     padding: tokens.space.sm,
   },
   titled: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     marginTop: tokens.space.md,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   detail: {
     fontFamily: FONT_FAMILIES.sans,

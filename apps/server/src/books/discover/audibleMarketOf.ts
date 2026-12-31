@@ -2,20 +2,20 @@
 type AudibleMarket = { host: string; language: string };
 
 const MARKETS: Readonly<Record<string, AudibleMarket>> = {
-  US: { host: 'api.audible.com', language: 'english' },
-  GB: { host: 'api.audible.co.uk', language: 'english' },
-  IE: { host: 'api.audible.co.uk', language: 'english' },
-  CA: { host: 'api.audible.ca', language: 'english' },
-  AU: { host: 'api.audible.com.au', language: 'english' },
-  NZ: { host: 'api.audible.com.au', language: 'english' },
-  IN: { host: 'api.audible.in', language: 'english' },
-  DE: { host: 'api.audible.de', language: 'german' },
-  AT: { host: 'api.audible.de', language: 'german' },
-  CH: { host: 'api.audible.de', language: 'german' },
-  FR: { host: 'api.audible.fr', language: 'french' },
-  IT: { host: 'api.audible.it', language: 'italian' },
-  ES: { host: 'api.audible.es', language: 'spanish' },
-  JP: { host: 'api.audible.co.jp', language: 'japanese' },
+  US: { host: "api.audible.com", language: "english" },
+  GB: { host: "api.audible.co.uk", language: "english" },
+  IE: { host: "api.audible.co.uk", language: "english" },
+  CA: { host: "api.audible.ca", language: "english" },
+  AU: { host: "api.audible.com.au", language: "english" },
+  NZ: { host: "api.audible.com.au", language: "english" },
+  IN: { host: "api.audible.in", language: "english" },
+  DE: { host: "api.audible.de", language: "german" },
+  AT: { host: "api.audible.de", language: "german" },
+  CH: { host: "api.audible.de", language: "german" },
+  FR: { host: "api.audible.fr", language: "french" },
+  IT: { host: "api.audible.it", language: "italian" },
+  ES: { host: "api.audible.es", language: "spanish" },
+  JP: { host: "api.audible.co.jp", language: "japanese" },
 };
 
 /**
@@ -27,7 +27,7 @@ const MARKETS: Readonly<Record<string, AudibleMarket>> = {
  * @returns The store.
  */
 const audibleMarketOf = (region: string): AudibleMarket =>
-  MARKETS[region.toUpperCase()] ?? { host: 'api.audible.com', language: 'english' };
+  MARKETS[region.toUpperCase()] ?? { host: "api.audible.com", language: "english" };
 
 export type { AudibleMarket };
 

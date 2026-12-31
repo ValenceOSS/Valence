@@ -1,5 +1,5 @@
-import { randomEpisode } from '@ValenceCore/functions/randomEpisode';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { randomEpisode } from "@ValenceCore/functions/randomEpisode";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Says whether a programme is worth shuffling: it has more than one episode, and at least one of

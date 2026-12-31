@@ -1,14 +1,15 @@
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { TextField } from '@ValenceUI/TextField';
-import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
-import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { describeOptionLabel } from './describeOptionLabel';
-import { gatherSettingRows } from './gatherSettingRows';
-import { splitSettingLabel } from './splitSettingLabel';
-import type { DefinitionSettingsFieldsProps } from './DefinitionSettingsFields.types';
-import { say } from '@ValenceI18n/say';
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingChoice";
+import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
+import { describeOptionLabel } from "./describeOptionLabel";
+import { gatherSettingRows } from "./gatherSettingRows";
+import { splitSettingLabel } from "./splitSettingLabel";
+import type { DefinitionSettingsFieldsProps } from "./DefinitionSettingsFields.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The settings a site's definition asks for, a row to each after whatever rows come first: a switch
@@ -34,13 +35,13 @@ const DefinitionSettingsFields = ({
 
   return (
     <div className="flex flex-col gap-3">
-      <SettingList>
+      <List>
         {children}
 
         {rows.map(({ setting, notes }) => {
           const value = values[setting.name] ?? setting.default;
           const split =
-            setting.kind === 'checkbox'
+            setting.kind === "checkbox"
               ? splitSettingLabel(setting.label)
               : { title: setting.label, detail: null };
           const isKept = setting.isSecret && secretsSet.includes(setting.name);
@@ -48,27 +49,27 @@ const DefinitionSettingsFields = ({
             split.detail,
             setting.detail,
             ...notes,
-            isKept ? say('screens.indexerDialog.definitionSettingsFields.keptTypeANewOneTo') : null,
+            isKept ? t("screens.indexerDialog.definitionSettingsFields.keptTypeANewOneTo") : null,
           ]
-            .filter((line) => line !== null && line !== '')
-            .join('\n\n');
+            .filter((line) => line !== null && line !== "")
+            .join("\n\n");
 
           return (
-            <SettingRow
+            <ListRow
               key={setting.name}
               title={split.title}
-              {...(about === '' ? {} : { info: <SettingInfo name={split.title} detail={about} /> })}
+              {...(about === "" ? {} : { info: <SettingInfo name={split.title} detail={about} /> })}
             >
-              {setting.kind === 'checkbox' ? (
+              {setting.kind === "checkbox" ? (
                 <Switch
                   label={split.title}
-                  isLabelHidden
-                  isOn={value === true}
-                  onToggle={() => {
+                  hideLabel
+                  checked={value === true}
+                  onCheckedChange={() => {
                     onChange(setting.name, value !== true);
                   }}
                 />
-              ) : setting.kind === 'select' ? (
+              ) : setting.kind === "select" ? (
                 <SettingChoice
                   label={setting.label}
                   options={[
@@ -76,41 +77,40 @@ const DefinitionSettingsFields = ({
                       id: option.value,
                       label: describeOptionLabel(option.label),
                     })),
-                    ...(typeof value === 'string' &&
-                    value !== '' &&
+                    ...(typeof value === "string" &&
+                    value !== "" &&
                     !setting.options.some((option) => option.value === value)
                       ? [{ id: value, label: describeOptionLabel(value) }]
                       : []),
                   ]}
-                  selectedId={typeof value === 'string' ? value : ''}
+                  selectedId={typeof value === "string" ? value : ""}
                   onSelect={(next) => {
                     onChange(setting.name, next);
                   }}
                 />
               ) : (
-                <TextField
-                  label={setting.label}
-                  isLabelHidden
-                  size="sm"
-                  className="w-56"
-                  type={setting.kind === 'password' || setting.isSecret ? 'password' : 'text'}
-                  value={typeof value === 'string' ? value : ''}
-                  onValueChange={(next) => {
-                    onChange(setting.name, next);
-                  }}
-                  {...(isKept
-                    ? { placeholder: say('screens.indexerDialog.definitionSettingsFields.saved') }
-                    : {})}
-                  autoComplete="off"
-                />
+                <Field label={setting.label} hideLabel className="w-56">
+                  <Input
+                    size="sm"
+                    type={setting.kind === "password" || setting.isSecret ? "password" : "text"}
+                    value={typeof value === "string" ? value : ""}
+                    onValueChange={(next) => {
+                      onChange(setting.name, next);
+                    }}
+                    {...(isKept
+                      ? { placeholder: t("screens.indexerDialog.definitionSettingsFields.saved") }
+                      : {})}
+                    autoComplete="off"
+                  />
+                </Field>
               )}
-            </SettingRow>
+            </ListRow>
           );
         })}
-      </SettingList>
+      </List>
 
       {general.map((note) => (
-        <p key={note} className="text-xs text-pretty text-text-muted">
+        <p key={note} className="text-xs text-pretty text-muted">
           {note}
         </p>
       ))}
@@ -118,6 +118,6 @@ const DefinitionSettingsFields = ({
   );
 };
 
-DefinitionSettingsFields.displayName = 'DefinitionSettingsFields';
+DefinitionSettingsFields.displayName = "DefinitionSettingsFields";
 
 export { DefinitionSettingsFields };

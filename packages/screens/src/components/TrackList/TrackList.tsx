@@ -1,40 +1,40 @@
-import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { TRACK_HEADING } from '@ValenceScreens/components/TrackList/TRACK_HEADING';
-import { SONG_SEPARATOR } from '@ValenceScreens/components/TrackList/SONG_SEPARATOR';
-import type { ReactNode } from 'react';
-import { useTable } from '@tanstack/react-table';
-import type { SortingState } from '@tanstack/react-table';
-import { Reorder } from 'motion/react';
+import { useMayRequestSongs } from "@ValenceClient/requests/useMayRequestSongs";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { TRACK_HEADING } from "@ValenceScreens/components/TrackList/TRACK_HEADING";
+import { SONG_SEPARATOR } from "@ValenceScreens/components/TrackList/SONG_SEPARATOR";
+import type { ReactNode } from "react";
+import { useTable } from "@tanstack/react-table";
+import type { SortingState } from "@tanstack/react-table";
+import { Reorder } from "motion/react";
 import {
   ArrowDown as ArrowDownIcon,
   ArrowUp as ArrowUpIcon,
   Clock as ClockIcon,
-} from '@keyline-icons/react';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { useFavourites } from '@ValenceClient/library/useFavourites';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { ExplicitMark } from '@ValenceScreens/components/ExplicitMark/ExplicitMark';
-import { Equaliser } from '@ValenceScreens/components/Equaliser/Equaliser';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { TrackMenu } from '@ValenceScreens/components/TrackMenu/TrackMenu';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { KeepHeart } from '@ValenceScreens/components/KeepHeart/KeepHeart';
-import { MissingSongRow } from '@ValenceScreens/components/TrackList/components/MissingSongRow/MissingSongRow';
-import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowColumns';
-import { trackListColumns } from './trackListColumns';
-import { trackListFeatures } from './trackListFeatures';
-import type { TrackListMissingSong, TrackListProps } from './TrackList.types';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react";
+import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { HoverHighlight } from "@ValenceLabs/core/components/HoverHighlight/HoverHighlight";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid";
+import { useSlidingHighlight } from "@ValenceLabs/core/functions/useSlidingHighlight";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { useFavourites } from "@ValenceClient/library/useFavourites";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { ExplicitMark } from "@ValenceScreens/components/ExplicitMark/ExplicitMark";
+import { Equaliser } from "@ValenceScreens/components/Equaliser/Equaliser";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { TrackMenu } from "@ValenceScreens/components/TrackMenu/TrackMenu";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { KeepHeart } from "@ValenceScreens/components/KeepHeart/KeepHeart";
+import { MissingSongRow } from "@ValenceScreens/components/TrackList/components/MissingSongRow/MissingSongRow";
+import { trackRowColumns } from "@ValenceScreens/components/TrackList/trackRowColumns";
+import { trackListColumns } from "./trackListColumns";
+import { trackListFeatures } from "./trackListFeatures";
+import type { TrackListMissingSong, TrackListProps } from "./TrackList.types";
+import { t } from "@ValenceI18n/t";
 
 const LONG_LIST = 150;
 const ONE_ACROSS = 100_000;
@@ -76,7 +76,7 @@ const TrackList = ({
   onPlay,
   showsAlbum = true,
   showsArtwork = false,
-  numbering = 'position',
+  numbering = "position",
   onRemove,
   onUnlink,
   onMove,
@@ -102,7 +102,7 @@ const TrackList = ({
     columns: trackListColumns,
     state: { sorting },
     onSortingChange: (next) => {
-      setSorting(typeof next === 'function' ? next(sorting) : next);
+      setSorting(typeof next === "function" ? next(sorting) : next);
     },
   });
   const isSorted = sorting.length > 0;
@@ -112,24 +112,24 @@ const TrackList = ({
   );
   const sortedIndices = table.getRowModel().rows.map((row) => row.original.index);
 
-  const tracksKey = tracks.map((track) => track.id).join(',');
+  const tracksKey = tracks.map((track) => track.id).join(",");
   const isLong = isAlwaysVirtual || tracks.length > LONG_LIST;
   const isDraggable = onReorder !== undefined && missing.length === 0 && !isLong && !isSorted;
   const sequence: (
-    | { kind: 'track'; index: number }
-    | { kind: 'missing'; song: TrackListMissingSong }
+    | { kind: "track"; index: number }
+    | { kind: "missing"; song: TrackListMissingSong }
   )[] = isLong
     ? [
         ...sortedIndices.flatMap((index) => [
           ...(isSorted ? [] : missing.filter((song) => song.before === index)).map((song) => ({
-            kind: 'missing' as const,
+            kind: "missing" as const,
             song,
           })),
-          { kind: 'track' as const, index },
+          { kind: "track" as const, index },
         ]),
         ...missing
           .filter((song) => isSorted || song.before >= tracks.length)
-          .map((song) => ({ kind: 'missing' as const, song })),
+          .map((song) => ({ kind: "missing" as const, song })),
       ]
     : [];
   const missingRow = (song: TrackListMissingSong) => (
@@ -157,7 +157,7 @@ const TrackList = ({
   );
 
   useEffect(() => {
-    setOrder(tracksKey === '' ? [] : tracksKey.split(',').map((_, index) => index));
+    setOrder(tracksKey === "" ? [] : tracksKey.split(",").map((_, index) => index));
   }, [tracksKey]);
 
   const shown = isSorted ? sortedIndices : order;
@@ -169,19 +169,22 @@ const TrackList = ({
     return (
       <span className={className}>
         <Button
-          variant="subtle"
-          size="none"
-          hasTooltip={false}
-          {...(named === undefined ? {} : { label: named })}
-          className={cn('inline-flex items-center gap-1', direction === false ? '' : 'text-text')}
+          variant="plain"
+          morph={false}
+          tooltip={false}
+          {...(named === undefined ? {} : { "aria-label": named })}
+          className={cn(
+            "gap-1 [font-size:inherit] pointer-fine:hover:text-text",
+            direction === false ? "" : "text-text",
+          )}
           onClick={() => {
             column?.toggleSorting();
           }}
         >
           {heading}
-          {direction === 'asc' ? (
+          {direction === "asc" ? (
             <Icon of={ArrowUpIcon} size={12} />
-          ) : direction === 'desc' ? (
+          ) : direction === "desc" ? (
             <Icon of={ArrowDownIcon} size={12} />
           ) : null}
         </Button>
@@ -199,37 +202,38 @@ const TrackList = ({
     const isCurrent = track.id === playingId;
     const isLiked = favourites.isKept(track.id);
     const number =
-      numbering === 'track'
+      numbering === "track"
         ? (track.trackNumber ?? position + 1)
         : position + 1 + missing.filter((song) => song.before <= index).length;
 
     return (
       <>
-        <span className="relative flex size-8 items-center justify-center text-sm tabular-nums text-text-muted">
+        <span className="relative flex size-8 items-center justify-center text-sm tabular-nums text-muted">
           <span
             className={cn(
-              'group-hover:opacity-0 group-has-[:focus-visible]:opacity-0',
-              isCurrent ? 'text-text' : '',
+              "group-hover:opacity-0 group-has-[:focus-visible]:opacity-0",
+              isCurrent ? "text-text" : "",
             )}
           >
             {isCurrent && state.isPlaying ? (
-              <Equaliser label={say('common.playing')} />
+              <Equaliser label={t("common.playing")} />
             ) : (
               number.toString()
             )}
           </span>
 
           <Button
-            variant="bare"
-            size="none"
-            isIconOnly
+            variant="plain"
+            morph={false}
+            icon={isCurrent && state.isPlaying ? PauseFilledIcon : PlayFilledIcon}
             label={
               isCurrent && state.isPlaying
-                ? say('common.pauseTitle', { title: track.title })
-                : say('common.playTitle', { title: track.title })
+                ? t("common.pauseTitle", { title: track.title })
+                : t("common.playTitle", { title: track.title })
             }
-            hasTooltip={false}
-            className="absolute inset-0 flex items-center justify-center text-text opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+            tooltip={false}
+            shape="pill"
+            className="absolute inset-0 size-auto text-text opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
             onClick={() => {
               if (isCurrent && state.isPlaying) {
                 player.pause();
@@ -239,9 +243,7 @@ const TrackList = ({
 
               onPlay(index);
             }}
-          >
-            <Icon of={isCurrent && state.isPlaying ? PauseFilledIcon : PlayFilledIcon} size={16} />
-          </Button>
+          />
         </span>
 
         <span className="flex min-w-0 items-center gap-3">
@@ -256,12 +258,12 @@ const TrackList = ({
 
           <span className="flex min-w-0 flex-col">
             <Button
-              variant="bare"
-              size="none"
-              hasTooltip={false}
+              variant="plain"
+              morph={false}
+              tooltip={false}
               className={cn(
-                'truncate text-start text-[0.9375rem]',
-                isCurrent ? 'font-bold text-text' : 'font-medium text-text',
+                "block min-w-0 truncate text-start text-[0.9375rem] [&>.v-btn-text]:inline",
+                isCurrent ? "font-bold text-text" : "font-medium text-text",
               )}
               onClick={() => {
                 onPlay(index);
@@ -270,28 +272,29 @@ const TrackList = ({
               {track.title}
             </Button>
 
-            <span className="flex min-w-0 flex-wrap items-center gap-x-1 text-[0.8125rem] text-text-muted">
+            <span className="flex min-w-0 flex-wrap items-center gap-x-1 text-[0.8125rem] text-muted">
               {track.isExplicit ? <ExplicitMark className="me-0.5" /> : null}
 
               {track.isLossless ? (
-                <span className="me-1 rounded-xs bg-hover px-1 text-[0.625rem] font-semibold uppercase tracking-wide">
-                  {say('common.lossless')}
+                <span className="me-1 rounded-mark bg-wash px-1 text-[0.625rem] font-semibold uppercase tracking-wide">
+                  {t("common.lossless")}
                 </span>
               ) : null}
 
               {track.artists.map((artist, at) => (
                 <span key={artist.id} className="truncate">
                   <Button
-                    variant="subtle"
-                    size="none"
-                    hasTooltip={false}
+                    variant="plain"
+                    morph={false}
+                    tooltip={false}
+                    className="[font-size:inherit] pointer-fine:hover:underline"
                     onClick={() => {
-                      open({ kind: 'artist', id: artist.id });
+                      open({ kind: "artist", id: artist.id });
                     }}
                   >
                     {artist.name}
                   </Button>
-                  {at < track.artists.length - 1 ? ',' : ''}
+                  {at < track.artists.length - 1 ? "," : ""}
                 </span>
               ))}
             </span>
@@ -299,14 +302,14 @@ const TrackList = ({
         </span>
 
         {showsAlbum ? (
-          <span className="hidden min-w-0 truncate text-[0.8125rem] text-text-muted md:block">
+          <span className="hidden min-w-0 truncate text-[0.8125rem] text-muted md:block">
             <Button
-              variant="subtle"
-              size="none"
-              hasTooltip={false}
-              className="truncate"
+              variant="plain"
+              morph={false}
+              tooltip={false}
+              className="block max-w-full truncate [font-size:inherit] pointer-fine:hover:underline [&>.v-btn-text]:inline"
               onClick={() => {
-                open({ kind: 'album', id: track.album.id });
+                open({ kind: "album", id: track.album.id });
               }}
             >
               {track.album.title}
@@ -315,21 +318,20 @@ const TrackList = ({
         ) : null}
 
         <Button
-          variant="bare"
-          size="none"
-          isIconOnly
-          isActive={isLiked}
-          label={
+          variant="plain"
+          morph={false}
+          pressed={isLiked}
+          aria-label={
             isLiked
-              ? say('common.unlikeTitle', { title: track.title })
-              : say('common.likeTitle', { title: track.title })
+              ? t("common.unlikeTitle", { title: track.title })
+              : t("common.likeTitle", { title: track.title })
           }
-          hasTooltip={false}
+          tooltip={false}
           className={cn(
-            'justify-self-end transition-opacity',
+            "size-8 justify-self-end rounded-full transition-opacity",
             isLiked
-              ? 'text-text'
-              : 'text-text-muted opacity-0 group-hover:opacity-100 focus-visible:opacity-100',
+              ? "text-text"
+              : "text-muted opacity-0 group-hover:opacity-100 focus-visible:opacity-100",
           )}
           onClick={() => {
             favourites.toggle(track.id);
@@ -338,13 +340,13 @@ const TrackList = ({
           <KeepHeart isKept={isLiked} size={16} />
         </Button>
 
-        <span className="text-end text-sm tabular-nums text-text-muted">
+        <span className="text-end text-sm tabular-nums text-muted">
           {formatDuration(track.durationSeconds)}
         </span>
 
         <TrackMenu
           track={track}
-          className="opacity-0 transition-opacity duration-[var(--duration-fast)] group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
+          className="opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100"
           {...(onRemove === undefined
             ? {}
             : {
@@ -363,14 +365,14 @@ const TrackList = ({
             ? {}
             : {
                 onMoveUp: () => {
-                  onMove(index, 'up');
+                  onMove(index, "up");
                 },
               })}
           {...(onMove === undefined || position === tracks.length - 1
             ? {}
             : {
                 onMoveDown: () => {
-                  onMove(index, 'down');
+                  onMove(index, "down");
                 },
               })}
         />
@@ -382,21 +384,21 @@ const TrackList = ({
     <div ref={containerRef} className="relative" onPointerMove={follow} onPointerLeave={clear}>
       {hasHeading ? (
         <div className={cn(TRACK_HEADING, columns)}>
-          {sortedBy('position', '#', 'flex size-8 items-center justify-center')}
-          {sortedBy('title', say('common.title'), '')}
-          {showsAlbum ? sortedBy('album', say('common.album'), 'hidden md:flex') : null}
+          {sortedBy("position", "#", "flex size-8 items-center justify-center")}
+          {sortedBy("title", t("common.title"), "")}
+          {showsAlbum ? sortedBy("album", t("common.album"), "hidden md:flex") : null}
           <span className="w-4" />
           {sortedBy(
-            'duration',
+            "duration",
             <Icon of={ClockIcon} size={14} />,
-            'flex justify-end',
-            say('common.duration'),
+            "flex justify-end",
+            t("common.duration"),
           )}
           <span className="w-8" />
         </div>
       ) : null}
 
-      <HoverHighlight rect={rect} radius="md" />
+      <HoverHighlight rect={rect} />
 
       {isLong ? (
         <VirtualGrid
@@ -413,7 +415,7 @@ const TrackList = ({
               return null;
             }
 
-            if (entry.kind === 'missing') {
+            if (entry.kind === "missing") {
               return missingRow(entry.song);
             }
 
@@ -423,7 +425,7 @@ const TrackList = ({
                 role="listitem"
                 data-highlight
                 className={cn(
-                  'group relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2',
+                  "group relative grid items-center gap-3 rounded-tile px-3 py-2",
                   SONG_SEPARATOR,
                   columns,
                 )}
@@ -469,9 +471,9 @@ const TrackList = ({
                     }
                   }}
                   className={cn(
-                    'group relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2',
+                    "group relative grid items-center gap-3 rounded-tile px-3 py-2",
                     SONG_SEPARATOR,
-                    isDraggable ? 'cursor-grab active:cursor-grabbing' : '',
+                    isDraggable ? "cursor-grab active:cursor-grabbing" : "",
                     columns,
                   )}
                   onDoubleClick={() => {
@@ -490,6 +492,6 @@ const TrackList = ({
   );
 };
 
-TrackList.displayName = 'TrackList';
+TrackList.displayName = "TrackList";
 
 export { TrackList };

@@ -3,15 +3,15 @@ import {
   createApiKeyRoute,
   updateApiKeyRoute,
   revokeApiKeyRoute,
-} from '@ValenceServer/routes/ApiKeyRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/ApiKeyRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
 const REFUSED = {
-  anonymous: { body: refuse('error.common.nobodyIsSignedIn'), status: 401 },
-  forbidden: { body: refuse('error.apiKey.thisAccountMayNotHoldAPI'), status: 403 },
-  viaKey: { body: refuse('error.apiKey.keysAreManagedBySomebodySignedIn'), status: 403 },
+  anonymous: { body: refuse("error.common.nobodyIsSignedIn"), status: 401 },
+  forbidden: { body: refuse("error.apiKey.thisAccountMayNotHoldAPI"), status: 403 },
+  viaKey: { body: refuse("error.apiKey.keysAreManagedBySomebodySignedIn"), status: 403 },
 } as const;
 
 /**
@@ -47,7 +47,7 @@ const serveApiKey = (app: OpenAPIHono, context: AppContext): void => {
 
     const account = holder.account;
 
-    const { name, expiresInDays, permissions: asked, rateLimit } = context.req.valid('json');
+    const { name, expiresInDays, permissions: asked, rateLimit } = context.req.valid("json");
 
     const held = await grantsOf(context.req.raw.headers);
     const restricted = asked === null ? null : asked.filter((one) => held.has(one));
@@ -64,7 +64,7 @@ const serveApiKey = (app: OpenAPIHono, context: AppContext): void => {
       await chosenProfiles.tieKey(made.id, profileId);
     }
 
-    await recordAudit(context, 'account.keyCreated', name);
+    await recordAudit(context, "account.keyCreated", name);
 
     return context.json(made, 201);
   });
@@ -80,16 +80,16 @@ const serveApiKey = (app: OpenAPIHono, context: AppContext): void => {
 
     const changed = await apiKeys.setEnabled(
       context.req.raw.headers,
-      context.req.valid('param').id,
-      context.req.valid('json').enabled,
+      context.req.valid("param").id,
+      context.req.valid("json").enabled,
     );
 
     if (changed === null) {
-      return context.json(refuse('error.apiKey.noSuchKeyOnThisAccount'), 404);
+      return context.json(refuse("error.apiKey.noSuchKeyOnThisAccount"), 404);
     }
 
-    await recordAudit(context, 'account.keyChanged', changed.name, {
-      enabled: context.req.valid('json').enabled ? 'true' : 'false',
+    await recordAudit(context, "account.keyChanged", changed.name, {
+      enabled: context.req.valid("json").enabled ? "true" : "false",
     });
 
     return context.json(changed, 200);
@@ -105,14 +105,14 @@ const serveApiKey = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const revoking = (await apiKeys.list(context.req.raw.headers)).find(
-      (key) => key.id === context.req.valid('param').id,
+      (key) => key.id === context.req.valid("param").id,
     );
 
-    if (!(await apiKeys.revoke(context.req.raw.headers, context.req.valid('param').id))) {
-      return context.json(refuse('error.apiKey.noSuchKeyOnThisAccount'), 404);
+    if (!(await apiKeys.revoke(context.req.raw.headers, context.req.valid("param").id))) {
+      return context.json(refuse("error.apiKey.noSuchKeyOnThisAccount"), 404);
     }
 
-    await recordAudit(context, 'account.keyRevoked', revoking?.name ?? null);
+    await recordAudit(context, "account.keyRevoked", revoking?.name ?? null);
 
     return context.body(null, 204);
   });

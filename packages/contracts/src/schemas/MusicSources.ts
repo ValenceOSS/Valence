@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const MUSIC_SOURCE_KINDS = ['soulseek', 'torrent', 'usenet'] as const;
+const MUSIC_SOURCE_KINDS = ["soulseek", "torrent", "usenet"] as const;
 
 const MusicSourceKindSchema = z.enum(MUSIC_SOURCE_KINDS);
 
@@ -27,7 +27,7 @@ type MusicSources = z.infer<typeof MusicSourcesSchema>;
 type MusicSourcesAnswer = z.infer<typeof MusicSourcesAnswerSchema>;
 
 const MUSIC_SOURCES_DEFAULTS: MusicSources = {
-  songs: ['soulseek', 'torrent', 'usenet'],
+  songs: ["soulseek", "torrent", "usenet"],
   albums: null,
 };
 

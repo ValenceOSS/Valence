@@ -1,24 +1,24 @@
-import { SaidError } from '@ValenceI18n/SaidError';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { createPluginSandbox } from '@ValenceServer/plugins/sandbox/createPluginSandbox';
-import { HOST_METHODS } from '@ValenceServer/plugins/broker/HOST_METHODS';
+import { MessageError } from "@ValenceI18n/MessageError";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { createPluginSandbox } from "@ValenceServer/plugins/sandbox/createPluginSandbox";
+import { HOST_METHODS } from "@ValenceServer/plugins/broker/HOST_METHODS";
 import type {
   PluginSandbox,
   CreatePluginSandboxOptions,
-} from '@ValenceServer/plugins/sandbox/createPluginSandbox';
-import type { SandboxHandler } from '@ValenceServer/plugins/sandbox/SandboxProtocol';
-import type { BrokerScope } from '@ValenceServer/plugins/broker/BrokerScope';
-import type { PluginBroker } from '@ValenceServer/plugins/broker/createPluginBroker';
-import type { InstalledRecord } from '@ValenceServer/plugins/store/PluginStore';
-import { saying } from '@ValenceI18n/saying';
+} from "@ValenceServer/plugins/sandbox/createPluginSandbox";
+import type { SandboxHandler } from "@ValenceServer/plugins/sandbox/SandboxProtocol";
+import type { BrokerScope } from "@ValenceServer/plugins/broker/BrokerScope";
+import type { PluginBroker } from "@ValenceServer/plugins/broker/createPluginBroker";
+import type { InstalledRecord } from "@ValenceServer/plugins/store/PluginStore";
 
 type RunnablePlugin = { record: InstalledRecord; code: string };
 
 type CreatePluginRuntimeOptions = {
   brokerFor: (record: InstalledRecord) => PluginBroker;
-  onProblem: (pluginId: string, problem: Said) => void;
-  onLog: (pluginId: string, level: 'info' | 'warn' | 'error', message: string) => void;
+  onProblem: (pluginId: string, problem: Message) => void;
+  onLog: (pluginId: string, level: "info" | "warn" | "error", message: string) => void;
   start?: (options: CreatePluginSandboxOptions<BrokerScope>) => Promise<PluginSandbox<BrokerScope>>;
   now?: () => number;
 };
@@ -31,7 +31,7 @@ type PluginRuntime = {
     scope: BrokerScope,
   ) => Promise<string>;
   stop: (pluginId: string) => void;
-  stateOf: (pluginId: string) => 'running' | 'idle' | 'failed';
+  stateOf: (pluginId: string) => "running" | "idle" | "failed";
   stopAll: () => void;
 };
 
@@ -59,9 +59,9 @@ const createPluginRuntime = ({
     string,
     { stamp: string; sandbox: Promise<PluginSandbox<BrokerScope>> }
   >();
-  const failures = new Map<string, { count: number; retryAt: number; problem: Said }>();
+  const failures = new Map<string, { count: number; retryAt: number; problem: Message }>();
 
-  const fail = (pluginId: string, problem: Said): void => {
+  const fail = (pluginId: string, problem: Message): void => {
     const was = failures.get(pluginId);
     const count = (was?.count ?? 0) + 1;
 
@@ -95,7 +95,7 @@ const createPluginRuntime = ({
     const failed = failures.get(record.id);
 
     if (failed !== undefined && failed.retryAt > now()) {
-      return Promise.reject(new SaidError(failed.problem));
+      return Promise.reject(new MessageError(failed.problem));
     }
 
     const broker = brokerFor(record);
@@ -124,11 +124,11 @@ const createPluginRuntime = ({
         if (running.get(record.id)?.stamp === stamp) {
           fail(
             record.id,
-            error instanceof SaidError
-              ? error.said
+            error instanceof MessageError
+              ? error.translatable
               : error instanceof Error
-                ? sayVerbatim(error.message)
-                : saying('server.runtime.pluginRuntime.thePluginWouldNotStart'),
+                ? verbatimMessage(error.message)
+                : toMessage("server.runtime.pluginRuntime.thePluginWouldNotStart"),
           );
         }
       },
@@ -157,10 +157,10 @@ const createPluginRuntime = ({
     },
     stateOf: (pluginId) => {
       if (running.has(pluginId)) {
-        return 'running';
+        return "running";
       }
 
-      return failures.has(pluginId) ? 'failed' : 'idle';
+      return failures.has(pluginId) ? "failed" : "idle";
     },
     stopAll: () => {
       for (const pluginId of running.keys()) {

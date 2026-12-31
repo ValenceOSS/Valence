@@ -1,25 +1,26 @@
-import { Info } from '@keyline-icons/react-native/fill';
-import { useEffect, useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Animated, LayoutAnimation, StyleSheet, View } from 'react-native';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { qualityBadges } from '@ValenceClient/library/qualityBadges';
-import { APreview } from '@ValenceMobile/components/APreview/APreview';
-import { ASoundSwitch } from '@ValenceMobile/components/ASoundSwitch/ASoundSwitch';
-import { AScrim } from '@ValenceMobile/components/AScrim/AScrim';
-import { ATitleLogo } from '@ValenceMobile/components/ATitleLogo/ATitleLogo';
-import { TheBadges } from '@ValenceMobile/components/TheBadges/TheBadges';
-import { ABadgeRow } from '@ValenceMobile/components/ABadgeRow/ABadgeRow';
-import { GROUND } from '@ValenceMobile/theme/GROUND';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { APlayButton } from '@ValenceMobile/components/APlayButton/APlayButton';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
-import { useSoundPreference } from '@ValenceMobile/hooks/useSoundPreference';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import type { AFeatureProps } from './AFeature.types';
-import { say } from '@ValenceI18n/say';
+import { Info } from "@keyline-icons/react-native/fill";
+import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Animated, LayoutAnimation, StyleSheet, View } from "react-native";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { qualityBadges } from "@ValenceClient/library/qualityBadges";
+import { APreview } from "@ValenceMobile/components/APreview/APreview";
+import { ASoundSwitch } from "@ValenceMobile/components/ASoundSwitch/ASoundSwitch";
+import { AScrim } from "@ValenceMobile/components/AScrim/AScrim";
+import { ATitleLogo } from "@ValenceMobile/components/ATitleLogo/ATitleLogo";
+import { TheBadges } from "@ValenceMobile/components/TheBadges/TheBadges";
+import { ABadgeRow } from "@ValenceMobile/components/ABadgeRow/ABadgeRow";
+import { GROUND } from "@ValenceMobile/theme/GROUND";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { APlayButton } from "@ValenceMobile/components/APlayButton/APlayButton";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { howLongItRuns } from "@ValenceClient/library/howLongItRuns";
+import { useSoundPreference } from "@ValenceMobile/hooks/useSoundPreference";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { useLogoGrows } from "@ValenceMobile/components/ATitleLogo/useLogoGrows";
+import type { AFeatureProps } from "./AFeature.types";
+import { t } from "@ValenceI18n/t";
 
 const TELL_FOR = 8000;
 
@@ -53,19 +54,19 @@ const ROUNDED = 20;
 
 const WORDS_FIT_FROM = 330;
 
-const OVER_THE_SCRIM = '#000000';
+const OVER_THE_SCRIM = "#000000";
 
 const FOOT_GAP = 8;
 
 const styles = StyleSheet.create({
   buttons: { marginTop: 8 },
-  facts: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  facts: { alignItems: "center", flexDirection: "row", flexWrap: "wrap", gap: 8 },
   fills: {
     borderRadius: ROUNDED,
     bottom: 0,
     left: 0,
-    overflow: 'hidden',
-    position: 'absolute',
+    overflow: "hidden",
+    position: "absolute",
     right: 0,
     top: 0,
   },
@@ -76,18 +77,18 @@ const styles = StyleSheet.create({
     left: 0,
     paddingBottom: 18,
     paddingHorizontal: 18,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
   },
-  sound: { position: 'absolute', right: 6, top: 6 },
+  sound: { position: "absolute", right: 6, top: 6 },
   lifted: {
     borderRadius: ROUNDED,
-    shadowColor: '#000000',
+    shadowColor: "#000000",
     shadowOffset: { height: 12, width: 0 },
     shadowOpacity: 0.5,
     shadowRadius: 20,
   },
-  whole: { borderRadius: ROUNDED, overflow: 'hidden' },
+  whole: { borderRadius: ROUNDED, overflow: "hidden" },
 });
 
 /**
@@ -95,10 +96,10 @@ const styles = StyleSheet.create({
  * into place as it arrives, and a few seconds later a clip of it fading in over that, darkened and
  * blurred towards the foot where its logo, its facts with its age rating and a few lines about it
  * rise into view one after another, with one split button to play it or carry on, how far through
- * it is shown inside, and its icon to read more — its logo shorter and the lines about it left out, on a card too narrow
- * for them, as a folding phone's outside screen gives it. The lines about it fade away once they
- * have been read, and are then taken out while the phone animates what is above them settling down
- * into their place.
+ * it is shown inside, and its icon to read more — its logo shorter and the lines about it left out,
+ * on a card too narrow for them, as a folding phone's outside screen gives it. The lines about it
+ * fade away once they have been read, and are then taken out while the phone animates what is above
+ * them settling down into their place.
  *
  * The clip plays only while the title is the one showing, in the player the featured titles share,
  * silent unless somebody turned the sound on, which is remembered for the next. A card without the
@@ -113,7 +114,8 @@ const styles = StyleSheet.create({
  * @param height - How tall to draw it: a poster on a phone held upright, wider than tall on a wide
  *   screen.
  * @param isShowing - Whether it is the one in view.
- * @param clipPlayer - The player the featured titles share, or nothing where this card may not play.
+ * @param clipPlayer - The player the featured titles share, or nothing where this card may not
+ *   play.
  * @param resumeAt - Where somebody stopped in it, if they did.
  * @param onEnded - Told when its clip has played through.
  * @param onPlay - Told to play it.
@@ -136,6 +138,7 @@ const AFeature = ({
 }: AFeatureProps) => {
   const colours = useTheColours();
   const isNarrow = width < WORDS_FIT_FROM;
+  const logoGrows = useLogoGrows();
   const detail = useQuery(libraryQueries.detail(media.id));
   const [isPlaying, setIsPlaying] = useState(false);
   const [isTelling, setIsTelling] = useState(true);
@@ -207,7 +210,7 @@ const AFeature = ({
     const folding = setTimeout(() => {
       fold.start(() => {
         LayoutAnimation.configureNext(
-          LayoutAnimation.create(SETTLES_OVER, 'easeInEaseOut', 'opacity'),
+          LayoutAnimation.create(SETTLES_OVER, "easeInEaseOut", "opacity"),
         );
         setIsTelling(false);
       });
@@ -231,17 +234,17 @@ const AFeature = ({
     [rising],
   );
 
-  const isTold = !isNarrow && overview !== null && overview !== '' && isTelling;
+  const isTold = !isNarrow && overview !== null && overview !== "" && isTelling;
   const facts = [
     media.rating === null || media.rating === undefined ? null : `★ ${media.rating.toFixed(1)}`,
     media.year === null ? null : media.year.toString(),
     media.seriesTitle === null || media.seriesTitle === undefined
       ? howLongItRuns(media.durationSeconds)
-      : say('common.series'),
+      : t("common.series"),
   ].filter((fact) => fact !== null);
   const genres = (media.genres ?? [])
     .slice(0, 2)
-    .map((genre) => ({ label: genre, tone: 'solid' as const }));
+    .map((genre) => ({ label: genre, tone: "solid" as const }));
 
   return (
     <Button tone="bare" label={title} onPress={onMoreInfo}>
@@ -285,7 +288,7 @@ const AFeature = ({
                 <ATitleLogo
                   mediaId={media.hasLogo ? media.id : null}
                   title={title}
-                  high={isNarrow ? NARROW_LOGO_HIGH : LOGO_HIGH}
+                  high={(isNarrow ? NARROW_LOGO_HIGH : LOGO_HIGH) * logoGrows}
                   widest={width * LOGO_AT_MOST}
                   isOnArtwork
                   isCentred={false}
@@ -294,7 +297,7 @@ const AFeature = ({
 
               <Animated.View style={[styles.facts, risings[1]]}>
                 <Words size="small" tone="onArtwork">
-                  {facts.join(' · ')}
+                  {facts.join(" · ")}
                 </Words>
                 <TheBadges
                   isOnArtwork
@@ -307,9 +310,9 @@ const AFeature = ({
                     audioStreams: detail.data?.audioStreams,
                   })}
                   rating={
-                    typeof certification === 'string' &&
-                    certification !== '' &&
-                    typeof certificationRegion === 'string'
+                    typeof certification === "string" &&
+                    certification !== "" &&
+                    typeof certificationRegion === "string"
                       ? { certification, region: certificationRegion }
                       : null
                   }
@@ -338,10 +341,11 @@ const AFeature = ({
             <Animated.View style={[styles.buttons, risings[3]]}>
               <APlayButton
                 isOnArtwork
+                isFromTheLeft
                 says={
                   resumeAt === null
-                    ? say('common.play')
-                    : say('phone.theFeatured.aFeature.resumeResumeAt', {
+                    ? t("common.play")
+                    : t("phone.theFeatured.aFeature.resumeResumeAt", {
                         resumeAt: howLongItRuns(resumeAt),
                       })
                 }
@@ -351,7 +355,7 @@ const AFeature = ({
                     ? null
                     : resumeAt / media.durationSeconds
                 }
-                aside={{ icon: Info, label: say('common.moreInfo'), onPress: onMoreInfo }}
+                aside={{ icon: Info, label: t("common.moreInfo"), onPress: onMoreInfo }}
               />
             </Animated.View>
           </Animated.View>
@@ -361,6 +365,6 @@ const AFeature = ({
   );
 };
 
-AFeature.displayName = 'AFeature';
+AFeature.displayName = "AFeature";
 
 export { AFeature };

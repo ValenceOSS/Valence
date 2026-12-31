@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { Likeness } from './Likeness';
+import { z } from "zod";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { Likeness } from "./Likeness";
 
 const CAST_COMPARED = 15;
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- the catalogue's names for crew jobs, matched rather than read
-const MAKERS = new Set(['Director', 'Screenplay', 'Writer']);
+const MAKERS = new Set(["Director", "Screenplay", "Writer"]);
 
 const NamedSchema = z.object({ id: z.number().int().positive().nullish() });
 
@@ -61,7 +61,7 @@ const likenessIn = (answer: JsonValue): Likeness | null => {
     genres: idsOf(genres),
     keywords: idsOf(keywords.keywords ?? keywords.results ?? []),
     cast: idsOf(credits.cast).slice(0, CAST_COMPARED),
-    crew: idsOf([...createdBy, ...credits.crew.filter((member) => MAKERS.has(member.job ?? ''))]),
+    crew: idsOf([...createdBy, ...credits.crew.filter((member) => MAKERS.has(member.job ?? ""))]),
     recommendations: idsOf(recommendations.results),
   };
 };

@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { syncLinkedServer } from '@ValenceClient/admin/syncLinkedServer';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { syncLinkedServer } from "@ValenceClient/admin/syncLinkedServer";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Reads what a linked server shares again, now, says how many titles came back, and has every list
@@ -26,7 +26,7 @@ const useSyncLinkedServer = (): {
     try {
       const sent = await syncLinkedServer(serverId);
       const isRead = tellOutcome(
-        say('screens.adminArea.linkedServersPanel.readCountTitlesFromName', {
+        t("screens.adminArea.linkedServersPanel.readCountTitlesFromName", {
           count: String(sent.value?.kept ?? 0),
           name,
         }),

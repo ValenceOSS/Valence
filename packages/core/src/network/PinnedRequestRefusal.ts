@@ -1,11 +1,11 @@
 type PinnedRequestReason =
-  | 'notHttps'
-  | 'credentials'
-  | 'port'
-  | 'host'
-  | 'resolvesPrivately'
-  | 'redirects'
-  | 'slow';
+  | "notHttps"
+  | "credentials"
+  | "port"
+  | "host"
+  | "resolvesPrivately"
+  | "redirects"
+  | "slow";
 
 class PinnedRequestRefusal extends Error {
   readonly reason: PinnedRequestReason;
@@ -20,7 +20,7 @@ class PinnedRequestRefusal extends Error {
    */
   constructor(reason: PinnedRequestReason, hostname: string) {
     super(`${reason}: ${hostname}`);
-    this.name = 'PinnedRequestRefusal';
+    this.name = "PinnedRequestRefusal";
     this.reason = reason;
     this.hostname = hostname;
   }

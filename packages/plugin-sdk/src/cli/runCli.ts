@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs';
-import { catalogueCommand } from './catalogueCommand';
-import { keygenCommand } from './keygenCommand';
-import { packCommand } from './packCommand';
-import { readOptions } from './readOptions';
-import { signCommand } from './signCommand';
-import { USAGE } from './USAGE';
+import { readFileSync } from "node:fs";
+import { catalogueCommand } from "./catalogueCommand";
+import { keygenCommand } from "./keygenCommand";
+import { packCommand } from "./packCommand";
+import { readOptions } from "./readOptions";
+import { signCommand } from "./signCommand";
+import { USAGE } from "./USAGE";
 
 type Output = { say: (line: string) => void; complain: (line: string) => void };
 
@@ -27,32 +27,32 @@ const runCli = (
   const { options, positional } = readOptions(rest);
   const signingKey = (): string => {
     const key =
-      options['key'] === undefined
-        ? environment['VALENCE_PLUGIN_SIGNING_KEY']
-        : readFileSync(options['key'], 'utf8');
+      options["key"] === undefined
+        ? environment["VALENCE_PLUGIN_SIGNING_KEY"]
+        : readFileSync(options["key"], "utf8");
 
-    if (key === undefined || key.trim() === '') {
-      throw new Error('No signing key: pass --key or set VALENCE_PLUGIN_SIGNING_KEY.');
+    if (key === undefined || key.trim() === "") {
+      throw new Error("No signing key: pass --key or set VALENCE_PLUGIN_SIGNING_KEY.");
     }
 
     return key;
   };
 
   try {
-    if (command === 'pack') {
-      output.say(`Packed ${packCommand(positional[0] ?? '.', options['out'] ?? 'dist')}`);
+    if (command === "pack") {
+      output.say(`Packed ${packCommand(positional[0] ?? ".", options["out"] ?? "dist")}`);
 
       return 0;
     }
 
-    if (command === 'sign' && positional[0] !== undefined) {
+    if (command === "sign" && positional[0] !== undefined) {
       output.say(`Signed ${signCommand(positional[0], signingKey())}`);
 
       return 0;
     }
 
-    if (command === 'keygen' && positional[0] !== undefined) {
-      const paths = keygenCommand(options['out'] ?? 'keys', positional[0]);
+    if (command === "keygen" && positional[0] !== undefined) {
+      const paths = keygenCommand(options["out"] ?? "keys", positional[0]);
 
       output.say(`Private key: ${paths.privateKey}`);
       output.say(`Public key: ${paths.publicKey}`);
@@ -60,13 +60,13 @@ const runCli = (
       return 0;
     }
 
-    const keyId = options['key-id'];
-    const packageUrl = options['package-url'];
-    const sourceUrl = options['source-url'];
-    const iconUrl = options['icon-url'];
+    const keyId = options["key-id"];
+    const packageUrl = options["package-url"];
+    const sourceUrl = options["source-url"];
+    const iconUrl = options["icon-url"];
 
     if (
-      command === 'catalogue' &&
+      command === "catalogue" &&
       positional[0] !== undefined &&
       keyId !== undefined &&
       packageUrl !== undefined &&
@@ -75,7 +75,7 @@ const runCli = (
     ) {
       const catalogue = catalogueCommand({
         packagesDirectory: positional[0],
-        outDirectory: options['out'] ?? 'site',
+        outDirectory: options["out"] ?? "site",
         keyId,
         privateKeyPem: signingKey(),
         packageUrl,

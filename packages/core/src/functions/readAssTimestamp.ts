@@ -15,7 +15,7 @@ const readAssTimestamp = (value: string): number | null => {
     return null;
   }
 
-  const [, hours = '0', minutes = '0', seconds = '0', fraction = '0'] = match;
+  const [, hours = "0", minutes = "0", seconds = "0", fraction = "0"] = match;
 
   return Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds) + Number(`0.${fraction}`);
 };

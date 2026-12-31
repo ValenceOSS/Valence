@@ -1,11 +1,11 @@
-import { fileURLToPath } from 'node:url';
-import { PGlite } from '@electric-sql/pglite';
-import { drizzle } from 'drizzle-orm/pglite';
-import { migrate } from 'drizzle-orm/pglite/migrator';
-import { dailyInstalls, installs } from '@ValenceMetrics/db/Schema';
-import type { MetricsDatabase } from '@ValenceMetrics/db/MetricsDatabase';
+import { fileURLToPath } from "node:url";
+import { PGlite } from "@electric-sql/pglite";
+import { drizzle } from "drizzle-orm/pglite";
+import { migrate } from "drizzle-orm/pglite/migrator";
+import { dailyInstalls, installs } from "@ValenceMetrics/db/Schema";
+import type { MetricsDatabase } from "@ValenceMetrics/db/MetricsDatabase";
 
-const MIGRATIONS = fileURLToPath(new URL('../../drizzle/postgres', import.meta.url));
+const MIGRATIONS = fileURLToPath(new URL("../../drizzle/postgres", import.meta.url));
 
 /**
  * A Postgres of its own, in memory, brought up to date by every migration the site ships, so a

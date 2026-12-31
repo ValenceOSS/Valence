@@ -1,13 +1,14 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { randomUUID } from 'node:crypto';
-import { IndexerDraftSchema, ReleaseSearchSchema } from '@ValenceContracts/schemas/Indexer';
-import { settingsOf } from '@ValenceRequests/cardigann/settingsOf';
-import { isSecretSetting } from '@ValenceRequests/definitions/isSecretSetting';
-import { CaptchaNeeded } from '@ValenceRequests/indexers/CaptchaNeeded';
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import { judgeRelease } from '@ValenceRequests/profiles/judgeRelease';
-import { rankReleases } from '@ValenceRequests/profiles/rankReleases';
-import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { randomUUID } from "node:crypto";
+import { IndexerDraftSchema, ReleaseSearchSchema } from "@ValenceContracts/schemas/Indexer";
+import { settingsOf } from "@ValenceRequests/cardigann/settingsOf";
+import { isSecretSetting } from "@ValenceRequests/definitions/isSecretSetting";
+import { CaptchaNeeded } from "@ValenceRequests/indexers/CaptchaNeeded";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import { judgeRelease } from "@ValenceRequests/profiles/judgeRelease";
+import { rankReleases } from "@ValenceRequests/profiles/rankReleases";
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
 import type {
   Indexer,
   IndexerChange,
@@ -18,24 +19,24 @@ import type {
   Release,
   ReleaseSearch,
   ReleaseSearchOutcome,
-} from '@ValenceContracts/schemas/Indexer';
-import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
-import type { IndexerAsking } from '@ValenceContracts/schemas/RequestNow';
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
-import type { CardigannDefinition } from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
-import type { SiteSession } from '@ValenceRequests/cardigann/SiteSession';
-import type { IndexerClient } from '@ValenceRequests/indexers/createIndexerClient';
-import type { IndexerRecord, IndexerStore } from '@ValenceRequests/indexers/IndexerRecord';
-import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
-import type { ReleaseSearcher } from '@ValenceRequests/indexers/ReleaseSearcher';
-import { saying } from '@ValenceI18n/saying';
-import { withoutRepeats } from '@ValenceRequests/releases/withoutRepeats';
-import { restOf } from '@ValenceRequests/indexers/restOf';
-import { idsTakenBy } from '@ValenceRequests/indexers/idsTakenBy';
-import { protocolOfIndexer } from '@ValenceRequests/indexers/protocolOfIndexer';
-import { MUSIC_SOURCE_KINDS } from '@ValenceContracts/schemas/MusicSources';
-import type { MusicSourceKind } from '@ValenceContracts/schemas/MusicSources';
-import { withoutIds } from '@ValenceRequests/indexers/withoutIds';
+} from "@ValenceContracts/schemas/Indexer";
+import type { ProblemCode } from "@ValenceContracts/schemas/ProblemCode";
+import type { IndexerAsking } from "@ValenceContracts/schemas/RequestNow";
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
+import type { CardigannDefinition } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
+import type { SiteSession } from "@ValenceRequests/cardigann/SiteSession";
+import type { IndexerClient } from "@ValenceRequests/indexers/createIndexerClient";
+import type { IndexerRecord, IndexerStore } from "@ValenceRequests/indexers/IndexerRecord";
+import type { ReleaseFile } from "@ValenceRequests/indexers/ReleaseFile";
+import type { ReleaseSearcher } from "@ValenceRequests/indexers/ReleaseSearcher";
+import { withoutRepeats } from "@ValenceRequests/releases/withoutRepeats";
+import type { Pause } from "@ValenceRequests/indexers/Pause";
+import { restAfter } from "@ValenceRequests/indexers/restAfter";
+import { idsTakenBy } from "@ValenceRequests/indexers/idsTakenBy";
+import { protocolOfIndexer } from "@ValenceRequests/indexers/protocolOfIndexer";
+import { MUSIC_SOURCE_KINDS } from "@ValenceContracts/schemas/MusicSources";
+import type { MusicSourceKind } from "@ValenceContracts/schemas/MusicSources";
+import { withoutIds } from "@ValenceRequests/indexers/withoutIds";
 
 type CreateIndexerServiceOptions = {
   store: IndexerStore;
@@ -51,9 +52,9 @@ const TURN_OFF_AFTER = 5;
 
 const FAILING_AFTER = 3;
 
-const UNASKABLE = saying('requests.indexers.indexerService.theIndexerCouldNotBeAsked');
+const UNASKABLE = toMessage("requests.indexers.indexerService.theIndexerCouldNotBeAsked");
 
-const CAPTCHA = 'CAPTCHA';
+const CAPTCHA = "CAPTCHA";
 
 const MOST_DRAFT_SESSIONS = 50;
 
@@ -90,11 +91,11 @@ const mergeSettings = (
     Object.entries({ ...kept, ...given })
       .filter(
         ([name, value]) =>
-          name !== CAPTCHA && !(secrets.has(name) && value === '' && kept[name] === undefined),
+          name !== CAPTCHA && !(secrets.has(name) && value === "" && kept[name] === undefined),
       )
       .map(([name, value]) => [
         name,
-        secrets.has(name) && value === '' ? (kept[name] ?? '') : value,
+        secrets.has(name) && value === "" ? (kept[name] ?? "") : value,
       ]),
   );
 
@@ -112,7 +113,9 @@ const mergeSettings = (
  * An indexer that keeps failing rests rather than being asked every time, with the reason kept beside
  * it: after a few failures in a row it counts as failing, which the server hears about, and after a
  * few more it rests, skipped for five minutes and then for longer after each failure that follows,
- * up to a day, and is asked again on its own after each rest. Any answer at all clears the count and
+ * up to a day, and is asked again on its own after each rest. A failure that says how long to leave
+ * the site alone, as a failed browser check or a site refusing too many requests does, rests it from
+ * the first, without calling it failing any sooner. Any answer at all clears the count and
  * the reason, and so does switching it on or off by hand. One somebody switched off themselves stays
  * off. One an earlier version switched off for its failures rests like any other. A site asking for a captcha is not a failure; it is a question for whoever is
  * setting it up.
@@ -142,8 +145,8 @@ const createIndexerService = ({
 }: CreateIndexerServiceOptions) => {
   const draftSessions = new Map<string, SiteSession>();
 
-  const definitionOf = (record: Pick<IndexerRecord, 'kind' | 'definitionId'>) =>
-    record.kind === 'cardigann' && record.definitionId !== null
+  const definitionOf = (record: Pick<IndexerRecord, "kind" | "definitionId">) =>
+    record.kind === "cardigann" && record.definitionId !== null
       ? definitions(record.definitionId)
       : Promise.resolve(null);
 
@@ -157,20 +160,20 @@ const createIndexerService = ({
       name: record.name,
       kind: record.kind,
       url: record.url,
-      hasApiKey: record.apiKey !== '',
+      hasApiKey: record.apiKey !== "",
       definitionId: record.definitionId,
       settings: Object.fromEntries(
         Object.entries(settings).filter(([name]) => !secrets.has(name) && name !== CAPTCHA),
       ),
       secretsSet: [...secrets].filter(
-        (name) => settings[name] !== undefined && settings[name] !== '',
+        (name) => settings[name] !== undefined && settings[name] !== "",
       ),
       privacy:
         definition === null
           ? record.privacy
-          : definition.type === 'public' || definition.type === 'semi-private'
+          : definition.type === "public" || definition.type === "semi-private"
             ? definition.type
-            : 'private',
+            : "private",
       removesWhenDone: record.removesWhenDone,
       seedSeconds: record.seedSeconds,
       seedRatio: record.seedRatio,
@@ -184,6 +187,7 @@ const createIndexerService = ({
       lastProblem: record.lastProblem,
       lastProblemCode: record.lastProblemCode,
       lastFailedAt: record.lastFailedAt,
+      restsUntil: record.restsUntil,
       turnedOffBecause: record.turnedOffBecause,
       sourceAppId: record.sourceAppId,
       sourceIndexerId: record.sourceIndexerId,
@@ -200,6 +204,7 @@ const createIndexerService = ({
       failures: 0,
       lastProblem: null,
       lastProblemCode: null,
+      restsUntil: null,
       ...(record.turnedOffBecause === null ? {} : { isEnabled: true, turnedOffBecause: null }),
       ...(record.failures > 0 || Object.keys(changes).length > 0
         ? { updatedAt: now().toISOString() }
@@ -207,20 +212,27 @@ const createIndexerService = ({
     });
   };
 
-  const failed = async (record: IndexerRecord, problem: Said, problemCode: ProblemCode | null) => {
+  const failed = async (
+    record: IndexerRecord,
+    problem: Message,
+    problemCode: ProblemCode | null,
+    pause: Pause | null,
+  ) => {
     const failures = record.failures + 1;
-    const isResting = failures >= turnOffAfter;
+    const at = now().getTime();
+    const rest = restAfter(failures, pause, turnOffAfter);
 
     await store.update(record.id, {
       session: record.session,
       failures,
       lastProblem: problem,
       lastProblemCode: problemCode,
-      lastFailedAt: now().toISOString(),
-      ...(isResting
+      lastFailedAt: new Date(at).toISOString(),
+      ...(rest === null ? {} : { restsUntil: new Date(at + rest).toISOString() }),
+      ...(failures >= turnOffAfter
         ? {
-            turnedOffBecause: saying(
-              'requests.indexers.indexerService.restingAfterFailuresFailuresIn',
+            turnedOffBecause: toMessage(
+              "requests.indexers.indexerService.restingAfterFailuresFailuresIn",
               { failures: failures.toString(), problem },
             ),
           }
@@ -238,7 +250,7 @@ const createIndexerService = ({
    * @returns The indexer, with its capabilities where they could be read.
    */
   const withCapabilities = async (record: IndexerRecord): Promise<IndexerRecord> => {
-    if (record.capabilities !== null || (record.kind !== 'torznab' && record.kind !== 'newznab')) {
+    if (record.capabilities !== null || (record.kind !== "torznab" && record.kind !== "newznab")) {
       return record;
     }
 
@@ -274,11 +286,12 @@ const createIndexerService = ({
   };
 
   const isResting = (record: IndexerRecord): boolean =>
-    record.failures >= turnOffAfter &&
-    record.lastFailedAt !== null &&
-    now().getTime() - Date.parse(record.lastFailedAt) < restOf(record.failures - turnOffAfter);
+    record.restsUntil !== null && now().getTime() < Date.parse(record.restsUntil);
 
-  const tryOut = async (record: IndexerRecord): Promise<IndexerTest> => {
+  const tryOut = async (
+    record: IndexerRecord,
+    onFailure: (pause: Pause | null) => void = () => {},
+  ): Promise<IndexerTest> => {
     try {
       return {
         isWorking: true,
@@ -288,9 +301,11 @@ const createIndexerService = ({
         captcha: null,
       };
     } catch (error) {
+      onFailure(error instanceof IndexerFailure ? error.pause : null);
+
       return {
         isWorking: false,
-        problem: error instanceof IndexerFailure ? error.said : UNASKABLE,
+        problem: error instanceof IndexerFailure ? error.translatable : UNASKABLE,
         problemCode: error instanceof IndexerFailure ? error.problemCode : null,
         capabilities: null,
         captcha: error instanceof CaptchaNeeded ? { image: error.image } : null,
@@ -300,14 +315,14 @@ const createIndexerService = ({
 
   const fromDraft = async (draft: IndexerDraft, kept: IndexerRecord | null) => {
     const read = IndexerDraftSchema.parse(draft);
-    const definition = read.kind === 'cardigann' ? await definitionOf(read) : null;
+    const definition = read.kind === "cardigann" ? await definitionOf(read) : null;
 
-    if (read.kind === 'cardigann' && definition === null) {
+    if (read.kind === "cardigann" && definition === null) {
       return {
         problem:
           read.definitionId === null
-            ? saying('requests.indexers.noDefinitionNamedAtAll')
-            : saying('requests.indexers.noDefinitionNamed', { definition: read.definitionId }),
+            ? toMessage("requests.indexers.noDefinitionNamedAtAll")
+            : toMessage("requests.indexers.noDefinitionNamed", { definition: read.definitionId }),
       };
     }
 
@@ -324,10 +339,10 @@ const createIndexerService = ({
           .map(shown),
       ),
 
-    add: async (draft: IndexerDraft): Promise<Indexer | { refused: Said }> => {
+    add: async (draft: IndexerDraft): Promise<Indexer | { refused: Message }> => {
       const prepared = await fromDraft(draft, null);
 
-      if ('problem' in prepared) {
+      if ("problem" in prepared) {
         return { refused: prepared.problem };
       }
 
@@ -337,7 +352,7 @@ const createIndexerService = ({
       return shown(
         await store.insert({
           ...read,
-          definitionId: read.kind === 'cardigann' ? read.definitionId : null,
+          definitionId: read.kind === "cardigann" ? read.definitionId : null,
           settings: mergeSettings({}, read.settings, secrets),
           session: null,
           id: randomUUID(),
@@ -347,6 +362,7 @@ const createIndexerService = ({
           lastProblem: null,
           lastProblemCode: null,
           lastFailedAt: null,
+          restsUntil: null,
           turnedOffBecause: null,
           sourceAppId: null,
           sourceIndexerId: null,
@@ -375,7 +391,13 @@ const createIndexerService = ({
           ? {}
           : { settings: mergeSettings(current.settings, given, secrets) }),
         ...(isSwitchedOn || isSwitchedOff
-          ? { turnedOffBecause: null, failures: 0, lastProblem: null, lastProblemCode: null }
+          ? {
+              turnedOffBecause: null,
+              failures: 0,
+              lastProblem: null,
+              lastProblemCode: null,
+              restsUntil: null,
+            }
           : {}),
         ...(isMoved ? { capabilities: null } : {}),
         ...(isMoved || isReconfigured ? { session: null } : {}),
@@ -394,7 +416,10 @@ const createIndexerService = ({
         return null;
       }
 
-      const outcome = await tryOut(record);
+      let pause: Pause | null = null;
+      const outcome = await tryOut(record, (carried) => {
+        pause = carried;
+      });
 
       if (outcome.isWorking) {
         await succeeded(record, {
@@ -402,7 +427,7 @@ const createIndexerService = ({
           ...(record.turnedOffBecause === null ? {} : { isEnabled: true, turnedOffBecause: null }),
         });
       } else if (outcome.captcha === null) {
-        await failed(record, outcome.problem ?? UNASKABLE, outcome.problemCode);
+        await failed(record, outcome.problem ?? UNASKABLE, outcome.problemCode, pause);
       } else {
         await store.update(record.id, { session: record.session });
       }
@@ -414,7 +439,7 @@ const createIndexerService = ({
       const kept = id === undefined ? null : await store.find(id);
       const prepared = await fromDraft(draft, kept);
 
-      if ('problem' in prepared) {
+      if ("problem" in prepared) {
         return {
           isWorking: false,
           problem: prepared.problem,
@@ -425,12 +450,12 @@ const createIndexerService = ({
       }
 
       const { read, secrets, captcha } = prepared;
-      const key = `${id ?? 'new'}:${read.definitionId ?? read.kind}:${read.url}`;
+      const key = `${id ?? "new"}:${read.definitionId ?? read.kind}:${read.url}`;
       const session = draftSessions.get(key) ?? { cookies: {}, userAgent: null };
       const record: IndexerRecord = {
         ...read,
-        apiKey: read.apiKey === '' ? (kept?.apiKey ?? '') : read.apiKey,
-        definitionId: read.kind === 'cardigann' ? read.definitionId : null,
+        apiKey: read.apiKey === "" ? (kept?.apiKey ?? "") : read.apiKey,
+        definitionId: read.kind === "cardigann" ? read.definitionId : null,
         settings: {
           ...mergeSettings(kept?.settings ?? {}, read.settings, secrets),
           ...(captcha === undefined ? {} : { [CAPTCHA]: captcha }),
@@ -443,6 +468,7 @@ const createIndexerService = ({
         lastProblem: null,
         lastProblemCode: null,
         lastFailedAt: null,
+        restsUntil: null,
         turnedOffBecause: null,
         sourceAppId: kept?.sourceAppId ?? null,
         sourceIndexerId: kept?.sourceIndexerId ?? null,
@@ -494,11 +520,11 @@ const createIndexerService = ({
       const searching = (await searchers()).filter(
         (searcher) =>
           (search.indexerIds === undefined || search.indexerIds.includes(searcher.id)) &&
-          (search.protocols === undefined || search.protocols.includes('soulseek')),
+          (search.protocols === undefined || search.protocols.includes("soulseek")),
       );
       const progress: IndexerAsking[] = [...asking, ...searching].map((record) => ({
         name: record.name,
-        state: 'asking',
+        state: "asking",
         found: 0,
       }));
       let reported = Promise.resolve();
@@ -520,7 +546,7 @@ const createIndexerService = ({
             const releases = await searchOne(record, search, isUrgent);
 
             await succeeded(record);
-            progress[index] = { name: record.name, state: 'answered', found: releases.length };
+            progress[index] = { name: record.name, state: "answered", found: releases.length };
             await report();
 
             return {
@@ -535,11 +561,16 @@ const createIndexerService = ({
               },
             };
           } catch (error) {
-            const problem = error instanceof IndexerFailure ? error.said : UNASKABLE;
+            const problem = error instanceof IndexerFailure ? error.translatable : UNASKABLE;
             const problemCode = error instanceof IndexerFailure ? error.problemCode : null;
 
-            await failed(record, problem, problemCode);
-            progress[index] = { name: record.name, state: 'failed', found: 0 };
+            await failed(
+              record,
+              problem,
+              problemCode,
+              error instanceof IndexerFailure ? error.pause : null,
+            );
+            progress[index] = { name: record.name, state: "failed", found: 0 };
             await report();
 
             return {
@@ -565,7 +596,7 @@ const createIndexerService = ({
           try {
             const releases = await searcher.search(search);
 
-            progress[index] = { name: searcher.name, state: 'answered', found: releases.length };
+            progress[index] = { name: searcher.name, state: "answered", found: releases.length };
             await report();
 
             return {
@@ -580,7 +611,7 @@ const createIndexerService = ({
               },
             };
           } catch (error) {
-            progress[index] = { name: searcher.name, state: 'failed', found: 0 };
+            progress[index] = { name: searcher.name, state: "failed", found: 0 };
             await report();
 
             return {
@@ -590,7 +621,7 @@ const createIndexerService = ({
                 indexerName: searcher.name,
                 found: 0,
                 tookMs: Date.now() - started,
-                problem: error instanceof IndexerFailure ? error.said : UNASKABLE,
+                problem: error instanceof IndexerFailure ? error.translatable : UNASKABLE,
                 problemCode: error instanceof IndexerFailure ? error.problemCode : null,
               },
             };
@@ -613,7 +644,7 @@ const createIndexerService = ({
             profile,
             search.runtimeMinutes,
             undefined,
-            search.mode === 'book',
+            search.mode === "book",
           ),
         ),
         new Map([...asking, ...searching].map((record) => [record.id, record.priority])),
@@ -624,7 +655,7 @@ const createIndexerService = ({
 
     download: async (id: string, url: string): Promise<ReleaseFile | null> => {
       if ((await searchers()).some((searcher) => searcher.id === id)) {
-        return { kind: 'found', ref: url };
+        return { kind: "found", ref: url };
       }
 
       const record = await store.find(id);
@@ -648,7 +679,7 @@ const createIndexerService = ({
       );
 
       if ((await searchers()).length > 0) {
-        protocols.add('soulseek');
+        protocols.add("soulseek");
       }
 
       return MUSIC_SOURCE_KINDS.filter((kind) => protocols.has(kind));
@@ -667,7 +698,7 @@ const createIndexerService = ({
                   id: record.id,
                   name: record.name,
                   problem: record.turnedOffBecause,
-                  problemCode: record.lastProblemCode ?? 'IndexerFailing',
+                  problemCode: record.lastProblemCode ?? "IndexerFailing",
                 },
               ]
             : record.isEnabled && record.failures >= failingAfter
@@ -676,8 +707,8 @@ const createIndexerService = ({
                     id: record.id,
                     name: record.name,
                     problem:
-                      record.lastProblem ?? saying('requests.indexers.indexerService.failing'),
-                    problemCode: record.lastProblemCode ?? 'IndexerFailing',
+                      record.lastProblem ?? toMessage("requests.indexers.indexerService.failing"),
+                    problemCode: record.lastProblemCode ?? "IndexerFailing",
                   },
                 ]
               : [],

@@ -1,17 +1,17 @@
-import { isAbsolute, join, resolve } from 'node:path';
-import type { Folder } from '@ValenceContracts/schemas/Folder';
-import type { FolderDisk } from '@ValenceServer/folders/FolderDisk';
+import { isAbsolute, join, resolve } from "node:path";
+import type { Folder } from "@ValenceContracts/schemas/Folder";
+import type { FolderDisk } from "@ValenceServer/folders/FolderDisk";
 
 const LONGEST_NAME = 255;
 
 type FolderCreation =
-  | { kind: 'created'; folder: Folder }
-  | { kind: 'relative' }
-  | { kind: 'badName' }
-  | { kind: 'exists' }
-  | { kind: 'missing' }
-  | { kind: 'readOnly' }
-  | { kind: 'denied' };
+  | { kind: "created"; folder: Folder }
+  | { kind: "relative" }
+  | { kind: "badName" }
+  | { kind: "exists" }
+  | { kind: "missing" }
+  | { kind: "readOnly" }
+  | { kind: "denied" };
 
 /**
  * Whether a name can be a single folder's name: something, not a way of walking to somewhere else,
@@ -21,10 +21,10 @@ type FolderCreation =
  * @returns Whether it will do.
  */
 const isFolderName = (name: string): boolean =>
-  name !== '' &&
+  name !== "" &&
   name.length <= LONGEST_NAME &&
-  name !== '.' &&
-  name !== '..' &&
+  name !== "." &&
+  name !== ".." &&
   !/[/\\\0]/.test(name);
 
 /**
@@ -48,19 +48,19 @@ const createFolder = async (
   requested: string,
 ): Promise<FolderCreation> => {
   if (!isAbsolute(parent)) {
-    return { kind: 'relative' };
+    return { kind: "relative" };
   }
 
   const name = requested.trim();
 
   if (!isFolderName(name)) {
-    return { kind: 'badName' };
+    return { kind: "badName" };
   }
 
   const path = join(resolve(parent), name);
   const made = await disk.makeDirectory(path);
 
-  return made === 'made' ? { kind: 'created', folder: { name, path } } : { kind: made };
+  return made === "made" ? { kind: "created", folder: { name, path } } : { kind: made };
 };
 
 export type { FolderCreation };

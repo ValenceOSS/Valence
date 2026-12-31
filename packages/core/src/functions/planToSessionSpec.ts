@@ -1,11 +1,11 @@
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
-import type { ToneMapping } from '@ValenceContracts/schemas/ToneMapping';
-import { selectEncoder } from '@ValenceCore/functions/selectEncoder';
-import type { Capabilities } from '@ValenceCore/functions/selectEncoder';
-import type { SegmentContainer } from './segmentContainerFor';
-import { audioEncoderOf } from './audioEncoderOf';
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
+import type { ToneMapping } from "@ValenceContracts/schemas/ToneMapping";
+import { selectEncoder } from "@ValenceCore/functions/selectEncoder";
+import type { Capabilities } from "@ValenceCore/functions/selectEncoder";
+import type { SegmentContainer } from "./segmentContainerFor";
+import { audioEncoderOf } from "./audioEncoderOf";
 
 type SessionSpec = {
   inputPath: string;
@@ -13,9 +13,9 @@ type SessionSpec = {
   segmentSeconds: number;
   hardwareAccel: string;
   video:
-    | { kind: 'copy' }
+    | { kind: "copy" }
     | {
-        kind: 'encode';
+        kind: "encode";
         encoder: string;
         maxBitrateKbps: number;
         maxWidth: number;
@@ -25,13 +25,13 @@ type SessionSpec = {
         squarePixels?: boolean;
       };
   audio:
-    | { kind: 'copy' }
-    | { kind: 'encode'; encoder: string; channels: number; maxBitrateKbps: number };
+    | { kind: "copy" }
+    | { kind: "encode"; encoder: string; channels: number; maxBitrateKbps: number };
   audioStreamIndex?: number;
   subtitles:
-    | { kind: 'none' }
+    | { kind: "none" }
     | {
-        kind: 'burnIn';
+        kind: "burnIn";
         subtitleIndex: number;
         isImageBased: boolean;
         subtitleFile?: string;
@@ -70,14 +70,14 @@ type PlanToSessionSpecOptions = {
 
 type SpecOutcome =
   | {
-      kind: 'ok';
+      kind: "ok";
       spec: SessionSpec;
-      warnings: Said[];
+      warnings: Message[];
       deliveredRange: string;
     }
-  | { kind: 'unsupported'; reason: Said };
+  | { kind: "unsupported"; reason: Message };
 
-const HDR_RANGES = new Set(['HDR10', 'HDR10Plus', 'HLG', 'DolbyVision']);
+const HDR_RANGES = new Set(["HDR10", "HDR10Plus", "HLG", "DolbyVision"]);
 
 /**
  * Decides whether a transcode has to convert HDR to SDR, and whether this server can actually do
@@ -93,18 +93,18 @@ const planToneMapping = (
   sourceRange: string,
   targetRange: string,
   capability: ToneMapping,
-): { toneMap?: ToneMapping; warnings: Said[]; deliveredRange: string } => {
+): { toneMap?: ToneMapping; warnings: Message[]; deliveredRange: string } => {
   const converting = HDR_RANGES.has(sourceRange) && !HDR_RANGES.has(targetRange);
 
   if (!converting) {
     return { warnings: [], deliveredRange: targetRange };
   }
 
-  if (capability === 'unavailable') {
+  if (capability === "unavailable") {
     return {
       deliveredRange: sourceRange,
       warnings: [
-        saying('core.planToSessionSpec.thisServerCannotToneMapSourceRange', { sourceRange }),
+        toMessage("core.planToSessionSpec.thisServerCannotToneMapSourceRange", { sourceRange }),
       ],
     };
   }
@@ -128,7 +128,7 @@ const planToSessionSpec = ({
   sourceRangeBase = null,
   sourceSize,
   capabilities,
-  forcedAccel = '',
+  forcedAccel = "",
   startSeconds,
   segmentSeconds,
   audioStreamIndex,
@@ -143,7 +143,7 @@ const planToSessionSpec = ({
   sourcePixelAspect = null,
   needsIdrKeyframes = false,
 }: PlanToSessionSpecOptions): SpecOutcome => {
-  const burnsIn = plan.subtitles.kind === 'burnIn' ? plan.subtitles : null;
+  const burnsIn = plan.subtitles.kind === "burnIn" ? plan.subtitles : null;
   const burnsInStream = burnsIn?.streamIndex ?? null;
   const isImageBased = burnsInStream !== null && imageSubtitleIndexes.includes(burnsInStream);
   const isDrawable = burnsIn !== null && (burnsInStream !== null || subtitleFile !== null);
@@ -155,37 +155,37 @@ const planToSessionSpec = ({
   const subtitleWarnings =
     burnsIn !== null && !canBurn
       ? [
-          saying(
+          toMessage(
             isImageBased
-              ? 'core.planToSessionSpec.cannotBurnImageSubtitles'
-              : 'core.planToSessionSpec.cannotBurnTextSubtitles',
+              ? "core.planToSessionSpec.cannotBurnImageSubtitles"
+              : "core.planToSessionSpec.cannotBurnTextSubtitles",
           ),
         ]
       : [];
 
   const mustBurnIn = isDrawable && canBurn;
 
-  const subtitles: SessionSpec['subtitles'] = !mustBurnIn
-    ? { kind: 'none' }
+  const subtitles: SessionSpec["subtitles"] = !mustBurnIn
+    ? { kind: "none" }
     : burnsInStream === null && subtitleFile !== null
-      ? { kind: 'burnIn', subtitleIndex: 0, isImageBased: false, subtitleFile }
+      ? { kind: "burnIn", subtitleIndex: 0, isImageBased: false, subtitleFile }
       : {
-          kind: 'burnIn',
+          kind: "burnIn",
           subtitleIndex: Math.max(0, subtitleIndexes.indexOf(burnsInStream ?? -1)),
           isImageBased,
         };
-  const needsVideoEncode = plan.video.kind === 'transcode' || mustBurnIn;
+  const needsVideoEncode = plan.video.kind === "transcode" || mustBurnIn;
 
   if (!needsVideoEncode) {
     return {
-      kind: 'ok',
+      kind: "ok",
       warnings: subtitleWarnings,
       deliveredRange: sourceRange,
       spec: {
         inputPath,
         startSeconds,
         segmentSeconds,
-        hardwareAccel: 'none',
+        hardwareAccel: "none",
         container,
         subtitles,
         ...(sourceSize === undefined ? {} : { sourceSize }),
@@ -193,34 +193,34 @@ const planToSessionSpec = ({
         ...(fallbackBitrateKbps === undefined ? {} : { fallbackBitrateKbps }),
         ...(audioStreamIndex === undefined ? {} : { audioStreamIndex }),
         ...(needsIdrKeyframes ? { needsIdrKeyframes } : {}),
-        video: { kind: 'copy' },
+        video: { kind: "copy" },
         audio:
-          plan.audio.kind === 'transcode'
+          plan.audio.kind === "transcode"
             ? {
-                kind: 'encode',
+                kind: "encode",
                 encoder: audioEncoderOf(plan.audio.codec),
                 channels: plan.audio.channels,
                 maxBitrateKbps: plan.audio.maxBitrateKbps,
               }
-            : { kind: 'copy' },
+            : { kind: "copy" },
       },
     };
   }
 
-  const targetCodec = plan.video.kind === 'transcode' ? plan.video.codec : 'h264';
+  const targetCodec = plan.video.kind === "transcode" ? plan.video.codec : "h264";
   const chosen =
     selectEncoder(capabilities, targetCodec, forcedAccel, sourceBitDepth) ??
-    selectEncoder(capabilities, 'h264', forcedAccel, sourceBitDepth);
+    selectEncoder(capabilities, "h264", forcedAccel, sourceBitDepth);
 
   if (chosen === null) {
     return {
-      kind: 'unsupported',
-      reason: saying('core.planToSessionSpec.thisServerHasNoWorkingEncoder', { targetCodec }),
+      kind: "unsupported",
+      reason: toMessage("core.planToSessionSpec.thisServerHasNoWorkingEncoder", { targetCodec }),
     };
   }
 
   const limits =
-    plan.video.kind === 'transcode'
+    plan.video.kind === "transcode"
       ? {
           maxBitrateKbps: plan.video.maxBitrateKbps,
           maxWidth: plan.video.maxWidth,
@@ -228,15 +228,15 @@ const planToSessionSpec = ({
         }
       : { maxBitrateKbps: 8000, maxWidth: 1920, maxHeight: 1080 };
 
-  const targetRange = plan.video.kind === 'transcode' ? plan.video.range : sourceRange;
+  const targetRange = plan.video.kind === "transcode" ? plan.video.range : sourceRange;
   const mapping = planToneMapping(
     sourceRange,
     targetRange,
-    capabilities.toneMapping ?? 'unavailable',
+    capabilities.toneMapping ?? "unavailable",
   );
 
   return {
-    kind: 'ok',
+    kind: "ok",
     warnings: [...mapping.warnings, ...subtitleWarnings],
     deliveredRange: mapping.deliveredRange,
     spec: {
@@ -252,7 +252,7 @@ const planToSessionSpec = ({
         ? {}
         : { sourceRange, ...(sourceRangeBase === null ? {} : { sourceRangeBase }) }),
       video: {
-        kind: 'encode',
+        kind: "encode",
         encoder: chosen.encoder,
         ...limits,
         ...(mapping.toneMap === undefined ? {} : { toneMap: mapping.toneMap }),
@@ -260,14 +260,14 @@ const planToSessionSpec = ({
         ...(sourcePixelAspect === null ? {} : { squarePixels: true }),
       },
       audio:
-        plan.audio.kind === 'transcode'
+        plan.audio.kind === "transcode"
           ? {
-              kind: 'encode',
+              kind: "encode",
               encoder: audioEncoderOf(plan.audio.codec),
               channels: plan.audio.channels,
               maxBitrateKbps: plan.audio.maxBitrateKbps,
             }
-          : { kind: 'copy' },
+          : { kind: "copy" },
     },
   };
 };

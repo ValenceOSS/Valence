@@ -1,10 +1,11 @@
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { PluginSurfaceView } from '@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView';
-import type { PluginPageDialogProps } from './PluginPageDialog.types';
-import { say } from '@ValenceI18n/say';
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { PluginSurfaceView } from "@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView";
+import type { PluginPageDialogProps } from "./PluginPageDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A page a plugin adds for administrators, raised over the plugins list.
@@ -14,26 +15,32 @@ import { say } from '@ValenceI18n/say';
  */
 const PluginPageDialog = ({ page, onClose }: PluginPageDialogProps) => (
   <Dialog
-    label={page?.title ?? say('screens.pluginsPanel.pluginPageDialog.pluginPage')}
-    isOpen={page !== null}
-    onClose={onClose}
+    label={page?.title ?? t("screens.pluginsPanel.pluginPageDialog.pluginPage")}
+    open={page !== null}
+    onOpenChange={(open) => {
+      if (!open) {
+        onClose();
+      }
+    }}
   >
     {page === null ? null : (
       <>
-        <DialogTitle title={page.title} />
+        <DialogHeader closeLabel={t("common.close")}>
+          <DialogTitle>{page.title}</DialogTitle>
+        </DialogHeader>
 
         <DialogContent>
           <PluginSurfaceView
-            place={{ kind: 'page', pluginId: page.pluginId, pageId: page.pageId }}
+            place={{ kind: "page", pluginId: page.pluginId, pageId: page.pageId }}
           />
         </DialogContent>
 
-        <DialogFooter dismiss={{ label: say('common.done'), onChoose: onClose }} />
+        <DialogFooter confirm={{ label: t("common.done"), onChoose: onClose }} />
       </>
     )}
   </Dialog>
 );
 
-PluginPageDialog.displayName = 'PluginPageDialog';
+PluginPageDialog.displayName = "PluginPageDialog";
 
 export { PluginPageDialog };

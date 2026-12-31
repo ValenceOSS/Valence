@@ -1,6 +1,6 @@
-import { isIP } from 'node:net';
+import { isIP } from "node:net";
 
-const SECOND_LEVEL_LABELS = new Set(['co', 'com', 'org', 'net', 'gov', 'edu', 'ac', 'or', 'ne']);
+const SECOND_LEVEL_LABELS = new Set(["co", "com", "org", "net", "gov", "edu", "ac", "or", "ne"]);
 
 /**
  * The part of a host a site's own subdomains share, taken as the last two labels, or the last
@@ -10,16 +10,16 @@ const SECOND_LEVEL_LABELS = new Set(['co', 'com', 'org', 'net', 'gov', 'edu', 'a
  * @returns The shared part, or the host itself where it is an address or has no subdomain.
  */
 const sharedDomainOf = (hostname: string): string => {
-  if (isIP(hostname.replace(/^\[|\]$/g, '')) !== 0) {
+  if (isIP(hostname.replace(/^\[|\]$/g, "")) !== 0) {
     return hostname;
   }
 
-  const labels = hostname.split('.');
-  const last = labels.at(-1) ?? '';
-  const before = labels.at(-2) ?? '';
+  const labels = hostname.split(".");
+  const last = labels.at(-1) ?? "";
+  const before = labels.at(-2) ?? "";
   const keep = last.length === 2 && SECOND_LEVEL_LABELS.has(before) ? 3 : 2;
 
-  return labels.slice(-keep).join('.');
+  return labels.slice(-keep).join(".");
 };
 
 /**
@@ -48,7 +48,7 @@ const createSiteHostCheck = (siteLink: string, links: readonly string[]) => {
 
     return (
       own.has(host) ||
-      (shared !== null && shared.includes('.') && (host === shared || host.endsWith(`.${shared}`)))
+      (shared !== null && shared.includes(".") && (host === shared || host.endsWith(`.${shared}`)))
     );
   };
 };

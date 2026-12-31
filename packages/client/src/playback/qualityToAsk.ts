@@ -1,5 +1,5 @@
-import type { AutoRung } from '@ValenceClient/playback/decideAutoQuality';
-import type { QualityPreference } from '@ValenceClient/playback/qualityPreference';
+import type { AutoRung } from "@ValenceClient/playback/decideAutoQuality";
+import type { QualityPreference } from "@ValenceClient/playback/qualityPreference";
 
 /**
  * The quality a session is asked for: the step automatic quality is on wherever somebody chose
@@ -16,7 +16,7 @@ const qualityToAsk = (
   autoRung: AutoRung,
   sharpest: string | null,
 ): QualityPreference =>
-  requested === 'auto' || (requested !== 'original' && requested === sharpest)
+  requested === "auto" || (requested !== "original" && requested === sharpest)
     ? autoRung
     : requested;
 

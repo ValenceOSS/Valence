@@ -1,14 +1,14 @@
-import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import { PermissionSchema as PluginPermissionSchema } from '@ValenceSDK/manifest/PermissionSchema';
-import { PluginNodeSchema } from './Permission';
-import { ReleaseProtocolSchema } from './Indexer';
-import { IconNameSchema } from '@ValenceSDK/surface/IconNameSchema';
-import { PluginThemeSchema } from '@ValenceSDK/theme/PluginThemeSchema';
-import { SurfaceSchema } from '@ValenceSDK/surface/SurfaceSchema';
-import { MediaSummarySchema } from './Library';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { PermissionSchema as PluginPermissionSchema } from "@ValenceSDK/manifest/PermissionSchema";
+import { PluginNodeSchema } from "./Permission";
+import { ReleaseProtocolSchema } from "./Indexer";
+import { IconNameSchema } from "@ValenceSDK/surface/IconNameSchema";
+import { PluginThemeSchema } from "@ValenceSDK/theme/PluginThemeSchema";
+import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
+import { MediaSummarySchema } from "./Library";
 
-const PluginTrustSchema = z.enum(['official', 'trusted', 'unsigned']);
+const PluginTrustSchema = z.enum(["official", "trusted", "unsigned"]);
 
 const TrustedKeyIdSchema = z.string().regex(/^[a-z0-9-]{1,40}$/);
 
@@ -22,7 +22,7 @@ const TrustedKeysSchema = z.object({ keys: z.array(TrustedKeySchema).max(20) });
 const PluginSettingSchema = z.object({
   id: z.string(),
   label: z.string(),
-  kind: z.enum(['text', 'secret', 'toggle', 'select', 'number', 'address']),
+  kind: z.enum(["text", "secret", "toggle", "select", "number", "address"]),
   help: z.string().nullable(),
   link: z.object({ label: z.string(), url: z.string() }).nullable().default(null),
   options: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
@@ -42,8 +42,9 @@ const PluginSummarySchema = z.object({
   iconUrl: z.string().nullable(),
   trust: PluginTrustSchema,
   permissions: z.array(PluginPermissionSchema),
+  isSuitableForChildren: z.boolean().default(false),
   pages: z.array(
-    z.object({ id: z.string(), title: z.string(), placement: z.enum(['account', 'admin']) }),
+    z.object({ id: z.string(), title: z.string(), placement: z.enum(["account", "admin"]) }),
   ),
   panels: z.array(z.object({ id: z.string(), title: z.string(), on: z.string() })),
   themes: z.array(z.object({ id: z.string(), name: z.string() })),
@@ -57,8 +58,8 @@ const PluginSummarySchema = z.object({
 
 const InstalledPluginSchema = PluginSummarySchema.extend({
   isEnabled: z.boolean(),
-  state: z.enum(['running', 'stopped', 'failed', 'idle', 'upgrading']),
-  problem: SaidSchema.nullable(),
+  state: z.enum(["running", "stopped", "failed", "idle", "upgrading"]),
+  problem: MessageSchema.nullable(),
   settings: z.array(PluginSettingSchema),
   installedAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
@@ -75,8 +76,8 @@ const InstalledPluginsSchema = z.object({
 
 const CatalogueListingSchema = z.object({
   isReachable: z.boolean(),
-  problem: SaidSchema.nullable(),
-  signedBy: z.enum(['official', 'trusted']).nullable().default(null),
+  problem: MessageSchema.nullable(),
+  signedBy: z.enum(["official", "trusted"]).nullable().default(null),
   plugins: z.array(
     z.object({
       id: z.string(),
@@ -84,7 +85,7 @@ const CatalogueListingSchema = z.object({
       description: z.string(),
       author: z.string(),
       version: z.string(),
-      kinds: z.array(z.enum(['extension', 'theme'])),
+      kinds: z.array(z.enum(["extension", "theme"])),
       permissions: z.array(PluginPermissionSchema),
       iconUrl: z.string().nullable(),
       sourceUrl: z.string(),
@@ -110,7 +111,7 @@ const PluginContributionsSchema = z.object({
       pluginName: z.string(),
       pageId: z.string(),
       title: z.string(),
-      placement: z.enum(['account', 'admin']),
+      placement: z.enum(["account", "admin"]),
       icon: IconNameSchema.nullable(),
     }),
   ),
@@ -226,7 +227,7 @@ const PluginRemovalSchema = z.object({
 
 const PluginChangeSchema = z.object({
   pluginId: z.string(),
-  change: z.enum(['installed', 'updated', 'enabled', 'disabled', 'settings', 'removed']),
+  change: z.enum(["installed", "updated", "enabled", "disabled", "settings", "removed"]),
 });
 
 const PluginActAnswerSchema = z.object({

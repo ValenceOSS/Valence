@@ -1,6 +1,6 @@
-import { readRefusal } from '@ValenceClient/admin/readRefusal';
-import { say } from '@ValenceI18n/say';
-import { profilesAddress } from './profilesAddress';
+import { readRefusal } from "@ValenceClient/admin/readRefusal";
+import { t } from "@ValenceI18n/t";
+import { profilesAddress } from "./profilesAddress";
 
 /**
  * Asks the server for a change to an account's profiles, at the account's own address or, for an
@@ -15,7 +15,7 @@ import { profilesAddress } from './profilesAddress';
  */
 const changeProfiles = async (change: {
   path: string;
-  method: 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  method: "POST" | "PUT" | "PATCH" | "DELETE";
   body?: object;
   accountId?: string;
 }): Promise<string | null> => {
@@ -23,11 +23,11 @@ const changeProfiles = async (change: {
     method: change.method,
     ...(change.body === undefined
       ? {}
-      : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(change.body) }),
+      : { headers: { "content-type": "application/json" }, body: JSON.stringify(change.body) }),
   }).catch(() => null);
 
   if (response === null) {
-    return say('common.valenceCouldNotBeReached');
+    return t("common.valenceCouldNotBeReached");
   }
 
   return (await readRefusal(response))?.message ?? null;

@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { useVideoPlayer, VideoView } from 'expo-video';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { readPreviewState } from '@ValenceClient/playback/readPreviewState';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { onTheServer } from '@ValenceTv/platform/theServersOrigin';
-import { signedHeaders } from '@ValenceTv/platform/theSessionToken';
-import type { PreviewBackdropProps } from './PreviewBackdrop.types';
-import { videoFill } from '@ValenceTv/theme/videoFill';
+import { useEffect, useRef, useState } from "react";
+import { Animated, StyleSheet, View } from "react-native";
+import { useVideoPlayer, VideoView } from "expo-video";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { readPreviewState } from "@ValenceClient/playback/readPreviewState";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
+import { signedHeaders } from "@ValenceTv/platform/theSessionToken";
+import type { PreviewBackdropProps } from "./PreviewBackdrop.types";
+import { videoFill } from "@ValenceTv/theme/videoFill";
 
 const SETTLES_MS = 2500;
 
@@ -44,7 +44,7 @@ const PreviewBackdrop = ({ mediaId, stillPath, isPlaying, style }: PreviewBackdr
   });
 
   useEffect(() => {
-    const playing = player.addListener('playingChange', ({ isPlaying: isOn }) => {
+    const playing = player.addListener("playingChange", ({ isPlaying: isOn }) => {
       Animated.timing(shown, {
         toValue: isOn ? 1 : 0,
         duration: isOn ? FADES_IN_MS : FADES_OUT_MS,
@@ -76,7 +76,7 @@ const PreviewBackdrop = ({ mediaId, stillPath, isPlaying, style }: PreviewBackdr
       }
 
       void readPreviewState(address).then(async (state) => {
-        if (wasAbandoned() || state !== 'ready') {
+        if (wasAbandoned() || state !== "ready") {
           return;
         }
 
@@ -113,10 +113,10 @@ const PreviewBackdrop = ({ mediaId, stillPath, isPlaying, style }: PreviewBackdr
   );
 };
 
-PreviewBackdrop.displayName = 'PreviewBackdrop';
+PreviewBackdrop.displayName = "PreviewBackdrop";
 
 const styles = StyleSheet.create({
-  frame: { overflow: 'hidden' },
+  frame: { overflow: "hidden" },
 });
 
 export { PreviewBackdrop };

@@ -1,0 +1,50 @@
+@utility bg-dialog-edged {
+  background:
+    linear-gradient(var(--color-panel-card), var(--color-panel-card)) padding-box,
+    linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--edge) 88%, white),
+        var(--edge) 60%,
+        color-mix(in oklab, var(--edge) 50%, transparent)
+      )
+      border-box;
+}
+
+@utility text-avatar-ink {
+  color: oklch(from var(--avatar) clamp(0.18, (0.68 - l) * 999, 0.99) 0 0);
+}
+@utility bg-hue {
+  background-color: hsl(var(--hue) 100% 50%);
+}
+
+@utility rounded-mark {
+  border-radius: calc(10px * var(--round));
+
+  @supports (corner-shape: squircle) {
+    corner-shape: squircle;
+  }
+}
+
+@utility rounded-thumb {
+  border-radius: calc(20px * var(--round));
+
+  @supports (corner-shape: squircle) {
+    corner-shape: squircle;
+  }
+}
+
+@utility rounded-tile {
+  border-radius: calc(28px * var(--round));
+
+  @supports (corner-shape: squircle) {
+    corner-shape: squircle;
+  }
+}
+
+@utility rounded-panel {
+  border-radius: calc(48px * var(--round));
+
+  @supports (corner-shape: squircle) {
+    corner-shape: squircle;
+  }
+}

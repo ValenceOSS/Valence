@@ -1,10 +1,10 @@
-import { ChevronDown as ChevronDownIcon, Clock as ClockIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { defaultLogView } from '@ValenceClient/admin/defaultLogView';
-import { LOG_RANGES } from '@ValenceClient/admin/logRanges';
-import type { TimeRangeMenuProps } from './TimeRangeMenu.types';
-import { say } from '@ValenceI18n/say';
+import { ChevronDown as ChevronDownIcon, Clock as ClockIcon } from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceUI/Icon";
+import { OptionMenu } from "@ValenceUI/OptionMenu";
+import { defaultLogView } from "@ValenceClient/admin/defaultLogView";
+import { LOG_RANGES } from "@ValenceClient/admin/logRanges";
+import type { TimeRangeMenuProps } from "./TimeRangeMenu.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The stretch of time the page is looking at, chosen from the same menu wherever it is asked for.
@@ -24,14 +24,14 @@ const TimeRangeMenu = ({ search, onSearchChange }: TimeRangeMenuProps) => {
 
   return (
     <OptionMenu
-      label={say('screens.observabilityPage.timeRangeMenu.timeRange')}
+      label={t("screens.observabilityPage.timeRangeMenu.timeRange")}
       size="sm"
       triggerShape="field"
       className="w-auto"
       groups={[
         {
-          name: say('screens.observabilityPage.timeRangeMenu.timeRange'),
-          selectedId: isZoomed ? '' : range,
+          name: t("screens.observabilityPage.timeRangeMenu.timeRange"),
+          selectedId: isZoomed ? "" : range,
           onSelect: (id) => {
             const found = LOG_RANGES.find((one) => one.id === id);
 
@@ -51,8 +51,8 @@ const TimeRangeMenu = ({ search, onSearchChange }: TimeRangeMenuProps) => {
           <Icon of={ClockIcon} size={15} className="shrink-0" />
           <span className="truncate">
             {isZoomed
-              ? say('screens.observabilityPage.timeRangeMenu.zoomedIn')
-              : (LOG_RANGES.find((one) => one.id === range)?.label ?? say('common.time'))}
+              ? t("screens.observabilityPage.timeRangeMenu.zoomedIn")
+              : (LOG_RANGES.find((one) => one.id === range)?.label ?? t("common.time"))}
           </span>
           <Icon of={ChevronDownIcon} size={14} className="valence-chevron shrink-0" />
         </>
@@ -61,6 +61,6 @@ const TimeRangeMenu = ({ search, onSearchChange }: TimeRangeMenuProps) => {
   );
 };
 
-TimeRangeMenu.displayName = 'TimeRangeMenu';
+TimeRangeMenu.displayName = "TimeRangeMenu";
 
 export { TimeRangeMenu };

@@ -1,4 +1,4 @@
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
 
 /**
  * Finds the chapter a moment falls in, and which one it is counting from one. A file that marks a

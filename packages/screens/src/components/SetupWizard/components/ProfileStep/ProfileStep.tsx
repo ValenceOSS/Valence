@@ -1,16 +1,16 @@
-import { useQuery } from '@tanstack/react-query';
-import { ArrowRight as ArrowRightIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SettingList } from '@ValenceUI/SettingList';
-import { Spinner } from '@ValenceUI/Spinner';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { say } from '@ValenceI18n/say';
-import { IdentityRows } from '@ValenceScreens/components/IdentityRows/IdentityRows';
-import { LanguageRow } from '@ValenceScreens/components/LanguageRow/LanguageRow';
-import { DeviceLookRows } from '@ValenceScreens/components/DeviceLookRows/DeviceLookRows';
-import { SetupStepFrame } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame';
-import type { ProfileStepProps } from './ProfileStep.types';
+import { useQuery } from "@tanstack/react-query";
+import { ArrowRight as ArrowRightIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { SettingList } from "@ValenceUI/SettingList";
+import { Spinner } from "@ValenceUI/Spinner";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { t } from "@ValenceI18n/t";
+import { IdentityRows } from "@ValenceScreens/components/IdentityRows/IdentityRows";
+import { LanguageRow } from "@ValenceScreens/components/LanguageRow/LanguageRow";
+import { DeviceLookRows } from "@ValenceScreens/components/DeviceLookRows/DeviceLookRows";
+import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
+import type { ProfileStepProps } from "./ProfileStep.types";
 
 /**
  * The administrator's own profile, edited with the same rows their account offers: the name
@@ -25,17 +25,17 @@ const ProfileStep = ({ onContinue }: ProfileStepProps) => {
 
   return (
     <SetupStepFrame
-      title={say('screens.setupWizard.profileStep.yourProfile')}
-      lead={say('screens.setupWizard.profileStep.howYouAppearHere')}
+      title={t("screens.setupWizard.profileStep.yourProfile")}
+      lead={t("screens.setupWizard.profileStep.howYouAppearHere")}
       actions={
         <Button variant="confirm" size="lg" disabled={asked.isPending} onClick={onContinue}>
-          {say('common.continue')}
+          {t("common.continue")}
           <Icon of={ArrowRightIcon} size={16} />
         </Button>
       }
     >
       {asked.isPending ? (
-        <Spinner size="sm" label={say('screens.setupWizard.profileStep.readingYourProfile')} />
+        <Spinner size="sm" label={t("screens.setupWizard.profileStep.readingYourProfile")} />
       ) : (
         <SettingList>
           <IdentityRows />
@@ -47,6 +47,6 @@ const ProfileStep = ({ onContinue }: ProfileStepProps) => {
   );
 };
 
-ProfileStep.displayName = 'ProfileStep';
+ProfileStep.displayName = "ProfileStep";
 
 export { ProfileStep };

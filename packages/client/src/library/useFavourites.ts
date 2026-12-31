@@ -1,8 +1,8 @@
-import { useMemo } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { setBookFavourite, setFavourite } from '@ValenceClient/library/fetchFavourites';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
+import { useMemo } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { setBookFavourite, setFavourite } from "@ValenceClient/library/fetchFavourites";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 
 type Favourites = {
   kept: Set<string>;
@@ -33,11 +33,11 @@ type Favourites = {
  * @param what - Whether the list is of things to watch and listen to, or of books.
  * @returns What they have kept, and how to change it.
  */
-const useFavourites = (watcherId: string | null, what: 'media' | 'books' = 'media'): Favourites => {
+const useFavourites = (watcherId: string | null, what: "media" | "books" = "media"): Favourites => {
   const cache = useQueryClient();
   const asked =
-    what === 'books' ? viewingQueries.keptBooks(watcherId) : viewingQueries.favourites(watcherId);
-  const keep = what === 'books' ? setBookFavourite : setFavourite;
+    what === "books" ? viewingQueries.keptBooks(watcherId) : viewingQueries.favourites(watcherId);
+  const keep = what === "books" ? setBookFavourite : setFavourite;
   const held = useQuery(asked);
 
   const kept = useMemo(() => new Set(held.data ?? []), [held.data]);

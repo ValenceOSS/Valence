@@ -1,5 +1,5 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { FileGroup as Group } from '@ValenceScreens/components/ReencodeDialog/groupIntoThings';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { FileGroup as Group } from "@ValenceScreens/components/ReencodeDialog/groupIntoThings";
 
 type FileGroupProps = {
   group: Group;

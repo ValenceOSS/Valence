@@ -1,9 +1,9 @@
-import type { Heard } from '@ValenceClient/books/heardLast';
-import type { PartyInvitation } from '@ValenceClient/party/readPartyInvitation';
-import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import type { APage } from '@ValenceMobile/components/SignedIn/SignedIn.types';
+import type { Heard } from "@ValenceClient/books/heardLast";
+import type { PartyInvitation } from "@ValenceClient/party/readPartyInvitation";
+import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
+import type { APage } from "@ValenceMobile/components/SignedIn/SignedIn.types";
 
 type TheWaysOut = {
   open: (page: APage) => void;
@@ -34,6 +34,7 @@ type APageInTheStackProps = {
   ways: TheWaysOut;
   isCovered: boolean;
   mayRequest: boolean;
+  mayJoinParties?: boolean;
   watchParty: WatchPartyState | null;
 };
 

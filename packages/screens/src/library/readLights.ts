@@ -1,5 +1,5 @@
-import type { MoodLight } from '@ValenceUI/MoodBackground.types';
-import { lightsOfPixels, READ_AT } from '@ValenceCore/pictures/lightsOfPixels';
+import type { MoodLight } from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
+import { lightsOfPixels, READ_AT } from "@ValenceCore/pictures/lightsOfPixels";
 
 /**
  * Reads the colours that stand for an image, by drawing it very small and reading what is left the
@@ -14,12 +14,12 @@ import { lightsOfPixels, READ_AT } from '@ValenceCore/pictures/lightsOfPixels';
  */
 const readLights = (source: CanvasImageSource): MoodLight[] => {
   try {
-    const canvas = document.createElement('canvas');
+    const canvas = document.createElement("canvas");
 
     canvas.width = READ_AT;
     canvas.height = READ_AT;
 
-    const context = canvas.getContext('2d', { willReadFrequently: true });
+    const context = canvas.getContext("2d", { willReadFrequently: true });
 
     if (context === null) {
       return [];

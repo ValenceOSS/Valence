@@ -1,10 +1,10 @@
-import { say } from '@ValenceI18n/say';
-import { escapeHtml } from '@ValenceServer/text/escapeHtml';
-import type { EmailContent, RenderedEmail } from './EmailContent';
+import { t } from "@ValenceI18n/t";
+import { escapeHtml } from "@ValenceServer/text/escapeHtml";
+import type { EmailContent, RenderedEmail } from "./EmailContent";
 
-const PARAGRAPH_STYLE = 'margin: 0 0 16px; line-height: 1.5';
+const PARAGRAPH_STYLE = "margin: 0 0 16px; line-height: 1.5";
 
-const BUTTON_COLOUR = '#2a5bd7';
+const BUTTON_COLOUR = "#2a5bd7";
 
 /**
  * How the email's one button is drawn, in the server's own accent where it has one.
@@ -15,7 +15,7 @@ const BUTTON_COLOUR = '#2a5bd7';
 const buttonStyle = (colour: string): string =>
   `display: inline-block; padding: 12px 20px; border-radius: 8px; background: ${colour}; color: #ffffff; text-decoration: none; font-weight: 600`;
 
-const FAINT_STYLE = 'margin: 0 0 16px; line-height: 1.5; color: #6b7280; font-size: 13px';
+const FAINT_STYLE = "margin: 0 0 16px; line-height: 1.5; color: #6b7280; font-size: 13px";
 
 /**
  * Lays an email out twice, as plain text and as simple HTML with everything escaped, so a mail
@@ -34,9 +34,9 @@ const renderEmail = (
   const { subject, heading, paragraphs, action, afterAction } = content;
   const signed =
     brand.name === null
-      ? say('server.email.renderEmail.sentByValenceAt', { server })
-      : say('server.email.renderEmail.sentByNameAt', { name: brand.name, server });
-  const fallback = say('server.email.renderEmail.ifTheButtonDoesNotWork');
+      ? t("server.email.renderEmail.sentByValenceAt", { server })
+      : t("server.email.renderEmail.sentByNameAt", { name: brand.name, server });
+  const fallback = t("server.email.renderEmail.ifTheButtonDoesNotWork");
 
   const text = [
     heading,
@@ -44,14 +44,14 @@ const renderEmail = (
     ...(action === null ? [] : [`${action.label}:\n${action.url}`]),
     ...afterAction,
     signed,
-  ].join('\n\n');
+  ].join("\n\n");
 
   const paragraph = (words: string, style = PARAGRAPH_STYLE): string =>
     `<p style="${style}">${escapeHtml(words)}</p>`;
 
   const html = [
-    '<!doctype html>',
-    '<html>',
+    "<!doctype html>",
+    "<html>",
     '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>',
     '<body style="margin: 0; padding: 24px 16px; font-family: system-ui, -apple-system, sans-serif; color: #111827; background: #ffffff">',
     '<div style="max-width: 32rem; margin: 0 auto">',
@@ -66,10 +66,10 @@ const renderEmail = (
         ]),
     ...afterAction.map((words) => paragraph(words)),
     paragraph(signed, FAINT_STYLE),
-    '</div>',
-    '</body>',
-    '</html>',
-  ].join('\n');
+    "</div>",
+    "</body>",
+    "</html>",
+  ].join("\n");
 
   return { subject, text, html };
 };

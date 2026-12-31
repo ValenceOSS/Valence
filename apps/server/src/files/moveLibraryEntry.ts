@@ -1,11 +1,11 @@
-import { access, rename, stat } from 'node:fs/promises';
-import { basename, dirname, join, resolve } from 'node:path';
-import { diskRefusalOf } from '@ValenceServer/files/diskRefusalOf';
-import { libraryOf } from '@ValenceServer/files/libraryOf';
-import { staysInsideLibrary } from '@ValenceServer/files/staysInsideLibrary';
-import { isUnderAny } from '@ValenceServer/library/isUnderAny';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { LibraryEntryChange } from '@ValenceServer/files/LibraryEntryChange';
+import { access, rename, stat } from "node:fs/promises";
+import { basename, dirname, join, resolve } from "node:path";
+import { diskRefusalOf } from "@ValenceServer/files/diskRefusalOf";
+import { libraryOf } from "@ValenceServer/files/libraryOf";
+import { staysInsideLibrary } from "@ValenceServer/files/staysInsideLibrary";
+import { isUnderAny } from "@ValenceServer/library/isUnderAny";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { LibraryEntryChange } from "@ValenceServer/files/LibraryEntryChange";
 
 /**
  * Whether something is already at a path.
@@ -40,55 +40,55 @@ const moveLibraryEntry = async (
   const source = libraryOf(libraries, from);
 
   if (source !== null && from === resolve(source.path)) {
-    return { kind: 'root' };
+    return { kind: "root" };
   }
 
   if (source === null || !(await staysInsideLibrary(source, dirname(from)))) {
-    return { kind: 'outside' };
+    return { kind: "outside" };
   }
 
   if (
-    'name' in to &&
-    (to.name.trim() === '' ||
-      to.name === '.' ||
-      to.name === '..' ||
+    "name" in to &&
+    (to.name.trim() === "" ||
+      to.name === "." ||
+      to.name === ".." ||
       /[\\/]/.test(to.name) ||
       to.name !== to.name.trim())
   ) {
-    return { kind: 'badName' };
+    return { kind: "badName" };
   }
 
-  const into = 'into' in to ? resolve(to.into) : dirname(from);
+  const into = "into" in to ? resolve(to.into) : dirname(from);
   const target = libraryOf(libraries, into);
-  const destination = join(into, 'name' in to ? to.name : basename(from));
+  const destination = join(into, "name" in to ? to.name : basename(from));
 
   if (target === null || !(await staysInsideLibrary(target, into))) {
-    return { kind: 'outside' };
+    return { kind: "outside" };
   }
 
   if (isUnderAny(into, [from])) {
-    return { kind: 'intoItself' };
+    return { kind: "intoItself" };
   }
 
   try {
     if (!(await stat(into)).isDirectory()) {
-      return { kind: 'missing' };
+      return { kind: "missing" };
     }
 
     if (destination !== from && (await isThere(destination))) {
-      return { kind: 'exists' };
+      return { kind: "exists" };
     }
 
     await rename(from, destination);
 
     return {
-      kind: 'changed',
+      kind: "changed",
       path: destination,
       libraryIds: [...new Set([source.id, target.id])],
     };
   } catch (error) {
-    if (error instanceof Error && 'code' in error && error.code === 'EXDEV') {
-      return { kind: 'otherDisk' };
+    if (error instanceof Error && "code" in error && error.code === "EXDEV") {
+      return { kind: "otherDisk" };
     }
 
     return diskRefusalOf(error instanceof Error ? error : null);

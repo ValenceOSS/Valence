@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { whySearchFailed } from '@ValenceClient/query/whySearchFailed';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import { useQuery } from "@tanstack/react-query";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { whySearchFailed } from "@ValenceClient/query/whySearchFailed";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 type DiscoverFound = {
   films: CatalogueTitle[];
@@ -31,13 +31,13 @@ const useDiscoverSearch = (query: string): DiscoverFound => {
   const kinds = useRequestableKinds();
   const mayAsk = (kind: MediaRequestKind) =>
     kinds.has(kind) &&
-    (kind === 'artist' || kind === 'album' ? may('requests.askMusic') : may('requests.ask'));
-  const films = useQuery(requestsQueries.askableSearch(query, 'film', mayAsk('film')));
-  const shows = useQuery(requestsQueries.askableSearch(query, 'series', mayAsk('series')));
-  const artists = useQuery(requestsQueries.askableSearch(query, 'artist', mayAsk('artist')));
-  const books = useQuery(requestsQueries.askableSearch(query, 'book', mayAsk('book')));
+    (kind === "artist" || kind === "album" ? may("requests.askMusic") : may("requests.ask"));
+  const films = useQuery(requestsQueries.askableSearch(query, "film", mayAsk("film")));
+  const shows = useQuery(requestsQueries.askableSearch(query, "series", mayAsk("series")));
+  const artists = useQuery(requestsQueries.askableSearch(query, "artist", mayAsk("artist")));
+  const books = useQuery(requestsQueries.askableSearch(query, "book", mayAsk("book")));
   const notHere = (titles: CatalogueTitle[] | undefined) =>
-    (titles ?? []).filter((title) => title.standing.status !== 'library');
+    (titles ?? []).filter((title) => title.standing.status !== "library");
   const found = {
     films: notHere(films.data),
     shows: notHere(shows.data),

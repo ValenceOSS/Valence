@@ -6,8 +6,8 @@
  */
 const wordsOf = (text: string): string[] =>
   text
-    .split(',')
+    .split(",")
     .map((word) => word.trim())
-    .filter((word) => word !== '');
+    .filter((word) => word !== "");
 
 export { wordsOf };

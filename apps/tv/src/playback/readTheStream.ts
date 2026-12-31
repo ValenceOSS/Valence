@@ -1,5 +1,5 @@
-import type { VideoPlayer } from 'expo-video';
-import type { StreamReading } from '@ValenceClient/playback/describeStreamStats';
+import type { VideoPlayer } from "expo-video";
+import type { StreamReading } from "@ValenceClient/playback/describeStreamStats";
 
 /**
  * Reads what the television's player says about the stream at this moment: where it is, how far it
@@ -9,7 +9,7 @@ import type { StreamReading } from '@ValenceClient/playback/describeStreamStats'
  * @returns The reading, with whatever the player does not report left empty.
  */
 const readTheStream = (
-  player: Pick<VideoPlayer, 'currentTime' | 'bufferedPosition' | 'videoTrack'>,
+  player: Pick<VideoPlayer, "currentTime" | "bufferedPosition" | "videoTrack">,
 ): StreamReading => {
   const track = player.videoTrack;
 

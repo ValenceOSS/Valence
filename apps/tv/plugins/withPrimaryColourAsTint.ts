@@ -1,16 +1,16 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   AndroidConfig,
   withAndroidStyles,
   withDangerousMod,
   withXcodeProject,
-} from 'expo/config-plugins.js';
-import type { ConfigPlugin } from 'expo/config-plugins.js';
+} from "expo/config-plugins.js";
+import type { ConfigPlugin } from "expo/config-plugins.js";
 
-const ACCENT = 'AccentColor';
+const ACCENT = "AccentColor";
 
-const ANDROID_TINTS = ['colorAccent', 'colorControlActivated'] as const;
+const ANDROID_TINTS = ["colorAccent", "colorControlActivated"] as const;
 
 /**
  * The colour set Xcode reads a tint from, for a colour written `#rrggbb`.
@@ -26,14 +26,14 @@ const colourSetOf = (hex: string): string => {
     {
       colors: [
         {
-          idiom: 'universal',
+          idiom: "universal",
           color: {
-            'color-space': 'srgb',
-            components: { red: channel(1), green: channel(3), blue: channel(5), alpha: '1.000' },
+            "color-space": "srgb",
+            components: { red: channel(1), green: channel(3), blue: channel(5), alpha: "1.000" },
           },
         },
       ],
-      info: { author: 'valence', version: 1 },
+      info: { author: "valence", version: 1 },
     },
     null,
     2,
@@ -50,21 +50,21 @@ const colourSetOf = (hex: string): string => {
  * @returns The config, set to tint in it.
  */
 const withPrimaryColourAsTint: ConfigPlugin = (config) => {
-  const tint = config.primaryColor ?? '#ffffff';
+  const tint = config.primaryColor ?? "#ffffff";
 
   const withTheIosAccent = withXcodeProject(
     withDangerousMod(config, [
-      'ios',
+      "ios",
       (asked) => {
         const colourSet = join(
           asked.modRequest.platformProjectRoot,
-          asked.modRequest.projectName ?? '',
-          'Images.xcassets',
+          asked.modRequest.projectName ?? "",
+          "Images.xcassets",
           `${ACCENT}.colorset`,
         );
 
         mkdirSync(colourSet, { recursive: true });
-        writeFileSync(join(colourSet, 'Contents.json'), colourSetOf(tint));
+        writeFileSync(join(colourSet, "Contents.json"), colourSetOf(tint));
 
         return Promise.resolve(asked);
       },
@@ -74,8 +74,8 @@ const withPrimaryColourAsTint: ConfigPlugin = (config) => {
 
       for (const configuration of Object.values(configurations)) {
         if (
-          typeof configuration === 'object' &&
-          typeof configuration.buildSettings.ASSETCATALOG_COMPILER_APPICON_NAME === 'string'
+          typeof configuration === "object" &&
+          typeof configuration.buildSettings.ASSETCATALOG_COMPILER_APPICON_NAME === "string"
         ) {
           configuration.buildSettings.ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = ACCENT;
         }
@@ -91,7 +91,7 @@ const withPrimaryColourAsTint: ConfigPlugin = (config) => {
         add: true,
         parent: AndroidConfig.Styles.getAppThemeGroup(),
         name,
-        value: '@color/colorPrimary',
+        value: "@color/colorPrimary",
       });
     }
 

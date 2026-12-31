@@ -1,12 +1,12 @@
-import { bookHasSomethingStillThere } from '@ValenceServer/visibility/bookHasSomethingStillThere';
-import { heldOnThisServer } from '@ValenceServer/visibility/heldOnThisServer';
-import { artistHasSomethingStillThere } from '@ValenceServer/visibility/artistHasSomethingStillThere';
-import { albumHasSomethingStillThere } from '@ValenceServer/visibility/albumHasSomethingStillThere';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { and, eq, isNotNull, isNull } from 'drizzle-orm';
-import { book, library, mediaItem, musicAlbum, musicArtist, series } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { HeldTitle } from '@ValenceServer/requests/titles/HeldTitle';
+import { bookHasSomethingStillThere } from "@ValenceServer/visibility/bookHasSomethingStillThere";
+import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
+import { artistHasSomethingStillThere } from "@ValenceServer/visibility/artistHasSomethingStillThere";
+import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasSomethingStillThere";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { and, eq, isNotNull, isNull } from "drizzle-orm";
+import { book, library, mediaItem, musicAlbum, musicArtist, series } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { HeldTitle } from "@ValenceServer/requests/titles/HeldTitle";
 
 /**
  * Reads a moment as the contract writes it, saying nothing where there is none.
@@ -50,7 +50,7 @@ const createDatabaseHeldTitles = (db: AnyValenceDatabase) => async (): Promise<H
       .innerJoin(library, eq(library.id, mediaItem.libraryId))
       .where(
         and(
-          eq(library.kind, 'movies'),
+          eq(library.kind, "movies"),
           heldOnThisServer(),
           isStillThere(),
           isNull(mediaItem.seriesId),
@@ -163,14 +163,14 @@ const createDatabaseHeldTitles = (db: AnyValenceDatabase) => async (): Promise<H
 
   return [
     ...films.map((film): HeldTitle => ({
-      kind: 'film',
+      kind: "film",
       id: film.id,
       libraryId: film.libraryId,
       catalogueId: film.externalId,
       title: film.title,
       subtitle: null,
       year: film.year,
-      art: { kind: 'media', id: film.id },
+      art: { kind: "media", id: film.id },
       held: 1,
       isAudio: false,
       addedAt: isoOf(film.addedAt),
@@ -182,14 +182,14 @@ const createDatabaseHeldTitles = (db: AnyValenceDatabase) => async (): Promise<H
         ? []
         : [
             {
-              kind: 'series',
+              kind: "series",
               id: programme.id,
               libraryId: programme.libraryId,
               catalogueId: programme.externalId,
               title: programme.title,
               subtitle: null,
               year: held.year,
-              art: { kind: 'media', id: held.cover },
+              art: { kind: "media", id: held.cover },
               held: held.held,
               isAudio: false,
               addedAt: held.addedAt,
@@ -197,44 +197,44 @@ const createDatabaseHeldTitles = (db: AnyValenceDatabase) => async (): Promise<H
           ];
     }),
     ...artists.map((artist): HeldTitle => ({
-      kind: 'artist',
+      kind: "artist",
       id: artist.id,
       libraryId: artist.libraryId,
       catalogueId: artist.musicbrainzId,
       title: artist.name,
       subtitle: null,
       year: null,
-      art: { kind: 'artist', id: artist.id },
+      art: { kind: "artist", id: artist.id },
       held: albumsOf.get(artist.id) ?? 0,
       isAudio: false,
       addedAt: isoOf(artist.addedAt),
     })),
     ...albums.map((album): HeldTitle => ({
-      kind: 'album',
+      kind: "album",
       id: album.id,
       libraryId: album.libraryId,
       catalogueId: album.releaseGroup,
       title: album.title,
       subtitle: album.artist,
       year: album.year,
-      art: { kind: 'album', id: album.id },
+      art: { kind: "album", id: album.id },
       held: 1,
       isAudio: false,
       addedAt: isoOf(album.addedAt),
     })),
     ...books.map((held): HeldTitle => ({
-      kind: 'book',
+      kind: "book",
       id: held.id,
       libraryId: held.libraryId,
       catalogueId: held.externalId,
       title: held.title,
       subtitle: Array.isArray(held.authors)
-        ? held.authors.filter((one) => typeof one === 'string').join(', ') || null
+        ? held.authors.filter((one) => typeof one === "string").join(", ") || null
         : null,
       year: held.year,
-      art: { kind: 'book', id: held.id },
+      art: { kind: "book", id: held.id },
       held: 1,
-      isAudio: held.layout === 'audio',
+      isAudio: held.layout === "audio",
       addedAt: isoOf(held.addedAt),
     })),
   ];

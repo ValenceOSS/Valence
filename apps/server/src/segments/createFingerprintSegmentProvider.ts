@@ -1,14 +1,14 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
-import { agreeRange } from '@ValenceCore/functions/findSharedAudio';
-import { printsInOrder } from './printsInOrder';
-import { INTRO_BOUNDS } from './SegmentProvider';
-import type { SegmentCandidate, SegmentProvider } from './SegmentProvider';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
-import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
-import type { AudioMatcher } from './AudioMatcher';
-import { saying } from '@ValenceI18n/saying';
-import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
+import { agreeRange } from "@ValenceCore/functions/findSharedAudio";
+import { printsInOrder } from "./printsInOrder";
+import { INTRO_BOUNDS } from "./SegmentProvider";
+import type { SegmentCandidate, SegmentProvider } from "./SegmentProvider";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
+import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
+import type { AudioMatcher } from "./AudioMatcher";
+import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 
 const LONGEST_WINDOW_SECONDS = 600;
 
@@ -34,7 +34,7 @@ type CreateFingerprintSegmentProviderOptions = {
   transcoder: Transcoder;
   matcher: AudioMatcher;
   atOnce?: number;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
 };
 
 /**
@@ -98,7 +98,7 @@ const createFingerprintSegmentProvider = ({
   atOnce = AT_ONCE,
   onProblem,
 }: CreateFingerprintSegmentProviderOptions): SegmentProvider => ({
-  name: 'fingerprint',
+  name: "fingerprint",
 
   detect: async (group: SegmentCandidate[], onItemDone?: () => void, correlationId?: string) => {
     const found = new Map<string, MediaSegment[]>();
@@ -108,7 +108,7 @@ const createFingerprintSegmentProvider = ({
     }
 
     if (!(await transcoder.isReachable())) {
-      throw new Error('The media service is not answering, so nothing can be listened to.');
+      throw new Error("The media service is not answering, so nothing can be listened to.");
     }
 
     const references = referencesIn(group);
@@ -137,7 +137,7 @@ const createFingerprintSegmentProvider = ({
           item.path,
           error instanceof Error
             ? reasonOfMediaServiceFailure(error)
-            : saying('server.segments.fingerprintSegmentProvider.couldNotBeListenedTo'),
+            : toMessage("server.segments.fingerprintSegmentProvider.couldNotBeListenedTo"),
         );
 
         return null;
@@ -177,10 +177,10 @@ const createFingerprintSegmentProvider = ({
 
       found.set(item.mediaId, [
         {
-          kind: 'intro',
+          kind: "intro",
           startSeconds: agreed.startSeconds,
           endSeconds: agreed.endSeconds,
-          source: 'fingerprint',
+          source: "fingerprint",
         },
       ]);
     }

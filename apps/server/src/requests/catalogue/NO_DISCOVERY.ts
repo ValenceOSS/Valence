@@ -1,4 +1,4 @@
-import type { Discovery } from '@ValenceServer/requests/catalogue/Discovery';
+import type { Discovery } from "@ValenceServer/requests/catalogue/Discovery";
 
 const NOTHING_FOUND = () => Promise.resolve(new Map<string, string>());
 
@@ -27,6 +27,7 @@ const NO_DISCOVERY: Discovery = {
     series: NOTHING_FOUND,
     episodesHeld: () => Promise.resolve(new Map()),
     seriesFiles: () => Promise.resolve([]),
+    matchedSeasons: () => Promise.resolve(new Map()),
     heldTitles: () => Promise.resolve([]),
     titleFiles: () => Promise.resolve({ folder: null, files: [] }),
     artists: NOTHING_FOUND,

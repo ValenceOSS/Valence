@@ -1,5 +1,5 @@
-import type { Book, BookChapter } from '@ValenceContracts/schemas/Book';
-import type { AReaderMarks } from '@ValenceMobile/components/AReader/AReaderMarks';
+import type { Book, BookChapter } from "@ValenceContracts/schemas/Book";
+import type { AReaderMarks } from "@ValenceMobile/components/AReader/AReaderMarks";
 
 type APageReaderProps = {
   book: Book;
@@ -12,6 +12,6 @@ type APageReaderProps = {
   marks?: AReaderMarks;
 };
 
-type ASpreadOrTheEnd = { kind: 'spread'; pages: readonly number[] } | { kind: 'next' };
+type ASpreadOrTheEnd = { kind: "spread"; pages: readonly number[] } | { kind: "next" };
 
 export type { APageReaderProps, ASpreadOrTheEnd };

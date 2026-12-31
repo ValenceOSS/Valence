@@ -1,10 +1,10 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { readRefusal } from '@ValenceClient/admin/readRefusal';
-import { BucketListSchema, BucketTestSchema } from '@ValenceContracts/schemas/Bucket';
-import type { BucketChange, BucketTest } from '@ValenceContracts/schemas/Bucket';
-import type { Refusal } from '@ValenceClient/admin/readRefusal';
-import type { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { readRefusal } from "@ValenceClient/admin/readRefusal";
+import { BucketListSchema, BucketTestSchema } from "@ValenceContracts/schemas/Bucket";
+import type { BucketChange, BucketTest } from "@ValenceContracts/schemas/Bucket";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
+import type { z } from "zod";
+import { t } from "@ValenceI18n/t";
 
 type BucketList = z.infer<typeof BucketListSchema>;
 
@@ -13,7 +13,7 @@ type BucketList = z.infer<typeof BucketListSchema>;
  * mount buckets at all.
  */
 const fetchBuckets = (): Promise<BucketList> =>
-  readFromServer('/api/admin/buckets', BucketListSchema);
+  readFromServer("/api/admin/buckets", BucketListSchema);
 
 /**
  * Sends a change to the buckets and reads why it was refused, where it was.
@@ -30,14 +30,14 @@ const sendToBuckets = async (
 ): Promise<Refusal> => {
   const response = await fetch(path, {
     method,
-    credentials: 'same-origin',
+    credentials: "same-origin",
     ...(body === undefined
       ? {}
-      : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+      : { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -48,7 +48,7 @@ const sendToBuckets = async (
  * @returns Any refusal from the server.
  */
 const addBucket = (change: BucketChange): Promise<Refusal> =>
-  sendToBuckets('/api/admin/buckets', 'POST', change);
+  sendToBuckets("/api/admin/buckets", "POST", change);
 
 /**
  * Changes a bucket; an empty secret keeps the one saved.
@@ -58,7 +58,7 @@ const addBucket = (change: BucketChange): Promise<Refusal> =>
  * @returns Any refusal from the server.
  */
 const changeBucket = (id: string, change: BucketChange): Promise<Refusal> =>
-  sendToBuckets(`/api/admin/buckets/${id}`, 'PUT', change);
+  sendToBuckets(`/api/admin/buckets/${id}`, "PUT", change);
 
 /**
  * Removes a bucket, which no library may still be reading from.
@@ -67,7 +67,7 @@ const changeBucket = (id: string, change: BucketChange): Promise<Refusal> =>
  * @returns Any refusal from the server.
  */
 const removeBucket = (id: string): Promise<Refusal> =>
-  sendToBuckets(`/api/admin/buckets/${id}`, 'DELETE');
+  sendToBuckets(`/api/admin/buckets/${id}`, "DELETE");
 
 /**
  * Tries a bucket before it is saved, answering with the folders at the top of it or why it could
@@ -79,23 +79,23 @@ const removeBucket = (id: string): Promise<Refusal> =>
  */
 const testBucket = async (change: BucketChange, id: string | null): Promise<BucketTest> => {
   const response = await fetch(
-    `/api/admin/buckets/test${id === null ? '' : `?id=${encodeURIComponent(id)}`}`,
+    `/api/admin/buckets/test${id === null ? "" : `?id=${encodeURIComponent(id)}`}`,
     {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: { 'content-type': 'application/json' },
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
       body: JSON.stringify(change),
     },
   ).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', reason: say('common.theServerCouldNotBeReached') };
+    return { kind: "refused", reason: t("common.theServerCouldNotBeReached") };
   }
 
   const refused = await readRefusal(response.clone());
 
   if (refused !== null) {
-    return { kind: 'refused', reason: refused.message };
+    return { kind: "refused", reason: refused.message };
   }
 
   return BucketTestSchema.parse(await response.json());

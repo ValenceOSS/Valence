@@ -1,19 +1,19 @@
-import { rm, stat } from 'node:fs/promises';
-import { join } from 'node:path';
-import type { Backup } from '@ValenceContracts/schemas/Backup';
-import { listSnapshots } from '@ValenceServer/db/listSnapshots';
-import { pruneSnapshots } from '@ValenceServer/db/pruneSnapshots';
-import { detailsOfSnapshot } from './detailsOfSnapshot';
-import { nameBackup } from './nameBackup';
-import type { BackupService } from './BackupService';
+import { rm, stat } from "node:fs/promises";
+import { join } from "node:path";
+import type { Backup } from "@ValenceContracts/schemas/Backup";
+import { listSnapshots } from "@ValenceServer/db/listSnapshots";
+import { pruneSnapshots } from "@ValenceServer/db/pruneSnapshots";
+import { detailsOfSnapshot } from "./detailsOfSnapshot";
+import { nameBackup } from "./nameBackup";
+import type { BackupService } from "./BackupService";
 
 type CreateBackupServiceOptions = {
   folder: string;
   kept: number;
   tool: string;
   restoreCommand: string;
-  take: (name: string) => Promise<'taken' | 'missing'>;
-  probe?: () => Promise<'ran' | 'missing'>;
+  take: (name: string) => Promise<"taken" | "missing">;
+  probe?: () => Promise<"ran" | "missing">;
   now?: () => Date;
   sizeOf?: (path: string) => Promise<number>;
   remove?: (path: string) => Promise<void>;
@@ -45,7 +45,7 @@ const createBackupService = ({
   tool,
   restoreCommand,
   take,
-  probe = () => Promise.resolve('ran'),
+  probe = () => Promise.resolve("ran"),
   now = () => new Date(),
   sizeOf = async (path) => (await stat(path)).size,
   remove = (path) => rm(path),
@@ -81,7 +81,7 @@ const createBackupService = ({
 
   return {
     list: async () => {
-      isToolInstalled ??= (await probe()) === 'ran';
+      isToolInstalled ??= (await probe()) === "ran";
 
       const backups = (await Promise.all((await names()).map(describeBackup))).filter(
         (one) => one !== null,
@@ -100,15 +100,15 @@ const createBackupService = ({
       const name = nameBackup(now(), kind);
       const outcome = await take(name);
 
-      isToolInstalled = outcome === 'taken';
+      isToolInstalled = outcome === "taken";
 
-      if (outcome === 'missing') {
-        return 'missing';
+      if (outcome === "missing") {
+        return "missing";
       }
 
-      if (kind === 'onSchedule') {
+      if (kind === "onSchedule") {
         await pruneSnapshots({
-          names: (await names()).filter((one) => detailsOfSnapshot(one)?.kind === 'onSchedule'),
+          names: (await names()).filter((one) => detailsOfSnapshot(one)?.kind === "onSchedule"),
           keep: kept,
           remove: (old) => remove(join(folder, old)),
         });
@@ -117,7 +117,7 @@ const createBackupService = ({
       const taken = await describeBackup(name);
 
       if (taken === null) {
-        return 'missing';
+        return "missing";
       }
 
       return taken;

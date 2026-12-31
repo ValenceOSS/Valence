@@ -1,17 +1,17 @@
-import { Podcast } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { describeEpisode } from '@ValenceClient/podcasts/describeEpisode';
-import { AMusicArt } from '@ValenceMobile/components/AMusicArt/AMusicArt';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import type { AEpisodeRowProps } from './AEpisodeRow.types';
-import { say } from '@ValenceI18n/say';
+import { Podcast } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { describeEpisode } from "@ValenceClient/podcasts/describeEpisode";
+import { AMusicArt } from "@ValenceMobile/components/AMusicArt/AMusicArt";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import type { AEpisodeRowProps } from "./AEpisodeRow.types";
+import { t } from "@ValenceI18n/t";
 
 const ART = 48;
 
 const styles = StyleSheet.create({
-  art: { borderRadius: 6, height: ART, overflow: 'hidden', width: ART },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 8 },
+  art: { borderRadius: 6, height: ART, overflow: "hidden", width: ART },
+  row: { alignItems: "center", flexDirection: "row", gap: 12, paddingVertical: 8 },
   said: { flex: 1, gap: 2 },
 });
 
@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
 const AEpisodeRow = ({ episode, namesShow, onPlay }: AEpisodeRowProps) => (
   <Button
     tone="bare"
-    label={say('common.playTitle', { title: episode.title })}
+    label={t("common.playTitle", { title: episode.title })}
     onPress={() => {
       onPlay(episode);
     }}
@@ -46,6 +46,6 @@ const AEpisodeRow = ({ episode, namesShow, onPlay }: AEpisodeRowProps) => (
   </Button>
 );
 
-AEpisodeRow.displayName = 'AEpisodeRow';
+AEpisodeRow.displayName = "AEpisodeRow";
 
 export { AEpisodeRow };

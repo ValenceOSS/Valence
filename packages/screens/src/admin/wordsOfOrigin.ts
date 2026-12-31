@@ -1,5 +1,5 @@
-import type { MediaOrigin } from '@ValenceContracts/schemas/MediaOrigin';
-import { say } from '@ValenceI18n/say';
+import type { MediaOrigin } from "@ValenceContracts/schemas/MediaOrigin";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says in a few words where a library file came from, and that it is linked to a download where it
@@ -9,36 +9,36 @@ import { say } from '@ValenceI18n/say';
  * @returns What to say.
  */
 const wordsOfOrigin = ({ source, via, link }: MediaOrigin): string => {
-  const isLinked = link === 'linked';
+  const isLinked = link === "linked";
 
   switch (source) {
-    case 'download':
-    case 'handOff':
+    case "download":
+    case "handOff":
       if (isLinked) {
         return via === null
-          ? say('screens.admin.wordsOfOrigin.linkedToADownload')
-          : say('screens.admin.wordsOfOrigin.linkedToADownloadVia', { client: via });
+          ? t("screens.admin.wordsOfOrigin.linkedToADownload")
+          : t("screens.admin.wordsOfOrigin.linkedToADownloadVia", { client: via });
       }
 
-      if (source === 'handOff') {
+      if (source === "handOff") {
         return via === null
-          ? say('screens.admin.wordsOfOrigin.fetchedByAConnectedApp')
-          : say('screens.admin.wordsOfOrigin.fetchedByApp', { app: via });
+          ? t("screens.admin.wordsOfOrigin.fetchedByAConnectedApp")
+          : t("screens.admin.wordsOfOrigin.fetchedByApp", { app: via });
       }
 
       return via === null
-        ? say('common.downloaded')
-        : say('screens.admin.wordsOfOrigin.downloadedVia', { client: via });
-    case 'upload':
-      return say('screens.admin.wordsOfOrigin.uploaded');
-    case 'import':
+        ? t("common.downloaded")
+        : t("screens.admin.wordsOfOrigin.downloadedVia", { client: via });
+    case "upload":
+      return t("screens.admin.wordsOfOrigin.uploaded");
+    case "import":
       return via === null
-        ? say('screens.admin.wordsOfOrigin.imported')
-        : say('screens.admin.wordsOfOrigin.importedFrom', { source: via });
-    case 'disk':
+        ? t("screens.admin.wordsOfOrigin.imported")
+        : t("screens.admin.wordsOfOrigin.importedFrom", { source: via });
+    case "disk":
       return isLinked
-        ? say('screens.admin.wordsOfOrigin.foundOnDiskLinked')
-        : say('screens.admin.wordsOfOrigin.foundOnDisk');
+        ? t("screens.admin.wordsOfOrigin.foundOnDiskLinked")
+        : t("screens.admin.wordsOfOrigin.foundOnDisk");
   }
 };
 

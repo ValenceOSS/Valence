@@ -1,6 +1,6 @@
-import type { FilingProgress } from '@ValenceContracts/schemas/DownloadQueue';
+import type { FilingProgress } from "@ValenceContracts/schemas/DownloadQueue";
 
-type FilingState = 'waiting' | 'importing';
+type FilingState = "waiting" | "importing";
 
 type FilingBoard = {
   stateOf: (downloadId: string) => FilingState | null;

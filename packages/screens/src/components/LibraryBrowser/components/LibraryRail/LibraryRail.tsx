@@ -1,16 +1,21 @@
-import { memo } from 'react';
-import { Rail } from '@ValenceUI/Rail';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { say } from '@ValenceI18n/say';
-import { DrawnWhenNear } from '@ValenceUI/DrawnWhenNear';
-import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
-import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
-import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
-import { showIdOf } from '@ValenceClient/library/showIdOf';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
-import type { LibraryRailProps } from './LibraryRail.types';
-import { RESUMING } from '@ValenceClient/library/groupIntoRails';
+import { memo } from "react";
+import { MoreHorizontal as MoreHorizontalIcon } from "@keyline-icons/react";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { t } from "@ValenceI18n/t";
+import { DrawnWhenNear } from "@ValenceLabs/core/components/DrawnWhenNear/DrawnWhenNear";
+import { RoundArtCard } from "@ValenceLabs/core/components/RoundArtCard/RoundArtCard";
+import { RailCard } from "@ValenceScreens/components/RailCard/RailCard";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { useHrefOf } from "@ValenceScreens/navigation/useHrefOf";
+import { NOTHING_OPEN } from "@ValenceScreens/navigation/NOTHING_OPEN";
+import { showIdOf } from "@ValenceClient/library/showIdOf";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { watchedFraction } from "@ValenceContracts/schemas/WatchProgress";
+import type { LibraryRailProps } from "./LibraryRail.types";
+import { RESUMING } from "@ValenceClient/library/groupIntoRails";
 
 const EAGER_CARDS = 8;
 
@@ -20,7 +25,11 @@ const EAGER_CARDS = 8;
  *
  * @param props - The rail, how far through each of its titles the viewer is, and what its cards do.
  * @param props.rail - The rail.
- * @param props.isHome - Whether it is on the front page, where cards are drawn as artwork.
+ * @param props.isHome - Whether it is on the front page, where cards are drawn as artwork, all but a
+ *   programme's own episodes, which are drawn with their names.
+ * @param props.drawsPosters - Whether its titles stand upright on their posters, as a kids’ front
+ *   page draws them, all but a programme's own episodes; a round rail is drawn as large round
+ *   pictures whatever is asked.
  * @param props.progress - How far through each title the viewer is.
  * @param props.flagOf - What a title is flagged as, such as new.
  * @param props.onPlayFilm - Plays a title from a given point.
@@ -37,6 +46,7 @@ const EAGER_CARDS = 8;
 const LibraryRailFace = ({
   rail,
   isHome,
+  drawsPosters = false,
   progress,
   flagOf,
   onPlayFilm,
@@ -50,7 +60,8 @@ const LibraryRailFace = ({
   onDismiss,
   onKeepGenreOffHome,
 }: LibraryRailProps) => {
-  const { showOf, opens, standsForShows = false, genre } = rail;
+  const { showOf, opens, standsForShows = false, genre, isRound = false } = rail;
+  const isPosters = drawsPosters && showOf === undefined;
   const hrefOf = useHrefOf();
   const leadsTo =
     showOf === undefined && opens !== undefined && onOpenRail !== undefined && hrefOf !== null
@@ -68,35 +79,69 @@ const LibraryRailFace = ({
         : undefined;
   const action =
     genre === undefined || onKeepGenreOffHome === undefined ? undefined : (
-      <ActionMenu
-        label={say('screens.libraryBrowser.libraryRail.titleRowOptions', { title: rail.title })}
-        size="sm"
-        align="end"
-        groups={[
-          {
-            items: [
-              {
-                id: 'hide',
-                label: say('common.hideGenreFromHome', { genre }),
-                onChoose: () => {
-                  onKeepGenreOffHome(genre);
-                },
-              },
-            ],
-          },
-        ]}
-      />
+      <Button
+        variant="ghost"
+        size="xs"
+        icon={MoreHorizontalIcon}
+        label={t("screens.libraryBrowser.libraryRail.titleRowOptions", { title: rail.title })}
+      >
+        <ButtonMenu align="end">
+          <DropdownItem
+            onClick={() => {
+              onKeepGenreOffHome(genre);
+            }}
+          >
+            {t("common.hideGenreFromHome", { genre })}
+          </DropdownItem>
+        </ButtonMenu>
+      </Button>
     );
+
+  if (isRound) {
+    return (
+      <DrawnWhenNear>
+        {() => (
+          <Rail title={rail.title} cards="wide">
+            {rail.items.map((media, at) => (
+              <RoundArtCard
+                key={media.id}
+                title={media.seriesTitle ?? media.title}
+                {...(media.hasBackdrop || media.hasPoster
+                  ? {
+                      imageUrl: media.hasBackdrop
+                        ? artworkUrl(media.id, "backdrop", { isOfTitle: true, size: "medium" })
+                        : artworkUrl(media.id, "poster", { size: "medium" }),
+                    }
+                  : {})}
+                {...(media.hasLogo
+                  ? { logoUrl: artworkUrl(media.id, "logo", { size: "medium" }) }
+                  : {})}
+                isLazy={at >= EAGER_CARDS}
+                onSelect={() => {
+                  if (onOpenShow === undefined) {
+                    onInspect(media);
+
+                    return;
+                  }
+
+                  onOpenShow(media);
+                }}
+              />
+            ))}
+          </Rail>
+        )}
+      </DrawnWhenNear>
+    );
+  }
 
   return (
     <DrawnWhenNear>
       {() => (
         <Rail
           title={rail.title}
-          sizesCards
-          className="-mx-4 sm:-mx-6"
-          {...(openTitle === undefined ? {} : { onOpenTitle: openTitle })}
-          {...(leadsTo === undefined ? {} : { titleHref: leadsTo })}
+          cards={isPosters ? "poster" : "wide"}
+          {...(openTitle === undefined ? {} : { onOpen: openTitle })}
+          {...(leadsTo === undefined ? {} : { href: leadsTo })}
           {...(action === undefined ? {} : { action })}
         >
           {rail.items.map((media, at) => {
@@ -107,26 +152,26 @@ const LibraryRailFace = ({
             const watched = progress.get(media.id);
 
             return (
-              <div key={media.id} className="shrink-0 snap-start">
-                <RailCard
-                  media={media}
-                  look={isHome ? 'art' : 'card'}
-                  isLazy={at >= EAGER_CARDS}
-                  isSeries={isShow}
-                  {...(flag === null ? {} : { flag })}
-                  {...((isShow && !isCarryingOn) || watched === undefined
-                    ? {}
-                    : { watchedFraction: watchedFraction(watched) })}
-                  {...(isShow || resume === null ? {} : { resumeSeconds: Math.floor(resume) })}
-                  onPlay={isShow ? onPlayShow : onPlayFilm}
-                  onInspect={onInspect}
-                  {...(onOpenShow === undefined ? {} : { onOpenShow })}
-                  {...(isKept === undefined ? {} : { isKept: isKept(media.id) })}
-                  {...(onToggleKept === undefined ? {} : { onToggleKept })}
-                  {...(onHide === undefined ? {} : { onHide })}
-                  {...(onDismiss === undefined ? {} : { onDismiss })}
-                />
-              </div>
+              <RailCard
+                key={media.id}
+                media={media}
+                look={isHome && showOf === undefined && !isPosters ? "art" : "card"}
+                {...(isPosters ? { shape: "poster" as const } : {})}
+                isLazy={at >= EAGER_CARDS}
+                isSeries={isShow}
+                {...(flag === null ? {} : { flag })}
+                {...((isShow && !isCarryingOn) || watched === undefined
+                  ? {}
+                  : { watchedFraction: watchedFraction(watched) })}
+                {...(isShow || resume === null ? {} : { resumeSeconds: Math.floor(resume) })}
+                onPlay={isShow ? onPlayShow : onPlayFilm}
+                onInspect={onInspect}
+                {...(onOpenShow === undefined ? {} : { onOpenShow })}
+                {...(isKept === undefined ? {} : { isKept: isKept(media.id) })}
+                {...(onToggleKept === undefined ? {} : { onToggleKept })}
+                {...(onHide === undefined ? {} : { onHide })}
+                {...(onDismiss === undefined ? {} : { onDismiss })}
+              />
             );
           })}
         </Rail>
@@ -151,7 +196,9 @@ const drawsTheSame = (before: LibraryRailProps, now: LibraryRailProps): boolean 
   before.rail.opens?.filters === now.rail.opens?.filters &&
   before.rail.standsForShows === now.rail.standsForShows &&
   before.rail.genre === now.rail.genre &&
+  before.rail.isRound === now.rail.isRound &&
   before.isHome === now.isHome &&
+  before.drawsPosters === now.drawsPosters &&
   before.progress === now.progress &&
   before.onPlayFilm === now.onPlayFilm &&
   before.onPlayShow === now.onPlayShow &&
@@ -172,6 +219,6 @@ const drawsTheSame = (before: LibraryRailProps, now: LibraryRailProps): boolean 
 
 const LibraryRail = memo(LibraryRailFace, drawsTheSame);
 
-LibraryRail.displayName = 'LibraryRail';
+LibraryRail.displayName = "LibraryRail";
 
 export { LibraryRail };

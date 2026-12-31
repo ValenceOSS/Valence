@@ -1,6 +1,6 @@
-import type { ClipFraming } from './ClipFraming';
+import type { ClipFraming } from "./ClipFraming";
 
-const FRAMING_HEADER = 'x-valence-picture-framing';
+const FRAMING_HEADER = "x-valence-picture-framing";
 
 /**
  * Asks whether a clip is ready, as the server answers for a title's preview, and how its picture
@@ -12,23 +12,23 @@ const FRAMING_HEADER = 'x-valence-picture-framing';
  */
 const readClipFraming = async (
   url: string,
-): Promise<{ state: 'ready' | 'pending' | 'absent'; framing: ClipFraming | null }> => {
-  const response = await fetch(url, { headers: { Range: 'bytes=0-0' } }).catch(() => null);
+): Promise<{ state: "ready" | "pending" | "absent"; framing: ClipFraming | null }> => {
+  const response = await fetch(url, { headers: { Range: "bytes=0-0" } }).catch(() => null);
 
   if (response === null || (!response.ok && response.status !== 202)) {
-    return { state: 'absent', framing: null };
+    return { state: "absent", framing: null };
   }
 
   if (response.status === 202) {
-    return { state: 'pending', framing: null };
+    return { state: "pending", framing: null };
   }
 
-  const [wide, high, top, right, bottom, left] = (response.headers.get(FRAMING_HEADER) ?? '')
-    .split(',')
+  const [wide, high, top, right, bottom, left] = (response.headers.get(FRAMING_HEADER) ?? "")
+    .split(",")
     .map(Number);
 
   return {
-    state: 'ready',
+    state: "ready",
     framing:
       wide === undefined ||
       high === undefined ||

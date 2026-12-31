@@ -1,7 +1,7 @@
-import { CATALOGUE_TABS } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { CatalogueTab } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import { LIBRARY_KIND_OF_TAB } from '@ValenceClient/requests/LIBRARY_KIND_OF_TAB';
+import { CATALOGUE_TABS } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { CatalogueTab } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import { LIBRARY_KIND_OF_TAB } from "@ValenceClient/requests/LIBRARY_KIND_OF_TAB";
 
 /**
  * The Catalogue's tabs on this server: one for each kind of library it has, so a server with no
@@ -11,7 +11,7 @@ import { LIBRARY_KIND_OF_TAB } from '@ValenceClient/requests/LIBRARY_KIND_OF_TAB
  * @returns The tabs, in order.
  */
 const catalogueTabsOf = (
-  libraries: readonly Pick<Library, 'kind'>[] | undefined,
+  libraries: readonly Pick<Library, "kind">[] | undefined,
 ): CatalogueTab[] =>
   libraries === undefined
     ? [...CATALOGUE_TABS]

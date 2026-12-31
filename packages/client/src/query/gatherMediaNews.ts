@@ -1,5 +1,5 @@
-import { MediaNewsSchema } from '@ValenceClient/query/MediaNewsSchema';
-import type { RealtimeEvent } from '@ValenceContracts/schemas/Realtime';
+import { MediaNewsSchema } from "@ValenceClient/query/MediaNewsSchema";
+import type { RealtimeEvent } from "@ValenceContracts/schemas/Realtime";
 
 type MediaNews = {
   isEverything: boolean;
@@ -35,21 +35,21 @@ const gatherMediaNews = (was: MediaNews | null, event: RealtimeEvent): MediaNews
   }
 
   switch (news.event) {
-    case 'artwork':
+    case "artwork":
       return { ...gathered, artwork: new Set([...gathered.artwork, ...news.mediaIds]) };
-    case 'metadata':
+    case "metadata":
       return { ...gathered, changed: new Set([...gathered.changed, ...news.mediaIds]) };
-    case 'changed':
+    case "changed":
       return {
         ...gathered,
         changed: new Set([
           ...gathered.changed,
-          ...('mediaIds' in news ? news.mediaIds : [news.mediaId]),
+          ...("mediaIds" in news ? news.mediaIds : [news.mediaId]),
         ]),
       };
-    case 'collections':
+    case "collections":
       return { ...gathered, isCollections: true };
-    case 'likeness':
+    case "likeness":
       return { ...gathered, isLikeness: true };
   }
 };

@@ -1,11 +1,11 @@
-import type { SeasonStanding } from '@ValenceContracts/schemas/MediaRequest';
-import { say } from '@ValenceI18n/say';
+import type { SeasonStanding } from "@ValenceContracts/schemas/MediaRequest";
+import { t } from "@ValenceI18n/t";
 
 const SEASON_STANDING_NAMES: Readonly<Record<SeasonStanding, string>> = {
-  askable: say('client.requests.seasonStandingNames.notRequested'),
-  requested: say('common.requested'),
-  partly: say('common.partlyHere'),
-  library: say('common.inTheLibrary'),
+  askable: t("client.requests.seasonStandingNames.notRequested"),
+  requested: t("common.requested"),
+  partly: t("common.partlyHere"),
+  library: t("common.inTheLibrary"),
 };
 
 export { SEASON_STANDING_NAMES };

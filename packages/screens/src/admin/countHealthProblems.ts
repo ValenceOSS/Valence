@@ -1,4 +1,4 @@
-import type { LibraryHealth } from '@ValenceContracts/schemas/LibraryHealth';
+import type { LibraryHealth } from "@ValenceContracts/schemas/LibraryHealth";
 
 /**
  * Counts the titles in the libraries with something wrong, each once, or every problem where the

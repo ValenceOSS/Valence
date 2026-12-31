@@ -1,7 +1,7 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { LeftOutChangeSchema } from '@ValenceContracts/schemas/LeftOut';
-import type { LeftOutChange } from '@ValenceContracts/schemas/LeftOut';
-import { say } from '@ValenceI18n/say';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { LeftOutChangeSchema } from "@ValenceContracts/schemas/LeftOut";
+import type { LeftOutChange } from "@ValenceContracts/schemas/LeftOut";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Brings a file or folder that was left out of a library back into its scans.
@@ -14,8 +14,8 @@ const bringBack = async (libraryId: string, leftOutId: string): Promise<LeftOutC
   LeftOutChangeSchema.parse(
     await changeOnServer(
       `/api/libraries/${libraryId}/left-out/${leftOutId}`,
-      { method: 'DELETE' },
-      say('common.thatCouldNotBeSaved'),
+      { method: "DELETE" },
+      t("common.thatCouldNotBeSaved"),
     ),
   );
 

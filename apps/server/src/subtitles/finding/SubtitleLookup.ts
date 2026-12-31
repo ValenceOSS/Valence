@@ -1,5 +1,5 @@
 type SubtitleLookup = {
-  kind: 'movie' | 'episode';
+  kind: "movie" | "episode";
   tmdbId: number | null;
   imdbId: string | null;
   season: number | null;

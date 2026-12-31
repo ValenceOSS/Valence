@@ -1,0 +1,19 @@
+@property --share {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@keyframes v-roll-up {
+  from {
+    translate: 0 60%;
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+@keyframes v-roll-down {
+  from {
+    translate: 0 -60%;
+    opacity: 0;
+    filter: blur(2px);
+  }
+}

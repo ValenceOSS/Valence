@@ -1,4 +1,4 @@
-import type { InstalledPlugin } from '@ValenceContracts/schemas/Plugin';
+import type { InstalledPlugin } from "@ValenceContracts/schemas/Plugin";
 
 type InstalledPluginCardProps = {
   plugin: InstalledPlugin;

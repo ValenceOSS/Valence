@@ -1,15 +1,15 @@
-import { z } from 'zod';
-import type { Ask } from '@ValenceServer/sources/reportingTrouble';
-import type { FoundSubtitle } from '@ValenceContracts/schemas/SubtitleFinding';
-import type { SubtitleLookup } from './SubtitleLookup';
+import { z } from "zod";
+import type { Ask } from "@ValenceServer/sources/reportingTrouble";
+import type { FoundSubtitle } from "@ValenceContracts/schemas/SubtitleFinding";
+import type { SubtitleLookup } from "./SubtitleLookup";
 
 const SearchSchema = z.object({
   subtitles: z
     .array(
       z.object({
-        release_name: z.string().catch(''),
-        name: z.string().catch(''),
-        lang: z.string().catch(''),
+        release_name: z.string().catch(""),
+        name: z.string().catch(""),
+        lang: z.string().catch(""),
         url: z.string(),
         hi: z.boolean().catch(false),
       }),
@@ -38,16 +38,16 @@ const searchSubdl = async (
   const query = new URLSearchParams({
     api_key: key,
     languages: lookup.language.toUpperCase(),
-    type: lookup.kind === 'episode' ? 'tv' : 'movie',
-    subs_per_page: '30',
+    type: lookup.kind === "episode" ? "tv" : "movie",
+    subs_per_page: "30",
     ...(lookup.tmdbId === null
-      ? { imdb_id: lookup.imdbId ?? '' }
+      ? { imdb_id: lookup.imdbId ?? "" }
       : { tmdb_id: lookup.tmdbId.toString() }),
     ...(lookup.season === null ? {} : { season_number: lookup.season.toString() }),
     ...(lookup.episode === null ? {} : { episode_number: lookup.episode.toString() }),
   });
   const answer = await fetchImpl(`https://api.subdl.com/api/v1/subtitles?${query.toString()}`, {
-    headers: { Accept: 'application/json' },
+    headers: { Accept: "application/json" },
     signal: AbortSignal.timeout(15_000),
   }).catch(() => null);
 
@@ -58,9 +58,9 @@ const searchSubdl = async (
   const read = SearchSchema.safeParse(await answer.json().catch(() => null));
 
   return (read.success ? read.data.subtitles : []).map((found) => ({
-    source: 'subdl' as const,
+    source: "subdl" as const,
     id: found.url,
-    name: found.release_name === '' ? found.name : found.release_name,
+    name: found.release_name === "" ? found.name : found.release_name,
     language: lookup.language,
     isExactMatch: false,
     isHearingImpaired: found.hi,

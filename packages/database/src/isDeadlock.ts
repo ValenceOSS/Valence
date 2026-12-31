@@ -1,1 +1,1 @@
-export { isDeadlock } from '#dialect/isDeadlock';
+export { isDeadlock } from "#dialect/isDeadlock";

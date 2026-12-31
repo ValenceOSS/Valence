@@ -1,21 +1,21 @@
-import { ArrowUpRight as ArrowUpRightIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { NavLink } from '@ValenceUI/SiteNav/NavLink';
-import { say } from '@ValenceI18n/say';
-import type { NavEntryProps } from './NavEntry.types';
+import { ArrowUpRight as ArrowUpRightIcon } from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
+import { NavLink } from "@ValenceUI/SiteNav/NavLink";
+import { t } from "@ValenceI18n/t";
+import type { NavEntryProps } from "./NavEntry.types";
 
 const ENTRY_CLASS =
-  'group relative z-10 grid w-full grid-cols-[1.5rem_minmax(0,1fr)_auto] items-start gap-3 no-underline outline-none focus-visible:focus-ring';
+  "group relative z-10 grid w-full grid-cols-[1.5rem_minmax(0,1fr)_auto] items-start gap-3 no-underline outline-none focus-visible:focus-ring";
 
 const SIZE_CLASSES = {
-  panel: 'rounded-md p-3',
-  menu: 'rounded-xl p-3 transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)] hover-hover:hover:bg-[var(--surface-hover)]',
+  panel: "rounded-md p-3",
+  menu: "rounded-xl p-3 transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)] hover-hover:hover:bg-[var(--surface-hover)]",
 } as const;
 
 const LABEL_CLASSES = {
-  panel: 'text-[0.9375rem] font-semibold leading-tight text-text',
-  menu: 'text-base font-semibold leading-tight text-text',
+  panel: "text-[0.9375rem] font-semibold leading-tight text-text",
+  menu: "text-base font-semibold leading-tight text-text",
 } as const;
 
 /**
@@ -31,7 +31,7 @@ const LABEL_CLASSES = {
  * @param onAim - Called when a pointer or the keyboard comes to rest on it.
  */
 const NavEntry = ({ item, here, InSiteLink, size, onChoose, onAim }: NavEntryProps) => {
-  const isAway = 'href' in item || (item.site !== here && item.site !== 'landing');
+  const isAway = "href" in item || (item.site !== here && item.site !== "landing");
 
   return (
     <NavLink
@@ -46,8 +46,8 @@ const NavEntry = ({ item, here, InSiteLink, size, onChoose, onAim }: NavEntryPro
         <Icon of={item.icon} size={20} />
       </span>
       <span className="flex min-w-0 flex-col gap-1">
-        <span className={LABEL_CLASSES[size]}>{say(item.label)}</span>
-        <span className="text-sm leading-snug text-text-muted">{say(item.detail)}</span>
+        <span className={LABEL_CLASSES[size]}>{t(item.label)}</span>
+        <span className="text-sm leading-snug text-text-muted">{t(item.detail)}</span>
       </span>
       {isAway ? (
         <Icon
@@ -63,6 +63,6 @@ const NavEntry = ({ item, here, InSiteLink, size, onChoose, onAim }: NavEntryPro
   );
 };
 
-NavEntry.displayName = 'NavEntry';
+NavEntry.displayName = "NavEntry";
 
 export { NavEntry };

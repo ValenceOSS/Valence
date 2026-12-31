@@ -1,23 +1,23 @@
-import { ArrowRight, ChevronLeft, List } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { AGlassCircle } from '@ValenceMobile/components/AGlassCircle/AGlassCircle';
-import { APageScrubber } from '@ValenceMobile/components/APageScrubber/APageScrubber';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AReaderRailProps } from './AReaderRail.types';
-import { say } from '@ValenceI18n/say';
+import { ArrowRight, ChevronLeft, List } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { AGlassCircle } from "@ValenceMobile/components/AGlassCircle/AGlassCircle";
+import { APageScrubber } from "@ValenceMobile/components/APageScrubber/APageScrubber";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { AReaderRailProps } from "./AReaderRail.types";
+import { t } from "@ValenceI18n/t";
 
 const OUTLINES = {
-  buttons: 'rgba(0, 110, 255, 0.28)',
-  foot: 'rgba(255, 190, 0, 0.35)',
-  rail: 'rgba(255, 0, 60, 0.16)',
-  scrubber: 'rgba(0, 200, 90, 0.3)',
+  buttons: "rgba(0, 110, 255, 0.28)",
+  foot: "rgba(255, 190, 0, 0.35)",
+  rail: "rgba(255, 0, 60, 0.16)",
+  scrubber: "rgba(0, 200, 90, 0.3)",
 } as const;
 
 const styles = StyleSheet.create({
-  buttons: { alignItems: 'center', gap: 14 },
+  buttons: { alignItems: "center", gap: 14 },
   column: { flex: 1 },
-  rail: { alignItems: 'center', gap: 14, position: 'absolute' },
+  rail: { alignItems: "center", gap: 14, position: "absolute" },
 });
 
 /**
@@ -68,15 +68,15 @@ const AReaderRail = ({
       style={[
         styles.rail,
         { bottom: below + 8, top: tuning.top ?? freeFrom, width: breadth },
-        side === 'right' ? { right: centreIn - breadth / 2 } : { left: centreIn - breadth / 2 },
+        side === "right" ? { right: centreIn - breadth / 2 } : { left: centreIn - breadth / 2 },
         outline(OUTLINES.rail),
       ]}
     >
       <View style={[styles.buttons, buttonsAcross, outline(OUTLINES.buttons)]}>
-        <AGlassCircle of={ChevronLeft} label={say('common.back')} onPress={onBack} ink={ink} />
+        <AGlassCircle of={ChevronLeft} label={t("common.back")} onPress={onBack} ink={ink} />
         <AGlassCircle
           of={List}
-          label={say('common.contentsAndSettings')}
+          label={t("common.contentsAndSettings")}
           onPress={onPanel}
           ink={ink}
         />
@@ -86,7 +86,7 @@ const AReaderRail = ({
         style={[
           styles.column,
           {
-            transform: [{ translateX: side === 'right' ? tuning.buttonsX : tuning.scrubberX }],
+            transform: [{ translateX: side === "right" ? tuning.buttonsX : tuning.scrubberX }],
             width: tuning.scrubberWidth ?? breadth,
           },
           outline(OUTLINES.scrubber),
@@ -109,7 +109,7 @@ const AReaderRail = ({
         ) : (
           <AGlassCircle
             of={ArrowRight}
-            label={say('common.nextChapter')}
+            label={t("common.nextChapter")}
             onPress={onReadOn}
             ink={ink}
           />
@@ -119,6 +119,6 @@ const AReaderRail = ({
   );
 };
 
-AReaderRail.displayName = 'AReaderRail';
+AReaderRail.displayName = "AReaderRail";
 
 export { AReaderRail };

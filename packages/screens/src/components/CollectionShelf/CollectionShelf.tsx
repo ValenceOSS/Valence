@@ -1,12 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
-import { Rail } from '@ValenceUI/Rail';
-import { RevealItem } from '@ValenceUI/RevealItem';
-import { collectionQueries } from '@ValenceClient/query/collectionQueries';
-import { collectionsHolding } from '@ValenceClient/collections/collectionsHolding';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { CollectionTile } from '@ValenceScreens/components/CollectionTile/CollectionTile';
-import type { CollectionShelfProps } from './CollectionShelf.types';
-import { say } from '@ValenceI18n/say';
+import { useQuery } from "@tanstack/react-query";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { collectionQueries } from "@ValenceClient/query/collectionQueries";
+import { collectionsHolding } from "@ValenceClient/collections/collectionsHolding";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { CollectionTile } from "@ValenceScreens/components/CollectionTile/CollectionTile";
+import type { CollectionShelfProps } from "./CollectionShelf.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A row of the collections of films, or of programmes — the sagas, box sets and bodies of work that
@@ -22,35 +21,40 @@ import { say } from '@ValenceI18n/say';
  */
 const CollectionShelf = ({ holds, onOpen, className }: CollectionShelfProps) => {
   const { may } = useWhatIMayDo();
-  const asked = useQuery(collectionQueries.all(may('library.edit')));
+  const asked = useQuery(collectionQueries.all(may("library.edit")));
   const collections = collectionsHolding(asked.data ?? [], holds);
 
   if (collections.length === 0) {
     return null;
   }
 
+  const title = t("common.collections");
+
   return (
     <Rail
-      title={say('common.collections')}
+      title={title}
       count={collections.length}
-      sizesCards
-      cards="portrait"
+      cards="poster"
+      turnLabels={{
+        group: t("ui.rail.turnTitle", { title }),
+        back: t("ui.rail.backAPageOfTitle", { title }),
+        forward: t("ui.rail.forwardAPageOfTitle", { title }),
+      }}
       {...(className === undefined ? {} : { className })}
     >
-      {collections.map((collection, at) => (
-        <RevealItem key={collection.id} index={at} className="shrink-0 snap-start">
-          <CollectionTile
-            collection={collection}
-            onOpen={() => {
-              onOpen(collection.id);
-            }}
-          />
-        </RevealItem>
+      {collections.map((collection) => (
+        <CollectionTile
+          key={collection.id}
+          collection={collection}
+          onOpen={() => {
+            onOpen(collection.id);
+          }}
+        />
       ))}
     </Rail>
   );
 };
 
-CollectionShelf.displayName = 'CollectionShelf';
+CollectionShelf.displayName = "CollectionShelf";
 
 export { CollectionShelf };

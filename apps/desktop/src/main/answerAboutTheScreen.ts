@@ -1,15 +1,15 @@
-import { KEEP_THE_SCREEN_ON } from '@ValenceDesktop/main/screenChannels';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { KEEP_THE_SCREEN_ON } from "@ValenceDesktop/main/screenChannels";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type ScreenBlocker = {
-  start: (type: 'prevent-display-sleep') => number;
+  start: (type: "prevent-display-sleep") => number;
   stop: (id: number) => boolean;
 };
 
 type ScreenWindow = {
-  on: (event: 'closed', listener: () => void) => void;
+  on: (event: "closed", listener: () => void) => void;
   webContents: {
-    on: (event: 'did-start-navigation', listener: () => void) => void;
+    on: (event: "did-start-navigation", listener: () => void) => void;
     ipc: {
       on: (channel: string, listener: (event: object, isOn: JsonValue) => void) => void;
     };
@@ -42,11 +42,11 @@ const answerAboutTheScreen = (window: ScreenWindow, blocker: ScreenBlocker): voi
       return;
     }
 
-    held ??= blocker.start('prevent-display-sleep');
+    held ??= blocker.start("prevent-display-sleep");
   });
 
-  window.webContents.on('did-start-navigation', letGo);
-  window.on('closed', letGo);
+  window.webContents.on("did-start-navigation", letGo);
+  window.on("closed", letGo);
 };
 
 export { answerAboutTheScreen };

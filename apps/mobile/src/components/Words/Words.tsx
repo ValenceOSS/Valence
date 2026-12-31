@@ -1,16 +1,18 @@
-import { StyleSheet, Text } from 'react-native';
-import { LOCKUP } from '@ValenceMobile/theme/LOCKUP';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { WordsProps } from './Words.types';
+import { StyleSheet, Text } from "react-native";
+import { LOCKUP } from "@ValenceMobile/theme/LOCKUP";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { WordsProps } from "./Words.types";
 
-const ON_ARTWORK = '#ffffff';
+const ON_ARTWORK = "#ffffff";
 
-const ON_BRIGHT = '#000000';
+const ON_BRIGHT = "#000000";
+
+const SHRINKS_TO = 0.6;
 
 const styles = StyleSheet.create({
   body: { fontFamily: FONTS.sans.semibold, fontSize: 15 },
-  centred: { textAlign: 'center' },
+  centred: { textAlign: "center" },
   display: { fontFamily: FONTS.sans.black, fontSize: 40, letterSpacing: -1.2, lineHeight: 44 },
   heading: { fontFamily: FONTS.sans.semibold, fontSize: 19, letterSpacing: -0.2 },
   lead: { fontFamily: FONTS.sans.semibold, fontSize: 17 },
@@ -37,12 +39,14 @@ const styles = StyleSheet.create({
  *
  * Set in the web's face, Satoshi, for titles, prose and the quieter words around them alike, with
  * the wordmark alone in Plus Jakarta Sans — titles bold, headings semibold, and the display size, a
- * person's name on their own page, at its heaviest.
+ * person's name on their own page, at its heaviest. On a tablet every size is a step larger.
  *
  * @param children - What it says.
  * @param tone - How much it wants to be read.
  * @param size - How large it is.
  * @param lines - How many lines it may take before it is cut short.
+ * @param isShrunkToFit - Whether it is made smaller to fit those lines rather than cut short, as a
+ *   long title is.
  * @param isSelectable - Whether it can be held to select and copy, as a key or a code can.
  * @param isCentred - Whether its lines are centred, for words in the middle of a screen.
  * @param isProse - Whether it is running prose — a synopsis, a tagline — which is spaced a little
@@ -55,9 +59,10 @@ const styles = StyleSheet.create({
  */
 const Words = ({
   children,
-  tone = 'plain',
-  size = 'body',
+  tone = "plain",
+  size = "body",
   lines,
+  isShrunkToFit = false,
   isSelectable = false,
   isCentred = false,
   isProse = false,
@@ -68,48 +73,49 @@ const Words = ({
   const colours = useTheColours();
   const colour =
     asked ??
-    (tone === 'muted'
+    (tone === "muted"
       ? colours.textMuted
-      : tone === 'danger'
+      : tone === "danger"
         ? colours.danger
-        : tone === 'accent'
+        : tone === "accent"
           ? colours.accent
-          : tone === 'onArtwork'
+          : tone === "onArtwork"
             ? ON_ARTWORK
-            : tone === 'onBright'
+            : tone === "onBright"
               ? ON_BRIGHT
-              : tone === 'onAccent'
+              : tone === "onAccent"
                 ? colours.accentContrast
                 : colours.text);
 
   return (
     <Text
       style={[
-        size === 'display'
+        size === "display"
           ? styles.display
-          : size === 'title'
+          : size === "title"
             ? styles.title
-            : size === 'heading'
+            : size === "heading"
               ? styles.heading
-              : size === 'name'
+              : size === "name"
                 ? styles.name
-                : size === 'lead'
+                : size === "lead"
                   ? styles.lead
-                  : size === 'small'
+                  : size === "small"
                     ? styles.small
                     : styles.body,
         { color: colour },
-        (isProse || tone === 'muted') &&
-          size !== 'display' &&
-          size !== 'title' &&
-          size !== 'heading' &&
+        (isProse || tone === "muted") &&
+          size !== "display" &&
+          size !== "title" &&
+          size !== "heading" &&
           styles.prose,
-        (isProse || tone === 'muted') && size === 'body' && styles.proseLeading,
-        (isProse || tone === 'muted') && size === 'lead' && styles.leadLeading,
+        (isProse || tone === "muted") && size === "body" && styles.proseLeading,
+        (isProse || tone === "muted") && size === "lead" && styles.leadLeading,
         isStrong && styles.strong,
         isCentred && styles.centred,
       ]}
       {...(lines === undefined ? {} : { numberOfLines: lines })}
+      {...(isShrunkToFit ? { adjustsFontSizeToFit: true, minimumFontScale: SHRINKS_TO } : {})}
       selectable={isSelectable}
       {...(onLines === undefined
         ? {}
@@ -124,6 +130,6 @@ const Words = ({
   );
 };
 
-Words.displayName = 'Words';
+Words.displayName = "Words";
 
 export { Words };

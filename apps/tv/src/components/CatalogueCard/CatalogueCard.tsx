@@ -1,17 +1,17 @@
-import { useProgress } from '@ValenceTv/library/useProgress';
-import { isTitleWatched } from '@ValenceClient/requests/isTitleWatched';
-import { useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { nameTheStanding } from '@ValenceClient/requests/nameTheStanding';
-import { Check } from '@keyline-icons/react-native';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { cardSizes } from '@ValenceTv/components/MediaCard/cardSizes';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { CatalogueCardProps } from './CatalogueCard.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useProgress } from "@ValenceTv/library/useProgress";
+import { isTitleWatched } from "@ValenceClient/requests/isTitleWatched";
+import { useMemo } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { nameTheStanding } from "@ValenceClient/requests/nameTheStanding";
+import { Check } from "@keyline-icons/react-native";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { cardSizes } from "@ValenceTv/components/MediaCard/cardSizes";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { CatalogueCardProps } from "./CatalogueCard.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * A film or show from the film database rather than the library: its poster, named beneath while
@@ -41,7 +41,7 @@ const CatalogueCard = ({ title, onPress, width }: CatalogueCardProps) => {
         <Artwork path={title.posterUrl} style={StyleSheet.absoluteFill} />
 
         {isWatched ? (
-          <View style={styles.had} accessible accessibilityLabel={say('common.watched')}>
+          <View style={styles.had} accessible accessibilityLabel={t("common.watched")}>
             <Icon of={Check} size={26} colour={tokens.colours.onWhite} />
           </View>
         ) : null}
@@ -52,9 +52,9 @@ const CatalogueCard = ({ title, onPress, width }: CatalogueCardProps) => {
 
   return (
     <Focusable
-      label={[title.title, standing?.label ?? null, isWatched ? 'watched' : null]
+      label={[title.title, standing?.label ?? null, isWatched ? "watched" : null]
         .filter((part) => part !== null)
-        .join(', ')}
+        .join(", ")}
       shadow={{ height: size.height, cornerRadius: tokens.radii.xl }}
       scale={1.1}
       onPress={() => {
@@ -80,12 +80,12 @@ const CatalogueCard = ({ title, onPress, width }: CatalogueCardProps) => {
   );
 };
 
-CatalogueCard.displayName = 'CatalogueCard';
+CatalogueCard.displayName = "CatalogueCard";
 
 const styles = StyleSheet.create({
   poster: {
     borderRadius: tokens.radii.xl,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
   },
   name: {
@@ -93,19 +93,19 @@ const styles = StyleSheet.create({
     marginTop: tokens.space.md,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   hidden: { opacity: 0 },
   had: {
-    position: 'absolute',
+    position: "absolute",
     top: tokens.space.sm,
     right: tokens.space.sm,
     width: 44,
     height: 44,
     borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#ffffff',
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#ffffff",
   },
   standing: {
     fontFamily: FONT_FAMILIES.sans,

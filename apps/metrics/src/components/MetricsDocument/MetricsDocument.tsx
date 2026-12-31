@@ -1,7 +1,7 @@
-import { MetricsShell } from '@ValenceMetrics/components/MetricsShell/MetricsShell';
-import { readStarCountNow } from '@ValenceMetrics/github/readStarCountNow';
-import type { MetricsDocumentProps } from './MetricsDocument.types';
-import '@ValenceMetrics/styles/metrics.css';
+import { MetricsShell } from "@ValenceMetrics/components/MetricsShell/MetricsShell";
+import { readStarCountNow } from "@ValenceMetrics/github/readStarCountNow";
+import type { MetricsDocumentProps } from "./MetricsDocument.types";
+import "@ValenceMetrics/styles/metrics.css";
 
 /**
  * The document every page of the statistics site is drawn into, with the project's star count
@@ -21,6 +21,6 @@ const MetricsDocument = async ({ children }: MetricsDocumentProps) => {
   );
 };
 
-MetricsDocument.displayName = 'MetricsDocument';
+MetricsDocument.displayName = "MetricsDocument";
 
 export { MetricsDocument };

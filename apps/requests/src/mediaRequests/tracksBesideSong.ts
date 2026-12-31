@@ -1,4 +1,4 @@
-import { isSameTitle } from '@ValenceRequests/mediaRequests/isSameTitle';
+import { isSameTitle } from "@ValenceRequests/mediaRequests/isSameTitle";
 
 const NUMBERED = /^\s*(?:\d{1,2}[-.])?(\d{1,3})(?:\s*[-._)]\s*|\s+|$)(.*)$/;
 
@@ -9,13 +9,13 @@ const NUMBERED = /^\s*(?:\d{1,2}[-.])?(\d{1,3})(?:\s*[-._)]\s*|\s+|$)(.*)$/;
  * @returns Its place, where the name numbers it, and its title.
  */
 const namedAs = (name: string): { place: number | null; title: string } => {
-  const base = name.slice(Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\')) + 1);
-  const stem = base.includes('.') ? base.slice(0, base.lastIndexOf('.')) : base;
+  const base = name.slice(Math.max(name.lastIndexOf("/"), name.lastIndexOf("\\")) + 1);
+  const stem = base.includes(".") ? base.slice(0, base.lastIndexOf(".")) : base;
   const numbered = NUMBERED.exec(stem);
 
   return numbered === null
     ? { place: null, title: stem }
-    : { place: Number(numbered[1]), title: numbered[2] ?? '' };
+    : { place: Number(numbered[1]), title: numbered[2] ?? "" };
 };
 
 /**

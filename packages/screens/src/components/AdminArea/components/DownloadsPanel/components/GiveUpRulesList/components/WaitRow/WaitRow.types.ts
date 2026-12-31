@@ -1,9 +1,9 @@
-import type { MenuOption } from '@ValenceUI/OptionMenu.types';
+import type { WaitOption } from "@ValenceScreens/admin/WaitOption";
 
 type WaitRowProps = {
   title: string;
   description: string;
-  choices: readonly MenuOption[];
+  choices: readonly WaitOption[];
   value: number | null;
   most: number;
   onChange: (next: number | null) => void;

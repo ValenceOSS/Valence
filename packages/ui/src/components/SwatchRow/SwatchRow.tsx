@@ -1,6 +1,6 @@
-import { cn } from '@ValenceUI/cn';
-import { Button } from '@ValenceUI/Button';
-import type { SwatchRowProps } from './SwatchRow.types';
+import { cn } from "@ValenceUI/cn";
+import { Button } from "@ValenceUI/Button";
+import type { SwatchRowProps } from "./SwatchRow.types";
 
 /**
  * A choice of colour drawn as the colours themselves, one dot each, with the chosen one ringed. A
@@ -18,7 +18,7 @@ const SwatchRow = ({ label, swatches, value, onSelect, className }: SwatchRowPro
   <div
     role="group"
     aria-label={label}
-    className={cn('flex flex-wrap items-center gap-2.5', className)}
+    className={cn("flex flex-wrap items-center gap-2.5", className)}
   >
     {swatches.map((swatch) => (
       <Button
@@ -32,10 +32,10 @@ const SwatchRow = ({ label, swatches, value, onSelect, className }: SwatchRowPro
           onSelect(swatch.id);
         }}
         className={cn(
-          'size-6 rounded-full outline-solid outline-2 outline-offset-2',
-          'transition-[outline-color,scale] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-          'motion-reduce:transition-none hover:scale-110 active:scale-95',
-          swatch.id === value ? 'outline-text' : 'outline-transparent',
+          "size-6 rounded-full outline-solid outline-2 outline-offset-2",
+          "transition-[outline-color,scale] duration-[var(--duration-fast)] ease-[var(--ease-out)]",
+          "motion-reduce:transition-none hover:scale-110 active:scale-95",
+          swatch.id === value ? "outline-text" : "outline-transparent",
         )}
       >
         <span
@@ -48,6 +48,6 @@ const SwatchRow = ({ label, swatches, value, onSelect, className }: SwatchRowPro
   </div>
 );
 
-SwatchRow.displayName = 'SwatchRow';
+SwatchRow.displayName = "SwatchRow";
 
 export { SwatchRow };

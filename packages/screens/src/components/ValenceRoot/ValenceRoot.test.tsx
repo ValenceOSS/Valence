@@ -1,21 +1,21 @@
-import { screen, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { forgetPlatform } from '@ValenceClient/platform/installPlatform';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { installATestClient } from '@ValenceScreens/testing/installATestClient';
-import type { Reachability } from '@ValenceClient/platform/Platform.types';
-import type * as ListenedOfflineModule from '@ValenceClient/offline/listenedOffline';
-import { ValenceRoot } from './ValenceRoot';
+import { screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { forgetPlatform } from "@ValenceClient/platform/installPlatform";
+import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
+import { installATestClient } from "@ValenceScreens/testing/installATestClient";
+import type { Reachability } from "@ValenceClient/platform/Platform.types";
+import type * as ListenedOfflineModule from "@ValenceClient/offline/listenedOffline";
+import { ValenceRoot } from "./ValenceRoot";
 
 const sendWatchedOffline = vi.fn<() => Promise<number>>();
 
-vi.mock('@ValenceClient/offline/watchedOffline', () => ({
+vi.mock("@ValenceClient/offline/watchedOffline", () => ({
   sendWatchedOffline: () => sendWatchedOffline(),
 }));
 
 const sendListenedOffline = vi.fn<() => Promise<number>>();
 
-vi.mock('@ValenceClient/offline/listenedOffline', async (importOriginal) => ({
+vi.mock("@ValenceClient/offline/listenedOffline", async (importOriginal) => ({
   ...(await importOriginal<typeof ListenedOfflineModule>()),
   sendListenedOffline: () => sendListenedOffline(),
 }));
@@ -37,7 +37,7 @@ beforeEach(() => {
     status: 200,
     json: () => Promise.resolve({ isComplete: true }),
   });
-  vi.stubGlobal('fetch', fetchMock);
+  vi.stubGlobal("fetch", fetchMock);
 });
 
 afterEach(() => {
@@ -45,40 +45,40 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('ValenceRoot', () => {
-  it('draws the small application where there is no server', async () => {
+describe("ValenceRoot", () => {
+  it("draws the small application where there is no server", async () => {
     installATestClient({ reachability: outOfReach });
 
     renderInAnAddress(<ValenceRoot initialTitle="Valence" />);
 
     await waitFor(() => {
-      expect(screen.getByText('Offline')).toBeInTheDocument();
+      expect(screen.getByText("Offline")).toBeInTheDocument();
     });
   });
 
-  it('asks the server nothing at all while it is offline', async () => {
+  it("asks the server nothing at all while it is offline", async () => {
     installATestClient({ reachability: outOfReach });
 
     renderInAnAddress(<ValenceRoot initialTitle="Valence" />);
 
     await waitFor(() => {
-      expect(screen.getByText('Offline')).toBeInTheDocument();
+      expect(screen.getByText("Offline")).toBeInTheDocument();
     });
 
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('draws the ordinary application where the server is answering', async () => {
+  it("draws the ordinary application where the server is answering", async () => {
     renderInAnAddress(<ValenceRoot initialTitle="Valence" />);
 
     await waitFor(() => {
-      expect(screen.queryByText('Offline')).not.toBeInTheDocument();
+      expect(screen.queryByText("Offline")).not.toBeInTheDocument();
     });
 
     expect(fetchMock).toHaveBeenCalled();
   });
 
-  it('tells the server nothing on the way up, having never been offline', async () => {
+  it("tells the server nothing on the way up, having never been offline", async () => {
     renderInAnAddress(<ValenceRoot initialTitle="Valence" />);
 
     await waitFor(() => {

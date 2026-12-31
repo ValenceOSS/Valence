@@ -1,9 +1,9 @@
-import type { KeptListeningStanding } from '@ValenceClient/downloads/standingOfKeptListening';
-import { say } from '@ValenceI18n/say';
+import type { KeptListeningStanding } from "@ValenceClient/downloads/standingOfKeptListening";
+import { t } from "@ValenceI18n/t";
 
 type KeptListeningDescription = {
   says: string;
-  next: 'pause' | 'carryOn' | 'remove';
+  next: "pause" | "carryOn" | "remove";
 };
 
 /**
@@ -15,27 +15,27 @@ type KeptListeningDescription = {
 const describeKeptListening = (standing: KeptListeningStanding): KeptListeningDescription => {
   const counted = { done: standing.filesHere, total: standing.filesInAll };
 
-  if (standing.state === 'here') {
-    return { says: say('common.downloaded'), next: 'remove' };
+  if (standing.state === "here") {
+    return { says: t("common.downloaded"), next: "remove" };
   }
 
-  if (standing.state === 'fetching') {
+  if (standing.state === "fetching") {
     return {
-      says: say('client.downloads.describeKeptListening.downloadingDoneOfTotal', counted),
-      next: 'pause',
+      says: t("client.downloads.describeKeptListening.downloadingDoneOfTotal", counted),
+      next: "pause",
     };
   }
 
-  if (standing.state === 'failed') {
+  if (standing.state === "failed") {
     return {
-      says: say('client.downloads.describeKeptListening.couldNotDownloadDoneOfTotal', counted),
-      next: 'carryOn',
+      says: t("client.downloads.describeKeptListening.couldNotDownloadDoneOfTotal", counted),
+      next: "carryOn",
     };
   }
 
   return {
-    says: say('client.downloads.describeKeptListening.pausedAtDoneOfTotal', counted),
-    next: 'carryOn',
+    says: t("client.downloads.describeKeptListening.pausedAtDoneOfTotal", counted),
+    next: "carryOn",
   };
 };
 

@@ -1,19 +1,23 @@
-import { isBookKind } from '@ValenceContracts/functions/isBookKind';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { RenameToPatternDialog } from './components/RenameToPatternDialog/RenameToPatternDialog';
-import { MergeTitlesDialog } from './components/MergeTitlesDialog/MergeTitlesDialog';
-import type { MergeFilm } from './components/MergeTitlesDialog/MergeTitlesDialog.types';
-import { ImportSheetDialog } from './components/ImportSheetDialog/ImportSheetDialog';
-import { QuickMatchDialog } from './components/QuickMatchDialog/QuickMatchDialog';
-import { AudiobookAutoMatchDialog } from '@ValenceScreens/components/AdminArea/components/AudiobookAutoMatchDialog/AudiobookAutoMatchDialog';
-import type { QuickMatchTitle } from './components/QuickMatchDialog/QuickMatchDialog.types';
-import { searchOfTitleList } from '@ValenceClient/admin/searchOfTitleList';
-import { SaveViewDialog } from './components/SaveViewDialog/SaveViewDialog';
-import { readSavedViews } from './readSavedViews';
-import { saveSavedViews } from './saveSavedViews';
-import type { SavedView } from './SavedView.types';
-import { WordsManagerDialog } from './components/WordsManagerDialog/WordsManagerDialog';
-import { Icon } from '@ValenceUI/Icon';
+import { holdsSearch } from "@ValenceCore/functions/holdsSearch";
+import { isBookKind } from "@ValenceContracts/functions/isBookKind";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { say as toast } from "@ValenceLabs/core/components/Toast/say";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { RenameToPatternDialog } from "./components/RenameToPatternDialog/RenameToPatternDialog";
+import { MergeTitlesDialog } from "./components/MergeTitlesDialog/MergeTitlesDialog";
+import type { MergeFilm } from "./components/MergeTitlesDialog/MergeTitlesDialog.types";
+import { ImportSheetDialog } from "./components/ImportSheetDialog/ImportSheetDialog";
+import { QuickMatchDialog } from "./components/QuickMatchDialog/QuickMatchDialog";
+import { AudiobookAutoMatchDialog } from "@ValenceScreens/components/AdminArea/components/AudiobookAutoMatchDialog/AudiobookAutoMatchDialog";
+import type { QuickMatchTitle } from "./components/QuickMatchDialog/QuickMatchDialog.types";
+import { searchOfTitleList } from "@ValenceClient/admin/searchOfTitleList";
+import { SaveViewDialog } from "./components/SaveViewDialog/SaveViewDialog";
+import { readSavedViews } from "./readSavedViews";
+import { saveSavedViews } from "./saveSavedViews";
+import type { SavedView } from "./SavedView.types";
+import { WordsManagerDialog } from "./components/WordsManagerDialog/WordsManagerDialog";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import {
   Bin as BinFilledIcon,
   Bookmark as BookmarkIcon,
@@ -33,140 +37,143 @@ import {
   Lock as LockFilledIcon,
   Unlock as UnlockFilledIcon,
   FolderPlus as FolderPlusFilledIcon,
-} from '@keyline-icons/react/fill';
-import { useCallback, useMemo, useRef, useState } from 'react';
-import { useInfiniteQuery, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useSettled } from '@ValenceClient/timing/useSettled';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { librariesByPlace } from '@ValenceClient/library/librariesByPlace';
-import { linkingQueries } from '@ValenceClient/query/linkingQueries';
-import { LeaveOutDialog } from '@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog';
-import type { LeaveOutTarget } from '@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog.types';
-import { FindSubtitlesDialog } from '@ValenceScreens/components/FindSubtitlesDialog/FindSubtitlesDialog';
-import { MoveToLibraryDialog } from '@ValenceScreens/components/AdminArea/components/MoveToLibraryDialog/MoveToLibraryDialog';
-import type { MoveTarget } from '@ValenceScreens/components/AdminArea/components/MoveToLibraryDialog/MoveToLibraryDialog.types';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SelectionBar } from '@ValenceUI/SelectionBar';
-import { notify } from '@ValenceUI/notify';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { readLibraryFilesAgain } from '@ValenceClient/admin/readLibraryFilesAgain';
-import { watchJob } from '@ValenceScreens/components/AdminArea/scanCoordinator';
-import { BulkEditDialog } from './components/BulkEditDialog/BulkEditDialog';
-import { OrphanedEditsDialog } from './components/OrphanedEditsDialog/OrphanedEditsDialog';
-import { RefreshTitleDialog } from './components/MediaTitlePage/components/RefreshTitleDialog/RefreshTitleDialog';
-import { AddTagsDialog } from './components/AddTagsDialog/AddTagsDialog';
-import { AddToCollectionDialog } from '@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog';
-import { editTitlesInParts } from '@ValenceClient/admin/editTitlesInParts';
-import { undoTitlesInParts } from '@ValenceClient/admin/undoTitlesInParts';
-import { refreshTitle } from '@ValenceClient/admin/refreshTitle';
+  ChevronDown as ChevronDownFilledIcon,
+} from "@keyline-icons/react/fill";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { useInfiniteQuery, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useSettled } from "@ValenceClient/timing/useSettled";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { librariesByPlace } from "@ValenceClient/library/librariesByPlace";
+import { linkingQueries } from "@ValenceClient/query/linkingQueries";
+import { LeaveOutDialog } from "@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog";
+import type { LeaveOutTarget } from "@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog.types";
+import { FindSubtitlesDialog } from "@ValenceScreens/components/FindSubtitlesDialog/FindSubtitlesDialog";
+import { MoveToLibraryDialog } from "@ValenceScreens/components/AdminArea/components/MoveToLibraryDialog/MoveToLibraryDialog";
+import type { MoveTarget } from "@ValenceScreens/components/AdminArea/components/MoveToLibraryDialog/MoveToLibraryDialog.types";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { SelectionBar } from "@ValenceLabs/core/components/DataTable/components/SelectionBar/SelectionBar";
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
+import { readLibraryFilesAgain } from "@ValenceClient/admin/readLibraryFilesAgain";
+import { watchJob } from "@ValenceScreens/components/AdminArea/scanCoordinator";
+import { BulkEditDialog } from "./components/BulkEditDialog/BulkEditDialog";
+import { OrphanedEditsDialog } from "./components/OrphanedEditsDialog/OrphanedEditsDialog";
+import { RefreshTitleDialog } from "./components/MediaTitlePage/components/RefreshTitleDialog/RefreshTitleDialog";
+import { AddTagsDialog } from "./components/AddTagsDialog/AddTagsDialog";
+import { AddToCollectionDialog } from "@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog";
+import { editTitlesInParts } from "@ValenceClient/admin/editTitlesInParts";
+import { undoTitlesInParts } from "@ValenceClient/admin/undoTitlesInParts";
+import { refreshTitle } from "@ValenceClient/admin/refreshTitle";
 import type {
   BulkTarget,
   BulkTitleChange,
   BulkTitleEditOutcome,
-} from '@ValenceContracts/schemas/BulkTitleEdit';
-import type { CollectionSubject } from '@ValenceContracts/schemas/Collection';
-import { FilterMenu } from '@ValenceUI/FilterMenu';
-import { AppliedFilters } from '@ValenceUI/AppliedFilters';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { Columns3 as Columns3Icon } from '@keyline-icons/react';
-import { filterGroupsOf } from './filterGroupsOf';
-import { readHiddenColumns } from './readHiddenColumns';
-import { saveHiddenColumns } from './saveHiddenColumns';
-import { sharpestStepOf } from '@ValenceCore/functions/sharpestStepOf';
-import { describeRange } from '@ValenceClient/library/describeRange';
-import { cn } from '@ValenceUI/cn';
-import { RowFoldButton } from '@ValenceScreens/components/AdminArea/components/RowFoldButton/RowFoldButton';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { DataTable } from '@ValenceUI/DataTable';
-import { TabPanel } from '@ValenceUI/TabPanel';
-import { TabRow } from '@ValenceUI/TabRow';
-import { useTravelDirection } from '@ValenceUI/useTravelDirection';
-import { FolderView } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/FolderView';
-import { Tabs } from '@ValenceUI/Tabs';
-import { ScopedField } from '@ValenceUI/ScopedField';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Spinner } from '@ValenceUI/Spinner';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { OriginBadge } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/OriginBadge/OriginBadge';
-import { MediaPoster } from './components/MediaPoster/MediaPoster';
-import { MediaTitlePage } from './components/MediaTitlePage/MediaTitlePage';
-import { describeAudio } from './describeAudio';
-import { describeNumber } from './describeNumber';
-import { describeTitle } from './describeTitle';
-import { filesOf } from './filesOf';
-import { lengthOf } from './lengthOf';
-import { sharedOf } from './sharedOf';
-import { ShelfTable } from './components/ShelfTable/ShelfTable';
-import { folderOf } from '@ValenceCore/functions/folderOf';
-import { gatherTitles } from './gatherTitles';
-import { pathInLibrary } from '@ValenceScreens/components/AdminArea/pathInLibrary';
-import { titleOfUnreadableFile } from './titleOfUnreadableFile';
-import { folderOfUnreadable } from './folderOfUnreadable';
-import { shelfItemsOfUnreadable } from './shelfItemsOfUnreadable';
-import { titleFolderOf } from '@ValenceCore/functions/titleFolderOf';
-import { bookFolderOf } from './bookFolderOf';
-import type { ActionMenuItem } from '@ValenceUI/ActionMenu.types';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { MusicAlbum } from '@ValenceContracts/schemas/Music';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { trackRowsOf } from './trackRowsOf';
-import type { ListPlace, MediaPanelProps, MediaView, MediaReading } from './MediaPanel.types';
-import { TITLE_SORTS } from '@ValenceContracts/schemas/TitleList';
-import type { TitleFiles, TitleShow, TitleSort } from '@ValenceContracts/schemas/TitleList';
-import type { UseQueryResult } from '@tanstack/react-query';
-import { titleOfRow } from './titleOfRow';
-import type { TitlePlace } from '@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types';
-import type { MediaTitle } from './MediaTitle.types';
-import { describeTitleProblems } from './describeTitleProblems';
-import type { TitleProblem } from './describeTitleProblems';
-import type { ShelfItem } from './ShelfItem.types';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { sayCount } from '@ValenceI18n/sayCount';
+} from "@ValenceContracts/schemas/BulkTitleEdit";
+import type { CollectionSubject } from "@ValenceContracts/schemas/Collection";
+import { FilterMenu } from "@ValenceLabs/core/components/FilterMenu/FilterMenu";
+import { AppliedFilters } from "@ValenceLabs/core/components/AppliedFilters/AppliedFilters";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownCheckboxItem } from "@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem";
+import { Columns3 as Columns3Icon } from "@keyline-icons/react";
+import { filterGroupsOf } from "./filterGroupsOf";
+import { readHiddenColumns } from "./readHiddenColumns";
+import { saveHiddenColumns } from "./saveHiddenColumns";
+import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
+import { describeRange } from "@ValenceClient/library/describeRange";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { RowFoldButton } from "@ValenceScreens/components/AdminArea/components/RowFoldButton/RowFoldButton";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { TabPanel } from "@ValenceLabs/core/components/TabPanel/TabPanel";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { FolderView } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/FolderView";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { libraryLookOf } from "@ValenceScreens/components/AdminArea/libraryLookOf";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { FreshnessNote } from "@ValenceScreens/components/FreshnessNote/FreshnessNote";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { OriginBadge } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/OriginBadge/OriginBadge";
+import { MediaPoster } from "./components/MediaPoster/MediaPoster";
+import { MediaTitlePage } from "./components/MediaTitlePage/MediaTitlePage";
+import { describeAudio } from "./describeAudio";
+import { describeNumber } from "./describeNumber";
+import { describeTitle } from "./describeTitle";
+import { filesOf } from "./filesOf";
+import { lengthOf } from "./lengthOf";
+import { sharedOf } from "./sharedOf";
+import { ShelfTable } from "./components/ShelfTable/ShelfTable";
+import { folderOf } from "@ValenceCore/functions/folderOf";
+import { gatherTitles } from "./gatherTitles";
+import { pathInLibrary } from "@ValenceScreens/components/AdminArea/pathInLibrary";
+import { titleOfUnreadableFile } from "./titleOfUnreadableFile";
+import { folderOfUnreadable } from "./folderOfUnreadable";
+import { shelfItemsOfUnreadable } from "./shelfItemsOfUnreadable";
+import { titleFolderOf } from "@ValenceCore/functions/titleFolderOf";
+import { bookFolderOf } from "./bookFolderOf";
+import type { MenuChoice } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { Library, MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { trackRowsOf } from "./trackRowsOf";
+import type { ListPlace, MediaPanelProps, MediaView, MediaReading } from "./MediaPanel.types";
+import { TITLE_SORTS } from "@ValenceContracts/schemas/TitleList";
+import type { TitleFiles, TitleShow, TitleSort } from "@ValenceContracts/schemas/TitleList";
+import type { UseQueryResult } from "@tanstack/react-query";
+import { titleOfRow } from "./titleOfRow";
+import type { TitlePlace } from "@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types";
+import type { MediaTitle } from "./MediaTitle.types";
+import { describeTitleProblems } from "./describeTitleProblems";
+import type { TitleProblem } from "./describeTitleProblems";
+import type { ShelfItem } from "./ShelfItem.types";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
 
-const MEDIA_VIEWS = ['titles', 'folders'] as const;
+const MEDIA_VIEWS = ["titles", "folders"] as const;
 
-const NOWHERE: TitlePlace = { tab: 'details', season: null, episode: null, isSeasonPage: false };
+const NOWHERE: TitlePlace = { tab: "details", season: null, episode: null, isSeasonPage: false };
 
 const NO_PATHS: Readonly<Record<string, string>> = {};
 
-const TAB_ORDER: readonly string[] = ['movies', 'shows', 'anime', 'music', 'books'];
+const TAB_ORDER: readonly string[] = ["movies", "shows", "anime", "music", "books"];
 
 const NO_ALBUMS: readonly MusicAlbum[] = [];
 
 const NO_BOOKS: readonly Book[] = [];
 
 const SHOWING: readonly { id: TitleShow; label: (count: number) => string }[] = [
-  { id: 'all', label: (count) => sayCount('screens.adminArea.mediaPanel.count.allTitles', count) },
-  { id: 'look', label: (count) => sayCount('screens.adminArea.mediaPanel.count.unmatched', count) },
+  { id: "all", label: (count) => t("screens.adminArea.mediaPanel.count.allTitles", { count }) },
+  { id: "look", label: (count) => t("screens.adminArea.mediaPanel.count.unmatched", { count }) },
   {
-    id: 'twice',
-    label: (count) => sayCount('screens.adminArea.mediaPanel.count.duplicates', count),
+    id: "twice",
+    label: (count) => t("screens.adminArea.mediaPanel.count.duplicates", { count }),
   },
   {
-    id: 'unreadable',
-    label: (count) => sayCount('screens.adminArea.mediaPanel.count.unreadable', count),
+    id: "unreadable",
+    label: (count) => t("screens.adminArea.mediaPanel.count.unreadable", { count }),
   },
-  { id: 'edited', label: (count) => sayCount('screens.adminArea.mediaPanel.count.edited', count) },
+  { id: "edited", label: (count) => t("screens.adminArea.mediaPanel.count.edited", { count }) },
 ];
 
 const EVERYWHERE: ListPlace = {
   library: null,
-  search: '',
-  show: 'all',
-  sort: 'title',
+  search: "",
+  show: "all",
+  sort: "title",
   isDescending: false,
   filters: [],
 };
@@ -183,13 +190,13 @@ const sortOfColumn = (id: string): TitleSort =>
 const NO_ROWS: readonly MediaTitle[] = [];
 
 const HIDEABLE: readonly string[] = [
-  'quality',
-  'codec',
-  'audio',
-  'length',
-  'size',
-  'origin',
-  'added',
+  "quality",
+  "codec",
+  "audio",
+  "length",
+  "size",
+  "origin",
+  "added",
 ];
 
 const SEARCH_SETTLES_MS = 250;
@@ -224,13 +231,13 @@ const NOTHING_TO_READ: MediaReading = {
 };
 
 const PROBLEM_NAMES: Readonly<Record<TitleProblem, string>> = {
-  unmatched: say('screens.adminArea.mediaPanel.unmatched'),
-  noPoster: say('screens.adminArea.mediaPanel.noPoster'),
-  twice: say('screens.adminArea.mediaPanel.thereTwice'),
-  unreadable: say('screens.adminArea.mediaPanel.couldNotBeRead'),
+  unmatched: t("screens.adminArea.mediaPanel.unmatched"),
+  noPoster: t("screens.adminArea.mediaPanel.noPoster"),
+  twice: t("screens.adminArea.mediaPanel.thereTwice"),
+  unreadable: t("screens.adminArea.mediaPanel.couldNotBeRead"),
 };
 
-const INDENTS: readonly string[] = ['', 'ps-9', 'ps-[4.5rem]'];
+const INDENTS: readonly string[] = ["", "ps-9", "ps-[4.5rem]"];
 
 /**
  * Everything the libraries hold, one library at a time, each title with its poster: every film on
@@ -251,6 +258,8 @@ const INDENTS: readonly string[] = ['', 'ps-9', 'ps-[4.5rem]'];
  * @param onCorrect - Called with the item whose match is to be corrected.
  * @param onChooseArtwork - Called with what to choose artwork for, where offered.
  * @param onCorrectAlbum - Called with the album whose match is to be corrected, where offered.
+ * @param onEditChapters - Called with the audiobook whose chapter titles are to be edited, where
+ *   offered.
  * @param onCorrectBook - Called with the book whose match is to be corrected, where offered.
  * @param onChooseMoment - Called with the item whose preview moment is to be chosen.
  * @param onRebuildArtefacts - Called with the item whose previews and thumbnails are to be remade,
@@ -289,6 +298,7 @@ const MediaPanel = ({
   onChooseArtwork,
   onCorrectAlbum,
   onCorrectBook,
+  onEditChapters,
   onChooseMoment,
   onRebuildArtefacts,
   openedTitle = null,
@@ -346,7 +356,7 @@ const MediaPanel = ({
    * @param library - The library.
    */
   const setChosenLibrary = (library: string) => {
-    setList({ ...list, library, show: 'all', filters: [] });
+    setList({ ...list, library, show: "all", filters: [] });
   };
   const holdingFolder =
     folder === null
@@ -357,8 +367,8 @@ const MediaPanel = ({
   const libraryId =
     holdingFolder?.id ??
     (tabs.some((library) => library.id === chosenLibrary)
-      ? (chosenLibrary ?? '')
-      : (tabs[0]?.id ?? ''));
+      ? (chosenLibrary ?? "")
+      : (tabs[0]?.id ?? ""));
   const { search, show: showing } = list;
 
   /**
@@ -380,7 +390,7 @@ const MediaPanel = ({
   };
 
   const settledSearch = useSettled(search, SEARCH_SETTLES_MS);
-  const narrowing = `${libraryId}\n${search}\n${showing}\n${list.filters.join('\n')}`;
+  const narrowing = `${libraryId}\n${search}\n${showing}\n${list.filters.join("\n")}`;
   const [picking, setPicking] = useState<{ narrowing: string; ids: ReadonlySet<string> }>({
     narrowing,
     ids: NO_IDS,
@@ -392,9 +402,8 @@ const MediaPanel = ({
     },
     [narrowing],
   );
-  const [localView, setLocalView] = useState<MediaView>('titles');
+  const [localView, setLocalView] = useState<MediaView>("titles");
   const view = givenView ?? localView;
-  const travel = useTravelDirection([...MEDIA_VIEWS], view);
   const [localOpenedId, setLocalOpenedId] = useState<string | null>(null);
   const [localPlace, setLocalPlace] = useState<TitlePlace>(NOWHERE);
   const openedId = onOpenTitle === undefined ? localOpenedId : openedTitle;
@@ -431,13 +440,13 @@ const MediaPanel = ({
   const [merging, setMerging] = useState<readonly MergeFilm[] | null>(null);
   const [quickMatching, setQuickMatching] = useState<readonly QuickMatchTitle[] | null>(null);
   const [renaming, setRenaming] = useState<readonly string[] | null>(null);
-  const [askingOfPicked, setAskingOfPicked] = useState<'refresh' | 'rebuild' | null>(null);
+  const [askingOfPicked, setAskingOfPicked] = useState<"refresh" | "rebuild" | null>(null);
 
   const renameAction = useCallback(
-    (title: MediaTitle): ActionMenuItem => ({
-      id: 'rename-to-pattern',
-      label: say('screens.adminArea.renameToPattern.renameToTheNamingPatternEllipsis'),
-      icon: <Icon of={CursorTextFilledIcon} size={15} />,
+    (title: MediaTitle): MenuChoice => ({
+      id: "rename-to-pattern",
+      label: t("screens.adminArea.renameToPattern.renameToTheNamingPatternEllipsis"),
+      icon: CursorTextFilledIcon,
       onChoose: () => {
         void withFiles(title).then((full) => {
           setRenaming(filesOf(full).map((file) => file.id));
@@ -448,14 +457,14 @@ const MediaPanel = ({
   );
 
   const moveAll = useCallback(
-    (title: MediaTitle): ActionMenuItem[] =>
+    (title: MediaTitle): MenuChoice[] =>
       onMoved === undefined
         ? []
         : [
             {
-              id: 'move',
-              label: say('screens.adminArea.mediaPanel.moveToAnotherLibrary'),
-              icon: <Icon of={FolderArrowRightFilledIcon} size={15} />,
+              id: "move",
+              label: t("screens.adminArea.mediaPanel.moveToAnotherLibrary"),
+              icon: FolderArrowRightFilledIcon,
               onChoose: () => {
                 void withFiles(title).then((full) => {
                   setMoving({
@@ -471,16 +480,16 @@ const MediaPanel = ({
   );
 
   const moveItem = useCallback(
-    (items: readonly MediaSummary[], name: string): ActionMenuItem[] =>
+    (items: readonly MediaSummary[], name: string): MenuChoice[] =>
       onMoved === undefined || items.length === 0
         ? []
         : [
             {
-              id: 'move',
-              label: say('screens.adminArea.mediaPanel.moveToAnotherLibrary'),
-              icon: <Icon of={FolderArrowRightFilledIcon} size={15} />,
+              id: "move",
+              label: t("screens.adminArea.mediaPanel.moveToAnotherLibrary"),
+              icon: FolderArrowRightFilledIcon,
               onChoose: () => {
-                setMoving({ items, name, libraryId: items[0]?.libraryId ?? '' });
+                setMoving({ items, name, libraryId: items[0]?.libraryId ?? "" });
               },
             },
           ],
@@ -489,9 +498,9 @@ const MediaPanel = ({
 
   const chosen = tabs.find((library) => library.id === libraryId) ?? null;
   const libraryPath = chosen?.path ?? null;
-  const isShelf = chosen?.kind === 'music' || isBookKind(chosen?.kind);
+  const isShelf = chosen?.kind === "music" || isBookKind(chosen?.kind);
   const asked = {
-    libraryId: chosen === null || isShelf ? '' : libraryId,
+    libraryId: chosen === null || isShelf ? "" : libraryId,
     sort: list.sort,
     isDescending: list.isDescending,
     search: settledSearch,
@@ -583,12 +592,12 @@ const MediaPanel = ({
   const soughtFile = settledSearch.trim().toLowerCase();
   const unreadableRows = useMemo(
     () =>
-      (showing === 'all' || showing === 'unreadable') && list.filters.length === 0
+      (showing === "all" || showing === "unreadable") && list.filters.length === 0
         ? (healthFiles ?? [])
             .filter(
               (file) =>
                 file.libraryId === libraryId &&
-                (soughtFile === '' || file.path.toLowerCase().includes(soughtFile)),
+                (soughtFile === "" || file.path.toLowerCase().includes(soughtFile)),
             )
             .map((file) => titleOfUnreadableFile(file, libraryPath))
         : [],
@@ -604,9 +613,9 @@ const MediaPanel = ({
    */
   const readFilesAgain = (paths: readonly string[]) => {
     void readLibraryFilesAgain(libraryId, paths).then((answer) => {
-      if (answer.kind === 'refused') {
-        notify.failed(
-          failureOfRefusal(answer.refusal) ?? say('client.admin.readRefusal.thatCouldNotBeDoneTry'),
+      if (answer.kind === "refused") {
+        failed(
+          failureOfRefusal(answer.refusal) ?? t("client.admin.readRefusal.thatCouldNotBeDoneTry"),
         );
 
         return;
@@ -615,35 +624,35 @@ const MediaPanel = ({
       const { jobId } = answer.value;
 
       if (jobId === null) {
-        notify.say(say('screens.adminArea.mediaPanel.noneOfThoseFilesAreInThisLibrary'));
+        toast(t("screens.adminArea.mediaPanel.noneOfThoseFilesAreInThisLibrary"));
 
         return;
       }
 
-      notify.say(say('screens.adminArea.mediaPanel.readingThemAgain'));
-      void watchJob(libraryId, 'library.readAgain', jobId).finally(() => {
+      toast(t("screens.adminArea.mediaPanel.readingThemAgain"));
+      void watchJob(libraryId, "library.readAgain", jobId).finally(() => {
         void cache.invalidateQueries({ queryKey: adminQueries.key });
       });
     });
   };
   const orphans = useQuery(
-    adminQueries.orphanedEdits(asked.libraryId === '' ? null : asked.libraryId),
+    adminQueries.orphanedEdits(asked.libraryId === "" ? null : asked.libraryId),
   );
   const orphanCount = orphans.data?.orphans.length ?? 0;
   const choices = useQuery(
-    adminQueries.titleChoices(asked.libraryId === '' ? null : asked.libraryId),
+    adminQueries.titleChoices(asked.libraryId === "" ? null : asked.libraryId),
   );
   const [hiddenColumns, setHiddenColumns] = useState<readonly string[]>(readHiddenColumns);
   const [savedViews, setSavedViews] = useState<readonly SavedView[]>(readSavedViews);
   const [isSavingView, setIsSavingView] = useState(false);
   const columnNames: Readonly<Record<string, string>> = {
-    quality: say('common.quality'),
-    codec: say('common.video'),
-    audio: say('common.audio'),
-    length: say('screens.adminArea.titlePage.trackTable.length'),
-    size: say('common.size'),
-    origin: say('screens.adminArea.folderView.from'),
-    added: say('common.added'),
+    quality: t("common.quality"),
+    codec: t("common.video"),
+    audio: t("common.audio"),
+    length: t("screens.adminArea.titlePage.trackTable.length"),
+    size: t("common.size"),
+    origin: t("screens.adminArea.folderView.from"),
+    added: t("common.added"),
   };
   const titlesToFix = new Map(
     (problemCounts.data?.libraries ?? []).map((one) => [one.libraryId, one.titles]),
@@ -674,7 +683,7 @@ const MediaPanel = ({
   };
 
   const [openAlbums, setOpenAlbums] = useState<ReadonlySet<string>>(() => new Set());
-  const [matchShown, setMatchShown] = useState<'all' | 'matched' | 'review' | 'unmatched'>('all');
+  const [matchShown, setMatchShown] = useState<"all" | "matched" | "review" | "unmatched">("all");
   const [autoMatching, setAutoMatching] = useState<readonly Book[] | null>(null);
   const tracksOf = useQueries({
     queries: [...openAlbums].map((albumId) => musicQueries.album(albumId)),
@@ -687,7 +696,7 @@ const MediaPanel = ({
   });
 
   const shelved = useMemo((): ShelfItem[] => {
-    if (chosen?.kind === 'music') {
+    if (chosen?.kind === "music") {
       return albums
         .filter((album) => album.libraryId === chosen.id)
         .map((album) => {
@@ -699,9 +708,9 @@ const MediaPanel = ({
             year: album.year,
             detail: [
               album.artist.name,
-              sayCount('common.count.tracks', album.trackCount),
+              t("common.count.tracks", { count: album.trackCount }),
               formatDuration(album.durationSeconds),
-            ].join(' · '),
+            ].join(" · "),
             cover: album.hasArtwork ? albumArtworkUrl(album.id) : null,
             isSquare: true,
             sizeBytes: album.sizeBytes > 0 ? album.sizeBytes : null,
@@ -716,7 +725,7 @@ const MediaPanel = ({
             ...(album.trackCount === 0
               ? {}
               : {
-                  childrenAre: 'tracks' as const,
+                  childrenAre: "tracks" as const,
                   children: trackRowsOf(album, tracksOf.get(album.id) ?? null),
                 }),
           };
@@ -733,19 +742,19 @@ const MediaPanel = ({
           detail: [
             ...(book.authors === null || book.authors.length === 0
               ? []
-              : [book.authors.join(', ')]),
-            sayCount('common.count.chapters', book.chapterCount),
-          ].join(' · '),
+              : [book.authors.join(", ")]),
+            t("common.count.chapters", { count: book.chapterCount }),
+          ].join(" · "),
           cover: book.hasCover ? bookCoverUrl(book.id) : null,
           isSquare: false,
-          ...(book.layout === 'audio'
+          ...(book.layout === "audio"
             ? {
                 match:
-                  book.match?.state === 'matched'
-                    ? ('matched' as const)
-                    : book.match?.state === 'review'
-                      ? ('review' as const)
-                      : ('unmatched' as const),
+                  book.match?.state === "matched"
+                    ? ("matched" as const)
+                    : book.match?.state === "review"
+                      ? ("review" as const)
+                      : ("unmatched" as const),
               }
             : {}),
           sizeBytes: book.sizeBytes === undefined || book.sizeBytes === 0 ? null : book.sizeBytes,
@@ -756,33 +765,50 @@ const MediaPanel = ({
               : () => {
                   onCorrectBook(book);
                 },
+          ...(onEditChapters !== undefined && (book.layout === "audio" || book.hasAudio === true)
+            ? {
+                onEditChapters: () => {
+                  onEditChapters(book);
+                },
+              }
+            : {}),
           place:
             paths[book.id] === undefined
               ? null
               : {
-                  shown: pathInLibrary(paths[book.id] ?? '', libraryPath),
-                  folder: bookFolderOf(paths[book.id] ?? ''),
+                  shown: pathInLibrary(paths[book.id] ?? "", libraryPath),
+                  folder: bookFolderOf(paths[book.id] ?? ""),
                 },
         }));
     }
 
     return [];
-  }, [albums, books, chosen, libraryPath, onCorrectAlbum, onCorrectBook, paths, tracksOf]);
+  }, [
+    albums,
+    books,
+    chosen,
+    libraryPath,
+    onCorrectAlbum,
+    onCorrectBook,
+    onEditChapters,
+    paths,
+    tracksOf,
+  ]);
 
-  const isMusicShelf = chosen?.kind === 'music';
+  const isMusicShelf = chosen?.kind === "music";
   const matchCounts = useMemo(() => {
     const kinds = shelved.map((item) => item.match);
 
     return {
-      matched: kinds.filter((kind) => kind === 'matched').length,
-      review: kinds.filter((kind) => kind === 'review').length,
-      unmatched: kinds.filter((kind) => kind === 'unmatched').length,
+      matched: kinds.filter((kind) => kind === "matched").length,
+      review: kinds.filter((kind) => kind === "review").length,
+      unmatched: kinds.filter((kind) => kind === "unmatched").length,
     };
   }, [shelved]);
   const shelfAudiobooks = useMemo(
     () =>
       chosen !== null && isBookKind(chosen.kind)
-        ? books.filter((book) => book.libraryId === chosen.id && book.layout === 'audio')
+        ? books.filter((book) => book.libraryId === chosen.id && book.layout === "audio")
         : [],
     [books, chosen],
   );
@@ -798,24 +824,22 @@ const MediaPanel = ({
     [isShelf, healthFiles, libraryId, libraryPath, isMusicShelf],
   );
 
-  const matchShownHere = shelfAudiobooks.length === 0 ? 'all' : matchShown;
+  const matchShownHere = shelfAudiobooks.length === 0 ? "all" : matchShown;
   const shelfShown = useMemo(() => {
-    const words = search.trim().toLowerCase();
     const isSought = (item: ShelfItem) =>
-      words === '' ||
-      item.name.toLowerCase().includes(words) ||
-      (item.place?.shown.toLowerCase().includes(words) ?? false);
+      holdsSearch(item.name, search) ||
+      (item.place?.shown.toLowerCase().includes(search.trim().toLowerCase()) ?? false);
 
-    return showing === 'unreadable'
+    return showing === "unreadable"
       ? shelfUnreadable.filter(isSought)
       : [
-          ...(showing === 'all' && matchShownHere === 'all'
+          ...(showing === "all" && matchShownHere === "all"
             ? shelfUnreadable.filter(isSought)
             : []),
           ...shelved.filter(
             (item) =>
-              (showing === 'all' || item.cover === null) &&
-              (matchShownHere === 'all' || item.match === matchShownHere) &&
+              (showing === "all" || item.cover === null) &&
+              (matchShownHere === "all" || item.match === matchShownHere) &&
               isSought(item),
           ),
         ];
@@ -825,7 +849,7 @@ const MediaPanel = ({
     (title: MediaTitle): { shown: string; folder: string } | null => {
       if (title.row !== undefined && title.parts.length === 0) {
         const shown =
-          title.kind === 'film' && title.row.leadPath !== null
+          title.kind === "film" && title.row.leadPath !== null
             ? title.row.leadPath
             : title.row.folder;
 
@@ -834,7 +858,7 @@ const MediaPanel = ({
           : { shown: pathInLibrary(shown, libraryPath), folder: title.row.folder };
       }
 
-      if (title.kind === 'film') {
+      if (title.kind === "film") {
         const file = paths[title.lead.id];
 
         return file === undefined
@@ -867,14 +891,14 @@ const MediaPanel = ({
   );
 
   const leaveOutItems = useCallback(
-    (path: string | undefined, name: string, isFolder: boolean): ActionMenuItem[] =>
+    (path: string | undefined, name: string, isFolder: boolean): MenuChoice[] =>
       path === undefined || libraryPath === null
         ? []
         : [
             {
-              id: 'leave-out',
-              label: say('common.leaveOutOfTheLibrary'),
-              icon: <Icon of={EyeOffFilledIcon} size={15} />,
+              id: "leave-out",
+              label: t("common.leaveOutOfTheLibrary"),
+              icon: EyeOffFilledIcon,
               onChoose: () => {
                 setLeaving({ libraryId, libraryPath, path, name, isFolder });
               },
@@ -884,47 +908,47 @@ const MediaPanel = ({
   );
 
   const fileActions = useCallback(
-    (item: MediaSummary, name: string): ActionMenuItem[][] =>
+    (item: MediaSummary, name: string): MenuChoice[][] =>
       [
         [
           ...(paths[item.id] === undefined || onOpenFolder === undefined
             ? []
             : [
                 {
-                  id: 'show-in-files',
-                  label: say('screens.adminArea.mediaPanel.showInFiles'),
-                  icon: <Icon of={FolderOpenIcon} size={15} />,
+                  id: "show-in-files",
+                  label: t("screens.adminArea.mediaPanel.showInFiles"),
+                  icon: FolderOpenIcon,
                   onChoose: () => {
-                    onOpenFolder(folderOf(paths[item.id] ?? ''));
+                    onOpenFolder(folderOf(paths[item.id] ?? ""));
                   },
                 },
               ]),
           {
-            id: 'rebuild',
+            id: "rebuild",
             label:
               rebuilding === item.id
-                ? say('screens.adminArea.mediaPanel.rebuilding')
+                ? t("screens.adminArea.mediaPanel.rebuilding")
                 : rebuilt.has(item.id)
-                  ? say('screens.adminArea.mediaPanel.willRebuild')
-                  : say('screens.adminArea.mediaPanel.rebuildPreviews'),
-            icon: <Icon of={RefreshCwFilledIcon} size={15} />,
+                  ? t("screens.adminArea.mediaPanel.willRebuild")
+                  : t("screens.adminArea.mediaPanel.rebuildPreviews"),
+            icon: RefreshCwFilledIcon,
             isDisabled: rebuilding === item.id,
             onChoose: () => {
               setConfirming(item);
             },
           },
           {
-            id: 'find-subtitles',
-            label: say('screens.videoPlayer.playerControls.findSubtitles'),
-            icon: <Icon of={SubtitlesFilledIcon} size={15} />,
+            id: "find-subtitles",
+            label: t("screens.videoPlayer.playerControls.findSubtitles"),
+            icon: SubtitlesFilledIcon,
             onChoose: () => {
               setSubtitling({ id: item.id, name });
             },
           },
           {
-            id: 'preview-moment',
-            label: say('common.chooseThePreviewMoment'),
-            icon: <Icon of={FilmFilledIcon} size={15} />,
+            id: "preview-moment",
+            label: t("common.chooseThePreviewMoment"),
+            icon: FilmFilledIcon,
             onChoose: () => {
               onChooseMoment(item);
             },
@@ -933,9 +957,9 @@ const MediaPanel = ({
             ? []
             : [
                 {
-                  id: 'reencode',
-                  label: say('screens.adminArea.mediaPanel.reEncode'),
-                  icon: <Icon of={TapeFilledIcon} size={15} />,
+                  id: "reencode",
+                  label: t("screens.adminArea.mediaPanel.reEncode"),
+                  icon: TapeFilledIcon,
                   onChoose: () => {
                     onReencode([item]);
                   },
@@ -945,9 +969,9 @@ const MediaPanel = ({
             ? []
             : [
                 {
-                  id: 'kept-copies',
-                  label: say('screens.adminArea.keptCopiesDialog.keptCopies'),
-                  icon: <Icon of={CopyFilledIcon} size={15} />,
+                  id: "kept-copies",
+                  label: t("screens.adminArea.keptCopiesDialog.keptCopies"),
+                  icon: CopyFilledIcon,
                   onChoose: () => {
                     onShowCopies(item, name);
                   },
@@ -961,9 +985,9 @@ const MediaPanel = ({
             ? []
             : [
                 {
-                  id: 'delete',
-                  label: say('screens.adminArea.mediaPanel.deleteFile2'),
-                  icon: <Icon of={BinFilledIcon} size={15} />,
+                  id: "delete",
+                  label: t("screens.adminArea.mediaPanel.deleteFile2"),
+                  icon: BinFilledIcon,
                   isDestructive: true,
                   onChoose: () => {
                     setCondemned({ item, name, isWholeSeries: false });
@@ -987,11 +1011,11 @@ const MediaPanel = ({
   );
 
   const refreshAction = useCallback(
-    (title: MediaTitle): ActionMenuItem[] => [
+    (title: MediaTitle): MenuChoice[] => [
       {
-        id: 'refresh',
-        label: say('screens.adminArea.mediaPanel.refreshEllipsis'),
-        icon: <Icon of={RefreshCwFilledIcon} size={15} />,
+        id: "refresh",
+        label: t("screens.adminArea.mediaPanel.refreshEllipsis"),
+        icon: RefreshCwFilledIcon,
         onChoose: () => {
           setRefreshingTitle(title);
         },
@@ -1001,20 +1025,20 @@ const MediaPanel = ({
   );
 
   const artworkAction = useCallback(
-    (title: MediaTitle): ActionMenuItem[] =>
+    (title: MediaTitle): MenuChoice[] =>
       onChooseArtwork === undefined || !title.isMatched
         ? []
         : [
             {
-              id: 'artwork',
-              label: say('screens.adminArea.mediaPanel.chooseArtwork'),
-              icon: <Icon of={ImageFilledIcon} size={15} />,
+              id: "artwork",
+              label: t("screens.adminArea.mediaPanel.chooseArtwork"),
+              icon: ImageFilledIcon,
               onChoose: () => {
                 void withFiles(title).then((full) => {
                   onChooseArtwork({
                     mediaId: title.lead.id,
                     name: title.name,
-                    isSeries: title.kind === 'series',
+                    isSeries: title.kind === "series",
                     mediaIds: full.episodes.map((episode) => episode.id),
                   });
                 });
@@ -1025,13 +1049,13 @@ const MediaPanel = ({
   );
 
   const seriesActions = useCallback(
-    (title: MediaTitle): ActionMenuItem[][] =>
+    (title: MediaTitle): MenuChoice[][] =>
       [
         [
           {
-            id: 'wrong-match',
-            label: say('common.wrongMatch'),
-            icon: <Icon of={SearchFilledIcon} size={15} />,
+            id: "wrong-match",
+            label: t("common.wrongMatch"),
+            icon: SearchFilledIcon,
             onChoose: () => {
               onCorrect(title.lead);
             },
@@ -1042,9 +1066,9 @@ const MediaPanel = ({
             ? []
             : [
                 {
-                  id: 'reencode',
-                  label: say('screens.adminArea.mediaPanel.reEncodeEveryEpisode'),
-                  icon: <Icon of={TapeFilledIcon} size={15} />,
+                  id: "reencode",
+                  label: t("screens.adminArea.mediaPanel.reEncodeEveryEpisode"),
+                  icon: TapeFilledIcon,
                   onChoose: () => {
                     void withFiles(title).then((full) => {
                       onReencode(full.episodes);
@@ -1053,9 +1077,9 @@ const MediaPanel = ({
                 },
               ]),
           {
-            id: 'rebuild-every',
-            label: say('screens.adminArea.mediaPanel.rebuildEveryEpisodesPreviews'),
-            icon: <Icon of={RefreshCwFilledIcon} size={15} />,
+            id: "rebuild-every",
+            label: t("screens.adminArea.mediaPanel.rebuildEveryEpisodesPreviews"),
+            icon: RefreshCwFilledIcon,
             onChoose: () => {
               setRebuildingSeries(title);
             },
@@ -1069,9 +1093,9 @@ const MediaPanel = ({
             ? []
             : [
                 {
-                  id: 'delete',
-                  label: say('screens.adminArea.mediaPanel.deleteSeries2'),
-                  icon: <Icon of={BinFilledIcon} size={15} />,
+                  id: "delete",
+                  label: t("screens.adminArea.mediaPanel.deleteSeries2"),
+                  icon: BinFilledIcon,
                   isDestructive: true,
                   onChoose: () => {
                     setCondemned({ item: title.lead, name: title.name, isWholeSeries: true });
@@ -1095,18 +1119,18 @@ const MediaPanel = ({
   );
 
   const actionsFor = useCallback(
-    (title: MediaTitle): ActionMenuItem[][] => {
+    (title: MediaTitle): MenuChoice[][] => {
       switch (title.kind) {
-        case 'series':
+        case "series":
           return seriesActions(title);
-        case 'episode':
+        case "episode":
           return [[renameAction(title)], ...fileActions(title.lead, title.name)];
-        case 'version':
+        case "version":
           return [
             [renameAction(title)],
             ...fileActions(title.lead, `${title.lead.title}: ${title.name}`),
           ];
-        case 'season':
+        case "season":
           return [
             [renameAction(title)],
             ...(onReencode === undefined
@@ -1114,9 +1138,9 @@ const MediaPanel = ({
               : [
                   [
                     {
-                      id: 'reencode',
-                      label: say('screens.adminArea.mediaPanel.reEncodeThisSeason'),
-                      icon: <Icon of={TapeFilledIcon} size={15} />,
+                      id: "reencode",
+                      label: t("screens.adminArea.mediaPanel.reEncodeThisSeason"),
+                      icon: TapeFilledIcon,
                       onChoose: () => {
                         onReencode(title.episodes);
                       },
@@ -1124,13 +1148,13 @@ const MediaPanel = ({
                   ],
                 ]),
           ];
-        case 'film':
+        case "film":
           return [
             [
               {
-                id: 'wrong-match',
-                label: say('common.wrongMatch'),
-                icon: <Icon of={SearchFilledIcon} size={15} />,
+                id: "wrong-match",
+                label: t("common.wrongMatch"),
+                icon: SearchFilledIcon,
                 onChoose: () => {
                   onCorrect(title.lead);
                 },
@@ -1207,7 +1231,7 @@ const MediaPanel = ({
   const shiftHeld = useRef(false);
   const [isPickingAll, setIsPickingAll] = useState(false);
   const [keyed, setKeyed] = useState<
-    ReadonlyMap<string, { leadId: string; kind: 'film' | 'show' }>
+    ReadonlyMap<string, { leadId: string; kind: "film" | "show" }>
   >(new Map());
   const [editing, setEditing] = useState<readonly BulkTarget[] | null>(null);
   const [tagging, setTagging] = useState<readonly BulkTarget[] | null>(null);
@@ -1267,19 +1291,20 @@ const MediaPanel = ({
    * @returns The columns.
    */
   const columnsOf = (): DataTableColumn<MediaTitle>[] => {
-    const mixed = say('screens.adminArea.mediaPanel.mixed');
+    const mixed = t("screens.adminArea.mediaPanel.mixed");
 
     return [
       {
-        id: 'choose',
+        id: "choose",
+        size: 52,
         enableSorting: false,
-        meta: { shrinks: true },
+        enableResizing: false,
         header: () => (
           <Checkbox
-            label={say('screens.adminArea.mediaPanel.selectEveryTitleShown')}
-            isLabelHidden
+            label={t("screens.adminArea.mediaPanel.selectEveryTitleShown")}
+            hideLabel
             checked={shown.length > 0 && shown.every((one) => picked.has(one.id))}
-            isMixed={
+            indeterminate={
               shown.some((one) => picked.has(one.id)) && !shown.every((one) => picked.has(one.id))
             }
             onCheckedChange={(isChecked) => {
@@ -1298,8 +1323,8 @@ const MediaPanel = ({
               }}
             >
               <Checkbox
-                label={say('screens.adminArea.mediaPanel.selectName', { name: row.original.name })}
-                isLabelHidden
+                label={t("screens.adminArea.mediaPanel.selectName", { name: row.original.name })}
+                hideLabel
                 checked={picked.has(row.original.id)}
                 onCheckedChange={(isChecked) => {
                   pick(row.original.id, isChecked, shiftHeld.current && row.depth === 0);
@@ -1309,9 +1334,9 @@ const MediaPanel = ({
           ),
       },
       {
-        id: 'title',
+        id: "title",
         meta: { fills: true },
-        header: say('common.title'),
+        header: t("common.title"),
         accessorFn: (title) => title.order,
         cell: ({ row }) => {
           const title = row.original;
@@ -1326,15 +1351,15 @@ const MediaPanel = ({
 
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <span className="flex min-w-0 flex-wrap items-center gap-2">
-                    <span className="truncate font-medium text-text-muted">{title.name}</span>
-                    <Badge size="sm" tone="danger">
+                    <span className="truncate font-medium text-muted">{title.name}</span>
+                    <Badge size="sm" tone="error">
                       {PROBLEM_NAMES.unreadable}
                     </Badge>
                   </span>
 
-                  <span className="text-xs text-text-muted [overflow-wrap:anywhere]">
-                    {say('screens.adminArea.mediaPanel.notInTheLibraryReason', {
-                      reason: sayAgain(title.unreadable.reason),
+                  <span className="text-xs text-muted [overflow-wrap:anywhere]">
+                    {t("screens.adminArea.mediaPanel.notInTheLibraryReason", {
+                      reason: translateMessage(title.unreadable.reason),
                     })}
                   </span>
                 </span>
@@ -1343,25 +1368,25 @@ const MediaPanel = ({
           }
 
           const isOpen = row.getIsExpanded();
-          const place = title.kind === 'film' || title.kind === 'series' ? placeOf(title) : null;
+          const place = title.kind === "film" || title.kind === "series" ? placeOf(title) : null;
           const problems = describeTitleProblems(title, problemsOf(title));
 
           return (
             <span
-              className={cn('flex min-w-0 items-center gap-3', INDENTS[row.depth] ?? '')}
+              className={cn("flex min-w-0 items-center gap-3", INDENTS[row.depth] ?? "")}
               title={place?.shown}
             >
-              {title.kind === 'episode' ? (
-                <span className="w-10 shrink-0 text-xs tabular-nums text-text-muted">
+              {title.kind === "episode" ? (
+                <span className="w-10 shrink-0 text-xs tabular-nums text-muted">
                   {describeNumber(title.lead)}
                 </span>
-              ) : title.kind === 'season' || title.kind === 'version' ? null : (
+              ) : title.kind === "season" || title.kind === "version" ? null : (
                 <MediaPoster
                   className="w-7"
                   src={
                     title.posterFrom === null
                       ? null
-                      : artworkUrl(title.posterFrom, 'poster', { size: 'small' })
+                      : artworkUrl(title.posterFrom, "poster", { size: "small" })
                   }
                 />
               )}
@@ -1370,8 +1395,8 @@ const MediaPanel = ({
                 <span className="flex min-w-0 flex-wrap items-center gap-2">
                   {row.depth === 0 ? (
                     <Button
-                      variant="bare"
-                      size="none"
+                      variant="plain"
+                      size="xs"
                       className="truncate font-medium text-text hover:underline"
                       onClick={(event) => {
                         event.stopPropagation();
@@ -1385,46 +1410,46 @@ const MediaPanel = ({
                   )}
 
                   {title.year === null ? null : (
-                    <span className="text-sm tabular-nums text-text-muted">{title.year}</span>
+                    <span className="text-sm tabular-nums text-muted">{title.year}</span>
                   )}
 
                   {problems.problems.map((problem) => (
                     <Badge
                       key={problem}
                       size="sm"
-                      tone={problem === 'unreadable' ? 'danger' : 'warning'}
+                      tone={problem === "unreadable" ? "error" : "warning"}
                     >
                       {PROBLEM_NAMES[problem]}
                     </Badge>
                   ))}
                 </span>
 
-                {title.kind === 'series' ||
-                title.kind === 'season' ||
+                {title.kind === "series" ||
+                title.kind === "season" ||
                 title.parts.length > 0 ||
                 (title.row?.versions ?? 0) > 0 ? (
-                  <span className="flex min-w-0 items-center gap-1 text-xs text-text-muted">
+                  <span className="flex min-w-0 items-center gap-1 text-xs text-muted">
                     {row.getCanExpand() ? (
                       <RowFoldButton
                         label={
-                          title.kind === 'series'
-                            ? say(
+                          title.kind === "series"
+                            ? t(
                                 isOpen
-                                  ? 'screens.adminArea.mediaPanel.hideTheEpisodesOfName'
-                                  : 'screens.adminArea.mediaPanel.showTheEpisodesOfName',
+                                  ? "screens.adminArea.mediaPanel.hideTheEpisodesOfName"
+                                  : "screens.adminArea.mediaPanel.showTheEpisodesOfName",
                                 { name: title.name },
                               )
-                            : title.kind === 'film' || title.kind === 'episode'
-                              ? say(
+                            : title.kind === "film" || title.kind === "episode"
+                              ? t(
                                   isOpen
-                                    ? 'screens.adminArea.mediaPanel.hideTheEditionsOfName'
-                                    : 'screens.adminArea.mediaPanel.showTheEditionsOfName',
+                                    ? "screens.adminArea.mediaPanel.hideTheEditionsOfName"
+                                    : "screens.adminArea.mediaPanel.showTheEditionsOfName",
                                   { name: title.name },
                                 )
-                              : say(
+                              : t(
                                   isOpen
-                                    ? 'screens.adminArea.mediaPanel.hideTheEpisodesInName'
-                                    : 'screens.adminArea.mediaPanel.showTheEpisodesInName',
+                                    ? "screens.adminArea.mediaPanel.hideTheEpisodesInName"
+                                    : "screens.adminArea.mediaPanel.showTheEpisodesInName",
                                   { name: title.name },
                                 )
                         }
@@ -1439,7 +1464,7 @@ const MediaPanel = ({
                   </span>
                 ) : null}
 
-                {((title.kind === 'series' || title.kind === 'season') && isOpen
+                {((title.kind === "series" || title.kind === "season") && isOpen
                   ? []
                   : problems.details
                 ).map((detail) => (
@@ -1453,9 +1478,10 @@ const MediaPanel = ({
         },
       },
       {
-        id: 'quality',
+        id: "quality",
+        size: 100,
         meta: { hidesOnPhones: true },
-        header: say('common.quality'),
+        header: t("common.quality"),
         accessorFn: (title) => Math.max(0, ...filesOf(title).map((file) => file.height)),
         cell: ({ row }) => {
           if (row.original.unreadable !== undefined) {
@@ -1467,30 +1493,28 @@ const MediaPanel = ({
           const step =
             looks === undefined
               ? sharedOf(
-                  files.map((file) => sharpestStepOf(file)?.label ?? '—'),
+                  files.map((file) => sharpestStepOf(file)?.label ?? "—"),
                   mixed,
                 )
               : looks.isStepMixed
                 ? mixed
-                : (looks.step ?? '—');
+                : (looks.step ?? "—");
           const range =
             looks === undefined
               ? sharedOf(
-                  files.map((file) => describeRange(file.videoRange) ?? ''),
+                  files.map((file) => describeRange(file.videoRange) ?? ""),
                   mixed,
                 )
               : looks.isRangeMixed
                 ? mixed
-                : (describeRange(looks.range ?? '') ?? '');
+                : (describeRange(looks.range ?? "") ?? "");
 
           return step === null ? null : (
             <span className="flex items-center gap-1.5 whitespace-nowrap">
-              <span
-                className={cn('tabular-nums', step === mixed ? 'text-text-muted' : 'text-text')}
-              >
+              <span className={cn("tabular-nums", step === mixed ? "text-muted" : "text-text")}>
                 {step}
               </span>
-              {range === null || range === '' || range === mixed ? null : (
+              {range === null || range === "" || range === mixed ? null : (
                 <Badge size="sm">{range}</Badge>
               )}
             </span>
@@ -1498,14 +1522,15 @@ const MediaPanel = ({
         },
       },
       {
-        id: 'codec',
-        meta: { showsOnlyWhenWide: true },
-        header: say('common.video'),
+        id: "codec",
+        size: 90,
+        meta: { hidesOnPhones: true },
+        header: t("common.video"),
         accessorFn: (title) =>
           sharedOf(
             filesOf(title).map((file) => file.videoCodec),
             mixed,
-          ) ?? '',
+          ) ?? "",
         cell: ({ row }) => {
           if (row.original.unreadable !== undefined) {
             return null;
@@ -1523,15 +1548,16 @@ const MediaPanel = ({
                 : (looks.codec?.toUpperCase() ?? null);
 
           return codec === null ? null : (
-            <span className="whitespace-nowrap text-text-muted">{codec}</span>
+            <span className="whitespace-nowrap text-muted">{codec}</span>
           );
         },
       },
       {
-        id: 'audio',
-        meta: { showsOnlyWhenWide: true },
-        header: say('common.audio'),
-        accessorFn: (title) => sharedOf(filesOf(title).map(describeAudio), mixed) ?? '',
+        id: "audio",
+        size: 120,
+        meta: { hidesOnPhones: true },
+        header: t("common.audio"),
+        accessorFn: (title) => sharedOf(filesOf(title).map(describeAudio), mixed) ?? "",
         cell: ({ row }) => {
           if (row.original.unreadable !== undefined) {
             return null;
@@ -1546,38 +1572,41 @@ const MediaPanel = ({
                 : describeAudio({ ...row.original.lead, audio: looks.audio });
 
           return audio === null ? null : (
-            <span className="whitespace-nowrap text-text-muted">{audio}</span>
+            <span className="whitespace-nowrap text-muted">{audio}</span>
           );
         },
       },
       {
-        id: 'length',
-        meta: { showsOnlyWhenWide: true },
-        header: say('screens.adminArea.titlePage.trackTable.length'),
+        id: "length",
+        size: 90,
+        meta: { hidesOnPhones: true },
+        header: t("screens.adminArea.titlePage.trackTable.length"),
         accessorFn: lengthOf,
         cell: ({ row }) =>
           row.original.unreadable !== undefined ? null : (
-            <span className="whitespace-nowrap tabular-nums text-text-muted">
+            <span className="whitespace-nowrap tabular-nums text-muted">
               {formatDuration(row.original.row?.durationSeconds ?? lengthOf(row.original))}
             </span>
           ),
       },
       {
-        id: 'size',
-        header: say('common.size'),
+        id: "size",
+        size: 100,
+        header: t("common.size"),
         meta: { hidesOnPhones: true },
         accessorFn: (title) => title.sizeBytes ?? 0,
         cell: ({ row }) =>
           row.original.unreadable !== undefined ? null : (
-            <span className="whitespace-nowrap tabular-nums text-text-muted">
-              {row.original.sizeBytes === null ? '—' : formatBytes(row.original.sizeBytes)}
+            <span className="whitespace-nowrap tabular-nums text-muted">
+              {row.original.sizeBytes === null ? "—" : formatBytes(row.original.sizeBytes)}
             </span>
           ),
       },
       {
-        id: 'origin',
-        meta: { showsOnlyWhenWide: true },
-        header: say('screens.adminArea.folderView.from'),
+        id: "origin",
+        size: 140,
+        meta: { hidesOnPhones: true },
+        header: t("screens.adminArea.folderView.from"),
         enableSorting: false,
         cell: ({ row }) => {
           if (row.original.unreadable !== undefined) {
@@ -1591,28 +1620,30 @@ const MediaPanel = ({
         },
       },
       {
-        id: 'added',
+        id: "added",
+        size: 120,
         meta: { hidesOnPhones: true },
-        header: say('common.added'),
+        header: t("common.added"),
         accessorFn: (title) => title.addedAt,
         cell: ({ row }) => (
           <span
-            className="whitespace-nowrap tabular-nums text-text-muted"
+            className="whitespace-nowrap tabular-nums text-muted"
             title={new Date(row.original.addedAt).toLocaleDateString(undefined, {
-              dateStyle: 'medium',
+              dateStyle: "medium",
             })}
           >
             {row.original.unreadable === undefined
               ? describeSince(String(row.original.addedAt), Date.now())
-              : say('screens.adminArea.mediaPanel.failedWhen', {
+              : t("screens.adminArea.mediaPanel.failedWhen", {
                   when: describeSince(String(row.original.addedAt), Date.now()),
                 })}
           </span>
         ),
       },
       {
-        id: 'act',
-        header: '',
+        id: "act",
+        size: 56,
+        header: "",
         enableSorting: false,
         cell: ({ row }) => {
           const title = row.original;
@@ -1624,17 +1655,17 @@ const MediaPanel = ({
                 : [
                     [
                       {
-                        id: 'show-in-files',
-                        label: say('screens.adminArea.mediaPanel.showInFiles'),
-                        icon: <Icon of={FolderOpenIcon} size={15} />,
+                        id: "show-in-files",
+                        label: t("screens.adminArea.mediaPanel.showInFiles"),
+                        icon: FolderOpenIcon,
                         onChoose: () => {
                           onOpenFolder(folderOfUnreadable(file));
                         },
                       },
                       {
-                        id: 'read-again',
-                        label: say('common.readAgain'),
-                        icon: <Icon of={RefreshCwFilledIcon} size={15} />,
+                        id: "read-again",
+                        label: t("common.readAgain"),
+                        icon: RefreshCwFilledIcon,
                         onChoose: () => {
                           readFilesAgain([file.path]);
                         },
@@ -1645,8 +1676,8 @@ const MediaPanel = ({
                 ? [
                     [
                       {
-                        id: 'open',
-                        label: say('common.open'),
+                        id: "open",
+                        label: t("common.open"),
                         onChoose: () => {
                           setOpenedId(title.id);
                         },
@@ -1658,8 +1689,8 @@ const MediaPanel = ({
 
           return groups.length === 0 ? null : (
             <span className="flex justify-end">
-              <ActionMenu
-                label={say('common.actionsForName', { name: title.name })}
+              <GroupedMenu
+                label={t("common.actionsForName", { name: title.name })}
                 groups={groups.map((items) => ({ items }))}
               />
             </span>
@@ -1669,27 +1700,27 @@ const MediaPanel = ({
     ];
   };
 
-  const columns = columnsOf().filter((column) => !hiddenColumns.includes(column.id ?? ''));
+  const columns = columnsOf().filter((column) => !hiddenColumns.includes(column.id ?? ""));
 
-  const isNarrowed = settledSearch.trim() !== '' || list.filters.length > 0;
+  const isNarrowed = settledSearch.trim() !== "" || list.filters.length > 0;
   const held = isShelf ? shelved.length : isNarrowed ? 1 : (counts?.all ?? 0);
   const looking = shelved.filter((item) => item.cover === null).length;
   const emptyMessage =
     held === 0
-      ? say('screens.adminArea.mediaPanel.nothingHasBeenScannedIntoThis')
-      : showing === 'look'
+      ? t("screens.adminArea.mediaPanel.nothingHasBeenScannedIntoThis")
+      : showing === "look"
         ? isShelf
-          ? say('screens.adminArea.mediaPanel.everythingHereHasACover')
-          : say('screens.adminArea.mediaPanel.everythingHereIsMatchedAndHas')
-        : search.trim() !== '' || list.filters.length > 0
-          ? say('common.nothingHereMatchesThat')
-          : showing === 'twice'
-            ? say('screens.adminArea.mediaPanel.noTitleIsHereTwice')
-            : showing === 'unreadable'
-              ? say('screens.adminArea.mediaPanel.everyFileHereCouldBeRead')
-              : showing === 'edited'
-                ? say('screens.adminArea.mediaPanel.noTitleHereHasBeenEdited')
-                : say('common.nothingHereMatchesThat');
+          ? t("screens.adminArea.mediaPanel.everythingHereHasACover")
+          : t("screens.adminArea.mediaPanel.everythingHereIsMatchedAndHas")
+        : search.trim() !== "" || list.filters.length > 0
+          ? t("common.nothingHereMatchesThat")
+          : showing === "twice"
+            ? t("screens.adminArea.mediaPanel.noTitleIsHereTwice")
+            : showing === "unreadable"
+              ? t("screens.adminArea.mediaPanel.everyFileHereCouldBeRead")
+              : showing === "edited"
+                ? t("screens.adminArea.mediaPanel.noTitleHereHasBeenEdited")
+                : t("common.nothingHereMatchesThat");
 
   /**
    * Opens the title a row of the list belongs to: a film or programme on its page, a season on its
@@ -1706,20 +1737,20 @@ const MediaPanel = ({
 
     const top = topOf.get(row.id) ?? row;
 
-    if (row.kind === 'episode') {
+    if (row.kind === "episode") {
       setOpenedId(top.id, {
         ...NOWHERE,
         season: row.lead.seasonNumber ?? null,
         episode: row.lead.id,
       });
-    } else if (row.kind === 'season') {
+    } else if (row.kind === "season") {
       setOpenedId(top.id, {
         ...NOWHERE,
         season: row.lead.seasonNumber ?? null,
         isSeasonPage: row.lead.seasonNumber !== null && row.lead.seasonNumber !== undefined,
       });
-    } else if (row.kind === 'version') {
-      setOpenedId(top.id, { ...NOWHERE, tab: 'files' });
+    } else if (row.kind === "version") {
+      setOpenedId(top.id, { ...NOWHERE, tab: "files" });
     } else {
       setOpenedId(top.id);
     }
@@ -1743,24 +1774,24 @@ const MediaPanel = ({
 
       if (held !== undefined) {
         const scope =
-          held.kind === 'episode'
-            ? 'episode'
-            : held.kind === 'season'
-              ? 'season'
-              : held.kind === 'version' && topOf.get(id)?.kind === 'series'
-                ? 'episode'
-                : 'title';
+          held.kind === "episode"
+            ? "episode"
+            : held.kind === "season"
+              ? "season"
+              : held.kind === "version" && topOf.get(id)?.kind === "series"
+                ? "episode"
+                : "title";
 
         return [{ mediaId: held.lead.id, scope }];
       }
 
       const key = keyed.get(id);
 
-      return key === undefined ? [] : [{ mediaId: key.leadId, scope: 'title' }];
+      return key === undefined ? [] : [{ mediaId: key.leadId, scope: "title" }];
     });
 
   const hasPickedShows = [...picked].some(
-    (id) => visible.get(id)?.kind === 'series' || keyed.get(id)?.kind === 'show',
+    (id) => visible.get(id)?.kind === "series" || keyed.get(id)?.kind === "show",
   );
 
   /**
@@ -1772,25 +1803,25 @@ const MediaPanel = ({
     void cache.invalidateQueries({ queryKey: adminQueries.key });
 
     if (outcome.changed.length === 0) {
-      notify.say(say('screens.adminArea.mediaPanel.nothingNeededChanging'));
+      toast(t("screens.adminArea.mediaPanel.nothingNeededChanging"));
 
       return;
     }
 
-    notify.worked(
-      sayCount('screens.adminArea.mediaPanel.count.changedTitles', outcome.changed.length),
+    worked(
+      t("screens.adminArea.mediaPanel.count.changedTitles", { count: outcome.changed.length }),
       {
         id: `bulk-${outcome.changeSetId}`,
         action: {
-          label: say('common.undo'),
+          label: t("common.undo"),
           onPress: () => {
             void undoTitlesInParts(outcome.changeSetId, outcome.changed)
               .then((undone) => {
                 void cache.invalidateQueries({ queryKey: adminQueries.key });
-                notify.worked(sayCount('screens.adminArea.mediaPanel.count.undoneTitles', undone));
+                worked(t("screens.adminArea.mediaPanel.count.undoneTitles", { count: undone }));
               })
               .catch((error: Error) => {
-                notify.failed(error.message);
+                failed(error.message);
               });
           },
         },
@@ -1807,7 +1838,7 @@ const MediaPanel = ({
     void editTitlesInParts(targetsOfPicked(), change)
       .then(toldChanged)
       .catch((error: Error) => {
-        notify.failed(error.message);
+        failed(error.message);
       });
   };
 
@@ -1815,20 +1846,20 @@ const MediaPanel = ({
    * Asks the catalogue again about every title ticked, keeping their edits, one after another.
    */
   const refreshPicked = () => {
-    const targets = targetsOfPicked().filter((one) => one.scope === 'title');
+    const targets = targetsOfPicked().filter((one) => one.scope === "title");
 
     void (async () => {
       let done = 0;
 
       for (const target of targets) {
-        await refreshTitle(target.mediaId, 'details');
+        await refreshTitle(target.mediaId, "details");
         done += 1;
-        notify.say(
-          say('screens.adminArea.mediaPanel.refreshingDoneOfCount', {
+        toast(
+          t("screens.adminArea.mediaPanel.refreshingDoneOfCount", {
             done: done.toLocaleString(),
             count: targets.length.toLocaleString(),
           }),
-          { id: 'bulk-refresh' },
+          { id: "bulk-refresh" },
         );
       }
 
@@ -1839,21 +1870,21 @@ const MediaPanel = ({
   const unmatchedPicked: QuickMatchTitle[] = [...picked].flatMap((id) => {
     const held = visible.get(id);
 
-    return held === undefined || held.isMatched || (held.kind !== 'film' && held.kind !== 'series')
+    return held === undefined || held.isMatched || (held.kind !== "film" && held.kind !== "series")
       ? []
       : [
           {
             mediaId: held.lead.id,
             name: held.name,
             year: held.year,
-            kind: held.kind === 'series' ? ('tv' as const) : ('movie' as const),
+            kind: held.kind === "series" ? ("tv" as const) : ("movie" as const),
           },
         ];
   });
   const filmsPicked: MergeFilm[] = [...picked].flatMap((id) => {
     const held = visible.get(id);
 
-    return held?.kind === 'film'
+    return held?.kind === "film"
       ? [
           {
             mediaId: held.lead.id,
@@ -1864,17 +1895,17 @@ const MediaPanel = ({
         ]
       : [];
   });
-  const moreForPicked: ActionMenuItem[][] = [
+  const moreForPicked: MenuChoice[][] = [
     [
       {
-        id: 'collection',
-        label: say('screens.adminArea.mediaPanel.addToACollection'),
-        icon: <Icon of={FolderPlusFilledIcon} size={15} />,
+        id: "collection",
+        label: t("screens.adminArea.mediaPanel.addToACollection"),
+        icon: FolderPlusFilledIcon,
         onChoose: () => {
           setCollecting(
             [...picked].flatMap((id): CollectionSubject[] => {
               const held = visible.get(id);
-              const isShow = held?.kind === 'series' || keyed.get(id)?.kind === 'show';
+              const isShow = held?.kind === "series" || keyed.get(id)?.kind === "show";
               const lead = held?.lead;
 
               if (lead !== undefined) {
@@ -1882,14 +1913,14 @@ const MediaPanel = ({
                   ? lead.seriesId === null
                     ? []
                     : [{ seriesId: lead.seriesId }]
-                  : held?.kind === 'film'
+                  : held?.kind === "film"
                     ? [{ mediaItemId: lead.id }]
                     : [];
               }
 
               const key = keyed.get(id);
 
-              return key === undefined || key.kind === 'show' ? [] : [{ mediaItemId: key.leadId }];
+              return key === undefined || key.kind === "show" ? [] : [{ mediaItemId: key.leadId }];
             }),
           );
         },
@@ -1898,9 +1929,9 @@ const MediaPanel = ({
         ? []
         : [
             {
-              id: 'merge',
-              label: say('screens.adminArea.mergeTitles.mergeIntoOneFilm'),
-              icon: <Icon of={CopyFilledIcon} size={15} />,
+              id: "merge",
+              label: t("screens.adminArea.mergeTitles.mergeIntoOneFilm"),
+              icon: CopyFilledIcon,
               onChoose: () => {
                 setMerging(filmsPicked);
               },
@@ -1910,26 +1941,26 @@ const MediaPanel = ({
         ? []
         : [
             {
-              id: 'quick-match',
-              label: say('screens.adminArea.quickMatch.matchAutomatically'),
-              icon: <Icon of={SearchFilledIcon} size={15} />,
+              id: "quick-match",
+              label: t("screens.adminArea.quickMatch.matchAutomatically"),
+              icon: SearchFilledIcon,
               onChoose: () => {
                 setQuickMatching(unmatchedPicked);
               },
             },
           ]),
       {
-        id: 'lock',
-        label: say('screens.adminArea.mediaTitlePage.lockAllFields'),
-        icon: <Icon of={LockFilledIcon} size={15} />,
+        id: "lock",
+        label: t("screens.adminArea.mediaTitlePage.lockAllFields"),
+        icon: LockFilledIcon,
         onChoose: () => {
           changePicked({ lockAll: true });
         },
       },
       {
-        id: 'unlock',
-        label: say('screens.adminArea.mediaPanel.unlockAllFields'),
-        icon: <Icon of={UnlockFilledIcon} size={15} />,
+        id: "unlock",
+        label: t("screens.adminArea.mediaPanel.unlockAllFields"),
+        icon: UnlockFilledIcon,
         onChoose: () => {
           changePicked({ unlockAll: true });
         },
@@ -1940,26 +1971,26 @@ const MediaPanel = ({
         ? []
         : [
             {
-              id: 'reencode',
-              label: say('screens.adminArea.mediaPanel.reEncodeSelected'),
-              icon: <Icon of={TapeFilledIcon} size={15} />,
+              id: "reencode",
+              label: t("screens.adminArea.mediaPanel.reEncodeSelected"),
+              icon: TapeFilledIcon,
               onChoose: () => {
                 void filesOfPicked().then(onReencode);
               },
             },
           ]),
       {
-        id: 'rebuild',
-        label: say('screens.adminArea.mediaPanel.rebuildPreviews'),
-        icon: <Icon of={RefreshCwFilledIcon} size={15} />,
+        id: "rebuild",
+        label: t("screens.adminArea.mediaPanel.rebuildPreviews"),
+        icon: RefreshCwFilledIcon,
         onChoose: () => {
-          setAskingOfPicked('rebuild');
+          setAskingOfPicked("rebuild");
         },
       },
       {
-        id: 'rename-to-pattern',
-        label: say('screens.adminArea.renameToPattern.renameToTheNamingPatternEllipsis'),
-        icon: <Icon of={CursorTextFilledIcon} size={15} />,
+        id: "rename-to-pattern",
+        label: t("screens.adminArea.renameToPattern.renameToTheNamingPatternEllipsis"),
+        icon: CursorTextFilledIcon,
         onChoose: () => {
           void filesOfPicked().then((files) => {
             setRenaming(files.map((file) => file.id));
@@ -1970,14 +2001,14 @@ const MediaPanel = ({
         ? []
         : [
             {
-              id: 'move',
-              label: say('screens.adminArea.mediaPanel.moveToAnotherLibrary'),
-              icon: <Icon of={FolderArrowRightFilledIcon} size={15} />,
+              id: "move",
+              label: t("screens.adminArea.mediaPanel.moveToAnotherLibrary"),
+              icon: FolderArrowRightFilledIcon,
               onChoose: () => {
                 void filesOfPicked().then((files) => {
                   setMoving({
                     items: files,
-                    name: sayCount('common.count.selected', picked.size),
+                    name: t("common.count.selected", { count: picked.size }),
                     libraryId,
                   });
                 });
@@ -1989,9 +2020,9 @@ const MediaPanel = ({
       ? []
       : [
           {
-            id: 'delete',
-            label: say('common.delete'),
-            icon: <Icon of={BinFilledIcon} size={15} />,
+            id: "delete",
+            label: t("common.delete"),
+            icon: BinFilledIcon,
             isDestructive: true,
             onChoose: () => {
               void filesOfPicked().then(setPickedToDelete);
@@ -2004,44 +2035,44 @@ const MediaPanel = ({
     <>
       <Button
         variant="secondary"
-        size="xs"
+        size="sm"
         onClick={() => {
           setEditing(targetsOfPicked());
         }}
+        icon={PenFilledIcon}
       >
-        <Icon of={PenFilledIcon} size={14} />
-        {say('common.edit')}
+        {t("common.edit")}
       </Button>
       <Button
         variant="secondary"
-        size="xs"
+        size="sm"
         onClick={() => {
-          setAskingOfPicked('refresh');
+          setAskingOfPicked("refresh");
         }}
+        icon={RefreshCwFilledIcon}
       >
-        <Icon of={RefreshCwFilledIcon} size={14} />
-        {say('screens.adminArea.refreshTitleDialog.refresh')}
+        {t("screens.adminArea.refreshTitleDialog.refresh")}
       </Button>
       <Button
         variant="secondary"
-        size="xs"
+        size="sm"
         onClick={() => {
           setTagging(targetsOfPicked());
         }}
+        icon={TagFilledIcon}
       >
-        <Icon of={TagFilledIcon} size={14} />
-        {say('screens.adminArea.mediaPanel.addTags')}
+        {t("screens.adminArea.mediaPanel.addTags")}
       </Button>
-      <ActionMenu
+      <GroupedMenu
         size="sm"
         align="start"
-        label={say('common.more')}
+        label={t("common.more")}
         groups={moreForPicked.map((items) => ({ items }))}
       />
     </>
   );
 
-  const filterGroups = filterGroupsOf(choices.data, chosen?.kind !== 'movies');
+  const filterGroups = filterGroupsOf(choices.data, chosen?.kind !== "movies");
   const chosenFilters = new Set(list.filters);
 
   /**
@@ -2067,10 +2098,10 @@ const MediaPanel = ({
 
   const listTools = (
     <span className="flex items-center gap-2">
-      <ActionMenu
-        label={say('screens.adminArea.savedViews.savedViews')}
+      <GroupedMenu
+        label={t("screens.adminArea.savedViews.savedViews")}
         size="sm"
-        trigger={<Icon of={BookmarkIcon} size={15} />}
+        icon={BookmarkIcon}
         groups={[
           ...(viewsHere.length === 0
             ? []
@@ -2088,8 +2119,8 @@ const MediaPanel = ({
           {
             items: [
               {
-                id: 'save',
-                label: say('screens.adminArea.savedViews.saveThisView'),
+                id: "save",
+                label: t("screens.adminArea.savedViews.saveThisView"),
                 onChoose: () => {
                   setIsSavingView(true);
                 },
@@ -2102,7 +2133,7 @@ const MediaPanel = ({
                 {
                   items: viewsHere.map((view) => ({
                     id: `forget:${view.name}`,
-                    label: say('screens.adminArea.savedViews.forgetName', { name: view.name }),
+                    label: t("screens.adminArea.savedViews.forgetName", { name: view.name }),
                     onChoose: () => {
                       keepViews(savedViews.filter((one) => one !== view));
                     },
@@ -2112,43 +2143,48 @@ const MediaPanel = ({
         ]}
       />
       <FilterMenu
-        label={say('screens.adminArea.mediaPanel.filterTheTitles')}
-        hasLabel
+        label={t("screens.adminArea.mediaPanel.filterTheTitles")}
+        showsWords
         groups={filterGroups}
         selected={chosenFilters}
         onChange={setFilters}
       />
-      <OptionMenu
-        label={say('screens.adminArea.mediaPanel.columns')}
+      <Button
+        variant="secondary"
         size="sm"
-        triggerShape="icon"
-        trigger={<Icon of={Columns3Icon} size={15} />}
-        align="end"
-        groups={[
-          {
-            name: say('screens.adminArea.mediaPanel.columns'),
-            options: HIDEABLE.map((id) => ({ id, label: columnNames[id] ?? id })),
-            selectedIds: HIDEABLE.filter((id) => !hiddenColumns.includes(id)),
-            onToggle: (id, isChosen) => {
-              const next = isChosen
-                ? hiddenColumns.filter((one) => one !== id)
-                : [...hiddenColumns, id];
+        icon={Columns3Icon}
+        aria-label={t("screens.adminArea.mediaPanel.columns")}
+      >
+        <ButtonMenu align="end">
+          <DropdownGroup label={t("screens.adminArea.mediaPanel.columns")}>
+            {HIDEABLE.map((id) => (
+              <DropdownCheckboxItem
+                key={id}
+                checked={!hiddenColumns.includes(id)}
+                onCheckedChange={(isChosen: boolean) => {
+                  const next = isChosen
+                    ? hiddenColumns.filter((one) => one !== id)
+                    : [...hiddenColumns, id];
 
-              setHiddenColumns(next);
-              saveHiddenColumns(next);
-            },
-          },
-        ]}
-      />
+                  setHiddenColumns(next);
+                  saveHiddenColumns(next);
+                }}
+              >
+                {columnNames[id] ?? id}
+              </DropdownCheckboxItem>
+            ))}
+          </DropdownGroup>
+        </ButtonMenu>
+      </Button>
     </span>
   );
 
   const dialogs = (
     <>
       <RefreshTitleDialog
-        mediaId={refreshingTitle?.lead.id ?? ''}
-        name={refreshingTitle?.name ?? ''}
-        kind={refreshingTitle?.kind === 'series' ? 'show' : 'film'}
+        mediaId={refreshingTitle?.lead.id ?? ""}
+        name={refreshingTitle?.name ?? ""}
+        kind={refreshingTitle?.kind === "series" ? "show" : "film"}
         isMatched={refreshingTitle?.isMatched ?? false}
         isOpen={refreshingTitle !== null}
         onClose={() => {
@@ -2160,7 +2196,7 @@ const MediaPanel = ({
       />
 
       <RenameToPatternDialog
-        key={renaming === null ? 'rename-closed' : `rename-${renaming.join()}`}
+        key={renaming === null ? "rename-closed" : `rename-${renaming.join()}`}
         mediaIds={renaming}
         onClose={() => {
           setRenaming(null);
@@ -2169,7 +2205,7 @@ const MediaPanel = ({
 
       <MergeTitlesDialog
         key={
-          merging === null ? 'merge-closed' : `merge-${merging.map((one) => one.mediaId).join()}`
+          merging === null ? "merge-closed" : `merge-${merging.map((one) => one.mediaId).join()}`
         }
         films={merging}
         onClose={() => {
@@ -2265,7 +2301,7 @@ const MediaPanel = ({
 
       <AddToCollectionDialog
         subject={collecting}
-        title={sayCount('common.count.titles', collecting?.length ?? 0)}
+        title={t("common.count.titles", { count: collecting?.length ?? 0 })}
         onClose={() => {
           setCollecting(null);
         }}
@@ -2297,28 +2333,34 @@ const MediaPanel = ({
         }}
       />
 
-      <ConfirmDialog
-        isOpen={askingOfPicked !== null}
+      <AlertDialog
+        open={askingOfPicked !== null}
         title={
-          askingOfPicked === 'rebuild'
-            ? sayCount('screens.adminArea.mediaPanel.count.rebuildThePreviewsOfTitles', picked.size)
-            : sayCount('screens.adminArea.mediaPanel.count.updateTheDetailsOfTitles', picked.size)
+          askingOfPicked === "rebuild"
+            ? t("screens.adminArea.mediaPanel.count.rebuildThePreviewsOfTitles", {
+                count: picked.size,
+              })
+            : t("screens.adminArea.mediaPanel.count.updateTheDetailsOfTitles", {
+                count: picked.size,
+              })
         }
         detail={
-          askingOfPicked === 'rebuild'
-            ? say('screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown')
-            : say('screens.adminArea.refreshTitleDialog.updateDetailsDetail')
+          askingOfPicked === "rebuild"
+            ? t("screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown")
+            : t("screens.adminArea.refreshTitleDialog.updateDetailsDetail")
         }
         confirmLabel={
-          askingOfPicked === 'rebuild'
-            ? say('screens.adminArea.mediaPanel.rebuildPreviews')
-            : say('screens.adminArea.refreshTitleDialog.updateDetails')
+          askingOfPicked === "rebuild"
+            ? t("screens.adminArea.mediaPanel.rebuildPreviews")
+            : t("screens.adminArea.refreshTitleDialog.updateDetails")
         }
-        onClose={() => {
-          setAskingOfPicked(null);
+        onOpenChange={(open) => {
+          if (!open) {
+            setAskingOfPicked(null);
+          }
         }}
         onConfirm={() => {
-          if (askingOfPicked === 'rebuild') {
+          if (askingOfPicked === "rebuild") {
             void filesOfPicked().then((files) => {
               for (const file of files) {
                 void rebuild(file);
@@ -2332,16 +2374,18 @@ const MediaPanel = ({
         }}
       />
 
-      <ConfirmDialog
-        isOpen={rebuildingSeries !== null}
-        title={say('screens.adminArea.mediaPanel.rebuildThePreviewsForTitle', {
-          title: rebuildingSeries?.name ?? '',
+      <AlertDialog
+        open={rebuildingSeries !== null}
+        title={t("screens.adminArea.mediaPanel.rebuildThePreviewsForTitle", {
+          title: rebuildingSeries?.name ?? "",
         })}
-        detail={say('screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown')}
-        confirmLabel={say('screens.adminArea.mediaPanel.rebuildPreviews')}
-        isDestructive
-        onClose={() => {
-          setRebuildingSeries(null);
+        detail={t("screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown")}
+        confirmLabel={t("screens.adminArea.mediaPanel.rebuildPreviews")}
+        destructive
+        onOpenChange={(open) => {
+          if (!open) {
+            setRebuildingSeries(null);
+          }
         }}
         onConfirm={() => {
           if (rebuildingSeries !== null) {
@@ -2356,21 +2400,23 @@ const MediaPanel = ({
         }}
       />
 
-      <ConfirmDialog
-        isOpen={confirming !== null}
+      <AlertDialog
+        open={confirming !== null}
         title={
           confirming === null
-            ? say('screens.adminArea.mediaPanel.rebuildThePreviewsForThisTitle')
-            : say('screens.adminArea.mediaPanel.rebuildThePreviewsForTitle', {
+            ? t("screens.adminArea.mediaPanel.rebuildThePreviewsForThisTitle")
+            : t("screens.adminArea.mediaPanel.rebuildThePreviewsForTitle", {
                 title: confirming.title,
               })
         }
-        detail={say('screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown')}
-        confirmLabel={say('screens.adminArea.mediaPanel.rebuildPreviews')}
-        isDestructive
-        isBusy={rebuilding !== null}
-        onClose={() => {
-          setConfirming(null);
+        detail={t("screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown")}
+        confirmLabel={t("screens.adminArea.mediaPanel.rebuildPreviews")}
+        destructive
+        busy={rebuilding !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setConfirming(null);
+          }
         }}
         onConfirm={() => {
           if (confirming === null) {
@@ -2384,31 +2430,33 @@ const MediaPanel = ({
       />
 
       {onDelete === undefined ? null : (
-        <ConfirmDialog
-          isOpen={condemned !== null}
+        <AlertDialog
+          open={condemned !== null}
           title={
             condemned?.isWholeSeries === true
-              ? say('screens.adminArea.mediaPanel.deleteEveryEpisodeOfName', {
+              ? t("screens.adminArea.mediaPanel.deleteEveryEpisodeOfName", {
                   name: condemned.name,
                 })
               : condemned === null
-                ? say('screens.adminArea.mediaPanel.deleteThisFile')
-                : say('common.deleteName', { name: condemned.name })
+                ? t("screens.adminArea.mediaPanel.deleteThisFile")
+                : t("common.deleteName", { name: condemned.name })
           }
           detail={
             condemned?.isWholeSeries === true
-              ? say('screens.adminArea.mediaPanel.everyEpisodesFileIsDeletedFrom')
-              : say('screens.adminArea.mediaPanel.theFileIsDeletedFromThe')
+              ? t("screens.adminArea.mediaPanel.everyEpisodesFileIsDeletedFrom")
+              : t("screens.adminArea.mediaPanel.theFileIsDeletedFromThe")
           }
           confirmLabel={
             condemned?.isWholeSeries === true
-              ? say('screens.adminArea.mediaPanel.deleteSeries')
-              : say('screens.adminArea.mediaPanel.deleteFile')
+              ? t("screens.adminArea.mediaPanel.deleteSeries")
+              : t("screens.adminArea.mediaPanel.deleteFile")
           }
-          isDestructive
-          isBusy={isDeleting}
-          onClose={() => {
-            setCondemned(null);
+          destructive
+          busy={isDeleting}
+          onOpenChange={(open) => {
+            if (!open) {
+              setCondemned(null);
+            }
           }}
           onConfirm={() => {
             if (condemned === null) {
@@ -2433,23 +2481,25 @@ const MediaPanel = ({
   const titlePage =
     openedId === null ? null : opened === null ? (
       openTitle.isError ? (
-        <CouldNotRead
-          said={say('screens.adminArea.mediaPanel.theTitleCouldNotBeRead')}
-          why={openTitle.error.message}
+        <ErrorState
+          tryAgainLabel={t("common.tryAgain")}
+          size="compact"
+          title={t("screens.adminArea.mediaPanel.theTitleCouldNotBeRead")}
+          {...(openTitle.error.message ? { detail: openTitle.error.message } : {})}
           onTryAgain={() => {
             void openTitle.refetch();
           }}
-          isTryingAgain={openTitle.isFetching}
+          tryingAgain={openTitle.isFetching}
         />
       ) : (
-        <Spinner isCentered size="sm" label={say('common.loading')} />
+        <Spinner center="area" size="sm" label={t("common.loading")} />
       )
     ) : (
       <MediaTitlePage
         title={opened}
         library={tabs.find((one) => one.id === opened.libraryId) ?? null}
         actionsFor={actionsFor}
-        place={opened.kind === 'film' || opened.kind === 'series' ? placeOf(opened) : null}
+        place={opened.kind === "film" || opened.kind === "series" ? placeOf(opened) : null}
         paths={paths}
         onCorrect={onCorrect}
         {...(onOpenFolder === undefined ? {} : { onOpenFolder })}
@@ -2480,11 +2530,177 @@ const MediaPanel = ({
       />
     );
 
+  const filterChoices = isShelf
+    ? [
+        {
+          id: "all",
+          label: t("screens.adminArea.mediaPanel.count.allTitles", { count: shelved.length }),
+        },
+        ...(shelfAudiobooks.length === 0
+          ? []
+          : [
+              {
+                id: "matched",
+                label: t("screens.adminArea.mediaPanel.count.matched", {
+                  count: matchCounts.matched,
+                }),
+              },
+              {
+                id: "review",
+                label: t("screens.adminArea.mediaPanel.count.needsALook", {
+                  count: matchCounts.review,
+                }),
+              },
+              {
+                id: "unmatched",
+                label: t("screens.adminArea.mediaPanel.count.unmatched", {
+                  count: matchCounts.unmatched,
+                }),
+              },
+            ]),
+        {
+          id: "look",
+          label: t("screens.adminArea.mediaPanel.count.noCover", { count: looking }),
+        },
+        {
+          id: "unreadable",
+          label: t("screens.adminArea.mediaPanel.count.unreadable", {
+            count: shelfUnreadable.length,
+          }),
+        },
+      ]
+    : SHOWING.map((item) => ({
+        id: item.id,
+        label: item.label(
+          (counts?.[item.id] ?? 0) +
+            (item.id === "unreadable" ? (toFixFiles.get(libraryId) ?? 0) : 0),
+        ),
+      }));
+  const filterShown = isShelf && matchShownHere !== "all" ? matchShownHere : showing;
+  const chooseFilter = (id: string) => {
+    const found = SHOWING.find((item) => item.id === id);
+
+    if (id === "matched" || id === "review" || id === "unmatched") {
+      setMatchShown(id);
+      setShowing("all");
+    } else if (found !== undefined) {
+      setMatchShown("all");
+      setShowing(found.id);
+    }
+  };
+  const shownLibrary = tabs.find((one) => one.id === libraryId);
+  const libraryRuns = librariesByPlace(tabs, faces.data ?? []).reduce<
+    { group: string | null; places: { id: string; label: string; library: Library }[] }[]
+  >((runs, one) => {
+    const count = toFix.get(one.library.id) ?? 0;
+    const place = {
+      id: one.library.id,
+      label:
+        count === 0
+          ? one.library.name
+          : t("screens.adminArea.mediaPanel.count.nameToFix", { name: one.library.name, count }),
+      library: one.library,
+    };
+    const last = runs.at(-1);
+
+    if (last !== undefined && last.group === one.group) {
+      last.places.push(place);
+
+      return runs;
+    }
+
+    return [...runs, { group: one.group, places: [place] }];
+  }, []);
+  const libraryMenu =
+    tabs.length < 2 || shownLibrary === undefined ? null : (
+      <Button
+        variant="subtle"
+        size="xs"
+        icon={libraryLookOf(shownLibrary.kind, shownLibrary.flavour).icon}
+        aria-label={t("common.whichLibrary")}
+        className="shrink-0 gap-1.5"
+      >
+        <span className="max-w-40 truncate">{shownLibrary.name}</span>
+        <Icon of={ChevronDownFilledIcon} size={12} tone="muted" />
+        <ButtonMenu align="start">
+          {libraryRuns.map((run) => {
+            const items = run.places.map((place) => (
+              <DropdownItem
+                key={place.id}
+                icon={libraryLookOf(place.library.kind, place.library.flavour).icon}
+                current={place.id === libraryId}
+                onClick={() => {
+                  setChosenLibrary(place.id);
+                }}
+              >
+                {place.label}
+              </DropdownItem>
+            ));
+
+            return run.group === null ? (
+              items
+            ) : (
+              <DropdownGroup key={run.group} label={run.group}>
+                {items}
+              </DropdownGroup>
+            );
+          })}
+        </ButtonMenu>
+      </Button>
+    );
+  const moreMenu =
+    asked.libraryId === "" ? null : (
+      <GroupedMenu
+        label={t("screens.adminArea.mediaPanel.moreForTheMedia")}
+        size="sm"
+        groups={[
+          {
+            items: [
+              {
+                id: "words",
+                label: t("screens.adminArea.wordsManager.genresAndTags"),
+                onChoose: () => {
+                  setIsManagingWords(true);
+                },
+              },
+              {
+                id: "import",
+                label: t("screens.adminArea.importSheet.importASpreadsheet"),
+                onChoose: () => {
+                  setIsImporting(true);
+                },
+              },
+              {
+                id: "export",
+                label: t("screens.adminArea.mediaPanel.exportAsASpreadsheet"),
+                onChoose: () => {
+                  window.location.assign(`/api/admin/titles/export${searchOfTitleList(asked)}`);
+                },
+              },
+              ...(orphanCount === 0
+                ? []
+                : [
+                    {
+                      id: "orphans",
+                      label: t("screens.adminArea.mediaPanel.count.editsWithoutATitle", {
+                        count: orphanCount,
+                      }),
+                      onChoose: () => {
+                        setIsSeeingOrphans(true);
+                      },
+                    },
+                  ]),
+            ],
+          },
+        ]}
+      />
+    );
+
   return (
     <>
       {titlePage}
       <div
-        className={openedId === null ? 'contents' : 'invisible h-0 overflow-hidden'}
+        className={openedId === null ? "contents" : "invisible h-0 overflow-hidden"}
         inert={openedId !== null}
       >
         <Tabs
@@ -2497,133 +2713,26 @@ const MediaPanel = ({
             }
           }}
         >
-          <PanelCard
-            title={say('common.media')}
-            {...(freshness === undefined ? {} : { freshness })}
-            isFlush
-            below={
-              <TabRow
-                label={say('screens.adminArea.mediaPanel.howToShowTheMedia')}
-                tone="underlined"
+          <Card
+            title={t("common.media")}
+            padding="none"
+            tabs={
+              <TabList
+                label={t("screens.adminArea.mediaPanel.howToShowTheMedia")}
+                look="underline"
                 size="sm"
-                value={view}
-                groups={[
-                  {
-                    items: [
-                      { id: 'titles', label: say('screens.adminArea.cataloguePanel.titles') },
-                      { id: 'folders', label: say('screens.adminArea.folderBrowser.folders') },
-                    ],
-                  },
-                ]}
-              />
+              >
+                <Tab value="titles">{t("screens.adminArea.cataloguePanel.titles")}</Tab>
+                <Tab value="folders">{t("screens.adminArea.folderBrowser.folders")}</Tab>
+              </TabList>
             }
-            actions={
-              <>
-                <ScopedField
-                  label={
-                    view === 'folders'
-                      ? say('screens.adminArea.filesPanel.findAFileOrFolder')
-                      : say('screens.adminArea.mediaPanel.findAProgrammeOrFilm')
-                  }
-                  isLabelHidden
-                  placeholder={
-                    view === 'folders'
-                      ? folder === null
-                        ? say('screens.adminArea.filesPanel.findInEveryLibrary')
-                        : say('screens.adminArea.filesPanel.findInThisFolder')
-                      : say('common.findATitle')
-                  }
-                  value={search}
-                  onValueChange={setSearch}
-                  choices={
-                    tabs.length < 2 || view === 'folders'
-                      ? []
-                      : [
-                          {
-                            label: say('common.whichLibrary'),
-                            options: librariesByPlace(tabs, faces.data ?? []).map((one) => {
-                              const count = toFix.get(one.library.id) ?? 0;
-
-                              return {
-                                id: one.library.id,
-                                label:
-                                  count === 0
-                                    ? one.library.name
-                                    : sayCount(
-                                        'screens.adminArea.mediaPanel.count.nameToFix',
-                                        count,
-                                        {
-                                          name: one.library.name,
-                                        },
-                                      ),
-                                group: one.group,
-                              };
-                            }),
-                            value: libraryId,
-                            onChange: setChosenLibrary,
-                          },
-                        ]
-                  }
-                  className="w-[28rem] max-w-full"
-                />
-                {view === 'titles' && asked.libraryId !== '' ? (
-                  <ActionMenu
-                    label={say('screens.adminArea.mediaPanel.moreForTheMedia')}
-                    size="sm"
-                    groups={[
-                      {
-                        items: [
-                          {
-                            id: 'words',
-                            label: say('screens.adminArea.wordsManager.genresAndTags'),
-                            onChoose: () => {
-                              setIsManagingWords(true);
-                            },
-                          },
-                          {
-                            id: 'import',
-                            label: say('screens.adminArea.importSheet.importASpreadsheet'),
-                            onChoose: () => {
-                              setIsImporting(true);
-                            },
-                          },
-                          {
-                            id: 'export',
-                            label: say('screens.adminArea.mediaPanel.exportAsASpreadsheet'),
-                            onChoose: () => {
-                              window.location.assign(
-                                `/api/admin/titles/export${searchOfTitleList(asked)}`,
-                              );
-                            },
-                          },
-                          ...(orphanCount === 0
-                            ? []
-                            : [
-                                {
-                                  id: 'orphans',
-                                  label: sayCount(
-                                    'screens.adminArea.mediaPanel.count.editsWithoutATitle',
-                                    orphanCount,
-                                  ),
-                                  onChoose: () => {
-                                    setIsSeeingOrphans(true);
-                                  },
-                                },
-                              ]),
-                        ],
-                      },
-                    ]}
-                  />
-                ) : null}
-              </>
-            }
+            actions={<>{freshness === undefined ? null : <FreshnessNote {...freshness} />}</>}
           >
-            <TabPanel value="folders" travel={travel}>
+            <TabPanel value="folders" className="h-full">
               <FolderView
                 libraries={libraries}
                 mayDelete={mayManageFiles}
                 openAt={folder}
-                search={search}
                 onChanged={() => {
                   onFilesChanged?.();
                 }}
@@ -2635,256 +2744,245 @@ const MediaPanel = ({
               />
             </TabPanel>
 
-            <TabPanel value="titles" travel={travel}>
-              <Tabs value={libraryId} onValueChange={setChosenLibrary}>
-                {isUnreachable ? (
-                  <p className="p-5 text-sm text-text-muted">
-                    {say('screens.adminArea.mediaPanel.theLibrariesCouldNotBeRead')}
-                  </p>
-                ) : tabs.length === 0 && stillReading.libraries ? (
-                  <Spinner isCentered label={say('common.readingTheLibraries')} size="sm" />
-                ) : tabs.length === 0 ? (
-                  <p className="p-5 text-sm text-text-muted">
-                    {say('screens.adminArea.mediaPanel.thereIsNoLibraryYetAdd')}
-                  </p>
-                ) : (
-                  <>
-                    <ConfirmDialog
-                      isOpen={pickedToDelete !== null}
-                      isDestructive
-                      title={sayCount(
-                        'screens.adminArea.mediaPanel.count.deleteCountFiles',
-                        pickedToDelete?.length ?? 0,
-                      )}
-                      detail={say('screens.adminArea.mediaPanel.theFilesAreDeletedFromTheDisk')}
-                      confirmLabel={say('common.delete')}
-                      onClose={() => {
-                        setPickedToDelete(null);
-                      }}
-                      onConfirm={() => {
-                        for (const file of pickedToDelete ?? []) {
-                          void onDelete?.(file, false);
-                        }
-
-                        setPickedToDelete(null);
-                        setPicked(new Set());
-                      }}
-                    />
-                    <div className="flex min-h-11 flex-wrap items-center justify-between gap-3 px-4 pb-1 pt-3">
-                      {picked.size > 0 && !isShelf ? (
-                        <SelectionBar
-                          count={picked.size}
-                          total={total}
-                          onSelectAll={pickAll}
-                          isSelectingAll={isPickingAll}
-                          onClear={() => {
-                            setPicked(new Set());
-                          }}
-                        >
-                          {selectionActions}
-                        </SelectionBar>
-                      ) : (
-                        <SegmentedRow
-                          label={say('screens.adminArea.mediaPanel.whichTitles')}
-                          size="sm"
-                          tone="accent"
-                          items={
-                            isShelf
-                              ? [
-                                  {
-                                    id: 'all',
-                                    label: sayCount(
-                                      'screens.adminArea.mediaPanel.count.allTitles',
-                                      shelved.length,
-                                    ),
-                                  },
-                                  ...(shelfAudiobooks.length === 0
-                                    ? []
-                                    : [
-                                        {
-                                          id: 'matched',
-                                          label: sayCount(
-                                            'screens.adminArea.mediaPanel.count.matched',
-                                            matchCounts.matched,
-                                          ),
-                                        },
-                                        {
-                                          id: 'review',
-                                          label: sayCount(
-                                            'screens.adminArea.mediaPanel.count.needsALook',
-                                            matchCounts.review,
-                                          ),
-                                        },
-                                        {
-                                          id: 'unmatched',
-                                          label: sayCount(
-                                            'screens.adminArea.mediaPanel.count.unmatched',
-                                            matchCounts.unmatched,
-                                          ),
-                                        },
-                                      ]),
-                                  {
-                                    id: 'look',
-                                    label: sayCount(
-                                      'screens.adminArea.mediaPanel.count.noCover',
-                                      looking,
-                                    ),
-                                  },
-                                  {
-                                    id: 'unreadable',
-                                    label: sayCount(
-                                      'screens.adminArea.mediaPanel.count.unreadable',
-                                      shelfUnreadable.length,
-                                    ),
-                                  },
-                                ]
-                              : SHOWING.map((item) => ({
-                                  id: item.id,
-                                  label: item.label(
-                                    (counts?.[item.id] ?? 0) +
-                                      (item.id === 'unreadable'
-                                        ? (toFixFiles.get(libraryId) ?? 0)
-                                        : 0),
-                                  ),
-                                }))
+            <TabPanel value="titles" className="h-full">
+              <div className="@container flex h-[calc(100dvh-5.5rem)] min-h-[32rem] flex-col">
+                <Tabs
+                  value={libraryId}
+                  onValueChange={setChosenLibrary}
+                  className="flex min-h-0 flex-1 flex-col"
+                >
+                  {isUnreachable ? (
+                    <p className="p-5 text-sm text-muted">
+                      {t("screens.adminArea.mediaPanel.theLibrariesCouldNotBeRead")}
+                    </p>
+                  ) : tabs.length === 0 && stillReading.libraries ? (
+                    <Spinner center="area" label={t("common.readingTheLibraries")} size="sm" />
+                  ) : tabs.length === 0 ? (
+                    <p className="p-5 text-sm text-muted">
+                      {t("screens.adminArea.mediaPanel.thereIsNoLibraryYetAdd")}
+                    </p>
+                  ) : (
+                    <>
+                      <AlertDialog
+                        open={pickedToDelete !== null}
+                        destructive
+                        title={t("screens.adminArea.mediaPanel.count.deleteCountFiles", {
+                          count: pickedToDelete?.length ?? 0,
+                        })}
+                        detail={t("screens.adminArea.mediaPanel.theFilesAreDeletedFromTheDisk")}
+                        confirmLabel={t("common.delete")}
+                        onOpenChange={(open) => {
+                          if (!open) {
+                            setPickedToDelete(null);
                           }
-                          value={isShelf && matchShownHere !== 'all' ? matchShownHere : showing}
-                          onSelect={(id) => {
-                            const found = SHOWING.find((item) => item.id === id);
+                        }}
+                        onConfirm={() => {
+                          for (const file of pickedToDelete ?? []) {
+                            void onDelete?.(file, false);
+                          }
 
-                            if (id === 'matched' || id === 'review' || id === 'unmatched') {
-                              setMatchShown(id);
-                              setShowing('all');
-                            } else if (found !== undefined) {
-                              setMatchShown('all');
-                              setShowing(found.id);
-                            }
-                          }}
-                        />
-                      )}
-                      {picked.size > 0 || unreadableHere.length === 0 ? null : (
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          onClick={() => {
-                            readFilesAgain(unreadableHere.map((file) => file.path));
-                          }}
-                        >
-                          {say('screens.adminArea.mediaPanel.readAllAgain')}
-                          <Icon of={RefreshCwFilledIcon} size={15} />
-                        </Button>
-                      )}
-                      {shelfAudiobooks.length === 0 ? null : (
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          disabled={shelfAudiobooks.every(
-                            (book) => book.match?.state === 'matched',
-                          )}
-                          onClick={() => {
-                            setAutoMatching(
-                              shelfAudiobooks.filter((book) => book.match?.state !== 'matched'),
-                            );
-                          }}
-                        >
-                          {say('screens.adminArea.quickMatch.matchAutomatically')}
-                          <Icon of={SearchFilledIcon} size={15} />
-                        </Button>
-                      )}
-                      {picked.size > 0 || isShelf ? null : listTools}
-                    </div>
-                    {isShelf || chosenFilters.size === 0 ? null : (
-                      <div className="px-4 pb-2">
-                        <AppliedFilters
-                          groups={filterGroups}
-                          selected={chosenFilters}
-                          onRemove={(id) => {
-                            setFilters(new Set([...chosenFilters].filter((one) => one !== id)));
-                          }}
-                          onClear={() => {
-                            setFilters(new Set());
-                          }}
-                        />
-                      </div>
-                    )}
-                    {tabs.map((library) => (
-                      <TabPanel key={library.id} value={library.id} isInstant>
-                        {(
-                          library.kind === 'music'
-                            ? stillReading.albums
-                            : isBookKind(library.kind)
-                              ? stillReading.books
-                              : stillReading.files
-                        ) ? (
-                          <Spinner isCentered label={say('common.readingTheLibraries')} size="sm" />
-                        ) : library.kind === 'music' || isBookKind(library.kind) ? (
-                          <ShelfTable
-                            label={say('screens.adminArea.mediaPanel.everythingInName', {
-                              name: library.name,
-                            })}
-                            items={library.id === libraryId ? shelfShown : []}
-                            emptyMessage={emptyMessage}
-                            {...(onOpenFolder === undefined ? {} : { onOpenFolder })}
-                            onReadAgain={readFilesAgain}
-                            onOpen={(item) => {
-                              if (item.childrenAre === 'tracks') {
-                                setOpenAlbums((was) => new Set(was).add(item.id));
-                              }
+                          setPickedToDelete(null);
+                          setPicked(new Set());
+                        }}
+                      />
+                      <div className="sticky top-0 z-10 flex shrink-0 flex-wrap items-center gap-2 border-b border-border px-2 py-1.5">
+                        {libraryMenu}
+                        {picked.size > 0 && !isShelf ? (
+                          <SelectionBar
+                            count={picked.size}
+                            total={total}
+                            onSelectAll={pickAll}
+                            selectingAll={isPickingAll}
+                            onClear={() => {
+                              setPicked(new Set());
                             }}
-                          />
-                        ) : library.id === libraryId && pages.isPending ? (
-                          <Spinner isCentered label={say('common.readingTheLibraries')} size="sm" />
+                            countLabel={t("common.count.selected", { count: picked.size })}
+                            selectAllLabel={t("ui.selectionBar.count.selectAll", { count: total })}
+                            clearLabel={t("common.clear")}
+                          >
+                            {selectionActions}
+                          </SelectionBar>
                         ) : (
-                          <DataTable
-                            label={say('screens.adminArea.mediaPanel.everythingInName', {
-                              name: library.name,
-                            })}
-                            columns={columns}
-                            rows={
-                              library.id === libraryId
-                                ? [...unreadableRows, ...shown]
-                                : [...NO_ROWS]
-                            }
-                            totalRows={total}
-                            hasMoreRows={pages.hasNextPage}
-                            onReachEnd={() => {
-                              if (!pages.isFetchingNextPage) {
-                                void pages.fetchNextPage();
-                              }
-                            }}
-                            sorting={{
-                              id: list.sort,
-                              isDescending: list.isDescending,
-                            }}
-                            onSortingChange={(sorting) => {
-                              setList({
-                                ...list,
-                                sort: sortOfColumn(sorting?.id ?? ''),
-                                isDescending: sorting?.isDescending ?? false,
-                              });
-                            }}
-                            getRowId={(title) => title.id}
-                            canOpen={(title) =>
-                              title.parts.length > 0 ||
-                              (title.row !== undefined &&
-                                (title.row.kind === 'show' || title.row.versions > 0))
-                            }
-                            onChooseRow={openRow}
-                            height="fills"
-                            isVirtual
-                            getSubRows={(title) =>
-                              title.parts.length === 0 ? undefined : title.parts
-                            }
-                            emptyMessage={emptyMessage}
-                          />
+                          <Button
+                            variant="subtle"
+                            size="xs"
+                            aria-label={t("screens.adminArea.mediaPanel.whichTitles")}
+                            className="shrink-0 gap-1.5"
+                          >
+                            <span className="max-w-48 truncate">
+                              {filterChoices.find((item) => item.id === filterShown)?.label}
+                            </span>
+                            <Icon of={ChevronDownFilledIcon} size={12} tone="muted" />
+                            <ButtonMenu align="start">
+                              {filterChoices.map((item) => (
+                                <DropdownItem
+                                  key={item.id}
+                                  current={item.id === filterShown}
+                                  onClick={() => {
+                                    chooseFilter(item.id);
+                                  }}
+                                >
+                                  {item.label}
+                                </DropdownItem>
+                              ))}
+                            </ButtonMenu>
+                          </Button>
                         )}
-                      </TabPanel>
-                    ))}
-                  </>
-                )}
-              </Tabs>
+                        <div className="ms-auto flex flex-wrap items-center gap-2">
+                          {view === "titles" ? (
+                            <div className="hidden w-52 shrink-0 @lg:block @4xl:w-60">
+                              <Input
+                                size="sm"
+                                icon={SearchFilledIcon}
+                                type="search"
+                                aria-label={t("screens.adminArea.mediaPanel.findAProgrammeOrFilm")}
+                                placeholder={t("common.findATitle")}
+                                value={search}
+                                onValueChange={setSearch}
+                                className="w-full"
+                              />
+                            </div>
+                          ) : null}
+                          {picked.size > 0 || unreadableHere.length === 0 ? null : (
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              onClick={() => {
+                                readFilesAgain(unreadableHere.map((file) => file.path));
+                              }}
+                            >
+                              {t("screens.adminArea.mediaPanel.readAllAgain")}
+                              <Icon of={RefreshCwFilledIcon} size={15} />
+                            </Button>
+                          )}
+                          {shelfAudiobooks.length === 0 ? null : (
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              disabled={shelfAudiobooks.every(
+                                (book) => book.match?.state === "matched",
+                              )}
+                              onClick={() => {
+                                setAutoMatching(
+                                  shelfAudiobooks.filter((book) => book.match?.state !== "matched"),
+                                );
+                              }}
+                            >
+                              {t("screens.adminArea.quickMatch.matchAutomatically")}
+                              <Icon of={SearchFilledIcon} size={15} />
+                            </Button>
+                          )}
+                          {picked.size > 0 || isShelf ? null : listTools}
+                          {moreMenu}
+                        </div>
+                      </div>
+                      {isShelf || chosenFilters.size === 0 ? null : (
+                        <div className="border-b border-border px-3 py-2">
+                          <AppliedFilters
+                            groups={filterGroups}
+                            selected={chosenFilters}
+                            onRemove={(id) => {
+                              setFilters(new Set([...chosenFilters].filter((one) => one !== id)));
+                            }}
+                            onClear={() => {
+                              setFilters(new Set());
+                            }}
+                          />
+                        </div>
+                      )}
+                      {tabs.map((library) => (
+                        <TabPanel
+                          key={library.id}
+                          value={library.id}
+                          className="flex min-h-0 flex-1 flex-col"
+                        >
+                          {(
+                            library.kind === "music"
+                              ? stillReading.albums
+                              : isBookKind(library.kind)
+                                ? stillReading.books
+                                : stillReading.files
+                          ) ? (
+                            <Spinner
+                              center="area"
+                              label={t("common.readingTheLibraries")}
+                              size="sm"
+                            />
+                          ) : library.kind === "music" || isBookKind(library.kind) ? (
+                            <ShelfTable
+                              label={t("screens.adminArea.mediaPanel.everythingInName", {
+                                name: library.name,
+                              })}
+                              items={library.id === libraryId ? shelfShown : []}
+                              emptyMessage={emptyMessage}
+                              {...(onOpenFolder === undefined ? {} : { onOpenFolder })}
+                              onReadAgain={readFilesAgain}
+                              onOpen={(item) => {
+                                if (item.childrenAre === "tracks") {
+                                  setOpenAlbums((was) => new Set(was).add(item.id));
+                                }
+                              }}
+                            />
+                          ) : library.id === libraryId && pages.isPending ? (
+                            <Spinner
+                              center="area"
+                              label={t("common.readingTheLibraries")}
+                              size="sm"
+                            />
+                          ) : (
+                            <DataTable
+                              label={t("screens.adminArea.mediaPanel.everythingInName", {
+                                name: library.name,
+                              })}
+                              columns={columns}
+                              rows={
+                                library.id === libraryId
+                                  ? [...unreadableRows, ...shown]
+                                  : [...NO_ROWS]
+                              }
+                              totalRows={total}
+                              hasMoreRows={pages.hasNextPage}
+                              onReachEnd={() => {
+                                if (!pages.isFetchingNextPage) {
+                                  void pages.fetchNextPage();
+                                }
+                              }}
+                              sorting={{
+                                id: list.sort,
+                                descending: list.isDescending,
+                              }}
+                              onSortingChange={(sorting) => {
+                                setList({
+                                  ...list,
+                                  sort: sortOfColumn(sorting?.id ?? ""),
+                                  isDescending: sorting?.descending ?? false,
+                                });
+                              }}
+                              getRowId={(title) => title.id}
+                              canOpen={(title) =>
+                                title.parts.length > 0 ||
+                                (title.row !== undefined &&
+                                  (title.row.kind === "show" || title.row.versions > 0))
+                              }
+                              onChooseRow={openRow}
+                              look="flush"
+                              className="min-h-0 flex-1 [&_[data-height=fill]]:max-h-none [&_[data-height=fill]]:flex-1"
+                              height="fill"
+                              virtual
+                              getSubRows={(title) =>
+                                title.parts.length === 0 ? undefined : title.parts
+                              }
+                              empty={emptyMessage}
+                            />
+                          )}
+                        </TabPanel>
+                      ))}
+                    </>
+                  )}
+                </Tabs>
+              </div>
             </TabPanel>
-          </PanelCard>
+          </Card>
         </Tabs>
       </div>
       {dialogs}
@@ -2892,6 +2990,6 @@ const MediaPanel = ({
   );
 };
 
-MediaPanel.displayName = 'MediaPanel';
+MediaPanel.displayName = "MediaPanel";
 
 export { MediaPanel };

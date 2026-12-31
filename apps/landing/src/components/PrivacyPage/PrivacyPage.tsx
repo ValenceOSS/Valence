@@ -1,8 +1,8 @@
-import { Link } from '@ValenceUI/Link';
-import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
-import { ProsePage } from '@ValenceLanding/components/ProsePage/ProsePage';
+import { Link } from "@ValenceUI/Link";
+import { VALENCE_REPOSITORY_URL } from "@ValenceCore/project/VALENCE_REPOSITORY_URL";
+import { ProsePage } from "@ValenceLanding/components/ProsePage/ProsePage";
 
-const SECTION = 'flex flex-col gap-3';
+const SECTION = "flex flex-col gap-3";
 
 /**
  * What this site does with anything it sees, and the one anonymous report a day the software sends
@@ -79,7 +79,7 @@ const PrivacyPage = () => (
       </p>
       <p>
         We use the reports only to see how Valence is used, so we know what to test and what to work
-        on, and we publish only the totals, never one install's reports, at{' '}
+        on, and we publish only the totals, never one install's reports, at{" "}
         <Link href="https://metrics.getvalence.app">metrics.getvalence.app</Link>. An install's
         reports are kept for as long as it keeps reporting. An install we have not heard from for
         twelve months is deleted, with everything it sent.
@@ -89,7 +89,7 @@ const PrivacyPage = () => (
         Settings, and just as easy to turn off again there. VALENCE_TELEMETRY=off or DO_NOT_TRACK=1
         in the server's environment keeps it off whatever the setting says. See what is sent, in
         Settings, shows the exact report before it goes, and Make a new install ID replaces the ID
-        it carries. Every field is listed in{' '}
+        it carries. Every field is listed in{" "}
         <Link href="https://docs.getvalence.app/use/telemetry">the documentation</Link>.
       </p>
     </section>
@@ -103,6 +103,6 @@ const PrivacyPage = () => (
   </ProsePage>
 );
 
-PrivacyPage.displayName = 'PrivacyPage';
+PrivacyPage.displayName = "PrivacyPage";
 
 export { PrivacyPage };

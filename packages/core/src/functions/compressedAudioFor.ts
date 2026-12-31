@@ -1,6 +1,7 @@
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
+import { channelsWithin } from "@ValenceCore/functions/channelsWithin";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
-const CODEC = 'eac3';
+const CODEC = "eac3";
 
 const MAX_CHANNELS = 6;
 
@@ -22,7 +23,8 @@ type CompressedAudio = {
  * the house: every television and streaming box made this century decodes it, where Opus in a
  * Matroska file is a coin toss. It tops out at six channels, so a 7.1 Atmos track comes back as
  * 5.1 — a real loss, and the one that compressing the audio is asking for. Worth saying plainly at
- * the point of choosing rather than discovering afterwards.
+ * the point of choosing rather than discovering afterwards. A rung whose ceiling is too low for
+ * surround gets stereo.
  *
  * @param stream - The track being replaced.
  * @param ceilingKbps - The rung's audio ceiling, where it states one.
@@ -32,7 +34,7 @@ const compressedAudioFor = (
   stream: AudioStream,
   ceilingKbps: number | null = null,
 ): CompressedAudio => {
-  const channels = Math.min(stream.channels, MAX_CHANNELS);
+  const channels = channelsWithin(Math.min(stream.channels, MAX_CHANNELS), ceilingKbps);
   const byWidth = KBPS_BY_CHANNELS.find((step) => channels <= step.atOrBelow)?.kbps ?? 640;
 
   return {

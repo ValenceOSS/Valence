@@ -1,6 +1,6 @@
-import { LibraryLocksSchema } from '@ValenceContracts/schemas/LibraryLock';
-import type { LibraryLocks } from '@ValenceContracts/schemas/LibraryLock';
-import type { ServerSettings } from '@ValenceServer/settings/ServerSettings';
+import { LibraryLocksSchema } from "@ValenceContracts/schemas/LibraryLock";
+import type { LibraryLocks } from "@ValenceContracts/schemas/LibraryLock";
+import type { ServerSettings } from "@ValenceServer/settings/ServerSettings";
 
 /**
  * Reads the library locks kept in the settings, as none where what is kept cannot be read.
@@ -9,7 +9,7 @@ import type { ServerSettings } from '@ValenceServer/settings/ServerSettings';
  * @returns The locks, library by library.
  */
 const readLibraryLocks = async (settings: {
-  read: () => Promise<Pick<ServerSettings, 'libraryLocks'>>;
+  read: () => Promise<Pick<ServerSettings, "libraryLocks">>;
 }): Promise<LibraryLocks> =>
   LibraryLocksSchema.catch({}).parse((await settings.read()).libraryLocks);
 

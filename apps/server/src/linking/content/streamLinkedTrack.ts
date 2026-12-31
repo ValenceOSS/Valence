@@ -1,8 +1,8 @@
-import { AUDIO_QUALITY_KBPS } from '@ValenceContracts/schemas/Music';
-import type { AudioQuality } from '@ValenceContracts/schemas/Music';
-import type { Rendition } from '@ValenceServer/music/renditionFor';
-import type { TranscoderStreamedFile } from '@ValenceServer/transcoder/TranscoderClient';
-import type { LinkedAsker } from './createLinkedAsker';
+import { AUDIO_QUALITY_KBPS } from "@ValenceContracts/schemas/Music";
+import type { AudioQuality } from "@ValenceContracts/schemas/Music";
+import type { Rendition } from "@ValenceServer/music/renditionFor";
+import type { TranscoderStreamedFile } from "@ValenceServer/transcoder/TranscoderClient";
+import type { LinkedAsker } from "./createLinkedAsker";
 
 const TITLE_ROUTE = /^\/api\/media\/([0-9a-fA-F-]{36})$/u;
 
@@ -13,13 +13,13 @@ const TITLE_ROUTE = /^\/api\/media\/([0-9a-fA-F-]{36})$/u;
  * @returns The quality.
  */
 const qualityOf = (rendition: Rendition): AudioQuality => {
-  if (rendition.kind === 'original') {
-    return 'lossless';
+  if (rendition.kind === "original") {
+    return "lossless";
   }
 
   const found = Object.entries(AUDIO_QUALITY_KBPS).find(([, kbps]) => kbps === rendition.kbps)?.[0];
 
-  return found === 'high' || found === 'normal' || found === 'low' ? found : 'normal';
+  return found === "high" || found === "normal" || found === "low" ? found : "normal";
 };
 
 /**
@@ -47,7 +47,7 @@ const streamLinkedTrack = async (
   const headers = new Headers();
 
   if (range !== null) {
-    headers.set('range', range);
+    headers.set("range", range);
   }
 
   const answered = await asker.ask(
@@ -59,10 +59,10 @@ const streamLinkedTrack = async (
   return answered?.ok === true && answered.body !== null
     ? {
         body: answered.body,
-        contentType: answered.headers.get('content-type') ?? 'audio/mpeg',
+        contentType: answered.headers.get("content-type") ?? "audio/mpeg",
         status: answered.status,
-        contentRange: answered.headers.get('content-range'),
-        contentLength: answered.headers.get('content-length'),
+        contentRange: answered.headers.get("content-range"),
+        contentLength: answered.headers.get("content-length"),
       }
     : null;
 };

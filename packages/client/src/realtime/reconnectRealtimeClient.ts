@@ -1,4 +1,4 @@
-import { getRealtimeClient } from './getRealtimeClient';
+import { getRealtimeClient } from "./getRealtimeClient";
 
 /**
  * Opens the connection to the server afresh, so it is held for whoever is watching now: the server

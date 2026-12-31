@@ -1,7 +1,7 @@
-import { drawnAvatarUrl } from '@ValenceContracts/functions/drawnAvatarUrl';
-import { framedPictureUrl } from '@ValenceContracts/functions/framedPictureUrl';
-import { profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import { drawnAvatarUrl } from "@ValenceContracts/functions/drawnAvatarUrl";
+import { framedPictureUrl } from "@ValenceContracts/functions/framedPictureUrl";
+import { profileAvatarUrl } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**
  * Where a face's picture is read from on its server, and whether it is drawn, for a client that
@@ -16,14 +16,14 @@ import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
  * @returns The path and whether it is a drawing, or null where the initial is all there is.
  */
 const facePictureOf = (
-  profile: Pick<ViewerProfile, 'id' | 'updatedAt' | 'avatar' | 'colour'> & {
+  profile: Pick<ViewerProfile, "id" | "updatedAt" | "avatar" | "colour"> & {
     pictureUrl?: string | undefined;
   },
 ): { path: string; isDrawn: boolean } | null => {
   switch (profile.avatar.kind) {
-    case 'initial':
+    case "initial":
       return null;
-    case 'drawn':
+    case "drawn":
       return {
         path: drawnAvatarUrl(
           profile.avatar.style,
@@ -32,10 +32,10 @@ const facePictureOf = (
         ),
         isDrawn: true,
       };
-    case 'orb':
-    case 'sketch':
+    case "orb":
+    case "sketch":
       return { path: profileAvatarUrl(profile), isDrawn: false };
-    case 'photo':
+    case "photo":
       return profile.avatar.isVideo
         ? null
         : {

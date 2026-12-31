@@ -1,7 +1,7 @@
-import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import type { ChoiceRowProps } from './ChoiceRow.types';
+import { ChevronRight as ChevronRightIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import type { ChoiceRowProps } from "./ChoiceRow.types";
 
 /**
  * One of the things a dialog's first step offers to start from — a kind of library, a kind of
@@ -17,22 +17,24 @@ import type { ChoiceRowProps } from './ChoiceRow.types';
  */
 const ChoiceRow = ({ label, about, lead, onChoose, isDisabled = false }: ChoiceRowProps) => (
   <Button
-    variant="row"
-    size="none"
-    label={label}
-    className="items-center gap-3.5 px-3 py-3"
+    variant="ghost"
+    size="xs"
+    aria-label={label}
+    tooltip={false}
+    morph={false}
+    className="flex h-auto w-full items-center justify-start gap-3.5 px-3 py-3 text-start whitespace-normal [&>.v-btn-text]:contents"
     disabled={isDisabled}
     onClick={onChoose}
   >
     {lead}
     <span className="flex min-w-0 flex-1 flex-col gap-0.5 text-start">
       <span className="text-sm font-medium text-text">{label}</span>
-      <span className="text-xs text-text-muted">{about}</span>
+      <span className="text-xs text-muted">{about}</span>
     </span>
     <Icon of={ChevronRightIcon} size={15} tone="muted" className="shrink-0" />
   </Button>
 );
 
-ChoiceRow.displayName = 'ChoiceRow';
+ChoiceRow.displayName = "ChoiceRow";
 
 export { ChoiceRow };

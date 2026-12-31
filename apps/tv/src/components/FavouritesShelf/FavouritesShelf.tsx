@@ -1,10 +1,10 @@
-import { memo, useMemo } from 'react';
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { Shelf } from '@ValenceTv/components/Shelf/Shelf';
-import type { FavouritesShelfProps } from './FavouritesShelf.types';
-import { say } from '@ValenceI18n/say';
+import { memo, useMemo } from "react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { Shelf } from "@ValenceTv/components/Shelf/Shelf";
+import type { FavouritesShelfProps } from "./FavouritesShelf.types";
+import { t } from "@ValenceI18n/t";
 
 const AT_MOST = 40;
 
@@ -46,13 +46,11 @@ const FavouritesShelfDrawn = ({ viewerId, watchable, progress, onOpen }: Favouri
     return null;
   }
 
-  return (
-    <Shelf title={say('common.favourites')} items={items} progress={progress} onOpen={onOpen} />
-  );
+  return <Shelf title={t("common.favourites")} items={items} progress={progress} onOpen={onOpen} />;
 };
 
 const FavouritesShelf = memo(FavouritesShelfDrawn);
 
-FavouritesShelf.displayName = 'FavouritesShelf';
+FavouritesShelf.displayName = "FavouritesShelf";
 
 export { FavouritesShelf };

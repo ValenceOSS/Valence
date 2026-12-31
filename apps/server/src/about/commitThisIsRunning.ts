@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync } from "node:child_process";
 
 /**
  * The commit this server is running, read from the checkout it started in, for a server that was not
@@ -11,13 +11,13 @@ import { execFileSync } from 'node:child_process';
  */
 const commitThisIsRunning = (): string => {
   try {
-    return execFileSync('git', ['rev-parse', '--short', 'HEAD'], {
-      stdio: ['ignore', 'pipe', 'ignore'],
+    return execFileSync("git", ["rev-parse", "--short", "HEAD"], {
+      stdio: ["ignore", "pipe", "ignore"],
     })
       .toString()
       .trim();
   } catch {
-    return 'unknown';
+    return "unknown";
   }
 };
 

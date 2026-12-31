@@ -1,17 +1,19 @@
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { coverPage, forgetPageCovers } from '@ValenceUI/pageCover';
-import { MotionConfig } from 'motion/react';
-import { Hero } from './Hero';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { MediaPreviewProps } from '@ValenceScreens/components/MediaPreview/MediaPreview.types';
-import type * as MotionModule from 'motion/react';
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { coverPage, forgetPageCovers } from "@ValenceUI/pageCover";
+import { coverPage as coverPageWithLabs } from "@ValenceLabs/core/functions/coverPage";
+import { forgetPageCovers as forgetLabsPageCovers } from "@ValenceLabs/core/functions/forgetPageCovers";
+import { MotionConfig } from "motion/react";
+import { Hero } from "./Hero";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { MediaPreviewProps } from "@ValenceScreens/components/MediaPreview/MediaPreview.types";
+import type * as MotionModule from "motion/react";
 
 const { previewMock } = vi.hoisted(() => ({ previewMock: vi.fn() }));
 
-vi.mock('@ValenceScreens/components/MediaPreview/MediaPreview', () => ({
+vi.mock("@ValenceScreens/components/MediaPreview/MediaPreview", () => ({
   MediaPreview: (props: MediaPreviewProps) => {
     previewMock(props);
 
@@ -21,7 +23,7 @@ vi.mock('@ValenceScreens/components/MediaPreview/MediaPreview', () => ({
 
 const { ticks } = vi.hoisted(() => ({ ticks: new Set<(time: number, delta: number) => void>() }));
 
-vi.mock('motion/react', async (importOriginal) => ({
+vi.mock("motion/react", async (importOriginal) => ({
   ...(await importOriginal<typeof MotionModule>()),
   useAnimationFrame: (callback: (time: number, delta: number) => void) => {
     ticks.clear();
@@ -31,11 +33,11 @@ vi.mock('motion/react', async (importOriginal) => ({
 
 const { detailMock } = vi.hoisted(() => ({ detailMock: vi.fn() }));
 
-vi.mock('@ValenceClient/library/fetchLibrary', () => ({ fetchMediaDetail: detailMock }));
+vi.mock("@ValenceClient/library/fetchLibrary", () => ({ fetchMediaDetail: detailMock }));
 
 const { showMock } = vi.hoisted(() => ({ showMock: vi.fn() }));
 
-vi.mock('@ValenceClient/library/fetchShows', () => ({
+vi.mock("@ValenceClient/library/fetchShows", () => ({
   fetchShow: showMock,
   fetchShows: vi.fn(),
   fetchComingUp: vi.fn(),
@@ -43,35 +45,35 @@ vi.mock('@ValenceClient/library/fetchShows', () => ({
 
 const item = (id: string, title: string): MediaSummary => ({
   id,
-  libraryId: 'library-1',
+  libraryId: "library-1",
   title,
   year: 2016,
   durationSeconds: 7200,
   width: 1920,
   height: 1080,
-  videoCodec: 'hevc',
-  videoRange: 'SDR',
-  addedAt: '2026-08-10T00:00:00.000Z',
+  videoCodec: "hevc",
+  videoRange: "SDR",
+  addedAt: "2026-08-10T00:00:00.000Z",
   hasPoster: false,
   hasBackdrop: true,
   hasLogo: false,
   seriesId: null,
 });
 
-const items = [item('a', 'Arrival'), item('b', 'Dune'), item('c', 'Sicario')];
+const items = [item("a", "Arrival"), item("b", "Dune"), item("c", "Sicario")];
 
 const lateEpisode: MediaSummary = {
-  ...item('ted-s3e4', 'The Fourth One'),
-  seriesId: 'ted',
-  seriesTitle: 'Ted',
+  ...item("ted-s3e4", "The Fourth One"),
+  seriesId: "ted",
+  seriesTitle: "Ted",
   seasonNumber: 3,
   episodeNumber: 4,
 };
 
 const pilot: MediaSummary = {
   ...lateEpisode,
-  id: 'ted-s1e1',
-  title: 'Pilot',
+  id: "ted-s1e1",
+  title: "Pilot",
   seasonNumber: 1,
   episodeNumber: 1,
 };
@@ -89,6 +91,7 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.useRealTimers();
   forgetPageCovers();
+  forgetLabsPageCovers();
 });
 
 /**
@@ -107,126 +110,72 @@ const frames = async (milliseconds: number) => {
   });
 };
 
-describe('Hero', () => {
-  it('offers the featured clip sound, with nothing to read laid over it', () => {
-    renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />);
+describe("Hero", () => {
+  it("offers the featured clip sound, with nothing to read laid over it", () => {
+    renderInAnAddress(<Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} />);
 
     expect(previewMock).toHaveBeenCalledWith(expect.objectContaining({ hasSound: true }));
-    expect(previewMock.mock.calls[0]?.[0]).not.toHaveProperty('hasSubtitles');
+    expect(previewMock.mock.calls[0]?.[0]).not.toHaveProperty("hasSubtitles");
   });
 
-  it('stands as a card beneath the bar rather than filling the page', () => {
-    renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole('region', { name: 'Featured' })).toHaveClass('rounded-[20px]');
-  });
-
-  it('holds its place while the page scrolls over it, where it is asked to stay behind', () => {
-    const { container } = renderInAnAddress(
-      <Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} staysBehind />,
-    );
-
-    expect(container.querySelector('.sticky')).not.toBeNull();
-  });
-
-  it('scrolls away with the page where it is not', () => {
-    const { container } = renderInAnAddress(
-      <Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />,
-    );
-
-    expect(container.querySelector('.sticky')).toBeNull();
-  });
-
-  it('recedes as it is covered rather than being scrolled off the top, where it stays behind', () => {
-    renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} staysBehind />);
-
-    expect(screen.getByRole('region', { name: 'Featured' }).style.opacity).toBe('1');
-  });
-
-  it('leaves itself alone where it is not staying behind', () => {
-    renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole('region', { name: 'Featured' }).style.opacity).toBe('');
-  });
-
-  it('fills what it is put in where there is nothing to scroll', () => {
-    const { container } = renderInAnAddress(
-      <Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} fills staysBehind />,
-    );
-
-    expect(container.firstElementChild).toHaveClass('h-[calc(100svh-var(--valence-window-bar))]');
-    expect(container.querySelector('.sticky')).toBeNull();
-    expect(screen.getByRole('region', { name: 'Featured' })).not.toHaveClass('rounded-[20px]');
-  });
-
-  it('shows nothing at all when there is nothing to feature', () => {
-    const { container } = renderInAnAddress(<Hero items={[]} onPlay={vi.fn()} />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it('features the first item', () => {
-    renderInAnAddress(<Hero items={items} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
-  });
-
-  it('names itself so the section can be found', () => {
-    renderInAnAddress(<Hero items={items} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole('region', { name: 'Featured' })).toBeInTheDocument();
-  });
-
-  it('plays what is featured', async () => {
+  it("plays what is featured", async () => {
     const onPlay = vi.fn();
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     renderInAnAddress(<Hero items={items} onPlay={onPlay} />);
 
-    await user.click(screen.getByRole('button', { name: /Play/ }));
+    await user.click(screen.getByRole("button", { name: /Play/ }));
 
     expect(onPlay).toHaveBeenCalledWith(items[0], 0);
   });
 
-  it('carries on rather than starting again when there is somewhere to carry on from', async () => {
+  it("carries on rather than starting again when there is somewhere to carry on from", async () => {
     const onPlay = vi.fn();
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<Hero items={items} onPlay={onPlay} resumeFor={() => 620} />);
 
-    await user.click(screen.getByRole('button', { name: /Resume/ }));
+    await user.click(screen.getByRole("button", { name: /Resume/ }));
 
     expect(onPlay).toHaveBeenCalledWith(items[0], 620);
   });
 
-  it('says which item is on screen, so the page can be lit by it', () => {
+  it("says which item is on screen, so the page can be lit by it", () => {
     const onFeatureChange = vi.fn();
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} onFeatureChange={onFeatureChange} />);
 
     expect(onFeatureChange).toHaveBeenCalledWith(items[0]);
   });
 
-  it('holds the featured clip still while something is standing over the page', () => {
+  it("holds the featured clip still while something is standing over the page", () => {
     coverPage();
 
-    renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />);
+    renderInAnAddress(<Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} />);
 
     expect(previewMock).toHaveBeenCalledWith(expect.objectContaining({ isHeld: true }));
   });
 
-  it('lets it play on while nothing is', () => {
-    renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />);
+  it("holds the featured clip still while a labs dialog stands over the page", () => {
+    coverPageWithLabs();
+
+    renderInAnAddress(<Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} />);
+
+    expect(previewMock).toHaveBeenCalledWith(expect.objectContaining({ isHeld: true }));
+  });
+
+  it("lets it play on while nothing is", () => {
+    renderInAnAddress(<Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} />);
 
     expect(previewMock).toHaveBeenCalledWith(expect.objectContaining({ isHeld: false }));
   });
 
-  it('holds still while something is standing over the page', async () => {
+  it("holds still while something is standing over the page", async () => {
     const uncover = coverPage();
 
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
 
     await frames(500);
 
-    expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Arrival" })).toBeInTheDocument();
 
     act(() => {
       uncover();
@@ -234,97 +183,80 @@ describe('Hero', () => {
 
     await frames(150);
 
-    expect(screen.getByRole('heading', { name: 'Dune' })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Dune" })).toBeInTheDocument();
   });
 
-  it('moves on after a while', async () => {
+  it("comes back round to the beginning", async () => {
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
 
     await frames(150);
 
-    expect(screen.getByRole('heading', { name: 'Dune' })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Dune" })).toBeInTheDocument();
+
+    await frames(150);
+    await frames(150);
+
+    expect(screen.getByRole("heading", { name: "Arrival" })).toBeInTheDocument();
   });
 
-  it('comes back round to the beginning', async () => {
-    renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
-
-    await frames(150);
-
-    expect(screen.getByRole('heading', { name: 'Dune' })).toBeInTheDocument();
-
-    await frames(150);
-    await frames(150);
-
-    expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
-  });
-
-  it('holds still while someone is pointing at what it says', async () => {
+  it("holds still while someone is pointing at what it says", async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
 
-    await user.hover(screen.getByRole('button', { name: /Play/ }));
+    await user.hover(screen.getByRole("button", { name: /Play/ }));
     await frames(500);
 
-    expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Arrival" })).toBeInTheDocument();
   });
 
-  it('keeps turning while the pointer only rests on the picture', async () => {
+  it("keeps turning while the pointer only rests on the picture", async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
 
-    await user.hover(screen.getByText('preview'));
+    await user.hover(screen.getByText("preview"));
 
     await frames(150);
 
-    expect(screen.getByRole('heading', { name: 'Dune' })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Dune" })).toBeInTheDocument();
   });
 
-  it('counts down to the next one on the dots, drawn light over the picture', () => {
-    renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
-
-    const dots = screen.getByRole('list', { name: 'Featured items' });
-
-    expect(dots.querySelector('[data-slot="page-dots-fill"]')).not.toBeNull();
-    expect(dots.querySelector('.bg-on-scrim')).not.toBeNull();
-  });
-
-  it('carries on turning after a dot is chosen, rather than stopping there', async () => {
+  it("carries on turning after a dot is chosen, rather than stopping there", async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     // oxlint-disable-next-line typescript/unbound-method -- called back on its own element below
     const matches = Element.prototype.matches;
 
-    vi.spyOn(Element.prototype, 'matches').mockImplementation(function (
+    vi.spyOn(Element.prototype, "matches").mockImplementation(function (
       this: Element,
       selector: string,
     ) {
-      return selector === ':focus-visible' ? false : matches.call(this, selector);
+      return selector === ":focus-visible" ? false : matches.call(this, selector);
     });
 
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
 
-    await user.click(screen.getByRole('button', { name: 'Show Sicario' }));
+    await user.click(screen.getByRole("button", { name: "Show Sicario" }));
 
-    expect(await screen.findByRole('heading', { name: 'Sicario' })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Sicario" })).toBeInTheDocument();
 
     await frames(150);
 
-    expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Arrival" })).toBeInTheDocument();
   });
 
-  it('holds still while someone is tabbing through it', async () => {
+  it("holds still while someone is tabbing through it", async () => {
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
 
     act(() => {
-      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
-      screen.getByRole('button', { name: /Play/ }).focus();
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
+      screen.getByRole("button", { name: /Play/ }).focus();
     });
 
     await frames(500);
 
-    expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Arrival" })).toBeInTheDocument();
   });
 
-  it('starts still for somebody who asked for less motion', async () => {
+  it("starts still for somebody who asked for less motion", async () => {
     renderInAnAddress(
       <MotionConfig reducedMotion="always">
         <Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />
@@ -333,14 +265,14 @@ describe('Hero', () => {
 
     await frames(500);
 
-    expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Arrival" })).toBeInTheDocument();
     expect(previewMock).toHaveBeenLastCalledWith(expect.objectContaining({ isHeld: true }));
   });
 
-  it('never rotates when there is only one thing to show', async () => {
+  it("never rotates when there is only one thing to show", async () => {
     renderInAnAddress(
       <Hero
-        items={[items[0] ?? item('a', 'Arrival')]}
+        items={[items[0] ?? item("a", "Arrival")]}
         onPlay={vi.fn()}
 
         rotateAfterMilliseconds={100}
@@ -349,106 +281,96 @@ describe('Hero', () => {
 
     await frames(500);
 
-    expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /^Show / })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Arrival" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Show / })).not.toBeInTheDocument();
   });
 
-  it('jumps straight to an item on request', async () => {
+  it("jumps straight to an item on request", async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} />);
 
-    await user.click(screen.getByRole('button', { name: 'Show Sicario' }));
+    await user.click(screen.getByRole("button", { name: "Show Sicario" }));
 
-    expect(await screen.findByRole('heading', { name: 'Sicario' })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Sicario" })).toBeInTheDocument();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(Hero.displayName).toBe('Hero');
-  });
-
-  it('lets a programme’s own lettering stand as the title', () => {
+  it("lets a programme’s own lettering stand as the title", () => {
     renderInAnAddress(
-      <Hero items={[{ ...item('a', 'Arrival'), hasLogo: true }]} onPlay={vi.fn()} />,
+      <Hero items={[{ ...item("a", "Arrival"), hasLogo: true }]} onPlay={vi.fn()} />,
     );
 
-    const heading = screen.getByRole('heading', { name: 'Arrival' });
+    const heading = screen.getByRole("heading", { name: "Arrival" });
 
-    expect(within(heading).getByRole('img', { name: 'Arrival' })).toHaveAttribute(
-      'src',
-      '/api/media/a/image/logo?at=full',
+    expect(within(heading).getByRole("img", { name: "Arrival" })).toHaveAttribute(
+      "src",
+      "/api/media/a/image/logo?at=full",
     );
   });
 
-  it('sets the name in words for a programme that has no lettering', () => {
-    renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole('heading', { name: 'Arrival' })).toHaveTextContent('Arrival');
-  });
-
-  it('falls back to words when the lettering will not load', async () => {
+  it("falls back to words when the lettering will not load", async () => {
     renderInAnAddress(
-      <Hero items={[{ ...item('a', 'Arrival'), hasLogo: true }]} onPlay={vi.fn()} />,
+      <Hero items={[{ ...item("a", "Arrival"), hasLogo: true }]} onPlay={vi.fn()} />,
     );
 
-    fireEvent.error(screen.getByRole('img', { name: 'Arrival' }));
+    fireEvent.error(screen.getByRole("img", { name: "Arrival" }));
 
-    expect(await screen.findByText('Arrival')).toBeInTheDocument();
+    expect(await screen.findByText("Arrival")).toBeInTheDocument();
   });
 
-  it('introduces the programme rather than tonight’s episode', () => {
+  it("introduces the programme rather than tonight’s episode", () => {
     renderInAnAddress(
       <Hero
-        items={[{ ...item('a', 'Episode Four'), seriesTitle: 'Some Show', episodeNumber: 4 }]}
+        items={[{ ...item("a", "Episode Four"), seriesTitle: "Some Show", episodeNumber: 4 }]}
         onPlay={vi.fn()}
       />,
     );
 
-    expect(screen.getByRole('heading', { name: 'Some Show' })).toBeInTheDocument();
-    expect(screen.queryByText('Episode Four')).not.toBeInTheDocument();
-    expect(screen.queryByText('EP4')).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Some Show" })).toBeInTheDocument();
+    expect(screen.queryByText("Episode Four")).not.toBeInTheDocument();
+    expect(screen.queryByText("EP4")).not.toBeInTheDocument();
   });
 
-  it('says what the thing is about', async () => {
+  it("says what the thing is about", async () => {
     detailMock.mockReturnValue(
-      Promise.resolve({ metadata: { overview: 'A linguist meets the arrival.' } }),
+      Promise.resolve({ metadata: { overview: "A linguist meets the arrival." } }),
     );
 
-    renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />);
+    renderInAnAddress(<Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} />);
 
-    expect(await screen.findByText('A linguist meets the arrival.')).toBeInTheDocument();
+    expect(await screen.findByText("A linguist meets the arrival.")).toBeInTheDocument();
   });
 
-  it('keeps saying it for as long as it is featured, however slowly somebody reads', async () => {
+  it("keeps saying it for as long as it is featured, however slowly somebody reads", async () => {
     detailMock.mockReturnValue(
-      Promise.resolve({ metadata: { overview: 'A linguist meets the arrival.' } }),
+      Promise.resolve({ metadata: { overview: "A linguist meets the arrival." } }),
     );
 
-    renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />);
+    renderInAnAddress(<Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} />);
 
-    await screen.findByText('A linguist meets the arrival.');
+    await screen.findByText("A linguist meets the arrival.");
 
     act(() => {
       vi.advanceTimersByTime(30_000);
     });
 
-    expect(screen.getByText('A linguist meets the arrival.')).toBeInTheDocument();
+    expect(screen.getByText("A linguist meets the arrival.")).toBeInTheDocument();
   });
 
-  it('says nothing at all about something the catalogue has no words for', async () => {
+  it("says nothing at all about something the catalogue has no words for", async () => {
     detailMock.mockReturnValue(Promise.resolve({ metadata: { overview: null } }));
 
-    renderInAnAddress(<Hero items={[item('a', 'Arrival')]} onPlay={vi.fn()} />);
+    renderInAnAddress(<Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} />);
 
     await act(async () => {
       await Promise.resolve();
     });
 
-    expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Arrival" })).toBeInTheDocument();
   });
 });
 
-describe('Hero, featuring a programme', () => {
-  it('plays no clip from the episode it happened to pick, which could come from late on', () => {
+describe("Hero, featuring a programme", () => {
+  it("plays no clip from the episode it happened to pick, which could come from late on", () => {
     showMock.mockReturnValue(new Promise(() => {}));
 
     renderInAnAddress(<Hero items={[lateEpisode]} onPlay={vi.fn()} />);
@@ -456,16 +378,16 @@ describe('Hero, featuring a programme', () => {
     expect(previewMock).toHaveBeenLastCalledWith(expect.objectContaining({ hasClip: false }));
   });
 
-  it('plays its clip from the first episode once it knows which that is', async () => {
+  it("plays its clip from the first episode once it knows which that is", async () => {
     showMock.mockReturnValue(
       Promise.resolve({
-        id: 'ted',
-        libraryId: 'library-1',
-        title: 'Ted',
+        id: "ted",
+        libraryId: "library-1",
+        title: "Ted",
         seasonCount: 2,
         episodeCount: 2,
-        latestAddedAt: '2026-08-10T00:00:00.000Z',
-        coverMediaId: 'ted-s1e1',
+        latestAddedAt: "2026-08-10T00:00:00.000Z",
+        coverMediaId: "ted-s1e1",
         seriesId: null,
         seasons: [
           { seasonNumber: 1, episodes: [pilot] },

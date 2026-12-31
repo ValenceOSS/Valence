@@ -10,13 +10,15 @@ Updating Valence means pulling a newer image and recreating the container. The d
 
 Three kinds of image are published, and only one of them is `latest`.
 
-| Tag                                 | What it is                                                      | When it is built                               |
-| ----------------------------------- | --------------------------------------------------------------- | ---------------------------------------------- |
-| `latest`, `1.0.0`, `1.0`, `1`       | A release                                                       | When a release is cut                          |
-| `1.0.1-dev`, `dev`, `sha-3a2e85d`   | The newest `main`, unreleased                                   | When a maintainer builds one from main         |
-| `3a2e85d-nightly`, `pr-123-nightly` | A build somebody asked for by hand, usually from a pull request | When the Deploy: Preview image workflow is run |
+| Tag                                 | What it is                                                      | When it is built                                      |
+| ----------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------- |
+| `latest`, `1.0.0`, `1.0`, `1`       | A release                                                       | When a release is cut                                 |
+| `1.0.1-dev`, `dev`, `sha-3a2e85d`   | `main` as it was when a maintainer last built it, unreleased    | When a maintainer runs the Deploy: Dev image workflow |
+| `3a2e85d-nightly`, `pr-123-nightly` | A build somebody asked for by hand, usually from a pull request | When the Deploy: Preview image workflow is run        |
 
 The version numbers in the table are examples of the pattern, not the current release.
+
+Dev images are built by hand rather than after every merge, so they can be behind `main`. A merged change isn't in `dev` until the next build.
 
 `latest` never moves for a merge or a nightly build, so a server following it only changes when a release is made. That is the tag `compose.yaml` uses:
 
@@ -29,7 +31,7 @@ Choose one of these approaches:
 - **Follow `latest`.** You get each release when you pull. This suits most home servers.
 - **Pin a version tag**, such as `1.0.0` or `1.0`, if you would rather choose when an upgrade happens. Edit the `image:` line, and change it deliberately when you are ready.
 - **Try something early** with a `-dev` or `-nightly` tag. Expect it to be rough. The version in a dev tag is the release being prepared, and the number in a nightly tag is the commit it was built from. Do not run a dev or nightly build against a database you are not prepared to restore.
-- **Follow `dev`** rather than a tag like `1.0.1-dev` if you run dev builds. `dev` always points at the newest build of `main`, while `1.0.1-dev` stops moving once 1.0.1 is released. On a dev build, the admin area's **Updates** page also says when a newer dev build is out and lists the commits on `main` since the one you run.
+- **Follow `dev`** rather than a tag like `1.0.1-dev` if you run dev builds. `dev` always points at the newest dev build, while `1.0.1-dev` stops moving once 1.0.1 is released, or once the release being prepared gets a different number. On a dev build, the admin area's **Updates** page also says when a newer dev build is out and lists the commits it has that yours doesn't. Commits merged since that build aren't listed, because no image has them yet.
 
 If you run the requests service, it has its own image, `ghcr.io/valenceoss/valence-requests`, which follows the same release scheme. Keep it at the same release as the server.
 
@@ -87,7 +89,7 @@ The reason to turn it off is to control the moment of change, for example to tak
 
 ```yaml
 environment:
-  MIGRATE_ON_START: 'false'
+  MIGRATE_ON_START: "false"
 ```
 
 With it off, the server starts, logs what is waiting and how to run it, and leaves the database alone. Take your copy, then run the migrations by hand inside the container:

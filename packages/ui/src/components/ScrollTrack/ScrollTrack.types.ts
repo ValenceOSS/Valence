@@ -1,4 +1,4 @@
-import type { RefObject } from 'react';
+import type { RefObject } from "react";
 
 type ScrollTrackProps = {
   targetRef: RefObject<HTMLElement | null>;

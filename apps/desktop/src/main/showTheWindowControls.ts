@@ -1,4 +1,4 @@
-import type { BrowserWindow } from 'electron';
+import type { BrowserWindow } from "electron";
 
 /**
  * Shows or hides macOS's traffic lights, so they come and go over a film with the player's controls
@@ -12,11 +12,11 @@ import type { BrowserWindow } from 'electron';
  * @param platform - Which system it is running on.
  */
 const showTheWindowControls = (
-  window: Pick<BrowserWindow, 'setWindowButtonVisibility'>,
+  window: Pick<BrowserWindow, "setWindowButtonVisibility">,
   isShown: boolean,
   platform: NodeJS.Platform,
 ): void => {
-  if (platform === 'darwin') {
+  if (platform === "darwin") {
     window.setWindowButtonVisibility(isShown);
   }
 };

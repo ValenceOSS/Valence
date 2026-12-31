@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "./reset.css";
+@import "./palette.css";
+@import "./surfaces.css";
+@import "./utilities.css";
+@import "./fonts.css";
+@source "..";
+@source "../../../graphs/src";
+
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("./fonts/ClashGrotesk-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@theme static {
+  --color-surface: light-dark(var(--color-mist), var(--color-void));
+  --color-border: light-dark(var(--color-fog), var(--color-graphite));
+  --color-text: light-dark(var(--color-ink), var(--color-cloud));
+  --color-muted: light-dark(var(--color-stone), var(--color-ash));
+  --color-primary: light-dark(var(--color-ink), var(--color-white));
+  --color-accent: light-dark(var(--color-blurple-ink), var(--color-blurple));
+  --color-line: light-dark(rgb(215 215 217 / 0.7), rgb(255 255 255 / 0.1));
+  --color-ring: color-mix(in oklab, var(--color-text) 55%, transparent);
+  --color-success: var(--color-mint);
+  --color-warning: var(--color-lemon);
+  --color-highlight: light-dark(oklch(0.54 0.115 85), oklch(0.8834 0.1013 87));
+  --color-busy: light-dark(oklch(0.6 0.16 50), oklch(0.76 0.15 55));
+  --color-inbound: light-dark(oklch(0.58 0.11 195), oklch(0.8 0.12 195));
+  --color-outbound: light-dark(oklch(0.56 0.2 330), oklch(0.74 0.18 330));
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Clash Grotesk", "Outfit", sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 36px;
+  --text-4xl: 48px;
+  --text-5xl: 64px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  --glass-edge: rgb(255 255 255/0.08);
+  --glass-shadow: 0 1px 2px rgb(0 0 0/0.25), 0 8px 20px -8px rgb(0 0 0/0.5);
+  color-scheme: light dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+@supports not (corner-shape: squircle) {
+  :root {
+    --round: 0.36;
+  }
+}
+
+@layer base {
+  @supports (corner-shape: squircle) {
+    *,
+    ::before,
+    ::after {
+      corner-shape: squircle;
+    }
+    :where(.dot, .pg-ring, .ci-chip, .sb-avatar, .sb-logo) {
+      corner-shape: round;
+    }
+    [class*="spin"],
+    [class*="spin"]::before,
+    [class*="spin"]::after,
+    .po-notes li[data-fresh]::before {
+      corner-shape: round;
+    }
+  }
+}

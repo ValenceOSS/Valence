@@ -1,4 +1,4 @@
-import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
+import { isAudiobookFormat } from "@ValenceContracts/schemas/Book";
 import {
   forgetBookStandingRoute,
   listBookStandingsRoute,
@@ -8,14 +8,15 @@ import {
   readListeningRoute,
   saveListeningRoute,
   streamChapterAudioRoute,
-} from '@ValenceServer/routes/ListeningRoute';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import type { BookFormat } from '@ValenceContracts/schemas/Book';
-import type { TranscoderStreamedFile } from '@ValenceServer/transcoder/TranscoderClient';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { BookService } from './createDatabaseBookService';
-import type { BookStandingStore } from '@ValenceServer/books/standings/BookStandingStore';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/ListeningRoute";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { BookFormat } from "@ValenceContracts/schemas/Book";
+import type { TranscoderStreamedFile } from "@ValenceServer/transcoder/TranscoderClient";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { BookService } from "./createDatabaseBookService";
+import type { BookStandingStore } from "@ValenceServer/books/standings/BookStandingStore";
+import { refuse } from "@ValenceI18n/refuse";
+import type { RefusalBody } from "@ValenceI18n/RefusalBody";
 
 type ListeningRouteOptions = {
   books: BookService;
@@ -24,18 +25,19 @@ type ListeningRouteOptions = {
   isInReach: (headers: Headers, bookId: string, chapterId?: string) => Promise<boolean>;
   streamFile: (path: string, range: string | null) => Promise<TranscoderStreamedFile | null>;
   standings?: BookStandingStore | undefined;
+  refusalToPlay?: (headers: Headers, chapterId: string) => Promise<RefusalBody | null>;
 };
 
-const NOBODY = refuse('error.common.nobodyIsSignedIn');
+const NOBODY = refuse("error.common.nobodyIsSignedIn");
 
 const SOUNDS: Partial<Record<BookFormat, string>> = {
-  m4b: 'audio/mp4',
-  m4a: 'audio/mp4',
-  aac: 'audio/mp4',
-  mp3: 'audio/mpeg',
-  ogg: 'audio/ogg',
-  opus: 'audio/ogg',
-  flac: 'audio/flac',
+  m4b: "audio/mp4",
+  m4a: "audio/mp4",
+  aac: "audio/mp4",
+  mp3: "audio/mpeg",
+  ogg: "audio/ogg",
+  opus: "audio/ogg",
+  flac: "audio/flac",
 };
 
 /**
@@ -55,7 +57,15 @@ const SOUNDS: Partial<Record<BookFormat, string>> = {
  */
 const registerListeningRoutes = (
   app: OpenAPIHono,
-  { books, viewerOf, profileOf, isInReach, streamFile, standings }: ListeningRouteOptions,
+  {
+    books,
+    viewerOf,
+    profileOf,
+    isInReach,
+    streamFile,
+    standings,
+    refusalToPlay,
+  }: ListeningRouteOptions,
 ): void => {
   app.openapi(listBookStandingsRoute, async (context) => {
     const profileId = await profileOf(context.req.raw.headers);
@@ -72,17 +82,17 @@ const registerListeningRoutes = (
 
   app.openapi(saveBookStandingRoute, async (context) => {
     const profileId = await profileOf(context.req.raw.headers);
-    const { bookId } = context.req.valid('param');
+    const { bookId } = context.req.valid("param");
 
     if (profileId === null) {
       return context.json(NOBODY, 401);
     }
 
     if (standings === undefined || !(await isInReach(context.req.raw.headers, bookId))) {
-      return context.json(refuse('error.book.noSuchBook'), 404);
+      return context.json(refuse("error.book.noSuchBook"), 404);
     }
 
-    return context.json(await standings.save(profileId, bookId, context.req.valid('json')), 200);
+    return context.json(await standings.save(profileId, bookId, context.req.valid("json")), 200);
   });
 
   app.openapi(forgetBookStandingRoute, async (context) => {
@@ -92,16 +102,22 @@ const registerListeningRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    await standings?.forget(profileId, context.req.valid('param').bookId);
+    await standings?.forget(profileId, context.req.valid("param").bookId);
 
     return context.body(null, 204);
   });
 
   app.openapi(streamChapterAudioRoute, async (context) => {
-    const { bookId, chapterId } = context.req.valid('param');
+    const { bookId, chapterId } = context.req.valid("param");
 
     if ((await viewerOf(context.req.raw.headers)) === null) {
       return context.json(NOBODY, 401);
+    }
+
+    const refusal = (await refusalToPlay?.(context.req.raw.headers, chapterId)) ?? null;
+
+    if (refusal !== null) {
+      return Response.json(refusal, { status: 403 });
     }
 
     const file = (await isInReach(context.req.raw.headers, bookId, chapterId))
@@ -109,27 +125,27 @@ const registerListeningRoutes = (
       : null;
 
     if (file === null || !isAudiobookFormat(file.format)) {
-      return context.json(refuse('error.common.noSuchTrack'), 404);
+      return context.json(refuse("error.common.noSuchTrack"), 404);
     }
 
-    const streamed = await streamFile(file.path, context.req.header('range') ?? null);
+    const streamed = await streamFile(file.path, context.req.header("range") ?? null);
 
     if (streamed === null) {
-      return context.json(refuse('error.common.thatTrackCouldNotBeRead'), 404);
+      return context.json(refuse("error.common.thatTrackCouldNotBeRead"), 404);
     }
 
     const headers: Record<string, string> = {
-      'content-type': SOUNDS[file.format] ?? streamed.contentType,
-      'accept-ranges': 'bytes',
-      'cache-control': 'private, max-age=3600',
+      "content-type": SOUNDS[file.format] ?? streamed.contentType,
+      "accept-ranges": "bytes",
+      "cache-control": "private, max-age=3600",
     };
 
     if (streamed.contentRange !== null) {
-      headers['content-range'] = streamed.contentRange;
+      headers["content-range"] = streamed.contentRange;
     }
 
     if (streamed.contentLength !== null) {
-      headers['content-length'] = streamed.contentLength;
+      headers["content-length"] = streamed.contentLength;
     }
 
     return context.body(streamed.body, streamed.status === 206 ? 206 : 200, headers);
@@ -137,8 +153,8 @@ const registerListeningRoutes = (
 
   app.openapi(saveListeningRoute, async (context) => {
     const profileId = await profileOf(context.req.raw.headers);
-    const { bookId } = context.req.valid('param');
-    const where = context.req.valid('json');
+    const { bookId } = context.req.valid("param");
+    const where = context.req.valid("json");
 
     if (profileId === null) {
       return context.json(NOBODY, 401);
@@ -150,12 +166,12 @@ const registerListeningRoutes = (
 
     return isSaved
       ? context.body(null, 204)
-      : context.json(refuse('error.listening.noSuchTrackInThatBook'), 404);
+      : context.json(refuse("error.listening.noSuchTrackInThatBook"), 404);
   });
 
   app.openapi(readListeningRoute, async (context) => {
     const profileId = await profileOf(context.req.raw.headers);
-    const { bookId } = context.req.valid('param');
+    const { bookId } = context.req.valid("param");
 
     if (profileId === null) {
       return context.json(NOBODY, 401);
@@ -181,7 +197,7 @@ const registerListeningRoutes = (
 
     return context.json(
       {
-        listenings: await books.listListening(viewer, profileId, context.req.valid('query').limit),
+        listenings: await books.listListening(viewer, profileId, context.req.valid("query").limit),
       },
       200,
     );
@@ -194,7 +210,7 @@ const registerListeningRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    await books.forgetListening(profileId, context.req.valid('param').bookId);
+    await books.forgetListening(profileId, context.req.valid("param").bookId);
 
     return context.body(null, 204);
   });

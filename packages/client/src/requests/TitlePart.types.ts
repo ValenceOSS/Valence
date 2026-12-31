@@ -1,5 +1,5 @@
-import type { TitleStatus } from '@ValenceContracts/schemas/AdminCatalogue';
+import type { TitleStatus } from "@ValenceContracts/schemas/AdminCatalogue";
 
-type TitlePart = TitleStatus | 'waiting' | 'searching';
+type TitlePart = TitleStatus | "waiting" | "searching" | "absent";
 
 export type { TitlePart };

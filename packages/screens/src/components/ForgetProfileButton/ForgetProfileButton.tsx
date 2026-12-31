@@ -1,11 +1,10 @@
-import { useState } from 'react';
-import { Bin as BinIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { notify } from '@ValenceUI/notify';
-import { removeProfile } from '@ValenceClient/profiles/fetchProfiles';
-import { say } from '@ValenceI18n/say';
-import type { ForgetProfileButtonProps } from './ForgetProfileButton.types';
+import { useState } from "react";
+import { Bin as BinIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { removeProfile } from "@ValenceClient/profiles/fetchProfiles";
+import { t } from "@ValenceI18n/t";
+import type { ForgetProfileButtonProps } from "./ForgetProfileButton.types";
 
 /**
  * Takes somebody back off the account while it is being set up, from the end of their row, so a
@@ -25,16 +24,17 @@ const ForgetProfileButton = ({ profile, onForgotten }: ForgetProfileButtonProps)
     <Button
       variant="ghost"
       size="xs"
-      isIconOnly
-      isLoading={isForgetting}
-      label={say('common.forgetName', { name: profile.name })}
+      shape="pill"
+      icon={BinIcon}
+      loading={isForgetting}
+      label={t("common.forgetName", { name: profile.name })}
       onClick={() => {
         setIsForgetting(true);
         void removeProfile(profile.id).then((isGone) => {
           setIsForgetting(false);
 
           if (!isGone) {
-            notify.failed(say('common.thoseChangesWereNotSaved'));
+            failed(t("common.thoseChangesWereNotSaved"));
 
             return;
           }
@@ -42,12 +42,10 @@ const ForgetProfileButton = ({ profile, onForgotten }: ForgetProfileButtonProps)
           onForgotten();
         });
       }}
-    >
-      <Icon of={BinIcon} size={16} />
-    </Button>
+    />
   );
 };
 
-ForgetProfileButton.displayName = 'ForgetProfileButton';
+ForgetProfileButton.displayName = "ForgetProfileButton";
 
 export { ForgetProfileButton };

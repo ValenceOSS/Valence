@@ -1,6 +1,6 @@
-import type { PlacementSettings } from '@ValenceServer/transcoder/buildPlacement';
-import { buildPlacement } from '@ValenceServer/transcoder/buildPlacement';
-import type { Placement, Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
+import type { PlacementSettings } from "@ValenceServer/transcoder/buildPlacement";
+import { buildPlacement } from "@ValenceServer/transcoder/buildPlacement";
+import type { Placement, Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
 
 /**
  * Reads where sessions may be placed now, asking the media service for its devices only when
@@ -12,7 +12,7 @@ import type { Placement, Transcoder } from '@ValenceServer/transcoder/Transcoder
  */
 const readPlacement = async (
   settings: () => Promise<PlacementSettings>,
-  transcoder: Pick<Transcoder, 'listDevices'>,
+  transcoder: Pick<Transcoder, "listDevices">,
 ): Promise<Placement | null> => {
   const saved = await settings();
 

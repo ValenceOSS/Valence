@@ -1,12 +1,12 @@
-import { useId } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { Check as CheckIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import type { ChoiceListProps } from './ChoiceList.types';
+import { useId } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { Check as CheckIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceUI/Badge";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
+import { revealTransition } from "@ValenceUI/animations/reveal";
+import type { ChoiceListProps } from "./ChoiceList.types";
 
 /**
  * One of a few options to pick, each a row of its own with what it is, a line about it, and
@@ -30,10 +30,10 @@ const ChoiceList = ({
   choices,
   value,
   onChoose,
-  look = 'rows',
+  look = "rows",
   className,
 }: ChoiceListProps) =>
-  look === 'tiles' ? (
+  look === "tiles" ? (
     <ChoiceTiles
       label={label}
       choices={choices}
@@ -42,7 +42,7 @@ const ChoiceList = ({
       {...(className === undefined ? {} : { className })}
     />
   ) : (
-    <div role="radiogroup" aria-label={label} className={cn('flex flex-col gap-1.5', className)}>
+    <div role="radiogroup" aria-label={label} className={cn("flex flex-col gap-1.5", className)}>
       {choices.map((choice) => {
         const isChosen = choice.id === value;
 
@@ -58,19 +58,19 @@ const ChoiceList = ({
               onChoose(choice.id);
             }}
             className={cn(
-              'items-center gap-3 rounded-xl border px-4 py-3',
+              "items-center gap-3 rounded-xl border px-4 py-3",
               isChosen
-                ? 'border-primary/50 bg-[var(--surface-hover)] hover:bg-[var(--surface-active)]'
-                : 'border-[var(--surface-line)]',
-              choice.isDisabled === true && 'opacity-50',
+                ? "border-primary/50 bg-[var(--surface-hover)] hover:bg-[var(--surface-active)]"
+                : "border-[var(--surface-line)]",
+              choice.isDisabled === true && "opacity-50",
             )}
           >
             <span
               className={cn(
-                'flex size-5 shrink-0 items-center justify-center rounded-full border',
+                "flex size-5 shrink-0 items-center justify-center rounded-full border",
                 isChosen
-                  ? 'border-primary bg-primary text-primary-foreground'
-                  : 'border-[var(--surface-line)]',
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-[var(--surface-line)]",
               )}
             >
               {isChosen ? <Icon of={CheckIcon} size={12} /> : null}
@@ -87,7 +87,7 @@ const ChoiceList = ({
                 )}
               </span>
 
-              {choice.detail === undefined ? null : typeof choice.detail === 'string' ? (
+              {choice.detail === undefined ? null : typeof choice.detail === "string" ? (
                 <span className="line-clamp-2 text-xs text-text-muted">{choice.detail}</span>
               ) : (
                 <span className="flex flex-col gap-1 text-xs text-text-muted">{choice.detail}</span>
@@ -105,7 +105,7 @@ const ChoiceList = ({
     </div>
   );
 
-ChoiceList.displayName = 'ChoiceList';
+ChoiceList.displayName = "ChoiceList";
 
 /**
  * The options as tiles side by side, each its name and a line about it, the one picked framed and
@@ -123,7 +123,7 @@ const ChoiceTiles = ({
   value,
   onChoose,
   className,
-}: Omit<ChoiceListProps, 'look'>) => {
+}: Omit<ChoiceListProps, "look">) => {
   const frameId = useId();
   const prefersReducedMotion = useReducedMotionConfig();
 
@@ -131,7 +131,7 @@ const ChoiceTiles = ({
     <div
       role="radiogroup"
       aria-label={label}
-      className={cn('grid gap-2 sm:auto-cols-fr sm:grid-flow-col', className)}
+      className={cn("grid gap-2 sm:auto-cols-fr sm:grid-flow-col", className)}
     >
       {choices.map((choice) => {
         const isChosen = choice.id === value;
@@ -148,8 +148,8 @@ const ChoiceTiles = ({
               onChoose(choice.id);
             }}
             className={cn(
-              'relative flex-col items-start gap-1.5 rounded-xl p-4 ring-1 ring-inset ring-[var(--surface-line)]',
-              choice.isDisabled === true && 'opacity-50',
+              "relative flex-col items-start gap-1.5 rounded-xl p-4 ring-1 ring-inset ring-[var(--surface-line)]",
+              choice.isDisabled === true && "opacity-50",
             )}
           >
             {isChosen ? (
@@ -171,10 +171,10 @@ const ChoiceTiles = ({
 
               <span
                 className={cn(
-                  'flex size-5 shrink-0 items-center justify-center rounded-full transition-colors',
+                  "flex size-5 shrink-0 items-center justify-center rounded-full transition-colors",
                   isChosen
-                    ? 'bg-primary text-primary-foreground'
-                    : 'ring-1 ring-inset ring-[var(--surface-divider)]',
+                    ? "bg-primary text-primary-foreground"
+                    : "ring-1 ring-inset ring-[var(--surface-divider)]",
                 )}
               >
                 {isChosen ? <Icon of={CheckIcon} size={12} /> : null}
@@ -193,6 +193,6 @@ const ChoiceTiles = ({
   );
 };
 
-ChoiceTiles.displayName = 'ChoiceTiles';
+ChoiceTiles.displayName = "ChoiceTiles";
 
 export { ChoiceList };

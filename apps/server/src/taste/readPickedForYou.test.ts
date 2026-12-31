@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { favourite, mediaItem, rating, watchHistory } from '#dialect/Schema';
-import { indexLikeness } from '@ValenceServer/likeness/indexLikeness';
-import { aHousehold } from '@ValenceServer/testing/aHousehold';
-import { aMediaItemRow } from '@ValenceServer/testing/aMediaItemRow';
-import { readPickedForYou } from './readPickedForYou';
+import { describe, expect, it } from "vitest";
+import { favourite, mediaItem, rating, watchHistory } from "#dialect/Schema";
+import { indexLikeness } from "@ValenceServer/likeness/indexLikeness";
+import { aHousehold } from "@ValenceServer/testing/aHousehold";
+import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
+import { readPickedForYou } from "./readPickedForYou";
 
 const STARTING_POSTGRES_MS = 60_000;
 
@@ -19,34 +19,34 @@ const aWatchingHousehold = async () => {
   const { db } = household;
 
   await db.insert(mediaItem).values([
-    { ...aMediaItemRow('watched', 'films'), genres: ['Romance', 'Comedy'] },
-    { ...aMediaItemRow('romance', 'films'), genres: ['Romance', 'Comedy'], rating: 7 },
-    { ...aMediaItemRow('kept', 'films'), genres: ['Romance', 'Comedy'] },
-    { ...aMediaItemRow('thriller', 'films'), genres: ['Thriller', 'Crime'] },
-    { ...aMediaItemRow('western', 'films'), genres: ['Western'] },
+    { ...aMediaItemRow("watched", "films"), genres: ["Romance", "Comedy"] },
+    { ...aMediaItemRow("romance", "films"), genres: ["Romance", "Comedy"], rating: 7 },
+    { ...aMediaItemRow("kept", "films"), genres: ["Romance", "Comedy"] },
+    { ...aMediaItemRow("thriller", "films"), genres: ["Thriller", "Crime"] },
+    { ...aMediaItemRow("western", "films"), genres: ["Western"] },
   ]);
   await db.insert(watchHistory).values({
-    id: 'w1',
-    profileId: 'pat',
-    mediaItemId: 'watched',
+    id: "w1",
+    profileId: "pat",
+    mediaItemId: "watched",
     secondsWatched: 5400,
     isFinished: true,
   });
-  await db.insert(favourite).values({ id: 'f1', profileId: 'pat', mediaItemId: 'kept' });
+  await db.insert(favourite).values({ id: "f1", profileId: "pat", mediaItemId: "kept" });
 
   return household;
 };
 
-describe('readPickedForYou', { timeout: STARTING_POSTGRES_MS }, () => {
-  it('picks what is like what the profile enjoyed, leaving out what it watched or kept', async () => {
+describe("readPickedForYou", { timeout: STARTING_POSTGRES_MS }, () => {
+  it("picks what is like what the profile enjoyed, leaving out what it watched or kept", async () => {
     const { db, viewer } = await aWatchingHousehold();
 
     const picked = await readPickedForYou({ db, viewer, index: NOTHING_KNOWN, limit: 10 });
 
-    expect(picked.map((one) => one.id)).toEqual(['romance']);
+    expect(picked.map((one) => one.id)).toEqual(["romance"]);
   });
 
-  it('picks nothing with a genre the profile keeps off its home page', async () => {
+  it("picks nothing with a genre the profile keeps off its home page", async () => {
     const { db, viewer } = await aWatchingHousehold();
 
     const picked = await readPickedForYou({
@@ -54,43 +54,43 @@ describe('readPickedForYou', { timeout: STARTING_POSTGRES_MS }, () => {
       viewer,
       index: NOTHING_KNOWN,
       limit: 10,
-      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Romance'], leftOutSections: [] },
+      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ["Romance"], leftOutSections: [] },
     });
 
-    expect(picked.map((one) => one.id)).not.toContain('romance');
+    expect(picked.map((one) => one.id)).not.toContain("romance");
   });
 
-  it('still learns from what the profile watched among what it keeps off its home page', async () => {
+  it("still learns from what the profile watched among what it keeps off its home page", async () => {
     const { db, viewer } = await aWatchingHousehold();
 
-    await db.insert(mediaItem).values({ ...aMediaItemRow('comedy', 'films'), genres: ['Comedy'] });
+    await db.insert(mediaItem).values({ ...aMediaItemRow("comedy", "films"), genres: ["Comedy"] });
 
     const picked = await readPickedForYou({
       db,
       viewer,
       index: NOTHING_KNOWN,
       limit: 10,
-      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Romance'], leftOutSections: [] },
+      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ["Romance"], leftOutSections: [] },
     });
 
-    expect(picked.map((one) => one.id).at(0)).toBe('comedy');
+    expect(picked.map((one) => one.id).at(0)).toBe("comedy");
   });
 
-  it('takes in what the rest of the household watched beside what the profile liked', async () => {
+  it("takes in what the rest of the household watched beside what the profile liked", async () => {
     const { db, viewer } = await aWatchingHousehold();
 
     await db.insert(watchHistory).values([
       {
-        id: 'w2',
-        profileId: 'sam',
-        mediaItemId: 'watched',
+        id: "w2",
+        profileId: "sam",
+        mediaItemId: "watched",
         secondsWatched: 5400,
         isFinished: true,
       },
       {
-        id: 'w3',
-        profileId: 'sam',
-        mediaItemId: 'thriller',
+        id: "w3",
+        profileId: "sam",
+        mediaItemId: "thriller",
         secondsWatched: 5400,
         isFinished: true,
       },
@@ -98,32 +98,32 @@ describe('readPickedForYou', { timeout: STARTING_POSTGRES_MS }, () => {
 
     const picked = await readPickedForYou({ db, viewer, index: NOTHING_KNOWN, limit: 10 });
 
-    expect(picked.map((one) => one.id)).toEqual(['romance', 'thriller']);
+    expect(picked.map((one) => one.id)).toEqual(["romance", "thriller"]);
   });
 
-  it('steers away from what the profile rated low', async () => {
+  it("steers away from what the profile rated low", async () => {
     const { db, viewer } = await aWatchingHousehold();
 
     await db
       .insert(rating)
-      .values({ id: 'r1', profileId: 'pat', mediaItemId: 'western', stars: 1 });
+      .values({ id: "r1", profileId: "pat", mediaItemId: "western", stars: 1 });
     await db.insert(mediaItem).values({
-      ...aMediaItemRow('romantic-western', 'films'),
-      genres: ['Romance', 'Western'],
+      ...aMediaItemRow("romantic-western", "films"),
+      genres: ["Romance", "Western"],
     });
 
     const picked = await readPickedForYou({ db, viewer, index: NOTHING_KNOWN, limit: 10 });
 
-    expect(picked.map((one) => one.id)).toEqual(['romance']);
+    expect(picked.map((one) => one.id)).toEqual(["romance"]);
   });
 
-  it('picks nothing for somebody watching without a profile', async () => {
+  it("picks nothing for somebody watching without a profile", async () => {
     const { db } = await aWatchingHousehold();
 
     await expect(
       readPickedForYou({
         db,
-        viewer: { kind: 'account', accountId: 'account', profileId: null, isAdministrator: true },
+        viewer: { kind: "account", accountId: "account", profileId: null, isAdministrator: true },
         index: NOTHING_KNOWN,
         limit: 10,
       }),

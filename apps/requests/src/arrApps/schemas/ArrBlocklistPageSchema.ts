@@ -1,8 +1,8 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const ArrBlockSchema = z.object({
   id: z.number().int(),
-  sourceTitle: z.string().default(''),
+  sourceTitle: z.string().default(""),
   date: z.string().nullish(),
   message: z.string().nullish(),
   movieId: z.number().int().nullish(),

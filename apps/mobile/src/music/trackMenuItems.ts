@@ -1,7 +1,7 @@
-import { askWhichPlaylist } from '@ValenceMobile/music/askWhichPlaylist';
-import type { AMenuItem } from '@ValenceMobile/components/AMenu/AMenu.types';
-import type { TrackMenu } from './trackMenuItems.types';
-import { say } from '@ValenceI18n/say';
+import { askWhichPlaylist } from "@ValenceMobile/music/askWhichPlaylist";
+import type { AMenuItem } from "@ValenceMobile/components/AMenu/AMenu.types";
+import type { TrackMenu } from "./trackMenuItems.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What can be done with one track, for the menu that drops from its row: play it next or after
@@ -29,25 +29,25 @@ const trackMenuItems = ({
 
   return [
     {
-      id: 'next',
-      label: say('common.playNext'),
-      symbol: 'text.line.first.and.arrowtriangle.forward',
+      id: "next",
+      label: t("common.playNext"),
+      symbol: "text.line.first.and.arrowtriangle.forward",
       onChoose: () => {
         player.playNext([track]);
       },
     },
     {
-      id: 'queue',
-      label: say('common.addToQueue'),
-      symbol: 'text.line.last.and.arrowtriangle.forward',
+      id: "queue",
+      label: t("common.addToQueue"),
+      symbol: "text.line.last.and.arrowtriangle.forward",
       onChoose: () => {
         player.addToQueue([track]);
       },
     },
     {
-      id: 'playlist',
-      label: say('common.addToPlaylist2'),
-      symbol: 'text.badge.plus',
+      id: "playlist",
+      label: t("common.addToPlaylist2"),
+      symbol: "text.badge.plus",
       onChoose: () => {
         askWhichPlaylist(
           track.title,
@@ -59,15 +59,15 @@ const trackMenuItems = ({
       },
     },
     {
-      id: 'like',
-      label: isLiked ? say('common.removeFromLikedSongs') : say('common.like'),
-      symbol: isLiked ? 'heart.slash' : 'heart',
+      id: "like",
+      label: isLiked ? t("common.removeFromLikedSongs") : t("common.like"),
+      symbol: isLiked ? "heart.slash" : "heart",
       onChoose: onLike,
     },
     {
-      id: 'album',
-      label: say('common.goToAlbum'),
-      symbol: 'square.stack',
+      id: "album",
+      label: t("common.goToAlbum"),
+      symbol: "square.stack",
       startsAGroup: true,
       onChoose: () => {
         onAlbum(track.album.id);
@@ -77,9 +77,9 @@ const trackMenuItems = ({
       ? []
       : [
           {
-            id: 'artist',
-            label: say('common.goToArtist'),
-            symbol: 'music.mic' as const,
+            id: "artist",
+            label: t("common.goToArtist"),
+            symbol: "music.mic" as const,
             onChoose: () => {
               onArtist(artist.id);
             },
@@ -91,9 +91,9 @@ const trackMenuItems = ({
           ...(inAPlaylist.canMoveUp
             ? [
                 {
-                  id: 'up',
-                  label: say('common.moveUp'),
-                  symbol: 'arrow.up' as const,
+                  id: "up",
+                  label: t("common.moveUp"),
+                  symbol: "arrow.up" as const,
                   startsAGroup: true,
                   onChoose: inAPlaylist.onMoveUp,
                 },
@@ -102,18 +102,18 @@ const trackMenuItems = ({
           ...(inAPlaylist.canMoveDown
             ? [
                 {
-                  id: 'down',
-                  label: say('common.moveDown'),
-                  symbol: 'arrow.down' as const,
+                  id: "down",
+                  label: t("common.moveDown"),
+                  symbol: "arrow.down" as const,
                   startsAGroup: !inAPlaylist.canMoveUp,
                   onChoose: inAPlaylist.onMoveDown,
                 },
               ]
             : []),
           {
-            id: 'remove',
-            label: say('common.removeFromThisPlaylist'),
-            symbol: 'trash' as const,
+            id: "remove",
+            label: t("common.removeFromThisPlaylist"),
+            symbol: "trash" as const,
             isDestructive: true,
             startsAGroup: !inAPlaylist.canMoveUp && !inAPlaylist.canMoveDown,
             onChoose: inAPlaylist.onRemove,

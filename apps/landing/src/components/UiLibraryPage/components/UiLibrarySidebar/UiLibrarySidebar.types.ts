@@ -1,4 +1,4 @@
-import type { UiComponentGroup } from '@ValenceLanding/components/UiLibraryPage/UiLibraryPage.types';
+import type { UiComponentGroup } from "@ValenceLanding/components/UiLibraryPage/UiLibraryPage.types";
 
 type UiLibrarySidebarProps = {
   groups: readonly UiComponentGroup[];

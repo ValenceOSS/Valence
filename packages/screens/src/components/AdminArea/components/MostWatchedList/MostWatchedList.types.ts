@@ -1,7 +1,7 @@
-import type { Statistics } from '@ValenceContracts/schemas/Statistics';
+import type { Statistics } from "@ValenceContracts/schemas/Statistics";
 
 type MostWatchedListProps = {
-  titles: Statistics['topTitles'];
+  titles: Statistics["topTitles"];
   limit?: number;
 };
 

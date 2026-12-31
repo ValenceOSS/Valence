@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { whereToBegin, WAIT_FOR_THE_ROOM_MS } from '@ValenceClient/party/whereToBegin';
-import type { Beginning } from '@ValenceClient/party/whereToBegin';
-import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
+import { useEffect, useRef, useState } from "react";
+import { whereToBegin, WAIT_FOR_THE_ROOM_MS } from "@ValenceClient/party/whereToBegin";
+import type { Beginning } from "@ValenceClient/party/whereToBegin";
+import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
 
 type Arriving = {
   watchParty: WatchPartyState;
@@ -64,14 +64,14 @@ const useWhereToBegin = ({
   }, [invitedTo]);
 
   if (mediaId === null || !isReady) {
-    return { kind: 'wait' };
+    return { kind: "wait" };
   }
 
   if (begun !== null && begun.mediaId === mediaId && begun.invitedTo === invitedTo) {
-    return { kind: 'begin', atSeconds: begun.atSeconds };
+    return { kind: "begin", atSeconds: begun.atSeconds };
   }
 
-  const joined = watchParty.party?.kind === 'watch' ? watchParty.party.id : null;
+  const joined = watchParty.party?.kind === "watch" ? watchParty.party.id : null;
   const beginning = whereToBegin({
     invitedTo,
     joined,
@@ -81,7 +81,7 @@ const useWhereToBegin = ({
     hasWaitedLongEnough: hasWaitedForTheRoom,
   });
 
-  if (beginning.kind === 'begin') {
+  if (beginning.kind === "begin") {
     setBegun({ mediaId, invitedTo, atSeconds: beginning.atSeconds });
   }
 

@@ -1,13 +1,13 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { STEP_MILLISECONDS } from '@ValenceScreens/playback/rampVolume';
-import { fadeAudioOut } from './fadeAudioOut';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { STEP_MILLISECONDS } from "@ValenceScreens/playback/rampVolume";
+import { fadeAudioOut } from "./fadeAudioOut";
 
 const FADE_MILLISECONDS = 700;
 
 const pause = vi.fn();
 
 const aClip = ({ volume = 1, muted = false }: { volume?: number; muted?: boolean } = {}) => {
-  const element = document.createElement('video');
+  const element = document.createElement("video");
 
   element.volume = volume;
   element.muted = muted;
@@ -19,8 +19,8 @@ beforeEach(() => {
   vi.useFakeTimers();
   pause.mockClear();
 
-  Object.defineProperty(HTMLMediaElement.prototype, 'pause', { configurable: true, value: pause });
-  Object.defineProperty(HTMLMediaElement.prototype, 'paused', {
+  Object.defineProperty(HTMLMediaElement.prototype, "pause", { configurable: true, value: pause });
+  Object.defineProperty(HTMLMediaElement.prototype, "paused", {
     configurable: true,
     get: () => false,
   });
@@ -30,8 +30,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('fadeAudioOut', () => {
-  it('stops a muted clip without waiting, since there is nothing to fade', async () => {
+describe("fadeAudioOut", () => {
+  it("stops a muted clip without waiting, since there is nothing to fade", async () => {
     const element = aClip({ muted: true });
 
     await fadeAudioOut(element, FADE_MILLISECONDS);
@@ -40,7 +40,7 @@ describe('fadeAudioOut', () => {
     expect(element.volume).toBe(1);
   });
 
-  it('stops a clip already turned all the way down without waiting', async () => {
+  it("stops a clip already turned all the way down without waiting", async () => {
     const element = aClip({ volume: 0 });
 
     await fadeAudioOut(element, FADE_MILLISECONDS);
@@ -48,7 +48,7 @@ describe('fadeAudioOut', () => {
     expect(pause).toHaveBeenCalledOnce();
   });
 
-  it('stops at once when given no time to fade in', async () => {
+  it("stops at once when given no time to fade in", async () => {
     const element = aClip();
 
     await fadeAudioOut(element, 0);
@@ -57,7 +57,7 @@ describe('fadeAudioOut', () => {
     expect(element.volume).toBe(1);
   });
 
-  it('takes an audible clip down to nothing and stops it', async () => {
+  it("takes an audible clip down to nothing and stops it", async () => {
     const element = aClip();
     const faded = fadeAudioOut(element, FADE_MILLISECONDS);
 
@@ -68,7 +68,7 @@ describe('fadeAudioOut', () => {
     expect(pause).toHaveBeenCalledOnce();
   });
 
-  it('is part way down part way through, rather than dropping at the end', async () => {
+  it("is part way down part way through, rather than dropping at the end", async () => {
     const element = aClip();
     const faded = fadeAudioOut(element, FADE_MILLISECONDS);
 
@@ -84,7 +84,7 @@ describe('fadeAudioOut', () => {
     expect(element.volume).toBe(0);
   });
 
-  it('falls from wherever the clip was, not from full', async () => {
+  it("falls from wherever the clip was, not from full", async () => {
     const element = aClip({ volume: 0.5 });
     const faded = fadeAudioOut(element, FADE_MILLISECONDS);
 

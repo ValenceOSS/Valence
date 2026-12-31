@@ -1,16 +1,15 @@
-import { CircleArrowDown as CircleArrowDownIcon } from '@keyline-icons/react';
-import { CircleArrowDown as CircleArrowDownFilledIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
-import { describeKeptListening } from '@ValenceClient/downloads/describeKeptListening';
-import { keptListeningOf } from '@ValenceClient/downloads/keptListeningOf';
-import { standingOfKeptListening } from '@ValenceClient/downloads/standingOfKeptListening';
-import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { ActionBarAction } from '@ValenceUI/ActionBar.types';
-import type { BookDetail } from '@ValenceContracts/schemas/Book';
-import { say } from '@ValenceI18n/say';
+import { CircleArrowDown as CircleArrowDownIcon } from "@keyline-icons/react";
+import { CircleArrowDown as CircleArrowDownFilledIcon } from "@keyline-icons/react/fill";
+import { canKeepFiles } from "@ValenceClient/downloads/canKeepFiles";
+import { describeKeptListening } from "@ValenceClient/downloads/describeKeptListening";
+import { keptListeningOf } from "@ValenceClient/downloads/keptListeningOf";
+import { standingOfKeptListening } from "@ValenceClient/downloads/standingOfKeptListening";
+import { theKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { useKeptListening } from "@ValenceClient/downloads/useKeptListening";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type { RoundAction } from "@ValenceScreens/components/RoundActions/RoundActions.types";
+import type { BookDetail } from "@ValenceContracts/schemas/Book";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The action that downloads an audiobook to this device to listen to offline, and once begun says
@@ -19,7 +18,7 @@ import { say } from '@ValenceI18n/say';
  * @param detail - The book, where it has been read and can be heard.
  * @returns The action, or nothing where this client keeps no files or the book cannot be heard.
  */
-const useAudiobookDownloadAction = (detail: BookDetail | null): ActionBarAction | null => {
+const useAudiobookDownloadAction = (detail: BookDetail | null): RoundAction | null => {
   const shelf = useKeptListening();
 
   if (detail === null || detail.book.hasAudio !== true || !canKeepFiles()) {
@@ -28,15 +27,15 @@ const useAudiobookDownloadAction = (detail: BookDetail | null): ActionBarAction 
 
   const { book } = detail;
   const keep = () => {
-    void theKeptListening().keep(keptListeningOf({ kind: 'audiobook', detail }));
+    void theKeptListening().keep(keptListeningOf({ kind: "audiobook", detail }));
   };
-  const kept = shelf.here.find((one) => one.kind === 'audiobook' && one.id === book.id);
+  const kept = shelf.here.find((one) => one.kind === "audiobook" && one.id === book.id);
 
   if (kept === undefined) {
     return {
-      id: 'download',
-      label: say('common.download'),
-      icon: <Icon of={CircleArrowDownIcon} size={18} />,
+      id: "download",
+      label: t("common.download"),
+      icon: CircleArrowDownIcon,
       onChoose: keep,
     };
   }
@@ -46,31 +45,31 @@ const useAudiobookDownloadAction = (detail: BookDetail | null): ActionBarAction 
   );
 
   return {
-    id: 'download',
+    id: "download",
     label: description.says,
-    icon: <Icon of={CircleArrowDownFilledIcon} size={18} />,
+    icon: CircleArrowDownFilledIcon,
     onChoose: () => {},
     choices: [
-      ...(description.next === 'remove'
+      ...(description.next === "remove"
         ? []
         : [
             {
-              id: 'pause',
+              id: "pause",
               label:
-                description.next === 'pause'
-                  ? say('common.pauseTitle', { title: book.title })
-                  : say('common.carryOnFetchingTitle', { title: book.title }),
+                description.next === "pause"
+                  ? t("common.pauseTitle", { title: book.title })
+                  : t("common.carryOnFetchingTitle", { title: book.title }),
               onChoose: () => {
-                void theKeptListening().pause('audiobook', book.id, description.next === 'pause');
+                void theKeptListening().pause("audiobook", book.id, description.next === "pause");
               },
             },
           ]),
-      { id: 'again', label: say('common.downloadItAgain'), onChoose: keep },
+      { id: "again", label: t("common.downloadItAgain"), onChoose: keep },
       {
-        id: 'remove',
-        label: say('common.removeTheDownload'),
+        id: "remove",
+        label: t("common.removeTheDownload"),
         onChoose: () => {
-          void theKeptListening().drop('audiobook', book.id);
+          void theKeptListening().drop("audiobook", book.id);
         },
       },
     ],

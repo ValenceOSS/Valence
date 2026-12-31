@@ -1,6 +1,6 @@
-import { isKeptOnHome } from '@ValenceServer/home/isKeptOnHome';
-import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
-import type { PluginHomeRows } from '@ValenceContracts/schemas/Plugin';
+import { isKeptOnHome } from "@ValenceServer/home/isKeptOnHome";
+import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
+import type { PluginHomeRows } from "@ValenceContracts/schemas/Plugin";
 
 /**
  * Plugins' home rows without what the profile keeps off its home page, leaving out a row that is
@@ -11,9 +11,9 @@ import type { PluginHomeRows } from '@ValenceContracts/schemas/Plugin';
  * @returns The rows still with something to show.
  */
 const keptHomeRows = (
-  rows: PluginHomeRows['rows'],
+  rows: PluginHomeRows["rows"],
   homeLeavesOut: HomePreferences | undefined,
-): PluginHomeRows['rows'] =>
+): PluginHomeRows["rows"] =>
   rows.flatMap((row) => {
     const items = row.items.filter((item) => isKeptOnHome(item, homeLeavesOut));
 

@@ -1,4 +1,4 @@
-import type { BadgeTone } from '@ValenceUI/Badge.types';
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
 
 type RequestsHealth = {
   label: string;

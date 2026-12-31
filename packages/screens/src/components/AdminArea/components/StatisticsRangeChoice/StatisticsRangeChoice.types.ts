@@ -1,4 +1,4 @@
-import type { StatisticsRange } from '@ValenceContracts/schemas/Statistics';
+import type { StatisticsRange } from "@ValenceContracts/schemas/Statistics";
 
 type StatisticsRangeChoiceProps = {
   value: StatisticsRange;

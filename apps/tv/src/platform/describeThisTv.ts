@@ -1,6 +1,6 @@
-import { say } from '@ValenceI18n/say';
-import { isAnEmulator } from '@ValenceTv/platform/isAnEmulator';
-import { theKindOfTv } from '@ValenceTv/platform/theKindOfTv';
+import { t } from "@ValenceI18n/t";
+import { isAnEmulator } from "@ValenceTv/platform/isAnEmulator";
+import { theKindOfTv } from "@ValenceTv/platform/theKindOfTv";
 
 /**
  * What to call this television in the sessions list an operator reads.
@@ -19,10 +19,10 @@ const describeThisTv = (
   isEmulated: boolean = isAnEmulator(),
 ): string => {
   if (isEmulated) {
-    return say('tv.platform.describeThisTv.androidTvEmulator');
+    return t("tv.platform.describeThisTv.androidTvEmulator");
   }
 
-  return deviceName !== null && deviceName.trim() !== '' ? deviceName.trim() : theKindOfTv();
+  return deviceName !== null && deviceName.trim() !== "" ? deviceName.trim() : theKindOfTv();
 };
 
 export { describeThisTv };

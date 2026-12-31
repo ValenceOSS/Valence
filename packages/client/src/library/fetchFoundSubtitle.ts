@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { FetchedSubtitleSchema } from '@ValenceContracts/schemas/SubtitleFinding';
-import { say } from '@ValenceI18n/say';
-import type { FetchedSubtitle, SubtitleChoice } from '@ValenceContracts/schemas/SubtitleFinding';
+import { z } from "zod";
+import { FetchedSubtitleSchema } from "@ValenceContracts/schemas/SubtitleFinding";
+import { t } from "@ValenceI18n/t";
+import type { FetchedSubtitle, SubtitleChoice } from "@ValenceContracts/schemas/SubtitleFinding";
 
 const ProblemSchema = z.object({ error: z.string() });
 
@@ -18,29 +18,29 @@ const fetchFoundSubtitle = async (
   choice: SubtitleChoice,
 ): Promise<FetchedSubtitle | { problem: string }> => {
   const response = await fetch(`/api/media/${mediaId}/subtitles/found`, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(choice),
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: say('common.theServerCouldNotBeReached') };
+    return { problem: t("common.theServerCouldNotBeReached") };
   }
 
   const answer = z
     .union([FetchedSubtitleSchema, ProblemSchema])
     .safeParse(await response.json().catch(() => null));
 
-  if (response.ok && answer.success && 'name' in answer.data) {
+  if (response.ok && answer.success && "name" in answer.data) {
     return answer.data;
   }
 
   return {
     problem:
-      answer.success && 'error' in answer.data
+      answer.success && "error" in answer.data
         ? answer.data.error
-        : say('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t("common.theServerAnsweredStatus", { status: response.status.toString() }),
   };
 };
 

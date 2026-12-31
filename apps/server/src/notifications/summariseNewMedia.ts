@@ -1,9 +1,8 @@
-import type { CountedKey } from '@ValenceI18n/CountedKey';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
-import { saying } from '@ValenceI18n/saying';
-import { sayingAll } from '@ValenceI18n/sayingAll';
-import { sayingCount } from '@ValenceI18n/sayingCount';
+import type { CountedKey } from "@ValenceI18n/CountedKey";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
+import type { NotificationPicture } from "@ValenceContracts/schemas/Notification";
 
 type AddedItem = {
   id: string;
@@ -18,8 +17,8 @@ type AddedItem = {
 };
 
 type NewMediaSummary = {
-  title: Said;
-  body: Said;
+  title: Message;
+  body: Message;
   link: string | null;
   picture: NotificationPicture | null;
 };
@@ -33,11 +32,11 @@ const NAMED_AT_MOST = 3;
  * @param names - The names to join.
  * @returns The names as a phrase.
  */
-const inWords = ([first, ...others]: readonly [string, ...string[]]): Said => {
-  const listed = sayingAll([first, ...others.slice(0, NAMED_AT_MOST - 1)]);
+const inWords = ([first, ...others]: readonly [string, ...string[]]): Message => {
+  const listed = toListMessage([first, ...others.slice(0, NAMED_AT_MOST - 1)]);
   const rest = others.length - (NAMED_AT_MOST - 1);
 
-  return rest > 0 ? sayingCount('common.list.andMore', rest, { listed }) : listed;
+  return rest > 0 ? toMessage("common.list.andMore", { listed, count: rest }) : listed;
 };
 
 /**
@@ -77,8 +76,8 @@ const pictureOf = (item: AddedItem | undefined): NotificationPicture | null =>
   item === undefined
     ? null
     : item.albumId === null
-      ? { kind: 'title', mediaId: item.id }
-      : { kind: 'album', albumId: item.albumId };
+      ? { kind: "title", mediaId: item.id }
+      : { kind: "album", albumId: item.albumId };
 
 /**
  * Says how many of something there were, or nothing where there were none.
@@ -87,8 +86,8 @@ const pictureOf = (item: AddedItem | undefined): NotificationPicture | null =>
  * @param key - The words for that many.
  * @returns The count in words, or nothing.
  */
-const counted = (count: number, key: CountedKey): Said[] =>
-  count === 0 ? [] : [sayingCount(key, count)];
+const counted = (count: number, key: CountedKey): Message[] =>
+  count === 0 ? [] : [toMessage(key, { count })];
 
 /**
  * Turns everything imported in a window into the one thing worth saying about it — a film by name, or
@@ -109,13 +108,13 @@ const summariseNewMedia = (items: AddedItem[]): NewMediaSummary | null => {
 
   const series = gather(
     episodes,
-    (episode) => episode.seriesId ?? '',
+    (episode) => episode.seriesId ?? "",
     (episode) => episode.seriesTitle ?? episode.title,
   );
 
   const albums = gather(
     songs,
-    (song) => song.albumId ?? '',
+    (song) => song.albumId ?? "",
     (song) => song.albumTitle ?? song.title,
   );
 
@@ -136,9 +135,9 @@ const summariseNewMedia = (items: AddedItem[]): NewMediaSummary | null => {
     records.length === 1 && isAlone(songs.length) ? [...albums.keys()][0] : undefined;
 
   const [firstCount, ...otherCounts] = [
-    ...counted(episodes.length, 'common.count.episodes'),
-    ...counted(films.length, 'common.count.films'),
-    ...counted(songs.length, 'common.count.songs'),
+    ...counted(episodes.length, "common.count.episodes"),
+    ...counted(films.length, "common.count.films"),
+    ...counted(songs.length, "common.count.songs"),
   ];
 
   if (firstName === undefined || firstCount === undefined) {
@@ -147,12 +146,12 @@ const summariseNewMedia = (items: AddedItem[]): NewMediaSummary | null => {
 
   return {
     title: isAlone(songs.length)
-      ? saying('server.notifications.summariseNewMedia.somethingNewToListenTo')
+      ? toMessage("server.notifications.summariseNewMedia.somethingNewToListenTo")
       : songs.length === 0
-        ? saying('common.somethingNewToWatch')
-        : saying('server.notifications.summariseNewMedia.somethingNew'),
-    body: saying('server.notifications.digestBody', {
-      counts: sayingAll([firstCount, ...otherCounts]),
+        ? toMessage("common.somethingNewToWatch")
+        : toMessage("server.notifications.summariseNewMedia.somethingNew"),
+    body: toMessage("server.notifications.digestBody", {
+      counts: toListMessage([firstCount, ...otherCounts]),
       names: inWords([firstName, ...otherNames]),
     }),
     link:

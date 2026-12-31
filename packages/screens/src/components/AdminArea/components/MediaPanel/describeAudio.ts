@@ -1,7 +1,7 @@
-import { describeAudioCodec } from '@ValenceClient/library/describeAudioCodec';
-import { describeChannels } from '@ValenceCore/functions/describeTrack';
-import { say } from '@ValenceI18n/say';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { describeAudioCodec } from "@ValenceClient/library/describeAudioCodec";
+import { describeChannels } from "@ValenceCore/functions/describeTrack";
+import { t } from "@ValenceI18n/t";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Says a file's main sound track the way it is sold: its format, its channels, and Atmos where it
@@ -12,10 +12,10 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  */
 const describeAudio = (file: MediaSummary): string =>
   file.audio === null || file.audio === undefined
-    ? '—'
+    ? "—"
     : [
         `${describeAudioCodec(file.audio.codec.toLowerCase())} ${describeChannels(file.audio.channels)}`,
-        ...(file.audio.isAtmos ? [say('phone.theBadges.shortenedForAPhone.atmos')] : []),
-      ].join(' · ');
+        ...(file.audio.isAtmos ? [t("phone.theBadges.shortenedForAPhone.atmos")] : []),
+      ].join(" · ");
 
 export { describeAudio };

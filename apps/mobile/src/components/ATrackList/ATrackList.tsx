@@ -1,8 +1,8 @@
-import { Fragment } from 'react';
-import { View } from 'react-native';
-import { TheNowPlaying } from '@ValenceMobile/components/ATrackList/components/TheNowPlaying/TheNowPlaying';
-import { useTrackRows } from '@ValenceMobile/components/ATrackList/useTrackRows';
-import type { ATrackListProps } from './ATrackList.types';
+import { Fragment } from "react";
+import { View } from "react-native";
+import { TheNowPlaying } from "@ValenceMobile/components/ATrackList/components/TheNowPlaying/TheNowPlaying";
+import { useTrackRows } from "@ValenceMobile/components/ATrackList/useTrackRows";
+import type { ATrackListProps } from "./ATrackList.types";
 
 /**
  * A list of tracks, any of which plays the list from there, as the web's track lists do: an
@@ -31,6 +31,6 @@ const ATrackList = ({ drawnIn, ...list }: ATrackListProps) => {
   );
 };
 
-ATrackList.displayName = 'ATrackList';
+ATrackList.displayName = "ATrackList";
 
 export { ATrackList };

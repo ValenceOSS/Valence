@@ -1,6 +1,6 @@
-import { secondsBehind } from '@ValenceClient/party/secondsBehind';
-import type { PartyMember } from '@ValenceContracts/schemas/WatchParty';
-import { say } from '@ValenceI18n/say';
+import { secondsBehind } from "@ValenceClient/party/secondsBehind";
+import type { PartyMember } from "@ValenceContracts/schemas/WatchParty";
+import { t } from "@ValenceI18n/t";
 
 const WORTH_SAYING_SECONDS = 1;
 
@@ -20,8 +20,8 @@ const describeDrift = (member: PartyMember, reference: PartyMember): string | nu
   }
 
   return behind > 0
-    ? say('common.partyPanel.secondsBehind', { seconds })
-    : say('common.partyPanel.secondsAhead', { seconds });
+    ? t("common.partyPanel.secondsBehind", { seconds })
+    : t("common.partyPanel.secondsAhead", { seconds });
 };
 
 export { describeDrift };

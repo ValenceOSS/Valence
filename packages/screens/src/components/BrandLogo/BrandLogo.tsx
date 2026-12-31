@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { Logo } from '@ValenceUI/Logo';
-import type { BrandLogoProps } from './BrandLogo.types';
+import { useState } from "react";
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
+import type { BrandLogoProps } from "./BrandLogo.types";
 
 /**
  * The server's mark: the logo an administrator gave it, or Valence's where it has none or the logo
@@ -23,7 +23,7 @@ const BrandLogo = ({ logo, size, label }: BrandLogoProps) => {
       alt=""
       width={size}
       height={size}
-      className="rounded-md object-contain"
+      className="rounded-[calc(8px*var(--round))] object-contain"
       onError={() => {
         setFailedLogo(logo);
       }}
@@ -31,6 +31,6 @@ const BrandLogo = ({ logo, size, label }: BrandLogoProps) => {
   );
 };
 
-BrandLogo.displayName = 'BrandLogo';
+BrandLogo.displayName = "BrandLogo";
 
 export { BrandLogo };

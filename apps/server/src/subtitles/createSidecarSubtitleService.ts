@@ -1,27 +1,27 @@
-import { cuesOfScript } from './cuesOfScript';
-import { isStyledSubtitle } from '@ValenceContracts/functions/isStyledSubtitle';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { readdir, readFile } from 'node:fs/promises';
-import { basename, dirname, join } from 'node:path';
-import { toWebVtt } from '@ValenceCore/functions/toWebVtt';
-import { decodeSubtitle } from './decodeSubtitle';
-import { describeSubtitleCharset } from './describeSubtitleCharset';
+import { cuesOfScript } from "./cuesOfScript";
+import { isStyledSubtitle } from "@ValenceContracts/functions/isStyledSubtitle";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { readdir, readFile } from "node:fs/promises";
+import { basename, dirname, join } from "node:path";
+import { toWebVtt } from "@ValenceCore/functions/toWebVtt";
+import { decodeSubtitle } from "./decodeSubtitle";
+import { describeSubtitleCharset } from "./describeSubtitleCharset";
 import {
   findSidecarSubtitles,
   isBitmapSubtitle,
   splitName,
   SUBTITLE_DIRECTORIES,
-} from './findSidecarSubtitles';
-import { trackId } from './SubtitleService';
-import type { SubtitleService, SubtitleTrack } from './SubtitleService';
-import type { SidecarFile, SidecarSubtitle } from './findSidecarSubtitles';
-import { saying } from '@ValenceI18n/saying';
-import { readStackPart } from '@ValenceServer/library/naming/readStackPart';
-import type { MediaPart } from '@ValenceServer/transcoder/TranscoderClient';
-import { joinAdvancedSubStation } from './joinAdvancedSubStation';
-import { joinWebVtt } from './joinWebVtt';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
+} from "./findSidecarSubtitles";
+import { trackId } from "./SubtitleService";
+import type { SubtitleService, SubtitleTrack } from "./SubtitleService";
+import type { SidecarFile, SidecarSubtitle } from "./findSidecarSubtitles";
+import { readStackPart } from "@ValenceServer/library/naming/readStackPart";
+import type { MediaPart } from "@ValenceServer/transcoder/TranscoderClient";
+import { joinAdvancedSubStation } from "./joinAdvancedSubStation";
+import { joinWebVtt } from "./joinWebVtt";
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
 
 type MediaPathLookup = {
   findPath: (mediaId: string) => Promise<string | null>;
@@ -36,7 +36,7 @@ type FoundSubtitle = SidecarSubtitle & {
 
 type CreateSidecarSubtitleServiceOptions = {
   media: MediaPathLookup;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
 };
 
 /**
@@ -137,7 +137,7 @@ const discoverOne = async (
     const isNamedFolder = folder !== directory && basename(folder) === stem;
     const where =
       folder === directory
-        ? ''
+        ? ""
         : isNamedFolder
           ? `${basename(dirname(folder))}/*`
           : basename(folder);
@@ -190,8 +190,8 @@ const createSidecarSubtitleService = ({
       onProblem?.(
         track.path,
         error instanceof Error
-          ? sayVerbatim(describeFailure(error))
-          : saying('server.subtitles.sidecarSubtitleService.unreadable'),
+          ? verbatimMessage(describeFailure(error))
+          : toMessage("server.subtitles.sidecarSubtitleService.unreadable"),
       );
 
       return null;
@@ -340,7 +340,7 @@ const createSidecarSubtitleService = ({
       for (const picture of found.pictures) {
         onProblem?.(
           picture.path,
-          saying('server.subtitles.sidecarSubtitleService.aSubtitleHeldAsPicturesRather'),
+          toMessage("server.subtitles.sidecarSubtitleService.aSubtitleHeldAsPicturesRather"),
         );
       }
 
@@ -351,7 +351,7 @@ const createSidecarSubtitleService = ({
         format: track.format,
         isForced: track.isForced,
         isHearingImpaired: track.isHearingImpaired,
-        delivery: 'text' as const,
+        delivery: "text" as const,
         streamIndex: null,
       }));
 

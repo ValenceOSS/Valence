@@ -1,13 +1,13 @@
-import { mediaImageRoute } from '@ValenceServer/routes/ImageRoute';
-import { artworkTagOf } from '@ValenceServer/api/artworkTagOf';
-import { ARTWORK_WIDTHS } from '@ValenceContracts/constants/ARTWORK_WIDTHS';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+import { mediaImageRoute } from "@ValenceServer/routes/ImageRoute";
+import { artworkTagOf } from "@ValenceServer/api/artworkTagOf";
+import { ARTWORK_WIDTHS } from "@ValenceContracts/constants/ARTWORK_WIDTHS";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
-const ARTWORK_CACHING = 'public, max-age=3600, stale-while-revalidate=604800';
+const ARTWORK_CACHING = "public, max-age=3600, stale-while-revalidate=604800";
 
-const REDIRECT_CACHING = 'private, max-age=3600';
+const REDIRECT_CACHING = "private, max-age=3600";
 
 /**
  * Registers the image endpoints.
@@ -35,24 +35,24 @@ const serveImage = (app: OpenAPIHono, context: AppContext): void => {
   const { library, readImage, artworkNames, artworkAddress } = context;
 
   app.openapi(mediaImageRoute, async (context) => {
-    const { mediaId, kind } = context.req.valid('param');
-    const { of, lettering, size } = context.req.valid('query');
+    const { mediaId, kind } = context.req.valid("param");
+    const { of, lettering, size } = context.req.valid("query");
 
     const url =
-      lettering === 'none'
-        ? kind === 'poster'
+      lettering === "none"
+        ? kind === "poster"
           ? await library.readBarePosterUrl(mediaId)
           : null
-        : await library.readArtworkUrl(mediaId, kind, of === 'title');
+        : await library.readArtworkUrl(mediaId, kind, of === "title");
 
     if (url === null || readImage === undefined) {
-      return context.json(refuse('error.image.noArtworkForThatItem'), 404);
+      return context.json(refuse("error.image.noArtworkForThatItem"), 404);
     }
 
     const name = size === undefined ? null : (artworkNames?.nameOf(url) ?? null);
 
     if (size !== undefined && name !== null) {
-      context.header('cache-control', REDIRECT_CACHING);
+      context.header("cache-control", REDIRECT_CACHING);
 
       return context.redirect(
         `${artworkAddress}/api/artwork/${name}-w${ARTWORK_WIDTHS[size].toString()}.webp`,
@@ -62,19 +62,19 @@ const serveImage = (app: OpenAPIHono, context: AppContext): void => {
 
     const tag = artworkTagOf(size === undefined ? url : `${url}#${size}`);
 
-    if (context.req.header('if-none-match') === tag) {
-      return context.body(null, 304, { etag: tag, 'cache-control': ARTWORK_CACHING });
+    if (context.req.header("if-none-match") === tag) {
+      return context.body(null, 304, { etag: tag, "cache-control": ARTWORK_CACHING });
     }
 
     const image = await readImage(url, size === undefined ? undefined : ARTWORK_WIDTHS[size]);
 
     if (image === null) {
-      return context.json(refuse('error.image.thatArtworkCouldNotBeRead'), 404);
+      return context.json(refuse("error.image.thatArtworkCouldNotBeRead"), 404);
     }
 
     return context.body(image.body, 200, {
-      'content-type': image.contentType,
-      'cache-control': ARTWORK_CACHING,
+      "content-type": image.contentType,
+      "cache-control": ARTWORK_CACHING,
       etag: tag,
     });
   });

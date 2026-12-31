@@ -1,12 +1,12 @@
-import { readFile, stat } from 'node:fs/promises';
-import { createExtractorFromData } from 'node-unrar-js';
-import { saying } from '@ValenceI18n/saying';
-import { imageTypeFor } from './imageTypeFor';
-import { inPageOrder } from './inPageOrder';
-import { COMIC_INFO, readComicInfo } from './readComicInfo';
-import { MOST_XML_BYTES } from './MOST_XML_BYTES';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import type { BookAbout, FixedBook } from './BookFile';
+import { readFile, stat } from "node:fs/promises";
+import { createExtractorFromData } from "node-unrar-js";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { imageTypeFor } from "./imageTypeFor";
+import { inPageOrder } from "./inPageOrder";
+import { COMIC_INFO, readComicInfo } from "./readComicInfo";
+import { MOST_XML_BYTES } from "./MOST_XML_BYTES";
+import type { BookAbout, FixedBook } from "./BookFile";
 
 const MOST_ARCHIVE_BYTES = 1024 * 1024 * 1024;
 
@@ -32,7 +32,7 @@ const MOST_PICTURE_BYTES = 64 * 1024 * 1024;
  */
 const openComicRar = async (
   path: string,
-  onProblem?: (reason: Said) => void,
+  onProblem?: (reason: Message) => void,
 ): Promise<FixedBook | null> => {
   const size = await stat(path)
     .then((found) => found.size)
@@ -43,7 +43,7 @@ const openComicRar = async (
   }
 
   if (size > MOST_ARCHIVE_BYTES) {
-    onProblem?.(saying('server.books.openComicRar.thatComicIsLargerThanA'));
+    onProblem?.(toMessage("server.books.openComicRar.thatComicIsLargerThanA"));
 
     return null;
   }
@@ -59,7 +59,7 @@ const openComicRar = async (
 
   if (listing === null) {
     onProblem?.(
-      saying('server.books.unreadable.notAnArchive', { archive: 'RAR', extension: 'cbr' }),
+      toMessage("server.books.unreadable.notAnArchive", { archive: "RAR", extension: "cbr" }),
     );
 
     return null;
@@ -84,7 +84,7 @@ const openComicRar = async (
     }
   } catch {
     onProblem?.(
-      saying('server.books.unreadable.notAnArchive', { archive: 'RAR', extension: 'cbr' }),
+      toMessage("server.books.unreadable.notAnArchive", { archive: "RAR", extension: "cbr" }),
     );
 
     return null;
@@ -93,7 +93,7 @@ const openComicRar = async (
   const ordered = inPageOrder(names);
 
   if (ordered.length === 0) {
-    onProblem?.(saying('server.books.unreadable.comicHasNoPictures'));
+    onProblem?.(toMessage("server.books.unreadable.comicHasNoPictures"));
 
     return null;
   }
@@ -114,7 +114,7 @@ const openComicRar = async (
   })();
 
   return {
-    layout: 'fixed',
+    layout: "fixed",
     pageCount: ordered.length,
     ...(about === null ? {} : { about }),
     readPage: async (at) => {

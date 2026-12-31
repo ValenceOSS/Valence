@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import type { KeyboardEvent } from 'react';
-import type { LayoutTrial } from './KeepTheLayout.types';
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { Dialog } from "@ValenceUI/Dialog";
+import { DialogContent } from "@ValenceUI/DialogContent";
+import { DialogTitle } from "@ValenceUI/DialogTitle";
+import { t } from "@ValenceI18n/t";
+import type { KeyboardEvent } from "react";
+import type { LayoutTrial } from "./KeepTheLayout.types";
 
 const TICK_MS = 250;
 
@@ -45,11 +44,11 @@ const KeepTheLayout = () => {
       setLeft(secondsLeftOf(trial));
 
       if (answers.current !== null && !answers.current.contains(document.activeElement)) {
-        answers.current.querySelector('button')?.focus();
+        answers.current.querySelector("button")?.focus();
       }
     }, TICK_MS);
     const landing = requestAnimationFrame(() => {
-      answers.current?.querySelector('button')?.focus();
+      answers.current?.querySelector("button")?.focus();
     });
 
     return () => {
@@ -71,30 +70,30 @@ const KeepTheLayout = () => {
     trial.goBack();
   };
   const across = (event: KeyboardEvent<HTMLDivElement>) => {
-    const [keepIt, backAgain] = answers.current?.querySelectorAll('button') ?? [];
+    const [keepIt, backAgain] = answers.current?.querySelectorAll("button") ?? [];
 
-    if (event.key === 'ArrowLeft') {
+    if (event.key === "ArrowLeft") {
       keepIt?.focus();
-    } else if (event.key === 'ArrowRight') {
+    } else if (event.key === "ArrowRight") {
       backAgain?.focus();
     }
   };
 
   return (
-    <Dialog label={say('screens.keepTheLayout.keepTheDesktopLayout')} isOpen onClose={goBack}>
-      <DialogTitle title={say('screens.keepTheLayout.keepTheDesktopLayout')} />
+    <Dialog label={t("screens.keepTheLayout.keepTheDesktopLayout")} isOpen onClose={goBack}>
+      <DialogTitle title={t("screens.keepTheLayout.keepTheDesktopLayout")} />
 
       <DialogContent>
         <p className="font-body text-sm text-text-muted">
-          {sayCount('screens.keepTheLayout.goingBackIn', left)}
+          {t("screens.keepTheLayout.goingBackIn", { count: left })}
         </p>
 
         <div ref={answers} className="mt-6 flex flex-wrap gap-3" onKeyDown={across}>
           <Button variant="confirm" onClick={keep}>
-            {say('screens.keepTheLayout.keepTheDesktopLayoutAnswer')}
+            {t("screens.keepTheLayout.keepTheDesktopLayoutAnswer")}
           </Button>
           <Button variant="secondary" onClick={goBack}>
-            {say('screens.keepTheLayout.goBackToTheTvLayout')}
+            {t("screens.keepTheLayout.goBackToTheTvLayout")}
           </Button>
         </div>
       </DialogContent>
@@ -102,6 +101,6 @@ const KeepTheLayout = () => {
   );
 };
 
-KeepTheLayout.displayName = 'KeepTheLayout';
+KeepTheLayout.displayName = "KeepTheLayout";
 
 export { KeepTheLayout };

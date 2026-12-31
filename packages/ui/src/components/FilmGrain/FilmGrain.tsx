@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { cn } from '@ValenceUI/cn';
-import { drawGrain } from './drawGrain';
-import type { FilmGrainProps } from './FilmGrain.types';
+import { useState } from "react";
+import { cn } from "@ValenceUI/cn";
+import { drawGrain } from "./drawGrain";
+import type { FilmGrainProps } from "./FilmGrain.types";
 
 /**
  * Film grain laid over whatever sits beneath it: one tile of noise, drawn once and repeated, mixed
@@ -16,7 +16,7 @@ const FilmGrain = ({ className }: FilmGrainProps) => {
     <div
       aria-hidden
       className={cn(
-        'pointer-events-none absolute inset-0 bg-repeat opacity-[0.14] mix-blend-overlay',
+        "pointer-events-none absolute inset-0 bg-repeat opacity-[0.14] mix-blend-overlay",
         className,
       )}
       style={{ backgroundImage: `url(${tile})` }}
@@ -24,6 +24,6 @@ const FilmGrain = ({ className }: FilmGrainProps) => {
   );
 };
 
-FilmGrain.displayName = 'FilmGrain';
+FilmGrain.displayName = "FilmGrain";
 
 export { FilmGrain };

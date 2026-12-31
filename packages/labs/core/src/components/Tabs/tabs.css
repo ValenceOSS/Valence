@@ -1,0 +1,17 @@
+@keyframes v-tab-in {
+  from {
+    opacity: 0;
+    translate: 16px 0;
+  }
+}
+@keyframes v-tab-in-left {
+  from {
+    opacity: 0;
+    translate: -16px 0;
+  }
+}
+@keyframes v-tab-fade {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,7 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
-import { runScanPhases } from './runScanPhases';
-import type { Mock } from 'vitest';
-import type { ScanResult } from '@ValenceContracts/schemas/Library';
+import { describe, expect, it, vi } from "vitest";
+import { runScanPhases } from "./runScanPhases";
+import type { Mock } from "vitest";
+import type { ScanResult } from "@ValenceContracts/schemas/Library";
 
 type SpyingWork = {
   scan: Mock<() => Promise<ScanResult | null>>;
@@ -16,19 +16,19 @@ const NOTHING_CHANGED: ScanResult = { added: 0, updated: 0, removed: 0, failed: 
  */
 const spying = (ran: string[]): SpyingWork => ({
   scan: vi.fn((): Promise<ScanResult | null> => {
-    ran.push('scan');
+    ran.push("scan");
 
     return Promise.resolve(NOTHING_CHANGED);
   }),
   lookUp: vi.fn(() => {
-    ran.push('lookUp');
+    ran.push("lookUp");
 
     return Promise.resolve();
   }),
 });
 
-describe('runScanPhases', () => {
-  it('reads the library and looks up what only music looks up here', async () => {
+describe("runScanPhases", () => {
+  it("reads the library and looks up what only music looks up here", async () => {
     const ran: string[] = [];
 
     await runScanPhases({
@@ -38,10 +38,10 @@ describe('runScanPhases', () => {
       onRead: () => Promise.resolve(),
     });
 
-    expect(ran).toEqual(['scan', 'lookUp']);
+    expect(ran).toEqual(["scan", "lookUp"]);
   });
 
-  it('letters nothing and finds no intros itself, so the next library is read sooner', async () => {
+  it("letters nothing and finds no intros itself, so the next library is read sooner", async () => {
     const ran: string[] = [];
 
     await runScanPhases({
@@ -51,11 +51,11 @@ describe('runScanPhases', () => {
       onRead: () => Promise.resolve(),
     });
 
-    expect(ran).not.toContain('fetchLogos');
-    expect(ran).not.toContain('detectSegments');
+    expect(ran).not.toContain("fetchLogos");
+    expect(ran).not.toContain("detectSegments");
   });
 
-  it('draws nothing itself, which is what a scan waited days for', async () => {
+  it("draws nothing itself, which is what a scan waited days for", async () => {
     const ran: string[] = [];
 
     await runScanPhases({
@@ -65,14 +65,14 @@ describe('runScanPhases', () => {
       onRead: () => Promise.resolve(),
     });
 
-    expect(ran).not.toContain('regeneratePreviews');
-    expect(ran).not.toContain('regenerateTrickplay');
+    expect(ran).not.toContain("regeneratePreviews");
+    expect(ran).not.toContain("regenerateTrickplay");
   });
 
-  it('asks for the renders once the reading is done, rather than doing them', async () => {
+  it("asks for the renders once the reading is done, rather than doing them", async () => {
     const ran: string[] = [];
     const onRead = vi.fn(() => {
-      ran.push('onRead');
+      ran.push("onRead");
 
       return Promise.resolve();
     });
@@ -85,10 +85,10 @@ describe('runScanPhases', () => {
     });
 
     expect(onRead).toHaveBeenCalledOnce();
-    expect(ran).toEqual(['scan', 'lookUp', 'onRead']);
+    expect(ran).toEqual(["scan", "lookUp", "onRead"]);
   });
 
-  it('reports what the reading phase changed', async () => {
+  it("reports what the reading phase changed", async () => {
     const onScanned = vi.fn(() => Promise.resolve());
     const work = spying([]);
 
@@ -104,7 +104,7 @@ describe('runScanPhases', () => {
     expect(onScanned).toHaveBeenCalledWith({ added: 3, updated: 1, removed: 0, failed: 0 });
   });
 
-  it('says nothing about a reading phase that reported nothing', async () => {
+  it("says nothing about a reading phase that reported nothing", async () => {
     const onScanned = vi.fn(() => Promise.resolve());
     const work = spying([]);
 
@@ -120,7 +120,7 @@ describe('runScanPhases', () => {
     expect(onScanned).not.toHaveBeenCalled();
   });
 
-  it('still asks for the renders when the reading phase reported nothing', async () => {
+  it("still asks for the renders when the reading phase reported nothing", async () => {
     const work = spying([]);
     const onRead = vi.fn(() => Promise.resolve());
 
@@ -136,7 +136,7 @@ describe('runScanPhases', () => {
     expect(onRead).toHaveBeenCalledOnce();
   });
 
-  it('does nothing at all once cancelled', async () => {
+  it("does nothing at all once cancelled", async () => {
     const ran: string[] = [];
     const onRead = vi.fn(() => Promise.resolve());
 
@@ -151,7 +151,7 @@ describe('runScanPhases', () => {
     expect(onRead).not.toHaveBeenCalled();
   });
 
-  it('stops at the next phase boundary when cancelled part-way', async () => {
+  it("stops at the next phase boundary when cancelled part-way", async () => {
     const ran: string[] = [];
 
     await runScanPhases({
@@ -161,10 +161,10 @@ describe('runScanPhases', () => {
       onRead: () => Promise.resolve(),
     });
 
-    expect(ran).toEqual(['scan']);
+    expect(ran).toEqual(["scan"]);
   });
 
-  it('asks for no renders when it was stopped, so stopping starts nothing', async () => {
+  it("asks for no renders when it was stopped, so stopping starts nothing", async () => {
     const ran: string[] = [];
     const onRead = vi.fn(() => Promise.resolve());
 
@@ -175,7 +175,7 @@ describe('runScanPhases', () => {
       onRead,
     });
 
-    expect(ran).toEqual(['scan', 'lookUp']);
+    expect(ran).toEqual(["scan", "lookUp"]);
     expect(onRead).not.toHaveBeenCalled();
   });
 });

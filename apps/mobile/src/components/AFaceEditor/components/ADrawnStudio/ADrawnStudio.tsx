@@ -1,27 +1,27 @@
-import { useState } from 'react';
-import { Animated, ScrollView, StyleSheet, View } from 'react-native';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import { Shuffle } from '@keyline-icons/react-native';
-import { drawingToShow } from '@ValenceClient/profiles/drawingToShow';
-import { useSettledValue } from '@ValenceClient/profiles/useSettledValue';
-import { AVATAR_STYLES, PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import { AVATAR_STYLE_NAMES } from '@ValenceClient/profiles/AVATAR_STYLE_NAMES';
-import { AColourSwatches } from '@ValenceMobile/components/AColourSwatches/AColourSwatches';
-import { AFaceChoice } from '@ValenceMobile/components/AFaceEditor/components/AFaceChoice/AFaceChoice';
-import { APicture } from '@ValenceMobile/components/APicture/APicture';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import type { ADrawnStudioProps } from './ADrawnStudio.types';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { Animated, ScrollView, StyleSheet, View } from "react-native";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { Shuffle } from "@keyline-icons/react-native";
+import { drawingToShow } from "@ValenceClient/profiles/drawingToShow";
+import { useSettledValue } from "@ValenceClient/profiles/useSettledValue";
+import { AVATAR_STYLES, PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import { AVATAR_STYLE_NAMES } from "@ValenceClient/profiles/AVATAR_STYLE_NAMES";
+import { AColourSwatches } from "@ValenceMobile/components/AColourSwatches/AColourSwatches";
+import { AFaceChoice } from "@ValenceMobile/components/AFaceEditor/components/AFaceChoice/AFaceChoice";
+import { APicture } from "@ValenceMobile/components/APicture/APicture";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import type { ADrawnStudioProps } from "./ADrawnStudio.types";
+import { t } from "@ValenceI18n/t";
 
 const SPIN_MS = 500;
 
 const SETTLES_AFTER = 250;
 
 const styles = StyleSheet.create({
-  face: { height: '100%', width: '100%' },
+  face: { height: "100%", width: "100%" },
   row: { paddingVertical: 2 },
   section: { gap: 14 },
 });
@@ -84,8 +84,8 @@ const ADrawnStudio = ({
         contentContainerStyle={styles.row}
       >
         <AFaceChoice
-          label={say('screens.faceEditor.drawnStudio.randomise')}
-          name={say('screens.faceEditor.drawnStudio.randomise')}
+          label={t("screens.faceEditor.drawnStudio.randomise")}
+          name={t("screens.faceEditor.drawnStudio.randomise")}
           isChosen={false}
           onChoose={randomise}
         >
@@ -95,8 +95,8 @@ const ADrawnStudio = ({
                 {
                   rotate: turns.interpolate({
                     inputRange: [0, 1],
-                    outputRange: ['0deg', '360deg'],
-                    extrapolate: 'extend',
+                    outputRange: ["0deg", "360deg"],
+                    extrapolate: "extend",
                   }),
                 },
               ],
@@ -108,7 +108,7 @@ const ADrawnStudio = ({
         {AVATAR_STYLES.map((one) => (
           <AFaceChoice
             key={one}
-            label={say('screens.faceEditor.drawnStudio.drawItInTheSTYLENAMES', {
+            label={t("screens.faceEditor.drawnStudio.drawItInTheSTYLENAMES", {
               STYLE_NAMES: AVATAR_STYLE_NAMES[one],
             })}
             name={AVATAR_STYLE_NAMES[one]}
@@ -131,7 +131,7 @@ const ADrawnStudio = ({
       </ScrollView>
 
       <AColourSwatches
-        value={isOnColour ? colour : ''}
+        value={isOnColour ? colour : ""}
         options={PROFILE_COLOURS}
         onChoose={onColour}
         clear={{ isChosen: !isOnColour, onChoose: onClear }}
@@ -140,6 +140,6 @@ const ADrawnStudio = ({
   );
 };
 
-ADrawnStudio.displayName = 'ADrawnStudio';
+ADrawnStudio.displayName = "ADrawnStudio";
 
 export { ADrawnStudio };

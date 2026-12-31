@@ -1,15 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
-import { cn } from '@ValenceUI/cn';
-import { Button } from '@ValenceUI/Button';
-import type { ReadMoreProps } from './ReadMore.types';
-import { say } from '@ValenceI18n/say';
+import { useEffect, useRef, useState } from "react";
+import { cn } from "@ValenceUI/cn";
+import { Button } from "@ValenceUI/Button";
+import type { ReadMoreProps } from "./ReadMore.types";
+import { t } from "@ValenceI18n/t";
 
 const CLAMP_CLASSES: Record<number, string> = {
-  2: 'line-clamp-2',
-  3: 'line-clamp-3',
-  4: 'line-clamp-4',
-  5: 'line-clamp-5',
-  6: 'line-clamp-6',
+  2: "line-clamp-2",
+  3: "line-clamp-3",
+  4: "line-clamp-4",
+  5: "line-clamp-5",
+  6: "line-clamp-6",
 };
 
 /**
@@ -32,8 +32,8 @@ const CLAMP_CLASSES: Record<number, string> = {
 const ReadMore = ({
   children,
   lines = 6,
-  moreLabel = say('common.readMore'),
-  lessLabel = say('common.readLess'),
+  moreLabel = t("common.readMore"),
+  lessLabel = t("common.readLess"),
   className,
 }: ReadMoreProps) => {
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -63,12 +63,12 @@ const ReadMore = ({
   }, [children, lines, isWhole]);
 
   return (
-    <div className={cn('flex flex-col items-start gap-1', className)}>
+    <div className={cn("flex flex-col items-start gap-1", className)}>
       <p
         ref={textRef}
         className={cn(
-          'max-w-[70ch] text-[0.95rem] leading-relaxed text-text',
-          isWhole ? '' : (CLAMP_CLASSES[lines] ?? 'line-clamp-6'),
+          "max-w-[70ch] text-[0.95rem] leading-relaxed text-text",
+          isWhole ? "" : (CLAMP_CLASSES[lines] ?? "line-clamp-6"),
         )}
       >
         {children}
@@ -90,6 +90,6 @@ const ReadMore = ({
   );
 };
 
-ReadMore.displayName = 'ReadMore';
+ReadMore.displayName = "ReadMore";
 
 export { ReadMore };

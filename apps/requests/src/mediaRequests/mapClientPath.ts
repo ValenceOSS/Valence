@@ -1,5 +1,5 @@
-import { join } from 'node:path';
-import type { DownloadClientRecord } from '@ValenceRequests/downloads/DownloadClientRecord';
+import { join } from "node:path";
+import type { DownloadClientRecord } from "@ValenceRequests/downloads/DownloadClientRecord";
 
 const WINDOWS = /^(?:[a-z]:(?:[\\/]|$)|\\\\)/iu;
 
@@ -17,24 +17,24 @@ const WINDOWS = /^(?:[a-z]:(?:[\\/]|$)|\\\\)/iu;
  */
 const mapClientPath = (
   path: string,
-  { remotePath, localPath }: Pick<DownloadClientRecord, 'remotePath' | 'localPath'>,
+  { remotePath, localPath }: Pick<DownloadClientRecord, "remotePath" | "localPath">,
 ): string => {
-  if (remotePath === '' || localPath === '') {
+  if (remotePath === "" || localPath === "") {
     return path;
   }
 
   if (WINDOWS.test(remotePath)) {
-    const folder = remotePath.replaceAll('\\', '/').replace(/\/+$/u, '');
-    const given = path.replaceAll('\\', '/');
+    const folder = remotePath.replaceAll("\\", "/").replace(/\/+$/u, "");
+    const given = path.replaceAll("\\", "/");
     const inside = given.slice(folder.length);
     const isInFolder =
       given.slice(0, folder.length).toUpperCase() === folder.toUpperCase() &&
-      (inside === '' || inside.startsWith('/'));
+      (inside === "" || inside.startsWith("/"));
 
-    return isInFolder ? join(localPath, ...inside.split('/').filter((part) => part !== '')) : path;
+    return isInFolder ? join(localPath, ...inside.split("/").filter((part) => part !== "")) : path;
   }
 
-  const prefix = remotePath.endsWith('/') ? remotePath : `${remotePath}/`;
+  const prefix = remotePath.endsWith("/") ? remotePath : `${remotePath}/`;
 
   if (path === remotePath) {
     return localPath;

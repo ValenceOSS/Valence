@@ -1,5 +1,5 @@
-import type { QueuedDownloadState } from '@ValenceContracts/schemas/DownloadQueue';
-import { say } from '@ValenceI18n/say';
+import type { QueuedDownloadState } from "@ValenceContracts/schemas/DownloadQueue";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What is keeping a download from coming, where something is: paused, stalled for want of anybody
@@ -10,17 +10,17 @@ import { say } from '@ValenceI18n/say';
  */
 const describeDownloadHold = (state: QueuedDownloadState): string | null => {
   switch (state) {
-    case 'paused':
-      return say('common.paused');
-    case 'stalled':
-      return say('common.stalled');
-    case 'failed':
-      return say('common.failed');
-    case 'queued':
-    case 'metadata':
-    case 'downloading':
-    case 'processing':
-    case 'done':
+    case "paused":
+      return t("common.paused");
+    case "stalled":
+      return t("common.stalled");
+    case "failed":
+      return t("common.failed");
+    case "queued":
+    case "metadata":
+    case "downloading":
+    case "processing":
+    case "done":
       return null;
   }
 };

@@ -1,5 +1,5 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { say } from '@ValenceI18n/say';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Deletes one file from its library's disk, with what was kept beside it, and has Valence forget
@@ -11,8 +11,8 @@ import { say } from '@ValenceI18n/say';
 const deleteMedia = async (mediaId: string): Promise<void> => {
   await changeOnServer(
     `/api/media/${mediaId}`,
-    { method: 'DELETE' },
-    say('error.common.theFileCouldNotBeDeleted'),
+    { method: "DELETE" },
+    t("error.common.theFileCouldNotBeDeleted"),
   );
 };
 

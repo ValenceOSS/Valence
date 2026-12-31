@@ -3,14 +3,13 @@ import {
   ChevronUp as ChevronUpIcon,
   Plus as PlusIcon,
   X as XIcon,
-} from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import type { RankedChoicesProps } from './RankedChoices.types';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react/fill";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
+import type { RankedChoicesProps } from "./RankedChoices.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A setting that is a list somebody both picks from and puts in order, as one row of a settings
@@ -46,20 +45,14 @@ const RankedChoices = <Choice extends string>({
 
   return (
     <div className="flex flex-col">
-      <SettingRow title={label} info={<SettingInfo name={label} detail={detail} />}>
-        <ActionMenu
-          label={say('common.add')}
-          look="labelled"
+      <ListRow title={label} info={<SettingInfo name={label} detail={detail} />}>
+        <GroupedMenu
+          label={t("common.add")}
+          variant="secondary"
           size="sm"
+          icon={PlusIcon}
           align="end"
-          className="h-7 px-2.5 text-[0.8125rem]"
-          isDisabled={unchosen.length === 0}
-          trigger={
-            <span className="flex items-center gap-1.5">
-              {say('common.add')}
-              <Icon of={PlusIcon} size={14} />
-            </span>
-          }
+          disabled={unchosen.length === 0}
           groups={[
             {
               items: unchosen.map((option) => ({
@@ -72,8 +65,10 @@ const RankedChoices = <Choice extends string>({
               })),
             },
           ]}
-        />
-      </SettingRow>
+        >
+          {t("common.add")}
+        </GroupedMenu>
+      </ListRow>
 
       {chosen.length === 0 ? null : (
         <ol
@@ -82,7 +77,7 @@ const RankedChoices = <Choice extends string>({
         >
           {chosen.map((id, place) => (
             <li key={id} className="flex h-11 items-center gap-3 ps-3.5 pe-1.5">
-              <span className="w-4 text-end text-xs text-text-muted tabular-nums">
+              <span className="w-4 text-end text-xs text-muted tabular-nums">
                 {(place + 1).toString()}
               </span>
               <span className="min-w-0 flex-1 truncate text-sm font-medium text-text">
@@ -92,40 +87,34 @@ const RankedChoices = <Choice extends string>({
               <Button
                 variant="ghost"
                 size="xs"
-                isIconOnly
-                label={say('screens.adminArea.rankedChoices.moveIdUp', { id: labelOf(id) })}
+                label={t("screens.adminArea.rankedChoices.moveIdUp", { id: labelOf(id) })}
                 disabled={place === 0}
                 onClick={() => {
                   move(place, place - 1);
                 }}
-              >
-                <Icon of={ChevronUpIcon} size={14} />
-              </Button>
+                icon={ChevronUpIcon}
+              />
 
               <Button
                 variant="ghost"
                 size="xs"
-                isIconOnly
-                label={say('screens.adminArea.rankedChoices.moveIdDown', { id: labelOf(id) })}
+                label={t("screens.adminArea.rankedChoices.moveIdDown", { id: labelOf(id) })}
                 disabled={place === chosen.length - 1}
                 onClick={() => {
                   move(place, place + 1);
                 }}
-              >
-                <Icon of={ChevronDownIcon} size={14} />
-              </Button>
+                icon={ChevronDownIcon}
+              />
 
               <Button
                 variant="ghost"
                 size="xs"
-                isIconOnly
-                label={say('common.forgetName', { name: labelOf(id) })}
+                label={t("common.forgetName", { name: labelOf(id) })}
                 onClick={() => {
                   onChange(chosen.filter((one) => one !== id));
                 }}
-              >
-                <Icon of={XIcon} size={14} />
-              </Button>
+                icon={XIcon}
+              />
             </li>
           ))}
         </ol>
@@ -134,6 +123,6 @@ const RankedChoices = <Choice extends string>({
   );
 };
 
-RankedChoices.displayName = 'RankedChoices';
+RankedChoices.displayName = "RankedChoices";
 
 export { RankedChoices };

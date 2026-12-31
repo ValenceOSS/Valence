@@ -1,20 +1,20 @@
-import { renderHook, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { keepPodcastProgress } from '@ValenceClient/podcasts/fetchPodcasts';
-import { useKeepEpisodeProgress } from './useKeepEpisodeProgress';
-import type { MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
-import { aFakeMusicPlayerWith } from '@ValenceClient/testing/aFakeMusicPlayerWith';
+import { renderHook, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { keepPodcastProgress } from "@ValenceClient/podcasts/fetchPodcasts";
+import { useKeepEpisodeProgress } from "./useKeepEpisodeProgress";
+import type { MusicPlayerState } from "@ValenceClient/music/createMusicPlayer";
+import { aFakeMusicPlayerWith } from "@ValenceClient/testing/aFakeMusicPlayerWith";
 
-vi.mock('@ValenceClient/podcasts/fetchPodcasts', () => ({ keepPodcastProgress: vi.fn() }));
+vi.mock("@ValenceClient/podcasts/fetchPodcasts", () => ({ keepPodcastProgress: vi.fn() }));
 
 const EPISODE = {
-  key: 'e1',
-  showKey: 'itunes:1',
-  title: 'An Episode',
-  showTitle: 'The Show',
+  key: "e1",
+  showKey: "itunes:1",
+  title: "An Episode",
+  showTitle: "The Show",
   artworkUrl: null,
-  audioUrl: 'https://example.test/e1.mp3',
+  audioUrl: "https://example.test/e1.mp3",
   durationSeconds: 600,
 };
 
@@ -28,8 +28,8 @@ beforeEach(() => {
   vi.mocked(keepPodcastProgress).mockResolvedValue();
 });
 
-describe('useKeepEpisodeProgress', () => {
-  it('keeps where an episode has got to as it starts, every fifteen seconds and as it pauses', async () => {
+describe("useKeepEpisodeProgress", () => {
+  it("keeps where an episode has got to as it starts, every fifteen seconds and as it pauses", async () => {
     const { rerender } = renderHook(
       ({ state }: { state: MusicPlayerState }) => {
         useKeepEpisodeProgress(state);
@@ -80,7 +80,7 @@ describe('useKeepEpisodeProgress', () => {
     );
   });
 
-  it('counts an episode finished within its last half a minute', async () => {
+  it("counts an episode finished within its last half a minute", async () => {
     renderHook(
       () => {
         useKeepEpisodeProgress(
@@ -102,7 +102,7 @@ describe('useKeepEpisodeProgress', () => {
     });
   });
 
-  it('keeps nothing where no episode is playing', () => {
+  it("keeps nothing where no episode is playing", () => {
     renderHook(
       () => {
         useKeepEpisodeProgress(stateOf({ episode: null }));

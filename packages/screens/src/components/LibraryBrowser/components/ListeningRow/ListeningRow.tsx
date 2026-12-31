@@ -1,19 +1,19 @@
-import { AudiobookDiscoverRows } from '@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows';
-import { RecentlyPlayedShelf } from '@ValenceScreens/components/RecentlyPlayedShelf/RecentlyPlayedShelf';
-import { RadioRow } from '@ValenceScreens/components/RadioRow/RadioRow';
-import { useQuery } from '@tanstack/react-query';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { AlbumShelf } from '@ValenceScreens/components/AlbumShelf/AlbumShelf';
-import { ContinueListening } from '@ValenceScreens/components/ContinueListening/ContinueListening';
-import { MixShelf } from '@ValenceScreens/components/MixShelf/MixShelf';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import type { ListeningRowProps } from './ListeningRow.types';
-import { say } from '@ValenceI18n/say';
+import { AudiobookDiscoverRows } from "@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows";
+import { RecentlyPlayedShelf } from "@ValenceScreens/components/RecentlyPlayedShelf/RecentlyPlayedShelf";
+import { RadioRow } from "@ValenceScreens/components/RadioRow/RadioRow";
+import { useQuery } from "@tanstack/react-query";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { AlbumShelf } from "@ValenceScreens/components/AlbumShelf/AlbumShelf";
+import { ContinueListening } from "@ValenceScreens/components/ContinueListening/ContinueListening";
+import { MixShelf } from "@ValenceScreens/components/MixShelf/MixShelf";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import type { ListeningRowProps } from "./ListeningRow.types";
+import { t } from "@ValenceI18n/t";
 
 const ROW_LENGTH = 18;
 
-const MADE_FOR_THEM: ReadonlySet<string> = new Set(['daily', 'onRepeat', 'rediscover']);
+const MADE_FOR_THEM: ReadonlySet<string> = new Set(["daily", "onRepeat", "rediscover"]);
 
 /**
  * One row of things to hear among the front page's rows of things to watch: the audiobooks
@@ -25,13 +25,13 @@ const MADE_FOR_THEM: ReadonlySet<string> = new Set(['daily', 'onRepeat', 'redisc
  */
 const ListeningRow = ({ row }: ListeningRowProps) => {
   const { go } = usePlace();
-  const watching = useQuery({ ...profileQueries.watching(), enabled: row === 'madeForYou' });
-  const mixes = useQuery({ ...musicQueries.mixes(), enabled: row === 'madeForYou' });
-  const played = useQuery({ ...musicQueries.recentlyPlayed(), enabled: row === 'played' });
-  const recent = useQuery({ ...musicQueries.albums('recent'), enabled: row === 'newMusic' });
+  const watching = useQuery({ ...profileQueries.watching(), enabled: row === "madeForYou" });
+  const mixes = useQuery({ ...musicQueries.mixes(), enabled: row === "madeForYou" });
+  const played = useQuery({ ...musicQueries.recentlyPlayed(), enabled: row === "played" });
+  const recent = useQuery({ ...musicQueries.albums("recent"), enabled: row === "newMusic" });
 
   switch (row) {
-    case 'audiobooks':
+    case "audiobooks":
       return (
         <ContinueListening
           onOpen={(book) => {
@@ -39,45 +39,45 @@ const ListeningRow = ({ row }: ListeningRowProps) => {
           }}
         />
       );
-    case 'nextInSeries':
+    case "nextInSeries":
       return (
         <AudiobookDiscoverRows
-          kinds={['nextInSeries']}
+          kinds={["nextInSeries"]}
           onOpen={(bookId) => {
             go({ book: bookId });
           }}
         />
       );
-    case 'madeForYou':
+    case "madeForYou":
       return (
         <MixShelf
           heading={
             watching.data === undefined || watching.data === null
-              ? say('common.madeForYou')
-              : say('screens.musicPage.musicHome.madeForName', { name: watching.data.name })
+              ? t("common.madeForYou")
+              : t("screens.musicPage.musicHome.madeForName", { name: watching.data.name })
           }
           mixes={(mixes.data ?? []).filter((mix) => MADE_FOR_THEM.has(mix.kind))}
         />
       );
-    case 'played':
+    case "played":
       return (
         <RecentlyPlayedShelf
-          heading={say('screens.musicPage.musicHome.recentlyPlayed')}
+          heading={t("screens.musicPage.musicHome.recentlyPlayed")}
           items={(played.data ?? []).slice(0, ROW_LENGTH)}
         />
       );
-    case 'newMusic':
+    case "newMusic":
       return (
         <AlbumShelf
-          heading={say('server.notifications.summariseNewMedia.somethingNewToListenTo')}
+          heading={t("server.notifications.summariseNewMedia.somethingNewToListenTo")}
           albums={(recent.data ?? []).slice(0, ROW_LENGTH)}
         />
       );
-    case 'radio':
+    case "radio":
       return <RadioRow />;
   }
 };
 
-ListeningRow.displayName = 'ListeningRow';
+ListeningRow.displayName = "ListeningRow";
 
 export { ListeningRow };

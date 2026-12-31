@@ -1,12 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
-import { Layers as LayersIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { collectionQueries } from '@ValenceClient/query/collectionQueries';
-import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import type { PartOfCollectionsProps } from './PartOfCollections.types';
-import { say } from '@ValenceI18n/say';
+import { useQuery } from "@tanstack/react-query";
+import { Layers as LayersIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { collectionQueries } from "@ValenceClient/query/collectionQueries";
+import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import type { PartOfCollectionsProps } from "./PartOfCollections.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The collections a film or programme belongs to, each leading to its collection, so somebody who
@@ -18,7 +17,7 @@ import { say } from '@ValenceI18n/say';
 const PartOfCollections = ({ subject }: PartOfCollectionsProps) => {
   const { go } = usePlace();
   const asked = useQuery({
-    ...collectionQueries.containing(subject ?? { mediaItemId: '' }),
+    ...collectionQueries.containing(subject ?? { mediaItemId: "" }),
     enabled: subject !== null,
   });
   const collections = subject === null ? [] : (asked.data ?? []);
@@ -28,18 +27,18 @@ const PartOfCollections = ({ subject }: PartOfCollectionsProps) => {
   }
 
   return (
-    <DialogSection heading={say('screens.partOfCollections.partOf')}>
+    <DialogSection heading={t("screens.partOfCollections.partOf")}>
       <span className="flex flex-wrap gap-2">
         {collections.map((collection) => (
           <Button
             key={collection.id}
             variant="secondary"
             size="sm"
+            icon={LayersIcon}
             onClick={() => {
               go({ collection: collection.id, inspecting: null, show: null });
             }}
           >
-            <Icon of={LayersIcon} size={16} />
             {collection.name}
           </Button>
         ))}
@@ -48,6 +47,6 @@ const PartOfCollections = ({ subject }: PartOfCollectionsProps) => {
   );
 };
 
-PartOfCollections.displayName = 'PartOfCollections';
+PartOfCollections.displayName = "PartOfCollections";
 
 export { PartOfCollections };

@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import type { SettingGroupProps } from './SettingGroup.types';
+import { cn } from "@ValenceUI/cn";
+import type { SettingGroupProps } from "./SettingGroup.types";
 
 /**
  * A setting that is answered in several fields rather than one switch: what it is, and the fields
@@ -16,7 +16,7 @@ import type { SettingGroupProps } from './SettingGroup.types';
 const SettingGroup = ({ title, description, children, className }: SettingGroupProps) => (
   <fieldset
     data-slot="setting-group"
-    className={cn('m-0 flex min-w-0 flex-col border-0 p-0 py-6', className)}
+    className={cn("m-0 flex min-w-0 flex-col border-0 p-0 py-6", className)}
   >
     <legend className="float-start w-full p-0 text-base font-semibold leading-tight text-text">
       {title}
@@ -32,6 +32,6 @@ const SettingGroup = ({ title, description, children, className }: SettingGroupP
   </fieldset>
 );
 
-SettingGroup.displayName = 'SettingGroup';
+SettingGroup.displayName = "SettingGroup";
 
 export { SettingGroup };

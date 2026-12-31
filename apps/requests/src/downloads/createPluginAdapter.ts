@@ -1,43 +1,43 @@
-import { createHash } from 'node:crypto';
-import { rm } from 'node:fs/promises';
-import { isAbsolute, resolve, sep } from 'node:path';
-import { z } from 'zod';
-import { categoryKindOf } from '@ValenceContracts/functions/categoryKindOf';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { PluginCallMethod } from '@ValenceContracts/schemas/PluginCall';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { readMagnetHash } from '@ValenceCore/releases/readMagnetHash';
-import { AddAnswerSchema } from '@ValenceSDK/downloadClients/AddAnswerSchema';
-import type { DownloadStatus } from '@ValenceSDK/downloadClients/DownloadStatusSchema';
-import { FilesAnswerSchema } from '@ValenceSDK/downloadClients/FilesAnswerSchema';
-import type { ReleaseIn } from '@ValenceSDK/downloadClients/ReleaseInSchema';
-import { StatusAnswerSchema } from '@ValenceSDK/downloadClients/StatusAnswerSchema';
-import { MOST_ASKED_AT_ONCE } from '@ValenceSDK/downloadClients/StatusAskSchema';
-import { TestAnswerSchema } from '@ValenceSDK/downloadClients/TestAnswerSchema';
-import type { RemoteRefusal } from '@ValenceSDK/remoteFiles/RemoteRefusalSchema';
-import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
+import { createHash } from "node:crypto";
+import { rm } from "node:fs/promises";
+import { isAbsolute, resolve, sep } from "node:path";
+import { z } from "zod";
+import { categoryKindOf } from "@ValenceContracts/functions/categoryKindOf";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { PluginCallMethod } from "@ValenceContracts/schemas/PluginCall";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { readMagnetHash } from "@ValenceCore/releases/readMagnetHash";
+import { AddAnswerSchema } from "@ValenceSDK/downloadClients/AddAnswerSchema";
+import type { DownloadStatus } from "@ValenceSDK/downloadClients/DownloadStatusSchema";
+import { FilesAnswerSchema } from "@ValenceSDK/downloadClients/FilesAnswerSchema";
+import type { ReleaseIn } from "@ValenceSDK/downloadClients/ReleaseInSchema";
+import { StatusAnswerSchema } from "@ValenceSDK/downloadClients/StatusAnswerSchema";
+import { MOST_ASKED_AT_ONCE } from "@ValenceSDK/downloadClients/StatusAskSchema";
+import { TestAnswerSchema } from "@ValenceSDK/downloadClients/TestAnswerSchema";
+import type { RemoteRefusal } from "@ValenceSDK/remoteFiles/RemoteRefusalSchema";
+import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
 import type {
   ClientItem,
   ClientSpeeds,
   DownloadClientAdapter,
-} from '@ValenceRequests/downloads/DownloadClientAdapter';
-import type { DownloadClientRecord } from '@ValenceRequests/downloads/DownloadClientRecord';
-import type { LinkFetcher, LinkedFiles } from '@ValenceRequests/downloads/createLinkFetcher';
-import { readTorrentHash } from '@ValenceRequests/downloads/readTorrentHash';
-import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
-import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
-import { safeFileName } from '@ValenceCore/functions/safeFileName';
-import type { PluginCallChannel } from '@ValenceRequests/pluginCalls/createPluginCallChannel';
+} from "@ValenceRequests/downloads/DownloadClientAdapter";
+import type { DownloadClientRecord } from "@ValenceRequests/downloads/DownloadClientRecord";
+import type { LinkFetcher, LinkedFiles } from "@ValenceRequests/downloads/createLinkFetcher";
+import { readTorrentHash } from "@ValenceRequests/downloads/readTorrentHash";
+import { isSingleMagnetLink } from "@ValenceRequests/indexers/isSingleMagnetLink";
+import type { ReleaseFile } from "@ValenceRequests/indexers/ReleaseFile";
+import { safeFileName } from "@ValenceCore/functions/safeFileName";
+import type { PluginCallChannel } from "@ValenceRequests/pluginCalls/createPluginCallChannel";
 
 type SentToPlugin = { remoteId: string; title: string; libraryKind: LibraryKind };
 
 const NOTHING = z.null();
 
 type CreatePluginAdapterOptions = {
-  client: Pick<DownloadClientRecord, 'id' | 'name' | 'plugin' | 'localPath' | 'categories'>;
-  channel: Pick<PluginCallChannel, 'call'>;
+  client: Pick<DownloadClientRecord, "id" | "name" | "plugin" | "localPath" | "categories">;
+  channel: Pick<PluginCallChannel, "call">;
   fetcher: LinkFetcher;
   sent: () => Promise<SentToPlugin[]>;
 };
@@ -49,28 +49,30 @@ type CreatePluginAdapterOptions = {
  * @param client - The client's name.
  * @returns The words.
  */
-const saidOf = (refusal: RemoteRefusal, client: string): Said => {
+const saidOf = (refusal: RemoteRefusal, client: string): Message => {
   switch (refusal.reason) {
-    case 'notReady':
-      return saying('requests.downloads.pluginAdapter.clientHasNotGotItReady', { client });
-    case 'limitReached':
-      return saying('requests.downloads.pluginAdapter.clientSaysTheAccountHasReached', { client });
-    case 'archive':
-      return saying('requests.downloads.pluginAdapter.clientOnlyHasItAsA', { client });
-    case 'noVideoFile':
-      return saying('requests.downloads.pluginAdapter.clientFoundNoVideoInIt', { client });
-    case 'tooBig':
-      return saying('requests.downloads.pluginAdapter.itIsBiggerThanClientWill', { client });
-    case 'unavailable':
-      return saying('requests.downloads.pluginAdapter.clientCouldNotBeReachedOr', { client });
-    case 'peerAway':
-      return saying('requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares', {
+    case "notReady":
+      return toMessage("requests.downloads.pluginAdapter.clientHasNotGotItReady", { client });
+    case "limitReached":
+      return toMessage("requests.downloads.pluginAdapter.clientSaysTheAccountHasReached", {
         client,
       });
-    case 'notSetUp':
-      return saying('requests.downloads.pluginAdapter.clientIsNotSetUpCheck', { client });
-    case 'failed':
-      return saying('requests.downloads.pluginAdapter.clientSaysItFailed', { client });
+    case "archive":
+      return toMessage("requests.downloads.pluginAdapter.clientOnlyHasItAsA", { client });
+    case "noVideoFile":
+      return toMessage("requests.downloads.pluginAdapter.clientFoundNoVideoInIt", { client });
+    case "tooBig":
+      return toMessage("requests.downloads.pluginAdapter.itIsBiggerThanClientWill", { client });
+    case "unavailable":
+      return toMessage("requests.downloads.pluginAdapter.clientCouldNotBeReachedOr", { client });
+    case "peerAway":
+      return toMessage("requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares", {
+        client,
+      });
+    case "notSetUp":
+      return toMessage("requests.downloads.pluginAdapter.clientIsNotSetUpCheck", { client });
+    case "failed":
+      return toMessage("requests.downloads.pluginAdapter.clientSaysItFailed", { client });
   }
 };
 
@@ -84,22 +86,22 @@ const saidOf = (refusal: RemoteRefusal, client: string): Said => {
  */
 const releaseInOf = (file: ReleaseFile, title: string): ReleaseIn | null => {
   switch (file.kind) {
-    case 'magnet':
-      return { kind: 'magnet', title, magnet: file.url, infoHash: readMagnetHash(file.url) };
-    case 'torrent':
+    case "magnet":
+      return { kind: "magnet", title, magnet: file.url, infoHash: readMagnetHash(file.url) };
+    case "torrent":
       return file.onlyFile !== undefined
         ? null
         : {
-            kind: 'torrent',
+            kind: "torrent",
             title,
-            torrentBase64: Buffer.from(file.bytes).toString('base64'),
+            torrentBase64: Buffer.from(file.bytes).toString("base64"),
             infoHash: readTorrentHash(file.bytes),
           };
-    case 'nzb':
-      return { kind: 'nzb', title, nzbBase64: Buffer.from(file.bytes).toString('base64') };
-    case 'found':
-      return { kind: 'found', title, ref: file.ref };
-    case 'link':
+    case "nzb":
+      return { kind: "nzb", title, nzbBase64: Buffer.from(file.bytes).toString("base64") };
+    case "found":
+      return { kind: "found", title, ref: file.ref };
+    case "link":
       return null;
   }
 };
@@ -149,7 +151,7 @@ const createPluginAdapter = ({
   ): Promise<{ value: T; linkHosts: string[] }> => {
     if (client.plugin === null) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.pluginAdapter.clientNamesNoPlugin', { client: client.name }),
+        toMessage("requests.downloads.pluginAdapter.clientNamesNoPlugin", { client: client.name }),
       );
     }
 
@@ -158,7 +160,7 @@ const createPluginAdapter = ({
 
     if (!read.success) {
       throw new DownloadClientFailure(
-        saying('server.service.contributionCalls.nameAnsweredSomethingValenceCouldNot', {
+        toMessage("server.service.contributionCalls.nameAnsweredSomethingValenceCouldNot", {
           name: client.name,
         }),
       );
@@ -168,15 +170,15 @@ const createPluginAdapter = ({
   };
 
   const filesOf = async (remoteId: string): Promise<LinkedFiles> => {
-    const { value, linkHosts } = await ask('files', { id: remoteId }, FilesAnswerSchema);
+    const { value, linkHosts } = await ask("files", { id: remoteId }, FilesAnswerSchema);
 
-    if ('refused' in value) {
+    if ("refused" in value) {
       throw new DownloadClientFailure(saidOf(value.refused, client.name));
     }
 
-    if ('folder' in value) {
+    if ("folder" in value) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.pluginAdapter.clientHandedBackAFolderOnly', {
+        toMessage("requests.downloads.pluginAdapter.clientHandedBackAFolderOnly", {
           client: client.name,
         }),
       );
@@ -189,7 +191,7 @@ const createPluginAdapter = ({
 
   const copyOf = (remoteId: string): string => `${client.id}:${remoteId}`;
 
-  const isShared = client.plugin?.protocol === 'soulseek';
+  const isShared = client.plugin?.protocol === "soulseek";
 
   const inTheSharedFolder = new Map<string, string | null>();
 
@@ -198,14 +200,14 @@ const createPluginAdapter = ({
       return;
     }
 
-    const { value } = await ask('files', { id: remoteId }, FilesAnswerSchema);
+    const { value } = await ask("files", { id: remoteId }, FilesAnswerSchema);
 
-    if ('refused' in value) {
+    if ("refused" in value) {
       return;
     }
 
     const root = resolve(client.localPath);
-    const folder = 'folder' in value ? resolve(root, value.folder) : null;
+    const folder = "folder" in value ? resolve(root, value.folder) : null;
 
     inTheSharedFolder.set(
       remoteId,
@@ -216,13 +218,13 @@ const createPluginAdapter = ({
   };
 
   const folderOf = (one: SentToPlugin): string | null => {
-    const tag = createHash('sha256').update(copyOf(one.remoteId)).digest('hex').slice(0, 12);
+    const tag = createHash("sha256").update(copyOf(one.remoteId)).digest("hex").slice(0, 12);
     const name = safeFileName(one.title);
     const root = resolve(client.localPath);
     const folder = resolve(
       root,
       client.categories[categoryKindOf(one.libraryKind)],
-      name === '' ? tag : `${name} [${tag}]`,
+      name === "" ? tag : `${name} [${tag}]`,
     );
 
     return isAbsolute(client.localPath) && folder.startsWith(`${root}${sep}`) ? folder : null;
@@ -243,10 +245,10 @@ const createPluginAdapter = ({
     };
     const local = fetcher.stateOf(copyOf(one.remoteId));
 
-    if (local?.phase === 'done') {
+    if (local?.phase === "done") {
       return {
         ...base,
-        state: 'done',
+        state: "done",
         phase: null,
         progress: 1,
         sizeBytes: local.totalBytes,
@@ -257,11 +259,11 @@ const createPluginAdapter = ({
       };
     }
 
-    if (local?.phase === 'failed') {
+    if (local?.phase === "failed") {
       return {
         ...base,
-        state: 'failed',
-        phase: 'local',
+        state: "failed",
+        phase: "local",
         problem: local.problem,
         progress: 0,
         doneBytes: null,
@@ -274,7 +276,7 @@ const createPluginAdapter = ({
       return null;
     }
 
-    if (isShared && status.state === 'done') {
+    if (isShared && status.state === "done") {
       const shared = inTheSharedFolder.get(one.remoteId);
 
       if (shared === undefined) {
@@ -284,11 +286,14 @@ const createPluginAdapter = ({
       return shared === null
         ? {
             ...base,
-            state: 'failed',
-            phase: 'local',
-            problem: saying('requests.downloads.pluginAdapter.clientCannotSaveThisDownloadInside', {
-              client: client.name,
-            }),
+            state: "failed",
+            phase: "local",
+            problem: toMessage(
+              "requests.downloads.pluginAdapter.clientCannotSaveThisDownloadInside",
+              {
+                client: client.name,
+              },
+            ),
             progress: 0,
             doneBytes: null,
             downloadBytesPerSecond: null,
@@ -296,7 +301,7 @@ const createPluginAdapter = ({
           }
         : {
             ...base,
-            state: 'done',
+            state: "done",
             phase: null,
             progress: 1,
             doneBytes: status.sizeBytes,
@@ -306,15 +311,15 @@ const createPluginAdapter = ({
           };
     }
 
-    if (status.state !== 'done') {
+    if (status.state !== "done") {
       return {
         ...base,
         state: status.state,
-        phase: 'remote',
-        sharerQueue: status.state === 'queued' ? status.sharerQueue : null,
+        phase: "remote",
+        sharerQueue: status.state === "queued" ? status.sharerQueue : null,
         problem:
-          status.state === 'failed'
-            ? saidOf(status.failure ?? { reason: 'failed', message: null }, client.name)
+          status.state === "failed"
+            ? saidOf(status.failure ?? { reason: "failed", message: null }, client.name)
             : null,
         progress: status.progress,
         doneBytes: status.doneBytes,
@@ -330,9 +335,9 @@ const createPluginAdapter = ({
     if (folder === null) {
       return {
         ...base,
-        state: 'failed',
-        phase: 'local',
-        problem: saying('requests.downloads.pluginAdapter.clientCannotSaveThisDownloadInside', {
+        state: "failed",
+        phase: "local",
+        problem: toMessage("requests.downloads.pluginAdapter.clientCannotSaveThisDownloadInside", {
           client: client.name,
         }),
         progress: 0,
@@ -350,14 +355,14 @@ const createPluginAdapter = ({
 
     const copying = fetcher.stateOf(copyOf(one.remoteId));
     const totalBytes =
-      copying?.phase === 'fetching' ? copying.totalBytes : (status.sizeBytes ?? null);
-    const doneBytes = copying?.phase === 'fetching' ? copying.doneBytes : 0;
-    const rate = copying?.phase === 'fetching' ? copying.bytesPerSecond : null;
+      copying?.phase === "fetching" ? copying.totalBytes : (status.sizeBytes ?? null);
+    const doneBytes = copying?.phase === "fetching" ? copying.doneBytes : 0;
+    const rate = copying?.phase === "fetching" ? copying.bytesPerSecond : null;
 
     return {
       ...base,
-      state: copying?.phase === 'fetching' ? 'downloading' : 'queued',
-      phase: 'local',
+      state: copying?.phase === "fetching" ? "downloading" : "queued",
+      phase: "local",
       progress: totalBytes === null || totalBytes === 0 ? 0 : Math.min(1, doneBytes / totalBytes),
       sizeBytes: totalBytes,
       doneBytes,
@@ -372,7 +377,9 @@ const createPluginAdapter = ({
   const needsAFolder = (): void => {
     if (!isAbsolute(client.localPath)) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.pluginAdapter.clientHasNoFolderToSave', { client: client.name }),
+        toMessage("requests.downloads.pluginAdapter.clientHasNoFolderToSave", {
+          client: client.name,
+        }),
       );
     }
   };
@@ -381,21 +388,21 @@ const createPluginAdapter = ({
     version: async () => {
       needsAFolder();
 
-      const { value } = await ask('test', {}, TestAnswerSchema);
+      const { value } = await ask("test", {}, TestAnswerSchema);
 
-      if ('refused' in value) {
+      if ("refused" in value) {
         throw new DownloadClientFailure(saidOf(value.refused, client.name));
       }
 
-      return value.version ?? value.note ?? '';
+      return value.version ?? value.note ?? "";
     },
 
     add: async (file, title) => {
       needsAFolder();
 
-      if (file.kind === 'magnet' && !isSingleMagnetLink(file.url)) {
+      if (file.kind === "magnet" && !isSingleMagnetLink(file.url)) {
         throw new DownloadClientFailure(
-          saying('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),
+          toMessage("requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent"),
         );
       }
 
@@ -403,17 +410,17 @@ const createPluginAdapter = ({
 
       if (release === null) {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNoDirectDownloads', { name: client.name }),
+          toMessage("common.nameTakesNoDirectDownloads", { name: client.name }),
         );
       }
 
-      const { value } = await ask('add', release, AddAnswerSchema);
+      const { value } = await ask("add", release, AddAnswerSchema);
 
-      if ('refused' in value) {
+      if ("refused" in value) {
         throw new DownloadClientFailure(
           saidOf(value.refused, client.name),
           null,
-          value.refused.reason === 'peerAway',
+          value.refused.reason === "peerAway",
         );
       }
 
@@ -426,7 +433,7 @@ const createPluginAdapter = ({
 
       for (let at = 0; at < kept.length; at += MOST_ASKED_AT_ONCE) {
         const ids = kept.slice(at, at + MOST_ASKED_AT_ONCE).map((one) => one.remoteId);
-        const { value } = await ask('status', { ids }, StatusAnswerSchema);
+        const { value } = await ask("status", { ids }, StatusAnswerSchema);
 
         for (const status of value.items) {
           statuses.set(status.id, status);
@@ -436,7 +443,7 @@ const createPluginAdapter = ({
       if (isShared) {
         await Promise.all(
           kept
-            .filter((one) => statuses.get(one.remoteId)?.state === 'done')
+            .filter((one) => statuses.get(one.remoteId)?.state === "done")
             .map((one) => sharedFolderOf(one.remoteId)),
         );
       }
@@ -463,7 +470,7 @@ const createPluginAdapter = ({
     pause: () =>
       Promise.reject(
         new DownloadClientFailure(
-          saying('requests.downloads.pluginAdapter.clientCannotPauseADownload', {
+          toMessage("requests.downloads.pluginAdapter.clientCannotPauseADownload", {
             client: client.name,
           }),
         ),
@@ -472,7 +479,7 @@ const createPluginAdapter = ({
     resume: () =>
       Promise.reject(
         new DownloadClientFailure(
-          saying('requests.downloads.pluginAdapter.clientCannotPauseADownload', {
+          toMessage("requests.downloads.pluginAdapter.clientCannotPauseADownload", {
             client: client.name,
           }),
         ),
@@ -505,7 +512,7 @@ const createPluginAdapter = ({
       };
 
       try {
-        await ask('remove', { id: remoteId }, NOTHING);
+        await ask("remove", { id: remoteId }, NOTHING);
       } catch (failure) {
         if (!isShared) {
           await clear();
@@ -519,9 +526,9 @@ const createPluginAdapter = ({
     },
 
     files: async (remoteId) => {
-      const { value } = await ask('files', { id: remoteId }, FilesAnswerSchema);
+      const { value } = await ask("files", { id: remoteId }, FilesAnswerSchema);
 
-      return 'files' in value
+      return "files" in value
         ? value.files.map((file, index) => ({ index, name: file.name }))
         : null;
     },

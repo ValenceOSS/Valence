@@ -1,13 +1,15 @@
-import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { Form } from '@ValenceUI/Form';
-import { NameEntryFormSchema } from './NameEntryFormSchema';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { TextField } from '@ValenceUI/TextField';
-import type { NameEntryDialogProps } from './NameEntryDialog.types';
-import { say } from '@ValenceI18n/say';
+import { useZodForm } from "@ValenceClient/forms/useZodForm";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { NameEntryFormSchema } from "./NameEntryFormSchema";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import type { NameEntryDialogProps } from "./NameEntryDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks for one name — for something being renamed, or a folder being made — and keeps asking, with
@@ -34,33 +36,45 @@ const NameEntryDialog = ({
   const isUnchanged = form.values.name.trim() === initialName;
 
   return (
-    <DialogCompanion label={title} isOpen={isOpen} onClose={onClose}>
-      <DialogTitle size="compact" title={title} />
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
+      <DialogHeader close closeLabel={t("common.close")}>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
 
-      <Form label={title} onSubmit={form.submit} isDialog>
+      <Form
+        aria-label={title}
+        onSubmit={form.submit}
+        noValidate
+        className="flex min-h-0 max-w-none flex-1 flex-col"
+      >
         <DialogContent>
-          <TextField
-            label={say('common.name')}
-            {...form.text('name')}
-            {...(form.problem === null ? {} : { error: form.problem })}
-            hasFocusOnMount
-          />
+          <Field label={t("common.name")} error={form.problem ?? form.text("name").error}>
+            <Input {...form.text("name")} autoFocus />
+          </Field>
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ onChoose: onClose }}
+          dismiss={{ label: t("common.cancel"), onChoose: onClose }}
           confirm={{
             label: confirmLabel,
-            isSubmit: true,
-            isLoading: form.isSubmitting,
-            isDisabled: isUnchanged,
+            submit: true,
+            loading: form.isSubmitting,
+            disabled: isUnchanged,
           }}
         />
       </Form>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 
-NameEntryDialog.displayName = 'NameEntryDialog';
+NameEntryDialog.displayName = "NameEntryDialog";
 
 export { NameEntryDialog };

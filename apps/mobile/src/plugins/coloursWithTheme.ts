@@ -1,5 +1,5 @@
-import type { KeptPluginTheme } from '@ValenceClient/plugins/KeptPluginThemeSchema';
-import type { Colours } from '@ValenceMobile/theme/theColours';
+import type { KeptPluginTheme } from "@ValenceClient/plugins/KeptPluginThemeSchema";
+import type { Colours } from "@ValenceMobile/theme/theColours";
 
 /**
  * Valence's colours with a plugin theme laid over them, for the scheme being drawn in. A theme that
@@ -14,7 +14,7 @@ import type { Colours } from '@ValenceMobile/theme/theColours';
 const coloursWithTheme = (
   own: Colours,
   theme: KeptPluginTheme | null,
-  scheme: 'light' | 'dark',
+  scheme: "light" | "dark",
 ): Colours => {
   const tokens = theme?.[scheme];
 

@@ -1,4 +1,4 @@
-import type { StyleProp, ViewStyle } from 'react-native';
+import type { StyleProp, ViewStyle } from "react-native";
 
 type APageCurlProps = {
   pages: readonly string[];
@@ -7,7 +7,7 @@ type APageCurlProps = {
   isCoverAlone: boolean;
   isRightToLeft: boolean;
   paper: string;
-  fit: 'both' | 'width' | 'height';
+  fit: "both" | "width" | "height";
   isLocked: boolean;
   turnsOnTap: boolean;
   followsTheEdge: boolean;
@@ -20,7 +20,7 @@ type APageCurlProps = {
 
 type NativePageCurlProps = Omit<
   APageCurlProps,
-  'onTurn' | 'onMiddle' | 'onPastTheEnd' | 'onPaper'
+  "onTurn" | "onMiddle" | "onPastTheEnd" | "onPaper"
 > & {
   onTurn: (event: { nativeEvent: { page: number } }) => void;
   onMiddle: () => void;

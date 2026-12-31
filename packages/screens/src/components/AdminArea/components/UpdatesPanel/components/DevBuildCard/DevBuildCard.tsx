@@ -1,12 +1,11 @@
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Link } from '@ValenceUI/Link';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import type { DevBuildCardProps } from './DevBuildCard.types';
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { Link } from "@ValenceUI/Link";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import { t } from "@ValenceI18n/t";
+import type { DevBuildCardProps } from "./DevBuildCard.types";
 
 /**
- * What the newest dev build has that this one does not: each commit on main by its title, newest
+ * What the newest dev build has that this one does not: each commit by its title, newest
  * first, linking to it on GitHub, and how many more there are past those listed.
  *
  * @param dev - How this dev build compares with the newest one.
@@ -14,14 +13,13 @@ import type { DevBuildCardProps } from './DevBuildCard.types';
  */
 const DevBuildCard = ({ dev, now }: DevBuildCardProps) => (
   <PanelCard
-    title={sayCount(
-      'screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild',
-      dev.behindBy,
-    )}
+    title={t("screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild", {
+      count: dev.behindBy,
+    })}
   >
     {dev.isOffMain ? (
       <p className="pb-3 text-sm text-text-muted">
-        {say('screens.adminArea.updatesPanel.devBuildCard.thisBuildHasCommitsNotOnMain')}
+        {t("screens.adminArea.updatesPanel.devBuildCard.thisBuildHasCommitsNotOnMain")}
       </p>
     ) : null}
 
@@ -35,7 +33,7 @@ const DevBuildCard = ({ dev, now }: DevBuildCardProps) => (
           <span className="text-xs tabular-nums text-text-muted">
             {change.committedAt === null
               ? change.sha
-              : say('screens.adminArea.updatesPanel.devBuildCard.shaWhen', {
+              : t("screens.adminArea.updatesPanel.devBuildCard.shaWhen", {
                   sha: change.sha,
                   when: describeSince(change.committedAt, now),
                 })}
@@ -46,15 +44,14 @@ const DevBuildCard = ({ dev, now }: DevBuildCardProps) => (
 
     {dev.behindBy > dev.commits.length ? (
       <p className="pt-3 text-xs text-text-muted">
-        {sayCount(
-          'screens.adminArea.updatesPanel.devBuildCard.count.andMore',
-          dev.behindBy - dev.commits.length,
-        )}
+        {t("screens.adminArea.updatesPanel.devBuildCard.count.andMore", {
+          count: dev.behindBy - dev.commits.length,
+        })}
       </p>
     ) : null}
   </PanelCard>
 );
 
-DevBuildCard.displayName = 'DevBuildCard';
+DevBuildCard.displayName = "DevBuildCard";
 
 export { DevBuildCard };

@@ -3,7 +3,7 @@ import type {
   signedHeaders as signedOnTheTelevision,
   signedHeadersFor as signedForOnTheTelevision,
   theSessionToken as onTheTelevision,
-} from '@ValenceTv/platform/theSessionToken';
+} from "@ValenceTv/platform/theSessionToken";
 
 /**
  * The session a television's browser signs requests with, which is none of the page's business: the

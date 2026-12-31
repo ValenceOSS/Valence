@@ -1,21 +1,21 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import type { AStudiosRailProps } from './AStudiosRail.types';
-import { say } from '@ValenceI18n/say';
+import { StyleSheet, Text, View } from "react-native";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import type { AStudiosRailProps } from "./AStudiosRail.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   logo: { height: 46, width: 110 },
-  name: { color: '#1d1d1f', fontFamily: FONTS.sans.bold, fontSize: 14, textAlign: 'center' },
+  name: { color: "#1d1d1f", fontFamily: FONTS.sans.bold, fontSize: 14, textAlign: "center" },
   tile: {
-    alignItems: 'center',
-    backgroundColor: '#ffffff',
+    alignItems: "center",
+    backgroundColor: "#ffffff",
     borderRadius: 16,
     height: 84,
-    justifyContent: 'center',
+    justifyContent: "center",
     padding: 12,
     width: 150,
   },
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
  * @param onOpen - Told which studio to open.
  */
 const AStudiosRail = ({ studios, onOpen }: AStudiosRailProps) => (
-  <AShelf title={say('screens.requestsPage.studiosRail.studios')}>
+  <AShelf title={t("screens.requestsPage.studiosRail.studios")}>
     {studios.map((studio) => (
       <Button
         key={studio.id}
@@ -58,6 +58,6 @@ const AStudiosRail = ({ studios, onOpen }: AStudiosRailProps) => (
   </AShelf>
 );
 
-AStudiosRail.displayName = 'AStudiosRail';
+AStudiosRail.displayName = "AStudiosRail";
 
 export { AStudiosRail };

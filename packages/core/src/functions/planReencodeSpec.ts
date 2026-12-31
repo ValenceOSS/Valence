@@ -1,17 +1,17 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { planReencode } from '@ValenceCore/functions/planReencode';
-import { selectEncoder } from '@ValenceCore/functions/selectEncoder';
-import type { Capabilities } from '@ValenceCore/functions/selectEncoder';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
-import { saying } from '@ValenceI18n/saying';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { planReencode } from "@ValenceCore/functions/planReencode";
+import { selectEncoder } from "@ValenceCore/functions/selectEncoder";
+import type { Capabilities } from "@ValenceCore/functions/selectEncoder";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
 
 const KEYFRAME_SECONDS = 2;
 
 type RenditionVideo =
-  | { kind: 'copy' }
+  | { kind: "copy" }
   | {
-      kind: 'encode';
+      kind: "encode";
       encoder: string;
       maxBitrateKbps: number;
       maxWidth: number;
@@ -19,9 +19,9 @@ type RenditionVideo =
     };
 
 type RenditionAudioCarry =
-  | { kind: 'copy'; streamIndex: number }
+  | { kind: "copy"; streamIndex: number }
   | {
-      kind: 'encode';
+      kind: "encode";
       streamIndex: number;
       encoder: string;
       channels: number;
@@ -42,10 +42,10 @@ type RenditionSpec = {
     segmentSeconds: number;
     hardwareAccel: string;
     video: RenditionVideo;
-    audio: { kind: 'copy' };
-    subtitles: { kind: 'none' };
+    audio: { kind: "copy" };
+    subtitles: { kind: "none" };
     sourceSize?: [number, number];
-    container: 'fmp4';
+    container: "fmp4";
     sourceVideoCodec?: string;
   };
   carry: {
@@ -57,8 +57,8 @@ type RenditionSpec = {
 };
 
 type PlanReencodeSpecOutcome =
-  | { kind: 'ok'; request: RenditionSpec }
-  | { kind: 'unsupported'; reason: Said };
+  | { kind: "ok"; request: RenditionSpec }
+  | { kind: "unsupported"; reason: Message };
 
 type PlanReencodeSpecOptions = {
   item: MediaItem;
@@ -91,25 +91,25 @@ const planReencodeSpec = ({
   settings,
   inputPath,
   capabilities,
-  forcedAccel = '',
+  forcedAccel = "",
   keepsChapters = true,
 }: PlanReencodeSpecOptions): PlanReencodeSpecOutcome => {
   const plan = planReencode(item, settings);
 
   const audioEncoders = plan.audioTracks.map((track) =>
-    track.kind === 'copy'
+    track.kind === "copy"
       ? null
       : selectEncoder(capabilities, track.codec, forcedAccel, item.videoBitDepth),
   );
 
   const missingAudio = plan.audioTracks.find(
-    (track, at) => track.kind === 'encode' && audioEncoders[at] === null,
+    (track, at) => track.kind === "encode" && audioEncoders[at] === null,
   );
 
-  if (missingAudio !== undefined && missingAudio.kind === 'encode') {
+  if (missingAudio !== undefined && missingAudio.kind === "encode") {
     return {
-      kind: 'unsupported',
-      reason: saying('core.planReencodeSpec.thisServerHasNoEncoderFor2', {
+      kind: "unsupported",
+      reason: toMessage("core.planReencodeSpec.thisServerHasNoEncoderFor2", {
         codec: missingAudio.codec,
       }),
     };
@@ -119,12 +119,12 @@ const planReencodeSpec = ({
     audio: plan.audioTracks.map((track, at): RenditionAudioCarry => {
       const chosen = audioEncoders[at];
 
-      if (track.kind === 'copy' || chosen === null || chosen === undefined) {
-        return { kind: 'copy', streamIndex: track.index };
+      if (track.kind === "copy" || chosen === null || chosen === undefined) {
+        return { kind: "copy", streamIndex: track.index };
       }
 
       return {
-        kind: 'encode',
+        kind: "encode",
         streamIndex: track.index,
         encoder: chosen.encoder,
         channels: track.channels,
@@ -133,25 +133,25 @@ const planReencodeSpec = ({
     }),
     subtitleStreamIndexes: plan.subtitleIndexes,
     colour: {},
-    keepsChapters: keepsChapters && !(settings.mode === 'keep' && settings.container === 'mp4'),
+    keepsChapters: keepsChapters && !(settings.mode === "keep" && settings.container === "mp4"),
   };
 
   const shared = {
     inputPath,
     startSeconds: 0,
     segmentSeconds: KEYFRAME_SECONDS,
-    audio: { kind: 'copy' } as const,
-    subtitles: { kind: 'none' } as const,
-    container: 'fmp4' as const,
-    ...(item.videoCodec === '' ? {} : { sourceVideoCodec: item.videoCodec }),
+    audio: { kind: "copy" } as const,
+    subtitles: { kind: "none" } as const,
+    container: "fmp4" as const,
+    ...(item.videoCodec === "" ? {} : { sourceVideoCodec: item.videoCodec }),
     sourceSize: [item.width, item.height] satisfies [number, number],
   };
 
-  if (plan.video.kind === 'copy') {
+  if (plan.video.kind === "copy") {
     return {
-      kind: 'ok',
+      kind: "ok",
       request: {
-        spec: { ...shared, hardwareAccel: 'none', video: { kind: 'copy' } },
+        spec: { ...shared, hardwareAccel: "none", video: { kind: "copy" } },
         carry,
       },
     };
@@ -161,21 +161,21 @@ const planReencodeSpec = ({
 
   if (encoder === null) {
     return {
-      kind: 'unsupported',
-      reason: saying('core.planReencodeSpec.thisServerHasNoEncoderFor', {
+      kind: "unsupported",
+      reason: toMessage("core.planReencodeSpec.thisServerHasNoEncoderFor", {
         codec: plan.video.codec,
       }),
     };
   }
 
   return {
-    kind: 'ok',
+    kind: "ok",
     request: {
       spec: {
         ...shared,
         hardwareAccel: encoder.accel,
         video: {
-          kind: 'encode',
+          kind: "encode",
           encoder: encoder.encoder,
           maxBitrateKbps: plan.video.maxBitrateKbps,
           maxWidth: plan.video.maxWidth,

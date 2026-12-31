@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
-const STORAGE_KEY = 'valence.motion';
+const STORAGE_KEY = "valence.motion";
 
-const MOTIONS = ['system', 'full', 'reduced'] as const;
+const MOTIONS = ["system", "full", "reduced"] as const;
 
-const MotionSchema = z.enum(MOTIONS).catch('system');
+const MotionSchema = z.enum(MOTIONS).catch("system");
 
 type Motion = (typeof MOTIONS)[number];
 
@@ -35,7 +35,7 @@ const chosenMotion = (): Motion => MotionSchema.parse(platformInUse().store.read
 const chooseMotion = (motion: Motion): void => {
   const { store } = platformInUse();
 
-  if (motion === 'system') {
+  if (motion === "system") {
     store.forget(STORAGE_KEY);
   } else {
     store.write(STORAGE_KEY, motion);

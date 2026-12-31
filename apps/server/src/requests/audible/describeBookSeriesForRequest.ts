@@ -1,8 +1,8 @@
-import { RequestCatalogueSchema } from '@ValenceContracts/schemas/MediaRequest';
-import { readAudibleSeries } from '@ValenceServer/requests/audible/readAudibleSeries';
-import { searchOpenLibrary } from '@ValenceServer/requests/openLibrary/searchOpenLibrary';
-import type { RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { RequestCatalogueSchema } from "@ValenceContracts/schemas/MediaRequest";
+import { readAudibleSeries } from "@ValenceServer/requests/audible/readAudibleSeries";
+import { searchOpenLibrary } from "@ValenceServer/requests/openLibrary/searchOpenLibrary";
+import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 /**
  * Words of a title, lower case and without punctuation or what comes after a colon, for telling
@@ -12,9 +12,9 @@ import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
  * @returns Its words.
  */
 const wordsOf = (title: string): string =>
-  (title.split(':')[0] ?? '')
+  (title.split(":")[0] ?? "")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
 /**

@@ -1,53 +1,52 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Shapes as ShapesIcon, X as XIcon } from '@keyline-icons/react/fill';
-import { FolderField } from '@ValenceScreens/components/FolderField/FolderField';
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
-import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
-import { stepSlide } from '@ValenceUI/animations/stepSlide';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import { Button } from '@ValenceUI/Button';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { FormField } from '@ValenceUI/FormField';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
-import { TextField } from '@ValenceUI/TextField';
-import { SELECTABLE_LIBRARY_KINDS } from '@ValenceContracts/schemas/Library';
-import { LIBRARY_PRESETS } from './LIBRARY_PRESETS';
-import { createLibrary } from '@ValenceClient/library/fetchLibrary';
-import { AddLibraryFormSchema } from './AddLibraryFormSchema';
-import { CUSTOM_PRESET } from './CUSTOM_PRESET';
-import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { Form } from '@ValenceUI/Form';
-import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
-import { ChoiceRow } from '@ValenceScreens/components/ChoiceRow/ChoiceRow';
-import { ChosenChoice } from '@ValenceScreens/components/ChosenChoice/ChosenChoice';
-import type { z } from 'zod';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
-import type { AddLibraryDialogProps } from './AddLibraryDialog.types';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Shapes as ShapesIcon } from "@keyline-icons/react/fill";
+import { FolderField } from "@ValenceScreens/components/FolderField/FolderField";
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
+import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES";
+import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingChoice";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { AnimatedHeight } from "@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight";
+import { stepSlide } from "@ValenceLabs/core/animations/stepSlide";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { SELECTABLE_LIBRARY_KINDS } from "@ValenceContracts/schemas/Library";
+import { LIBRARY_PRESETS } from "./LIBRARY_PRESETS";
+import { createLibrary } from "@ValenceClient/library/fetchLibrary";
+import { AddLibraryFormSchema } from "./AddLibraryFormSchema";
+import { CUSTOM_PRESET } from "./CUSTOM_PRESET";
+import { useZodForm } from "@ValenceClient/forms/useZodForm";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { libraryLookOf } from "@ValenceScreens/components/AdminArea/libraryLookOf";
+import { ChoiceRow } from "@ValenceScreens/components/ChoiceRow/ChoiceRow";
+import { ChosenChoice } from "@ValenceScreens/components/ChosenChoice/ChosenChoice";
+import type { z } from "zod";
+import type { IconGlyph } from "@ValenceLabs/core/components/Icon/Icon.types";
+import type { AddLibraryDialogProps } from "./AddLibraryDialog.types";
+import { t } from "@ValenceI18n/t";
 
 const INITIAL: z.input<typeof AddLibraryFormSchema> = {
-  name: '',
-  preset: 'movies',
-  customKind: 'shows',
-  flavour: '',
-  path: '',
+  name: "",
+  preset: "movies",
+  customKind: "shows",
+  flavour: "",
+  path: "",
 };
 
 const ABOUT: Readonly<Record<string, string>> = {
-  movies: say('screens.adminArea.addLibraryDialog.aboutMovies'),
-  shows: say('screens.adminArea.addLibraryDialog.aboutShows'),
-  anime: say('screens.adminArea.addLibraryDialog.aboutAnime'),
-  music: say('screens.adminArea.addLibraryDialog.aboutMusic'),
-  books: say('screens.adminArea.addLibraryDialog.aboutBooks'),
-  audiobooks: say('screens.adminArea.addLibraryDialog.aboutAudiobooks'),
-  manga: say('screens.adminArea.addLibraryDialog.aboutManga'),
+  movies: t("screens.adminArea.addLibraryDialog.aboutMovies"),
+  shows: t("screens.adminArea.addLibraryDialog.aboutShows"),
+  anime: t("screens.adminArea.addLibraryDialog.aboutAnime"),
+  music: t("screens.adminArea.addLibraryDialog.aboutMusic"),
+  books: t("screens.adminArea.addLibraryDialog.aboutBooks"),
+  audiobooks: t("screens.adminArea.addLibraryDialog.aboutAudiobooks"),
+  manga: t("screens.adminArea.addLibraryDialog.aboutManga"),
 };
 
 const TYPES: readonly {
@@ -60,14 +59,14 @@ const TYPES: readonly {
   ...LIBRARY_PRESETS.map((preset) => ({
     id: preset.id,
     label: preset.label,
-    about: ABOUT[preset.id] ?? '',
+    about: ABOUT[preset.id] ?? "",
     icon: libraryLookOf(preset.kind, preset.flavour).icon,
     colour: libraryLookOf(preset.kind, preset.flavour).colour,
   })),
   {
     id: CUSTOM_PRESET,
-    label: say('screens.adminArea.addLibraryDialog.custom'),
-    about: say('screens.adminArea.addLibraryDialog.aboutCustom'),
+    label: t("screens.adminArea.addLibraryDialog.custom"),
+    about: t("screens.adminArea.addLibraryDialog.aboutCustom"),
     icon: ShapesIcon,
     colour: null,
   },
@@ -110,7 +109,7 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
             }
           : {
               name: answers.name,
-              kind: chosen?.kind ?? 'movies',
+              kind: chosen?.kind ?? "movies",
               ...(chosen?.flavour === null || chosen === undefined
                 ? {}
                 : { flavour: chosen.flavour }),
@@ -119,7 +118,7 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
       );
 
       onCreated(library);
-      tellOutcome(say('common.addedName', { name: library.name }), null);
+      tellOutcome(t("common.addedName", { name: library.name }), null);
       reset(INITIAL);
       setIsChoosing(true);
 
@@ -128,9 +127,9 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
       const said =
         error instanceof Error
           ? error.message
-          : say('screens.adminArea.addLibraryDialog.theLibraryCouldNotBeAdded');
+          : t("screens.adminArea.addLibraryDialog.theLibraryCouldNotBeAdded");
 
-      tellOutcome('', said);
+      tellOutcome("", said);
 
       return said;
     }
@@ -147,11 +146,11 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
   const choose = (id: string, label: string) => {
     const named = form.values.name.trim();
 
-    if (named === '' || TYPES.some((one) => one.label === named)) {
-      form.set('name', id === CUSTOM_PRESET ? '' : label);
+    if (named === "" || TYPES.some((one) => one.label === named)) {
+      form.set("name", id === CUSTOM_PRESET ? "" : label);
     }
 
-    form.set('preset', id);
+    form.set("preset", id);
     setDirection(1);
     setIsChoosing(false);
   };
@@ -162,22 +161,21 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
   };
 
   return (
-    <DialogCompanion label={say('common.addALibrary')} isOpen={isOpen} onClose={close}>
-      <DialogTitle title={say('common.addALibrary')}>
-        <Button
-          isIconOnly
-          variant="ghost"
-          label={say('common.close')}
-          size="sm"
-          disabled={form.isSubmitting}
-          onClick={close}
-        >
-          <Icon of={XIcon} size={16} />
-        </Button>
-      </DialogTitle>
+    <Dialog
+      label={t("common.addALibrary")}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
+    >
+      <DialogHeader close closeLabel={t("common.close")}>
+        <DialogTitle>{t("common.addALibrary")}</DialogTitle>
+      </DialogHeader>
 
       <Form
-        label={say('common.addALibrary')}
+        aria-label={t("common.addALibrary")}
         onSubmit={(event) => {
           if (isChoosing) {
             event.preventDefault();
@@ -187,13 +185,14 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
 
           form.submit(event);
         }}
-        isDialog
+        noValidate
+        className="flex min-h-0 max-w-none flex-1 flex-col"
       >
         <DialogContent>
           <AnimatedHeight>
             <AnimatePresence mode="popLayout" custom={direction} initial={false}>
               <motion.div
-                key={isChoosing ? 'choosing' : 'details'}
+                key={isChoosing ? "choosing" : "details"}
                 custom={direction}
                 variants={stepSlide(prefersReducedMotion)}
                 initial="enter"
@@ -204,7 +203,7 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
                 {isChoosing ? (
                   <div
                     role="group"
-                    aria-label={say('screens.adminArea.addLibraryDialog.whatToAdd')}
+                    aria-label={t("screens.adminArea.addLibraryDialog.whatToAdd")}
                     className="flex flex-col gap-1"
                   >
                     {TYPES.map((one) => (
@@ -232,54 +231,56 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
                     <div
                       className={
                         form.values.preset === CUSTOM_PRESET
-                          ? 'grid items-start gap-4 sm:grid-cols-2'
-                          : 'flex flex-col'
+                          ? "grid items-start gap-4 sm:grid-cols-2"
+                          : "flex flex-col"
                       }
                     >
-                      <TextField
-                        label={say('common.name')}
-                        {...form.text('name')}
-                        hasFocusOnMount
-                      />
+                      <Field label={t("common.name")} error={form.text("name").error}>
+                        <Input {...form.text("name")} autoFocus />
+                      </Field>
                       {form.values.preset === CUSTOM_PRESET ? (
-                        <TextField
-                          label={say('screens.adminArea.addLibraryDialog.typeName')}
-                          {...form.text('flavour')}
-                          placeholder={say('screens.adminArea.addLibraryDialog.documentaries')}
-                        />
+                        <Field
+                          label={t("screens.adminArea.addLibraryDialog.typeName")}
+                          error={form.text("flavour").error}
+                        >
+                          <Input
+                            {...form.text("flavour")}
+                            placeholder={t("screens.adminArea.addLibraryDialog.documentaries")}
+                          />
+                        </Field>
                       ) : null}
                     </div>
 
                     {form.values.preset === CUSTOM_PRESET ? (
                       <>
-                        <FormField
-                          label={say('screens.adminArea.addLibraryDialog.readsLike')}
-                          description={say(
-                            'screens.adminArea.addLibraryDialog.whichOfTheBuiltInKinds',
+                        <Field
+                          label={t("screens.adminArea.addLibraryDialog.readsLike")}
+                          description={t(
+                            "screens.adminArea.addLibraryDialog.whichOfTheBuiltInKinds",
                           )}
                         >
                           <SettingChoice
-                            label={say('screens.adminArea.addLibraryDialog.readsLike')}
+                            label={t("screens.adminArea.addLibraryDialog.readsLike")}
                             options={BASED_ON}
                             selectedId={form.values.customKind}
                             onSelect={(kind) => {
                               const found = SELECTABLE_LIBRARY_KINDS.find((one) => one === kind);
 
                               if (found !== undefined) {
-                                form.set('customKind', found);
+                                form.set("customKind", found);
                               }
                             }}
                           />
-                        </FormField>
+                        </Field>
                       </>
                     ) : null}
 
                     <FolderField
-                      label={say('screens.adminArea.addLibraryDialog.path')}
-                      {...form.text('path')}
+                      label={t("screens.adminArea.addLibraryDialog.path")}
+                      {...form.text("path")}
                       placeholder="/media/movies"
-                      description={say(
-                        'screens.adminArea.addLibraryDialog.aFolderOnTheMachineRunning',
+                      description={t(
+                        "screens.adminArea.addLibraryDialog.aFolderOnTheMachineRunning",
                       )}
                     />
                   </div>
@@ -295,32 +296,32 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
               key="footer"
               className="shrink-0 overflow-hidden"
               initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
+              animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={revealTransition(prefersReducedMotion)}
             >
               <DialogFooter
-                note={form.problem}
+                note={form.problem ?? undefined}
                 dismiss={{
-                  label: say('common.back'),
+                  label: t("common.back"),
                   onChoose: back,
-                  isDisabled: form.isSubmitting,
+                  disabled: form.isSubmitting,
                 }}
                 confirm={{
-                  label: say('common.addLibrary'),
-                  isSubmit: true,
-                  isLoading: form.isSubmitting,
-                  isDisabled: !form.isValid,
+                  label: t("common.addLibrary"),
+                  submit: true,
+                  loading: form.isSubmitting,
+                  disabled: !form.isValid,
                 }}
               />
             </motion.div>
           )}
         </AnimatePresence>
       </Form>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 
-AddLibraryDialog.displayName = 'AddLibraryDialog';
+AddLibraryDialog.displayName = "AddLibraryDialog";
 
 export { AddLibraryDialog };

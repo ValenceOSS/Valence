@@ -1,8 +1,8 @@
-import { memo } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { PictureWash } from '@ValenceTv/components/PictureWash/PictureWash';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { CoverGlowProps } from './CoverGlow.types';
+import { memo } from "react";
+import { StyleSheet, View } from "react-native";
+import { PictureWash } from "@ValenceTv/components/PictureWash/PictureWash";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { CoverGlowProps } from "./CoverGlow.types";
 
 const BLUR = 70;
 
@@ -23,12 +23,12 @@ const CoverGlowLight = ({ path }: CoverGlowProps) => (
 
 const CoverGlow = memo(CoverGlowLight);
 
-CoverGlow.displayName = 'CoverGlow';
+CoverGlow.displayName = "CoverGlow";
 
 const styles = StyleSheet.create({
-  surface: { backgroundColor: tokens.colours.canvas, overflow: 'hidden' },
+  surface: { backgroundColor: tokens.colours.canvas, overflow: "hidden" },
   cover: { opacity: 0.9, transform: [{ scale: 1.35 }] },
-  shade: { backgroundColor: 'rgba(0,0,0,0.38)' },
+  shade: { backgroundColor: "rgba(0,0,0,0.38)" },
 });
 
 export { CoverGlow };

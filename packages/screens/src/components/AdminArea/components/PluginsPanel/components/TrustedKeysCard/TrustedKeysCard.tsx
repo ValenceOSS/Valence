@@ -1,27 +1,26 @@
-import { useState } from 'react';
-import {
-  Key as KeyFilledIcon,
-  Plus as PlusFilledIcon,
-  X as XIcon,
-} from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Form } from '@ValenceUI/Form';
-import { Icon } from '@ValenceUI/Icon';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { Button } from '@ValenceUI/Button';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { TextField } from '@ValenceUI/TextField';
-import { saveTrustedKeys } from '@ValenceClient/plugins/saveTrustedKeys';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import type { TrustedKey } from '@ValenceContracts/schemas/Plugin';
-import type { TrustedKeysCardProps } from './TrustedKeysCard.types';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { Key as KeyFilledIcon, Plus as PlusFilledIcon } from "@keyline-icons/react/fill";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { saveTrustedKeys } from "@ValenceClient/plugins/saveTrustedKeys";
+import type { TrustedKey } from "@ValenceContracts/schemas/Plugin";
+import type { TrustedKeysCardProps } from "./TrustedKeysCard.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Lists the signing keys this server trusts beside Valence's own and lets an administrator add one,
@@ -31,23 +30,23 @@ import { say } from '@ValenceI18n/say';
  * @param onSaved - Told the keys changed.
  */
 const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
-  const [id, setId] = useState('');
-  const [publicKey, setPublicKey] = useState('');
+  const [id, setId] = useState("");
+  const [publicKey, setPublicKey] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const [forgetting, setForgetting] = useState<string | null>(null);
   const [isChecked, setIsChecked] = useState(false);
   const idProblem =
-    isChecked && id.trim() === ''
-      ? say('screens.pluginsPanel.trustedKeysCard.giveTheKeyItsId')
+    isChecked && id.trim() === ""
+      ? t("screens.pluginsPanel.trustedKeysCard.giveTheKeyItsId")
       : null;
   const keyProblem =
-    isChecked && publicKey.trim() === ''
-      ? say('screens.pluginsPanel.trustedKeysCard.pasteThePublicKey')
+    isChecked && publicKey.trim() === ""
+      ? t("screens.pluginsPanel.trustedKeysCard.pasteThePublicKey")
       : null;
   const [answered, setAnswered] = useState<{
-    after: TrustedKeysCardProps['keys'];
-    keys: TrustedKeysCardProps['keys'];
+    after: TrustedKeysCardProps["keys"];
+    keys: TrustedKeysCardProps["keys"];
   } | null>(null);
   const shown = answered !== null && answered.after === keys ? answered.keys : keys;
   const saved = shown.filter((key) => !key.isFromVariable);
@@ -58,16 +57,16 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
     return saveTrustedKeys(next)
       .then((now) => {
         setAnswered({ after: keys, keys: now });
-        tellOutcome(said, null);
-        setId('');
-        setPublicKey('');
+        worked(said);
+        setId("");
+        setPublicKey("");
         setIsChecked(false);
         onSaved();
 
         return true;
       })
       .catch((problem: Error) => {
-        tellOutcome('', problem.message);
+        failed(problem.message);
 
         return false;
       })
@@ -83,86 +82,90 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
   };
 
   return (
-    <PanelCard
-      title={say('screens.pluginsPanel.trustedKeysCard.trustedSigningKeys')}
-      isFlush
+    <Section
+      inset
+      title={t("screens.pluginsPanel.trustedKeysCard.trustedSigningKeys")}
       actions={
-        <span className="flex items-center gap-2">
-          <PanelCardInfo
-            label={say('screens.pluginsPanel.trustedKeysCard.aboutTrustedSigningKeys')}
-            detail={say('screens.pluginsPanel.trustedKeysCard.pluginsSignedByOneOfThese')}
-          />
-          <PanelCardAction
-            icon={PlusFilledIcon}
-            onClick={() => {
-              setIsAdding(true);
-            }}
-          >
-            {say('screens.adminArea.serviceKeyRow.addKey')}
-          </PanelCardAction>
-        </span>
+        <Button
+          variant="secondary"
+          size="sm"
+          shape="pill"
+          icon={PlusFilledIcon}
+          onClick={() => {
+            setIsAdding(true);
+          }}
+        >
+          {t("screens.adminArea.serviceKeyRow.addKey")}
+        </Button>
       }
     >
-      {shown.length === 0 ? (
-        <p className="px-5 py-4 text-[0.8125rem] text-text-muted">
-          {say('screens.pluginsPanel.trustedKeysCard.onlyValencesOwnKey')}
+      <div className="flex flex-col gap-3 p-2">
+        <p className="text-sm text-muted">
+          {t("screens.pluginsPanel.trustedKeysCard.pluginsSignedByOneOfThese")}
         </p>
-      ) : (
-        <ul className="flex flex-col divide-y divide-[var(--surface-line)]">
-          {shown.map((key) => (
-            <li key={key.id} className="flex items-center gap-3 px-5 py-3">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-hover)] text-text-muted">
-                <Icon of={KeyFilledIcon} size={15} />
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate font-mono text-[0.8125rem] text-text">{key.id}</span>
-                <span className="truncate font-mono text-xs text-text-muted">{key.publicKey}</span>
-              </span>
-              {key.isFromVariable ? (
-                <Badge size="sm">
-                  {say('screens.pluginsPanel.trustedKeysCard.setByTheEnvironment')}
-                </Badge>
-              ) : (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled={isSaving}
-                  onClick={() => {
-                    setForgetting(key.id);
-                  }}
-                >
-                  {say('common.forget')}
-                </Button>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+
+        {shown.length === 0 ? (
+          <p className="text-sm text-muted">
+            {t("screens.pluginsPanel.trustedKeysCard.onlyValencesOwnKey")}
+          </p>
+        ) : (
+          <List>
+            {shown.map((key) => (
+              <ListRow
+                key={key.id}
+                inline
+                title={key.id}
+                media={
+                  <span className="flex size-8 items-center justify-center rounded-[calc(12px*var(--round))] bg-wash text-muted">
+                    <Icon of={KeyFilledIcon} size={15} tone="inherit" />
+                  </span>
+                }
+                description={<span className="block truncate font-mono">{key.publicKey}</span>}
+              >
+                {key.isFromVariable ? (
+                  <Badge size="sm" tone="quiet" soft icon={null}>
+                    {t("screens.pluginsPanel.trustedKeysCard.setByTheEnvironment")}
+                  </Badge>
+                ) : (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    shape="pill"
+                    disabled={isSaving}
+                    onClick={() => {
+                      setForgetting(key.id);
+                    }}
+                  >
+                    {t("common.forget")}
+                  </Button>
+                )}
+              </ListRow>
+            ))}
+          </List>
+        )}
+      </div>
 
       <Dialog
-        label={say('screens.pluginsPanel.trustedKeysCard.trustASigningKey')}
-        isOpen={isAdding}
-        onClose={closeAdding}
+        label={t("screens.pluginsPanel.trustedKeysCard.trustASigningKey")}
+        open={isAdding}
+        onOpenChange={(open) => {
+          if (!open) {
+            closeAdding();
+          }
+        }}
       >
-        <DialogTitle title={say('screens.pluginsPanel.trustedKeysCard.trustASigningKey')}>
-          <Button
-            isIconOnly
-            variant="ghost"
-            label={say('common.close')}
-            size="sm"
-            onClick={closeAdding}
-          >
-            <Icon of={XIcon} size={16} />
-          </Button>
-        </DialogTitle>
+        <DialogHeader closeLabel={t("common.close")}>
+          <DialogTitle>{t("screens.pluginsPanel.trustedKeysCard.trustASigningKey")}</DialogTitle>
+        </DialogHeader>
         <Form
-          label={say('screens.pluginsPanel.trustedKeysCard.trustASigningKey')}
-          isDialog
+          aria-label={t("screens.pluginsPanel.trustedKeysCard.trustASigningKey")}
+          noValidate
+          className="contents"
           onSubmit={(event) => {
             event.preventDefault();
             setIsChecked(true);
 
-            if (id.trim() === '' || publicKey.trim() === '') {
+            if (id.trim() === "" || publicKey.trim() === "") {
               return;
             }
 
@@ -171,7 +174,7 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
                 ...saved.map((key) => ({ id: key.id, publicKey: key.publicKey })),
                 { id: id.trim(), publicKey: publicKey.trim() },
               ],
-              say('screens.pluginsPanel.trustedKeysCard.nowTrustingId', { id: id.trim() }),
+              t("screens.pluginsPanel.trustedKeysCard.nowTrustingId", { id: id.trim() }),
             ).then((isSaved) => {
               if (isSaved) {
                 closeAdding();
@@ -181,44 +184,46 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
         >
           <DialogContent>
             <div className="flex flex-col gap-4">
-              <p className="text-[0.8125rem] text-text-muted">
-                {say('screens.pluginsPanel.trustedKeysCard.pluginsSignedByOneOfThese')}
+              <p className="text-sm text-muted">
+                {t("screens.pluginsPanel.trustedKeysCard.pluginsSignedByOneOfThese")}
               </p>
-              <TextField
-                label={say('screens.pluginsPanel.trustedKeysCard.keyId')}
-                value={id}
-                onValueChange={setId}
-                autoComplete="off"
+              <Field
+                label={t("screens.pluginsPanel.trustedKeysCard.keyId")}
                 {...(idProblem === null ? {} : { error: idProblem })}
-              />
-              <TextField
-                label={say('screens.pluginsPanel.trustedKeysCard.publicKey')}
-                value={publicKey}
-                onValueChange={setPublicKey}
-                autoComplete="off"
+              >
+                <Input value={id} onValueChange={setId} autoComplete="off" />
+              </Field>
+              <Field
+                label={t("screens.pluginsPanel.trustedKeysCard.publicKey")}
                 {...(keyProblem === null ? {} : { error: keyProblem })}
-              />
+              >
+                <Input code value={publicKey} onValueChange={setPublicKey} autoComplete="off" />
+              </Field>
             </div>
           </DialogContent>
           <DialogFooter
-            dismiss={{ onChoose: closeAdding }}
+            dismiss={{ label: t("common.cancel"), onChoose: closeAdding }}
             confirm={{
-              label: say('screens.pluginsPanel.trustedKeysCard.trustKey'),
-              isSubmit: true,
-              isLoading: isSaving,
+              label: t("screens.pluginsPanel.trustedKeysCard.trustKey"),
+              submit: true,
+              loading: isSaving,
             }}
           />
         </Form>
       </Dialog>
 
-      <ConfirmDialog
-        title={say('screens.pluginsPanel.trustedKeysCard.stopTrustingId', { id: forgetting ?? '' })}
-        detail={say('screens.pluginsPanel.trustedKeysCard.pluginsItSignedStayInstalled')}
-        confirmLabel={say('common.forget')}
-        isBusy={isSaving}
-        isOpen={forgetting !== null}
-        onClose={() => {
-          setForgetting(null);
+      <AlertDialog
+        title={t("screens.pluginsPanel.trustedKeysCard.stopTrustingId", { id: forgetting ?? "" })}
+        detail={t("screens.pluginsPanel.trustedKeysCard.pluginsItSignedStayInstalled")}
+        confirmLabel={t("common.forget")}
+        dismissLabel={t("common.cancel")}
+        destructive
+        busy={isSaving}
+        open={forgetting !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setForgetting(null);
+          }
         }}
         onConfirm={() => {
           if (forgetting !== null) {
@@ -226,15 +231,15 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
               saved
                 .filter((each) => each.id !== forgetting)
                 .map((each) => ({ id: each.id, publicKey: each.publicKey })),
-              say('screens.pluginsPanel.trustedKeysCard.noLongerTrustingId', { id: forgetting }),
+              t("screens.pluginsPanel.trustedKeysCard.noLongerTrustingId", { id: forgetting }),
             );
           }
         }}
       />
-    </PanelCard>
+    </Section>
   );
 };
 
-TrustedKeysCard.displayName = 'TrustedKeysCard';
+TrustedKeysCard.displayName = "TrustedKeysCard";
 
 export { TrustedKeysCard };

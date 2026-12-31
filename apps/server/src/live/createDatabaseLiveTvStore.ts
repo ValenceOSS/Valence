@@ -1,20 +1,20 @@
-import { randomUUID } from 'node:crypto';
-import { and, asc, eq, gt, inArray, lt } from 'drizzle-orm';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { upsert } from '@ValenceDatabase/upsert';
-import { setEverythingFrom } from '@ValenceServer/linking/catalogue/setEverythingFrom';
+import { randomUUID } from "node:crypto";
+import { and, asc, eq, gt, inArray, lt } from "drizzle-orm";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { upsert } from "@ValenceDatabase/upsert";
+import { setEverythingFrom } from "@ValenceServer/linking/catalogue/setEverythingFrom";
 import {
   liveChannel,
   liveFavourite,
   liveGuideOffset,
   liveProgramme,
   liveSource,
-} from '#dialect/Schema';
-import { LiveGuideOffsetScopeSchema } from '@ValenceContracts/schemas/LiveGuideOffset';
-import { LiveHealthSchema, LiveSourceKindSchema } from '@ValenceContracts/schemas/LiveTv';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { LiveTvStore, StoredLiveChannel, StoredLiveSource } from './LiveTvStore';
+} from "#dialect/Schema";
+import { LiveGuideOffsetScopeSchema } from "@ValenceContracts/schemas/LiveGuideOffset";
+import { LiveHealthSchema, LiveSourceKindSchema } from "@ValenceContracts/schemas/LiveTv";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { LiveTvStore, StoredLiveChannel, StoredLiveSource } from "./LiveTvStore";
 
 const AT_ONCE = 500;
 
@@ -66,7 +66,7 @@ const channelOf = (row: typeof liveChannel.$inferSelect): StoredLiveChannel => (
   userAgent: row.userAgent,
   referrer: row.referrer,
   health: LiveHealthSchema.safeParse(row.health).data ?? null,
-  route: row.route === 'proxy' ? 'proxy' : row.route === 'direct' ? 'direct' : null,
+  route: row.route === "proxy" ? "proxy" : row.route === "direct" ? "direct" : null,
   checkedAt: row.checkedAt,
   isAdult: row.adult,
   archiveDays: row.archiveDays,
@@ -142,7 +142,7 @@ const createDatabaseLiveTvStore = (db: AnyValenceDatabase): LiveTvStore => ({
           archiveDays: channel.archiveDays ?? null,
         })),
         target: liveChannel.id,
-        set: setEverythingFrom(liveChannel, ['id', 'health', 'route', 'checkedAt']),
+        set: setEverythingFrom(liveChannel, ["id", "health", "route", "checkedAt"]),
       });
     });
   },

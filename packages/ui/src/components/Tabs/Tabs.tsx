@@ -1,6 +1,6 @@
-import * as RadixTabs from '@radix-ui/react-tabs';
-import { cn } from '@ValenceUI/cn';
-import type { TabsProps } from './Tabs.types';
+import * as RadixTabs from "@radix-ui/react-tabs";
+import { cn } from "@ValenceUI/cn";
+import type { TabsProps } from "./Tabs.types";
 
 /**
  * Holds which of a set of panels is showing, and hands that down to the bar and the panels so
@@ -22,12 +22,12 @@ const Tabs = ({ value, onValueChange, children, className }: TabsProps) => (
     onValueChange={(next) => {
       onValueChange(String(next));
     }}
-    className={cn('contents', className)}
+    className={cn("contents", className)}
   >
     {children}
   </RadixTabs.Root>
 );
 
-Tabs.displayName = 'Tabs';
+Tabs.displayName = "Tabs";
 
 export { Tabs };

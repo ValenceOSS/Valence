@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { webAlbumTitleKey } from './webAlbumTitleKey';
-import { appleEditionRank } from './appleEditionRank';
-import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
-import type { AppleAlbum } from './findAppleAlbum';
-import type { MusicWeb } from './createMusicWeb';
+import { z } from "zod";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { webAlbumTitleKey } from "./webAlbumTitleKey";
+import { appleEditionRank } from "./appleEditionRank";
+import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
+import type { AppleAlbum } from "./findAppleAlbum";
+import type { MusicWeb } from "./createMusicWeb";
 
 const MOST_BARCODES = 10;
 
@@ -16,21 +16,21 @@ const MOST_BARCODES = 10;
  * @returns What it is compared by.
  */
 const appleTitleAsListed = (title: string): string =>
-  nameKey(title.replace(/\s+-\s+(?:EP|Single)\s*$/i, ''));
+  nameKey(title.replace(/\s+-\s+(?:EP|Single)\s*$/i, ""));
 
 const ListedSchema = z.object({
   results: z
     .array(
       z.object({
-        wrapperType: z.string().catch(''),
+        wrapperType: z.string().catch(""),
         collectionId: z.number().int().catch(0),
-        collectionName: z.string().catch(''),
+        collectionName: z.string().catch(""),
         collectionViewUrl: z.string().nullable().catch(null),
         artworkUrl100: z.string().nullable().catch(null),
         primaryGenreName: z.string().nullable().catch(null),
         copyright: z.string().nullable().catch(null),
         trackCount: z.number().int().nonnegative().catch(0),
-        collectionExplicitness: z.string().catch(''),
+        collectionExplicitness: z.string().catch(""),
       }),
     )
     .catch([]),
@@ -51,7 +51,7 @@ const ListedSchema = z.object({
  * @returns Its catalogue entry, or nothing where no edition was found by its barcode.
  */
 const findAppleAlbumByBarcode = async (
-  web: Pick<MusicWeb, 'json'>,
+  web: Pick<MusicWeb, "json">,
   barcodes: readonly string[],
   title: string,
   type: ReleaseType | null = null,
@@ -62,13 +62,13 @@ const findAppleAlbumByBarcode = async (
     return null;
   }
 
-  const answer = await web.json(`https://itunes.apple.com/lookup?upc=${asked.join(',')}`);
+  const answer = await web.json(`https://itunes.apple.com/lookup?upc=${asked.join(",")}`);
   const listed = ListedSchema.safeParse(answer);
   const results = listed.success ? listed.data.results : [];
   const found = results
     .filter(
       (one) =>
-        one.wrapperType === 'collection' &&
+        one.wrapperType === "collection" &&
         webAlbumTitleKey(one.collectionName) === webAlbumTitleKey(title),
     )
     .toSorted(
@@ -76,8 +76,8 @@ const findAppleAlbumByBarcode = async (
         Number(appleTitleAsListed(other.collectionName) === appleTitleAsListed(title)) -
           Number(appleTitleAsListed(one.collectionName) === appleTitleAsListed(title)) ||
         appleEditionRank(one.collectionName, type) - appleEditionRank(other.collectionName, type) ||
-        Number(one.collectionExplicitness === 'cleaned') -
-          Number(other.collectionExplicitness === 'cleaned') ||
+        Number(one.collectionExplicitness === "cleaned") -
+          Number(other.collectionExplicitness === "cleaned") ||
         one.trackCount - other.trackCount,
     )
     .at(0);

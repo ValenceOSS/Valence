@@ -1,5 +1,5 @@
-import { signOut } from '@ValenceClient/session/auth';
-import { keepTheSessionToken } from '@ValenceTv/platform/theSessionToken';
+import { signOut } from "@ValenceClient/session/auth";
+import { keepTheSessionToken } from "@ValenceTv/platform/theSessionToken";
 
 /**
  * Signs this television out of Valence altogether, so the way in asks who is watching again.

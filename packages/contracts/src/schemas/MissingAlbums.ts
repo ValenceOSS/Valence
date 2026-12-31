@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { CatalogueTitleSchema } from '@ValenceContracts/schemas/CatalogueTitle';
+import { z } from "zod";
+import { CatalogueTitleSchema } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const MissingAlbumSchema = z.object({
   key: z.string().min(1),

@@ -1,19 +1,18 @@
-import { useState } from 'react';
-import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { TextField } from '@ValenceUI/TextField';
-import { menuGroupsOf } from '@ValenceUI/menuGroupsOf';
-import type { SizeFieldProps } from './SizeField.types';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import type { SizeFieldProps } from "./SizeField.types";
+import { t } from "@ValenceI18n/t";
 
-type Unit = 'gb' | 'mb';
+type Unit = "gb" | "mb";
 
 const PER: Readonly<Record<Unit, number>> = { gb: 1024, mb: 1 };
 
-const UNITS = [
-  { id: 'gb', label: say('screens.profileEditor.qualitySizes.gigabytesAnHour') },
-  { id: 'mb', label: say('screens.profileEditor.qualitySizes.megabytesAnHour') },
+const UNITS: readonly { id: Unit; label: string }[] = [
+  { id: "gb", label: t("screens.profileEditor.qualitySizes.gigabytesAnHour") },
+  { id: "mb", label: t("screens.profileEditor.qualitySizes.megabytesAnHour") },
 ];
 
 /**
@@ -26,13 +25,12 @@ const UNITS = [
  */
 const writtenIn = (megabytes: number | null, unit: Unit): string =>
   megabytes === null
-    ? ''
-    : Number((megabytes / PER[unit]).toFixed(unit === 'gb' ? 2 : 0)).toString();
+    ? ""
+    : Number((megabytes / PER[unit]).toFixed(unit === "gb" ? 2 : 0)).toString();
 
 /**
  * A size an hour for one end of a quality's limits, typed in gigabytes or megabytes as chosen at
- * its end — joined on as a split button's halves are, since the number and its unit are one answer
- * — starting in gigabytes. What is typed is kept as it is while it is being
+ * its end, the number and its unit joined as one answer, starting in gigabytes. What is typed is kept as it is while it is being
  * typed, so a half-written number is not rewritten under the cursor, and is taken once the field is
  * left: nothing for no limit. Changing the unit changes how the size is shown, never the size. A size
  * that comes in from elsewhere, such as the recommended sizes being put back, replaces what is shown.
@@ -42,7 +40,7 @@ const writtenIn = (megabytes: number | null, unit: Unit): string =>
  * @param onChange - Told the size in megabytes, or null, once it is set.
  */
 const SizeField = ({ label, megabytes, onChange }: SizeFieldProps) => {
-  const [unit, setUnit] = useState<Unit>('gb');
+  const [unit, setUnit] = useState<Unit>("gb");
   const [text, setText] = useState(writtenIn(megabytes, unit));
   const [shownFor, setShownFor] = useState(megabytes);
 
@@ -55,8 +53,8 @@ const SizeField = ({ label, megabytes, onChange }: SizeFieldProps) => {
     const typed = text.trim();
     const amount = Number(typed);
 
-    if (typed === '' || !Number.isFinite(amount) || amount <= 0) {
-      setText('');
+    if (typed === "" || !Number.isFinite(amount) || amount <= 0) {
+      setText("");
 
       if (megabytes !== null) {
         onChange(null);
@@ -71,50 +69,40 @@ const SizeField = ({ label, megabytes, onChange }: SizeFieldProps) => {
   };
 
   return (
-    <div className="flex min-w-0 items-end">
-      <TextField
-        label={label}
-        isLabelHidden
+    <InputGroup size="sm" className="min-w-0">
+      <Input
         size="sm"
+        aria-label={label}
         type="number"
         min={0}
         value={text}
-        placeholder={say('common.noLimit')}
+        placeholder={t("common.noLimit")}
         onValueChange={setText}
         onBlur={take}
-        joins="next"
-        className="min-w-0 flex-1"
       />
-      <OptionMenu
-        label={say('screens.profileEditor.qualitySizes.unitForLabel', { label })}
-        triggerShape="fieldJoined"
+      <Select
         size="sm"
-        align="end"
-        groups={menuGroupsOf(
-          say('screens.profileEditor.qualitySizes.unitForLabel', { label }),
-          UNITS,
-          unit,
-          (next) => {
-            const chosen: Unit = next === 'mb' ? 'mb' : 'gb';
+        aria-label={t("screens.profileEditor.qualitySizes.unitForLabel", { label })}
+        value={unit}
+        onValueChange={(next) => {
+          const chosen = UNITS.find((one) => one.id === next)?.id;
 
+          if (chosen !== undefined) {
             setUnit(chosen);
             setText(writtenIn(megabytes, chosen));
-          },
-        )}
-        trigger={
-          <>
-            <span className="whitespace-nowrap">
-              {UNITS.find((one) => one.id === unit)?.label ?? ''}
-            </span>
-            <Icon of={ChevronDownIcon} size={13} tone="muted" className="shrink-0" />
-          </>
-        }
-        className="h-7 shrink-0 px-2 text-[0.8125rem]"
-      />
-    </div>
+          }
+        }}
+      >
+        {UNITS.map((one) => (
+          <SelectItem key={one.id} value={one.id}>
+            {one.label}
+          </SelectItem>
+        ))}
+      </Select>
+    </InputGroup>
   );
 };
 
-SizeField.displayName = 'SizeField';
+SizeField.displayName = "SizeField";
 
 export { SizeField };

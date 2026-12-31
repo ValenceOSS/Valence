@@ -1,19 +1,19 @@
-import { ListMusic as QueueIcon, X as XIcon } from '@keyline-icons/react';
-import { Sparkle as SparkleFilledIcon } from '@keyline-icons/react/fill';
-import { useEffect, useRef, useState } from 'react';
-import { Reorder } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
-import { Icon } from '@ValenceUI/Icon';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { upcomingIn } from '@ValenceClient/music/playQueue';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import { say } from '@ValenceI18n/say';
+import { ListMusic as QueueIcon, X as XIcon } from "@keyline-icons/react";
+import { Sparkle as SparkleFilledIcon } from "@keyline-icons/react/fill";
+import { useEffect, useRef, useState } from "react";
+import { Reorder } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { HoverHighlight } from "@ValenceLabs/core/components/HoverHighlight/HoverHighlight";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { useSlidingHighlight } from "@ValenceLabs/core/functions/useSlidingHighlight";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { upcomingIn } from "@ValenceClient/music/playQueue";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import { t } from "@ValenceI18n/t";
 
 const LONG_QUEUE = 150;
 const ONE_ACROSS = 100_000;
@@ -46,24 +46,24 @@ const QueuedSong = ({
     />
     <span className="flex min-w-0 flex-col text-start">
       <span
-        className={`truncate text-sm ${isCurrent ? 'font-semibold text-text' : 'font-medium text-text'}`}
+        className={`truncate text-sm ${isCurrent ? "font-semibold text-text" : "font-medium text-text"}`}
       >
         {track.title}
       </span>
-      <span className="flex min-w-0 items-center gap-1 text-xs text-text-muted">
+      <span className="flex min-w-0 items-center gap-1 text-xs text-muted">
         {isPick ? (
           <span className="flex shrink-0 items-center gap-0.5 text-accent">
             <Icon of={SparkleFilledIcon} size={10} />
-            {say('screens.musicPage.queuePanel.smartShuffle')}
+            {t("screens.musicPage.queuePanel.smartShuffle")}
           </span>
         ) : null}
-        <span className="truncate">{track.artists.map((artist) => artist.name).join(', ')}</span>
+        <span className="truncate">{track.artists.map((artist) => artist.name).join(", ")}</span>
       </span>
     </span>
   </span>
 );
 
-QueuedSong.displayName = 'QueuedSong';
+QueuedSong.displayName = "QueuedSong";
 
 /**
  * What is playing and what plays after it, in the order it will play — shuffled order where the
@@ -77,21 +77,21 @@ const QueuePanel = () => {
   const { containerRef, rect, follow, clear } = useSlidingHighlight();
   const upcoming = queue === null ? [] : upcomingIn(queue);
   const places = upcoming.map((entry) => entry.at);
-  const placesKey = places.join(',');
+  const placesKey = places.join(",");
   const [order, setOrder] = useState<number[]>(places);
   const draggedRef = useRef<number | null>(null);
   const isLong = upcoming.length > LONG_QUEUE;
 
   useEffect(() => {
-    setOrder(placesKey === '' ? [] : placesKey.split(',').map(Number));
+    setOrder(placesKey === "" ? [] : placesKey.split(",").map(Number));
   }, [placesKey]);
 
   if (queue === null || current === null) {
     return (
-      <NothingHere
-        of={QueueIcon}
-        title={say('screens.musicPage.queuePanel.nothingQueued')}
-        detail={say('screens.musicPage.queuePanel.playSomethingAndWhatComesNext')}
+      <EmptyState
+        icon={QueueIcon}
+        title={t("screens.musicPage.queuePanel.nothingQueued")}
+        detail={t("screens.musicPage.queuePanel.playSomethingAndWhatComesNext")}
       />
     );
   }
@@ -99,11 +99,11 @@ const QueuePanel = () => {
   const rowOf = (at: number, track: MusicTrack) => (
     <>
       <Button
-        variant="bare"
-        size="none"
-        label={say('common.playTitleNow', { title: track.title })}
-        hasTooltip={false}
-        className="min-w-0 flex-1"
+        variant="plain"
+        morph={false}
+        aria-label={t("common.playTitleNow", { title: track.title })}
+        tooltip={false}
+        className="h-auto min-w-0 flex-1 justify-start p-0 text-start [&>.v-btn-text]:contents"
         onClick={() => {
           player.jumpTo(at);
         }}
@@ -113,41 +113,39 @@ const QueuePanel = () => {
       <Button
         variant="ghost"
         size="xs"
-        isIconOnly
-        label={say('screens.musicPage.queuePanel.takeTitleOutOfTheQueue', {
+        label={t("screens.musicPage.queuePanel.takeTitleOutOfTheQueue", {
           title: track.title,
         })}
         className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
         onClick={() => {
           player.removeFromQueue(at);
         }}
-      >
-        <Icon of={XIcon} size={14} />
-      </Button>
+        icon={XIcon}
+      />
     </>
   );
 
   return (
     <div className="flex flex-col gap-5">
-      <section aria-label={say('common.nowPlaying')} className="flex flex-col gap-2">
-        <h3 className="px-2 text-xs font-semibold text-text-muted">{say('common.nowPlaying')}</h3>
-        <div className="rounded-[0.875rem] bg-hover p-2">
+      <section aria-label={t("common.nowPlaying")} className="flex flex-col gap-2">
+        <h3 className="px-2 text-xs font-semibold text-muted">{t("common.nowPlaying")}</h3>
+        <div className="rounded-tile bg-wash p-2">
           <QueuedSong track={current} isCurrent isPick={queue.picks.includes(current.id)} />
         </div>
       </section>
 
-      <section aria-label={say('common.nextUp')} className="flex flex-col gap-2">
-        <h3 className="px-2 text-xs font-semibold text-text-muted">
+      <section aria-label={t("common.nextUp")} className="flex flex-col gap-2">
+        <h3 className="px-2 text-xs font-semibold text-muted">
           {queue.source === null
-            ? say('common.nextUp')
-            : say('common.nextFromName', { name: queue.source.name })}
+            ? t("common.nextUp")
+            : t("common.nextFromName", { name: queue.source.name })}
         </h3>
 
         {upcoming.length === 0 ? (
-          <p className="px-2 text-sm text-text-muted">
-            {queue.repeat === 'all'
-              ? say('common.theQueueStartsAgainAfterThis')
-              : say('common.nothingAfterThis')}
+          <p className="px-2 text-sm text-muted">
+            {queue.repeat === "all"
+              ? t("common.theQueueStartsAgainAfterThis")
+              : t("common.nothingAfterThis")}
           </p>
         ) : (
           <div
@@ -156,11 +154,11 @@ const QueuePanel = () => {
             onPointerMove={follow}
             onPointerLeave={clear}
           >
-            <HoverHighlight rect={rect} radius="md" />
+            <HoverHighlight rect={rect} />
 
             {isLong ? (
               <VirtualGrid
-                label={say('common.nextUp')}
+                label={t("common.nextUp")}
                 count={upcoming.length}
                 leastCardWidth={ONE_ACROSS}
                 rowHeight={ROW_HEIGHT}
@@ -174,7 +172,7 @@ const QueuePanel = () => {
                       key={entry.at}
                       role="listitem"
                       data-highlight
-                      className="group flex items-center justify-between gap-2 rounded-md p-2"
+                      className="group flex items-center justify-between gap-2 rounded-tile p-2"
                     >
                       {rowOf(entry.at, entry.track)}
                     </div>
@@ -202,7 +200,7 @@ const QueuePanel = () => {
                       as="li"
                       value={at}
                       data-highlight
-                      className="group flex cursor-grab items-center justify-between gap-2 rounded-md p-2 active:cursor-grabbing"
+                      className="group flex cursor-grab items-center justify-between gap-2 rounded-tile p-2 active:cursor-grabbing"
                       onDragStart={() => {
                         draggedRef.current = at;
                       }}
@@ -231,6 +229,6 @@ const QueuePanel = () => {
   );
 };
 
-QueuePanel.displayName = 'QueuePanel';
+QueuePanel.displayName = "QueuePanel";
 
 export { QueuePanel };

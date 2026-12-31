@@ -1,4 +1,4 @@
-import type { StyleProp, ViewStyle } from 'react-native';
+import type { StyleProp, ViewStyle } from "react-native";
 
 type AMatteCurlBookLook = {
   fontSize: number;
@@ -40,7 +40,7 @@ type AMatteCurlProps = {
   style: StyleProp<ViewStyle>;
 };
 
-type NativeMatteCurlProps = Omit<AMatteCurlProps, 'onTurn' | 'onPages'> & {
+type NativeMatteCurlProps = Omit<AMatteCurlProps, "onTurn" | "onPages"> & {
   onTurn: (event: { nativeEvent: { page: number } }) => void;
   onPages: (event: {
     nativeEvent: {

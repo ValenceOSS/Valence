@@ -1,5 +1,5 @@
-import { seasonPrefixOf } from '@ValenceServer/jellyfin/seasonPrefixOf';
-import { UNNUMBERED_SEASON } from '@ValenceServer/jellyfin/UNNUMBERED_SEASON';
+import { seasonPrefixOf } from "@ValenceServer/jellyfin/seasonPrefixOf";
+import { UNNUMBERED_SEASON } from "@ValenceServer/jellyfin/UNNUMBERED_SEASON";
 
 const NUMBER_DIGITS = 4;
 
@@ -12,6 +12,6 @@ const NUMBER_DIGITS = 4;
  * @returns Thirty-two hexadecimal digits.
  */
 const seasonJellyfinId = (showKey: string, seasonNumber: number | null): string =>
-  `${seasonPrefixOf(showKey)}${(seasonNumber ?? UNNUMBERED_SEASON).toString(16).padStart(NUMBER_DIGITS, '0')}`;
+  `${seasonPrefixOf(showKey)}${(seasonNumber ?? UNNUMBERED_SEASON).toString(16).padStart(NUMBER_DIGITS, "0")}`;
 
 export { seasonJellyfinId };

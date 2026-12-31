@@ -1,4 +1,4 @@
-import { open } from 'node:fs/promises';
+import { open } from "node:fs/promises";
 
 const CHUNK = 64 * 1024;
 
@@ -31,7 +31,7 @@ const addWords = (sum: bigint, bytes: Buffer): bigint => {
  *   small to have one.
  */
 const openSubtitlesHash = async (path: string): Promise<string | null> => {
-  const file = await open(path, 'r').catch(() => null);
+  const file = await open(path, "r").catch(() => null);
 
   if (file === null) {
     return null;
@@ -52,7 +52,7 @@ const openSubtitlesHash = async (path: string): Promise<string | null> => {
 
     return addWords(addWords(BigInt(size) % WRAP, head), tail)
       .toString(16)
-      .padStart(16, '0');
+      .padStart(16, "0");
   } catch {
     return null;
   } finally {

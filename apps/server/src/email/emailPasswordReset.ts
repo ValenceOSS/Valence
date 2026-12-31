@@ -1,6 +1,6 @@
-import { createHash } from 'node:crypto';
-import { PASSWORD_RESET_LIFETIME_SECONDS } from '@ValenceServer/auth/PASSWORD_RESET_LIFETIME_SECONDS';
-import type { EmailOutcome, EmailService } from './EmailService';
+import { createHash } from "node:crypto";
+import { PASSWORD_RESET_LIFETIME_SECONDS } from "@ValenceServer/auth/PASSWORD_RESET_LIFETIME_SECONDS";
+import type { EmailOutcome, EmailService } from "./EmailService";
 
 /**
  * Emails a password reset link better-auth has just made, keyed on the link itself so the same
@@ -19,7 +19,7 @@ const emailPasswordReset = (
     name,
     url,
     expiresAt: new Date(at + PASSWORD_RESET_LIFETIME_SECONDS * 1000),
-    idempotencyKey: `passwordReset:${createHash('sha256').update(url).digest('hex')}`,
+    idempotencyKey: `passwordReset:${createHash("sha256").update(url).digest("hex")}`,
   });
 
 export { emailPasswordReset };

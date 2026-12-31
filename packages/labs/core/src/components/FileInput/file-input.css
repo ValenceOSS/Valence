@@ -1,0 +1,19 @@
+@keyframes v-file-slide {
+  from {
+    translate: -35% 0;
+  }
+  to {
+    translate: 100% 0;
+  }
+}
+@keyframes v-file-pop {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes v-file-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

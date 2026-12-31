@@ -1,17 +1,17 @@
-import { useRef } from 'react';
-import type { KeyboardEvent, PointerEvent } from 'react';
-import { SpanStrip } from './components/SpanStrip/SpanStrip';
-import { cn } from '@ValenceUI/cn';
-import type { ChosenSpan, SpanPickerProps } from './SpanPicker.types';
+import { useRef } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
+import { SpanStrip } from "./components/SpanStrip/SpanStrip";
+import { cn } from "@ValenceUI/cn";
+import type { ChosenSpan, SpanPickerProps } from "./SpanPicker.types";
 
 const TICKS = 6;
 
-type Hold = { part: 'move' | 'start' | 'end'; x: number; from: ChosenSpan; width: number };
+type Hold = { part: "move" | "start" | "end"; x: number; from: ChosenSpan; width: number };
 
 const HANDLE = [
-  'absolute top-1/2 h-6 w-1.5 -translate-y-1/2 cursor-ew-resize rounded-full bg-text-muted',
-  'transition-colors duration-[var(--duration-fast)] hover-hover:hover:bg-text',
-].join(' ');
+  "absolute top-1/2 h-6 w-1.5 -translate-y-1/2 cursor-ew-resize rounded-full bg-text-muted",
+  "transition-colors duration-[var(--duration-fast)] hover-hover:hover:bg-text",
+].join(" ");
 
 /**
  * A strip of every reading drawn small, with a window over the part a chart above it shows: dragged
@@ -49,7 +49,7 @@ const SpanPicker = ({
     }
   };
 
-  const begin = (part: Hold['part']) => (event: PointerEvent<HTMLElement>) => {
+  const begin = (part: Hold["part"]) => (event: PointerEvent<HTMLElement>) => {
     event.stopPropagation();
     event.currentTarget.setPointerCapture(event.pointerId);
     hold.current = {
@@ -70,11 +70,11 @@ const SpanPicker = ({
     const moved = Math.round(((event.clientX - held.x) / Math.max(held.width, 1)) * last);
     const { start, end } = held.from;
 
-    if (held.part === 'move') {
+    if (held.part === "move") {
       const shift = Math.min(Math.max(moved, -start), last - end);
 
       change({ start: start + shift, end: end + shift });
-    } else if (held.part === 'start') {
+    } else if (held.part === "start") {
       change({ start: Math.min(Math.max(start + moved, 0), end - leastSpan), end });
     } else {
       change({ start, end: Math.max(Math.min(end + moved, last), start + leastSpan) });
@@ -100,7 +100,7 @@ const SpanPicker = ({
 
   const nudge = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = Math.max(1, Math.round(length / 10));
-    const by = event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0;
+    const by = event.key === "ArrowLeft" ? -step : event.key === "ArrowRight" ? step : 0;
 
     if (by === 0) {
       return;
@@ -118,7 +118,7 @@ const SpanPicker = ({
   ];
 
   return (
-    <div className={cn('flex flex-col gap-1.5', className)}>
+    <div className={cn("flex flex-col gap-1.5", className)}>
       <div
         ref={strip}
         className="relative h-12 touch-none select-none overflow-hidden rounded-xl bg-[var(--surface-line)]/40"
@@ -134,14 +134,14 @@ const SpanPicker = ({
           aria-valuemax={last}
           aria-valuenow={span.start}
           className={cn(
-            'absolute inset-y-0.5 cursor-grab rounded-[0.65rem] border-2 border-text-muted/70 bg-text/[0.07]',
-            'outline-none focus-visible:border-text active:cursor-grabbing',
+            "absolute inset-y-0.5 cursor-grab rounded-[0.65rem] border-2 border-text-muted/70 bg-text/[0.07]",
+            "outline-none focus-visible:border-text active:cursor-grabbing",
           )}
           style={{
             left: `${((span.start / last) * 100).toString()}%`,
             width: `${((length / last) * 100).toString()}%`,
           }}
-          onPointerDown={begin('move')}
+          onPointerDown={begin("move")}
           onPointerMove={follow}
           onPointerUp={letGo}
           onPointerCancel={letGo}
@@ -149,16 +149,16 @@ const SpanPicker = ({
         >
           <span
             aria-hidden
-            className={cn(HANDLE, '-start-1')}
-            onPointerDown={begin('start')}
+            className={cn(HANDLE, "-start-1")}
+            onPointerDown={begin("start")}
             onPointerMove={follow}
             onPointerUp={letGo}
             onPointerCancel={letGo}
           />
           <span
             aria-hidden
-            className={cn(HANDLE, '-end-1')}
-            onPointerDown={begin('end')}
+            className={cn(HANDLE, "-end-1")}
+            onPointerDown={begin("end")}
             onPointerMove={follow}
             onPointerUp={letGo}
             onPointerCancel={letGo}
@@ -182,6 +182,6 @@ const SpanPicker = ({
   );
 };
 
-SpanPicker.displayName = 'SpanPicker';
+SpanPicker.displayName = "SpanPicker";
 
 export { SpanPicker };

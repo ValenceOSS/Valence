@@ -1,22 +1,22 @@
-import { useEffect, useRef } from 'react';
-import { MotionConfig } from 'motion/react';
-import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
-import { useQueriesHeldOffline } from '@ValenceClient/offline/useQueriesHeldOffline';
-import { useAppliedTheme } from '@ValenceScreens/theme/useAppliedTheme';
-import { useAppliedBrand } from '@ValenceScreens/brand/useAppliedBrand';
-import { useAppliedRoundness } from '@ValenceScreens/roundness/useAppliedRoundness';
-import { useAppliedPluginTheme } from '@ValenceScreens/theme/useAppliedPluginTheme';
-import { useAppliedMotion } from '@ValenceScreens/motion/useAppliedMotion';
-import { useAppliedLook } from '@ValenceScreens/look/useAppliedLook';
-import { useLanguageFollowsTheProfile } from '@ValenceScreens/language/useLanguageFollowsTheProfile';
-import { sendWatchedOffline } from '@ValenceClient/offline/watchedOffline';
-import { sendListenedOffline } from '@ValenceClient/offline/listenedOffline';
-import { App } from '@ValenceScreens/components/App/App';
-import { OfflineApp } from '@ValenceScreens/components/OfflineApp/OfflineApp';
-import { OpenInTheApp } from '@ValenceScreens/components/OpenInTheApp/OpenInTheApp';
-import type { ValenceRootProps } from './ValenceRoot.types';
-import { useQueryClient } from '@tanstack/react-query';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { useEffect, useRef } from "react";
+import { MotionConfig } from "motion/react";
+import { useOfflineMode } from "@ValenceClient/offline/useOfflineMode";
+import { useQueriesHeldOffline } from "@ValenceClient/offline/useQueriesHeldOffline";
+import { useAppliedTheme } from "@ValenceScreens/theme/useAppliedTheme";
+import { useAppliedBrand } from "@ValenceScreens/brand/useAppliedBrand";
+import { useAppliedRoundness } from "@ValenceScreens/roundness/useAppliedRoundness";
+import { useAppliedPluginTheme } from "@ValenceScreens/theme/useAppliedPluginTheme";
+import { useAppliedMotion } from "@ValenceScreens/motion/useAppliedMotion";
+import { useAppliedLook } from "@ValenceScreens/look/useAppliedLook";
+import { useLanguageFollowsTheProfile } from "@ValenceScreens/language/useLanguageFollowsTheProfile";
+import { sendWatchedOffline } from "@ValenceClient/offline/watchedOffline";
+import { sendListenedOffline } from "@ValenceClient/offline/listenedOffline";
+import { App } from "@ValenceScreens/components/App/App";
+import { OfflineApp } from "@ValenceScreens/components/OfflineApp/OfflineApp";
+import { OpenInTheApp } from "@ValenceScreens/components/OpenInTheApp/OpenInTheApp";
+import type { ValenceRootProps } from "./ValenceRoot.types";
+import { useQueryClient } from "@tanstack/react-query";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
 
 /**
  * Which of the two applications this is: the ordinary one, or the small one for when there is no
@@ -83,6 +83,6 @@ const ValenceRoot = ({ initialTitle }: ValenceRootProps) => {
   );
 };
 
-ValenceRoot.displayName = 'ValenceRoot';
+ValenceRoot.displayName = "ValenceRoot";
 
 export { ValenceRoot };

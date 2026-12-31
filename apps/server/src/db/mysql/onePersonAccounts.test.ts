@@ -1,16 +1,16 @@
-import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { createConnection } from 'mysql2/promise';
-import { afterAll, describe, expect, it } from 'vitest';
-import { z } from 'zod';
-import { createScratchDatabase } from '@ValenceDatabase/mysql/createScratchDatabase';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { createConnection } from "mysql2/promise";
+import { afterAll, describe, expect, it } from "vitest";
+import { z } from "zod";
+import { createScratchDatabase } from "@ValenceDatabase/mysql/createScratchDatabase";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
-const MIGRATIONS = fileURLToPath(new URL('../../../drizzle/mysql/', import.meta.url));
+const MIGRATIONS = fileURLToPath(new URL("../../../drizzle/mysql/", import.meta.url));
 
 const MIGRATING_MS = 120_000;
 
-const MERGING = '0036_one_person_accounts';
+const MERGING = "0036_one_person_accounts";
 
 const JournalSchema = z.object({ entries: z.array(z.object({ tag: z.string() })) });
 
@@ -50,10 +50,10 @@ const run = async (
   connection: Awaited<ReturnType<typeof createConnection>>,
   tag: string,
 ): Promise<void> => {
-  const statements = (await readFile(`${MIGRATIONS}${tag}.sql`, 'utf8'))
-    .split('--> statement-breakpoint')
+  const statements = (await readFile(`${MIGRATIONS}${tag}.sql`, "utf8"))
+    .split("--> statement-breakpoint")
     .map((statement) => statement.trim())
-    .filter((statement) => statement !== '');
+    .filter((statement) => statement !== "");
 
   for (const statement of statements) {
     await connection.query(statement);
@@ -75,7 +75,7 @@ const aDatabaseMerged = async () => {
 
   try {
     const journal = JournalSchema.parse(
-      JSON.parse(await readFile(`${MIGRATIONS}meta/_journal.json`, 'utf8')),
+      JSON.parse(await readFile(`${MIGRATIONS}meta/_journal.json`, "utf8")),
     );
     const tags = journal.entries.map((entry) => entry.tag);
 
@@ -100,10 +100,10 @@ const aDatabaseMerged = async () => {
     await run(connection, MERGING);
 
     const [profileRows] = await connection.query(
-      'SELECT `userId`, `photoPath`, `avatarStyle`, `avatarLook` FROM `viewer_profile` WHERE `isOwner`',
+      "SELECT `userId`, `photoPath`, `avatarStyle`, `avatarLook` FROM `viewer_profile` WHERE `isOwner`",
     );
     const [householdRows] = await connection.query(
-      'SELECT `userId`, `displayName`, `photoPath`, `avatarStyle` FROM `user_profile`',
+      "SELECT `userId`, `displayName`, `photoPath`, `avatarStyle` FROM `user_profile`",
     );
     const profiles = ProfileRowSchema.parse(profileRows);
     const households = HouseholdRowSchema.parse(householdRows);
@@ -117,24 +117,24 @@ const aDatabaseMerged = async () => {
   }
 };
 
-describe('accounts one person watches on, as an update finds them', () => {
+describe("accounts one person watches on, as an update finds them", () => {
   it(
-    'moves the account’s picture onto its one profile, keeps a profile’s own, and leaves families be',
+    "moves the account’s picture onto its one profile, keeps a profile’s own, and leaves families be",
     async () => {
       const { profileOf, householdOf } = await aDatabaseMerged();
 
-      expect(profileOf('katie')).toMatchObject({
-        photoPath: 'household-katie.webp',
+      expect(profileOf("katie")).toMatchObject({
+        photoPath: "household-katie.webp",
         avatarLook: null,
       });
-      expect(householdOf('katie')).toMatchObject({ displayName: null, photoPath: null });
-      expect(profileOf('dan')).toMatchObject({ photoPath: 'p-dan.webp' });
-      expect(householdOf('dan')).toMatchObject({ displayName: null });
-      expect(householdOf('family')).toMatchObject({
-        displayName: 'The Morgans',
-        photoPath: 'household-family.webp',
+      expect(householdOf("katie")).toMatchObject({ displayName: null, photoPath: null });
+      expect(profileOf("dan")).toMatchObject({ photoPath: "p-dan.webp" });
+      expect(householdOf("dan")).toMatchObject({ displayName: null });
+      expect(householdOf("family")).toMatchObject({
+        displayName: "The Morgans",
+        photoPath: "household-family.webp",
       });
-      expect(profileOf('family')).toMatchObject({ photoPath: null });
+      expect(profileOf("family")).toMatchObject({ photoPath: null });
     },
     MIGRATING_MS,
   );

@@ -1,8 +1,7 @@
-import { Info as InfoIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { HoverCard } from '@ValenceUI/HoverCard';
-import { Icon } from '@ValenceUI/Icon';
-import type { PanelCardInfoProps } from './PanelCardInfo.types';
+import { Info as InfoIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { PreviewCard } from "@ValenceLabs/core/components/PreviewCard/PreviewCard";
+import type { PanelCardInfoProps } from "./PanelCardInfo.types";
 
 /**
  * The small "i" that says what something is when pointed at or focused — in a card's corner, beside a
@@ -20,22 +19,38 @@ const PanelCardInfo = ({
   label,
   detail,
   isList = false,
-  side = 'bottom',
-  align = 'end',
+  side = "bottom",
+  align = "end",
 }: PanelCardInfoProps) => (
-  <HoverCard
+  <PreviewCard
     side={side}
     align={align}
-    {...(isList
-      ? { isList: true, detail }
-      : { detail: <div className="max-w-72 text-xs leading-relaxed normal-case">{detail}</div> })}
+    list={isList}
+    detail={
+      isList ? (
+        detail
+      ) : (
+        <div
+          data-slot="panel-card-info-detail"
+          className="max-w-72 text-xs leading-relaxed normal-case [overflow-wrap:anywhere]"
+        >
+          {detail}
+        </div>
+      )
+    }
   >
-    <Button variant="subtle" size="xs" isIconOnly label={label} hasTooltip={false}>
-      <Icon of={InfoIcon} size={15} className="opacity-60" />
-    </Button>
-  </HoverCard>
+    <Button
+      variant="subtle"
+      size="xs"
+      icon={InfoIcon}
+      label={label}
+      tooltip={false}
+      morph={false}
+      className="text-muted"
+    />
+  </PreviewCard>
 );
 
-PanelCardInfo.displayName = 'PanelCardInfo';
+PanelCardInfo.displayName = "PanelCardInfo";
 
 export { PanelCardInfo };

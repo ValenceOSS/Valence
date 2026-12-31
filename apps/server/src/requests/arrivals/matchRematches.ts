@@ -1,12 +1,12 @@
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/CatalogueLookup';
-import { heldNowAs } from '@ValenceServer/requests/arrivals/heldNowAs';
-import type { Departure } from '@ValenceServer/requests/arrivals/matchDepartures';
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { CatalogueLookup } from "@ValenceServer/requests/catalogue/CatalogueLookup";
+import { heldNowAs } from "@ValenceServer/requests/arrivals/heldNowAs";
+import type { Departure } from "@ValenceServer/requests/arrivals/matchDepartures";
 
 type MatchRematchesOptions = {
   requests: readonly MediaRequest[];
   heldAs: ReadonlyMap<string, string | null>;
-  lookup: Pick<CatalogueLookup, 'films' | 'series' | 'albums' | 'songs'>;
+  lookup: Pick<CatalogueLookup, "films" | "series" | "albums" | "songs">;
 };
 
 /**
@@ -28,7 +28,7 @@ const matchRematches = async ({
 
   for (const request of requests) {
     if (
-      (request.kind !== 'film' && request.kind !== 'series') ||
+      (request.kind !== "film" && request.kind !== "series") ||
       request.mediaId === null ||
       request.tmdbId === null ||
       !heldAs.has(request.mediaId) ||

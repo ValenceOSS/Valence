@@ -1,8 +1,8 @@
-import { stat } from 'node:fs/promises';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { accessProblemOf } from './accessProblemOf';
-import { folderProblemOf } from './folderProblemOf';
+import { stat } from "node:fs/promises";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { accessProblemOf } from "./accessProblemOf";
+import { folderProblemOf } from "./folderProblemOf";
 
 /**
  * Says why a scan's walk could not look into a place: a folder this server may not open, which
@@ -11,7 +11,7 @@ import { folderProblemOf } from './folderProblemOf';
  * @param path - The folder or file.
  * @returns Why it was not read.
  */
-const problemOfUnreadablePath = async (path: string): Promise<Said> => {
+const problemOfUnreadablePath = async (path: string): Promise<Message> => {
   const isFolder = await stat(path).then(
     (details) => details.isDirectory(),
     () => true,
@@ -19,7 +19,7 @@ const problemOfUnreadablePath = async (path: string): Promise<Said> => {
 
   return isFolder
     ? folderProblemOf(path)
-    : ((await accessProblemOf(path)) ?? saying('server.library.unreadable.isGone'));
+    : ((await accessProblemOf(path)) ?? toMessage("server.library.unreadable.isGone"));
 };
 
 export { problemOfUnreadablePath };

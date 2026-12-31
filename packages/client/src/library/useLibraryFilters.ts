@@ -1,12 +1,12 @@
-import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { buildFilterOptions } from '@ValenceClient/library/buildFilterOptions';
-import type { LibraryFacets } from '@ValenceContracts/schemas/Library';
-import type { FilterGroup } from '@ValenceClient/library/FilterGroup';
-import { say } from '@ValenceI18n/say';
-import { OCCASIONS } from '@ValenceContracts/constants/OCCASIONS';
-import type { Occasion } from '@ValenceContracts/constants/OCCASIONS';
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { buildFilterOptions } from "@ValenceClient/library/buildFilterOptions";
+import type { LibraryFacets } from "@ValenceContracts/schemas/Library";
+import type { FilterGroup } from "@ValenceClient/library/FilterGroup";
+import { t } from "@ValenceI18n/t";
+import { OCCASIONS } from "@ValenceContracts/constants/OCCASIONS";
+import type { Occasion } from "@ValenceContracts/constants/OCCASIONS";
 
 const NO_FACETS: LibraryFacets = {
   genres: [],
@@ -21,24 +21,24 @@ const NO_FACETS: LibraryFacets = {
 const NOTHING_CHOSEN: ReadonlySet<string> = new Set();
 
 const GROUPS = [
-  { name: say('common.genre'), prefix: 'genre:', isSingle: false },
+  { name: t("common.genre"), prefix: "genre:", isSingle: false },
   {
-    name: say('client.library.useLibraryFilters.holiday'),
-    prefix: 'occasion:',
+    name: t("client.library.useLibraryFilters.holiday"),
+    prefix: "occasion:",
     isSingle: false,
   },
-  { name: say('common.rating'), prefix: 'rating:', isSingle: true },
-  { name: say('common.decade'), prefix: 'decade:', isSingle: false },
-  { name: say('common.yourRating'), prefix: 'yours:', isSingle: true },
+  { name: t("common.rating"), prefix: "rating:", isSingle: true },
+  { name: t("common.decade"), prefix: "decade:", isSingle: false },
+  { name: t("common.yourRating"), prefix: "yours:", isSingle: true },
   {
-    name: say('client.library.useLibraryFilters.audioLanguage'),
-    prefix: 'language:',
+    name: t("client.library.useLibraryFilters.audioLanguage"),
+    prefix: "language:",
     isSingle: false,
   },
-  { name: say('common.audio'), prefix: 'sound:', isSingle: false },
+  { name: t("common.audio"), prefix: "sound:", isSingle: false },
   {
-    name: say('client.library.useLibraryFilters.channelLayout'),
-    prefix: 'channels:',
+    name: t("client.library.useLibraryFilters.channelLayout"),
+    prefix: "channels:",
     isSingle: false,
   },
 ] as const;
@@ -84,14 +84,14 @@ const useLibraryFilters = (held?: {
   const options = useMemo(() => buildFilterOptions(facets), [facets]);
 
   const offered = {
-    'genre:': options.genres,
-    'occasion:': options.occasions,
-    'decade:': options.decades,
-    'rating:': options.ratings,
-    'yours:': options.yourStars,
-    'language:': options.audioLanguages,
-    'sound:': options.audioCodecs,
-    'channels:': options.audioChannels,
+    "genre:": options.genres,
+    "occasion:": options.occasions,
+    "decade:": options.decades,
+    "rating:": options.ratings,
+    "yours:": options.yourStars,
+    "language:": options.audioLanguages,
+    "sound:": options.audioCodecs,
+    "channels:": options.audioChannels,
   };
 
   const groups = GROUPS.map((group) => ({
@@ -103,24 +103,24 @@ const useLibraryFilters = (held?: {
     })),
   })).filter((group) => group.options.length > 0);
 
-  const key = [...selected].sort().join('|');
+  const key = [...selected].sort().join("|");
 
   const asked = useMemo(() => {
     const every = (prefix: string): string[] =>
       key
-        .split('|')
+        .split("|")
         .filter((id) => id.startsWith(prefix))
         .map((id) => id.slice(prefix.length));
-    const genres = every('genre:');
-    const decades = every('decade:').map(Number).filter(Number.isInteger);
-    const occasions = every('occasion:').flatMap((asked) =>
+    const genres = every("genre:");
+    const decades = every("decade:").map(Number).filter(Number.isInteger);
+    const occasions = every("occasion:").flatMap((asked) =>
       OCCASIONS.filter((known) => known === asked),
     );
-    const audioLanguages = every('language:').flatMap((spelt) => spelt.split('+'));
-    const audioCodecs = every('sound:');
-    const audioChannels = every('channels:').map(Number).filter(Number.isInteger);
-    const minRating = every('rating:')[0];
-    const minYourStars = every('yours:')[0];
+    const audioLanguages = every("language:").flatMap((spelt) => spelt.split("+"));
+    const audioCodecs = every("sound:");
+    const audioChannels = every("channels:").map(Number).filter(Number.isInteger);
+    const minRating = every("rating:")[0];
+    const minYourStars = every("yours:")[0];
 
     return {
       ...(genres.length === 0 ? {} : { genres }),

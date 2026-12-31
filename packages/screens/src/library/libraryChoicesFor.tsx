@@ -1,35 +1,35 @@
-import { libraryOptionsFor } from '@ValenceClient/library/libraryOptionsFor';
-import { WHERE_CHOICE } from '@ValenceClient/library/WHERE_CHOICE';
-import type { NavBarChoices } from '@ValenceUI/NavBar.types';
-import type { Library, LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { LinkedServerFace, ThisServerFace } from '@ValenceContracts/schemas/LinkSharing';
-import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
-import { ServerFace } from '@ValenceScreens/components/ServerFace/ServerFace';
-import { say } from '@ValenceI18n/say';
+import { libraryOptionsFor } from "@ValenceClient/library/libraryOptionsFor";
+import { WHERE_CHOICE } from "@ValenceClient/library/WHERE_CHOICE";
+import type { TabNavChoices } from "@ValenceLabs/core/components/Tabs/Tabs.types";
+import type { Library, LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { LinkedServerFace, ThisServerFace } from "@ValenceContracts/schemas/LinkSharing";
+import { serverPictureUrl } from "@ValenceClient/linking/serverPictureUrl";
+import { ServerFace } from "@ValenceScreens/components/ServerFace/ServerFace";
+import { t } from "@ValenceI18n/t";
 
-const EVERY = 'all';
+const EVERY = "all";
 
 const PLACES = [
   {
-    place: 'films',
-    kinds: ['movies'],
-    everyLabel: say('screens.library.libraryChoicesFor.allFilmLibraries'),
-    label: say('screens.library.libraryChoicesFor.filmLibrary'),
+    place: "films",
+    kinds: ["movies"],
+    everyLabel: t("screens.library.libraryChoicesFor.allFilmLibraries"),
+    label: t("screens.library.libraryChoicesFor.filmLibrary"),
   },
   {
-    place: 'shows',
-    kinds: ['shows', 'anime'],
-    everyLabel: say('screens.library.libraryChoicesFor.allProgrammeLibraries'),
-    label: say('screens.library.libraryChoicesFor.programmeLibrary'),
+    place: "shows",
+    kinds: ["shows", "anime"],
+    everyLabel: t("screens.library.libraryChoicesFor.allProgrammeLibraries"),
+    label: t("screens.library.libraryChoicesFor.programmeLibrary"),
   },
   {
-    place: 'read',
-    kinds: ['books'],
-    everyLabel: say('screens.library.libraryChoicesFor.allBookLibraries'),
-    label: say('screens.library.libraryChoicesFor.bookLibrary'),
+    place: "read",
+    kinds: ["books"],
+    everyLabel: t("screens.library.libraryChoicesFor.allBookLibraries"),
+    label: t("screens.library.libraryChoicesFor.bookLibrary"),
   },
 ] as const satisfies readonly {
-  place: 'films' | 'shows' | 'read';
+  place: "films" | "shows" | "read";
   kinds: readonly LibraryKind[];
   everyLabel: string;
   label: string;
@@ -55,8 +55,8 @@ const libraryChoicesFor = (
   servers: readonly LinkedServerFace[],
   here: ThisServerFace | null,
   selectedId: string | null,
-  onSelect: (libraryId: string | null, place: 'films' | 'shows' | 'read') => void,
-): Partial<Record<'films' | 'shows' | 'read', NavBarChoices>> =>
+  onSelect: (libraryId: string | null, place: "films" | "shows" | "read") => void,
+): Partial<Record<"films" | "shows" | "read", TabNavChoices>> =>
   Object.fromEntries(
     PLACES.flatMap(({ place, kinds, everyLabel, label }) => {
       const held = libraries.filter((library) => kinds.some((kind) => kind === library.kind));
@@ -82,13 +82,13 @@ const libraryChoicesFor = (
               : null;
 
         return {
-          id: option.id,
+          value: option.id,
           label: option.shortLabel,
-          isNested: option.isNested,
+          nested: option.isNested,
           ...(face === null
             ? {}
             : {
-                icon: (
+                face: (
                   <ServerFace
                     name={face.name}
                     colour={face.colour}
@@ -105,10 +105,10 @@ const libraryChoicesFor = (
           {
             label,
             options,
-            selectedId: options.some((option) => option.id === selectedId)
+            value: options.some((option) => option.value === selectedId)
               ? (selectedId ?? EVERY)
               : EVERY,
-            onSelect: (id: string) => {
+            onValueChange: (id: string) => {
               onSelect(id === EVERY ? null : id, place);
             },
           },

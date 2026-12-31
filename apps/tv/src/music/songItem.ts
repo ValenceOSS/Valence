@@ -1,6 +1,6 @@
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { MusicItem } from '@ValenceTv/music/MusicItem';
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import type { MusicItem } from "@ValenceTv/music/MusicItem";
 
 /**
  * A song as a tile: its album's cover, its name, and who sings it. It stands for the song itself,
@@ -10,12 +10,12 @@ import type { MusicItem } from '@ValenceTv/music/MusicItem';
  * @returns The tile's item.
  */
 const songItem = (track: MusicTrack): MusicItem => ({
-  kind: 'song',
+  kind: "song",
   id: track.id,
   title: track.title,
-  detail: track.artists.map((artist) => artist.name).join(', '),
+  detail: track.artists.map((artist) => artist.name).join(", "),
   art: track.album.hasArtwork ? albumArtworkUrl(track.album.id) : null,
-  view: { kind: 'album', id: track.album.id },
+  view: { kind: "album", id: track.album.id },
 });
 
 export { songItem };

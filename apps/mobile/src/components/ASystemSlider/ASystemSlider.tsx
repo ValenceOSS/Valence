@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react';
-import { Host, Slider } from '@expo/ui/swift-ui';
-import { accessibilityLabel, tint as tinted } from '@expo/ui/swift-ui/modifiers';
-import { StyleSheet } from 'react-native';
-import type { ASystemSliderProps } from './ASystemSlider.types';
+import { useEffect, useRef } from "react";
+import { Host, Slider } from "@expo/ui/swift-ui";
+import { accessibilityLabel, tint as tinted } from "@expo/ui/swift-ui/modifiers";
+import { StyleSheet } from "react-native";
+import type { ASystemSliderProps } from "./ASystemSlider.types";
 
 const styles = StyleSheet.create({
-  whole: { alignSelf: 'stretch' },
+  whole: { alignSelf: "stretch" },
 });
 
 /**
@@ -55,6 +55,6 @@ const ASystemSlider = ({
   );
 };
 
-ASystemSlider.displayName = 'ASystemSlider';
+ASystemSlider.displayName = "ASystemSlider";
 
 export { ASystemSlider };

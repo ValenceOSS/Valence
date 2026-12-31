@@ -1,9 +1,9 @@
-import type { HistoryService } from '@ValenceServer/history/HistoryService';
-import { RANGE_DAYS } from './RANGE_DAYS';
-import { SAME_PLAY_MS } from './SAME_PLAY_MS';
-import { summariseStatistics } from './summariseStatistics';
-import type { PlayRow } from './StatisticsInputs';
-import type { PlayToRecord, StatisticsService } from './StatisticsService';
+import type { HistoryService } from "@ValenceServer/history/HistoryService";
+import { RANGE_DAYS } from "./RANGE_DAYS";
+import { SAME_PLAY_MS } from "./SAME_PLAY_MS";
+import { summariseStatistics } from "./summariseStatistics";
+import type { PlayRow } from "./StatisticsInputs";
+import type { PlayToRecord, StatisticsService } from "./StatisticsService";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -19,7 +19,7 @@ const createMemoryStatisticsService = (
   history?: HistoryService,
   now: () => Date = () => new Date(),
 ): StatisticsService => {
-  const plays: (PlayRow & Pick<PlayToRecord, 'profileId' | 'mediaItemId'>)[] = [];
+  const plays: (PlayRow & Pick<PlayToRecord, "profileId" | "mediaItemId">)[] = [];
 
   return {
     recordPlay: (play) => {
@@ -54,7 +54,7 @@ const createMemoryStatisticsService = (
           .filter((viewing) => new Date(viewing.startedAt).getTime() >= from)
           .map((viewing) => ({
             mediaItemId: viewing.mediaItemId,
-            title: viewing.title ?? '',
+            title: viewing.title ?? "",
             seriesId: viewing.seriesId,
             seriesTitle: viewing.seriesTitle,
             profileId: viewing.profileId,

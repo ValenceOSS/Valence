@@ -1,12 +1,12 @@
-import { useQuery } from '@tanstack/react-query';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { EditorsArtwork } from '@ValenceScreens/components/EditorsArtwork/EditorsArtwork';
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { CoverOrigin } from '@ValenceScreens/components/CoverOrigin/CoverOrigin';
-import { takeOffCover } from '@ValenceScreens/music/coverFlight';
-import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { say } from '@ValenceI18n/say';
+import { useQuery } from "@tanstack/react-query";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { EditorsArtwork } from "@ValenceScreens/components/EditorsArtwork/EditorsArtwork";
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import { CoverOrigin } from "@ValenceScreens/components/CoverOrigin/CoverOrigin";
+import { takeOffCover } from "@ValenceScreens/music/coverFlight";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The rows of playlists the catalogues' editors are showing — Apple Music's, the season's among
@@ -24,8 +24,8 @@ const EditorsShelves = () => {
     <>
       {(shelves.data ?? []).map((shelf, at) => (
         <MusicShelf
-          key={`${shelf.title ?? ''}:${at.toString()}`}
-          heading={shelf.title ?? say('screens.editorsShelves.popularPlaylists')}
+          key={`${shelf.title ?? ""}:${at.toString()}`}
+          heading={shelf.title ?? t("screens.editorsShelves.popularPlaylists")}
           tiles={shelf.playlists.map((playlist) => ({
             key: playlist.id,
             tile: (
@@ -34,8 +34,8 @@ const EditorsShelves = () => {
                 isCaptionShown={playlist.chart !== null}
                 detail={
                   playlist.chart === null
-                    ? (playlist.leadArtist ?? playlist.curator ?? '')
-                    : say('common.valence')
+                    ? (playlist.leadArtist ?? playlist.curator ?? "")
+                    : t("common.valence")
                 }
                 artwork={
                   <CoverOrigin name={`editors:${playlist.id}`}>
@@ -44,7 +44,7 @@ const EditorsShelves = () => {
                 }
                 onOpen={() => {
                   takeOffCover(`editors:${playlist.id}`, <EditorsArtwork playlist={playlist} />);
-                  open({ kind: 'editors', id: playlist.id });
+                  open({ kind: "editors", id: playlist.id });
                 }}
               />
             ),
@@ -55,6 +55,6 @@ const EditorsShelves = () => {
   );
 };
 
-EditorsShelves.displayName = 'EditorsShelves';
+EditorsShelves.displayName = "EditorsShelves";
 
 export { EditorsShelves };

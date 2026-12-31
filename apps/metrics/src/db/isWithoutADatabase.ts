@@ -8,12 +8,12 @@
  * @returns Whether to leave the database alone.
  */
 const isWithoutADatabase = (): boolean => {
-  if (process.env.NODE_ENV === 'production' || (process.env.DATABASE_URL ?? '') !== '') {
+  if (process.env.NODE_ENV === "production" || (process.env.DATABASE_URL ?? "") !== "") {
     return false;
   }
 
   process.stderr.write(
-    'metrics: DATABASE_URL is not set, so the database is left alone and reports will fail\n',
+    "metrics: DATABASE_URL is not set, so the database is left alone and reports will fail\n",
   );
 
   return true;

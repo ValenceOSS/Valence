@@ -50,7 +50,7 @@ db:
   volumes:
     - db-data:/var/lib/postgresql
   healthcheck:
-    test: ['CMD-SHELL', 'pg_isready -U valence']
+    test: ["CMD-SHELL", "pg_isready -U valence"]
     interval: 10s
     timeout: 5s
     retries: 5
@@ -103,7 +103,7 @@ Whatever you set `VALENCE_ARTEFACT_DIR` or `PROFILE_IMAGE_DIR` to, **map a volum
 
 ```yaml
 ports:
-  - '${VALENCE_PORT:-8420}:8420'
+  - "${VALENCE_PORT:-8420}:8420"
 ```
 
 The left side of the colon is the port on the host, which your proxy points at. Change `VALENCE_PORT` if something else already answers on 8420. The container always listens on 8420 internally.
@@ -234,7 +234,7 @@ The server migrates its own database on the way up, so the first start takes a l
 docker compose logs -f valence
 ```
 
-Look for the line that the database is up to date with this release, and for the setup code printed below it. Then open `PUBLIC_URL`, where the setup wizard asks for that code and for you to create the administrator. Follow the [Quick start](/start/quick-start) from step 4, or [First run](/use/first-run).
+Look for the line that the database is up to date with this release, and for the setup code in a banner below it. Then open `PUBLIC_URL`, where the setup wizard asks for that code and for you to create the administrator. If you missed the banner, `docker compose exec valence setup-code` shows the current code. Follow the [Quick start](/start/quick-start) from step 4, or [First run](/use/first-run).
 
 ## Verify health
 

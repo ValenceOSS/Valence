@@ -1,9 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import type { FolderSizeProps } from './FolderSize.types';
-import { say } from '@ValenceI18n/say';
+import { useQuery } from "@tanstack/react-query";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import type { FolderSizeProps } from "./FolderSize.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * How much a folder in the file manager's list takes on the disk, everything inside it added up,
@@ -22,13 +22,13 @@ const FolderSize = ({ path }: FolderSizeProps) => {
   }
 
   if (measured.data === undefined) {
-    return <span className="text-text-muted">—</span>;
+    return <span className="text-muted">—</span>;
   }
 
   return (
-    <span className="whitespace-nowrap tabular-nums text-text-muted">
+    <span className="whitespace-nowrap tabular-nums text-muted">
       {measured.data.isPartial
-        ? say('screens.adminArea.fileDetails.atLeastSize', {
+        ? t("screens.adminArea.fileDetails.atLeastSize", {
             size: formatBytes(measured.data.sizeBytes),
           })
         : formatBytes(measured.data.sizeBytes)}
@@ -36,6 +36,6 @@ const FolderSize = ({ path }: FolderSizeProps) => {
   );
 };
 
-FolderSize.displayName = 'FolderSize';
+FolderSize.displayName = "FolderSize";
 
 export { FolderSize };

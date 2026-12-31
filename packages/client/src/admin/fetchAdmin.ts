@@ -1,56 +1,56 @@
-import { DeviceIdentitySchema } from '@ValenceContracts/schemas/DeviceIdentity';
-import { MusicBrainzServerSchema } from '@ValenceContracts/schemas/MusicBrainzServer';
-import { WayInMessageSchema } from '@ValenceContracts/schemas/WayInMessage';
-import { searchSayingWhy } from '@ValenceClient/admin/searchSayingWhy';
-import { StreamLimitSchema } from '@ValenceContracts/schemas/StreamLimit';
-import type { WayInMessage } from '@ValenceContracts/schemas/WayInMessage';
-import { HardwareSchema } from '@ValenceContracts/schemas/Hardware';
+import { DeviceIdentitySchema } from "@ValenceContracts/schemas/DeviceIdentity";
+import { MusicBrainzServerSchema } from "@ValenceContracts/schemas/MusicBrainzServer";
+import { WayInMessageSchema } from "@ValenceContracts/schemas/WayInMessage";
+import { searchSayingWhy } from "@ValenceClient/admin/searchSayingWhy";
+import { StreamLimitSchema } from "@ValenceContracts/schemas/StreamLimit";
+import type { WayInMessage } from "@ValenceContracts/schemas/WayInMessage";
+import { HardwareSchema } from "@ValenceContracts/schemas/Hardware";
 import {
   BookListeningSessionSchema,
   ReadingSessionSchema,
-} from '@ValenceContracts/schemas/BookRemote';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import { RoundnessSchema } from '@ValenceContracts/schemas/Roundness';
-import type { Roundness } from '@ValenceContracts/schemas/Roundness';
-import { SpokenLanguageSchema } from '@ValenceContracts/schemas/SpokenLanguage';
-import type { Language } from '@ValenceI18n/LANGUAGES';
-import { DEFAULT_RELEASE_TYPES, ReleaseTypesSchema } from '@ValenceContracts/schemas/MediaRequest';
-import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { ListeningSessionSchema } from '@ValenceContracts/schemas/MusicRemote';
-import { z } from 'zod';
-import { ClientKindSchema } from '@ValenceContracts/schemas/ClientKind';
-import { JobGroupSchema } from '@ValenceContracts/schemas/JobGroup';
-import { PreviewQualitySchema } from '@ValenceContracts/schemas/PreviewQuality';
-import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
-import { PlaybackPlanSchema } from '@ValenceContracts/schemas/PlaybackPlan';
-import { TranscodeReuseSchema } from '@ValenceContracts/schemas/TranscodeReuse';
-import { ScanJobSchema } from '@ValenceClient/library/fetchLibrary';
+} from "@ValenceContracts/schemas/BookRemote";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { t } from "@ValenceI18n/t";
+import { RoundnessSchema } from "@ValenceContracts/schemas/Roundness";
+import type { Roundness } from "@ValenceContracts/schemas/Roundness";
+import { SpokenLanguageSchema } from "@ValenceContracts/schemas/SpokenLanguage";
+import type { Language } from "@ValenceI18n/LANGUAGES";
+import { DEFAULT_RELEASE_TYPES, ReleaseTypesSchema } from "@ValenceContracts/schemas/MediaRequest";
+import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { ListeningSessionSchema } from "@ValenceContracts/schemas/MusicRemote";
+import { z } from "zod";
+import { ClientKindSchema } from "@ValenceContracts/schemas/ClientKind";
+import { JobGroupSchema } from "@ValenceContracts/schemas/JobGroup";
+import { PreviewQualitySchema } from "@ValenceContracts/schemas/PreviewQuality";
+import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";
+import { PlaybackPlanSchema } from "@ValenceContracts/schemas/PlaybackPlan";
+import { TranscodeReuseSchema } from "@ValenceContracts/schemas/TranscodeReuse";
+import { ScanJobSchema } from "@ValenceClient/library/fetchLibrary";
 import {
   JobEventSchema,
   JobRunIssueSchema,
   JobRunPageSchema,
-} from '@ValenceContracts/schemas/JobRun';
+} from "@ValenceContracts/schemas/JobRun";
 import type {
   JobEvent,
   JobRunIssue,
   JobRunPage,
   JobRunQuery,
-} from '@ValenceContracts/schemas/JobRun';
-import { getRealtimeClient } from '@ValenceClient/realtime/getRealtimeClient';
-import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
-import type { ScanJob } from '@ValenceClient/library/fetchLibrary';
-import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
-import { say } from '@ValenceI18n/say';
-import { AllowedAppsSchema } from '@ValenceContracts/schemas/AllowedApps';
-import type { AllowedApps } from '@ValenceContracts/schemas/AllowedApps';
-import { ToneMappingSchema } from '@ValenceContracts/schemas/ToneMapping';
+} from "@ValenceContracts/schemas/JobRun";
+import { getRealtimeClient } from "@ValenceClient/realtime/getRealtimeClient";
+import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
+import type { ScanJob } from "@ValenceClient/library/fetchLibrary";
+import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
+import { AllowedAppsSchema } from "@ValenceContracts/schemas/AllowedApps";
+import type { AllowedApps } from "@ValenceContracts/schemas/AllowedApps";
+import { ToneMappingSchema } from "@ValenceContracts/schemas/ToneMapping";
 import {
   HardwareDeviceSettingsSchema,
   WhenDevicesFullSchema,
-} from '@ValenceContracts/schemas/DevicePlacement';
-import { PlaybackHardwareSchema } from '@ValenceContracts/schemas/PlaybackHardware';
-import type { AdminAlert } from '@ValenceContracts/schemas/AdminAlert';
+} from "@ValenceContracts/schemas/DevicePlacement";
+import { PlaybackHardwareSchema } from "@ValenceContracts/schemas/PlaybackHardware";
+import type { AdminAlert } from "@ValenceContracts/schemas/AdminAlert";
 
 const AdminUserSchema = z.object({
   id: z.string(),
@@ -67,6 +67,7 @@ const AdminOverviewSchema = z.object({
     hasAudioDbKey: z.boolean().default(false),
     hasOmdbKey: z.boolean().default(false),
     hasFanartKey: z.boolean().default(false),
+    hasKlipyKey: z.boolean().optional(),
     hasLastFmKey: z.boolean().optional(),
     musicBrainz: MusicBrainzServerSchema.optional(),
     musicBrainzIsReachable: z.boolean().nullable().optional(),
@@ -75,11 +76,11 @@ const AdminOverviewSchema = z.object({
     trustedOrigins: z.array(z.string()),
     configuredOrigins: z.array(z.string()).default([]),
     cookieSecure: z.boolean(),
-    hardwareAccel: z.string().default(''),
+    hardwareAccel: z.string().default(""),
     spreadAcrossDevices: z.boolean().default(false),
     hardwareDevices: HardwareDeviceSettingsSchema.default([]),
-    whenDevicesFull: WhenDevicesFullSchema.default('software'),
-    previewQuality: PreviewQualitySchema.default('high'),
+    whenDevicesFull: WhenDevicesFullSchema.default("software"),
+    previewQuality: PreviewQualitySchema.default("high"),
     usesKeyframeThumbnails: z.boolean().default(false),
     showsProfilesBeforeSignIn: z.boolean().default(false),
     allowedApps: AllowedAppsSchema.optional(),
@@ -91,10 +92,12 @@ const AdminOverviewSchema = z.object({
     fetchesMusicDetails: z.boolean().default(false),
     requestReleaseTypes: ReleaseTypesSchema.default([...DEFAULT_RELEASE_TYPES]),
     controlsConnectedApps: z.boolean().default(false),
+    findsFaces: z.boolean().default(false),
+    findsSongs: z.boolean().default(false),
     roundness: RoundnessSchema.optional(),
     language: SpokenLanguageSchema.nullable().optional(),
     hiddenAlerts: z.array(z.string()).default([]),
-    certificationRegion: z.string().default('GB'),
+    certificationRegion: z.string().default("GB"),
     keepsDownloadsForDays: z.number().int().nonnegative().default(14),
     splashscreen: z.string().nullish(),
     wayInMessage: WayInMessageSchema.nullish(),
@@ -109,14 +112,14 @@ const AdminOverviewSchema = z.object({
     ffmpegSupported: z.boolean().default(true),
     hardwareAccels: z.array(z.string()),
     concurrentRenders: z.number().int().nonnegative().default(0),
-    toneMapping: ToneMappingSchema.default('unavailable'),
+    toneMapping: ToneMappingSchema.default("unavailable"),
     hardwareToneMaps: z.array(z.string()).default([]),
     unreadableLibraries: z.array(z.object({ name: z.string(), path: z.string() })).default([]),
     chains: z
       .array(
         z.object({
           accel: z.string(),
-          shape: z.enum(['preview', 'sheet', 'transcode']),
+          shape: z.enum(["preview", "sheet", "transcode"]),
           bitDepth: z.number().int(),
           works: z.boolean(),
           reason: z.string().nullable().default(null),
@@ -144,10 +147,10 @@ const AdminOverviewSchema = z.object({
         .array(
           z.object({
             kind: z.string(),
-            label: SaidSchema,
+            label: MessageSchema,
             failures: z.number(),
             everSucceeded: z.boolean(),
-            reason: SaidSchema,
+            reason: MessageSchema,
           }),
         )
         .default([]),
@@ -165,7 +168,7 @@ const JobSchema = z.object({
   id: z.number(),
   kind: z.string(),
   subject: z.string(),
-  state: z.enum(['queued', 'running', 'finished', 'failed', 'stopped']),
+  state: z.enum(["queued", "running", "finished", "failed", "stopped"]),
   queuedAtMs: z.number(),
   startedAtMs: z.number().nullable(),
   finishedAtMs: z.number().nullable(),
@@ -214,7 +217,7 @@ const GraphicsUseSchema = z.object({
   name: z.string(),
   encoderPercent: z.number().nullable(),
   devicePercent: z.number().nullable(),
-  measured: z.enum(['wholeMachine', 'valenceOnly']).default('wholeMachine'),
+  measured: z.enum(["wholeMachine", "valenceOnly"]).default("wholeMachine"),
   engines: z
     .object({
       render: z.number().nullable(),
@@ -279,7 +282,7 @@ const MonitorSchema = z.object({
   logs: z.array(
     z.object({
       atMs: z.number(),
-      level: z.enum(['info', 'warn', 'error']),
+      level: z.enum(["info", "warn", "error"]),
       source: z.string(),
       message: z.string(),
     }),
@@ -299,11 +302,11 @@ const ActiveSessionSchema = z.object({
   guestOf: z.string().nullable().default(null),
   fromServer: z.string().nullable().default(null),
   deviceLabel: z.string(),
-  device: SaidSchema.nullable().default(null),
-  client: SaidSchema.nullable().default(null),
+  device: MessageSchema.nullable().default(null),
+  client: MessageSchema.nullable().default(null),
   identity: DeviceIdentitySchema.nullable().catch(null).default(null),
   userAgent: z.string().nullable().default(null),
-  clientKind: ClientKindSchema.default('browser'),
+  clientKind: ClientKindSchema.default("browser"),
   connectedAt: z.number(),
   playback: z
     .object({
@@ -314,7 +317,7 @@ const ActiveSessionSchema = z.object({
       episodeNumber: z.number().int().nullable().default(null),
       hasPoster: z.boolean(),
       hasBackdrop: z.boolean(),
-      mode: z.enum(['direct', 'transcode']),
+      mode: z.enum(["direct", "transcode"]),
       plan: PlaybackPlanSchema,
       reuse: TranscodeReuseSchema.nullable().default(null),
       hardware: PlaybackHardwareSchema.nullable().default(null),
@@ -343,9 +346,9 @@ const ActiveSessionSchema = z.object({
 
 const JobDefinitionSchema = z.object({
   kind: z.string(),
-  label: SaidSchema,
+  label: MessageSchema,
   group: JobGroupSchema,
-  description: SaidSchema,
+  description: MessageSchema,
   needsLibrary: z.boolean(),
   destructive: z.boolean(),
   takesParts: z.boolean(),
@@ -353,23 +356,23 @@ const JobDefinitionSchema = z.object({
   schedulable: z.boolean(),
 });
 
-const ScheduleTriggerSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('startup') }),
+const ScheduleTriggerSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("startup") }),
   z.object({
-    kind: z.literal('everyMinutes'),
+    kind: z.literal("everyMinutes"),
     minutes: z.number().int().min(1).max(59),
   }),
   z.object({
-    kind: z.literal('everyHours'),
+    kind: z.literal("everyHours"),
     hours: z.number().int().min(1).max(23),
   }),
   z.object({
-    kind: z.literal('daily'),
+    kind: z.literal("daily"),
     hour: z.number().int().min(0).max(23),
     minute: z.number().int().min(0).max(59),
   }),
   z.object({
-    kind: z.literal('weekly'),
+    kind: z.literal("weekly"),
     dayOfWeek: z.number().int().min(0).max(6),
     hour: z.number().int().min(0).max(23),
     minute: z.number().int().min(0).max(59),
@@ -392,7 +395,7 @@ const JobSchedulesSchema = z.object({
 });
 
 type AdminOverview = z.infer<typeof AdminOverviewSchema>;
-type HardwareChain = AdminOverview['transcoder']['chains'][number];
+type HardwareChain = AdminOverview["transcoder"]["chains"][number];
 type Monitor = z.infer<typeof MonitorSchema>;
 type Job = z.infer<typeof JobSchema>;
 type ActiveSession = z.infer<typeof ActiveSessionSchema>;
@@ -407,7 +410,7 @@ const RunningScansSchema = z.object({
       jobId: z.string(),
       kind: z.string(),
       libraryId: z.string().nullable(),
-      phase: SaidSchema.nullable(),
+      phase: MessageSchema.nullable(),
       processed: z.number().nullable(),
       total: z.number().nullable(),
       item: z.string().nullable().default(null),
@@ -415,21 +418,21 @@ const RunningScansSchema = z.object({
   ),
 });
 
-type RunningScan = z.infer<typeof RunningScansSchema>['scans'][number];
+type RunningScan = z.infer<typeof RunningScansSchema>["scans"][number];
 
 /**
  * What the server is working on right now, so a page arriving mid-scan shows its progress rather than
  * an idle library that quietly finishes later.
  */
 const fetchRunningScans = async (): Promise<RunningScan[]> => {
-  return (await readFromServer('/api/libraries/scans', RunningScansSchema)).scans;
+  return (await readFromServer("/api/libraries/scans", RunningScansSchema)).scans;
 };
 
 const CatalogueMatchesSchema = z.object({
   matches: z.array(
     z.object({
       externalId: z.string(),
-      kind: z.enum(['tv', 'movie']),
+      kind: z.enum(["tv", "movie"]),
       title: z.string(),
       year: z.number().nullable(),
       overview: z.string().nullable(),
@@ -438,7 +441,7 @@ const CatalogueMatchesSchema = z.object({
   ),
 });
 
-type CatalogueMatch = z.infer<typeof CatalogueMatchesSchema>['matches'][number];
+type CatalogueMatch = z.infer<typeof CatalogueMatchesSchema>["matches"][number];
 
 /**
  * Asks the catalogue what it holds under a name, for the dialog where an operator corrects what a
@@ -450,7 +453,7 @@ type CatalogueMatch = z.infer<typeof CatalogueMatchesSchema>['matches'][number];
  */
 const searchCatalogue = (
   query: string,
-  kind: 'tv' | 'movie',
+  kind: "tv" | "movie",
 ): Promise<CatalogueMatch[] | { problem: string }> =>
   searchSayingWhy(
     `/api/admin/catalogue/search?${new URLSearchParams({ query, kind }).toString()}`,
@@ -463,7 +466,7 @@ const searchCatalogue = (
  * dashboard is built from.
  */
 const fetchAdminOverview = async (): Promise<AdminOverview> => {
-  return readFromServer('/api/admin/overview', AdminOverviewSchema);
+  return readFromServer("/api/admin/overview", AdminOverviewSchema);
 };
 
 /**
@@ -472,7 +475,7 @@ const fetchAdminOverview = async (): Promise<AdminOverview> => {
  * history it wants and the server keeps none.
  */
 const fetchMonitor = async (): Promise<Monitor> => {
-  return readFromServer('/api/admin/monitor', MonitorSchema);
+  return readFromServer("/api/admin/monitor", MonitorSchema);
 };
 
 /**
@@ -487,7 +490,7 @@ const watchMonitor = (
   onReading: (reading: Monitor) => void,
   client: RealtimeClient = getRealtimeClient(),
 ): (() => void) =>
-  client.subscribe('monitor', (event) => {
+  client.subscribe("monitor", (event) => {
     const parsed = MonitorSchema.safeParse(event.payload);
 
     if (parsed.success) {
@@ -507,7 +510,7 @@ const watchJobs = (
   onEvent: (event: JobEvent) => void,
   client: RealtimeClient = getRealtimeClient(),
 ): (() => void) =>
-  client.subscribe('jobs', (event) => {
+  client.subscribe("jobs", (event) => {
     const parsed = JobEventSchema.safeParse(event.payload);
 
     if (parsed.success) {
@@ -537,7 +540,7 @@ const watchActiveSessions = (
     });
   };
 
-  const release = client.subscribe('sessions', read);
+  const release = client.subscribe("sessions", read);
   const stopResuming = client.onResumed(read);
 
   read();
@@ -559,7 +562,7 @@ const watchActiveSessions = (
  * @param now - The clock, in milliseconds.
  */
 const fetchActiveSessions = async (now: () => number = Date.now): Promise<ActiveSession[]> => {
-  const sessions = await readFromServer('/api/admin/sessions', z.array(ActiveSessionSchema));
+  const sessions = await readFromServer("/api/admin/sessions", z.array(ActiveSessionSchema));
   const heard = now();
 
   return sessions.map((session) => {
@@ -589,8 +592,8 @@ const fetchActiveSessions = async (now: () => number = Date.now): Promise<Active
  */
 const stopSession = async (clientId: string): Promise<boolean> => {
   const response = await fetch(`/api/admin/sessions/${clientId}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -604,8 +607,8 @@ const stopSession = async (clientId: string): Promise<boolean> => {
  */
 const pauseSession = async (clientId: string): Promise<boolean> => {
   const response = await fetch(`/api/admin/sessions/${clientId}/pause`, {
-    method: 'POST',
-    credentials: 'same-origin',
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -623,9 +626,9 @@ const pauseSession = async (clientId: string): Promise<boolean> => {
  */
 const messageSession = async (clientId: string, text: string): Promise<boolean> => {
   const response = await fetch(`/api/admin/sessions/${clientId}/message`, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ text }),
   }).catch(() => null);
 
@@ -639,8 +642,8 @@ const messageSession = async (clientId: string, text: string): Promise<boolean> 
  */
 const resumeSession = async (clientId: string): Promise<boolean> => {
   const response = await fetch(`/api/admin/sessions/${clientId}/resume`, {
-    method: 'POST',
-    credentials: 'same-origin',
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -654,7 +657,7 @@ const resumeSession = async (clientId: string): Promise<boolean> => {
 const fetchJobDefinitions = async (): Promise<JobDefinition[]> => {
   return (
     await readFromServer(
-      '/api/admin/jobs/definitions',
+      "/api/admin/jobs/definitions",
       z.object({ definitions: z.array(JobDefinitionSchema) }),
     )
   ).definitions;
@@ -677,9 +680,9 @@ const runJob = async (
   parts?: readonly LibraryPart[],
 ): Promise<ScanJob | null> => {
   const response = await fetch(`/api/admin/jobs/${kind}/run`, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({
       ...(libraryId === undefined ? {} : { libraryId }),
       ...(force === undefined ? {} : { force }),
@@ -702,8 +705,8 @@ const runJob = async (
  */
 const cancelJob = async (jobId: string): Promise<boolean> => {
   const response = await fetch(`/api/admin/jobs/running/${jobId}/cancel`, {
-    method: 'POST',
-    credentials: 'same-origin',
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -717,8 +720,8 @@ const cancelJob = async (jobId: string): Promise<boolean> => {
  */
 const pauseJob = async (jobId: string): Promise<boolean> => {
   const response = await fetch(`/api/admin/jobs/running/${jobId}/pause`, {
-    method: 'POST',
-    credentials: 'same-origin',
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -732,8 +735,8 @@ const pauseJob = async (jobId: string): Promise<boolean> => {
  */
 const resumeJob = async (jobId: string): Promise<boolean> => {
   const response = await fetch(`/api/admin/jobs/running/${jobId}/resume`, {
-    method: 'POST',
-    credentials: 'same-origin',
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -747,10 +750,10 @@ const resumeJob = async (jobId: string): Promise<boolean> => {
  * @returns Whether the queue accepted it.
  */
 const setQueueConcurrency = async (concurrency: number): Promise<boolean> => {
-  const response = await fetch('/api/admin/jobs/queue/concurrency', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/jobs/queue/concurrency", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ concurrency }),
   }).catch(() => null);
 
@@ -765,9 +768,9 @@ const setQueueConcurrency = async (concurrency: number): Promise<boolean> => {
  * @returns Whether the queue accepted it.
  */
 const setQueuePaused = async (isPaused: boolean): Promise<boolean> => {
-  const response = await fetch(`/api/admin/jobs/queue/${isPaused ? 'pause' : 'resume'}`, {
-    method: 'POST',
-    credentials: 'same-origin',
+  const response = await fetch(`/api/admin/jobs/queue/${isPaused ? "pause" : "resume"}`, {
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -781,8 +784,8 @@ const setQueuePaused = async (isPaused: boolean): Promise<boolean> => {
  */
 const runQueuedJobNow = async (jobId: number): Promise<boolean> => {
   const response = await fetch(`/api/admin/jobs/queue/jobs/${jobId.toString()}/run-now`, {
-    method: 'POST',
-    credentials: 'same-origin',
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -799,57 +802,57 @@ const fetchJobHistory = async (query: Partial<JobRunQuery> = {}): Promise<JobRun
   const parameters = new URLSearchParams();
 
   if (query.kind !== undefined && query.kind !== null) {
-    parameters.set('kind', query.kind);
+    parameters.set("kind", query.kind);
   }
 
   if (query.status !== undefined && query.status !== null) {
-    parameters.set('status', query.status);
+    parameters.set("status", query.status);
   }
 
   if (query.subject !== undefined && query.subject !== null) {
-    parameters.set('subject', query.subject);
+    parameters.set("subject", query.subject);
   }
 
-  if (query.search !== undefined && query.search !== '') {
-    parameters.set('search', query.search);
+  if (query.search !== undefined && query.search !== "") {
+    parameters.set("search", query.search);
   }
 
   if (query.sinceMs !== undefined && query.sinceMs !== null) {
-    parameters.set('sinceMs', query.sinceMs.toString());
+    parameters.set("sinceMs", query.sinceMs.toString());
   }
 
   if (query.untilMs !== undefined && query.untilMs !== null) {
-    parameters.set('untilMs', query.untilMs.toString());
+    parameters.set("untilMs", query.untilMs.toString());
   }
 
   if (query.sort !== undefined) {
-    parameters.set('sort', query.sort);
+    parameters.set("sort", query.sort);
   }
 
   if (query.hidesRoutine === true) {
-    parameters.set('hidesRoutine', 'true');
+    parameters.set("hidesRoutine", "true");
   }
 
   if (query.runningFirst === true) {
-    parameters.set('runningFirst', 'true');
+    parameters.set("runningFirst", "true");
   }
 
   if (query.hasIssues !== undefined && query.hasIssues !== null) {
-    parameters.set('hasIssues', query.hasIssues ? 'true' : 'false');
+    parameters.set("hasIssues", query.hasIssues ? "true" : "false");
   }
 
   if (query.offset !== undefined && query.offset > 0) {
-    parameters.set('offset', query.offset.toString());
+    parameters.set("offset", query.offset.toString());
   }
 
   if (query.limit !== undefined) {
-    parameters.set('limit', query.limit.toString());
+    parameters.set("limit", query.limit.toString());
   }
 
   const asked = parameters.toString();
 
   return readFromServer(
-    `/api/admin/jobs/history${asked === '' ? '' : `?${asked}`}`,
+    `/api/admin/jobs/history${asked === "" ? "" : `?${asked}`}`,
     JobRunPageSchema,
   );
 };
@@ -868,7 +871,7 @@ const fetchJobHistoryIssues = async (jobRunId: string): Promise<JobRunIssue[]> =
  * job or none at all.
  */
 const fetchJobSchedules = async (): Promise<JobSchedules> => {
-  return readFromServer('/api/admin/jobs/schedules', JobSchedulesSchema);
+  return readFromServer("/api/admin/jobs/schedules", JobSchedulesSchema);
 };
 
 /**
@@ -884,9 +887,9 @@ const addJobTrigger = async (
   trigger: ScheduleTrigger,
 ): Promise<JobTrigger | null> => {
   const response = await fetch(`/api/admin/jobs/${kind}/triggers`, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ trigger }),
   }).catch(() => null);
 
@@ -906,8 +909,8 @@ const addJobTrigger = async (
  */
 const removeJobTrigger = async (kind: string, triggerId: string): Promise<boolean> => {
   const response = await fetch(`/api/admin/jobs/${kind}/triggers/${triggerId}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -938,7 +941,7 @@ type StorageCount = z.infer<typeof StorageCountSchema>;
  * next reading rather than from this call.
  */
 const measureStorage = async (): Promise<StorageCount | null> => {
-  const response = await fetch('/api/admin/storage/measure', { method: 'POST' }).catch(() => null);
+  const response = await fetch("/api/admin/storage/measure", { method: "POST" }).catch(() => null);
 
   if (response === null || !response.ok) {
     return null;
@@ -957,9 +960,9 @@ const measureStorage = async (): Promise<StorageCount | null> => {
  * @returns Whether the setting was written.
  */
 const saveHardwareAccel = async (hardwareAccel: string): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ hardwareAccel }),
   }).catch(() => null);
 
@@ -995,10 +998,10 @@ const saveHardwareAccel = async (hardwareAccel: string): Promise<boolean> => {
 const saveFetchesCatalogueTrailers = async (
   fetchesCatalogueTrailers: boolean,
 ): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ fetchesCatalogueTrailers }),
   }).catch(() => null);
 
@@ -1013,10 +1016,10 @@ const saveFetchesCatalogueTrailers = async (
  * @returns Whether the setting was written.
  */
 const saveShowsCalendar = async (showsCalendar: boolean): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ showsCalendar }),
   }).catch(() => null);
 
@@ -1034,10 +1037,10 @@ const saveShowsCalendar = async (showsCalendar: boolean): Promise<boolean> => {
  * @returns Whether the setting was written.
  */
 const savePlaysCatalogueTrailers = async (playsCatalogueTrailers: boolean): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ playsCatalogueTrailers }),
   }).catch(() => null);
 
@@ -1052,10 +1055,10 @@ const savePlaysCatalogueTrailers = async (playsCatalogueTrailers: boolean): Prom
  * @returns Whether the setting was written.
  */
 const saveHiddenAlerts = async (hiddenAlerts: readonly AdminAlert[]): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ hiddenAlerts }),
   }).catch(() => null);
 
@@ -1070,10 +1073,10 @@ const saveHiddenAlerts = async (hiddenAlerts: readonly AdminAlert[]): Promise<bo
  * @returns Whether the setting was written.
  */
 const saveUsesShortSegments = async (usesShortSegments: boolean): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ usesShortSegments }),
   }).catch(() => null);
 
@@ -1088,10 +1091,10 @@ const saveUsesShortSegments = async (usesShortSegments: boolean): Promise<boolea
  * @returns Whether the setting was written.
  */
 const savePlaysEpisodesGapless = async (playsEpisodesGapless: boolean): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ playsEpisodesGapless }),
   }).catch(() => null);
 
@@ -1106,10 +1109,10 @@ const savePlaysEpisodesGapless = async (playsEpisodesGapless: boolean): Promise<
  * @returns Whether the setting was written.
  */
 const saveUsesKeyframeThumbnails = async (usesKeyframeThumbnails: boolean): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ usesKeyframeThumbnails }),
   }).catch(() => null);
 
@@ -1123,10 +1126,10 @@ const saveUsesKeyframeThumbnails = async (usesKeyframeThumbnails: boolean): Prom
  * @returns Whether the setting was written.
  */
 const saveTelemetryEnabled = async (telemetryEnabled: boolean): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ telemetryEnabled }),
   }).catch(() => null);
 
@@ -1141,10 +1144,10 @@ const saveTelemetryEnabled = async (telemetryEnabled: boolean): Promise<boolean>
  * @returns Whether the setting was written.
  */
 const saveUsesPushRelay = async (usesPushRelay: boolean): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ usesPushRelay }),
   }).catch(() => null);
 
@@ -1159,10 +1162,10 @@ const saveUsesPushRelay = async (usesPushRelay: boolean): Promise<boolean> => {
  * @returns Whether the setting was written.
  */
 const saveFetchesMusicDetails = async (fetchesMusicDetails: boolean): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ fetchesMusicDetails }),
   }).catch(() => null);
 
@@ -1183,10 +1186,10 @@ const saveFetchesMusicDetails = async (fetchesMusicDetails: boolean): Promise<bo
  * @returns Whether the setting was written.
  */
 const saveRoundness = async (roundness: Roundness): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ roundness }),
   }).catch(() => null);
 
@@ -1201,10 +1204,10 @@ const saveRoundness = async (roundness: Roundness): Promise<boolean> => {
  * @returns Whether the setting was written.
  */
 const saveServerLanguage = async (language: Language | null): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ language }),
   }).catch(() => null);
 
@@ -1218,10 +1221,10 @@ const saveServerLanguage = async (language: Language | null): Promise<boolean> =
  * @returns Whether the setting was written.
  */
 const saveWayInMessage = async (wayInMessage: WayInMessage | null): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ wayInMessage }),
   }).catch(() => null);
 
@@ -1236,11 +1239,31 @@ const saveWayInMessage = async (wayInMessage: WayInMessage | null): Promise<bool
  * @returns Whether the setting was written.
  */
 const saveControlsConnectedApps = async (controlsConnectedApps: boolean): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ controlsConnectedApps }),
+  }).catch(() => null);
+
+  return response !== null && response.ok;
+};
+
+/**
+ * Turns finding who is on screen, or which songs play, on or off.
+ *
+ * @param finding - Which of the two to change, and to what.
+ * @returns Whether it was written.
+ */
+const saveOnScreenFinding = async (finding: {
+  findsFaces?: boolean;
+  findsSongs?: boolean;
+}): Promise<boolean> => {
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(finding),
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -1249,10 +1272,10 @@ const saveControlsConnectedApps = async (controlsConnectedApps: boolean): Promis
 const saveRequestReleaseTypes = async (
   requestReleaseTypes: readonly ReleaseType[],
 ): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ requestReleaseTypes }),
   }).catch(() => null);
 
@@ -1273,28 +1296,28 @@ const SplashscreenAnswerSchema = z.union([
 const saveSplashscreen = async (
   file: File,
 ): Promise<{ splashscreen: string } | { problem: string }> => {
-  const response = await fetch('/api/admin/splashscreen', {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': file.type },
+  const response = await fetch("/api/admin/splashscreen", {
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": file.type },
     body: file,
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: say('common.theServerCouldNotBeReached') };
+    return { problem: t("common.theServerCouldNotBeReached") };
   }
 
   const answer = SplashscreenAnswerSchema.safeParse(await response.json().catch(() => null));
 
-  if (response.ok && answer.success && 'splashscreen' in answer.data) {
+  if (response.ok && answer.success && "splashscreen" in answer.data) {
     return { splashscreen: answer.data.splashscreen };
   }
 
   return {
     problem:
-      answer.success && 'error' in answer.data
+      answer.success && "error" in answer.data
         ? answer.data.error
-        : say('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t("common.theServerAnsweredStatus", { status: response.status.toString() }),
   };
 };
 
@@ -1304,9 +1327,9 @@ const saveSplashscreen = async (
  * @returns Whether the server agreed.
  */
 const removeSplashscreen = async (): Promise<boolean> => {
-  const response = await fetch('/api/admin/splashscreen', {
-    method: 'DELETE',
-    credentials: 'same-origin',
+  const response = await fetch("/api/admin/splashscreen", {
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -1320,10 +1343,10 @@ const removeSplashscreen = async (): Promise<boolean> => {
  * @returns Whether it was saved.
  */
 const saveAllowedApps = async (allowedApps: AllowedApps): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ allowedApps }),
   }).catch(() => null);
 
@@ -1337,10 +1360,10 @@ const saveAllowedApps = async (allowedApps: AllowedApps): Promise<boolean> => {
  * @returns Whether it was saved.
  */
 const saveTrustedOrigins = async (trustedOrigins: readonly string[]): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ trustedOrigins }),
   }).catch(() => null);
 
@@ -1350,10 +1373,10 @@ const saveTrustedOrigins = async (trustedOrigins: readonly string[]): Promise<bo
 const saveShowsProfilesBeforeSignIn = async (
   showsProfilesBeforeSignIn: boolean,
 ): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ showsProfilesBeforeSignIn }),
   }).catch(() => null);
 
@@ -1369,10 +1392,10 @@ const saveShowsProfilesBeforeSignIn = async (
  * @returns Whether it was written.
  */
 const saveCertificationRegion = async (certificationRegion: string): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ certificationRegion }),
   }).catch(() => null);
 
@@ -1386,10 +1409,10 @@ const saveCertificationRegion = async (certificationRegion: string): Promise<boo
  * @returns Whether it was written.
  */
 const saveKeepsDownloadsForDays = async (keepsDownloadsForDays: number): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ keepsDownloadsForDays }),
   }).catch(() => null);
 
@@ -1397,10 +1420,10 @@ const saveKeepsDownloadsForDays = async (keepsDownloadsForDays: number): Promise
 };
 
 const savePreviewQuality = async (previewQuality: PreviewQuality): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ previewQuality }),
   }).catch(() => null);
 
@@ -1415,10 +1438,10 @@ const savePreviewQuality = async (previewQuality: PreviewQuality): Promise<boole
  * @returns Whether it was written.
  */
 const saveCatalogueKey = async (catalogueApiKey: string): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ catalogueApiKey }),
   }).catch(() => null);
 
@@ -1433,10 +1456,10 @@ const saveCatalogueKey = async (catalogueApiKey: string): Promise<boolean> => {
  * @returns Whether it was written.
  */
 const saveLastFmKey = async (lastFmKey: string): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ lastFmKey }),
   }).catch(() => null);
 
@@ -1450,10 +1473,10 @@ const saveLastFmKey = async (lastFmKey: string): Promise<boolean> => {
  * @returns Whether it was written.
  */
 const saveYouTubeKey = async (youTubeKey: string): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ youTubeKey }),
   }).catch(() => null);
 
@@ -1468,10 +1491,10 @@ const saveYouTubeKey = async (youTubeKey: string): Promise<boolean> => {
  * @returns Whether it was written.
  */
 const saveHardcoverKey = async (hardcoverKey: string): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ hardcoverKey }),
   }).catch(() => null);
 
@@ -1486,10 +1509,10 @@ const saveHardcoverKey = async (hardcoverKey: string): Promise<boolean> => {
  * @returns Whether it was written.
  */
 const saveAudioDbKey = async (audioDbKey: string): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ audioDbKey }),
   }).catch(() => null);
 
@@ -1504,10 +1527,10 @@ const saveAudioDbKey = async (audioDbKey: string): Promise<boolean> => {
  * @returns Whether it was written.
  */
 const saveOmdbKey = async (omdbKey: string): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ omdbKey }),
   }).catch(() => null);
 
@@ -1557,6 +1580,7 @@ export {
   saveTelemetryEnabled,
   saveUsesPushRelay,
   saveControlsConnectedApps,
+  saveOnScreenFinding,
   saveRequestReleaseTypes,
   saveAudioDbKey,
   saveLastFmKey,

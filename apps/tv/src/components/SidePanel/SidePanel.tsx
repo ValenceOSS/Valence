@@ -1,9 +1,9 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { SidePanelProps } from './SidePanel.types';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { SidePanelProps } from "./SidePanel.types";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const WIDTH = 720;
 
@@ -38,20 +38,20 @@ const SidePanel = ({ title, children, isOverAPage = false }: SidePanelProps) => 
   </>
 );
 
-SidePanel.displayName = 'SidePanel';
+SidePanel.displayName = "SidePanel";
 
 const styles = StyleSheet.create({
   panel: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     right: 0,
     bottom: 0,
     width: WIDTH,
     paddingTop: tokens.space.xl,
     paddingHorizontal: tokens.space.lg,
-    backgroundColor: 'rgba(12,12,12,0.92)',
+    backgroundColor: "rgba(12,12,12,0.92)",
   },
-  dim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.55)' },
+  dim: { ...StyleSheet.absoluteFill, backgroundColor: "rgba(0,0,0,0.55)" },
   sheet: {
     top: tokens.space.lg,
     right: tokens.space.lg,
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
-    fontWeight: '700',
+    fontWeight: "700",
     marginBottom: tokens.space.md,
     paddingHorizontal: tokens.space.md,
   },

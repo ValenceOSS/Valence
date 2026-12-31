@@ -1,17 +1,13 @@
-import { Button } from '@ValenceUI/Button';
-import { HistoryArrows } from '@ValenceUI/HistoryArrows';
-import { Icon } from '@ValenceUI/Icon';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { SidebarToggle } from '@ValenceUI/SidebarToggle';
-import {
-  Download as DownloadIcon,
-  CircleQuestion as CircleQuestionIcon,
-} from '@keyline-icons/react/fill';
-import { NotificationBell } from '@ValenceScreens/components/NotificationBell/NotificationBell';
-import { cn } from '@ValenceUI/cn';
-import { WindowControls } from './components/WindowControls/WindowControls';
-import type { WindowBarProps } from './WindowBar.types';
-import { say } from '@ValenceI18n/say';
+import { Download, CircleQuestion } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { HistoryArrows } from "@ValenceLabs/core/components/HistoryArrows/HistoryArrows";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { SidebarToggle } from "@ValenceLabs/core/components/SidebarToggle/SidebarToggle";
+import { NotificationBell } from "@ValenceScreens/components/NotificationBell/NotificationBell";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { WindowControls } from "./components/WindowControls/WindowControls";
+import type { WindowBarProps } from "./WindowBar.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The strip a frameless window draws along its own top, where the system would otherwise put one.
@@ -62,8 +58,8 @@ const WindowBar = ({
     data-slot="window-bar"
     data-over-dialogs
     className={cn(
-      'fixed inset-x-0 top-0 z-[60] flex h-[var(--valence-window-bar-height)] items-center justify-between border-b border-[var(--surface-line)] bg-[color-mix(in_oklab,var(--color-surface-raised)_88%,var(--color-surface))] ps-[var(--valence-window-bar-lead)] text-on-scrim [-webkit-app-region:drag] has-[[data-state=open]]:[-webkit-app-region:no-drag]',
-      frame === undefined ? 'pe-[var(--valence-window-bar-clearance)]' : null,
+      "fixed inset-x-0 top-0 z-[60] flex h-[var(--valence-window-bar-height)] items-center justify-between border-b border-line bg-[color-mix(in_oklab,var(--color-raised)_88%,var(--color-surface))] ps-[var(--valence-window-bar-lead)] text-text [-webkit-app-region:drag] has-[[data-state=open]]:[-webkit-app-region:no-drag]",
+      frame === undefined ? "pe-[var(--valence-window-bar-clearance)]" : null,
     )}
   >
     <div className="flex items-center gap-1 [-webkit-app-region:no-drag]">
@@ -73,8 +69,8 @@ const WindowBar = ({
           canGoForward={ways.canGoForward}
           onBack={ways.back}
           onForward={ways.forward}
-          backLabel={say('common.goBack')}
-          forwardLabel={say('screens.windowBar.goForward')}
+          backLabel={t("common.goBack")}
+          forwardLabel={t("screens.windowBar.goForward")}
           {...(keys === undefined ? {} : { backKeys: keys.back, forwardKeys: keys.forward })}
           className="[-webkit-app-region:no-drag]"
         />
@@ -95,48 +91,39 @@ const WindowBar = ({
       {onHelp === undefined ? null : (
         <Button
           variant="ghost"
-          size="none"
-          isIconOnly
-          label={say('common.help')}
+          size="xs"
+          icon={CircleQuestion}
+          label={t("common.help")}
           onClick={onHelp}
-          className="size-6 rounded-md"
-        >
-          <Icon of={CircleQuestionIcon} size={15} />
-        </Button>
+        />
       )}
 
-      {update === undefined || update.kind === 'none' ? null : update.kind === 'downloading' ? (
+      {update === undefined || update.kind === "none" ? null : update.kind === "downloading" ? (
         <div role="status" className="flex min-w-[5.75rem] flex-col gap-1 px-1">
           <span className="text-[0.6875rem] uppercase leading-none tracking-wide tabular-nums opacity-70">
-            {say('screens.windowBar.updatingPercent', { percent: update.percent.toString() })}
+            {t("screens.windowBar.updatingPercent", { percent: update.percent.toString() })}
           </span>
 
-          <ProgressBar
-            label={say('screens.windowBar.updatingPercent', { percent: update.percent.toString() })}
+          <Progress
+            label={t("screens.windowBar.updatingPercent", { percent: update.percent.toString() })}
             value={update.percent}
-            isFull
-            isThin
+            full
+            thin
           />
         </div>
       ) : (
         <Button
           variant="ghost"
-          size="none"
-          isIconOnly
+          size="xs"
+          icon={Download}
           label={
-            update.kind === 'failed'
-              ? say('screens.windowBar.retryUpdate')
-              : say('common.updateToVersion', { version: update.version })
+            update.kind === "failed"
+              ? t("screens.windowBar.retryUpdate")
+              : t("common.updateToVersion", { version: update.version })
           }
           onClick={onUpdate}
-          className={
-            update.kind === 'failed'
-              ? 'size-6 rounded-md text-danger'
-              : 'size-6 rounded-md text-success'
-          }
-        >
-          <Icon of={DownloadIcon} size={15} />
-        </Button>
+          className={update.kind === "failed" ? "text-error" : "text-success"}
+        />
       )}
 
       {frame === undefined ? null : (
@@ -151,6 +138,6 @@ const WindowBar = ({
   </div>
 );
 
-WindowBar.displayName = 'WindowBar';
+WindowBar.displayName = "WindowBar";
 
 export { WindowBar };

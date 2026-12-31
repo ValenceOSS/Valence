@@ -4,7 +4,7 @@ type Stored = Scalar | Stored[] | { [key: string]: Stored };
 
 type MediaRef = {
   id: string;
-  kind: 'film' | 'series' | 'episode' | 'artist' | 'album' | 'track' | 'book';
+  kind: "film" | "series" | "episode" | "artist" | "album" | "track" | "book";
   title: string;
   year: number | null;
   seriesId: string | null;
@@ -14,7 +14,7 @@ type MediaRef = {
   artist: string | null;
   album: string | null;
   externalIds: Partial<
-    Record<'tmdb' | 'tvdb' | 'imdb' | 'anilist' | 'mal' | 'musicbrainz' | 'isrc', string>
+    Record<"tmdb" | "tvdb" | "imdb" | "anilist" | "mal" | "musicbrainz" | "isrc", string>
   >;
 };
 
@@ -65,7 +65,7 @@ type PlaylistContents = {
 
 type CatalogueHit = {
   catalogueId: string;
-  kind: 'film' | 'series' | 'album' | 'track';
+  kind: "film" | "series" | "album" | "track";
   title: string;
   year: number | null;
   artist: string | null;
@@ -75,7 +75,7 @@ type CatalogueHit = {
 
 type Reading = { profileId: string };
 
-type AlbumOrder = 'added' | 'title' | 'artist' | 'year' | 'recentlyPlayed' | 'mostPlayed' | 'rated';
+type AlbumOrder = "added" | "title" | "artist" | "year" | "recentlyPlayed" | "mostPlayed" | "rated";
 
 type AlbumAsk = {
   order: AlbumOrder;
@@ -96,7 +96,7 @@ type Kept = { isKept: boolean };
 type NowPlaying = { trackId: string; client: string };
 
 type FetchInit = {
-  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   headers?: Record<string, string>;
   body?: string;
   form?: Record<string, FormPart>;
@@ -141,25 +141,25 @@ type ValenceHost = {
   };
   crypto: {
     hmac: (
-      algorithm: 'sha1' | 'sha256' | 'sha512',
+      algorithm: "sha1" | "sha256" | "sha512",
       key: string,
       message: string,
-      encoding?: 'hex' | 'base64',
+      encoding?: "hex" | "base64",
     ) => Promise<string>;
     equal: (left: string, right: string) => Promise<boolean>;
     digest: (
-      algorithm: 'md5' | 'sha1' | 'sha256' | 'sha512',
+      algorithm: "md5" | "sha1" | "sha256" | "sha512",
       message: string,
-      encoding?: 'hex' | 'base64',
-      messageEncoding?: 'utf8' | 'base64',
+      encoding?: "hex" | "base64",
+      messageEncoding?: "utf8" | "base64",
     ) => Promise<string>;
-    random: (bytes: number, encoding?: 'hex' | 'base64') => Promise<string>;
+    random: (bytes: number, encoding?: "hex" | "base64") => Promise<string>;
     verify: (
-      algorithm: 'ed25519' | 'rsa-sha256' | 'ecdsa-sha256',
+      algorithm: "ed25519" | "rsa-sha256" | "ecdsa-sha256",
       publicKey: string,
       message: string,
       signature: string,
-      signatureEncoding?: 'hex' | 'base64',
+      signatureEncoding?: "hex" | "base64",
     ) => Promise<boolean>;
   };
   time: {
@@ -176,18 +176,18 @@ type ValenceHost = {
     ) => Promise<{ accessToken: string; expiresAt: string | null; account: string | null } | null>;
     disconnect: (profileId: string, provider: string) => Promise<void>;
   };
-  profiles: { list: () => Promise<{ id: string; name: string }[]> };
+  profiles: { list: () => Promise<{ id: string; name: string; isChild: boolean }[]> };
   library: {
     get: (mediaId: string, reading?: Reading) => Promise<MediaRef | null>;
-    search: (query: string, kinds?: MediaRef['kind'][], reading?: Reading) => Promise<MediaRef[]>;
+    search: (query: string, kinds?: MediaRef["kind"][], reading?: Reading) => Promise<MediaRef[]>;
     findByExternalId: (
-      source: keyof MediaRef['externalIds'],
+      source: keyof MediaRef["externalIds"],
       id: string,
       reading?: Reading,
     ) => Promise<MediaRef[]>;
     episodes: (seriesId: string, reading?: Reading) => Promise<MediaRef[]>;
     list: (
-      ask: { kind: MediaRef['kind']; after?: string | undefined; limit?: number | undefined },
+      ask: { kind: MediaRef["kind"]; after?: string | undefined; limit?: number | undefined },
       reading?: Reading,
     ) => Promise<LibraryPage>;
     children: (id: string, reading?: Reading) => Promise<MediaRef[]>;
@@ -200,14 +200,14 @@ type ValenceHost = {
     state: (profileId: string, mediaIds: string[]) => Promise<ViewingState[]>;
     favourite: (profileId: string, mediaId: string, isFavourite: boolean) => Promise<Kept>;
     rate: (profileId: string, mediaId: string, stars: number | null) => Promise<Kept>;
-    favourites: (profileId: string, kind: 'track' | 'artist') => Promise<string[]>;
+    favourites: (profileId: string, kind: "track" | "artist") => Promise<string[]>;
   };
   requests: {
-    searchCatalogue: (query: string, kind: CatalogueHit['kind']) => Promise<CatalogueHit[]>;
+    searchCatalogue: (query: string, kind: CatalogueHit["kind"]) => Promise<CatalogueHit[]>;
     create: (
       profileId: string,
-      hit: Pick<CatalogueHit, 'catalogueId' | 'kind'>,
-    ) => Promise<{ status: 'made' | 'already' | 'refused' }>;
+      hit: Pick<CatalogueHit, "catalogueId" | "kind">,
+    ) => Promise<{ status: "made" | "already" | "refused" }>;
     missingAlbums: (
       profileId: string,
       playlistId: string,

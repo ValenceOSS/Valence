@@ -1,14 +1,16 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { SelectField } from '@ValenceUI/SelectField';
-import { TextField } from '@ValenceUI/TextField';
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
-import { valenceUserAgent } from '@ValenceCore/network/valenceUserAgent';
-import { say } from '@ValenceI18n/say';
-import { XTREAM_USER_AGENTS } from './XTREAM_USER_AGENTS';
-import type { XtreamUserAgentFieldProps } from './XtreamUserAgentField.types';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { aboutQueries } from "@ValenceClient/query/aboutQueries";
+import { valenceUserAgent } from "@ValenceCore/network/valenceUserAgent";
+import { t } from "@ValenceI18n/t";
+import { XTREAM_USER_AGENTS } from "./XTREAM_USER_AGENTS";
+import type { XtreamUserAgentFieldProps } from "./XtreamUserAgentField.types";
 
-type UserAgentChoice = 'valence' | 'vlc' | 'chrome' | 'custom';
+type UserAgentChoice = "valence" | "vlc" | "chrome" | "custom";
 
 /**
  * Which of the offered user agents one is, or that it is one of its own.
@@ -18,12 +20,12 @@ type UserAgentChoice = 'valence' | 'vlc' | 'chrome' | 'custom';
  */
 const userAgentChoiceOf = (userAgent: string | null): UserAgentChoice =>
   userAgent === null
-    ? 'valence'
+    ? "valence"
     : userAgent === XTREAM_USER_AGENTS.vlc
-      ? 'vlc'
+      ? "vlc"
       : userAgent === XTREAM_USER_AGENTS.chrome
-        ? 'chrome'
-        : 'custom';
+        ? "chrome"
+        : "custom";
 
 /**
  * The user agent a choice and what was typed for a custom one come to.
@@ -33,10 +35,10 @@ const userAgentChoiceOf = (userAgent: string | null): UserAgentChoice =>
  * @returns The user agent, or nothing for Valence's own, which a custom one left empty is too.
  */
 const userAgentOf = (choice: UserAgentChoice, typed: string): string | null =>
-  choice === 'valence'
+  choice === "valence"
     ? null
-    : choice === 'custom'
-      ? typed.trim() === ''
+    : choice === "custom"
+      ? typed.trim() === ""
         ? null
         : typed.trim()
       : XTREAM_USER_AGENTS[choice];
@@ -54,63 +56,59 @@ const XtreamUserAgentField = ({ initial, onChange }: XtreamUserAgentFieldProps) 
   const ourVersion = about.data?.version ?? null;
   const [choice, setChoice] = useState<UserAgentChoice>(() => userAgentChoiceOf(initial));
   const [typed, setTyped] = useState(() =>
-    userAgentChoiceOf(initial) === 'custom' ? (initial ?? '') : '',
+    userAgentChoiceOf(initial) === "custom" ? (initial ?? "") : "",
   );
 
   return (
     <>
-      <SelectField
-        label={say('screens.adminArea.xtreamUserAgentField.userAgent')}
-        description={say(
-          'screens.adminArea.xtreamUserAgentField.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn',
+      <Field
+        label={t("screens.adminArea.xtreamUserAgentField.userAgent")}
+        description={t(
+          "screens.adminArea.xtreamUserAgentField.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn",
         )}
-        options={[
-          {
-            id: 'valence',
-            label: say('common.valence'),
-            ...(ourVersion === null ? {} : { detail: valenceUserAgent(ourVersion) }),
-          },
-          {
-            id: 'vlc',
-            label: say('screens.adminArea.xtreamUserAgentField.vlc'),
-            detail: XTREAM_USER_AGENTS.vlc,
-          },
-          {
-            id: 'chrome',
-            label: say('common.chrome'),
-            detail: (
-              <span className="block max-w-60 truncate" title={XTREAM_USER_AGENTS.chrome}>
-                {XTREAM_USER_AGENTS.chrome}
-              </span>
-            ),
-          },
-          { id: 'custom', label: say('screens.adminArea.addLibraryDialog.custom') },
-        ]}
-        value={choice}
-        showsDetail
-        onSelect={(next) => {
-          const chosen: UserAgentChoice =
-            next === 'vlc' || next === 'chrome' || next === 'custom' ? next : 'valence';
+      >
+        <Select
+          value={choice}
+          showDetail
+          onValueChange={(next) => {
+            const chosen: UserAgentChoice =
+              next === "vlc" || next === "chrome" || next === "custom" ? next : "valence";
 
-          setChoice(chosen);
-          onChange(userAgentOf(chosen, typed));
-        }}
-      />
-      {choice === 'custom' ? (
-        <TextField
-          label={say('screens.adminArea.xtreamUserAgentField.userAgentToSend')}
-          value={typed}
-          onValueChange={(value) => {
-            setTyped(value);
-            onChange(userAgentOf('custom', value));
+            setChoice(chosen);
+            onChange(userAgentOf(chosen, typed));
           }}
-          autoComplete="off"
-        />
+        >
+          <SelectItem
+            value="valence"
+            detail={ourVersion === null ? undefined : valenceUserAgent(ourVersion)}
+          >
+            {t("common.valence")}
+          </SelectItem>
+          <SelectItem value="vlc" detail={XTREAM_USER_AGENTS.vlc}>
+            {t("screens.adminArea.xtreamUserAgentField.vlc")}
+          </SelectItem>
+          <SelectItem value="chrome" detail={XTREAM_USER_AGENTS.chrome}>
+            {t("common.chrome")}
+          </SelectItem>
+          <SelectItem value="custom">{t("screens.adminArea.addLibraryDialog.custom")}</SelectItem>
+        </Select>
+      </Field>
+      {choice === "custom" ? (
+        <Field label={t("screens.adminArea.xtreamUserAgentField.userAgentToSend")}>
+          <Input
+            value={typed}
+            onValueChange={(value) => {
+              setTyped(value);
+              onChange(userAgentOf("custom", value));
+            }}
+            autoComplete="off"
+          />
+        </Field>
       ) : null}
     </>
   );
 };
 
-XtreamUserAgentField.displayName = 'XtreamUserAgentField';
+XtreamUserAgentField.displayName = "XtreamUserAgentField";
 
 export { XtreamUserAgentField };

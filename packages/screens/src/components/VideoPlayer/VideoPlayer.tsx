@@ -1,186 +1,192 @@
-import { useQualityLimit } from '@ValenceClient/streams/useQualityLimit';
-import { manifestToLoad } from '@ValenceScreens/playback/manifestToLoad';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { Icon } from '@ValenceUI/Icon';
-import { AnimatePresence, motion, useDragControls } from 'motion/react';
-import { gainFor } from '@ValenceCore/functions/gainFor';
-import {
-  Cast as CastIcon,
-  PictureInPicture as PictureInPictureIcon,
-  X as XIcon,
-} from '@keyline-icons/react';
-import { SkipForward as SkipForwardFilledIcon } from '@keyline-icons/react/fill';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Spinner } from '@ValenceUI/Spinner';
-import { useNowPlaying } from '@ValenceScreens/playback/useNowPlaying';
-import { useDiscordPresence } from '@ValenceScreens/playback/useDiscordPresence';
-import { useAutoQuality } from '@ValenceScreens/playback/useAutoQuality';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { VideoSurface } from '@ValenceUI/VideoSurface';
-import { SubtitleCues } from '@ValenceScreens/components/SubtitleCues/SubtitleCues';
-import { useSubtitleFetching } from '@ValenceScreens/playback/useSubtitleFetching';
-import { isTheDesktopClient } from '@ValenceScreens/desktop/theDesktopShell';
-import { detectFromBrowser } from '@ValenceClient/playback/detectFromBrowser';
-import { castDeviceProfile } from '@ValenceClient/playback/castDeviceProfile';
-import { useSavedPlaceToKeep } from '@ValenceClient/playback/useSavedPlaceToKeep';
-import { castAddressOf } from '@ValenceClient/playback/castAddressOf';
-import { qualityStepCostsFor } from '@ValenceClient/playback/qualityStepCostsFor';
-import { bufferFor } from '@ValenceClient/playback/bufferFor';
-import { rungOfHeight } from '@ValenceClient/playback/rungOfHeight';
-import { stepsThatSaveNothing } from '@ValenceClient/playback/stepsThatSaveNothing';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { onPresenceEvent } from '@ValenceClient/presence/presenceEvents';
+import { useQualityLimit } from "@ValenceClient/streams/useQualityLimit";
+import { manifestToLoad } from "@ValenceScreens/playback/manifestToLoad";
+import { useMayFindSubtitles } from "@ValenceClient/session/useMayFindSubtitles";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { AnimatePresence, motion, useDragControls } from "motion/react";
+import { gainFor } from "@ValenceCore/functions/gainFor";
+import { Cast as CastIcon, PictureInPicture as PictureInPictureIcon } from "@keyline-icons/react";
+import { SkipForward as SkipForwardFilledIcon } from "@keyline-icons/react/fill";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { useNowPlaying } from "@ValenceScreens/playback/useNowPlaying";
+import { useDiscordPresence } from "@ValenceScreens/playback/useDiscordPresence";
+import { useAutoQuality } from "@ValenceScreens/playback/useAutoQuality";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { VideoSurface } from "@ValenceLabs/core/components/VideoSurface/VideoSurface";
+import { SubtitleCues } from "@ValenceScreens/components/SubtitleCues/SubtitleCues";
+import { useSubtitleFetching } from "@ValenceScreens/playback/useSubtitleFetching";
+import { isTheDesktopClient } from "@ValenceScreens/desktop/theDesktopShell";
+import { detectFromBrowser } from "@ValenceClient/playback/detectFromBrowser";
+import { castDeviceProfile } from "@ValenceClient/playback/castDeviceProfile";
+import { useSavedPlaceToKeep } from "@ValenceClient/playback/useSavedPlaceToKeep";
+import { castAddressOf } from "@ValenceClient/playback/castAddressOf";
+import { qualityStepCostsFor } from "@ValenceClient/playback/qualityStepCostsFor";
+import { bufferFor } from "@ValenceClient/playback/bufferFor";
+import { rungOfHeight } from "@ValenceClient/playback/rungOfHeight";
+import { stepsThatSaveNothing } from "@ValenceClient/playback/stepsThatSaveNothing";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { onPresenceEvent } from "@ValenceClient/presence/presenceEvents";
 import {
   startPlaybackSession,
   stopPlaybackSession,
   stopWatching,
   heartbeatPlaybackSession,
   sendPresenceHeartbeat,
-} from '@ValenceClient/playback/startPlaybackSession';
-import { attachShaka, CRITICAL } from '@ValenceScreens/playback/attachShaka';
-import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
-import type { DeliveredFormat } from '@ValenceScreens/playback/attachShaka';
-import { PlaybackEngineErrorSchema } from '@ValenceClient/playback/PlaybackEngineErrorSchema';
+} from "@ValenceClient/playback/startPlaybackSession";
+import { attachShaka, CRITICAL } from "@ValenceScreens/playback/attachShaka";
+import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from "react";
+import type { DeliveredFormat } from "@ValenceScreens/playback/attachShaka";
+import { PlaybackEngineErrorSchema } from "@ValenceClient/playback/PlaybackEngineErrorSchema";
 import {
   watchCastState,
   isReachableOrigin,
   promptForDevice,
   absoluteStreamUrl,
-} from '@ValenceScreens/playback/castPlayback';
-import { handOverToDevice } from '@ValenceScreens/playback/handOverToDevice';
-import { loadCastSender, castStateOf, castStream } from '@ValenceScreens/playback/castSender';
-import { followCastPosition } from '@ValenceScreens/playback/followCastPosition';
-import { applyVolumeBoost } from '@ValenceScreens/playback/volumeBoost';
-import { hasFinePointer } from '@ValenceUI/hasFinePointer';
-import { aLeaveWorthHiding } from '@ValenceScreens/playback/aLeaveWorthHiding';
-import { hasReachedTheEnd } from '@ValenceClient/playback/hasReachedTheEnd';
-import { theReadiedEpisode } from '@ValenceClient/playback/theReadiedEpisode';
-import { beginReadiedSession } from '@ValenceClient/playback/beginReadiedSession';
-import { isTimeToReadyAhead } from '@ValenceClient/playback/isTimeToReadyAhead';
-import { soundtrackToAsk } from '@ValenceClient/playback/soundtrackToAsk';
-import { tapZoneOf } from '@ValenceClient/playback/tapZoneOf';
-import type { TapZone } from '@ValenceClient/playback/tapZoneOf';
-import { fadeBeforeTheEnd } from '@ValenceClient/playback/fadeBeforeTheEnd';
-import { fadeAfterTheStart } from '@ValenceClient/playback/fadeAfterTheStart';
-import { whatIsPlaying } from '@ValenceScreens/playback/whatIsPlaying';
-import { SKIP_SECONDS } from './components/PlayerControls/PlayerControls.types';
-import { fetchTrickplay } from '@ValenceClient/playback/fetchTrickplay';
-import { popOutWithCaptions } from '@ValenceScreens/playback/popOutWithCaptions';
-import { captureFrame } from '@ValenceScreens/playback/captureFrame';
-import { readPlaybackHealth, bufferedAhead } from '@ValenceScreens/playback/readPlaybackHealth';
+} from "@ValenceScreens/playback/castPlayback";
+import { handOverToDevice } from "@ValenceScreens/playback/handOverToDevice";
+import { loadCastSender, castStateOf, castStream } from "@ValenceScreens/playback/castSender";
+import { followCastPosition } from "@ValenceScreens/playback/followCastPosition";
+import { hasFinePointer } from "@ValenceLabs/core/functions/hasFinePointer";
+import { aLeaveWorthHiding } from "@ValenceScreens/playback/aLeaveWorthHiding";
+import { hasReachedTheEnd } from "@ValenceClient/playback/hasReachedTheEnd";
+import { theReadiedEpisode } from "@ValenceClient/playback/theReadiedEpisode";
+import { beginReadiedSession } from "@ValenceClient/playback/beginReadiedSession";
+import { isTimeToReadyAhead } from "@ValenceClient/playback/isTimeToReadyAhead";
+import { soundtrackToAsk } from "@ValenceClient/playback/soundtrackToAsk";
+import { tapZoneOf } from "@ValenceClient/playback/tapZoneOf";
+import type { TapZone } from "@ValenceClient/playback/tapZoneOf";
+import { fadeBeforeTheEnd } from "@ValenceClient/playback/fadeBeforeTheEnd";
+import { fadeAfterTheStart } from "@ValenceClient/playback/fadeAfterTheStart";
+import { whatIsPlaying } from "@ValenceScreens/playback/whatIsPlaying";
+import { SKIP_SECONDS } from "./components/PlayerControls/PlayerControls.types";
+import { fetchTrickplay } from "@ValenceClient/playback/fetchTrickplay";
+import { popOutWithCaptions } from "@ValenceScreens/playback/popOutWithCaptions";
+import { captureFrame } from "@ValenceScreens/playback/captureFrame";
+import { readPlaybackHealth, bufferedAhead } from "@ValenceScreens/playback/readPlaybackHealth";
 import {
   fetchSubtitleTracks,
   subtitleTrackUrl,
   defaultTrackId,
   trackForLanguage,
   SUBTITLES_OFF,
-} from '@ValenceClient/playback/fetchSubtitles';
+} from "@ValenceClient/playback/fetchSubtitles";
 import {
   readCaptionStyle,
   saveCaptionStyle,
   DEFAULT_CAPTION_STYLE,
-} from '@ValenceClient/playback/captionStyle';
+} from "@ValenceClient/playback/captionStyle";
 import {
   readQualityPreference,
   saveQualityPreference,
-} from '@ValenceClient/playback/qualityPreference';
-import { fetchSegments, skippableAt, describeSkip } from '@ValenceClient/playback/fetchSegments';
-import { useSkippingIntros } from '@ValenceClient/playback/useSkippingIntros';
-import { fetchChapters } from '@ValenceClient/playback/fetchChapters';
-import { ContentAdvisory } from '@ValenceScreens/components/VideoPlayer/components/ContentAdvisory/ContentAdvisory';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
-import { nextEpisodeOfferAt } from '@ValenceClient/playback/nextEpisodeOfferAt';
-import { segmentAt } from '@ValenceClient/playback/segmentAt';
-import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
-import { REPORT_EVERY_MILLISECONDS } from '@ValenceClient/playback/watchProgress';
-import { createProgressReporter } from '@ValenceClient/playback/createProgressReporter';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
+} from "@ValenceClient/playback/qualityPreference";
+import { fetchSegments, skippableAt, describeSkip } from "@ValenceClient/playback/fetchSegments";
+import { useSkippingIntros } from "@ValenceClient/playback/useSkippingIntros";
+import { fetchChapters } from "@ValenceClient/playback/fetchChapters";
+import { ContentAdvisory } from "@ValenceScreens/components/VideoPlayer/components/ContentAdvisory/ContentAdvisory";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
+import { nextEpisodeOfferAt } from "@ValenceClient/playback/nextEpisodeOfferAt";
+import { segmentAt } from "@ValenceClient/playback/segmentAt";
+import { nextEpisode } from "@ValenceCore/functions/nextEpisode";
+import { REPORT_EVERY_MILLISECONDS } from "@ValenceClient/playback/watchProgress";
+import { createProgressReporter } from "@ValenceClient/playback/createProgressReporter";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import {
   readPlaybackPreferences,
   writePlaybackPreferences,
-} from '@ValenceScreens/playback/playbackPreferences';
-import { describeAudioTrack, selectAudioStream } from '@ValenceCore/functions/describeTrack';
-import { listAvailableQualitySteps } from '@ValenceCore/functions/listAvailableQualitySteps';
-import { originalLabel } from '@ValenceCore/functions/originalLabel';
-import { sharpestStepOf } from '@ValenceCore/functions/sharpestStepOf';
-import { qualityToAsk } from '@ValenceClient/playback/qualityToAsk';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { TrickplayPreview } from './components/TrickplayPreview/TrickplayPreview';
-import { PlayerControls } from './components/PlayerControls/PlayerControls';
-import { StreamStats } from './components/StreamStats/StreamStats';
-import { cn } from '@ValenceUI/cn';
-import { Toaster } from '@ValenceUI/Toaster';
-import { notify } from '@ValenceUI/notify';
-import { useFollowTheRoom } from '@ValenceClient/party/useFollowTheRoom';
-import type { RoomPlayer } from '@ValenceClient/party/RoomPlayer';
-import type { Trickplay } from '@ValenceClient/playback/fetchTrickplay';
-import type { DrawnPicture, PoppedOut } from '@ValenceScreens/playback/popOutWithCaptions';
-import type { CastState } from '@ValenceScreens/playback/castPlayback.types';
-import { describePlaying } from './describePlaying';
-import { PausedScreen } from './components/PausedScreen/PausedScreen';
-import { StageCue } from './components/StageCue/StageCue';
-import { TrickplayFrame } from './components/TrickplayFrame/TrickplayFrame';
-import type { StageCueProps } from './components/StageCue/StageCue.types';
-import { NextEpisodeCard } from './components/NextEpisodeCard/NextEpisodeCard';
-import type { CastContext } from '@ValenceScreens/playback/castSender.types';
-import { aKeptSession } from '@ValenceClient/downloads/aKeptSession';
-import { sourceForAFile, trickplayForAFile } from '@ValenceClient/downloads/keepingFiles';
-import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
-import { isOfflineNow } from '@ValenceClient/offline/isOfflineNow';
-import { holdWatching } from '@ValenceClient/playback/holdWatching';
-import type { StartedSession } from '@ValenceClient/playback/startPlaybackSession';
-import { whatToConvertNext } from '@ValenceClient/playback/whatToConvertNext';
-import type { Converted } from '@ValenceContracts/schemas/Converted';
-import type { MediaDetail } from '@ValenceContracts/schemas/Library';
-import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
-import type { PlaybackHealth, StatsReading } from './components/StreamStats/StreamStats.types';
-import { keepRecent } from '@ValenceCore/functions/keepRecent';
-import { probeThroughput } from '@ValenceScreens/playback/probeThroughput';
-import type { QualityPreference } from '@ValenceClient/playback/qualityPreference';
-import type { AutoRung } from '@ValenceClient/playback/decideAutoQuality';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import type { PlayerState, VideoPlayerProps } from './VideoPlayer.types';
-import { ProblemScreen } from './components/ProblemScreen/ProblemScreen';
-import { describePlaybackProblem } from '@ValenceClient/playback/describePlaybackProblem';
-import { describeProblemDetails } from '@ValenceClient/playback/describeProblemDetails';
-import { problemOfAFault } from '@ValenceClient/playback/problemOfAFault';
-import { recoverOrGiveUp } from '@ValenceClient/playback/recoverOrGiveUp';
-import type { Recoveries } from '@ValenceClient/playback/recoverOrGiveUp';
-import { followPlace } from '@ValenceScreens/playback/followPlace';
-import type { FollowedPlace } from '@ValenceScreens/playback/followPlace';
-import { reportWhatStopped } from '@ValenceClient/playback/reportWhatStopped';
-import { reportPlaybackNote } from '@ValenceClient/playback/reportPlaybackNote';
-import { reconnectOrGiveUp } from '@ValenceClient/playback/reconnectOrGiveUp';
-import { theRefusedOrigins } from '@ValenceClient/playback/theRefusedOrigins';
-import { originElsewhere } from '@ValenceClient/playback/originElsewhere';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { refusedByPolicy } from '@ValenceScreens/playback/refusedByPolicy';
-import type { PlaybackStartReason } from '@ValenceContracts/schemas/PlaybackStartReason';
-import { useKeepsTheScreenOn } from '@ValenceScreens/playback/useKeepsTheScreenOn';
-import { waitForTheServer } from '@ValenceClient/session/waitForTheServer';
-import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
-import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
-import { FindSubtitlesDialog } from '@ValenceScreens/components/FindSubtitlesDialog/FindSubtitlesDialog';
-import { PlayOnDialog } from '@ValenceScreens/components/PlayOnDialog/PlayOnDialog';
-import { useVideoDevices } from '@ValenceClient/video/useVideoDevices';
-import { PictureCanvas } from '@ValenceUI/PictureCanvas';
-import { attachEngine } from '@ValenceScreens/playback/engine/attachEngine';
-import { attachRemux } from '@ValenceScreens/playback/engine/attachRemux';
-import { faultOf } from '@ValenceScreens/playback/engine/faultOf';
-import { chooseBrowserRoute } from '@ValenceClient/playback/chooseBrowserRoute';
-import { readEngineSupport } from '@ValenceScreens/playback/readEngineSupport';
-import { withTheEngine } from '@ValenceClient/playback/withTheEngine';
-import { isPlayedNatively } from '@ValenceClient/playback/isPlayedNatively';
-import { isStreamedNatively } from '@ValenceClient/playback/isStreamedNatively';
-import { naturalAudioStreamIndex } from '@ValenceCore/functions/naturalAudioStreamIndex';
-import type { EngineStats } from '@ValenceScreens/playback/engine/EngineStats';
-import type { EngineFault } from '@ValenceContracts/schemas/EngineFault';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
+} from "@ValenceScreens/playback/playbackPreferences";
+import { describeAudioTrack, selectAudioStream } from "@ValenceCore/functions/describeTrack";
+import { listAvailableQualitySteps } from "@ValenceCore/functions/listAvailableQualitySteps";
+import { originalLabel } from "@ValenceCore/functions/originalLabel";
+import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
+import { qualityToAsk } from "@ValenceClient/playback/qualityToAsk";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ScreenTimeLeft } from "@ValenceScreens/components/ScreenTimeLeft/ScreenTimeLeft";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { TrickplayPreview } from "./components/TrickplayPreview/TrickplayPreview";
+import { PlayerControls } from "./components/PlayerControls/PlayerControls";
+import { StreamStats } from "./components/StreamStats/StreamStats";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { dismiss } from "@ValenceLabs/core/components/Toast/dismiss";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { say as toast } from "@ValenceLabs/core/components/Toast/say";
+import { MediaPlayerHeading } from "@ValenceLabs/core/components/MediaPlayerHeading/MediaPlayerHeading";
+import { Toaster } from "@ValenceLabs/core/components/Toaster/Toaster";
+import { useFollowTheRoom } from "@ValenceClient/party/useFollowTheRoom";
+import type { RoomPlayer } from "@ValenceClient/party/RoomPlayer";
+import type { Trickplay } from "@ValenceClient/playback/fetchTrickplay";
+import type { DrawnPicture, PoppedOut } from "@ValenceScreens/playback/popOutWithCaptions";
+import type { CastState } from "@ValenceScreens/playback/castPlayback.types";
+import { describePlaying } from "./describePlaying";
+import { PausedScreen } from "./components/PausedScreen/PausedScreen";
+import { OnScreenMenu } from "./components/OnScreenMenu/OnScreenMenu";
+import { OnScreenStrip } from "./components/OnScreenStrip/OnScreenStrip";
+import { PLAYER_TOASTS } from "@ValenceScreens/components/VideoPlayer/PLAYER_TOASTS";
+import { onScreenAt } from "@ValenceClient/playback/onScreenAt";
+import { useOnScreen } from "@ValenceClient/playback/useOnScreen";
+import { StageCue } from "./components/StageCue/StageCue";
+import { TrickplayFrame } from "./components/TrickplayFrame/TrickplayFrame";
+import type { StageCueProps } from "./components/StageCue/StageCue.types";
+import { NextEpisodeCard } from "./components/NextEpisodeCard/NextEpisodeCard";
+import type { CastContext } from "@ValenceScreens/playback/castSender.types";
+import { aKeptSession } from "@ValenceClient/downloads/aKeptSession";
+import { sourceForAFile, trickplayForAFile } from "@ValenceClient/downloads/keepingFiles";
+import { useOfflineMode } from "@ValenceClient/offline/useOfflineMode";
+import { isOfflineNow } from "@ValenceClient/offline/isOfflineNow";
+import { holdWatching } from "@ValenceClient/playback/holdWatching";
+import type { StartedSession } from "@ValenceClient/playback/startPlaybackSession";
+import { whatToConvertNext } from "@ValenceClient/playback/whatToConvertNext";
+import type { Converted } from "@ValenceContracts/schemas/Converted";
+import type { MediaDetail } from "@ValenceContracts/schemas/Library";
+import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
+import type { PlaybackHealth, StatsReading } from "./components/StreamStats/StreamStats.types";
+import { keepRecent } from "@ValenceCore/functions/keepRecent";
+import { probeThroughput } from "@ValenceScreens/playback/probeThroughput";
+import type { QualityPreference } from "@ValenceClient/playback/qualityPreference";
+import type { AutoRung } from "@ValenceClient/playback/decideAutoQuality";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import type { PlayerState, VideoPlayerProps } from "./VideoPlayer.types";
+import { ProblemScreen } from "./components/ProblemScreen/ProblemScreen";
+import { describePlaybackProblem } from "@ValenceClient/playback/describePlaybackProblem";
+import { describeProblemDetails } from "@ValenceClient/playback/describeProblemDetails";
+import { problemOfAFault } from "@ValenceClient/playback/problemOfAFault";
+import { recoverOrGiveUp } from "@ValenceClient/playback/recoverOrGiveUp";
+import type { Recoveries } from "@ValenceClient/playback/recoverOrGiveUp";
+import { followPlace } from "@ValenceScreens/playback/followPlace";
+import type { FollowedPlace } from "@ValenceScreens/playback/followPlace";
+import { reportWhatStopped } from "@ValenceClient/playback/reportWhatStopped";
+import { reportPlaybackNote } from "@ValenceClient/playback/reportPlaybackNote";
+import { reconnectOrGiveUp } from "@ValenceClient/playback/reconnectOrGiveUp";
+import { theRefusedOrigins } from "@ValenceClient/playback/theRefusedOrigins";
+import { originElsewhere } from "@ValenceClient/playback/originElsewhere";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { refusedByPolicy } from "@ValenceScreens/playback/refusedByPolicy";
+import type { PlaybackStartReason } from "@ValenceContracts/schemas/PlaybackStartReason";
+import { useKeepsTheScreenOn } from "@ValenceScreens/playback/useKeepsTheScreenOn";
+import { useVolumeBoost } from "@ValenceScreens/playback/useVolumeBoost";
+import { canBoostVolume } from "@ValenceClient/playback/canBoostVolume";
+import { waitForTheServer } from "@ValenceClient/session/waitForTheServer";
+import { theBuildInfo } from "@ValenceClient/about/theBuildInfo";
+import type { PlaybackProblem } from "@ValenceContracts/schemas/PlaybackProblem";
+import { FindSubtitlesDialog } from "@ValenceScreens/components/FindSubtitlesDialog/FindSubtitlesDialog";
+import { PlayOnDialog } from "@ValenceScreens/components/PlayOnDialog/PlayOnDialog";
+import { useVideoDevices } from "@ValenceClient/video/useVideoDevices";
+import { PictureCanvas } from "@ValenceLabs/core/components/PictureCanvas/PictureCanvas";
+import { attachEngine } from "@ValenceScreens/playback/engine/attachEngine";
+import { attachRemux } from "@ValenceScreens/playback/engine/attachRemux";
+import { faultOf } from "@ValenceScreens/playback/engine/faultOf";
+import { chooseBrowserRoute } from "@ValenceClient/playback/chooseBrowserRoute";
+import { readEngineSupport } from "@ValenceScreens/playback/readEngineSupport";
+import { withTheEngine } from "@ValenceClient/playback/withTheEngine";
+import { isPlayedNatively } from "@ValenceClient/playback/isPlayedNatively";
+import { isStreamedNatively } from "@ValenceClient/playback/isStreamedNatively";
+import { naturalAudioStreamIndex } from "@ValenceCore/functions/naturalAudioStreamIndex";
+import type { EngineStats } from "@ValenceScreens/playback/engine/EngineStats";
+import type { EngineFault } from "@ValenceContracts/schemas/EngineFault";
+import { t } from "@ValenceI18n/t";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 type FullscreenTarget = {
   requestFullscreen?: () => Promise<void>;
 };
@@ -209,11 +215,9 @@ const LADDER_READ_EVERY_MILLISECONDS = 2000;
 
 const STALL_BEFORE_SAYING_SO_MS = 400;
 
-const PLAYER_TOASTS = 'player';
-
 const ASK_FOR_FRAMES_AGAIN_EVERY_MS = 10_000;
 
-const ADMIN_NOTICE = 'admin-notice';
+const ADMIN_NOTICE = "admin-notice";
 
 const PICTURE_WATCH_MS = 2000;
 
@@ -239,11 +243,11 @@ const BACK_WHERE_IT_WAS_WITHIN_SECONDS = 1;
 
 const ELEMENT_COULD_NOT_READ = 4;
 
-const PARTY_NOTICE = 'party-notice';
+const PARTY_NOTICE = "party-notice";
 
-const INTRO_NOTICE = 'intro-notice';
+const INTRO_NOTICE = "intro-notice";
 
-const CAST_NOTICE = 'cast-notice';
+const CAST_NOTICE = "cast-notice";
 
 const JUMP_SECONDS = 30;
 
@@ -268,18 +272,18 @@ const MOST_FRAME_SKEW_SECONDS = 30;
  */
 const waitingWord = (names: readonly string[]): string => {
   if (names.length === 0) {
-    return say('screens.videoPlayer.gettingTheRoomInStep');
+    return t("screens.videoPlayer.gettingTheRoomInStep");
   }
 
   return names.length === 1
-    ? say('screens.videoPlayer.waitingForName', { name: names[0] ?? '' })
-    : sayCount('screens.videoPlayer.waitingForPeople', names.length);
+    ? t("screens.videoPlayer.waitingForName", { name: names[0] ?? "" })
+    : t("screens.videoPlayer.waitingForPeople", { count: names.length });
 };
 
 const WAITING_FOR_MORE = {
-  extra: 'screens.videoPlayer.waitingForMoreOfThis',
-  episode: 'screens.videoPlayer.waitingForMoreOfTheEpisode',
-  film: 'screens.videoPlayer.waitingForMoreOfTheFilm',
+  extra: "screens.videoPlayer.waitingForMoreOfThis",
+  episode: "screens.videoPlayer.waitingForMoreOfTheEpisode",
+  film: "screens.videoPlayer.waitingForMoreOfTheFilm",
 } as const;
 
 const HEARTBEAT_INTERVAL_MILLISECONDS = 30_000;
@@ -367,6 +371,7 @@ const VideoPlayer = ({
   partyNotice = null,
   renderPartyMenu,
   keptDownloadId,
+  onScreen,
 }: VideoPlayerProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const pictureRef = useRef<HTMLCanvasElement>(null);
@@ -400,7 +405,7 @@ const VideoPlayer = ({
     isCast: boolean;
     burnInSubtitleId: string | undefined;
   }>({ isCast: false, burnInSubtitleId: undefined });
-  const [state, setState] = useState<PlayerState>('starting');
+  const [state, setState] = useState<PlayerState>("starting");
   const [stoppedBy, setStoppedBy] = useState<{
     problem: PlaybackProblem;
     cause: string | null;
@@ -437,19 +442,20 @@ const VideoPlayer = ({
     () =>
       detectFromBrowser(
         window,
-        document.createElement('video'),
+        document.createElement("video"),
         platformInUse().describeThisClient(),
       ),
     [],
   );
   const [volume, setVolume] = useState(() => readPlaybackPreferences().volume);
   const [boost, setBoost] = useState(() => readPlaybackPreferences().boost);
+  const canBoost = canBoostVolume(navigator.userAgent, window.isSecureContext);
   const [hdrBrightness, setHdrBrightness] = useState(() => readPlaybackPreferences().hdrBrightness);
   const hdrBrightnessRef = useRef(hdrBrightness);
   const isToneMappedHere =
     detail !== null &&
-    detail.videoRange !== 'SDR' &&
-    !window.matchMedia('(dynamic-range: high)').matches;
+    detail.videoRange !== "SDR" &&
+    !window.matchMedia("(dynamic-range: high)").matches;
   const [isMuted, setIsMuted] = useState(() => readPlaybackPreferences().isMuted);
   const loudestRef = useRef(volume > 0 ? volume : 1);
   const [isShowingRemaining, setIsShowingRemaining] = useState(
@@ -467,16 +473,16 @@ const VideoPlayer = ({
   const [delivered, setDelivered] = useState<DeliveredFormat | null>(null);
   const [isIdle, setIsIdle] = useState(false);
   const [isResting, setIsResting] = useState(false);
-  const [cue, setCue] = useState<StageCueProps['cue']>(null);
+  const [cue, setCue] = useState<StageCueProps["cue"]>(null);
   const pointRef = useRef<{ x: number; y: number } | null>(null);
   const hasFinishedRef = useRef(false);
   const [activity, setActivity] = useState(0);
   const [playbackRate, setPlaybackRate] = useState(1);
   const [subtitleTracks, setSubtitleTracks] = useState<SubtitleTrack[]>([]);
   const [isFindingSubtitles, setIsFindingSubtitles] = useState(false);
-  const { may, mayAdminister } = useWhatIMayDo();
+  const { mayAdminister } = useWhatIMayDo();
   const { maxQuality: qualityLimit } = useQualityLimit();
-  const mayFindSubtitles = mayAdminister || may('media.subtitles') || may('media.override');
+  const mayFindSubtitles = useMayFindSubtitles();
   const [selectedSubtitleId, setSelectedSubtitleId] = useState(SUBTITLES_OFF);
   const defaultedForRef = useRef<string | null>(null);
   const [captionStyle, setCaptionStyle] = useState(readCaptionStyle);
@@ -501,8 +507,8 @@ const VideoPlayer = ({
     mediaId: media.id,
     startSeconds: Math.floor(startSeconds),
     requestedQuality: readQualityPreference(),
-    autoRung: 'original',
-    startedBecause: 'opened',
+    autoRung: "original",
+    startedBecause: "opened",
   });
   const [heldFrame, setHeldFrame] = useState<{ url: string; isItemChange: boolean } | null>(null);
   const controlsRef = useRef<HTMLDivElement>(null);
@@ -517,15 +523,15 @@ const VideoPlayer = ({
 
   const canPopOut =
     !isAWindowOfOurOwn &&
-    typeof document !== 'undefined' &&
+    typeof document !== "undefined" &&
     document.pictureInPictureEnabled === true;
 
   const poppedRef = useRef<PoppedOut | null>(null);
   const [isPoppedOut, setIsPoppedOut] = useState(false);
-  const [castState, setCastState] = useState<CastState>('unavailable');
+  const [castState, setCastState] = useState<CastState>("unavailable");
   const [isOnAChromecast, setIsOnAChromecast] = useState(false);
   const [sendingAt, setSendingAt] = useState<number | null>(null);
-  const hasTelevision = useVideoDevices().some((device) => device.kind === 'tv');
+  const hasTelevision = useVideoDevices().some((device) => device.kind === "tv");
 
   const [isBuffering, setIsBuffering] = useState(false);
   const [isSayingSo, setIsSayingSo] = useState(false);
@@ -533,14 +539,20 @@ const VideoPlayer = ({
   const frameSkewRef = useRef(0);
 
   const sayWhatTheRoomDid = useCallback((said: string) => {
-    notify.say(said, { where: PLAYER_TOASTS, isCompact: true, id: PARTY_NOTICE });
+    toast(said, {
+      where: PLAYER_TOASTS,
+      compact: true,
+      id: PARTY_NOTICE,
+      dismissLabel: t("common.dismiss"),
+    });
   }, []);
 
   const sayItWillNotStart = useCallback(() => {
-    notify.say(say('screens.videoPlayer.yourBrowserWillNotStartThis'), {
+    toast(t("screens.videoPlayer.yourBrowserWillNotStartThis"), {
       where: PLAYER_TOASTS,
-      isCompact: true,
+      compact: true,
       id: PARTY_NOTICE,
+      dismissLabel: t("common.dismiss"),
     });
   }, []);
 
@@ -575,16 +587,17 @@ const VideoPlayer = ({
   const { rememberWhere } = useFollowTheRoom({
     party,
     playerOf: theElement,
-    isSessionPlaying: state === 'playing',
+    isSessionPlaying: state === "playing",
     onSaid: sayWhatTheRoomDid,
     onCannotStart: sayItWillNotStart,
   });
 
-  const hasStalled = state === 'playing' && (isBuffering || party?.isHeld === true);
+  const hasStalled = state === "playing" && (isBuffering || party?.isHeld === true);
 
-  useKeepsTheScreenOn(state === 'playing' && isPlaying);
+  useKeepsTheScreenOn(state === "playing" && isPlaying);
+  useVolumeBoost(videoRef, canBoost ? boost : 1);
 
-  if (state === 'playing' && advisedFor !== media.id) {
+  if (state === "playing" && advisedFor !== media.id) {
     setAdvisedFor(media.id);
     setIsAdvising(true);
   }
@@ -621,7 +634,11 @@ const VideoPlayer = ({
 
   useEffect(() => {
     if (partyNotice !== null) {
-      notify.say(partyNotice, { where: PLAYER_TOASTS, isCompact: true });
+      toast(partyNotice, {
+        where: PLAYER_TOASTS,
+        compact: true,
+        dismissLabel: t("common.dismiss"),
+      });
     }
   }, [partyNotice]);
   const releaseRef = useRef<(() => Promise<void>) | null>(null);
@@ -655,7 +672,7 @@ const VideoPlayer = ({
     void (async () => {
       const drawn = enginePictureRef.current;
       const withCaptions =
-        drawn !== null || Array.from(element.textTracks).some((track) => track.mode !== 'disabled')
+        drawn !== null || Array.from(element.textTracks).some((track) => track.mode !== "disabled")
           ? await popOutWithCaptions(element, drawn)
           : null;
 
@@ -696,9 +713,9 @@ const VideoPlayer = ({
         const state = castStateOf(context);
 
         setCastState(
-          state === 'CONNECTED' ? 'connected' : state === 'CONNECTING' ? 'connecting' : 'available',
+          state === "CONNECTED" ? "connected" : state === "CONNECTING" ? "connecting" : "available",
         );
-        setIsOnAChromecast(state === 'CONNECTED');
+        setIsOnAChromecast(state === "CONNECTED");
       };
 
       const framework = window.cast?.framework;
@@ -727,7 +744,7 @@ const VideoPlayer = ({
 
   const castSubtitles = subtitleTracks.find((track) => track.id === selectedSubtitleId);
   const toBurnIn =
-    castState === 'connected' && keptSource === undefined && castSubtitles?.delivery === 'text'
+    castState === "connected" && keptSource === undefined && castSubtitles?.delivery === "text"
       ? castSubtitles.id
       : undefined;
 
@@ -742,7 +759,7 @@ const VideoPlayer = ({
       ...asked,
       burnInSubtitleId: toBurnIn,
       startSeconds: Math.floor(at ?? asked.startSeconds),
-      startedBecause: 'subtitles',
+      startedBecause: "subtitles",
     }));
   }, [toBurnIn, request.burnInSubtitleId]);
 
@@ -765,13 +782,13 @@ const VideoPlayer = ({
       ...asked,
       isCast: toCast,
       startSeconds: Math.floor(at ?? asked.startSeconds),
-      startedBecause: 'cast',
+      startedBecause: "cast",
     }));
   }, [toCast, request.isCast]);
 
   useEffect(() => {
     if (
-      castState !== 'connected' ||
+      castState !== "connected" ||
       toBurnIn !== request.burnInSubtitleId ||
       toCast !== (request.isCast === true)
     ) {
@@ -826,9 +843,9 @@ const VideoPlayer = ({
         startSeconds: placeRef.current?.read() ?? element.currentTime,
       }).then((accepted) => {
         if (!accepted) {
-          notify.failed(say('screens.videoPlayer.thatDeviceWouldNotTakeThis'), {
+          failed(t("screens.videoPlayer.thatDeviceWouldNotTakeThis"), {
             where: PLAYER_TOASTS,
-            isCompact: true,
+            compact: true,
           });
 
           return;
@@ -845,7 +862,7 @@ const VideoPlayer = ({
       });
     };
 
-    if (session.delivery.kind === 'direct') {
+    if (session.delivery.kind === "direct") {
       handOver(session.delivery.url);
     } else {
       const own = session.delivery.manifestUrl;
@@ -879,7 +896,7 @@ const VideoPlayer = ({
 
     const attempt = () => {
       void element.play().catch((refusal) => {
-        if (!(refusal instanceof DOMException) || refusal.name !== 'NotAllowedError') {
+        if (!(refusal instanceof DOMException) || refusal.name !== "NotAllowedError") {
           return;
         }
 
@@ -914,19 +931,19 @@ const VideoPlayer = ({
   }, []);
 
   useEffect(() => {
-    if (castState === 'connected') {
+    if (castState === "connected") {
       wasCastingRef.current = true;
 
       return;
     }
 
-    if (!wasCastingRef.current || castState === 'connecting') {
+    if (!wasCastingRef.current || castState === "connecting") {
       return;
     }
 
     wasCastingRef.current = false;
 
-    if (request.isCast === true || session?.delivery.kind !== 'hls') {
+    if (request.isCast === true || session?.delivery.kind !== "hls") {
       return;
     }
 
@@ -935,7 +952,7 @@ const VideoPlayer = ({
     setRequest((asked) => ({
       ...asked,
       startSeconds: Math.floor(at ?? asked.startSeconds),
-      startedBecause: 'cast',
+      startedBecause: "cast",
     }));
   }, [castState, session, request.isCast]);
 
@@ -960,14 +977,14 @@ const VideoPlayer = ({
 
     const element = videoRef.current;
 
-    element?.addEventListener('enterpictureinpicture', onEnter);
-    element?.addEventListener('leavepictureinpicture', onLeave);
-    document.addEventListener('leavepictureinpicture', onLeave);
+    element?.addEventListener("enterpictureinpicture", onEnter);
+    element?.addEventListener("leavepictureinpicture", onLeave);
+    document.addEventListener("leavepictureinpicture", onLeave);
 
     return () => {
-      element?.removeEventListener('enterpictureinpicture', onEnter);
-      element?.removeEventListener('leavepictureinpicture', onLeave);
-      document.removeEventListener('leavepictureinpicture', onLeave);
+      element?.removeEventListener("enterpictureinpicture", onEnter);
+      element?.removeEventListener("leavepictureinpicture", onLeave);
+      document.removeEventListener("leavepictureinpicture", onLeave);
 
       poppedRef.current?.stop();
       poppedRef.current = null;
@@ -979,7 +996,7 @@ const VideoPlayer = ({
   }, []);
 
   const hold = useCallback((element: HTMLVideoElement | null, isItemChange = false) => {
-    const url = element === null ? null : captureFrame(element, document.createElement('canvas'));
+    const url = element === null ? null : captureFrame(element, document.createElement("canvas"));
 
     if (url !== null) {
       setHeldFrame({ url, isItemChange });
@@ -1011,7 +1028,7 @@ const VideoPlayer = ({
       requestedQuality: request.requestedQuality,
       autoRung: request.autoRung,
       ...(request.isCast === true ? { isCast: true } : {}),
-      startedBecause: 'opened',
+      startedBecause: "opened",
     });
   }
 
@@ -1061,7 +1078,7 @@ const VideoPlayer = ({
     setBrowserRung(null);
     setKeptSteps([]);
     setCanSwitchCopies(false);
-    setState('starting');
+    setState("starting");
     setStoppedBy(null);
     hasPlayedRef.current = request.hasPlayed === true;
     setIsPlaying(false);
@@ -1089,7 +1106,7 @@ const VideoPlayer = ({
       hasStopped = true;
       videoRef.current?.pause();
       setStoppedBy({ problem, cause, reason: null });
-      setState('failed');
+      setState("failed");
       reportWhatStopped({
         problem,
         cause,
@@ -1109,7 +1126,7 @@ const VideoPlayer = ({
       const resumeAt =
         hasPlayedRef.current && atSeconds !== undefined ? Math.floor(atSeconds) : null;
 
-      setState('reconnecting');
+      setState("reconnecting");
       stopWaiting = waitForTheServer({
         onBack: () => {
           if (isAbandoned()) {
@@ -1120,7 +1137,7 @@ const VideoPlayer = ({
 
           if (!next.shouldReconnect) {
             stopWaiting = null;
-            stopAt('streamLost', null);
+            stopAt("streamLost", null);
 
             return;
           }
@@ -1129,12 +1146,12 @@ const VideoPlayer = ({
           setRequest((asked) => ({
             ...asked,
             startSeconds: resumeAt ?? asked.startSeconds,
-            startedBecause: 'reconnected',
+            startedBecause: "reconnected",
           }));
         },
         onGaveUp: () => {
           stopWaiting = null;
-          stopAt('unreachable', null);
+          stopAt("unreachable", null);
         },
       });
     };
@@ -1154,7 +1171,7 @@ const VideoPlayer = ({
       void stopWatching(clientId, true);
     };
 
-    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener("pagehide", onPageHide);
 
     const run = async () => {
       refusedByPolicy();
@@ -1181,7 +1198,7 @@ const VideoPlayer = ({
             : (selectAudioStream(film.audioStreams, audioLanguage) ?? null)
           : (film?.audioStreams.find((stream) => stream.index === audioStreamIndex) ?? null);
       const pinned =
-        request.requestedQuality === 'auto' || request.requestedQuality === 'original'
+        request.requestedQuality === "auto" || request.requestedQuality === "original"
           ? null
           : request.requestedQuality;
       const sized =
@@ -1196,7 +1213,7 @@ const VideoPlayer = ({
         request.autoRung,
         sized === null ? null : (sharpestStepOf(sized)?.id ?? null),
       );
-      const isWhole = quality === 'original';
+      const isWhole = quality === "original";
       const mayPickSound =
         isWhole && engine !== null && (asked === null || engine.audioCodecs.includes(asked.codec));
       const ask = (heardIndex: number | undefined, picksSound: boolean) =>
@@ -1210,7 +1227,7 @@ const VideoPlayer = ({
             : engine === null || film === null
               ? deviceProfile
               : withTheEngine(deviceProfile, engine, {
-                  isHdr: film.videoRange !== 'SDR',
+                  isHdr: film.videoRange !== "SDR",
                   height: film.height,
                 }),
           clientId,
@@ -1249,20 +1266,20 @@ const VideoPlayer = ({
 
       const outcome =
         keptSource !== undefined
-          ? ({ kind: 'started', session: aKeptSession(request.mediaId, keptSource) } as const)
+          ? ({ kind: "started", session: aKeptSession(request.mediaId, keptSource) } as const)
           : readied !== null
-            ? ({ kind: 'started', session: readied } as const)
+            ? ({ kind: "started", session: readied } as const)
             : await ask(audioStreamIndex, mayPickSound);
       const picksItsOwnSound =
         mayPickSound &&
-        outcome.kind === 'started' &&
-        outcome.session.delivery.kind === 'direct' &&
+        outcome.kind === "started" &&
+        outcome.session.delivery.kind === "direct" &&
         (audioStreamIndex !== undefined ||
           outcome.session.plan.audio.streamIndex !==
             naturalAudioStreamIndex(film?.audioStreams ?? []));
 
-      if (outcome.kind === 'failed') {
-        if (outcome.problem === 'unreachable') {
+      if (outcome.kind === "failed") {
+        if (outcome.problem === "unreachable") {
           reconnect();
         } else {
           stopAt(outcome.problem, outcome.reason);
@@ -1272,7 +1289,7 @@ const VideoPlayer = ({
       }
 
       startedId =
-        keptSource === undefined && outcome.session.delivery.kind !== 'direct'
+        keptSource === undefined && outcome.session.delivery.kind !== "direct"
           ? outcome.session.sessionId
           : null;
 
@@ -1292,7 +1309,7 @@ const VideoPlayer = ({
       ) {
         abandonStartedSession(startedId, clientId);
         engineRefusedRef.current = true;
-        setRequest((asked) => ({ ...asked, startedBecause: 'engine' }));
+        setRequest((asked) => ({ ...asked, startedBecause: "engine" }));
 
         return;
       }
@@ -1314,9 +1331,9 @@ const VideoPlayer = ({
       );
 
       const { sessionId } = outcome.session;
-      const isHls = outcome.session.delivery.kind !== 'direct';
+      const isHls = outcome.session.delivery.kind !== "direct";
       const directOrigin = originElsewhere(
-        outcome.session.delivery.kind === 'direct'
+        outcome.session.delivery.kind === "direct"
           ? outcome.session.delivery.url
           : outcome.session.delivery.manifestUrl,
         window.location.origin,
@@ -1338,21 +1355,21 @@ const VideoPlayer = ({
             (found === null ? null : originOfRef.current(found.libraryId)?.name) ??
             new URL(directOrigin).host;
 
-          notify.say(say('screens.videoPlayer.couldNotReachNameDirectly', { name: server }), {
+          toast(t("screens.videoPlayer.couldNotReachNameDirectly", { name: server }), {
             where: PLAYER_TOASTS,
-            isCompact: true,
+            compact: true,
           });
           await new Promise((settle) => {
             setTimeout(settle, POLICY_REPORTED_WITHIN_MS);
           });
           await reportPlaybackNote(
             {
-              kind: 'directRefused',
+              kind: "directRefused",
               mediaId: request.mediaId,
               sessionId: outcome.session.sessionId,
               server,
               origin: directOrigin,
-              why: refusedByPolicy().has(directOrigin) ? 'policy' : 'network',
+              why: refusedByPolicy().has(directOrigin) ? "policy" : "network",
             },
             clientId,
           );
@@ -1360,7 +1377,7 @@ const VideoPlayer = ({
         setRequest((asked) => ({
           ...asked,
           startSeconds: Math.floor(at ?? asked.startSeconds),
-          startedBecause: 'recovering',
+          startedBecause: "recovering",
         }));
 
         return true;
@@ -1377,7 +1394,7 @@ const VideoPlayer = ({
           ...asked,
           startSeconds: Math.floor(atSeconds),
           hasPlayed: true,
-          startedBecause: 'recovering',
+          startedBecause: "recovering",
         }));
 
         return true;
@@ -1399,7 +1416,7 @@ const VideoPlayer = ({
           ...asked,
           converted: next,
           startSeconds: Math.floor(atSeconds ?? asked.startSeconds),
-          startedBecause: 'converting',
+          startedBecause: "converting",
         }));
 
         return true;
@@ -1411,7 +1428,7 @@ const VideoPlayer = ({
           const playing = current !== null && !current.paused;
 
           void heartbeatPlaybackSession(sessionId, playing, clientId).then((answer) => {
-            if (answer === 'gone') {
+            if (answer === "gone") {
               reconnect();
             }
           });
@@ -1434,7 +1451,7 @@ const VideoPlayer = ({
           comebacksRef.current = [];
         }
       };
-      element.addEventListener('timeupdate', noteProgress);
+      element.addEventListener("timeupdate", noteProgress);
       progressOn = element;
       place = followPlace(element, request.startSeconds);
       placeRef.current = place;
@@ -1454,7 +1471,7 @@ const VideoPlayer = ({
                 outcome.session.plan.audio.streamIndex),
           ) ?? -1;
         const isTheEngines =
-          outcome.session.delivery.kind === 'direct' &&
+          outcome.session.delivery.kind === "direct" &&
           engine !== null &&
           film !== null &&
           pictureRef.current !== null &&
@@ -1462,23 +1479,23 @@ const VideoPlayer = ({
             !isPlayedNatively(deviceProfile, {
               container: film.container,
               videoCodec: film.videoCodec,
-              audioCodec: film.audioStreams[Math.max(heard, 0)]?.codec ?? '',
+              audioCodec: film.audioStreams[Math.max(heard, 0)]?.codec ?? "",
             }));
         const route =
           engine === null || film === null
             ? null
-            : chooseBrowserRoute(film, engine, window.matchMedia('(dynamic-range: high)').matches);
+            : chooseBrowserRoute(film, engine, window.matchMedia("(dynamic-range: high)").matches);
 
         if (
           isTheEngines &&
           route !== null &&
-          outcome.session.delivery.kind === 'direct' &&
+          outcome.session.delivery.kind === "direct" &&
           pictureRef.current !== null
         ) {
           const sayWhyTheEngineHandedOver = (fault: EngineFault, atSeconds: number) => {
             void reportPlaybackNote(
               {
-                kind: 'engineHandedOver',
+                kind: "engineHandedOver",
                 mediaId: request.mediaId,
                 sessionId: outcome.session.sessionId,
                 atSeconds: Math.max(0, atSeconds),
@@ -1501,7 +1518,7 @@ const VideoPlayer = ({
             setRequest((asked) => ({
               ...asked,
               startSeconds: Math.floor(at ?? asked.startSeconds),
-              startedBecause: 'engine',
+              startedBecause: "engine",
             }));
           };
           const toPlay = {
@@ -1512,10 +1529,10 @@ const VideoPlayer = ({
             onFault: handOver,
           };
 
-          setIsDrawnByTheEngine(route === 'webgpu');
+          setIsDrawnByTheEngine(route === "webgpu");
 
           const attached = await (
-            route === 'webgpu'
+            route === "webgpu"
               ? attachEngine({
                   ...toPlay,
                   canvas: pictureRef.current,
@@ -1523,18 +1540,18 @@ const VideoPlayer = ({
                 })
               : attachRemux(toPlay)
           ).catch((error: Error | null) =>
-            faultOf('opening', error instanceof Error ? error : null),
+            faultOf("opening", error instanceof Error ? error : null),
           );
 
-          if (!('detach' in attached)) {
-            if (attached.stage === 'opening' && goesThroughThisServer()) {
+          if (!("detach" in attached)) {
+            if (attached.stage === "opening" && goesThroughThisServer()) {
               return;
             }
 
             if (!isAbandoned()) {
               engineRefusedRef.current = true;
               sayWhyTheEngineHandedOver(attached, request.startSeconds);
-              setRequest((asked) => ({ ...asked, startedBecause: 'engine' }));
+              setRequest((asked) => ({ ...asked, startedBecause: "engine" }));
             }
 
             return;
@@ -1548,10 +1565,10 @@ const VideoPlayer = ({
 
           const original = outcome.session.delivery.url;
           const copies = outcome.session.keptCopies;
-          const isHdrScreen = window.matchMedia('(dynamic-range: high)').matches;
+          const isHdrScreen = window.matchMedia("(dynamic-range: high)").matches;
           const take = (playing: typeof attached) => {
             const shown = playing.readDelivered();
-            const isDrawn = playing.readEngine().route === 'webgpu';
+            const isDrawn = playing.readEngine().route === "webgpu";
 
             enginePictureRef.current =
               isDrawn &&
@@ -1573,7 +1590,7 @@ const VideoPlayer = ({
           setCanSwitchCopies(true);
           switchCopyRef.current = async (rung) => {
             const copy = copies.find((one) => one.quality === rung) ?? null;
-            const url = rung === 'original' ? original : copy?.url;
+            const url = rung === "original" ? original : copy?.url;
             const canvas = pictureRef.current;
 
             if (url === undefined || canvas === null || isAbandoned()) {
@@ -1587,7 +1604,7 @@ const VideoPlayer = ({
             await teardown?.();
 
             const next = await (
-              copyRoute === 'webgpu'
+              copyRoute === "webgpu"
                 ? attachEngine({
                     ...toPlay,
                     url,
@@ -1597,10 +1614,10 @@ const VideoPlayer = ({
                   })
                 : attachRemux({ ...toPlay, url, startSeconds: at })
             ).catch((error: Error | null) =>
-              faultOf('opening', error instanceof Error ? error : null),
+              faultOf("opening", error instanceof Error ? error : null),
             );
 
-            if (!('detach' in next)) {
+            if (!("detach" in next)) {
               handOver(next);
 
               return;
@@ -1613,14 +1630,14 @@ const VideoPlayer = ({
             }
 
             take(next);
-            setIsDrawnByTheEngine(copyRoute === 'webgpu');
+            setIsDrawnByTheEngine(copyRoute === "webgpu");
             setBrowserRung(rung);
 
             if (wasPlaying) {
               void element.play().catch(() => undefined);
             }
           };
-        } else if (outcome.session.delivery.kind === 'direct') {
+        } else if (outcome.session.delivery.kind === "direct") {
           const onRefused = () => {
             const code = element.error?.code;
             const isUnreadable =
@@ -1639,29 +1656,30 @@ const VideoPlayer = ({
             }
 
             if (keptSource !== undefined) {
-              stopAt('downloadMissing', element.error?.message ?? null);
+              stopAt("downloadMissing", element.error?.message ?? null);
 
               return;
             }
 
             const decided = problemOfAFault(
-              { from: 'element', code: code ?? null },
+              { from: "element", code: code ?? null },
               hasPlayedRef.current,
             );
 
-            if (decided === 'reconnect') {
+            if (decided === "reconnect") {
               reconnect();
             } else {
               stopAt(decided, element.error?.message ?? null);
             }
           };
 
-          element.addEventListener('error', onRefused, { once: true });
+          element.addEventListener("error", onRefused, { once: true });
           teardown = () => {
-            element.removeEventListener('error', onRefused);
+            element.removeEventListener("error", onRefused);
 
             return Promise.resolve();
           };
+          element.crossOrigin = directOrigin === null ? null : "anonymous";
           element.src = outcome.session.delivery.url;
           setIsPlayingTheFile(true);
         } else {
@@ -1674,7 +1692,7 @@ const VideoPlayer = ({
             manifestUrl: manifestToLoad(outcome.session.delivery).url,
             startSeconds: request.startSeconds,
             buffer: bufferFor(
-              plan.video.kind === 'transcode'
+              plan.video.kind === "transcode"
                 ? plan.video.maxBitrateKbps
                 : (source?.bitrateKbps ?? null),
             ),
@@ -1694,15 +1712,15 @@ const VideoPlayer = ({
               }
 
               const decided = problemOfAFault(
-                { from: 'engine', category: fault.category, code: fault.code },
+                { from: "engine", category: fault.category, code: fault.code },
                 hasPlayedRef.current,
               );
 
-              if (fault.category === MEDIA && decided === 'damaged' && startAgainAt(atSeconds)) {
+              if (fault.category === MEDIA && decided === "damaged" && startAgainAt(atSeconds)) {
                 return;
               }
 
-              if (decided === 'reconnect') {
+              if (decided === "reconnect") {
                 reconnect(atSeconds);
               } else {
                 stopAt(decided, `${fault.category.toString()}/${fault.code.toString()}`);
@@ -1717,11 +1735,11 @@ const VideoPlayer = ({
 
               if (!recovering.shouldRecover) {
                 const decided = problemOfAFault(
-                  { from: 'element', code: ELEMENT_COULD_NOT_DECODE },
+                  { from: "element", code: ELEMENT_COULD_NOT_DECODE },
                   hasPlayedRef.current,
                 );
 
-                if (decided === 'reconnect') {
+                if (decided === "reconnect") {
                   reconnect(refusedAtSeconds);
                 } else {
                   stopAt(decided, null);
@@ -1734,7 +1752,7 @@ const VideoPlayer = ({
 
               void reportPlaybackNote(
                 {
-                  kind: 'recovered',
+                  kind: "recovered",
                   mediaId: request.mediaId,
                   sessionId: startedId,
                   atSeconds: Math.max(0, refusedAtSeconds),
@@ -1765,14 +1783,14 @@ const VideoPlayer = ({
 
         if (
           request.startSeconds > 0 &&
-          outcome.session.delivery.kind === 'direct' &&
+          outcome.session.delivery.kind === "direct" &&
           !isTheEngines
         ) {
           element.currentTime = request.startSeconds;
         }
 
         if (!isAbandoned() && !hasStopped) {
-          setState('playing');
+          setState("playing");
           setPosition(element.currentTime);
 
           if (request.isCast !== true) {
@@ -1785,8 +1803,8 @@ const VideoPlayer = ({
             const quality =
               element.paused ||
               element.videoWidth === 0 ||
-              document.visibilityState !== 'visible' ||
-              !('getVideoPlaybackQuality' in element)
+              document.visibilityState !== "visible" ||
+              !("getVideoPlaybackQuality" in element)
                 ? null
                 : element.getVideoPlaybackQuality();
 
@@ -1812,8 +1830,8 @@ const VideoPlayer = ({
 
             if (!convertInstead(null, element.currentTime)) {
               stopAt(
-                'damaged',
-                say('client.playback.playbackProblems.thePictureStoppedWhileTheSound'),
+                "damaged",
+                t("client.playback.playbackProblems.thePictureStoppedWhileTheSound"),
               );
             }
           }, PICTURE_WATCH_MS);
@@ -1822,7 +1840,7 @@ const VideoPlayer = ({
         const engine = PlaybackEngineErrorSchema.safeParse(error);
 
         if (!engine.success) {
-          stopAt('playerBroke', error instanceof Error ? error.message : null);
+          stopAt("playerBroke", error instanceof Error ? error.message : null);
 
           return;
         }
@@ -1843,9 +1861,9 @@ const VideoPlayer = ({
           return;
         }
 
-        const decided = problemOfAFault({ from: 'engine', ...fault }, hasPlayedRef.current);
+        const decided = problemOfAFault({ from: "engine", ...fault }, hasPlayedRef.current);
 
-        if (decided === 'reconnect') {
+        if (decided === "reconnect") {
           reconnect();
         } else {
           stopAt(
@@ -1860,7 +1878,7 @@ const VideoPlayer = ({
 
     return () => {
       controller.abort();
-      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener("pagehide", onPageHide);
       clearInterval(startTimerRef.current ?? undefined);
       startTimerRef.current = null;
       clearInterval(heartbeatInterval ?? undefined);
@@ -1869,7 +1887,7 @@ const VideoPlayer = ({
       stopWaiting?.();
 
       if (noteProgress !== null) {
-        progressOn?.removeEventListener('timeupdate', noteProgress);
+        progressOn?.removeEventListener("timeupdate", noteProgress);
       }
 
       place?.stop();
@@ -1902,42 +1920,40 @@ const VideoPlayer = ({
       onPresenceEvent((event) => {
         const element = videoRef.current;
 
-        if (event.kind === 'stopped') {
+        if (event.kind === "stopped") {
           element?.pause();
-          setStoppedBy({ problem: 'stopped', cause: null, reason: event.reason });
-          setState('failed');
+          setStoppedBy({ problem: "stopped", cause: null, reason: event.reason });
+          setState("failed");
 
           return;
         }
 
-        if (event.kind === 'paused') {
+        if (event.kind === "paused") {
           element?.pause();
 
-          notify.say(event.reason, {
+          toast(event.reason, {
             id: ADMIN_NOTICE,
             where: PLAYER_TOASTS,
-            isCompact: true,
             staysUntilDismissed: true,
           });
 
           return;
         }
 
-        if (event.kind === 'message') {
-          notify.say(event.text, {
+        if (event.kind === "message") {
+          toast(event.text, {
             where: PLAYER_TOASTS,
-            isCompact: true,
             staysUntilDismissed: true,
           });
 
           return;
         }
 
-        if (event.kind !== 'resumed') {
+        if (event.kind !== "resumed") {
           return;
         }
 
-        notify.forget(ADMIN_NOTICE);
+        dismiss(ADMIN_NOTICE, PLAYER_TOASTS);
         void element?.play();
       }),
     [],
@@ -2102,10 +2118,10 @@ const VideoPlayer = ({
       setIsFullscreen(Boolean(document.fullscreenElement));
     };
 
-    document.addEventListener('fullscreenchange', onChange);
+    document.addEventListener("fullscreenchange", onChange);
 
     return () => {
-      document.removeEventListener('fullscreenchange', onChange);
+      document.removeEventListener("fullscreenchange", onChange);
     };
   }, []);
 
@@ -2115,7 +2131,6 @@ const VideoPlayer = ({
     if (element !== null) {
       element.volume = gainFor(volume);
       element.muted = isMuted;
-      applyVolumeBoost(element, boost);
     }
 
     if (isSilencedByPolicyRef.current) {
@@ -2135,7 +2150,7 @@ const VideoPlayer = ({
       element.style.filter =
         isToneMappedHere && !isDrawnByTheEngine && hdrBrightness !== 1
           ? `brightness(${hdrBrightness.toString()})`
-          : '';
+          : "";
     }
 
     writePlaybackPreferences({ hdrBrightness });
@@ -2189,7 +2204,7 @@ const VideoPlayer = ({
   }, [isShowingStats]);
 
   const directUrl =
-    isPlayingTheFile && session?.delivery.kind === 'direct' ? session.delivery.url : null;
+    isPlayingTheFile && session?.delivery.kind === "direct" ? session.delivery.url : null;
 
   useEffect(() => {
     if (!isShowingStats || directUrl === null || !/^(?:https?:)?\//u.test(directUrl)) {
@@ -2225,7 +2240,7 @@ const VideoPlayer = ({
   useEffect(() => {
     setIsResting(false);
 
-    if (!isImmersive || isPlaying || state !== 'playing' || isMenuOpen || isShowingStats) {
+    if (!isImmersive || isPlaying || state !== "playing" || isMenuOpen || isShowingStats) {
       return;
     }
 
@@ -2334,13 +2349,13 @@ const VideoPlayer = ({
   const togglePlay = useCallback(() => {
     const element = videoRef.current;
 
-    if (element === null || state === 'failed') {
+    if (element === null || state === "failed") {
       return;
     }
 
     if (party !== undefined) {
       party.onCommand({
-        kind: party.isPlaying ? 'pause' : 'play',
+        kind: party.isPlaying ? "pause" : "play",
         atSeconds: element.currentTime,
       });
 
@@ -2375,7 +2390,7 @@ const VideoPlayer = ({
       }
 
       if (party !== undefined) {
-        party.onCommand({ kind: 'seek', atSeconds: seconds });
+        party.onCommand({ kind: "seek", atSeconds: seconds });
 
         return;
       }
@@ -2413,7 +2428,7 @@ const VideoPlayer = ({
 
   const selectedTrack = subtitleTracks.find((track) => track.id === selectedSubtitleId) ?? null;
 
-  const fetchableTrack = selectedTrack?.delivery === 'burnIn' ? null : selectedTrack;
+  const fetchableTrack = selectedTrack?.delivery === "burnIn" ? null : selectedTrack;
 
   const subtitleFetching = useSubtitleFetching(
     media.id,
@@ -2437,7 +2452,7 @@ const VideoPlayer = ({
       });
 
       const wanted =
-        chosen?.delivery === 'burnIn' && chosen.streamIndex !== null
+        chosen?.delivery === "burnIn" && chosen.streamIndex !== null
           ? chosen.streamIndex
           : undefined;
 
@@ -2458,7 +2473,7 @@ const VideoPlayer = ({
         ...(wanted === undefined ? {} : { subtitleStreamIndex: wanted }),
         ...(request.converted === undefined ? {} : { converted: request.converted }),
         ...(request.isCast === true ? { isCast: true } : {}),
-        startedBecause: 'subtitles',
+        startedBecause: "subtitles",
       });
     },
     [
@@ -2512,14 +2527,14 @@ const VideoPlayer = ({
         ...asked,
         startSeconds: Math.floor(at ?? asked.startSeconds),
         autoRung: rung,
-        startedBecause: 'quality',
+        startedBecause: "quality",
       }));
     },
     [hold],
   );
 
   useEffect(() => {
-    if (state !== 'playing') {
+    if (state !== "playing") {
       return;
     }
 
@@ -2540,13 +2555,13 @@ const VideoPlayer = ({
 
   useAutoQuality({
     isOn:
-      request.requestedQuality === 'auto' &&
-      state === 'playing' &&
+      request.requestedQuality === "auto" &&
+      state === "playing" &&
       keptSource === undefined &&
       !isOnALadder,
     videoRef,
     readEstimatedKbps: () => estimatedRef.current?.() ?? null,
-    current: canSwitchCopies ? (browserRung ?? 'original') : request.autoRung,
+    current: canSwitchCopies ? (browserRung ?? "original") : request.autoRung,
     steps: canSwitchCopies ? keptSteps : autoSteps,
     sourceBitrateKbps: detail?.bitrateKbps ?? null,
     onChange: moveAutoRung,
@@ -2558,7 +2573,7 @@ const VideoPlayer = ({
       : nextEpisodeOfferAt({ segments, positionSeconds: position, durationSeconds: duration });
   const isInTheEnd = offerHere !== null;
   const nextOffer =
-    state === 'playing' && (nextHiddenFor !== media.id || isHeldAtTheEnd) ? offerHere : null;
+    state === "playing" && (nextHiddenFor !== media.id || isHeldAtTheEnd) ? offerHere : null;
 
   useEffect(() => {
     if (!isInTheEnd) {
@@ -2570,7 +2585,7 @@ const VideoPlayer = ({
     opensAt: request.startSeconds,
     segments,
     positionSeconds: position,
-    isPlaying: state === 'playing' && isPlaying,
+    isPlaying: state === "playing" && isPlaying,
     isOn: whoIsWatching.data?.skipsIntros === true,
     party,
     onMoveTo: seek,
@@ -2583,16 +2598,16 @@ const VideoPlayer = ({
       return;
     }
 
-    notify.say(say('common.introSkipped'), {
+    toast(t("common.introSkipped"), {
       where: PLAYER_TOASTS,
-      isCompact: true,
+      compact: true,
       id: INTRO_NOTICE,
-      action: { label: say('common.watchTheIntro'), onPress: watchTheIntro },
+      action: { label: t("common.watchTheIntro"), onPress: watchTheIntro },
     });
   }, [skippedIntro, watchTheIntro]);
 
   const skippable =
-    state === 'playing' && nextOffer === null && skippedIntro === null
+    state === "playing" && nextOffer === null && skippedIntro === null
       ? skippableAt(segments, position)
       : null;
 
@@ -2641,7 +2656,7 @@ const VideoPlayer = ({
           : { burnInSubtitleId: request.burnInSubtitleId }),
         ...(request.converted === undefined ? {} : { converted: request.converted }),
         ...(request.isCast === true ? { isCast: true } : {}),
-        startedBecause: 'audio',
+        startedBecause: "audio",
       });
     },
     [
@@ -2669,7 +2684,7 @@ const VideoPlayer = ({
         mediaId: request.mediaId,
         startSeconds: Math.floor(position),
         requestedQuality: quality,
-        autoRung: 'original',
+        autoRung: "original",
         ...(request.audioStreamIndex === undefined
           ? {}
           : { audioStreamIndex: request.audioStreamIndex }),
@@ -2681,7 +2696,7 @@ const VideoPlayer = ({
           : { burnInSubtitleId: request.burnInSubtitleId }),
         ...(request.converted === undefined ? {} : { converted: request.converted }),
         ...(request.isCast === true ? { isCast: true } : {}),
-        startedBecause: 'quality',
+        startedBecause: "quality",
       });
     },
     [
@@ -2697,7 +2712,7 @@ const VideoPlayer = ({
   );
 
   useEffect(() => {
-    if (state !== 'playing' || duration <= 0) {
+    if (state !== "playing" || duration <= 0) {
       return;
     }
 
@@ -2818,7 +2833,7 @@ const VideoPlayer = ({
 
   const onTapStage = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (event.pointerType === 'mouse' || hasFinePointer()) {
+      if (event.pointerType === "mouse" || hasFinePointer()) {
         return;
       }
 
@@ -2853,18 +2868,18 @@ const VideoPlayer = ({
       forgetPendingTap();
       lastTapRef.current = { at: now, zone };
 
-      if (isAgain && zone !== 'middle') {
-        skipRef.current(zone === 'back' ? -SKIP_SECONDS : SKIP_SECONDS);
-        setCue({ kind: zone === 'back' ? 'back' : 'forward', at: now });
+      if (isAgain && zone !== "middle") {
+        skipRef.current(zone === "back" ? -SKIP_SECONDS : SKIP_SECONDS);
+        setCue({ kind: zone === "back" ? "back" : "forward", at: now });
 
         return;
       }
 
-      if (zone === 'middle' && !isAgain) {
+      if (zone === "middle" && !isAgain) {
         pendingTapRef.current = setTimeout(() => {
           pendingTapRef.current = null;
           togglePlayRef.current();
-          setCue({ kind: 'toggle', at: Date.now() });
+          setCue({ kind: "toggle", at: Date.now() });
         }, DOUBLE_TAP_MILLISECONDS);
       }
     },
@@ -2893,7 +2908,7 @@ const VideoPlayer = ({
     pendingTapRef.current = setTimeout(() => {
       pendingTapRef.current = null;
       togglePlayRef.current();
-      setCue({ kind: 'toggle', at: Date.now() });
+      setCue({ kind: "toggle", at: Date.now() });
     }, DOUBLE_TAP_MILLISECONDS);
   };
 
@@ -2978,8 +2993,21 @@ const VideoPlayer = ({
     };
   }, [controlsElement]);
 
-  const isBarUp = (!isIdle && !isResting) || isShowingStats || isMenuOpen || state === 'failed';
+  const isBarUp = (!isIdle && !isResting) || isShowingStats || isMenuOpen || state === "failed";
   const isBarUpRef = useRef(isBarUp);
+  const foundOnScreen = useOnScreen(media.id, onScreen !== undefined);
+  const onScreenNow = foundOnScreen === null ? null : onScreenAt(foundOnScreen, position);
+  const onScreenWays =
+    onScreen === undefined
+      ? null
+      : {
+          onOpenPerson: (personId: number) => {
+            onScreen.onOpenPerson(personId, position);
+          },
+          onOpenAlbum: (albumId: string) => {
+            onScreen.onOpenAlbum(albumId, position);
+          },
+        };
 
   useEffect(() => {
     if (!isImmersive) {
@@ -2988,10 +3016,10 @@ const VideoPlayer = ({
 
     const root = document.documentElement;
 
-    root.dataset['valenceWatching'] = isBarUp ? 'shown' : 'hidden';
+    root.dataset["valenceWatching"] = isBarUp ? "shown" : "hidden";
 
     return () => {
-      delete root.dataset['valenceWatching'];
+      delete root.dataset["valenceWatching"];
     };
   }, [isImmersive, isBarUp]);
 
@@ -3002,7 +3030,7 @@ const VideoPlayer = ({
   useEffect(() => {
     const element = videoRef.current;
 
-    if (element === null || !('requestVideoFrameCallback' in element)) {
+    if (element === null || !("requestVideoFrameCallback" in element)) {
       return;
     }
 
@@ -3065,15 +3093,15 @@ const VideoPlayer = ({
       }
 
       if (
-        (event.key === 'ArrowLeft' || event.key === 'ArrowRight') &&
+        (event.key === "ArrowLeft" || event.key === "ArrowRight") &&
         target instanceof HTMLElement &&
-        target.getAttribute('role') === 'slider'
+        target.getAttribute("role") === "slider"
       ) {
         return;
       }
 
       const shortcuts: Record<string, () => void> = {
-        ' ': togglePlay,
+        " ": togglePlay,
         k: togglePlay,
         ArrowLeft: () => {
           skipRef.current(-SKIP_SECONDS);
@@ -3081,10 +3109,10 @@ const VideoPlayer = ({
         ArrowRight: () => {
           skipRef.current(SKIP_SECONDS);
         },
-        ',': () => {
+        ",": () => {
           stepFrame(-1);
         },
-        '.': () => {
+        ".": () => {
           stepFrame(1);
         },
         j: () => {
@@ -3100,7 +3128,7 @@ const VideoPlayer = ({
         c: () => {
           setSelectedSubtitleId((current) =>
             current === SUBTITLES_OFF
-              ? (subtitleTracks.find((track) => track.delivery === 'text')?.id ?? SUBTITLES_OFF)
+              ? (subtitleTracks.find((track) => track.delivery === "text")?.id ?? SUBTITLES_OFF)
               : SUBTITLES_OFF,
           );
         },
@@ -3116,10 +3144,10 @@ const VideoPlayer = ({
       act();
     };
 
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [isImmersive, isAsking, togglePlay, stepFrame, toggleFullscreen, subtitleTracks]);
 
@@ -3129,15 +3157,15 @@ const VideoPlayer = ({
     }
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !isFullscreen) {
+      if (event.key === "Escape" && !isFullscreen) {
         onClose();
       }
     };
 
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [isImmersive, isFullscreen, onClose]);
 
@@ -3153,7 +3181,7 @@ const VideoPlayer = ({
     );
 
     if (party?.isTimekeeper === true && party.isPlaying) {
-      party.onCommand({ kind: 'pause', atSeconds: duration });
+      party.onCommand({ kind: "pause", atSeconds: duration });
     }
 
     if (seekedToTheEndRef.current) {
@@ -3208,7 +3236,7 @@ const VideoPlayer = ({
 
     readied.readyAhead(next.id, async () => {
       const known =
-        requestedQuality === 'auto' || requestedQuality === 'original'
+        requestedQuality === "auto" || requestedQuality === "original"
           ? null
           : await cache.ensureQueryData(libraryQueries.detail(next.id)).catch(() => null);
       const quality = qualityToAsk(
@@ -3244,7 +3272,7 @@ const VideoPlayer = ({
           false,
           true,
           false,
-          'next',
+          "next",
           theRefusedOrigins().list(),
           audioLanguage,
         ),
@@ -3290,44 +3318,37 @@ const VideoPlayer = ({
   });
 
   const theTitleBar = (
-    <header
-      data-slot="player-header"
+    <MediaPlayerHeading
+      label={describePlaying(media)}
+      onClose={onClose}
+      closeLabel={t("common.close")}
+      actions={<ScreenTimeLeft className="shrink-0 pt-2 text-(--player-ink-soft)" />}
       className={
         isImmersive
-          ? `valence-on-film absolute inset-x-0 top-0 z-40 flex items-start gap-4 bg-linear-to-b from-shade/70 via-shade/25 to-transparent px-5 pt-[calc(1rem+env(safe-area-inset-top,0px))] pb-16 ps-[calc(1.25rem+env(safe-area-inset-left,0px))] pe-[calc(1rem+env(safe-area-inset-right,0px))] text-on-scrim transition-[opacity,translate] ease-[var(--ease-out)] motion-reduce:transition-none ${
-              isBarUp
-                ? 'translate-y-0 opacity-100 duration-[var(--duration-base)]'
-                : 'pointer-events-none -translate-y-2 opacity-0 duration-[var(--duration-leaving)]'
-            }`
-          : 'flex items-center gap-4'
+          ? cn(
+              "z-40 pt-[calc(1rem+env(safe-area-inset-top,0px))] ps-[calc(1rem+env(safe-area-inset-left,0px))] pe-[calc(1rem+env(safe-area-inset-right,0px))]",
+              isBarUp ? "" : "[&_*]:pointer-events-none",
+            )
+          : "static p-0 [background:none] text-text"
       }
-    >
-      <h2
-        data-slot="film-text"
-        className={`min-w-0 flex-1 truncate pt-1.5 text-base font-semibold tracking-tight sm:text-lg ${
-          isImmersive ? '' : 'text-text'
-        }`}
-      >
-        {describePlaying(media)}
-      </h2>
-
-      <Button
-        isIconOnly
-        isPill
-        variant={isImmersive ? 'ghost' : 'overlay'}
-        label={say('common.close')}
-        onClick={onClose}
-        size="lg"
-        className={isImmersive ? 'size-10 text-on-scrim' : ''}
-      >
-        <Icon of={XIcon} size={22} />
-      </Button>
-    </header>
+    />
   );
+
+  const pausedOn =
+    onScreenNow !== null &&
+    (onScreenNow.people.length > 0 || onScreenNow.song !== null) &&
+    !isPlaying &&
+    state === "playing" &&
+    isBarUp &&
+    !isMenuOpen &&
+    !isShowingStats &&
+    nextOffer === null
+      ? onScreenNow
+      : null;
 
   return (
     <section
-      className={isImmersive ? 'relative flex h-full flex-col' : 'flex flex-col gap-3'}
+      className={isImmersive ? "relative flex h-full flex-col" : "flex flex-col gap-3"}
       onPointerMove={(event) => {
         const last = pointRef.current;
 
@@ -3353,23 +3374,26 @@ const VideoPlayer = ({
         onPointerUp={onTapStage}
         onClick={onClickStage}
         onDoubleClick={onDoubleClickStage}
-        className={`${
+        data-resting={isBarUp ? undefined : ""}
+        className={cn(
+          "group/player text-(--player-ink) [color-scheme:dark] outline-none",
           isImmersive
-            ? 'relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-shade'
-            : 'relative overflow-hidden rounded-lg bg-shade'
-        } ${isIdle && !isShowingStats && !isMenuOpen ? 'cursor-none' : 'cursor-default'} outline-none`}
+            ? "relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-void"
+            : "relative overflow-hidden rounded-xl bg-void",
+          isIdle && !isShowingStats && !isMenuOpen ? "cursor-none" : "cursor-default",
+        )}
       >
         {isImmersive ? theTitleBar : null}
 
         <ProblemScreen
           problem={
-            state === 'failed' && stoppedBy !== null
+            state === "failed" && stoppedBy !== null
               ? describePlaybackProblem(stoppedBy.problem, stoppedBy.reason)
               : null
           }
           details={
             stoppedBy === null
-              ? ''
+              ? ""
               : describeProblemDetails({
                   problem: stoppedBy.problem,
                   cause: stoppedBy.cause,
@@ -3389,7 +3413,7 @@ const VideoPlayer = ({
             setRequest((asked) => ({
               ...asked,
               startSeconds: Math.floor(at ?? asked.startSeconds),
-              startedBecause: 'retried',
+              startedBecause: "retried",
             }));
           }}
           onSignIn={() => {
@@ -3397,13 +3421,13 @@ const VideoPlayer = ({
           }}
         />
 
-        {state === 'reconnecting' ? (
+        {state === "reconnecting" ? (
           <div className="pointer-events-none absolute inset-0 z-30 grid place-items-center">
             <span
               role="status"
-              className="rounded-full bg-shade/60 px-4 py-2 text-sm font-medium text-on-scrim backdrop-blur-md"
+              className="rounded-full bg-void/60 px-4 py-2 text-sm font-medium text-(--player-ink) backdrop-blur-md"
             >
-              {say('client.playback.playbackProblems.reconnecting')}
+              {t("client.playback.playbackProblems.reconnecting")}
             </span>
           </div>
         ) : null}
@@ -3411,14 +3435,14 @@ const VideoPlayer = ({
         <VideoSurface
           label={media.title}
           videoRef={videoRef}
-          className={isImmersive ? 'h-full w-full object-contain' : ''}
+          className={isImmersive ? "h-full w-full object-contain" : ""}
           {...(fetchableTrack === null
             ? {}
             : {
                 textTrack: {
                   id: fetchableTrack.id,
                   label: fetchableTrack.label,
-                  language: fetchableTrack.language ?? 'und',
+                  language: fetchableTrack.language ?? "und",
                   src: subtitleTrackUrl(media.id, fetchableTrack.id),
                 },
               })}
@@ -3435,7 +3459,7 @@ const VideoPlayer = ({
         <div
           data-slot="picture-cover"
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-shade/1 will-change-[opacity]"
+          className="pointer-events-none absolute inset-0 bg-void/1 will-change-[opacity]"
         />
 
         <ContentAdvisory
@@ -3448,7 +3472,7 @@ const VideoPlayer = ({
         <div
           data-slot="episode-fade"
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-shade transition-opacity duration-300 ease-linear"
+          className="pointer-events-none absolute inset-0 bg-void transition-opacity duration-300 ease-linear"
           style={{ opacity: 1 - fade }}
         />
 
@@ -3462,35 +3486,41 @@ const VideoPlayer = ({
             offsetSeconds={subtitleOffset}
             style={captionStyle}
             isLifted={isBarUp}
+            isOverCards={pausedOn !== null}
           />
         )}
 
         {!isPoppedOut ? null : (
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-shade text-center">
-            <Icon of={PictureInPictureIcon} size={32} tone="muted" />
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-void text-center">
+            <Icon of={PictureInPictureIcon} size={32} className="text-(--player-ink-soft)" />
 
-            <p className="text-sm text-text-muted">
-              {say('screens.videoPlayer.playingInAFloatingWindow')}
+            <p className="text-sm text-(--player-ink-soft)">
+              {t("screens.videoPlayer.playingInAFloatingWindow")}
             </p>
 
-            <Button variant="secondary" size="sm" onClick={popOut}>
-              {say('screens.videoPlayer.bringItBack')}
+            <Button variant="glass" size="sm" shape="pill" onClick={popOut}>
+              {t("screens.videoPlayer.bringItBack")}
             </Button>
           </div>
         )}
 
         <StageCue cue={cue} isPlaying={isPlaying} />
 
-        <Toaster id={PLAYER_TOASTS} position="top-center" />
+        <Toaster
+          where={PLAYER_TOASTS}
+          position="top-center"
+          contained
+          label={t("common.notifications")}
+        />
 
-        {castState !== 'connected' ? null : (
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-shade text-center">
-            <Icon of={CastIcon} size={32} tone="muted" />
+        {castState !== "connected" ? null : (
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-void text-center">
+            <Icon of={CastIcon} size={32} className="text-(--player-ink-soft)" />
 
-            <p className="text-sm text-text-muted">{say('common.playingOnAnotherDevice')}</p>
+            <p className="text-sm text-(--player-ink-soft)">{t("common.playingOnAnotherDevice")}</p>
 
-            <p className="max-w-xs text-xs text-text-muted/70">
-              {say('screens.videoPlayer.theControlsBelowStillWorkStopping')}
+            <p className="max-w-xs text-xs text-(--player-ink-soft)">
+              {t("screens.videoPlayer.theControlsBelowStillWorkStopping")}
             </p>
           </div>
         )}
@@ -3498,7 +3528,7 @@ const VideoPlayer = ({
         {heldFrame === null ? null : (
           <div
             role="presentation"
-            className="pointer-events-none absolute inset-0 bg-shade bg-contain bg-center bg-no-repeat"
+            className="pointer-events-none absolute inset-0 bg-void bg-contain bg-center bg-no-repeat"
             style={{ backgroundImage: `url(${heldFrame.url})` }}
           />
         )}
@@ -3506,45 +3536,45 @@ const VideoPlayer = ({
         {!isSayingSo ? null : (
           <div
             className={cn(
-              'pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3',
-              'animate-in fade-in-0 duration-[var(--duration-base)] ease-[var(--ease-out)]',
-              'motion-reduce:duration-[var(--duration-instant)]',
+              "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3",
+              "animate-in fade-in-0 duration-[var(--duration-base)] ease-[var(--ease-out)]",
+              "motion-reduce:duration-[var(--duration-instant)]",
             )}
           >
             <Spinner
               label={
                 party?.isHeld === true
                   ? waitingWord(party.waitingFor)
-                  : say(WAITING_FOR_MORE[whatIsPlaying(media)])
+                  : t(WAITING_FOR_MORE[whatIsPlaying(media)])
               }
               size="lg"
             />
 
-            <p className="rounded-full bg-shade/60 px-4 py-1.5 text-sm font-medium text-on-scrim backdrop-blur-md">
+            <p className="rounded-full bg-void/60 px-4 py-1.5 text-sm font-medium text-(--player-ink) backdrop-blur-md">
               {party?.isHeld === true
                 ? waitingWord(party.waitingFor)
-                : say(WAITING_FOR_MORE[whatIsPlaying(media)])}
+                : t(WAITING_FOR_MORE[whatIsPlaying(media)])}
             </p>
           </div>
         )}
 
-        {state === 'starting' ? (
+        {state === "starting" ? (
           <div
             className={
               heldFrame === null
-                ? 'pointer-events-none absolute inset-0 flex items-center justify-center'
-                : 'pointer-events-none absolute end-3 top-3 rounded-full bg-shade/60 p-2 text-text'
+                ? "pointer-events-none absolute inset-0 flex items-center justify-center"
+                : "pointer-events-none absolute end-3 top-3 rounded-full bg-void/60 p-2 text-(--player-ink)"
             }
           >
             <Spinner
               label={
                 heldFrame === null
-                  ? say('screens.videoPlayer.preparingPlayback')
+                  ? t("screens.videoPlayer.preparingPlayback")
                   : heldFrame.isItemChange
-                    ? say('screens.videoPlayer.loadingTheNextEpisode')
-                    : say('screens.videoPlayer.changingTheStream')
+                    ? t("screens.videoPlayer.loadingTheNextEpisode")
+                    : t("screens.videoPlayer.changingTheStream")
               }
-              size={heldFrame === null ? 'lg' : 'sm'}
+              size={heldFrame === null ? "lg" : "sm"}
             />
           </div>
         ) : null}
@@ -3601,17 +3631,22 @@ const VideoPlayer = ({
           {skippable === null ? null : (
             <Button
               size="lg"
-              variant="confirm"
-              isPill
-              className="px-5"
+              variant="glass"
+              shape="pill"
+              icon={SkipForwardFilledIcon}
               onClick={() => {
                 seek(skippable.endSeconds);
               }}
             >
               {describeSkip(skippable)}
-              <Icon of={SkipForwardFilledIcon} size={18} />
             </Button>
           )}
+
+          <AnimatePresence>
+            {pausedOn === null || onScreenWays === null ? null : (
+              <OnScreenStrip now={pausedOn} {...onScreenWays} />
+            )}
+          </AnimatePresence>
 
           <AnimatePresence>
             {nextOffer === null || following === null || isMenuOpen ? null : (
@@ -3631,10 +3666,10 @@ const VideoPlayer = ({
 
         <div
           aria-hidden
-          className={`pointer-events-none absolute inset-x-0 bottom-0 z-[14] h-56 bg-linear-to-t from-shade/80 via-shade/35 to-transparent transition-opacity ease-[var(--ease-out)] motion-reduce:transition-none ${
+          className={`pointer-events-none absolute inset-x-0 bottom-0 z-[14] h-56 [background:var(--player-scrim)] transition-opacity ease-[var(--ease-out)] motion-reduce:transition-none ${
             isBarUp
-              ? 'opacity-100 duration-[var(--duration-base)]'
-              : 'opacity-0 duration-[var(--duration-leaving)]'
+              ? "opacity-100 duration-[var(--duration-base)]"
+              : "opacity-0 duration-[var(--duration-leaving)]"
           }`}
         />
 
@@ -3642,8 +3677,8 @@ const VideoPlayer = ({
           ref={holdControls}
           className={`absolute z-[15] bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] start-[calc(1rem+env(safe-area-inset-left,0px))] end-[calc(1rem+env(safe-area-inset-right,0px))] transition-[opacity,translate] ease-[var(--ease-out)] motion-reduce:transition-none ${
             isBarUp
-              ? 'translate-y-0 opacity-100 duration-[var(--duration-base)]'
-              : 'pointer-events-none translate-y-2 opacity-0 duration-[var(--duration-leaving)]'
+              ? "translate-y-0 opacity-100 duration-[var(--duration-base)]"
+              : "pointer-events-none translate-y-2 opacity-0 duration-[var(--duration-leaving)]"
           }`}
         >
           <PlayerControls
@@ -3670,6 +3705,18 @@ const VideoPlayer = ({
                     onOpenChange: setIsMenuOpen,
                   }),
                 })}
+            {...(onScreenWays === null || onScreenNow === null
+              ? {}
+              : {
+                  onScreenMenu: (
+                    <OnScreenMenu
+                      now={onScreenNow}
+                      {...onScreenWays}
+                      onOpenChange={setIsMenuOpen}
+                      isDisabled={state !== "playing"}
+                    />
+                  ),
+                })}
             title={media.title}
             playingId={media.id}
             episodes={episodes}
@@ -3681,8 +3728,7 @@ const VideoPlayer = ({
             position={position}
             duration={duration}
             volume={volume}
-            boost={boost}
-            onBoostChange={setBoost}
+            {...(canBoost ? { boost, onBoostChange: setBoost } : {})}
             {...(isToneMappedHere
               ? { hdrBrightness, onHdrBrightnessChange: setHdrBrightness }
               : {})}
@@ -3696,21 +3742,21 @@ const VideoPlayer = ({
             selectedAudioIndex={selectedAudioIndex}
             availableQualitySteps={availableQualitySteps}
             qualityLimit={qualityLimit}
-            originalLabel={detail === null ? say('common.original') : originalLabel(detail)}
+            originalLabel={detail === null ? t("common.original") : originalLabel(detail)}
             originalStep={detail === null ? null : (sharpestStepOf(detail)?.id ?? null)}
             qualityStepsSavingNothing={qualityStepsSavingNothing}
             qualityStepCosts={qualityStepCosts}
             selectedQuality={
               detail !== null && sharpestStepOf(detail)?.id === request.requestedQuality
-                ? 'auto'
+                ? "auto"
                 : request.requestedQuality
             }
             autoRung={
-              isOnALadder && typeof ladder?.activeHeight === 'number'
+              isOnALadder && typeof ladder?.activeHeight === "number"
                 ? rungOfHeight(ladder.activeHeight)
                 : (browserRung ?? request.autoRung)
             }
-            isDisabled={state !== 'playing'}
+            isDisabled={state !== "playing"}
             onTogglePlay={togglePlay}
             onSeek={seek}
             onSkip={skip}
@@ -3762,16 +3808,16 @@ const VideoPlayer = ({
               }
 
               if (!isReachableOrigin(window.location.origin)) {
-                notify.failed(say('screens.videoPlayer.openValenceAtItsAddressOn'), {
+                failed(t("screens.videoPlayer.openValenceAtItsAddressOn"), {
                   where: PLAYER_TOASTS,
-                  isCompact: true,
+                  compact: true,
                   id: CAST_NOTICE,
                 });
 
                 return;
               }
 
-              notify.forget(CAST_NOTICE);
+              dismiss(CAST_NOTICE, PLAYER_TOASTS);
 
               const context = castContextRef.current;
 
@@ -3782,15 +3828,15 @@ const VideoPlayer = ({
               }
 
               void promptForDevice(element).then((outcome) => {
-                if (outcome === 'shown' || outcome === 'dismissed') {
+                if (outcome === "shown" || outcome === "dismissed") {
                   return;
                 }
 
-                notify.failed(
-                  window.location.protocol === 'https:'
-                    ? say('screens.videoPlayer.thisBrowserOfferedNoDeviceSafari')
-                    : say('screens.videoPlayer.thisBrowserOnlyCastsOverA'),
-                  { where: PLAYER_TOASTS, isCompact: true, id: CAST_NOTICE },
+                failed(
+                  window.location.protocol === "https:"
+                    ? t("screens.videoPlayer.thisBrowserOfferedNoDeviceSafari")
+                    : t("screens.videoPlayer.thisBrowserOnlyCastsOverA"),
+                  { where: PLAYER_TOASTS, compact: true, id: CAST_NOTICE },
                 );
               });
             }}
@@ -3860,6 +3906,6 @@ const VideoPlayer = ({
   );
 };
 
-VideoPlayer.displayName = 'VideoPlayer';
+VideoPlayer.displayName = "VideoPlayer";
 
 export { VideoPlayer };

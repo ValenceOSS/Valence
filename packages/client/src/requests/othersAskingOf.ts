@@ -1,9 +1,9 @@
-import { isMyAsk } from '@ValenceContracts/functions/isMyAsk';
-import type { Me } from '@ValenceContracts/functions/isMyAsk';
-import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayingAll } from '@ValenceI18n/sayingAll';
-import type { Requester } from '@ValenceContracts/schemas/MediaRequest';
+import { isMyAsk } from "@ValenceContracts/functions/isMyAsk";
+import type { Me } from "@ValenceContracts/functions/isMyAsk";
+import { nameOfAskerFor } from "@ValenceClient/requests/nameOfAskerFor";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
+import type { Requester } from "@ValenceContracts/schemas/MediaRequest";
 
 type OthersAsking = { names: string; count: number };
 
@@ -22,7 +22,7 @@ const othersAskingOf = (askers: readonly Requester[], me: Me | null): OthersAski
 
   return first === undefined
     ? null
-    : { names: sayAgain(sayingAll([first, ...rest])), count: rest.length + 1 };
+    : { names: translateMessage(toListMessage([first, ...rest])), count: rest.length + 1 };
 };
 
 export type { OthersAsking };

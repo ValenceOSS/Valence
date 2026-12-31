@@ -1,20 +1,20 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { ChevronDown as ChevronDownIcon, Menu as MenuIcon } from '@keyline-icons/react';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { AnimatedIcon } from '@ValenceUI/AnimatedIcon';
-import { Button } from '@ValenceUI/Button';
-import { Link } from '@ValenceUI/Link';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { SlidingMark } from '@ValenceUI/SlidingMark';
-import { cn } from '@ValenceUI/cn';
-import { useFitWidth } from '@ValenceUI/useFitWidth';
-import { menuGroupsOf } from '@ValenceUI/menuGroupsOf';
-import { letterArrival, openSpring, popArrival } from '@ValenceUI/animations/reveal';
-import { useOpenAction } from './useOpenAction';
-import type { NavBarProps } from './NavBar.types';
-import { say } from '@ValenceI18n/say';
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { ChevronDown as ChevronDownIcon, Menu as MenuIcon } from "@keyline-icons/react";
+import { ActionMenu } from "@ValenceUI/ActionMenu";
+import { AnimatedIcon } from "@ValenceUI/AnimatedIcon";
+import { Button } from "@ValenceUI/Button";
+import { Link } from "@ValenceUI/Link";
+import { Icon } from "@ValenceUI/Icon";
+import { OptionMenu } from "@ValenceUI/OptionMenu";
+import { SlidingMark } from "@ValenceUI/SlidingMark";
+import { cn } from "@ValenceUI/cn";
+import { useFitWidth } from "@ValenceUI/useFitWidth";
+import { menuGroupsOf } from "@ValenceUI/menuGroupsOf";
+import { letterArrival, openSpring, popArrival } from "@ValenceUI/animations/reveal";
+import { useOpenAction } from "./useOpenAction";
+import type { NavBarProps } from "./NavBar.types";
+import { t } from "@ValenceI18n/t";
 
 const TOOL_STEP = 0.05;
 
@@ -30,18 +30,18 @@ const MARK_POPS_AFTER = 0.18;
 
 const ARRIVAL_MS = 1400;
 
-const MOVES = 'transition-colors duration-[var(--duration-fast)] ease-[var(--ease-soft)]';
+const MOVES = "transition-colors duration-[var(--duration-fast)] ease-[var(--ease-soft)]";
 
 const GLASS = [
-  'backdrop-blur-2xl backdrop-saturate-150',
-  'bg-[color-mix(in_oklab,var(--color-text)_9%,transparent)] opaque:bg-surface-raised',
-  'shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-text)_14%,transparent),var(--shadow-capsule)]',
-].join(' ');
+  "backdrop-blur-2xl backdrop-saturate-150",
+  "bg-[color-mix(in_oklab,var(--color-text)_9%,transparent)] opaque:bg-surface-raised",
+  "shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-text)_14%,transparent),var(--shadow-capsule)]",
+].join(" ");
 
 const OPENS = [
-  'transition-[width,margin,opacity] duration-[var(--duration-base)] ease-[var(--ease-soft)]',
-  'motion-reduce:transition-none',
-].join(' ');
+  "transition-[width,margin,opacity] duration-[var(--duration-base)] ease-[var(--ease-soft)]",
+  "motion-reduce:transition-none",
+].join(" ");
 
 /**
  * The platform's one navigation bar, along the top of the window: the mark at the left, the places
@@ -155,7 +155,7 @@ const NavBar = ({
   );
 
   return (
-    <header className={cn('valence-navbar fixed inset-x-0 top-0 z-30', className)}>
+    <header className={cn("valence-navbar fixed inset-x-0 top-0 z-30", className)}>
       <motion.span
         aria-hidden
         data-slot="nav-bar-fill"
@@ -164,7 +164,7 @@ const NavBar = ({
       />
 
       <nav
-        aria-label={say('common.sections')}
+        aria-label={t("common.sections")}
         onPointerLeave={() => {
           setPointedAt(null);
         }}
@@ -181,7 +181,7 @@ const NavBar = ({
           {brand === undefined ? null : <span className="flex shrink-0 items-center">{brand}</span>}
 
           <ActionMenu
-            label={say('common.places')}
+            label={t("common.places")}
             className="shrink-0 md:hidden"
             trigger={<Icon of={MenuIcon} size={20} />}
             groups={[
@@ -190,7 +190,7 @@ const NavBar = ({
                   id: item.id,
                   label: item.label,
                   ...(item.icon === undefined ? {} : { icon: item.icon }),
-                  ...(item.id === selectedId ? { detail: say('common.here') } : {}),
+                  ...(item.id === selectedId ? { detail: t("common.here") } : {}),
                   onChoose: () => {
                     onSelect(item.id);
                   },
@@ -202,15 +202,15 @@ const NavBar = ({
 
         <div
           className={cn(
-            'hidden min-w-0 shrink rounded-full p-1',
+            "hidden min-w-0 shrink rounded-full p-1",
             GLASS,
-            items.length === 0 ? null : 'md:flex',
+            items.length === 0 ? null : "md:flex",
           )}
         >
           <motion.div
             className="flex min-w-0 overflow-hidden rounded-full"
             initial={isStill ? false : { width: 0 }}
-            animate={{ width: hasOpened ? 'auto' : (placesWidth ?? 0) }}
+            animate={{ width: hasOpened ? "auto" : (placesWidth ?? 0) }}
             transition={hasOpened ? { duration: 0 } : { ...openSpring, delay: CAPSULE_LEAD }}
             onAnimationComplete={() => {
               setHasOpened(placesWidth !== null);
@@ -224,10 +224,10 @@ const NavBar = ({
                 const isCurrent = item.id === selectedId;
 
                 const look = cn(
-                  'relative isolate flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[0.9375rem] font-semibold',
-                  'coarse:h-11',
+                  "relative isolate flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[0.9375rem] font-semibold",
+                  "coarse:h-11",
                   MOVES,
-                  litPlace === item.id ? 'text-[var(--color-surface)]' : 'text-text',
+                  litPlace === item.id ? "text-[var(--color-surface)]" : "text-text",
                 );
                 const pointAt = () => {
                   setPointedAt(item.id);
@@ -239,11 +239,11 @@ const NavBar = ({
                     {item.icon === undefined ? null : (
                       <span
                         className={cn(
-                          'relative z-10 flex overflow-hidden',
+                          "relative z-10 flex overflow-hidden",
                           OPENS,
                           isCurrent
-                            ? 'md:-mx-0.5 md:w-[1.375rem] md:px-0.5 md:opacity-100'
-                            : 'md:-ms-2 md:w-0 md:opacity-0',
+                            ? "md:-mx-0.5 md:w-[1.375rem] md:px-0.5 md:opacity-100"
+                            : "md:-ms-2 md:w-0 md:opacity-0",
                         )}
                       >
                         <AnimatedIcon
@@ -289,7 +289,7 @@ const NavBar = ({
                       isCurrent={isCurrent}
                       onPointerEnter={pointAt}
                       onFocus={(event) => {
-                        if (event.target.matches(':focus-visible')) {
+                        if (event.target.matches(":focus-visible")) {
                           pointAt();
                         }
                       }}
@@ -307,10 +307,10 @@ const NavBar = ({
                       size="none"
                       label={item.label}
                       hasTooltip={false}
-                      aria-current={isCurrent ? 'page' : undefined}
+                      aria-current={isCurrent ? "page" : undefined}
                       onPointerEnter={pointAt}
                       onFocus={(event) => {
-                        if (event.target.matches(':focus-visible')) {
+                        if (event.target.matches(":focus-visible")) {
                           pointAt();
                         }
                       }}
@@ -375,21 +375,21 @@ const NavBar = ({
                 data-highlight={action.id}
                 label={action.label}
                 tooltipDelayMilliseconds={0}
-                aria-current={action.isCurrent === true ? 'page' : undefined}
+                aria-current={action.isCurrent === true ? "page" : undefined}
                 onPointerEnter={() => {
                   setPointedAt(action.id);
                 }}
                 onFocus={(event) => {
-                  if (event.target.matches(':focus-visible')) {
+                  if (event.target.matches(":focus-visible")) {
                     setPointedAt(action.id);
                   }
                 }}
                 onClick={action.onSelect}
                 className={cn(
-                  'relative flex size-8.5 shrink-0 items-center justify-center rounded-full text-sm',
-                  'coarse:size-11',
+                  "relative flex size-8.5 shrink-0 items-center justify-center rounded-full text-sm",
+                  "coarse:size-11",
                   MOVES,
-                  'text-text',
+                  "text-text",
                 )}
               >
                 {pointedAt === action.id ? toolMark : null}
@@ -424,11 +424,11 @@ const NavBar = ({
                   setPointedAt(action.id);
                 }}
                 onFocus={(event) => {
-                  if (event.target.matches(':focus-visible')) {
+                  if (event.target.matches(":focus-visible")) {
                     setPointedAt(action.id);
                   }
                 }}
-                className={cn('relative flex items-center', MOVES, 'text-text')}
+                className={cn("relative flex items-center", MOVES, "text-text")}
               >
                 {pointedAt === action.id ? toolMark : null}
 
@@ -459,6 +459,6 @@ const NavBar = ({
   );
 };
 
-NavBar.displayName = 'NavBar';
+NavBar.displayName = "NavBar";
 
 export { NavBar };

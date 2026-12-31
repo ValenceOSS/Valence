@@ -1,5 +1,5 @@
-import type { Book, ChapterMark } from '@ValenceContracts/schemas/Book';
-import { say } from '@ValenceI18n/say';
+import type { Book, ChapterMark } from "@ValenceContracts/schemas/Book";
+import { t } from "@ValenceI18n/t";
 
 type ListeningAudio = {
   src: string;
@@ -31,9 +31,9 @@ type AudiobookChapter = {
 };
 
 type SleepTimer =
-  | { kind: 'off' }
-  | { kind: 'after'; endsAtMs: number }
-  | { kind: 'endOfChapter'; atBookSeconds: number };
+  | { kind: "off" }
+  | { kind: "after"; endsAtMs: number }
+  | { kind: "endOfChapter"; atBookSeconds: number };
 
 type AudiobookPlayerState = {
   book: Book | null;
@@ -78,13 +78,13 @@ type AudiobookPlayer = {
   setSpeed: (speed: number) => void;
   setVolume: (volume: number) => void;
   toggleMute: () => void;
-  setSleep: (choice: 'off' | 'endOfChapter' | number) => void;
+  setSleep: (choice: "off" | "endOfChapter" | number) => void;
   close: (keepsThePlace?: boolean) => void;
 };
 
 const SAVES_EVERY_MS = 15_000;
 
-const COULD_NOT_PLAY = say('common.thatTrackWouldNotPlay');
+const COULD_NOT_PLAY = t("common.thatTrackWouldNotPlay");
 
 const IDLE: AudiobookPlayerState = {
   book: null,
@@ -98,42 +98,45 @@ const IDLE: AudiobookPlayerState = {
   speed: 1,
   volume: 1,
   isMuted: false,
-  sleep: { kind: 'off' },
+  sleep: { kind: "off" },
   problem: null,
 };
 
 /**
  * The chapters an audiobook is listened to by: the ones an m4b marks inside itself where it marks
  * them, and otherwise one a track, each placed in the whole book so moving between them is moving
- * through the book.
+ * through the book. A chapter that runs on from one track into the next is one chapter.
  *
  * @param tracks - The book's tracks, in order.
  * @returns Its chapters, in order.
  */
 const chaptersOf = (tracks: readonly AudiobookTrack[]): AudiobookChapter[] => {
-  let before = 0;
+  const chapters: AudiobookChapter[] = [];
+  let starts = 0;
 
-  return tracks.flatMap((track, trackAt) => {
-    const starts = before;
+  for (const [trackAt, track] of tracks.entries()) {
+    for (const mark of track.marks.length === 0
+      ? [{ title: track.title, startSeconds: 0, endSeconds: track.durationSeconds }]
+      : track.marks) {
+      const last = chapters.at(-1);
+      const bookEndSeconds = starts + mark.endSeconds;
 
-    before += track.durationSeconds;
-
-    return track.marks.length === 0
-      ? [
-          {
-            title: track.title,
-            trackAt,
-            bookStartSeconds: starts,
-            bookEndSeconds: starts + track.durationSeconds,
-          },
-        ]
-      : track.marks.map((mark) => ({
+      if (mark.continues === true && last !== undefined) {
+        chapters[chapters.length - 1] = { ...last, bookEndSeconds };
+      } else {
+        chapters.push({
           title: mark.title,
           trackAt,
           bookStartSeconds: starts + mark.startSeconds,
-          bookEndSeconds: starts + mark.endSeconds,
-        }));
-  });
+          bookEndSeconds,
+        });
+      }
+    }
+
+    starts += track.durationSeconds;
+  }
+
+  return chapters;
 };
 
 /**
@@ -174,7 +177,7 @@ const createAudiobookPlayer = ({
   let resumeAt: number | null = null;
   let isSwitching = false;
   let savedAtMs = 0;
-  let linedUp = '';
+  let linedUp = "";
 
   const change = (next: Partial<AudiobookPlayerState>): void => {
     state = { ...state, ...next };
@@ -204,7 +207,7 @@ const createAudiobookPlayer = ({
   const lineUpNext = (): void => {
     const following = state.tracks[state.trackAt + 1];
     const src =
-      state.book === null || following === undefined ? '' : addressOf(state.book.id, following.id);
+      state.book === null || following === undefined ? "" : addressOf(state.book.id, following.id);
 
     if (audio.lineUp !== undefined && src !== linedUp) {
       linedUp = src;
@@ -228,7 +231,7 @@ const createAudiobookPlayer = ({
       isPlaying,
       problem: null,
     });
-    linedUp = '';
+    linedUp = "";
     audio.src = addressOf(state.book.id, track.id);
     audio.playbackRate = state.speed;
     lineUpNext();
@@ -266,11 +269,11 @@ const createAudiobookPlayer = ({
 
   const sleepNow = (): void => {
     audio.pause();
-    change({ isPlaying: false, sleep: { kind: 'off' } });
+    change({ isPlaying: false, sleep: { kind: "off" } });
     keep();
   };
 
-  audio.addEventListener('loadedmetadata', () => {
+  audio.addEventListener("loadedmetadata", () => {
     if (resumeAt !== null) {
       audio.currentTime = resumeAt;
       resumeAt = null;
@@ -280,7 +283,7 @@ const createAudiobookPlayer = ({
     change({ isLoading: false });
   });
 
-  audio.addEventListener('timeupdate', () => {
+  audio.addEventListener("timeupdate", () => {
     if (state.book === null || isSwitching) {
       return;
     }
@@ -292,8 +295,8 @@ const createAudiobookPlayer = ({
     const { sleep } = state;
 
     if (
-      (sleep.kind === 'after' && now() >= sleep.endsAtMs) ||
-      (sleep.kind === 'endOfChapter' && bookPositionSeconds >= sleep.atBookSeconds)
+      (sleep.kind === "after" && now() >= sleep.endsAtMs) ||
+      (sleep.kind === "endOfChapter" && bookPositionSeconds >= sleep.atBookSeconds)
     ) {
       sleepNow();
 
@@ -305,22 +308,22 @@ const createAudiobookPlayer = ({
     }
   });
 
-  audio.addEventListener('playing', () => {
+  audio.addEventListener("playing", () => {
     change({ isPlaying: true, isLoading: false });
   });
 
-  audio.addEventListener('pause', () => {
+  audio.addEventListener("pause", () => {
     if (state.isPlaying && !isSwitching) {
       change({ isPlaying: false });
       keep();
     }
   });
 
-  audio.addEventListener('waiting', () => {
+  audio.addEventListener("waiting", () => {
     change({ isLoading: true });
   });
 
-  audio.addEventListener('canplay', () => {
+  audio.addEventListener("canplay", () => {
     change({ isLoading: false });
   });
 
@@ -336,17 +339,17 @@ const createAudiobookPlayer = ({
     keep(true);
   };
 
-  audio.addEventListener('advanced', () => {
+  audio.addEventListener("advanced", () => {
     const trackAt = state.trackAt + 1;
 
-    if (linedUp === '' || state.tracks[trackAt] === undefined || audio.src !== linedUp) {
-      linedUp = '';
+    if (linedUp === "" || state.tracks[trackAt] === undefined || audio.src !== linedUp) {
+      linedUp = "";
       runOn();
 
       return;
     }
 
-    linedUp = '';
+    linedUp = "";
     change({
       trackAt,
       bookPositionSeconds: startOf(state.tracks, trackAt),
@@ -357,10 +360,10 @@ const createAudiobookPlayer = ({
     lineUpNext();
   });
 
-  audio.addEventListener('ended', runOn);
+  audio.addEventListener("ended", runOn);
 
-  audio.addEventListener('error', () => {
-    if (state.book !== null && audio.src !== '') {
+  audio.addEventListener("error", () => {
+    if (state.book !== null && audio.src !== "") {
       change({ isPlaying: false, isLoading: false, problem: COULD_NOT_PLAY });
     }
   });
@@ -464,26 +467,26 @@ const createAudiobookPlayer = ({
     },
 
     setSleep: (choice) => {
-      if (choice === 'off') {
-        change({ sleep: { kind: 'off' } });
+      if (choice === "off") {
+        change({ sleep: { kind: "off" } });
 
         return;
       }
 
-      if (choice === 'endOfChapter') {
+      if (choice === "endOfChapter") {
         const chapter = chapterAt(state.bookPositionSeconds);
 
         change({
           sleep:
             chapter === undefined
-              ? { kind: 'off' }
-              : { kind: 'endOfChapter', atBookSeconds: chapter.bookEndSeconds },
+              ? { kind: "off" }
+              : { kind: "endOfChapter", atBookSeconds: chapter.bookEndSeconds },
         });
 
         return;
       }
 
-      change({ sleep: { kind: 'after', endsAtMs: now() + choice * 60_000 } });
+      change({ sleep: { kind: "after", endsAtMs: now() + choice * 60_000 } });
     },
 
     close: (keepsThePlace = true) => {
@@ -492,8 +495,8 @@ const createAudiobookPlayer = ({
       }
 
       audio.pause();
-      linedUp = '';
-      audio.src = '';
+      linedUp = "";
+      audio.src = "";
       resumeAt = null;
       isSwitching = false;
       change({ ...IDLE, speed: state.speed, volume: state.volume, isMuted: state.isMuted });

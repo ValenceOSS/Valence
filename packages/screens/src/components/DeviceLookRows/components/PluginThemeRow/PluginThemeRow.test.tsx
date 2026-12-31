@@ -1,21 +1,21 @@
-import { screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { installATestClient } from '@ValenceScreens/testing/installATestClient';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { PluginThemeRow } from './PluginThemeRow';
+import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { installATestClient } from "@ValenceScreens/testing/installATestClient";
+import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
+import { PluginThemeRow } from "./PluginThemeRow";
 
 const fetchPluginContributions = vi.hoisted(() => vi.fn());
 
-vi.mock('@ValenceClient/plugins/fetchPluginContributions', () => ({ fetchPluginContributions }));
+vi.mock("@ValenceClient/plugins/fetchPluginContributions", () => ({ fetchPluginContributions }));
 
 beforeEach(() => {
   installATestClient();
   fetchPluginContributions.mockReset();
 });
 
-describe('PluginThemeRow', () => {
-  it('offers the themes plugins add beside Valence’s own, and says which was chosen', async () => {
+describe("PluginThemeRow", () => {
+  it("offers the themes plugins add beside Valence’s own, and says which was chosen", async () => {
     const onChoose = vi.fn();
 
     fetchPluginContributions.mockResolvedValue({
@@ -23,31 +23,31 @@ describe('PluginThemeRow', () => {
       panels: [],
       themes: [
         {
-          id: 'deep-sea',
-          name: 'Deep sea',
-          corners: 'standard',
+          id: "deep-sea",
+          name: "Deep sea",
+          corners: "standard",
           dark: undefined,
           light: undefined,
-          pluginId: 'midnight',
-          pluginName: 'Midnight',
+          pluginId: "midnight",
+          pluginName: "Midnight",
         },
       ],
     });
 
     renderInAnAddress(<PluginThemeRow choice={null} onChoose={onChoose} />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Colours' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: /Deep sea/u }));
+    await userEvent.click(await screen.findByRole("combobox", { name: "Colours" }));
+    await userEvent.click(await screen.findByRole("option", { name: /Deep sea/u }));
 
-    expect(onChoose).toHaveBeenLastCalledWith('midnight/deep-sea');
+    expect(onChoose).toHaveBeenLastCalledWith("midnight/deep-sea");
 
-    await userEvent.click(screen.getByRole('button', { name: 'Colours' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: /Valence/u }));
+    await userEvent.click(screen.getByRole("combobox", { name: "Colours" }));
+    await userEvent.click(await screen.findByRole("option", { name: /Valence/u }));
 
     expect(onChoose).toHaveBeenLastCalledWith(null);
   });
 
-  it('is not drawn where no plugin offers a theme', async () => {
+  it("is not drawn where no plugin offers a theme", async () => {
     fetchPluginContributions.mockResolvedValue({ pages: [], panels: [], themes: [] });
 
     renderInAnAddress(<PluginThemeRow choice={null} onChoose={vi.fn()} />);
@@ -59,6 +59,6 @@ describe('PluginThemeRow', () => {
       { timeout: 5_000 },
     );
 
-    expect(screen.queryByText('Colours')).not.toBeInTheDocument();
+    expect(screen.queryByText("Colours")).not.toBeInTheDocument();
   });
 });

@@ -1,5 +1,5 @@
-import type { Box } from '@ValenceTv/focus/Box';
-import type { Direction } from '@ValenceTv/focus/Direction';
+import type { Box } from "@ValenceTv/focus/Box";
+import type { Direction } from "@ValenceTv/focus/Direction";
 
 const ACROSS_WEIGHT = 13;
 
@@ -13,13 +13,13 @@ const ACROSS_WEIGHT = 13;
  */
 const isPast = (from: Box, to: Box, direction: Direction): boolean => {
   switch (direction) {
-    case 'right':
+    case "right":
       return to.left >= from.right - 1;
-    case 'left':
+    case "left":
       return to.right <= from.left + 1;
-    case 'down':
+    case "down":
       return to.top >= from.bottom - 1;
-    case 'up':
+    case "up":
       return to.bottom <= from.top + 1;
   }
 };
@@ -34,7 +34,7 @@ const isPast = (from: Box, to: Box, direction: Direction): boolean => {
  * @returns Whether they overlap across the move.
  */
 const isLevel = (from: Box, to: Box, direction: Direction): boolean =>
-  direction === 'left' || direction === 'right'
+  direction === "left" || direction === "right"
     ? to.top < from.bottom && from.top < to.bottom
     : to.left < from.right && from.left < to.right;
 
@@ -65,15 +65,15 @@ const outside = (point: number, start: number, end: number): number =>
  */
 const distanceTo = (from: Box, to: Box, direction: Direction): number => {
   const along =
-    direction === 'right'
+    direction === "right"
       ? to.left - from.right
-      : direction === 'left'
+      : direction === "left"
         ? from.left - to.right
-        : direction === 'down'
+        : direction === "down"
           ? to.top - from.bottom
           : from.top - to.bottom;
   const across =
-    direction === 'left' || direction === 'right'
+    direction === "left" || direction === "right"
       ? outside((to.top + to.bottom) / 2, from.top, from.bottom)
       : outside((to.left + to.right) / 2, from.left, from.right);
 
@@ -101,7 +101,7 @@ const nearestInDirection = <Place>(
 ): Place | null => {
   const ahead = places.filter(({ box }) => isPast(from, box, direction));
   const level = ahead.filter(({ box }) => isLevel(from, box, direction));
-  const sideways = direction === 'left' || direction === 'right';
+  const sideways = direction === "left" || direction === "right";
   const choosing = level.length > 0 || sideways ? level : ahead;
   const [nearest] = [...choosing].sort(
     (one, other) => distanceTo(from, one.box, direction) - distanceTo(from, other.box, direction),

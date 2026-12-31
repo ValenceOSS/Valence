@@ -1,6 +1,6 @@
-import { addressToLog } from '@ValenceRequests/indexers/addressToLog';
-import type { FailureLog } from '@ValenceRequests/network/createFailureLog';
-import { describeNetworkFailure } from '@ValenceRequests/network/describeNetworkFailure';
+import { addressToLog } from "@ValenceRequests/indexers/addressToLog";
+import type { FailureLog } from "@ValenceRequests/network/createFailureLog";
+import { describeNetworkFailure } from "@ValenceRequests/network/describeNetworkFailure";
 
 type Reach<Init> = (url: string, init: Init) => Promise<Response>;
 
@@ -28,7 +28,7 @@ const createLoggedFetch =
     label?: string,
   ): Reach<Init> =>
   async (url, init) => {
-    const method = (init.method ?? 'GET').toUpperCase();
+    const method = (init.method ?? "GET").toUpperCase();
     const address = URL.parse(url);
     const asked = `${method} ${addressToLog(url)}`;
     const who = label ?? address?.host ?? url;

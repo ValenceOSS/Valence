@@ -1,4 +1,4 @@
-import { isSameBook } from './isSameBook';
+import { isSameBook } from "./isSameBook";
 
 /**
  * Finds books among a known few the way {@link isSameBook} tells two listings apart, filed by the
@@ -11,14 +11,14 @@ const createBookMatcher = <Value>(
   known: readonly { title: string; author: string | null | undefined; value: Value }[],
 ): ((title: string, author: string | null | undefined) => Value | undefined) => {
   const surnameOf = (author: string | null | undefined) =>
-    (author ?? '')
+    (author ?? "")
       .toLowerCase()
-      .normalize('NFKD')
-      .replace(/\p{M}/gu, '')
-      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, "")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
       .trim()
-      .split(' ')
-      .at(-1) ?? '';
+      .split(" ")
+      .at(-1) ?? "";
   const filed = new Map<string, typeof known>();
 
   for (const book of known) {

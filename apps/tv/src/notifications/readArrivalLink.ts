@@ -9,7 +9,7 @@ const ARRIVAL = /[?&](item|show)=([^&]+)/u;
  */
 const readArrivalLink = (
   link: string | null,
-): { kind: 'film' | 'show'; mediaId: string } | null => {
+): { kind: "film" | "show"; mediaId: string } | null => {
   const found = link === null ? null : ARRIVAL.exec(link);
   const [, named, mediaId] = found ?? [];
 
@@ -17,7 +17,7 @@ const readArrivalLink = (
     return null;
   }
 
-  return { kind: named === 'item' ? 'film' : 'show', mediaId: decodeURIComponent(mediaId) };
+  return { kind: named === "item" ? "film" : "show", mediaId: decodeURIComponent(mediaId) };
 };
 
 export { readArrivalLink };

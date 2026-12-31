@@ -1,21 +1,21 @@
-import { useState } from 'react';
-import { Reorder } from 'motion/react';
+import { useState } from "react";
+import { Reorder } from "motion/react";
 import {
   ArrowDown as ArrowDownFilledIcon,
   ArrowUp as ArrowUpFilledIcon,
   Bin as BinFilledIcon,
   GripVertical as GripVerticalIcon,
   Lock as LockFilledIcon,
-} from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { ADMINISTRATOR } from '@ValenceContracts/schemas/Permission';
-import type { Role } from '@ValenceContracts/schemas/Permission';
-import { RoleFace } from './components/RoleFace/RoleFace';
-import { MovableRole } from './components/MovableRole/MovableRole';
-import type { RoleListProps } from './RoleList.types';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react/fill";
+import { ActionMenu } from "@ValenceUI/ActionMenu";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
+import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
+import type { Role } from "@ValenceContracts/schemas/Permission";
+import { RoleFace } from "./components/RoleFace/RoleFace";
+import { MovableRole } from "./components/MovableRole/MovableRole";
+import type { RoleListProps } from "./RoleList.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Every role, highest first, as the order that decides who may manage whom: a role is dragged to
@@ -44,7 +44,7 @@ const RoleList = ({
   const fixed = roles.filter((role) => outOfReach.has(role.id));
   const movable = roles.filter((role) => !outOfReach.has(role.id));
   const [dragOrder, setDragOrder] = useState<{ from: string; ids: string[] } | null>(null);
-  const given = movable.map((role) => role.id).join(' ');
+  const given = movable.map((role) => role.id).join(" ");
   const order =
     dragOrder !== null && dragOrder.from === given ? dragOrder.ids : movable.map((role) => role.id);
   const byId = new Map(roles.map((role) => [role.id, role]));
@@ -52,7 +52,7 @@ const RoleList = ({
   const settle = (ids: readonly string[]) => {
     setDragOrder(null);
 
-    if (ids.join(' ') !== given) {
+    if (ids.join(" ") !== given) {
       onReorder([...fixed.map((role) => role.id), ...ids]);
     }
   };
@@ -70,20 +70,20 @@ const RoleList = ({
     <span
       data-role-menu
       className={cn(
-        'shrink-0 transition-opacity duration-[var(--duration-fast)]',
+        "shrink-0 transition-opacity duration-[var(--duration-fast)]",
         chosenId === role.id
-          ? ''
-          : 'opacity-0 focus-within:opacity-100 group-hover/role:opacity-100 has-[[data-state=open]]:opacity-100',
+          ? ""
+          : "opacity-0 focus-within:opacity-100 group-hover/role:opacity-100 has-[[data-state=open]]:opacity-100",
       )}
     >
       <ActionMenu
-        label={say('common.actionsForName', { name: role.name })}
+        label={t("common.actionsForName", { name: role.name })}
         groups={[
           {
             items: [
               {
-                id: 'up',
-                label: say('common.moveUp'),
+                id: "up",
+                label: t("common.moveUp"),
                 icon: <Icon of={ArrowUpFilledIcon} size={15} />,
                 isDisabled: at === 0,
                 onChoose: () => {
@@ -91,8 +91,8 @@ const RoleList = ({
                 },
               },
               {
-                id: 'down',
-                label: say('common.moveDown'),
+                id: "down",
+                label: t("common.moveDown"),
                 icon: <Icon of={ArrowDownFilledIcon} size={15} />,
                 isDisabled: at === order.length - 1,
                 onChoose: () => {
@@ -104,15 +104,15 @@ const RoleList = ({
           {
             items: [
               {
-                id: 'delete',
-                label: say('screens.adminArea.rolesPanel.deleteRole'),
+                id: "delete",
+                label: t("screens.adminArea.rolesPanel.deleteRole"),
                 icon: <Icon of={BinFilledIcon} size={15} />,
                 isDestructive: true,
                 isDisabled: role.permissions.includes(ADMINISTRATOR),
                 ...(role.permissions.includes(ADMINISTRATOR)
                   ? {
-                      detail: say(
-                        'screens.adminArea.rolesPanel.rolesWithEveryPermissionCannotBeDeleted',
+                      detail: t(
+                        "screens.adminArea.rolesPanel.rolesWithEveryPermissionCannotBeDeleted",
                       ),
                     }
                   : {}),
@@ -130,7 +130,7 @@ const RoleList = ({
   return (
     <div className="flex flex-col p-2">
       {fixed.length === 0 ? null : (
-        <ol aria-label={say('screens.adminArea.rolesPanel.rolesAboveYours')}>
+        <ol aria-label={t("screens.adminArea.rolesPanel.rolesAboveYours")}>
           {fixed.map((role) => (
             <li key={role.id}>
               <RoleFace
@@ -144,7 +144,7 @@ const RoleList = ({
                     of={LockFilledIcon}
                     size={12}
                     tone="faint"
-                    label={say('screens.adminArea.rolesPanel.aboveYourRole')}
+                    label={t("screens.adminArea.rolesPanel.aboveYourRole")}
                   />
                 }
                 menu={null}
@@ -164,7 +164,7 @@ const RoleList = ({
         onReorder={(ids: string[]) => {
           setDragOrder({ from: given, ids });
         }}
-        aria-label={say('screens.adminArea.rolesPanel.rolesHighestFirst')}
+        aria-label={t("screens.adminArea.rolesPanel.rolesHighestFirst")}
         className="relative flex flex-col"
       >
         {order.map((id, at) => {
@@ -222,6 +222,6 @@ const RoleList = ({
   );
 };
 
-RoleList.displayName = 'RoleList';
+RoleList.displayName = "RoleList";
 
 export { RoleList };

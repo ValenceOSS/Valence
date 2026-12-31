@@ -1,11 +1,11 @@
-import { say } from '@ValenceI18n/say';
+import { t } from "@ValenceI18n/t";
 
-const CANCELLED = new Set(['NotAllowedError', 'AbortError']);
+const CANCELLED = new Set(["NotAllowedError", "AbortError"]);
 
 const SAID = new Map([
-  ['InvalidStateError', say('desktop.main.whatWindowsSaid.thisDeviceAlreadyHasAPasskey')],
-  ['NotSupportedError', say('desktop.main.whatWindowsSaid.thisDeviceCannotMakeTheKind')],
-  ['SecurityError', say('desktop.main.whatWindowsSaid.windowsWouldNotUseAPasskey')],
+  ["InvalidStateError", t("desktop.main.whatWindowsSaid.thisDeviceAlreadyHasAPasskey")],
+  ["NotSupportedError", t("desktop.main.whatWindowsSaid.thisDeviceCannotMakeTheKind")],
+  ["SecurityError", t("desktop.main.whatWindowsSaid.windowsWouldNotUseAPasskey")],
 ]);
 
 /**
@@ -19,16 +19,16 @@ const SAID = new Map([
  */
 const whatWindowsSaid = (
   error: Error | null,
-): { kind: 'cancelled' } | { kind: 'failed'; reason: string } => {
-  const name = error?.message ?? '';
+): { kind: "cancelled" } | { kind: "failed"; reason: string } => {
+  const name = error?.message ?? "";
 
   if (CANCELLED.has(name)) {
-    return { kind: 'cancelled' };
+    return { kind: "cancelled" };
   }
 
   return {
-    kind: 'failed',
-    reason: SAID.get(name) ?? say('desktop.main.whatWindowsSaid.windowsCouldNotUseAPasskey'),
+    kind: "failed",
+    reason: SAID.get(name) ?? t("desktop.main.whatWindowsSaid.windowsCouldNotUseAPasskey"),
   };
 };
 

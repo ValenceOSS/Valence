@@ -1,21 +1,19 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { cn } from '@ValenceUI/cn';
-import { Icon } from '@ValenceUI/Icon';
-import { MarkedText } from '@ValenceScreens/components/MarkedText/MarkedText';
-import type { CalloutTone } from '@ValenceUI/Callout.types';
-import type { AnnouncementSeverity } from '@ValenceContracts/schemas/Announcement';
-import type { AnnouncementNoticeProps } from './AnnouncementNotice.types';
-import { say } from '@ValenceI18n/say';
+import { useLayoutEffect, useRef, useState } from "react";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { MarkedText } from "@ValenceScreens/components/MarkedText/MarkedText";
+import type { AlertTone } from "@ValenceLabs/core/components/Alert/Alert.types";
+import type { AnnouncementSeverity } from "@ValenceContracts/schemas/Announcement";
+import type { AnnouncementNoticeProps } from "./AnnouncementNotice.types";
+import { t } from "@ValenceI18n/t";
 
 const CLAMP_REMS = 5.5;
 
-const TONES: Readonly<Record<AnnouncementSeverity, CalloutTone>> = {
-  info: 'quiet',
-  warning: 'warning',
-  critical: 'danger',
+const TONES: Readonly<Record<AnnouncementSeverity, AlertTone>> = {
+  info: "quiet",
+  warning: "warning",
+  critical: "error",
 };
 
 /**
@@ -56,7 +54,7 @@ const AnnouncementNotice = ({
 
     measure();
 
-    if (!('ResizeObserver' in window)) {
+    if (!("ResizeObserver" in window)) {
       return undefined;
     }
 
@@ -70,41 +68,25 @@ const AnnouncementNotice = ({
   }, [text]);
 
   return (
-    <div className="w-full rounded-xl bg-[var(--frame-panel)] shadow-[var(--shadow-overlay)]">
-      <Callout
-        title={say('screens.announcementBanner.announcement')}
+    <div className="w-full">
+      <Alert
+        title={t("screens.announcementBanner.announcement")}
         tone={TONES[severity]}
-        className="rounded-xl"
         {...(onDismiss === undefined
           ? {}
-          : {
-              action: (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  isIconOnly
-                  label={say('common.dismiss')}
-                  onClick={onDismiss}
-                >
-                  <Icon of={XIcon} size={16} />
-                </Button>
-              ),
-            })}
+          : { action: { label: t("common.dismiss"), onPress: onDismiss } })}
       >
         <span
-          className={cn(
-            'flex flex-col items-start break-words',
-            isPlaceholder && 'text-text-muted',
-          )}
+          className={cn("flex flex-col items-start break-words", isPlaceholder && "text-muted")}
         >
           <span
             ref={body}
             className={cn(
-              '-my-1 block w-full overflow-hidden py-1',
-              isOpen ? '' : 'max-h-[5.5rem]',
+              "-my-1 block w-full overflow-hidden py-1",
+              isOpen ? "" : "max-h-[5.5rem]",
               isLong && !isOpen
-                ? '[mask-image:linear-gradient(to_bottom,black_55%,transparent)]'
-                : '',
+                ? "[mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+                : "",
             )}
           >
             <MarkedText text={text} />
@@ -112,21 +94,21 @@ const AnnouncementNotice = ({
           {isLong ? (
             <Button
               variant="link"
-              size="none"
-              className="mt-1 text-xs"
+              size="xs"
+              className="mt-1"
               onClick={() => {
                 setIsOpen((open) => !open);
               }}
             >
-              {isOpen ? say('screens.announcementNotice.showLess') : say('common.showMore')}
+              {isOpen ? t("screens.announcementNotice.showLess") : t("common.showMore")}
             </Button>
           ) : null}
         </span>
-      </Callout>
+      </Alert>
     </div>
   );
 };
 
-AnnouncementNotice.displayName = 'AnnouncementNotice';
+AnnouncementNotice.displayName = "AnnouncementNotice";
 
 export { AnnouncementNotice };

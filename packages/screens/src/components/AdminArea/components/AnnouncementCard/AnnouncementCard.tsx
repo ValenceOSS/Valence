@@ -1,20 +1,21 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Info as InfoIcon, TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SelectField } from '@ValenceUI/SelectField';
-import { RichTextField } from '@ValenceUI/RichTextField';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { AnnouncementNotice } from '@ValenceScreens/components/AnnouncementNotice/AnnouncementNotice';
-import { announcementQueries } from '@ValenceClient/query/announcementQueries';
-import { postAnnouncement } from '@ValenceClient/announcements/postAnnouncement';
-import { trimMessage } from '@ValenceCore/functions/trimMessage';
-import { ANNOUNCEMENT_LIMIT } from '@ValenceContracts/schemas/Announcement';
-import type { AnnouncementSeverity } from '@ValenceContracts/schemas/Announcement';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Info as InfoIcon, TriangleAlert as TriangleAlertIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { RichTextInput } from "@ValenceLabs/core/components/RichTextInput/RichTextInput";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { AnnouncementNotice } from "@ValenceScreens/components/AnnouncementNotice/AnnouncementNotice";
+import { announcementQueries } from "@ValenceClient/query/announcementQueries";
+import { postAnnouncement } from "@ValenceClient/announcements/postAnnouncement";
+import { trimMessage } from "@ValenceCore/functions/trimMessage";
+import { ANNOUNCEMENT_LIMIT } from "@ValenceContracts/schemas/Announcement";
+import type { AnnouncementSeverity } from "@ValenceContracts/schemas/Announcement";
+import { t } from "@ValenceI18n/t";
 
 const HOUR_MS = 3_600_000;
 
@@ -42,7 +43,7 @@ const isALength = (id: string): id is Lasts => id in LASTS;
  * @returns Whether it is one.
  */
 const isASeverity = (id: string): id is AnnouncementSeverity =>
-  id === 'info' || id === 'warning' || id === 'critical';
+  id === "info" || id === "warning" || id === "critical";
 
 /**
  * Where an administrator puts an announcement up for everybody, over whatever each of them is
@@ -55,9 +56,9 @@ const isASeverity = (id: string): id is AnnouncementSeverity =>
 const AnnouncementCard = () => {
   const cache = useQueryClient();
   const current = useQuery(announcementQueries.current());
-  const [text, setText] = useState('');
-  const [severity, setSeverity] = useState<AnnouncementSeverity>('info');
-  const [lasts, setLasts] = useState<Lasts>('forever');
+  const [text, setText] = useState("");
+  const [severity, setSeverity] = useState<AnnouncementSeverity>("info");
+  const [lasts, setLasts] = useState<Lasts>("forever");
   const [isPosting, setIsPosting] = useState(false);
   const up = current.data ?? null;
 
@@ -70,39 +71,39 @@ const AnnouncementCard = () => {
       if (
         tellOutcome(
           draft === null
-            ? say('screens.adminArea.announcementCard.announcementTakenDown')
-            : say('screens.adminArea.announcementCard.announcementPosted'),
-          done ? null : say('screens.adminArea.announcementCard.announcementCouldNotBeChanged'),
+            ? t("screens.adminArea.announcementCard.announcementTakenDown")
+            : t("screens.adminArea.announcementCard.announcementPosted"),
+          done ? null : t("screens.adminArea.announcementCard.announcementCouldNotBeChanged"),
         )
       ) {
-        setText('');
+        setText("");
         void cache.invalidateQueries({ queryKey: announcementQueries.key });
       }
     });
   };
 
   return (
-    <PanelCard
-      title={say('screens.announcementBanner.announcement')}
+    <Card
+      title={t("screens.announcementBanner.announcement")}
       actions={
         <PanelCardInfo
-          label={say('screens.adminArea.statStrip.aboutLabel', {
-            label: say('screens.announcementBanner.announcement'),
+          label={t("screens.adminArea.statStrip.aboutLabel", {
+            label: t("screens.announcementBanner.announcement"),
           })}
-          detail={say('screens.adminArea.announcementCard.shownOverEveryPage')}
+          detail={t("screens.adminArea.announcementCard.shownOverEveryPage")}
         />
       }
-      isFlush
+      padding="none"
     >
-      <div className="flex flex-col gap-5 p-4 sm:p-5">
+      <div className="flex flex-col">
         {up === null ? null : (
           <section
-            aria-label={say('screens.adminArea.announcementCard.upNow')}
-            className="flex flex-col gap-2"
+            aria-label={t("screens.adminArea.announcementCard.upNow")}
+            className="flex flex-col gap-2 border-b border-line p-4 sm:p-5"
           >
             <div className="flex items-center justify-between gap-3">
-              <span className="text-xs font-medium text-text-muted">
-                {say('screens.adminArea.announcementCard.upNow')}
+              <span className="text-xs font-medium text-muted">
+                {t("screens.adminArea.announcementCard.upNow")}
               </span>
               <Button
                 variant="secondary"
@@ -112,99 +113,102 @@ const AnnouncementCard = () => {
                   send(null);
                 }}
               >
-                {say('screens.adminArea.announcementCard.takeItDown')}
+                {t("screens.adminArea.announcementCard.takeItDown")}
               </Button>
             </div>
             <AnnouncementNotice severity={up.severity} text={up.text} />
           </section>
         )}
 
-        <RichTextField
-          label={say('screens.adminArea.sessionCard.message')}
-          value={text}
-          onValueChange={setText}
-          limit={ANNOUNCEMENT_LIMIT}
-          placeholder={say('screens.adminArea.announcementCard.serverRestarting')}
-          description={say('screens.adminArea.announcementCard.messageDetail')}
-          disabled={isPosting}
-        />
+        <div className="grid gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+          <Field
+            label={t("screens.adminArea.sessionCard.message")}
+            description={t("screens.adminArea.announcementCard.messageDetail")}
+          >
+            <RichTextInput
+              aria-label={t("screens.adminArea.sessionCard.message")}
+              value={text}
+              onValueChange={setText}
+              limit={ANNOUNCEMENT_LIMIT}
+              placeholder={t("screens.adminArea.announcementCard.serverRestarting")}
+              disabled={isPosting}
+            />
+          </Field>
 
-        <section
-          aria-label={say('screens.adminArea.mediaTitlePage.showInTheApp')}
-          className="flex flex-col gap-2"
-        >
-          <span className="text-xs font-medium text-text-muted">
-            {say('screens.adminArea.mediaTitlePage.showInTheApp')}
-          </span>
-          <AnnouncementNotice
-            severity={severity}
-            text={text === '' ? say('screens.adminArea.announcementCard.serverRestarting') : text}
-            isPlaceholder={text === ''}
-          />
-        </section>
+          <section
+            aria-label={t("screens.adminArea.mediaTitlePage.showInTheApp")}
+            className="flex flex-col gap-2"
+          >
+            <span className="text-xs font-medium text-muted">
+              {t("screens.adminArea.mediaTitlePage.showInTheApp")}
+            </span>
+            <AnnouncementNotice
+              severity={severity}
+              text={text === "" ? t("screens.adminArea.announcementCard.serverRestarting") : text}
+              isPlaceholder={text === ""}
+            />
+          </section>
+        </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-[var(--surface-line)] pt-4">
-          <SegmentedRow
-            size="sm"
-            tone="accent"
-            label={say('screens.adminArea.addLibraryDialog.type')}
-            items={[
-              {
-                id: 'info',
-                label: say('screens.adminArea.announcementCard.news'),
-                icon: InfoIcon,
-                iconClassName: 'text-text-muted',
-              },
-              {
-                id: 'warning',
-                label: say('screens.adminArea.announcementCard.warning'),
-                icon: TriangleAlertIcon,
-                iconClassName: 'text-highlight',
-              },
-              {
-                id: 'critical',
-                label: say('screens.adminArea.announcementCard.urgent'),
-                icon: TriangleAlertIcon,
-                iconClassName: 'text-danger',
-              },
-            ]}
-            value={severity}
-            onSelect={(picked) => {
-              if (isASeverity(picked)) {
-                setSeverity(picked);
-              }
-            }}
-          />
+        <div className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-3 sm:px-5">
+          <div className="w-36 shrink-0">
+            <Select
+              size="sm"
+              aria-label={t("screens.adminArea.addLibraryDialog.type")}
+              value={severity}
+              onValueChange={(picked) => {
+                if (picked !== null && isASeverity(picked)) {
+                  setSeverity(picked);
+                }
+              }}
+            >
+              <SelectItem value="info" icon={InfoIcon}>
+                {t("screens.adminArea.announcementCard.news")}
+              </SelectItem>
+              <SelectItem value="warning" icon={TriangleAlertIcon}>
+                {t("screens.adminArea.announcementCard.warning")}
+              </SelectItem>
+              <SelectItem value="critical" icon={TriangleAlertIcon}>
+                {t("screens.adminArea.announcementCard.urgent")}
+              </SelectItem>
+            </Select>
+          </div>
 
-          <SelectField
-            size="sm"
-            label={say('screens.adminArea.announcementCard.showsFor')}
-            isLabelHidden
-            options={[
-              { id: 'forever', label: say('screens.adminArea.announcementCard.untilTakenDown') },
-              { id: 'hour', label: say('screens.adminArea.announcementCard.forAnHour') },
-              { id: 'day', label: say('screens.adminArea.announcementCard.forADay') },
-              { id: 'week', label: say('screens.adminArea.announcementCard.forAWeek') },
-            ]}
-            value={lasts}
-            onSelect={(picked) => {
-              if (isALength(picked)) {
-                setLasts(picked);
-              }
-            }}
-          />
+          <div className="w-48 shrink-0">
+            <Select
+              size="sm"
+              aria-label={t("screens.adminArea.announcementCard.showsFor")}
+              value={lasts}
+              onValueChange={(picked) => {
+                if (picked !== null && isALength(picked)) {
+                  setLasts(picked);
+                }
+              }}
+            >
+              <SelectItem value="forever">
+                {t("screens.adminArea.announcementCard.untilTakenDown")}
+              </SelectItem>
+              <SelectItem value="hour">
+                {t("screens.adminArea.announcementCard.forAnHour")}
+              </SelectItem>
+              <SelectItem value="day">{t("screens.adminArea.announcementCard.forADay")}</SelectItem>
+              <SelectItem value="week">
+                {t("screens.adminArea.announcementCard.forAWeek")}
+              </SelectItem>
+            </Select>
+          </div>
 
           <div className="ms-auto flex items-center gap-3">
             {up === null ? null : (
-              <span className="text-xs text-text-muted">
-                {say('screens.adminArea.announcementCard.replacesAnyUpNow')}
+              <span className="text-xs text-muted">
+                {t("screens.adminArea.announcementCard.replacesAnyUpNow")}
               </span>
             )}
             <Button
-              variant="confirm"
+              variant="primary"
               size="sm"
-              isLoading={isPosting}
-              disabled={isPosting || trimMessage(text) === ''}
+              loading={isPosting}
+              disabled={isPosting || trimMessage(text) === ""}
               onClick={() => {
                 const forMs = LASTS[lasts];
 
@@ -215,15 +219,15 @@ const AnnouncementCard = () => {
                 });
               }}
             >
-              {say('screens.adminArea.announcementCard.post')}
+              {t("screens.adminArea.announcementCard.post")}
             </Button>
           </div>
         </div>
       </div>
-    </PanelCard>
+    </Card>
   );
 };
 
-AnnouncementCard.displayName = 'AnnouncementCard';
+AnnouncementCard.displayName = "AnnouncementCard";
 
 export { AnnouncementCard };

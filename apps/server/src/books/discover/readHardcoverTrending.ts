@@ -1,6 +1,6 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Hardcover's own query language, read by Hardcover rather than by people */
-import { z } from 'zod';
-import { askHardcover } from './askHardcover';
+import { z } from "zod";
+import { askHardcover } from "./askHardcover";
 
 const TRENDING = 40;
 
@@ -60,7 +60,7 @@ const readHardcoverTrending = async (
   const ids = trending.data.data.books_trending.ids;
   const books = BooksSchema.safeParse(
     await ask(
-      'query Books($ids: [Int!]) { books(where: {id: {_in: $ids}}) { id title contributions { author { name } } } }',
+      "query Books($ids: [Int!]) { books(where: {id: {_in: $ids}}) { id title contributions { author { name } } } }",
       { ids },
     ),
   );

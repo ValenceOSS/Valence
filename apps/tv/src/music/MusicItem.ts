@@ -1,17 +1,17 @@
-import type { ListenedView } from '@ValenceTv/music/ListenedView';
+import type { ListenedView } from "@ValenceTv/music/ListenedView";
 
 type MusicItemKind =
-  | 'album'
-  | 'artist'
-  | 'playlist'
-  | 'folder'
-  | 'liked'
-  | 'mix'
-  | 'song'
-  | 'podcast'
-  | 'episode'
-  | 'station'
-  | 'book';
+  | "album"
+  | "artist"
+  | "playlist"
+  | "folder"
+  | "liked"
+  | "mix"
+  | "song"
+  | "podcast"
+  | "episode"
+  | "station"
+  | "book";
 
 type MusicItem = {
   kind: MusicItemKind;

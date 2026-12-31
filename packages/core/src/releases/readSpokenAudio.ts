@@ -1,4 +1,4 @@
-import type { SpokenAudio } from '@ValenceContracts/schemas/ParsedRelease';
+import type { SpokenAudio } from "@ValenceContracts/schemas/ParsedRelease";
 
 const DUAL = /\b(?:dual|multi)[ -]?audio\b|\bdual\b|\bjpn? ?\+ ?eng\b|\beng ?\+ ?jpn?\b/i;
 
@@ -16,14 +16,14 @@ const SUBBED = /\b(?:eng(?:lish)?[ -]?)?sub(?:bed|s)?\b|\bvostfr\b|\bmulti[ -]?s
  */
 const readSpokenAudio = (spaced: string): SpokenAudio | null => {
   if (DUAL.test(spaced)) {
-    return 'dual';
+    return "dual";
   }
 
   if (DUBBED.test(spaced)) {
-    return 'dubbed';
+    return "dubbed";
   }
 
-  return SUBBED.test(spaced) ? 'subbed' : null;
+  return SUBBED.test(spaced) ? "subbed" : null;
 };
 
 export { readSpokenAudio };

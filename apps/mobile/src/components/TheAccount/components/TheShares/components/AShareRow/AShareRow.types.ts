@@ -1,4 +1,4 @@
-import type { Share } from '@ValenceContracts/schemas/Share';
+import type { Share } from "@ValenceContracts/schemas/Share";
 
 type AShareRowProps = {
   share: Share;

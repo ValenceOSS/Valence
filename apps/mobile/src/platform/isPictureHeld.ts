@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { Image } from "expo-image";
 
 /**
  * Whether the picture at an address is already kept on this device, from having been drawn before.

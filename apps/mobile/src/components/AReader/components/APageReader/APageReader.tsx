@@ -1,42 +1,42 @@
-import { useEffect, useState } from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { PixelRatio, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { bookPageUrl } from '@ValenceClient/books/fetchBooks';
+import { useEffect, useState } from "react";
+import { StatusBar } from "expo-status-bar";
+import { PixelRatio, StyleSheet, View, useWindowDimensions } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { bookPageUrl } from "@ValenceClient/books/fetchBooks";
 import {
   readReaderPreferences,
   writeReaderPreferences,
-} from '@ValenceClient/books/readerPreferences';
-import { APageCurl } from '@ValenceMobile/components/APageCurl/APageCurl';
-import { APageScrubber } from '@ValenceMobile/components/APageScrubber/APageScrubber';
-import { AReaderChrome } from '@ValenceMobile/components/AReader/components/AReaderChrome/AReaderChrome';
-import { AReaderRail } from '@ValenceMobile/components/AReader/components/AReaderRail/AReaderRail';
-import { AReaderSide } from '@ValenceMobile/components/AReader/components/AReaderSide/AReaderSide';
-import { AReaderSheet } from '@ValenceMobile/components/AReader/components/AReaderSheet/AReaderSheet';
-import { APageSettings } from '@ValenceMobile/components/AReader/components/APageReader/components/APageSettings/APageSettings';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheSideStrip } from '@ValenceMobile/hooks/useTheSideStrip';
-import { useIsOpenedOut } from '@ValenceMobile/hooks/useIsOpenedOut';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { turnThisPhoneSideways } from '@ValenceMobile/platform/turnThisPhoneSideways';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ReaderPreferences, ReaderSurround } from '@ValenceClient/books/readerPreferences';
-import type { ARailTuning } from '@ValenceMobile/components/AReader/components/AReaderRail/ARailTuning';
-import type { APageReaderProps } from './APageReader.types';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceClient/books/readerPreferences";
+import { APageCurl } from "@ValenceMobile/components/APageCurl/APageCurl";
+import { APageScrubber } from "@ValenceMobile/components/APageScrubber/APageScrubber";
+import { AReaderChrome } from "@ValenceMobile/components/AReader/components/AReaderChrome/AReaderChrome";
+import { AReaderRail } from "@ValenceMobile/components/AReader/components/AReaderRail/AReaderRail";
+import { AReaderSide } from "@ValenceMobile/components/AReader/components/AReaderSide/AReaderSide";
+import { AReaderSheet } from "@ValenceMobile/components/AReader/components/AReaderSheet/AReaderSheet";
+import { APageSettings } from "@ValenceMobile/components/AReader/components/APageReader/components/APageSettings/APageSettings";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheSideStrip } from "@ValenceMobile/hooks/useTheSideStrip";
+import { useIsOpenedOut } from "@ValenceMobile/hooks/useIsOpenedOut";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { turnThisPhoneSideways } from "@ValenceMobile/platform/turnThisPhoneSideways";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ReaderPreferences, ReaderSurround } from "@ValenceClient/books/readerPreferences";
+import type { ARailTuning } from "@ValenceMobile/components/AReader/components/AReaderRail/ARailTuning";
+import type { APageReaderProps } from "./APageReader.types";
+import { t } from "@ValenceI18n/t";
 
-const PAPER = '#000000';
+const PAPER = "#000000";
 
 const SURROUND_PAPERS: Readonly<Record<ReaderSurround, string>> = {
   edge: PAPER,
-  black: '#000000',
-  grey: '#3a3a3c',
-  white: '#ffffff',
+  black: "#000000",
+  grey: "#3a3a3c",
+  white: "#ffffff",
 };
 
-const INK = '#ffffff';
+const INK = "#ffffff";
 
 const THUMB_PIXELS = 160;
 
@@ -46,23 +46,23 @@ const PANEL_ROUND = 12;
 
 const NEAR_THE_END = 4;
 
-const NEXT_FIT = { both: 'width', height: 'both', width: 'height' } as const;
+const NEXT_FIT = { both: "width", height: "both", width: "height" } as const;
 
 const SIDE_TOP = 24;
 
-const CONTROLS_PANEL = '#2c2c30';
+const CONTROLS_PANEL = "#2c2c30";
 
-const RAIL_TUNINGS: Record<'folded' | 'opened', ARailTuning> = {
+const RAIL_TUNINGS: Record<"folded" | "opened", ARailTuning> = {
   folded: { buttonsX: -5, scrubberX: 31, scrubberWidth: 70, top: 166, isOutlined: false },
   opened: { buttonsX: -6, scrubberX: 30, scrubberWidth: 70, top: 118, isOutlined: false },
 };
 
 const styles = StyleSheet.create({
-  end: { alignItems: 'center', gap: 16, justifyContent: 'center', padding: SCREEN_EDGE },
+  end: { alignItems: "center", gap: 16, justifyContent: "center", padding: SCREEN_EDGE },
   foot: { gap: 8 },
   strip: { height: 112 },
-  page: { bottom: 0, overflow: 'hidden', position: 'absolute', top: 0 },
-  stripPanel: { bottom: 0, position: 'absolute', top: 0 },
+  page: { bottom: 0, overflow: "hidden", position: "absolute", top: 0 },
+  stripPanel: { bottom: 0, position: "absolute", top: 0 },
   whole: { flex: 1 },
 });
 
@@ -79,14 +79,15 @@ const styles = StyleSheet.create({
  * the chapter as a row of small pictures to drag through, as the folding phone's strip holds them
  * down its side.
  *
- * On a folding phone with a strip down the side of its screen, the controls live in that strip
- * instead of over the page — the way back, the contents, and every page of the chapter as a column
- * of small pictures to drag through — on a dark panel of their own, set off from the page by a
- * black seam, so the page has the rest of the screen to itself. Opened out to two
- * pages, the spread is kept centred on the fold, with a panel on its far side matching the strip,
- * so the pages meet where the phone bends and the page sits between two matching edges. That panel
- * holds what the other hand reaches for: a turn onwards, a bookmark, a lock
- * that holds the pages still, how the pages fill their leaves, and how far through the chapter is,
+ * On a folding phone with a strip down the side of its screen, which the phone runs its status
+ * down while a book is open though the rest of Valence keeps it along the top, the controls live
+ * in that strip instead of over the page — the way back, the contents, and every page of the
+ * chapter as a column of small pictures to drag through — on a dark panel of their own, set off
+ * from the page by a black seam, so the page has the rest of the screen to itself. Opened out to
+ * two pages, the spread is kept centred on the fold, with a panel on its far side matching the
+ * strip, so the pages meet where the phone bends and the page sits between two matching edges.
+ * That panel holds what the other hand reaches for: a turn onwards, a bookmark, a lock that holds
+ * the pages still, how the pages fill their leaves, and how far through the chapter is,
  * with the next chapter's first page once it is near.
  *
  * Two pages at once on an ordinary phone turns it on its side, as a film does; a folding phone is
@@ -131,16 +132,16 @@ const APageReader = ({
   const [isLocked, setIsLocked] = useState(false);
   const [scrubbing, setScrubbing] = useState<{ from: number; over: number } | null>(null);
   const shownPage = scrubbing?.from === page ? scrubbing.over : page;
-  const posture = isOpenedOut ? 'opened' : 'folded';
+  const posture = isOpenedOut ? "opened" : "folded";
   const tuning = RAIL_TUNINGS[posture];
   const [preferences, setPreferences] = useState(() =>
     readReaderPreferences(book.direction, book.id),
   );
-  const isManga = book.direction === 'rightToLeft';
-  const isRightToLeft = isManga && preferences.direction === 'rightToLeft';
+  const isManga = book.direction === "rightToLeft";
+  const isRightToLeft = isManga && preferences.direction === "rightToLeft";
   const isTwoUp = width > height;
-  const leftRoom = strip?.side === 'left' ? strip.breadth + SEAM : room.left;
-  const rightRoom = strip?.side === 'right' ? strip.breadth + SEAM : room.right;
+  const leftRoom = strip?.side === "left" ? strip.breadth + SEAM : room.left;
+  const rightRoom = strip?.side === "right" ? strip.breadth + SEAM : room.right;
   const onTheFold = strip !== null && isTwoUp ? strip.breadth + SEAM : 0;
   const bookWidth = width - leftRoom - rightRoom - onTheFold;
   const pagePixels = Math.round((bookWidth / (isTwoUp ? 2 : 1)) * PixelRatio.get());
@@ -212,9 +213,9 @@ const APageReader = ({
   if (chapter === undefined || count === 0) {
     return (
       <View style={[styles.whole, styles.end, { backgroundColor: PAPER }]}>
-        <Words colour={INK}>{say('phone.aReader.aPageReader.thisChapterHasNoPagesTo')}</Words>
+        <Words colour={INK}>{t("phone.aReader.aPageReader.thisChapterHasNoPagesTo")}</Words>
         <Button tone="bright" onPress={onBack}>
-          {say('common.back')}
+          {t("common.back")}
         </Button>
       </View>
     );
@@ -228,7 +229,7 @@ const APageReader = ({
       isCoverAlone={preferences.isOffset}
       isRightToLeft={isRightToLeft}
       paper={SURROUND_PAPERS[preferences.surround]}
-      followsTheEdge={preferences.surround === 'edge'}
+      followsTheEdge={preferences.surround === "edge"}
       fit={preferences.fit}
       isLocked={isLocked}
       turnsOnTap={preferences.isTapToTurn}
@@ -259,13 +260,13 @@ const APageReader = ({
           {...(isManga
             ? {
                 onRightToLeft: (isChosen: boolean) => {
-                  choose({ direction: isChosen ? 'rightToLeft' : 'leftToRight' });
+                  choose({ direction: isChosen ? "rightToLeft" : "leftToRight" });
                 },
               }
             : {})}
-          layout={hasStrip ? null : preferences.isDouble ? 'two' : 'one'}
+          layout={hasStrip ? null : preferences.isDouble ? "two" : "one"}
           onLayout={(layout) => {
-            choose({ isDouble: layout === 'two' });
+            choose({ isDouble: layout === "two" });
           }}
           isCoverAlone={preferences.isOffset}
           onCoverAlone={(isOffset) => {
@@ -281,7 +282,7 @@ const APageReader = ({
           }}
         />
       }
-      placesAre={say('common.chapters')}
+      placesAre={t("common.chapters")}
       places={ordered.map((one) => ({
         id: one.id,
         label: one.title,
@@ -307,20 +308,20 @@ const APageReader = ({
 
   if (strip !== null) {
     return (
-      <View style={[styles.whole, { backgroundColor: '#000000' }]}>
-        <StatusBar style="light" />
+      <View style={[styles.whole, { backgroundColor: "#000000" }]}>
+        <StatusBar style="light" verticalBarBehaviorIOS="automatic" />
         <View
           style={[
             styles.page,
             {
               backgroundColor: paper,
-              left: leftRoom + (strip.side === 'right' ? onTheFold : 0),
-              right: rightRoom + (strip.side === 'left' ? onTheFold : 0),
+              left: leftRoom + (strip.side === "right" ? onTheFold : 0),
+              right: rightRoom + (strip.side === "left" ? onTheFold : 0),
             },
-            strip.side === 'right' || onTheFold > 0
+            strip.side === "right" || onTheFold > 0
               ? { borderBottomRightRadius: PANEL_ROUND, borderTopRightRadius: PANEL_ROUND }
               : null,
-            strip.side === 'left' || onTheFold > 0
+            strip.side === "left" || onTheFold > 0
               ? { borderBottomLeftRadius: PANEL_ROUND, borderTopLeftRadius: PANEL_ROUND }
               : null,
           ]}
@@ -331,7 +332,7 @@ const APageReader = ({
           style={[
             styles.stripPanel,
             { backgroundColor: CONTROLS_PANEL, width: strip.breadth },
-            strip.side === 'right'
+            strip.side === "right"
               ? {
                   borderBottomLeftRadius: PANEL_ROUND,
                   borderTopLeftRadius: PANEL_ROUND,
@@ -349,7 +350,7 @@ const APageReader = ({
             style={[
               styles.stripPanel,
               { backgroundColor: CONTROLS_PANEL, width: strip.breadth },
-              strip.side === 'right'
+              strip.side === "right"
                 ? {
                     borderBottomRightRadius: PANEL_ROUND,
                     borderTopRightRadius: PANEL_ROUND,
@@ -366,7 +367,7 @@ const APageReader = ({
         {onTheFold > 0 ? (
           <AReaderSide
             breadth={strip.breadth}
-            side={strip.side === 'right' ? 'left' : 'right'}
+            side={strip.side === "right" ? "left" : "right"}
             top={SIDE_TOP}
             below={room.bottom}
             ink={INK}
@@ -458,14 +459,14 @@ const APageReader = ({
             />
           ) : null}
           <Words size="small" isCentred colour={withAlpha(INK, 0.8)}>
-            {say('phone.aReader.aPageReader.pageValueOfCount', {
+            {t("phone.aReader.aPageReader.pageValueOfCount", {
               value: (shownPage + 1).toString(),
               count: count.toString(),
             })}
           </Words>
           {isOnTheLast && next !== undefined ? (
             <Button tone="bright" onPress={readOn}>
-              {say('common.readOnTitle', { title: next.title })}
+              {t("common.readOnTitle", { title: next.title })}
             </Button>
           ) : null}
         </View>
@@ -477,6 +478,6 @@ const APageReader = ({
   );
 };
 
-APageReader.displayName = 'APageReader';
+APageReader.displayName = "APageReader";
 
 export { APageReader };

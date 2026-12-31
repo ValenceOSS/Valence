@@ -7,7 +7,7 @@ type SeekingInARecording = {
   runsFor: number;
 };
 
-type RecordingSeek = { kind: 'within'; to: number } | { kind: 'from'; from: number; to: number };
+type RecordingSeek = { kind: "within"; to: number } | { kind: "from"; from: number; to: number };
 
 /**
  * How a player reaches a moment in an earlier programme, which is made from the provider's
@@ -25,7 +25,7 @@ const seekInARecording = ({ to, from, made, runsFor }: SeekingInARecording): Rec
   const goingTo = Math.min(Math.max(to, 0), runsFor);
 
   if (goingTo >= from && goingTo - from <= made) {
-    return { kind: 'within', to: goingTo - from };
+    return { kind: "within", to: goingTo - from };
   }
 
   const startsAgainAt = Math.max(
@@ -33,7 +33,7 @@ const seekInARecording = ({ to, from, made, runsFor }: SeekingInARecording): Rec
     Math.min(Math.floor(goingTo / MINUTE_S), Math.ceil(runsFor / MINUTE_S) - 1) * MINUTE_S,
   );
 
-  return { kind: 'from', from: startsAgainAt, to: goingTo - startsAgainAt };
+  return { kind: "from", from: startsAgainAt, to: goingTo - startsAgainAt };
 };
 
 export type { RecordingSeek };

@@ -1,7 +1,7 @@
-import { cn } from '@ValenceUI/cn';
-import { BrandGlyph } from '@ValenceUI/BrandGlyph';
-import { Icon } from '@ValenceUI/Icon';
-import type { IconTileProps } from './IconTile.types';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { BrandGlyph } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import type { IconTileProps } from "./IconTile.types";
 
 /**
  * The square an icon sits in at the start of a row that stands for a kind of thing — a library, a
@@ -17,8 +17,8 @@ const IconTile = ({ of, colour }: IconTileProps) => (
   <span
     aria-hidden
     className={cn(
-      'flex size-9 shrink-0 items-center justify-center rounded-lg',
-      colour === null ? 'bg-[var(--surface-active)] text-text-muted' : '',
+      "flex size-9 shrink-0 items-center justify-center rounded-lg",
+      colour === null ? "bg-wash-hover text-muted" : "",
     )}
     style={
       colour === null
@@ -26,7 +26,7 @@ const IconTile = ({ of, colour }: IconTileProps) => (
         : { backgroundColor: `color-mix(in oklab, ${colour} 16%, transparent)`, color: colour }
     }
   >
-    {typeof of === 'string' ? (
+    {typeof of === "string" ? (
       <BrandGlyph of={of} size={18} />
     ) : (
       <Icon of={of} size={18} tone="inherit" />
@@ -34,6 +34,6 @@ const IconTile = ({ of, colour }: IconTileProps) => (
   </span>
 );
 
-IconTile.displayName = 'IconTile';
+IconTile.displayName = "IconTile";
 
 export { IconTile };

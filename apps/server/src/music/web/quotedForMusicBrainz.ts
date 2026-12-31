@@ -5,6 +5,6 @@
  * @param name - The name.
  * @returns It quoted.
  */
-const quotedForMusicBrainz = (name: string): string => `"${name.replace(/["\\]/g, '\\$&')}"`;
+const quotedForMusicBrainz = (name: string): string => `"${name.replace(/["\\]/g, "\\$&")}"`;
 
 export { quotedForMusicBrainz };

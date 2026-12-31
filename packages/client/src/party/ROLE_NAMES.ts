@@ -1,10 +1,10 @@
-import type { PartyRole } from '@ValenceContracts/schemas/WatchParty';
-import { say } from '@ValenceI18n/say';
+import type { PartyRole } from "@ValenceContracts/schemas/WatchParty";
+import { t } from "@ValenceI18n/t";
 
 const ROLE_NAMES: Readonly<Record<PartyRole, string>> = {
-  host: say('common.partyPanel.host'),
-  coHost: say('common.partyPanel.coHost'),
-  guest: say('common.partyPanel.guest'),
+  host: t("common.partyPanel.host"),
+  coHost: t("common.partyPanel.coHost"),
+  guest: t("common.partyPanel.guest"),
 };
 
 export { ROLE_NAMES };

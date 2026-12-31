@@ -39,7 +39,7 @@ const aFakeVideoPlayer = (): FakeVideoPlayer => {
     currentTime: 0,
     duration: 0,
     playing: false,
-    status: 'idle',
+    status: "idle",
     muted: false,
     playbackRate: 1,
     bufferedPosition: 0,

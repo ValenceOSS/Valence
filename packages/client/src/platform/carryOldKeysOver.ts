@@ -1,20 +1,20 @@
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
-const WAS = 'flux.';
+const WAS = "flux.";
 
-const IS = 'valence.';
+const IS = "valence.";
 
 const KEPT_UNDER = [
-  'captionStyle',
-  'clientId',
-  'gridSize',
-  'library.last',
-  'playback',
-  'profile',
-  'qualityPreference',
-  'reader',
-  'server.address',
-  'soundPreference',
+  "captionStyle",
+  "clientId",
+  "gridSize",
+  "library.last",
+  "playback",
+  "profile",
+  "qualityPreference",
+  "reader",
+  "server.address",
+  "soundPreference",
 ] as const;
 
 /**

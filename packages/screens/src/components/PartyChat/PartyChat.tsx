@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { TextField } from '@ValenceUI/TextField';
-import { cn } from '@ValenceUI/cn';
-import { PARTY_CHAT_LIMIT } from '@ValenceContracts/schemas/WatchParty';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import type { PartyChatProps } from './PartyChat.types';
-import { say } from '@ValenceI18n/say';
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { PARTY_CHAT_LIMIT } from "@ValenceContracts/schemas/WatchParty";
+import type { PartyChatProps } from "./PartyChat.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What everybody in a watch party has said, newest at the foot, and somewhere to say something. The
@@ -16,9 +15,9 @@ import { say } from '@ValenceI18n/say';
  * @param onWrite - Told what was written, to pass on to the party.
  */
 const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState("");
   const listRef = useRef<HTMLOListElement>(null);
-  const isEmpty = draft.trim() === '';
+  const isEmpty = draft.trim() === "";
 
   useEffect(() => {
     const list = listRef.current;
@@ -29,26 +28,32 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
   }, [lines.length]);
 
   return (
-    <PanelCard title={say('common.partyChat.chat')}>
+    <div className="flex flex-col gap-3">
+      <h3 className="sr-only">{t("common.partyChat.chat")}</h3>
       <div className="flex flex-col gap-3">
         {lines.length === 0 ? (
-          <p className="text-xs text-text-muted">{say('common.partyChat.nothingSaidYet')}</p>
+          <p className="m-0 py-6 text-center text-xs text-muted">
+            {t("common.partyChat.nothingSaidYet")}
+          </p>
         ) : (
           <ol
             ref={listRef}
             aria-live="polite"
-            className="flex max-h-56 flex-col gap-1.5 overflow-y-auto"
+            className="m-0 flex max-h-64 min-h-24 list-none flex-col gap-1.5 overflow-y-auto p-0"
           >
             {lines.map((line) => (
-              <li key={line.id} className="text-sm leading-snug break-words">
+              <li
+                key={line.id}
+                className="text-sm leading-snug break-words [transition:opacity_0.2s_ease-out,translate_0.2s_var(--ease-out)] starting:translate-y-1 starting:opacity-0 motion-reduce:transition-none"
+              >
                 <span
                   className={cn(
-                    'me-1.5 font-semibold',
-                    line.byConnectionId === meConnectionId ? 'text-text-muted' : 'text-text',
+                    "me-1.5 font-semibold",
+                    line.byConnectionId === meConnectionId ? "text-muted" : "text-text",
                   )}
                 >
                   {line.byConnectionId === meConnectionId
-                    ? say('screens.ratingPanel.you')
+                    ? t("screens.ratingPanel.you")
                     : line.byName}
                 </span>
                 <span className="text-text">{line.text}</span>
@@ -58,20 +63,19 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
         )}
 
         <form
-          className="flex items-end gap-2"
+          className="flex items-center gap-2"
           onSubmit={(event) => {
             event.preventDefault();
 
             if (!isEmpty) {
               onWrite(draft.trim().slice(0, PARTY_CHAT_LIMIT));
-              setDraft('');
+              setDraft("");
             }
           }}
         >
-          <TextField
-            label={say('common.partyChat.saySomething')}
-            isLabelHidden
-            placeholder={say('common.partyChat.saySomething')}
+          <Input
+            aria-label={t("common.partyChat.saySomething")}
+            placeholder={t("common.partyChat.saySomething")}
             size="sm"
             value={draft}
             autoComplete="off"
@@ -79,15 +83,15 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
             onValueChange={setDraft}
           />
 
-          <Button type="submit" variant="glossy" size="sm" disabled={isEmpty}>
-            {say('screens.adminArea.sessionMessageDialog.send')}
+          <Button type="submit" variant="primary" size="sm" disabled={isEmpty}>
+            {t("screens.adminArea.sessionMessageDialog.send")}
           </Button>
         </form>
       </div>
-    </PanelCard>
+    </div>
   );
 };
 
-PartyChat.displayName = 'PartyChat';
+PartyChat.displayName = "PartyChat";
 
 export { PartyChat };

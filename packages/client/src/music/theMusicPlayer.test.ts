@@ -1,11 +1,11 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { forgetTheKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { forgetTheMusicPlayer, theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakeListeningFiles } from '@ValenceClient/testing/aFakeListeningFiles';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import type { AudioLike } from '@ValenceClient/music/createMusicPlayer';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { forgetTheKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { forgetTheMusicPlayer, theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
 
 afterEach(() => {
   forgetTheMusicPlayer();
@@ -13,7 +13,7 @@ afterEach(() => {
 });
 
 const anAudio = (): AudioLike => ({
-  src: '',
+  src: "",
   currentTime: 0,
   duration: Number.NaN,
   volume: 1,
@@ -24,12 +24,12 @@ const anAudio = (): AudioLike => ({
   addEventListener: () => {},
 });
 
-describe('theMusicPlayer', () => {
-  it('is one player for the whole client', () => {
+describe("theMusicPlayer", () => {
+  it("is one player for the whole client", () => {
     expect(theMusicPlayer()).toBe(theMusicPlayer());
   });
 
-  it('starts from nothing once it has been forgotten', () => {
+  it("starts from nothing once it has been forgotten", () => {
     const before = theMusicPlayer();
 
     forgetTheMusicPlayer();
@@ -37,7 +37,7 @@ describe('theMusicPlayer', () => {
     expect(theMusicPlayer()).not.toBe(before);
   });
 
-  it('plays through the audio the host hands it, asking for it only once', () => {
+  it("plays through the audio the host hands it, asking for it only once", () => {
     const audio = anAudio();
     const musicAudio = vi.fn(() => ({ audio, canPlay: () => true }));
 
@@ -49,7 +49,7 @@ describe('theMusicPlayer', () => {
     expect(audio.src).toContain(aTrack(1).id);
   });
 
-  it('lets go of the audio the host handed it as it is forgotten', () => {
+  it("lets go of the audio the host handed it as it is forgotten", () => {
     const release = vi.fn();
 
     installPlatform(
@@ -63,7 +63,7 @@ describe('theMusicPlayer', () => {
     expect(release).toHaveBeenCalledOnce();
   });
 
-  it('plays a song this device keeps from the device rather than the server', () => {
+  it("plays a song this device keeps from the device rather than the server", () => {
     const audio = anAudio();
     const name = `track-${aTrack(1).id}-lossless.flac`;
     const platform = aFakePlatform({
@@ -72,8 +72,8 @@ describe('theMusicPlayer', () => {
     });
 
     platform.store.write(
-      'valence.kept.listening',
-      JSON.stringify({ files: [{ name, from: '/api/music/tracks', state: 'here' }] }),
+      "valence.kept.listening",
+      JSON.stringify({ files: [{ name, from: "/api/music/tracks", state: "here" }] }),
     );
     installPlatform(platform);
     theMusicPlayer().play([aTrack(1), aTrack(2)], 0);
@@ -81,7 +81,7 @@ describe('theMusicPlayer', () => {
     expect(audio.src).toBe(`file:///kept/${name}`);
   });
 
-  it('plays a song this device does not keep from the server', () => {
+  it("plays a song this device does not keep from the server", () => {
     const audio = anAudio();
 
     installPlatform(

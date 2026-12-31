@@ -1,18 +1,18 @@
-import { Icon } from '@ValenceUI/Icon';
-import { Info as InfoIcon, TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react/fill';
-import { cn } from '@ValenceUI/cn';
-import type { CalloutProps, CalloutTone } from './Callout.types';
+import { Icon } from "@ValenceUI/Icon";
+import { Info as InfoIcon, TriangleAlert as TriangleAlertIcon } from "@keyline-icons/react/fill";
+import { cn } from "@ValenceUI/cn";
+import type { CalloutProps, CalloutTone } from "./Callout.types";
 
 const TONE_CLASSES: Record<CalloutTone, string> = {
-  quiet: 'border-line bg-subtle text-text',
-  warning: 'border-highlight/40 bg-highlight/10 text-text',
-  danger: 'border-danger/40 bg-danger/10 text-text',
+  quiet: "border-line bg-subtle text-text",
+  warning: "border-highlight/40 bg-highlight/10 text-text",
+  danger: "border-danger/40 bg-danger/10 text-text",
 };
 
 const TONE_ICON_CLASSES: Record<CalloutTone, string> = {
-  quiet: 'text-text-muted',
-  warning: 'text-highlight',
-  danger: 'text-danger',
+  quiet: "text-text-muted",
+  warning: "text-highlight",
+  danger: "text-danger",
 };
 
 const DEFAULT_ICONS: Record<CalloutTone, typeof InfoIcon> = {
@@ -39,16 +39,16 @@ const DEFAULT_ICONS: Record<CalloutTone, typeof InfoIcon> = {
  * @param action - What to do about it, where there is something.
  * @param className - Extra classes for the caller's own layout.
  */
-const Callout = ({ title, children, tone = 'quiet', icon, action, className }: CalloutProps) => (
+const Callout = ({ title, children, tone = "quiet", icon, action, className }: CalloutProps) => (
   <div
-    {...(tone === 'quiet' ? {} : { role: 'alert' })}
+    {...(tone === "quiet" ? {} : { role: "alert" })}
     className={cn(
-      'flex items-start gap-3 rounded-lg border p-4 text-sm',
+      "flex items-start gap-3 rounded-lg border p-4 text-sm",
       TONE_CLASSES[tone],
       className,
     )}
   >
-    <span className={cn('mt-0.5 shrink-0', TONE_ICON_CLASSES[tone])}>
+    <span className={cn("mt-0.5 shrink-0", TONE_ICON_CLASSES[tone])}>
       <Icon of={icon ?? DEFAULT_ICONS[tone]} size={18} />
     </span>
 
@@ -64,6 +64,6 @@ const Callout = ({ title, children, tone = 'quiet', icon, action, className }: C
   </div>
 );
 
-Callout.displayName = 'Callout';
+Callout.displayName = "Callout";
 
 export { Callout };

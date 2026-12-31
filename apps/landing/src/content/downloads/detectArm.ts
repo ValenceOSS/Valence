@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 type ArmNavigatorLike = {
   userAgent: string;
@@ -21,10 +21,10 @@ const detectArm = async (from: ArmNavigatorLike): Promise<boolean> => {
 
   if (ask !== undefined) {
     try {
-      const hints = HintsSchema.safeParse(await ask.call(from.userAgentData, ['architecture']));
+      const hints = HintsSchema.safeParse(await ask.call(from.userAgentData, ["architecture"]));
 
       if (hints.success && hints.data.architecture !== undefined) {
-        return hints.data.architecture === 'arm';
+        return hints.data.architecture === "arm";
       }
     } catch {
       return false;

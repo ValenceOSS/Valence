@@ -1,7 +1,7 @@
-import type { Job, JobDefinition, JobTrigger } from '@ValenceClient/admin/fetchAdmin';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { ScanEntry } from '@ValenceScreens/components/AdminArea/scanCoordinator';
-import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
+import type { Job, JobDefinition, JobTrigger } from "@ValenceClient/admin/fetchAdmin";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { ScanEntry } from "@ValenceScreens/components/AdminArea/scanCoordinator";
+import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
 
 type JobRunnerProps = {
   definitions: JobDefinition[];

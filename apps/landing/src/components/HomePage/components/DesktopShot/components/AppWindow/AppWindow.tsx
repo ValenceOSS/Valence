@@ -1,16 +1,17 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { pageScrollerContext } from '@ValenceUI/pageScrollerContext';
-import { AppShell } from '@ValenceScreens/components/AppShell/AppShell';
-import { FITTED_SECTIONS } from '@ValenceScreens/components/ValenceShell/FITTED_SECTIONS';
-import { ShellMood } from '@ValenceScreens/components/ValenceShell/components/ShellMood/ShellMood';
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
-import { ShowcaseScope } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope';
-import { APP_WIDTH } from '@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/APP_WIDTH';
-import { LARGEST_SCALE } from '@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/LARGEST_SCALE';
-import { readRootScale } from '@ValenceUI/readRootScale';
-import { WIDEST_APP } from '@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/WIDEST_APP';
-import type { QueryClient } from '@tanstack/react-query';
-import type { AppWindowProps } from './AppWindow.types';
+import { useLayoutEffect, useRef, useState } from "react";
+import { pageScrollerContext } from "@ValenceUI/pageScrollerContext";
+import { pageScrollerContext as labsPageScroller } from "@ValenceLabs/core/functions/pageScrollerContext";
+import { AppShell } from "@ValenceScreens/components/AppShell/AppShell";
+import { FITTED_SECTIONS } from "@ValenceScreens/components/ValenceShell/FITTED_SECTIONS";
+import { ShellMood } from "@ValenceScreens/components/ValenceShell/components/ShellMood/ShellMood";
+import { aboutQueries } from "@ValenceClient/query/aboutQueries";
+import { ShowcaseScope } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope";
+import { APP_WIDTH } from "@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/APP_WIDTH";
+import { LARGEST_SCALE } from "@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/LARGEST_SCALE";
+import { readRootScale } from "@ValenceUI/readRootScale";
+import { WIDEST_APP } from "@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/WIDEST_APP";
+import type { QueryClient } from "@tanstack/react-query";
+import type { AppWindowProps } from "./AppWindow.types";
 
 /**
  * Fills the cache with the one thing the app's frame asks the server, so the calendar shows.
@@ -53,7 +54,7 @@ const AppWindow = ({ here, children }: AppWindowProps) => {
 
       setScale(fitted);
       setLaidOut(APP_WIDTH * grown);
-      element.style.setProperty('--app-svh', `${String(element.clientHeight / fitted / 100)}px`);
+      element.style.setProperty("--app-svh", `${String(element.clientHeight / fitted / 100)}px`);
     };
     const watcher = new ResizeObserver(fit);
 
@@ -76,25 +77,27 @@ const AppWindow = ({ here, children }: AppWindowProps) => {
           }}
         >
           <pageScrollerContext.Provider value={frame}>
-            <ShowcaseScope seed={seedTheFrame}>
-              <AppShell
-                section={here}
-                isFitted={FITTED_SECTIONS.has(here)}
-                onSectionChange={ignore}
-                isAccountOpen={false}
-                onOpenAccount={ignore}
-                onOpenAdmin={ignore}
-                isDownloadsOpen={false}
-                onOpenDownloads={ignore}
-                isSearchOpen={false}
-                onOpenSearch={ignore}
-                accountName="Marques"
-                mayRequest
-                background={<ShellMood section={here} />}
-              >
-                {children}
-              </AppShell>
-            </ShowcaseScope>
+            <labsPageScroller.Provider value={frame}>
+              <ShowcaseScope seed={seedTheFrame}>
+                <AppShell
+                  section={here}
+                  isFitted={FITTED_SECTIONS.has(here)}
+                  onSectionChange={ignore}
+                  isAccountOpen={false}
+                  onOpenAccount={ignore}
+                  onOpenAdmin={ignore}
+                  isDownloadsOpen={false}
+                  onOpenDownloads={ignore}
+                  isSearchOpen={false}
+                  onOpenSearch={ignore}
+                  accountName="Marques"
+                  mayRequest
+                  background={<ShellMood section={here} />}
+                >
+                  {children}
+                </AppShell>
+              </ShowcaseScope>
+            </labsPageScroller.Provider>
           </pageScrollerContext.Provider>
         </div>
       </div>
@@ -102,6 +105,6 @@ const AppWindow = ({ here, children }: AppWindowProps) => {
   );
 };
 
-AppWindow.displayName = 'AppWindow';
+AppWindow.displayName = "AppWindow";
 
 export { AppWindow };

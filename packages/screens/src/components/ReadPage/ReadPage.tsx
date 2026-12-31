@@ -1,21 +1,21 @@
-import { useCallback, useMemo, useState } from 'react';
-import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
-import { useNavigate, useParams, useSearch } from '@tanstack/react-router';
-import { useQuery } from '@tanstack/react-query';
-import { Spinner } from '@ValenceUI/Spinner';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { saveReadingProgress } from '@ValenceClient/books/fetchBooks';
-import { whereToOpen } from '@ValenceClient/books/whereToOpen';
-import { useNowReading } from '@ValenceClient/books/useNowReading';
-import { useBookmarks } from '@ValenceClient/books/useBookmarks';
-import { describeBookmark } from '@ValenceClient/books/describeBookmark';
-import { ReaderBookmarks } from '@ValenceScreens/components/ReaderBookmarks/ReaderBookmarks';
-import { PageReader } from '@ValenceScreens/components/PageReader/PageReader';
-import { TextReader } from '@ValenceScreens/components/TextReader/TextReader';
-import { say } from '@ValenceI18n/say';
-import type { Bookmark } from '@ValenceContracts/schemas/Book';
-import type { BookmarkPlace } from '@ValenceClient/books/useBookmarks';
+import { useCallback, useMemo, useState } from "react";
+import { isAudiobookFormat } from "@ValenceContracts/schemas/Book";
+import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { saveReadingProgress } from "@ValenceClient/books/fetchBooks";
+import { whereToOpen } from "@ValenceClient/books/whereToOpen";
+import { useNowReading } from "@ValenceClient/books/useNowReading";
+import { useBookmarks } from "@ValenceClient/books/useBookmarks";
+import { describeBookmark } from "@ValenceClient/books/describeBookmark";
+import { ReaderBookmarks } from "@ValenceScreens/components/ReaderBookmarks/ReaderBookmarks";
+import { PageReader } from "@ValenceScreens/components/PageReader/PageReader";
+import { TextReader } from "@ValenceScreens/components/TextReader/TextReader";
+import { t } from "@ValenceI18n/t";
+import type { Bookmark } from "@ValenceContracts/schemas/Book";
+import type { BookmarkPlace } from "@ValenceClient/books/useBookmarks";
 
 const BOOKMARK_PICTURE_WIDTH = 120;
 
@@ -41,10 +41,10 @@ const BOOKMARK_PICTURE_WIDTH = 120;
 const ReadPage = () => {
   const { bookId } = useParams({ strict: false });
   const go = useNavigate();
-  const id = bookId ?? '';
+  const id = bookId ?? "";
 
   const asked = useQuery(bookQueries.one(id));
-  const read = useQuery({ ...bookQueries.progress(id), refetchOnMount: 'always' });
+  const read = useQuery({ ...bookQueries.progress(id), refetchOnMount: "always" });
   const isPlaceKnown = read.data !== undefined && read.isFetchedAfterMount;
   const { chapter: fromTheAddress } = useSearch({ strict: false });
   const [chosen, setChosen] = useState<string | null>(fromTheAddress ?? null);
@@ -72,7 +72,7 @@ const ReadPage = () => {
   }, []);
 
   const isReading =
-    asked.data !== undefined && asked.data !== null && isPlaceKnown && chapterId !== '';
+    asked.data !== undefined && asked.data !== null && isPlaceKnown && chapterId !== "";
   const tellReading = useNowReading(isReading ? id : null);
 
   const remember = useCallback(
@@ -111,7 +111,7 @@ const ReadPage = () => {
         }}
       />
     ),
-    onMark: (place: Omit<BookmarkPlace, 'chapterId'>) => {
+    onMark: (place: Omit<BookmarkPlace, "chapterId">) => {
       add({ ...place, chapterId });
     },
     onUnmark: remove,
@@ -119,14 +119,15 @@ const ReadPage = () => {
   const readerKey = `${chapterId}:${(jumped === null ? 0 : (jump?.arrival ?? 0)).toString()}`;
 
   const close = useCallback(() => {
-    void go({ to: '/read' });
+    void go({ to: "/read" });
   }, [go]);
 
   if (asked.isError || read.isError || (read.isPaused && !read.isFetchedAfterMount)) {
     return (
-      <CouldNotRead
-        said={say('common.thatBookCouldNotBeRead')}
-        isTryingAgain={asked.isFetching || read.isFetching}
+      <ErrorState
+        size="page"
+        title={t("common.thatBookCouldNotBeRead")}
+        tryingAgain={asked.isFetching || read.isFetching}
         onTryAgain={() => {
           void asked.refetch();
           void read.refetch();
@@ -137,26 +138,26 @@ const ReadPage = () => {
 
   if (asked.data === undefined || asked.data === null || !isPlaceKnown) {
     return (
-      <div className="flex h-dvh items-center justify-center bg-shade">
-        <Spinner label={say('common.openingTheBook')} />
+      <div className="flex h-dvh items-center justify-center bg-void">
+        <Spinner label={t("common.openingTheBook")} />
       </div>
     );
   }
 
-  if (chapterId === '') {
+  if (chapterId === "") {
     return (
-      <div className="flex h-dvh flex-col items-center justify-center gap-2 bg-shade text-center">
-        <p className="text-lg font-medium text-on-scrim">
-          {say('screens.readPage.nothingInThisBookYet')}
+      <div className="flex h-dvh flex-col items-center justify-center gap-2 bg-void text-center">
+        <p className="text-lg font-medium text-mist">
+          {t("screens.readPage.nothingInThisBookYet")}
         </p>
-        <p className="text-sm text-on-scrim/70">
-          {say('screens.readPage.scanningTheLibraryAgainMayFind')}
+        <p className="text-sm text-mist/70">
+          {t("screens.readPage.scanningTheLibraryAgainMayFind")}
         </p>
       </div>
     );
   }
 
-  if (asked.data.book.layout === 'reflow') {
+  if (asked.data.book.layout === "reflow") {
     return (
       <TextReader
         key={readerKey}
@@ -185,6 +186,6 @@ const ReadPage = () => {
   );
 };
 
-ReadPage.displayName = 'ReadPage';
+ReadPage.displayName = "ReadPage";
 
 export { ReadPage };

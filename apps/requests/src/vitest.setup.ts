@@ -1,7 +1,7 @@
-import { afterEach, beforeEach, expect } from 'vitest';
-import { saidMatchesItsEnglish } from '@ValenceI18n/testing/saidMatchesItsEnglish';
-import { failOnConsole } from '@ValenceCore/testing/failOnConsole';
+import { afterEach, beforeEach, expect } from "vitest";
+import { messageMatchesTranslation } from "@ValenceI18n/testing/messageMatchesTranslation";
+import { failOnConsole } from "@ValenceCore/testing/failOnConsole";
 
-expect.addEqualityTesters([saidMatchesItsEnglish]);
+expect.addEqualityTesters([messageMatchesTranslation]);
 
 failOnConsole({ beforeEach, afterEach }, console);

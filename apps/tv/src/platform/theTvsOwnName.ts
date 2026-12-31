@@ -1,4 +1,4 @@
-import Constants from 'expo-constants';
+import Constants from "expo-constants";
 
 /**
  * What somebody named this television in its settings, "Living Room", where the system will say.

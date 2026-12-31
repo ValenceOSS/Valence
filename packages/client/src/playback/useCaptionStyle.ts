@@ -1,6 +1,6 @@
-import { useCallback, useState } from 'react';
-import { readCaptionStyle, saveCaptionStyle } from '@ValenceClient/playback/captionStyle';
-import type { CaptionStyle } from '@ValenceClient/playback/captionStyle';
+import { useCallback, useState } from "react";
+import { readCaptionStyle, saveCaptionStyle } from "@ValenceClient/playback/captionStyle";
+import type { CaptionStyle } from "@ValenceClient/playback/captionStyle";
 
 /**
  * How this device draws captions, and the way to change it, remembered on the device as soon as it

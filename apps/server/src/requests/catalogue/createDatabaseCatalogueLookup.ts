@@ -1,12 +1,13 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { bookHasSomethingStillThere } from '@ValenceServer/visibility/bookHasSomethingStillThere';
-import { heldOnThisServer } from '@ValenceServer/visibility/heldOnThisServer';
-import { artistHasSomethingStillThere } from '@ValenceServer/visibility/artistHasSomethingStillThere';
-import { albumHasSomethingStillThere } from '@ValenceServer/visibility/albumHasSomethingStillThere';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { hasSomethingStillThere } from '@ValenceServer/visibility/hasSomethingStillThere';
-import { concatenated } from '@ValenceDatabase/concatenated';
-import { and, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { bookHasSomethingStillThere } from "@ValenceServer/visibility/bookHasSomethingStillThere";
+import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
+import { artistHasSomethingStillThere } from "@ValenceServer/visibility/artistHasSomethingStillThere";
+import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasSomethingStillThere";
+import { isSeasonHeld } from "@ValenceServer/library/isSeasonHeld";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { hasSomethingStillThere } from "@ValenceServer/visibility/hasSomethingStillThere";
+import { concatenated } from "@ValenceDatabase/concatenated";
+import { and, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import {
   book,
   library,
@@ -15,16 +16,17 @@ import {
   musicAlbum,
   musicArtist,
   musicTrack,
+  seasonSource,
   series,
-} from '#dialect/Schema';
-import { qualityOfTracks } from '@ValenceServer/requests/catalogue/qualityOfTracks';
-import { songKeyOf } from '@ValenceServer/requests/catalogue/songKeyOf';
-import { z } from 'zod';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { createDatabaseHeldTitles } from '@ValenceServer/requests/titles/createDatabaseHeldTitles';
-import { createDatabaseTitleFiles } from '@ValenceServer/requests/titles/createDatabaseTitleFiles';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { CatalogueLookup, NamedBook } from '@ValenceServer/requests/catalogue/CatalogueLookup';
+} from "#dialect/Schema";
+import { qualityOfTracks } from "@ValenceServer/requests/catalogue/qualityOfTracks";
+import { songKeyOf } from "@ValenceServer/requests/catalogue/songKeyOf";
+import { z } from "zod";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { createDatabaseHeldTitles } from "@ValenceServer/requests/titles/createDatabaseHeldTitles";
+import { createDatabaseTitleFiles } from "@ValenceServer/requests/titles/createDatabaseTitleFiles";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { CatalogueLookup, NamedBook } from "@ValenceServer/requests/catalogue/CatalogueLookup";
 
 /**
  * Pairs rows up by their key, the first of each kept, where any were asked about at all.
@@ -162,6 +164,21 @@ const createDatabaseCatalogueLookup = (db: AnyValenceDatabase): CatalogueLookup 
     return rows.flatMap(({ season, episode, ...rest }) =>
       season === null || episode === null ? [] : [{ ...rest, season, episode }],
     );
+  },
+
+  matchedSeasons: async (tmdbId) => {
+    const rows = await db
+      .select({
+        season: seasonSource.seasonNumber,
+        title: seasonSource.title,
+        year: seasonSource.year,
+      })
+      .from(seasonSource)
+      .innerJoin(series, eq(series.id, seasonSource.seriesId))
+      .innerJoin(library, eq(library.id, series.libraryId))
+      .where(and(eq(series.externalId, tmdbId), heldOnThisServer(), isSeasonHeld(db)));
+
+    return new Map(rows.map(({ season, ...show }) => [season, show]));
   },
 
   heldTitles: createDatabaseHeldTitles(db),
@@ -303,7 +320,7 @@ const createDatabaseCatalogueLookup = (db: AnyValenceDatabase): CatalogueLookup 
       .innerJoin(library, eq(library.id, book.libraryId))
       .where(
         and(
-          eq(book.layout, 'audio'),
+          eq(book.layout, "audio"),
           sql`lower(${book.seriesName}) = ${series.toLowerCase()}`,
           heldOnThisServer(),
           bookHasSomethingStillThere(db),
@@ -334,7 +351,7 @@ const createDatabaseCatalogueLookup = (db: AnyValenceDatabase): CatalogueLookup 
     byKey(titleKeys, (wanted) =>
       db
         .select({
-          key: concatenated(musicArtist.nameKey, '/', musicAlbum.titleKey),
+          key: concatenated(musicArtist.nameKey, "/", musicAlbum.titleKey),
           id: musicAlbum.id,
         })
         .from(musicAlbum)
@@ -342,7 +359,7 @@ const createDatabaseCatalogueLookup = (db: AnyValenceDatabase): CatalogueLookup 
         .innerJoin(library, eq(library.id, musicAlbum.libraryId))
         .where(
           and(
-            inArray(concatenated(musicArtist.nameKey, '/', musicAlbum.titleKey), wanted),
+            inArray(concatenated(musicArtist.nameKey, "/", musicAlbum.titleKey), wanted),
             heldOnThisServer(),
             albumHasSomethingStillThere(db),
           ),
@@ -366,7 +383,7 @@ const createDatabaseCatalogueLookup = (db: AnyValenceDatabase): CatalogueLookup 
             inArray(mediaItem.externalId, wanted),
             isNull(mediaItem.seriesId),
             isNull(mediaItem.parentId),
-            eq(linkedServer.state, 'linked'),
+            eq(linkedServer.state, "linked"),
             isStillThere(),
           ),
         ),
@@ -378,7 +395,7 @@ const createDatabaseCatalogueLookup = (db: AnyValenceDatabase): CatalogueLookup 
         .where(
           and(
             inArray(series.externalId, wanted),
-            eq(linkedServer.state, 'linked'),
+            eq(linkedServer.state, "linked"),
             hasSomethingStillThere(db),
           ),
         ),
@@ -420,7 +437,7 @@ const createDatabaseCatalogueLookup = (db: AnyValenceDatabase): CatalogueLookup 
       const authors = Array.isArray(row.authors) ? row.authors : [];
 
       for (const author of authors) {
-        const key = `${nameKey(typeof author === 'string' ? author : '')}/${nameKey(row.title)}`;
+        const key = `${nameKey(typeof author === "string" ? author : "")}/${nameKey(row.title)}`;
 
         if (keys.has(key) && !found.has(key)) {
           found.set(key, row.id);

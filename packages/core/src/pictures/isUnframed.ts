@@ -1,4 +1,4 @@
-import type { PictureFrame } from '@ValenceCore/pictures/PictureFrame';
+import type { PictureFrame } from "@ValenceCore/pictures/PictureFrame";
 
 /**
  * Whether a picture sits where it starts: in the middle of its shape, drawn no nearer than the

@@ -1,4 +1,4 @@
-import { STREAMING_SERVICES } from '@ValenceCore/releases/STREAMING_SERVICES';
+import { STREAMING_SERVICES } from "@ValenceCore/releases/STREAMING_SERVICES";
 
 /**
  * Which streaming service a web release was taken from, where its name says — AMZN for Amazon, NF

@@ -1,10 +1,10 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Jellyfin's own field values and kinds, which its apps match on and no person reads */
-import { jellyfinIdOf } from '@ValenceServer/jellyfin/jellyfinIdOf';
-import { jellyfinMediaStreamsOf } from '@ValenceServer/jellyfin/jellyfinMediaStreamsOf';
-import { jellyfinStreamIndexOf } from '@ValenceServer/jellyfin/jellyfinStreamIndexOf';
-import { ticksOf } from '@ValenceServer/jellyfin/ticksOf';
-import type { MediaDetail } from '@ValenceContracts/schemas/Library';
-import type { JellyfinMediaSource } from '@ValenceServer/jellyfin/JellyfinDtos';
+import { jellyfinIdOf } from "@ValenceServer/jellyfin/jellyfinIdOf";
+import { jellyfinMediaStreamsOf } from "@ValenceServer/jellyfin/jellyfinMediaStreamsOf";
+import { jellyfinStreamIndexOf } from "@ValenceServer/jellyfin/jellyfinStreamIndexOf";
+import { ticksOf } from "@ValenceServer/jellyfin/ticksOf";
+import type { MediaDetail } from "@ValenceContracts/schemas/Library";
+import type { JellyfinMediaSource } from "@ValenceServer/jellyfin/JellyfinDtos";
 
 /**
  * A file as Jellyfin describes a way of playing it: what it is held in, how long it runs, and its
@@ -18,9 +18,9 @@ const jellyfinMediaSourceOf = (item: MediaDetail): JellyfinMediaSource => {
   const audio = item.audioStreams.find((stream) => stream.isDefault) ?? item.audioStreams[0];
 
   return {
-    Protocol: 'File',
+    Protocol: "File",
     Id: id,
-    Type: 'Default',
+    Type: "Default",
     Container: item.container,
     ...(item.sizeBytes === null || item.sizeBytes === undefined ? {} : { Size: item.sizeBytes }),
     Name: item.versionLabel ?? item.title,
@@ -44,7 +44,7 @@ const jellyfinMediaSourceOf = (item: MediaDetail): JellyfinMediaSource => {
     Formats: [],
     Bitrate: item.bitrateKbps * 1000,
     RequiredHttpHeaders: {},
-    VideoType: 'VideoFile',
+    VideoType: "VideoFile",
     UseMostCompatibleTranscodingProfile: false,
     HasSegments: false,
     ...(audio === undefined ? {} : { DefaultAudioStreamIndex: jellyfinStreamIndexOf(audio.index) }),

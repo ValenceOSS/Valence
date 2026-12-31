@@ -1,8 +1,8 @@
-import { createHmac } from 'node:crypto';
+import { createHmac } from "node:crypto";
 
-const WEBHOOK_SIGNATURE_PREFIX = 'sha256=';
+const WEBHOOK_SIGNATURE_PREFIX = "sha256=";
 
-const WEBHOOK_SIGNATURE_HEADER = 'x-valence-signature';
+const WEBHOOK_SIGNATURE_HEADER = "x-valence-signature";
 
 /**
  * Signs a delivery with the subscription's own secret, so a receiver can tell that what arrived came
@@ -13,6 +13,6 @@ const WEBHOOK_SIGNATURE_HEADER = 'x-valence-signature';
  * @param body The exact body being sent.
  */
 const signWebhookPayload = (secret: string, body: string): string =>
-  `${WEBHOOK_SIGNATURE_PREFIX}${createHmac('sha256', secret).update(body).digest('hex')}`;
+  `${WEBHOOK_SIGNATURE_PREFIX}${createHmac("sha256", secret).update(body).digest("hex")}`;
 
 export { signWebhookPayload, WEBHOOK_SIGNATURE_HEADER, WEBHOOK_SIGNATURE_PREFIX };

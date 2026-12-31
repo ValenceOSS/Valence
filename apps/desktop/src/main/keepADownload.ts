@@ -1,6 +1,6 @@
-import { once } from 'node:events';
-import { createWriteStream } from 'node:fs';
-import { say } from '@ValenceI18n/say';
+import { once } from "node:events";
+import { createWriteStream } from "node:fs";
+import { t } from "@ValenceI18n/t";
 
 const EVERY = 500;
 
@@ -47,14 +47,14 @@ type WhatToFetch = {
  * @returns The length of the whole file, or nothing where the server did not say.
  */
 const howBig = (answer: Response, already: number, startingOver: boolean): number | null => {
-  const range = answer.headers.get('content-range');
-  const whole = range === null ? undefined : /\/(?<total>\d+)\s*$/u.exec(range)?.groups?.['total'];
+  const range = answer.headers.get("content-range");
+  const whole = range === null ? undefined : /\/(?<total>\d+)\s*$/u.exec(range)?.groups?.["total"];
 
   if (whole !== undefined) {
     return Number(whole);
   }
 
-  const length = answer.headers.get('content-length');
+  const length = answer.headers.get("content-length");
 
   return length === null ? null : (startingOver ? 0 : already) + Number(length);
 };
@@ -99,7 +99,7 @@ const keepADownload = (asked: WhatToFetch): Fetching => {
       return {
         bytes,
         isComplete: false,
-        failure: say('common.theServerAnsweredStatus', { status: answer.status }),
+        failure: t("common.theServerAnsweredStatus", { status: answer.status }),
       };
     }
 
@@ -107,7 +107,7 @@ const keepADownload = (asked: WhatToFetch): Fetching => {
       return {
         bytes,
         isComplete: false,
-        failure: say('desktop.main.keepADownload.theServerSentNoFile'),
+        failure: t("desktop.main.keepADownload.theServerSentNoFile"),
       };
     }
 
@@ -118,7 +118,7 @@ const keepADownload = (asked: WhatToFetch): Fetching => {
     }
 
     const whole = howBig(answer, asked.already, startingOver);
-    const onto = createWriteStream(asked.onto, { flags: bytes > 0 ? 'a' : 'w' });
+    const onto = createWriteStream(asked.onto, { flags: bytes > 0 ? "a" : "w" });
     const reader = answer.body.getReader();
 
     let toldAt = Date.now();
@@ -143,7 +143,7 @@ const keepADownload = (asked: WhatToFetch): Fetching => {
         if (stopper.signal.aborted) {
           await reader.cancel();
           onto.end();
-          await once(onto, 'finish');
+          await once(onto, "finish");
 
           return { bytes, isComplete: false, failure: null };
         }
@@ -157,7 +157,7 @@ const keepADownload = (asked: WhatToFetch): Fetching => {
         bytes += value.byteLength;
 
         if (!onto.write(value)) {
-          await once(onto, 'drain');
+          await once(onto, "drain");
         }
 
         if (Date.now() - toldAt >= EVERY) {
@@ -166,13 +166,13 @@ const keepADownload = (asked: WhatToFetch): Fetching => {
       }
 
       onto.end();
-      await once(onto, 'finish');
+      await once(onto, "finish");
 
       if (whole !== null && bytes !== whole) {
         return {
           bytes,
           isComplete: false,
-          failure: say('desktop.main.keepADownload.theServerSentBytesOfThe', { bytes, whole }),
+          failure: t("desktop.main.keepADownload.theServerSentBytesOfThe", { bytes, whole }),
         };
       }
 

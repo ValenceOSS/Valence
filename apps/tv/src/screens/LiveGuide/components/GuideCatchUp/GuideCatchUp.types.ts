@@ -1,4 +1,4 @@
-import type { LiveChannel, LiveRecording } from '@ValenceContracts/schemas/LiveTv';
+import type { LiveChannel, LiveRecording } from "@ValenceContracts/schemas/LiveTv";
 
 type GuideCatchUpProps = {
   channel: LiveChannel;

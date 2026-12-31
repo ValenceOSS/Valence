@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { sendToServer } from '@ValenceClient/admin/sendToServer';
+import { z } from "zod";
+import { sendToServer } from "@ValenceClient/admin/sendToServer";
 
 /**
  * Follows a catalogue playlist opened to look at, adding it to this profile's playlists.
@@ -11,9 +11,9 @@ const followPlaylist = async (playlistId: string): Promise<boolean> =>
   (
     await sendToServer(
       `/api/music/playlists/${encodeURIComponent(playlistId)}/follow`,
-      { method: 'PUT' },
+      { method: "PUT" },
       z.null(),
     )
-  ).kind === 'answered';
+  ).kind === "answered";
 
 export { followPlaylist };

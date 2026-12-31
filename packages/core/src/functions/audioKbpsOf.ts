@@ -1,4 +1,4 @@
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
 const LOSSLESS_KBPS_PER_CHANNEL: Record<string, number> = {
   truehd: 600,

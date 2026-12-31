@@ -1,12 +1,12 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const ANNOUNCEMENT_LIMIT = 500;
 
-const ANNOUNCEMENT_SEVERITIES = ['info', 'warning', 'critical'] as const;
+const ANNOUNCEMENT_SEVERITIES = ["info", "warning", "critical"] as const;
 
 const AnnouncementDraftSchema = z.object({
   text: z.string().trim().min(1).max(ANNOUNCEMENT_LIMIT),
-  severity: z.enum(ANNOUNCEMENT_SEVERITIES).default('info'),
+  severity: z.enum(ANNOUNCEMENT_SEVERITIES).default("info"),
   endsAt: z.string().datetime().nullable().default(null),
 });
 

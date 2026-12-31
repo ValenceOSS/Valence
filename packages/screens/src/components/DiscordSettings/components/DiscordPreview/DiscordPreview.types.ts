@@ -1,4 +1,4 @@
-import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
+import type { DiscordPresence } from "@ValenceContracts/schemas/DiscordPresence";
 
 type DiscordPreviewProps = {
   settings: DiscordPresence;

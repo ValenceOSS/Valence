@@ -1,13 +1,13 @@
-import type { HdrSignal } from './HdrSignal';
+import type { HdrSignal } from "./HdrSignal";
 
 type EngineStats = {
-  route: 'webgpu' | 'remux';
+  route: "webgpu" | "remux";
   gpu: string | null;
   hdrSignal: HdrSignal | null;
   isHdrFilm: boolean;
   filmPeakNits: number | null;
   container: string | null;
-  sound: 'carried' | 'flac' | 'opus' | 'aac';
+  sound: "carried" | "flac" | "opus" | "aac";
   soundChannels: number | null;
   decodedFrames: number;
   drawnFrames: number;

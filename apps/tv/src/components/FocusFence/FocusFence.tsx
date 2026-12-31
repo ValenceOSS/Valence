@@ -1,7 +1,7 @@
-import { requireNativeView } from 'expo';
-import type { FocusFenceProps } from './FocusFence.types';
+import { requireNativeView } from "expo";
+import type { FocusFenceProps } from "./FocusFence.types";
 
-const NativeFence = requireNativeView<FocusFenceProps>('ValenceFocusFence');
+const NativeFence = requireNativeView<FocusFenceProps>("ValenceFocusFence");
 
 /**
  * Keeps the remote out of whatever it holds while it is shut — a page kept mounted beneath another,
@@ -18,6 +18,6 @@ const FocusFence = ({ isShut, style, children }: FocusFenceProps) => (
   </NativeFence>
 );
 
-FocusFence.displayName = 'FocusFence';
+FocusFence.displayName = "FocusFence";
 
 export { FocusFence };

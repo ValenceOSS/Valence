@@ -1,4 +1,4 @@
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 /**
  * The series a book was asked for as part of, by the name Audible gives it; nothing for a book
@@ -8,7 +8,7 @@ import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaReq
  * @returns The series' name, or null.
  */
 const seriesOfBook = (
-  request: Pick<MediaRequestRecord, 'narrations' | 'seriesRequestId'>,
+  request: Pick<MediaRequestRecord, "narrations" | "seriesRequestId">,
 ): string | null =>
   (request.seriesRequestId ?? null) === null
     ? null

@@ -1,5 +1,5 @@
-import { vi } from 'vitest';
-import type { ClientFetch } from '@ValenceRequests/downloads/DownloadClientAdapter';
+import { vi } from "vitest";
+import type { ClientFetch } from "@ValenceRequests/downloads/DownloadClientAdapter";
 
 type FakeRequest = {
   url: URL;
@@ -31,7 +31,7 @@ const aFakeClient = (routes: FakeRoutes) => {
 
     const route = routes[`${init.method} ${request.url.pathname}`];
 
-    return route === undefined ? new Response('Not Found', { status: 404 }) : route(request);
+    return route === undefined ? new Response("Not Found", { status: 404 }) : route(request);
   });
 
   return { fetch, asked };

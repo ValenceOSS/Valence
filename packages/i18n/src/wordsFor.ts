@@ -1,20 +1,21 @@
-import type { SaidValues } from './SaidSchema';
+import type { MessageValues } from "./MessageSchema";
 
 /**
- * The values that fill a sentence's gaps as words, with anything said in turn — a problem inside a
- * sentence about it — put into its own words by whoever is saying the sentence.
+ * Turns a message's values into the words that fill its gaps, writing each message inside it by
+ * the given means.
  *
- * @param values - What fills the gaps.
- * @param sayInner - How to say one of those things said in turn.
+ * @param values - The message's values.
+ * @param translateInner - Writes a message held inside it.
+ * @returns The words for each gap.
  */
 const wordsFor = (
-  values: SaidValues,
-  sayInner: (inner: Exclude<SaidValues[string], string | number>) => string,
+  values: MessageValues,
+  translateInner: (inner: Exclude<MessageValues[string], string | number>) => string,
 ): Record<string, string | number> =>
   Object.fromEntries(
     Object.entries(values).map(([name, value]) => [
       name,
-      typeof value === 'object' ? sayInner(value) : value,
+      typeof value === "object" ? translateInner(value) : value,
     ]),
   );
 

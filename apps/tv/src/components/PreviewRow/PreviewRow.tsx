@@ -1,13 +1,13 @@
-import { Pause, Play } from '@keyline-icons/react-native/fill';
-import { StyleSheet, Text, View } from 'react-native';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { usePreview } from '@ValenceClient/music/usePreview';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { PreviewRowProps } from './PreviewRow.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
-import { say } from '@ValenceI18n/say';
+import { Pause, Play } from "@keyline-icons/react-native/fill";
+import { StyleSheet, Text, View } from "react-native";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { usePreview } from "@ValenceClient/music/usePreview";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { PreviewRowProps } from "./PreviewRow.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A song in a list that the library does not have, drawn muted among the ones it does. Where Deezer
@@ -38,7 +38,7 @@ const PreviewRow = ({ title, artist, seconds, previewUrl }: PreviewRowProps) => 
             {title}
           </Text>
           <Text numberOfLines={1} style={[styles.detail, { color: ink }]}>
-            {say('common.artistNotInYourLibrary', { artist })}
+            {t("common.artistNotInYourLibrary", { artist })}
           </Text>
         </View>
 
@@ -51,13 +51,13 @@ const PreviewRow = ({ title, artist, seconds, previewUrl }: PreviewRowProps) => 
               </View>
             ) : null}
             <Text style={[styles.mark, { color: ink }]}>
-              {say('screens.adminArea.mediaTitlePage.showInTheApp')}
+              {t("screens.adminArea.mediaTitlePage.showInTheApp")}
             </Text>
           </View>
         ) : null}
 
         <Text style={[styles.length, { color: ink }]}>
-          {seconds === null ? '' : formatDuration(seconds)}
+          {seconds === null ? "" : formatDuration(seconds)}
         </Text>
       </View>
     );
@@ -71,8 +71,8 @@ const PreviewRow = ({ title, artist, seconds, previewUrl }: PreviewRowProps) => 
     <Focusable
       label={
         preview.isPlaying
-          ? say('screens.previewButton.stopThePreviewOf', { title })
-          : say('screens.previewButton.playAPreviewOf', { title })
+          ? t("screens.previewButton.stopThePreviewOf", { title })
+          : t("screens.previewButton.playAPreviewOf", { title })
       }
       scale={1}
       onPress={preview.toggle}
@@ -82,38 +82,38 @@ const PreviewRow = ({ title, artist, seconds, previewUrl }: PreviewRowProps) => 
   );
 };
 
-PreviewRow.displayName = 'PreviewRow';
+PreviewRow.displayName = "PreviewRow";
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.md,
     paddingHorizontal: tokens.space.md,
     paddingVertical: tokens.space.sm,
     borderRadius: tokens.radii.lg,
   },
-  focused: { backgroundColor: '#ffffff', borderRadius: tokens.radii.lg },
-  place: { width: 48, alignItems: 'center' },
+  focused: { backgroundColor: "#ffffff", borderRadius: tokens.radii.lg },
+  place: { width: 48, alignItems: "center" },
   words: { flex: 2, gap: 2 },
-  title: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: '600' },
+  title: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: "600" },
   detail: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small },
   pill: {
     borderRadius: 999,
     borderWidth: 2,
-    overflow: 'hidden',
+    overflow: "hidden",
     paddingHorizontal: tokens.space.md,
     paddingVertical: 4,
   },
-  filling: { bottom: 0, flexDirection: 'row', left: 0, position: 'absolute', right: 0, top: 0 },
+  filling: { bottom: 0, flexDirection: "row", left: 0, position: "absolute", right: 0, top: 0 },
   filled: { opacity: 0.25 },
-  mark: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small, fontWeight: '600' },
+  mark: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small, fontWeight: "600" },
   length: {
     fontFamily: FONT_FAMILIES.sans,
     width: 100,
-    textAlign: 'right',
+    textAlign: "right",
     fontSize: tokens.type.small,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
   },
 });
 

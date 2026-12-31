@@ -1,4 +1,4 @@
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from "@ValenceI18n/t";
 
 type Notice = { title: string; body: string; link: string };
 
@@ -41,14 +41,14 @@ const gatherNotices = (
   const titles = [...new Set(notices.map((notice) => notice.title))];
   const rest = titles.length - NAMED_AT_MOST;
   const named = new Intl.ListFormat(undefined, {
-    style: rest > 0 ? 'short' : 'long',
-    type: rest > 0 ? 'unit' : 'conjunction',
+    style: rest > 0 ? "short" : "long",
+    type: rest > 0 ? "unit" : "conjunction",
   }).format(titles.slice(0, NAMED_AT_MOST));
 
   return {
-    title: sayCount('common.countNewNotifications', notices.length),
-    body: rest > 0 ? sayCount('common.list.andMore', rest, { listed: named }) : named,
-    link: '/',
+    title: t("common.countNewNotifications", { count: notices.length }),
+    body: rest > 0 ? t("common.list.andMore", { listed: named, count: rest }) : named,
+    link: "/",
     notices,
     firstShownAt: isBurst ? showing.firstShownAt : now,
     renotify: !isBurst,

@@ -1,8 +1,8 @@
-import { InstalledPluginSchema } from '@ValenceContracts/schemas/Plugin';
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { pluginPath } from '@ValenceClient/plugins/pluginPath';
-import type { InstalledPlugin } from '@ValenceContracts/schemas/Plugin';
-import { say } from '@ValenceI18n/say';
+import { InstalledPluginSchema } from "@ValenceContracts/schemas/Plugin";
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { pluginPath } from "@ValenceClient/plugins/pluginPath";
+import type { InstalledPlugin } from "@ValenceContracts/schemas/Plugin";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Puts back the version of a plugin an upgrade replaced, with what it kept as it was then.
@@ -15,8 +15,8 @@ const rollbackPlugin = async (pluginId: string): Promise<InstalledPlugin> =>
   InstalledPluginSchema.parse(
     await changeOnServer(
       `${pluginPath(pluginId)}/rollback`,
-      { method: 'POST' },
-      say('common.theEarlierVersionCouldNotBe'),
+      { method: "POST" },
+      t("common.theEarlierVersionCouldNotBe"),
     ),
   );
 

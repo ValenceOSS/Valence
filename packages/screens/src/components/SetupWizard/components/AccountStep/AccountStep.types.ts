@@ -1,4 +1,4 @@
-import type { AccountDraft } from '@ValenceScreens/components/SetupWizard/SetupWizard.types';
+import type { AccountDraft } from "@ValenceScreens/components/SetupWizard/SetupWizard.types";
 
 type AccountStepProps = {
   draft: AccountDraft;

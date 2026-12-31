@@ -1,4 +1,4 @@
-import type { ASetOfChoices } from '@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types';
+import type { ASetOfChoices } from "@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types";
 
 type TheAudioAndSubtitlesProps = {
   audio: ASetOfChoices | null;
@@ -6,7 +6,7 @@ type TheAudioAndSubtitlesProps = {
   timing: { offset: number; onChange: (seconds: number) => void } | null;
   onStyle?: (() => void) | undefined;
   onClose: () => void;
-  only?: 'audio' | 'subtitles';
+  only?: "audio" | "subtitles";
   onFind?: (() => void) | undefined;
 };
 

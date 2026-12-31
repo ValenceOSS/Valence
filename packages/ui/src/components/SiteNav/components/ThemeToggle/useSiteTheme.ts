@@ -1,6 +1,6 @@
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from "react";
 
-const SYSTEM_DARK = '(prefers-color-scheme: dark)';
+const SYSTEM_DARK = "(prefers-color-scheme: dark)";
 
 /**
  * Asks the system whether it prefers dark, where the browser can say; one that cannot is taken to
@@ -9,21 +9,21 @@ const SYSTEM_DARK = '(prefers-color-scheme: dark)';
  * @returns Whether the system prefers dark.
  */
 const prefersDark = (): boolean =>
-  typeof window.matchMedia !== 'function' || window.matchMedia(SYSTEM_DARK).matches;
+  typeof window.matchMedia !== "function" || window.matchMedia(SYSTEM_DARK).matches;
 
 /**
  * Reads the theme the page shows right now: the one chosen on it, or the system's where none is.
  *
  * @returns Light or dark.
  */
-const themeNow = (): 'light' | 'dark' => {
-  const chosen = document.documentElement.getAttribute('data-theme');
+const themeNow = (): "light" | "dark" => {
+  const chosen = document.documentElement.getAttribute("data-theme");
 
-  if (chosen === 'light' || chosen === 'dark') {
+  if (chosen === "light" || chosen === "dark") {
     return chosen;
   }
 
-  return prefersDark() ? 'dark' : 'light';
+  return prefersDark() ? "dark" : "light";
 };
 
 /**
@@ -35,14 +35,14 @@ const themeNow = (): 'light' | 'dark' => {
 const followTheme = (onChange: () => void): (() => void) => {
   const observer = new MutationObserver(onChange);
 
-  const system = typeof window.matchMedia === 'function' ? window.matchMedia(SYSTEM_DARK) : null;
+  const system = typeof window.matchMedia === "function" ? window.matchMedia(SYSTEM_DARK) : null;
 
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  system?.addEventListener('change', onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  system?.addEventListener("change", onChange);
 
   return () => {
     observer.disconnect();
-    system?.removeEventListener('change', onChange);
+    system?.removeEventListener("change", onChange);
   };
 };
 
@@ -52,7 +52,7 @@ const followTheme = (onChange: () => void): (() => void) => {
  *
  * @returns Light or dark.
  */
-const useSiteTheme = (): 'light' | 'dark' =>
-  useSyncExternalStore(followTheme, themeNow, () => 'dark');
+const useSiteTheme = (): "light" | "dark" =>
+  useSyncExternalStore(followTheme, themeNow, () => "dark");
 
 export { useSiteTheme };

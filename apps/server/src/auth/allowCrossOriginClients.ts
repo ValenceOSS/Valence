@@ -1,9 +1,9 @@
-import { createMiddleware } from 'hono/factory';
-import { originIsAllowed } from '@ValenceServer/auth/originIsAllowed';
+import { createMiddleware } from "hono/factory";
+import { originIsAllowed } from "@ValenceServer/auth/originIsAllowed";
 
-const ALLOWED_HEADERS = ['authorization', 'content-type', 'accept', 'range'];
+const ALLOWED_HEADERS = ["authorization", "content-type", "accept", "range"];
 
-const EXPOSED_HEADERS = ['content-range', 'content-length', 'accept-ranges'];
+const EXPOSED_HEADERS = ["content-range", "content-length", "accept-ranges"];
 
 const PREFLIGHT_SECONDS = 600;
 
@@ -38,28 +38,28 @@ const allowCrossOriginClients = ({
 }: AllowCrossOriginClientsOptions) =>
   createMiddleware(async (context, next) => {
     if (opensToEveryOrigin?.(context.req.path) === true) {
-      if (context.req.method === 'OPTIONS') {
+      if (context.req.method === "OPTIONS") {
         return context.body(null, 204, {
-          'Access-Control-Allow-Origin': '*',
-          'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
-          'Access-Control-Allow-Headers': ALLOWED_HEADERS.join(', '),
-          'Access-Control-Max-Age': PREFLIGHT_SECONDS.toString(),
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+          "Access-Control-Allow-Headers": ALLOWED_HEADERS.join(", "),
+          "Access-Control-Max-Age": PREFLIGHT_SECONDS.toString(),
         });
       }
 
       await next();
 
-      context.res.headers.set('Access-Control-Allow-Origin', '*');
-      context.res.headers.set('Access-Control-Expose-Headers', EXPOSED_HEADERS.join(', '));
+      context.res.headers.set("Access-Control-Allow-Origin", "*");
+      context.res.headers.set("Access-Control-Expose-Headers", EXPOSED_HEADERS.join(", "));
 
       return;
     }
 
-    const asked = context.req.header('origin');
+    const asked = context.req.header("origin");
     const allowed = originIsAllowed(asked, await trustedOrigins());
 
     if (allowed === null) {
-      if (context.req.method === 'OPTIONS') {
+      if (context.req.method === "OPTIONS") {
         return context.body(null, 204);
       }
 
@@ -68,29 +68,29 @@ const allowCrossOriginClients = ({
       return;
     }
 
-    if (context.req.method === 'OPTIONS') {
+    if (context.req.method === "OPTIONS") {
       return context.body(null, 204, {
-        'Access-Control-Allow-Origin': allowed,
-        'Access-Control-Allow-Credentials': 'true',
-        'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
-        'Access-Control-Allow-Headers': ALLOWED_HEADERS.join(', '),
-        'Access-Control-Max-Age': PREFLIGHT_SECONDS.toString(),
-        Vary: 'Origin',
+        "Access-Control-Allow-Origin": allowed,
+        "Access-Control-Allow-Credentials": "true",
+        "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+        "Access-Control-Allow-Headers": ALLOWED_HEADERS.join(", "),
+        "Access-Control-Max-Age": PREFLIGHT_SECONDS.toString(),
+        Vary: "Origin",
       });
     }
 
     await next();
 
-    context.res.headers.set('Access-Control-Allow-Origin', allowed);
-    context.res.headers.set('Access-Control-Allow-Credentials', 'true');
-    context.res.headers.append('Vary', 'Origin');
+    context.res.headers.set("Access-Control-Allow-Origin", allowed);
+    context.res.headers.set("Access-Control-Allow-Credentials", "true");
+    context.res.headers.append("Vary", "Origin");
 
-    const already = context.res.headers.get('Access-Control-Expose-Headers') ?? '';
+    const already = context.res.headers.get("Access-Control-Expose-Headers") ?? "";
     const exposed = new Set(
-      [...already.split(','), ...EXPOSED_HEADERS].map((one) => one.trim()).filter(Boolean),
+      [...already.split(","), ...EXPOSED_HEADERS].map((one) => one.trim()).filter(Boolean),
     );
 
-    context.res.headers.set('Access-Control-Expose-Headers', [...exposed].join(', '));
+    context.res.headers.set("Access-Control-Expose-Headers", [...exposed].join(", "));
   });
 
 export { allowCrossOriginClients };

@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { BookAboutSchema } from '@ValenceContracts/schemas/BookAbout';
-import type { BookAbout } from '@ValenceContracts/schemas/BookAbout';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
+import { z } from "zod";
+import { BookAboutSchema } from "@ValenceContracts/schemas/BookAbout";
+import type { BookAbout } from "@ValenceContracts/schemas/BookAbout";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
 import {
   CatalogueDiscoverySchema,
   CatalogueGenreSchema,
@@ -11,7 +11,7 @@ import {
   CatalogueTitleDetailSchema,
   CatalogueTitleSchema,
   RequestProgressSchema,
-} from '@ValenceContracts/schemas/CatalogueTitle';
+} from "@ValenceContracts/schemas/CatalogueTitle";
 import type {
   CatalogueBrowse,
   CatalogueDiscovery,
@@ -24,12 +24,12 @@ import type {
   CatalogueTitle,
   CatalogueTitleDetail,
   RequestProgress,
-} from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import { MissingAlbumsSchema } from '@ValenceContracts/schemas/MissingAlbums';
-import type { MissingAlbums } from '@ValenceContracts/schemas/MissingAlbums';
-import { sendToRequests } from '@ValenceClient/requests/sendToRequests';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
+import { MissingAlbumsSchema } from "@ValenceContracts/schemas/MissingAlbums";
+import type { MissingAlbums } from "@ValenceContracts/schemas/MissingAlbums";
+import { sendToRequests } from "@ValenceClient/requests/sendToRequests";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Reads the shelves of things to ask for: what is trending, popular and coming, each saying
@@ -38,7 +38,7 @@ import { say } from '@ValenceI18n/say';
  * @returns The shelves and the studios.
  */
 const fetchDiscover = (): Promise<CatalogueDiscovery> =>
-  readFromServer('/api/requests/discover', CatalogueDiscoverySchema);
+  readFromServer("/api/requests/discover", CatalogueDiscoverySchema);
 
 /**
  * Reads a page of a whole list of films or series to ask for, rather than the shelf's worth of it.
@@ -74,7 +74,7 @@ const fetchCatalogueBrowse = (
  * @param id - The catalogue's identifier for it.
  * @returns The titles most like it, each saying where it stands.
  */
-const fetchSimilarTitles = (kind: 'film' | 'series', id: string): Promise<SimilarTitles> =>
+const fetchSimilarTitles = (kind: "film" | "series", id: string): Promise<SimilarTitles> =>
   readFromServer(
     `/api/requests/catalogue/similar/${kind}/${encodeURIComponent(id)}`,
     SimilarTitlesSchema,
@@ -128,7 +128,7 @@ const fetchCatalogueSearch = async (
     CataloguePageSchema,
   );
 
-  return { ...read, titles: read.titles.filter((title) => title.standing.status !== 'library') };
+  return { ...read, titles: read.titles.filter((title) => title.standing.status !== "library") };
 };
 
 /**
@@ -137,7 +137,7 @@ const fetchCatalogueSearch = async (
  * @param kind - Whether it is films or series.
  * @returns Each genre, by the id to narrow with and the name to show.
  */
-const fetchCatalogueGenres = (kind: CatalogueBrowse['kind']): Promise<CatalogueGenre[]> =>
+const fetchCatalogueGenres = (kind: CatalogueBrowse["kind"]): Promise<CatalogueGenre[]> =>
   readFromServer(
     `/api/requests/catalogue/genres?${new URLSearchParams({ kind }).toString()}`,
     z.array(CatalogueGenreSchema),
@@ -182,7 +182,7 @@ const fetchAskable = (
  * @returns Each of them, how far it has got and how long is left.
  */
 const fetchRequestProgress = (): Promise<RequestProgress[]> =>
-  readFromServer('/api/requests/progress', z.array(RequestProgressSchema));
+  readFromServer("/api/requests/progress", z.array(RequestProgressSchema));
 
 /**
  * Starts finding the albums of a playlist's missing songs, or joins the search under way, and says
@@ -194,13 +194,13 @@ const fetchRequestProgress = (): Promise<RequestProgress[]> =>
 const findMissingAlbums = async (playlistId: string): Promise<MissingAlbums> => {
   const sent = await sendToRequests(
     `/api/requests/missing-albums/${encodeURIComponent(playlistId)}`,
-    'POST',
+    "POST",
     undefined,
     async (response) => MissingAlbumsSchema.parse(await response.json()),
   );
 
   if (sent.value === null) {
-    throw new Error(sent.refusal?.message ?? say('common.theServerCouldNotBeReached'));
+    throw new Error(sent.refusal?.message ?? t("common.theServerCouldNotBeReached"));
   }
 
   return sent.value;

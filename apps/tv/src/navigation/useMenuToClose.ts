@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
-import { BackHandler, TVEventControl } from 'react-native';
-import { menuKeyClaims } from '@ValenceTv/navigation/menuKeyClaims';
+import { useEffect, useRef } from "react";
+import { BackHandler, TVEventControl } from "react-native";
+import { menuKeyClaims } from "@ValenceTv/navigation/menuKeyClaims";
 
 /**
  * Takes the remote's Menu button to close something open over a screen — a panel, a reader — while
@@ -10,15 +10,24 @@ import { menuKeyClaims } from '@ValenceTv/navigation/menuKeyClaims';
  * whatever is open over it asks for the button while it is open and gives it back as it closes,
  * unless the screen beneath or something else still open over it is holding it.
  *
+ * It listens from the moment it opens until it closes, whatever is drawn again in between, so the
+ * last thing opened hears Menu first.
+ *
  * @param onClose - What closing does.
  */
 const useMenuToClose = (onClose: () => void): void => {
+  const latest = useRef(onClose);
+
+  useEffect(() => {
+    latest.current = onClose;
+  });
+
   useEffect(() => {
     menuKeyClaims.overlays += 1;
     TVEventControl.enableTVMenuKey();
 
-    const listening = BackHandler.addEventListener('hardwareBackPress', () => {
-      onClose();
+    const listening = BackHandler.addEventListener("hardwareBackPress", () => {
+      latest.current();
 
       return true;
     });
@@ -31,7 +40,7 @@ const useMenuToClose = (onClose: () => void): void => {
         TVEventControl.disableTVMenuKey();
       }
     };
-  }, [onClose]);
+  }, []);
 };
 
 export { useMenuToClose };

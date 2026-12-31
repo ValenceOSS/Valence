@@ -1,23 +1,22 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { describeBirthLine } from '@ValenceClient/people/describeBirthLine';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { Shelf } from '@ValenceTv/components/Shelf/Shelf';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { FocusFence } from '@ValenceTv/components/FocusFence/FocusFence';
-import { BiographyReader } from '@ValenceTv/screens/PersonPage/components/BiographyReader/BiographyReader';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { joinFacts } from '@ValenceTv/library/joinFacts';
-import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
-import { useProgress } from '@ValenceTv/library/useProgress';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { PersonPageProps } from './PersonPage.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { describeBirthLine } from "@ValenceClient/people/describeBirthLine";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { Shelf } from "@ValenceTv/components/Shelf/Shelf";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { FocusFence } from "@ValenceTv/components/FocusFence/FocusFence";
+import { BiographyReader } from "@ValenceTv/screens/PersonPage/components/BiographyReader/BiographyReader";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { joinFacts } from "@ValenceTv/library/joinFacts";
+import { giveFocusTo } from "@ValenceTv/navigation/giveFocusTo";
+import { useProgress } from "@ValenceTv/library/useProgress";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { PersonPageProps } from "./PersonPage.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const PORTRAIT = { width: 320, height: 480 };
 
@@ -63,7 +62,7 @@ const PersonPage = ({ personId, onOpen, onLight }: PersonPageProps) => {
   }, [isReading]);
   const mood = restingOn ?? who?.portraitUrl ?? null;
   const light = useCallback((media: MediaSummary) => {
-    setRestingOn(artworkUrl(media.id, 'backdrop', { isOfTitle: true, size: 'medium' }));
+    setRestingOn(artworkUrl(media.id, "backdrop", { isOfTitle: true, size: "medium" }));
   }, []);
 
   useEffect(() => {
@@ -81,9 +80,9 @@ const PersonPage = ({ personId, onOpen, onLight }: PersonPageProps) => {
   if ((person.isError && who === null) || (credits.isError && credits.data === undefined)) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.born}>{say('common.anythingAboutThemCouldNotBeRead')}</Text>
+        <Text style={styles.born}>{t("common.anythingAboutThemCouldNotBeRead")}</Text>
         <Button
-          label={say('common.tryAgain')}
+          label={t("common.tryAgain")}
           variant="secondary"
           hasPreferredFocus
           onPress={() => {
@@ -97,21 +96,21 @@ const PersonPage = ({ personId, onOpen, onLight }: PersonPageProps) => {
 
   const born = who === null ? null : describeBirthLine(who);
   const shelves = [
-    { title: say('common.films'), items: credits.data?.films ?? [] },
-    { title: say('common.programmes'), items: credits.data?.shows ?? [] },
-    { title: say('common.episodes'), items: credits.data?.episodes ?? [] },
+    { title: t("common.films"), items: credits.data?.films ?? [] },
+    { title: t("common.programmes"), items: credits.data?.shows ?? [] },
+    { title: t("common.episodes"), items: credits.data?.episodes ?? [] },
   ].filter((shelf) => shelf.items.length > 0);
 
   const counts = [
     credits.data === undefined || credits.data.films.length === 0
       ? null
-      : sayCount('common.count.films', credits.data.films.length),
+      : t("common.count.films", { count: credits.data.films.length }),
     credits.data === undefined || credits.data.shows.length === 0
       ? null
-      : sayCount('common.count.shows', credits.data.shows.length),
+      : t("common.count.shows", { count: credits.data.shows.length }),
     credits.data === undefined || credits.data.episodes.length === 0
       ? null
-      : sayCount('common.count.episodes', credits.data.episodes.length),
+      : t("common.count.episodes", { count: credits.data.episodes.length }),
   ].filter((count) => count !== null);
 
   return (
@@ -128,7 +127,7 @@ const PersonPage = ({ personId, onOpen, onLight }: PersonPageProps) => {
             </View>
 
             <View style={styles.words}>
-              <Text style={styles.name}>{who?.name ?? say('common.somebody')}</Text>
+              <Text style={styles.name}>{who?.name ?? t("common.somebody")}</Text>
               {born === null && counts.length === 0 ? null : (
                 <Text style={styles.born}>{joinFacts([born, ...counts])}</Text>
               )}
@@ -153,7 +152,7 @@ const PersonPage = ({ personId, onOpen, onLight }: PersonPageProps) => {
                     <View style={styles.more}>
                       <Button
                         ref={readMore}
-                        label={say('common.readMore')}
+                        label={t("common.readMore")}
                         variant="secondary"
                         onPress={() => {
                           setIsReading(true);
@@ -187,7 +186,7 @@ const PersonPage = ({ personId, onOpen, onLight }: PersonPageProps) => {
   );
 };
 
-PersonPage.displayName = 'PersonPage';
+PersonPage.displayName = "PersonPage";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
@@ -197,24 +196,24 @@ const styles = StyleSheet.create({
     paddingBottom: tokens.space.xl,
   },
   head: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
+    flexDirection: "row",
+    alignItems: "flex-end",
     gap: tokens.space.xl,
     paddingHorizontal: tokens.space.edge,
     paddingBottom: tokens.space.md,
   },
   portrait: {
     borderRadius: tokens.radii.lg,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
   },
   words: { flex: 1, gap: tokens.space.sm, maxWidth: 1100, paddingBottom: tokens.space.sm },
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: tokens.space.lg },
+  waiting: { flex: 1, alignItems: "center", justifyContent: "center", gap: tokens.space.lg },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
-    fontWeight: '800',
+    fontWeight: "800",
   },
   born: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
   biography: {
@@ -223,8 +222,8 @@ const styles = StyleSheet.create({
     fontSize: tokens.type.small,
     lineHeight: A_LINE,
   },
-  measured: { position: 'absolute', top: 0, left: 0, right: 0, opacity: 0 },
-  more: { alignItems: 'flex-start', marginTop: tokens.space.xs },
+  measured: { position: "absolute", top: 0, left: 0, right: 0, opacity: 0 },
+  more: { alignItems: "flex-start", marginTop: tokens.space.xs },
 });
 
 export { PersonPage };

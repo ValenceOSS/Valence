@@ -1,6 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import type { ShowSummary } from '@ValenceContracts/schemas/Show';
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import type { ShowSummary } from "@ValenceContracts/schemas/Show";
 
 /**
  * Finds the programme an episode belongs to, by its series' name in its library, since a title's

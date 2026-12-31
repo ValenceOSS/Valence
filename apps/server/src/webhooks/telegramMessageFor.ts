@@ -1,20 +1,20 @@
-import { escapeHtml } from '@ValenceServer/text/escapeHtml';
-import { htmlMarkup } from './htmlMarkup';
-import { noticeBodyOf } from './noticeBodyOf';
-import { fitEscaped } from './fitEscaped';
-import type { WebhookNotice } from './webhookNoticeFor';
+import { escapeHtml } from "@ValenceServer/text/escapeHtml";
+import { htmlMarkup } from "./htmlMarkup";
+import { noticeBodyOf } from "./noticeBodyOf";
+import { fitEscaped } from "./fitEscaped";
+import type { WebhookNotice } from "./webhookNoticeFor";
 
 const TEXT_LIMIT = 4096;
 
 const TITLE_LIMIT = 256;
 
-const ZERO_WIDTH_SPACE = '​';
+const ZERO_WIDTH_SPACE = "​";
 
 type TelegramMessage = {
   chat_id?: string;
   message_thread_id?: string;
   text: string;
-  parse_mode: 'HTML';
+  parse_mode: "HTML";
   link_preview_options: { is_disabled: true } | { url: string; prefer_large_media: true };
 };
 
@@ -34,13 +34,13 @@ const telegramMessageFor = (
 ): TelegramMessage => {
   const poster =
     notice.posterUrl === null
-      ? ''
+      ? ""
       : `<a href="${escapeHtml(notice.posterUrl)}">${ZERO_WIDTH_SPACE}</a>`;
   const title = htmlMarkup.bold(fitEscaped(notice.title, TITLE_LIMIT, escapeHtml));
   const body = noticeBodyOf(
     notice,
     htmlMarkup,
-    TEXT_LIMIT - poster.length - title.length - '\n\n'.length,
+    TEXT_LIMIT - poster.length - title.length - "\n\n".length,
   );
 
   return {
@@ -48,8 +48,8 @@ const telegramMessageFor = (
     ...(settings.message_thread_id === undefined
       ? {}
       : { message_thread_id: settings.message_thread_id }),
-    text: `${poster}${title}${body === '' ? '' : `\n\n${body}`}`,
-    parse_mode: 'HTML',
+    text: `${poster}${title}${body === "" ? "" : `\n\n${body}`}`,
+    parse_mode: "HTML",
     link_preview_options:
       notice.posterUrl === null
         ? { is_disabled: true }

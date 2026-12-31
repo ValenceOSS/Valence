@@ -1,17 +1,17 @@
-import { PluginRefusalError } from '@ValenceServer/plugins/broker/PluginRefusalError';
-import type { MediaRef } from '@ValenceSDK/host/ValenceHost';
-import type { AlbumOrder, MusicService } from '@ValenceServer/music/MusicService';
-import type { MusicPlays } from '@ValenceServer/music/mixes/MusicPlays';
-import type { ArtistStories } from '@ValenceServer/music/web/createArtistStories';
-import type { AppListening } from '@ValenceServer/music/apps/createAppListening';
-import type { PluginHost } from '@ValenceServer/plugins/broker/PluginHost';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { PluginRefusalError } from "@ValenceServer/plugins/broker/PluginRefusalError";
+import type { MediaRef } from "@ValenceSDK/host/ValenceHost";
+import type { AlbumOrder, MusicService } from "@ValenceServer/music/MusicService";
+import type { MusicPlays } from "@ValenceServer/music/mixes/MusicPlays";
+import type { ArtistStories } from "@ValenceServer/music/web/createArtistStories";
+import type { AppListening } from "@ValenceServer/music/apps/createAppListening";
+import type { PluginHost } from "@ValenceServer/plugins/broker/PluginHost";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type PluginMusicOptions = {
   library: MusicService;
-  details: PluginHost['library']['details'];
-  findTrack: PluginHost['music']['findTrack'];
-  plays: Pick<MusicPlays, 'record'>;
+  details: PluginHost["library"]["details"];
+  findTrack: PluginHost["music"]["findTrack"];
+  plays: Pick<MusicPlays, "record">;
   stories: ArtistStories;
   listening: AppListening;
 };
@@ -26,12 +26,12 @@ const MOST_REMEMBERED = 10_000;
  * @param order - The plugin's name for it.
  * @returns The music pages' name for it.
  */
-const orderOf = (order: Parameters<PluginHost['music']['albums']>[0]['order']): AlbumOrder => {
-  if (order === 'added') {
-    return 'recent';
+const orderOf = (order: Parameters<PluginHost["music"]["albums"]>[0]["order"]): AlbumOrder => {
+  if (order === "added") {
+    return "recent";
   }
 
-  return order === 'recentlyPlayed' ? 'played' : order;
+  return order === "recentlyPlayed" ? "played" : order;
 };
 
 /**
@@ -53,7 +53,7 @@ const createPluginMusic = ({
   plays,
   stories,
   listening,
-}: PluginMusicOptions): PluginHost['music'] => {
+}: PluginMusicOptions): PluginHost["music"] => {
   const lastPlayed = new Map<string, number>();
 
   const refsOf = async (ids: readonly string[], viewer: Viewer): Promise<MediaRef[]> => {
@@ -150,7 +150,7 @@ const createPluginMusic = ({
       const [track] = await library.listTracks(viewer, [trackId]);
 
       if (track === undefined) {
-        throw new PluginRefusalError('There is no such song.');
+        throw new PluginRefusalError("There is no such song.");
       }
 
       listening.report(app, track);

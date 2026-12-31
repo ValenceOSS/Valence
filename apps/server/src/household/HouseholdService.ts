@@ -1,7 +1,7 @@
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import type { HouseholdRequest } from '@ValenceContracts/schemas/Household';
-import type { PictureFault } from '@ValenceServer/profiles/whatIsWrongWithThePicture';
-import type { StoredHousehold } from './StoredHousehold';
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import type { HouseholdRequest } from "@ValenceContracts/schemas/Household";
+import type { PictureFault } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
+import type { StoredHousehold } from "./StoredHousehold";
 
 type HouseholdService = {
   read: (userId: string) => Promise<StoredHousehold>;
@@ -19,6 +19,7 @@ type HouseholdService = {
     photo: { body: Uint8Array; contentType: string },
     frame?: PhotoFrame | null,
   ) => Promise<PictureFault | null>;
+  colourEveryPictureFace: () => Promise<number>;
 };
 
 export type { HouseholdService };

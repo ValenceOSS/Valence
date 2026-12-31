@@ -1,9 +1,9 @@
-import { frameFromQuery } from '@ValenceServer/pictures/frameFromQuery';
-import { bodyOf } from '@ValenceI18n/bodyOf';
-import { describePictureFault } from '@ValenceServer/profiles/describePictureFault';
-import { readDevicesOf } from '@ValenceServer/devices/readDevicesOf';
-import { shownDevice } from '@ValenceServer/devices/shownDevice';
-import { checkAccountAction } from '@ValenceServer/auth/checkAccountAction';
+import { frameFromQuery } from "@ValenceServer/pictures/frameFromQuery";
+import { bodyOf } from "@ValenceI18n/bodyOf";
+import { describePictureFault } from "@ValenceServer/profiles/describePictureFault";
+import { readDevicesOf } from "@ValenceServer/devices/readDevicesOf";
+import { shownDevice } from "@ValenceServer/devices/shownDevice";
+import { checkAccountAction } from "@ValenceServer/auth/checkAccountAction";
 import {
   listAccountsRoute,
   banAccountRoute,
@@ -17,17 +17,17 @@ import {
   endAccountSessionRoute,
   signOutSessionRoute,
   setAccountAvatarRoute,
-} from '@ValenceServer/routes/AccountRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
-import { say } from '@ValenceI18n/say';
-import type { Context } from 'hono';
-import type { RefusalBody } from '@ValenceI18n/RefusalBody';
-import { realEmailOf } from '@ValenceContracts/functions/realEmailOf';
-import { DEFAULT_SETUP_LINK_LIFETIME } from '@ValenceContracts/schemas/SetupLink';
-import { linkOriginOf } from '@ValenceServer/accounts/setupLinks/linkOriginOf';
-import type { SetupStanding } from '@ValenceServer/accounts/setupLinks/SetupLinkService';
+} from "@ValenceServer/routes/AccountRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
+import { t } from "@ValenceI18n/t";
+import type { Context } from "hono";
+import type { RefusalBody } from "@ValenceI18n/RefusalBody";
+import { realEmailOf } from "@ValenceContracts/functions/realEmailOf";
+import { DEFAULT_SETUP_LINK_LIFETIME } from "@ValenceContracts/schemas/SetupLink";
+import { linkOriginOf } from "@ValenceServer/accounts/setupLinks/linkOriginOf";
+import type { SetupStanding } from "@ValenceServer/accounts/setupLinks/SetupLinkService";
 
 /**
  * Registers the account endpoints.
@@ -95,14 +95,14 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
           isBanned: (await isAccountBanned?.(account.id)) ?? false,
           banReason: (await readBanReason?.(account.id)) ?? null,
           position: held.length === 0 ? null : Math.max(...held.map((role) => role.position)),
-          isAdministrator: resolved.has('administrator'),
+          isAdministrator: resolved.has("administrator"),
           face: (await faces?.read(account.id, account.name)) ?? null,
           profile: ((await profiles?.list(account.id)) ?? [])[0] ?? null,
           roles: held.map((role) => role.name),
           canSignIn: account.canSignIn ?? true,
           lastSignedInAt: account.lastSignedInAt ?? null,
           setup: {
-            state: standing?.state ?? 'none',
+            state: standing?.state ?? "none",
             expiresAt: standing?.expiresAt?.toISOString() ?? null,
           },
         };
@@ -111,14 +111,31 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
   };
 
   app.openapi(listAccountsRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'account.manage'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    const actor = await readActor(context.req.raw.headers);
+
+    if (actor === null || !actor.permissions.has("account.manage")) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
+
+    const accounts = await describeAccounts();
+    const ownerId = await theOwner();
 
     return context.json(
       {
-        accounts: await describeAccounts(),
-        canEmailSetupLinks: await email.isOn('setupLinks'),
+        accounts,
+        canEmailSetupLinks: await email.isOn("setupLinks"),
+        outOfReach: accounts
+          .filter(
+            (account) =>
+              checkAccountAction({
+                actorId: actor.id,
+                ownerId,
+                actorHighestPosition: actor.highestPosition,
+                targetId: account.id,
+                targetHighestPosition: account.position,
+              }) !== null,
+          )
+          .map((account) => account.id),
       },
       200,
     );
@@ -127,12 +144,12 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(banAccountRoute, async (context) => {
     const actor = await readActor(context.req.raw.headers);
 
-    if (actor === null || !actor.permissions.has('account.manage')) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (actor === null || !actor.permissions.has("account.manage")) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const { userId } = context.req.valid('param');
-    const { reason } = context.req.valid('json');
+    const { userId } = context.req.valid("param");
+    const { reason } = context.req.valid("json");
     const target = await permissions.rolesFor(userId);
 
     const refusal = checkAccountAction({
@@ -148,28 +165,25 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(describeAccountRefusal(refusal), 403);
     }
 
-    if ((await permissions.resolve(userId)).has('administrator')) {
+    if ((await permissions.resolve(userId)).has("administrator")) {
       const administrators = await permissions.countAdministrators();
 
       if (administrators <= 1) {
-        return context.json(refuse('error.common.thatWouldLeaveNobodyAbleTo'), 400);
+        return context.json(refuse("error.common.thatWouldLeaveNobodyAbleTo"), 400);
       }
     }
 
     if (!(await banAccount?.(userId, reason))) {
-      return context.json(refuse('error.account.noSuchAccount'), 404);
+      return context.json(refuse("error.account.noSuchAccount"), 404);
     }
 
-    await endWhatSignInsHeld(
-      { accountId: userId },
-      say('server.account.signedOutByAnAdministrator'),
-    );
+    await endWhatSignInsHeld({ accountId: userId }, t("server.account.signedOutByAnAdministrator"));
 
     await recordAudit(
       context,
-      'account.banned',
+      "account.banned",
       await nameOfAccount(userId),
-      reason === '' ? null : { reason },
+      reason === "" ? null : { reason },
     );
 
     return context.body(null, 204);
@@ -178,11 +192,11 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(unbanAccountRoute, async (context) => {
     const actor = await readActor(context.req.raw.headers);
 
-    if (actor === null || !actor.permissions.has('account.manage')) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (actor === null || !actor.permissions.has("account.manage")) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
     const target = await permissions.rolesFor(userId);
 
     const refusal = checkAccountAction({
@@ -199,10 +213,10 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if (!(await unbanAccount?.(userId))) {
-      return context.json(refuse('error.account.noSuchAccount'), 404);
+      return context.json(refuse("error.account.noSuchAccount"), 404);
     }
 
-    await recordAudit(context, 'account.unbanned', await nameOfAccount(userId));
+    await recordAudit(context, "account.unbanned", await nameOfAccount(userId));
 
     return context.body(null, 204);
   });
@@ -210,11 +224,11 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(removeAccountRoute, async (context) => {
     const actor = await readActor(context.req.raw.headers);
 
-    if (actor === null || !actor.permissions.has('account.manage')) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (actor === null || !actor.permissions.has("account.manage")) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
     const target = await permissions.rolesFor(userId);
 
     const refusal = checkAccountAction({
@@ -230,26 +244,23 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(describeAccountRefusal(refusal), 403);
     }
 
-    if ((await permissions.resolve(userId)).has('administrator')) {
+    if ((await permissions.resolve(userId)).has("administrator")) {
       const administrators = await permissions.countAdministrators();
 
       if (administrators <= 1) {
-        return context.json(refuse('error.common.thatWouldLeaveNobodyAbleTo'), 400);
+        return context.json(refuse("error.common.thatWouldLeaveNobodyAbleTo"), 400);
       }
     }
 
     const removedName = await nameOfAccount(userId);
 
     if (!(await removeAccount?.(userId))) {
-      return context.json(refuse('error.account.noSuchAccount'), 404);
+      return context.json(refuse("error.account.noSuchAccount"), 404);
     }
 
-    await endWhatSignInsHeld(
-      { accountId: userId },
-      say('server.account.signedOutByAnAdministrator'),
-    );
+    await endWhatSignInsHeld({ accountId: userId }, t("server.account.signedOutByAnAdministrator"));
 
-    await recordAudit(context, 'account.removed', removedName);
+    await recordAudit(context, "account.removed", removedName);
 
     return context.body(null, 204);
   });
@@ -257,18 +268,18 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(inviteAccountRoute, async (context) => {
     const actor = await readActor(context.req.raw.headers);
 
-    if (actor === null || !actor.permissions.has('account.invite')) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (actor === null || !actor.permissions.has("account.invite")) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     if (createAccountWithoutPassword === undefined || setupLinks === undefined) {
-      return context.json(refuse('error.common.theAccountCouldNotBeMade'), 500);
+      return context.json(refuse("error.common.theAccountCouldNotBeMade"), 500);
     }
 
-    const body = context.req.valid('json');
+    const body = context.req.valid("json");
 
     if (body.email !== undefined && realEmailOf(body.email) === null) {
-      return context.json(refuse('error.account.thatAddressCannotBeUsed'), 400);
+      return context.json(refuse("error.account.thatAddressCannotBeUsed"), 400);
     }
 
     const made = await createAccountWithoutPassword({
@@ -278,19 +289,19 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
       by: actor.id,
     });
 
-    if (made.kind === 'taken') {
+    if (made.kind === "taken") {
       return context.json(
         refuse(
-          made.field === 'username'
-            ? 'error.account.thatUsernameIsAlreadyInUse'
-            : 'error.account.thatAddressIsAlreadyInUse',
+          made.field === "username"
+            ? "error.account.thatUsernameIsAlreadyInUse"
+            : "error.account.thatAddressIsAlreadyInUse",
         ),
         400,
       );
     }
 
-    if (made.kind === 'failed') {
-      return context.json(refuse('error.common.theAccountCouldNotBeMade'), 500);
+    if (made.kind === "failed") {
+      return context.json(refuse("error.common.theAccountCouldNotBeMade"), 500);
     }
 
     const setupLink =
@@ -312,10 +323,10 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
     const account = (await describeAccounts()).find((one) => one.id === made.userId);
 
     if (account === undefined) {
-      return context.json(refuse('error.common.theAccountCouldNotBeMade'), 500);
+      return context.json(refuse("error.common.theAccountCouldNotBeMade"), 500);
     }
 
-    await recordAudit(context, 'account.created', account.name);
+    await recordAudit(context, "account.created", account.name);
 
     return context.json(
       {
@@ -332,11 +343,11 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(editAccountRoute, async (context) => {
     const actor = await readActor(context.req.raw.headers);
 
-    if (actor === null || !actor.permissions.has('account.manage')) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (actor === null || !actor.permissions.has("account.manage")) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
 
     if (actor.id !== userId) {
       const target = await permissions.rolesFor(userId);
@@ -355,10 +366,10 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
       }
     }
 
-    const body = context.req.valid('json');
+    const body = context.req.valid("json");
 
     if (body.email !== undefined && body.email !== null && realEmailOf(body.email) === null) {
-      return context.json(refuse('error.account.thatAddressCannotBeUsed'), 400);
+      return context.json(refuse("error.account.thatAddressCannotBeUsed"), 400);
     }
 
     const changed = await editAccount?.(userId, {
@@ -368,20 +379,20 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
       ...(body.discordId === undefined ? {} : { discordId: body.discordId }),
     });
 
-    if (changed === undefined || changed === 'missing') {
-      return context.json(refuse('error.account.noSuchAccount'), 404);
+    if (changed === undefined || changed === "missing") {
+      return context.json(refuse("error.account.noSuchAccount"), 404);
     }
 
-    if (changed === 'taken') {
-      return context.json(refuse('error.account.thatAddressIsAlreadyInUse'), 400);
+    if (changed === "taken") {
+      return context.json(refuse("error.account.thatAddressIsAlreadyInUse"), 400);
     }
 
-    if (changed === 'usernameTaken') {
-      return context.json(refuse('error.account.thatUsernameIsAlreadyInUse'), 400);
+    if (changed === "usernameTaken") {
+      return context.json(refuse("error.account.thatUsernameIsAlreadyInUse"), 400);
     }
 
-    await recordAudit(context, 'account.changed', await nameOfAccount(userId), {
-      fields: Object.keys(body).join(', '),
+    await recordAudit(context, "account.changed", await nameOfAccount(userId), {
+      fields: Object.keys(body).join(", "),
     });
 
     return context.body(null, 204);
@@ -390,11 +401,11 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(resetAccountPasswordRoute, async (context) => {
     const actor = await readActor(context.req.raw.headers);
 
-    if (actor === null || !actor.permissions.has('account.manage')) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (actor === null || !actor.permissions.has("account.manage")) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
 
     if (actor.id !== userId) {
       const target = await permissions.rolesFor(userId);
@@ -413,29 +424,26 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
       }
     }
 
-    const { password } = context.req.valid('json');
+    const { password } = context.req.valid("json");
     const changed = await resetAccountPassword?.(userId, password);
 
     if (changed === undefined || !changed) {
-      return context.json(refuse('error.account.noSuchAccount'), 404);
+      return context.json(refuse("error.account.noSuchAccount"), 404);
     }
 
-    await endWhatSignInsHeld(
-      { accountId: userId },
-      say('server.account.signedOutByAnAdministrator'),
-    );
+    await endWhatSignInsHeld({ accountId: userId }, t("server.account.signedOutByAnAdministrator"));
 
-    await recordAudit(context, 'account.passwordReset', await nameOfAccount(userId));
+    await recordAudit(context, "account.passwordReset", await nameOfAccount(userId));
 
     return context.body(null, 204);
   });
 
   app.openapi(listAccountSessionsRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'account.manage'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (!(await requires(context.req.raw.headers, "account.manage"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
     const devices = await readDevicesOf({
       userId,
       currentSessionId: null,
@@ -451,11 +459,11 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(endAccountSessionsRoute, async (context) => {
     const actor = await readActor(context.req.raw.headers);
 
-    if (actor === null || !actor.permissions.has('account.manage')) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (actor === null || !actor.permissions.has("account.manage")) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
 
     if (actor.id !== userId) {
       const target = await permissions.rolesFor(userId);
@@ -475,12 +483,9 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     await endAccountSessions?.(userId);
-    await endWhatSignInsHeld(
-      { accountId: userId },
-      say('server.account.signedOutByAnAdministrator'),
-    );
+    await endWhatSignInsHeld({ accountId: userId }, t("server.account.signedOutByAnAdministrator"));
 
-    await recordAudit(context, 'account.signedOutEverywhere', await nameOfAccount(userId));
+    await recordAudit(context, "account.signedOutEverywhere", await nameOfAccount(userId));
 
     return context.body(null, 204);
   });
@@ -501,8 +506,8 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
   ): Promise<{ status: 403 | 409; body: RefusalBody } | null> => {
     const actor = await readActor(context.req.raw.headers);
 
-    if (actor === null || !actor.permissions.has('account.manage')) {
-      return { status: 403, body: refuse('common.thatIsForAdministrators') };
+    if (actor === null || !actor.permissions.has("account.manage")) {
+      return { status: 403, body: refuse("common.thatIsForAdministrators") };
     }
 
     if (actor.id !== userId) {
@@ -533,7 +538,7 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
     const device = devices.find((one) => one.sessionIds.includes(sessionId));
 
     if (device === undefined) {
-      return { status: 409, body: refuse('error.admin.thatDeviceHasNoSignInToEnd') };
+      return { status: 409, body: refuse("error.admin.thatDeviceHasNoSignInToEnd") };
     }
 
     await Promise.all(
@@ -541,37 +546,37 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
     );
     await endWhatSignInsHeld(
       { sessionIds: device.sessionIds },
-      say('server.account.signedOutByAnAdministrator'),
+      t("server.account.signedOutByAnAdministrator"),
     );
 
-    await recordAudit(context, 'account.sessionEnded', await nameOfAccount(userId));
+    await recordAudit(context, "account.sessionEnded", await nameOfAccount(userId));
 
     return null;
   };
 
   app.openapi(endAccountSessionRoute, async (context) => {
-    const { userId, sessionId } = context.req.valid('param');
+    const { userId, sessionId } = context.req.valid("param");
     const refused = await signOutDevice(context, userId, sessionId);
 
     return refused === null ? context.body(null, 204) : context.json(refused.body, refused.status);
   });
 
   app.openapi(signOutSessionRoute, async (context) => {
-    const { clientId } = context.req.valid('param');
+    const { clientId } = context.req.valid("param");
     const actor = await readActor(context.req.raw.headers);
 
-    if (actor === null || !actor.permissions.has('account.manage')) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (actor === null || !actor.permissions.has("account.manage")) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     const open = presence.list().find((entry) => entry.clientId === clientId);
 
     if (open === undefined) {
-      return context.json(refuse('error.admin.thatTabIsNotOpen'), 404);
+      return context.json(refuse("error.admin.thatTabIsNotOpen"), 404);
     }
 
     if (open.accountId === null || open.sessionId === null) {
-      return context.json(refuse('error.admin.aGuestHasNoSignIn'), 409);
+      return context.json(refuse("error.admin.aGuestHasNoSignIn"), 409);
     }
 
     const refused = await signOutDevice(context, open.accountId, open.sessionId);
@@ -582,11 +587,11 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(setAccountAvatarRoute, async (context) => {
     const actor = await readActor(context.req.raw.headers);
 
-    if (actor === null || !actor.permissions.has('account.manage')) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (actor === null || !actor.permissions.has("account.manage")) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
 
     if (actor.id !== userId) {
       const target = await permissions.rolesFor(userId);
@@ -605,14 +610,14 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
       }
     }
 
-    const body = context.req.valid('json');
+    const body = context.req.valid("json");
     const changed = await faces?.change(userId, {
       ...(body.avatar === undefined ? {} : { avatar: body.avatar }),
       ...(body.colour === undefined ? {} : { colour: body.colour }),
     });
 
-    if (changed !== 'changed') {
-      return context.json(refuse('error.account.noSuchAccount'), 404);
+    if (changed !== "changed") {
+      return context.json(refuse("error.account.noSuchAccount"), 404);
     }
 
     await announceProfiles(userId);
@@ -620,16 +625,16 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
     return context.body(null, 204);
   });
 
-  app.put('/api/admin/accounts/:userId/photo', tooBigToRead(), async (context) => {
-    if (!(await requires(context.req.raw.headers, 'account.manage'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.put("/api/admin/accounts/:userId/photo", tooBigToRead(), async (context) => {
+    if (!(await requires(context.req.raw.headers, "account.manage"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     const actor = await readActor(context.req.raw.headers);
-    const userId = context.req.param('userId');
+    const userId = context.req.param("userId");
 
     if ((await (await auth.$context).internalAdapter.findUserById(userId)) === null) {
-      return context.json(refuse('error.account.noSuchAccount'), 404);
+      return context.json(refuse("error.account.noSuchAccount"), 404);
     }
 
     if (actor !== null && actor.id !== userId) {
@@ -653,7 +658,7 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
       userId,
       {
         body: new Uint8Array(await context.req.arrayBuffer()),
-        contentType: context.req.header('content-type') ?? '',
+        contentType: context.req.header("content-type") ?? "",
       },
       frameFromQuery(context.req.query()),
     );

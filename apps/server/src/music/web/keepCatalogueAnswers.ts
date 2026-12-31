@@ -1,9 +1,9 @@
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { createAnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { DiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
-import type { MusicWeb } from './createMusicWeb';
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { createAnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { DiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
+import type { MusicWeb } from "./createMusicWeb";
 
 type CatalogueKeeping = {
   isKept: (url: string) => boolean;
@@ -32,7 +32,7 @@ type CatalogueKeeping = {
  * @returns The same way out, keeping those answers.
  */
 const keepCatalogueAnswers = <Web extends MusicWeb>(web: Web, keeping: CatalogueKeeping): Web => {
-  const kept = (inner: MusicWeb): Pick<MusicWeb, 'json' | 'failures'> => {
+  const kept = (inner: MusicWeb): Pick<MusicWeb, "json" | "failures"> => {
     let heldFailures = 0;
     const fetching = new Set<string>();
     const { onDisk } = keeping;

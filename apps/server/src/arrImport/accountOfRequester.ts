@@ -1,6 +1,6 @@
-import { realEmailOf } from '@ValenceContracts/functions/realEmailOf';
-import type { ArrRequester } from '@ValenceContracts/schemas/ArrImport';
-import type { ImportedAccount } from '@ValenceServer/arrImport/ImportedAccount';
+import { realEmailOf } from "@ValenceContracts/functions/realEmailOf";
+import type { ArrRequester } from "@ValenceContracts/schemas/ArrImport";
+import type { ImportedAccount } from "@ValenceServer/arrImport/ImportedAccount";
 
 type Account = { id: string; name: string; email: string };
 
@@ -11,7 +11,7 @@ type Account = { id: string; name: string; email: string };
  * @param key - The id.
  * @returns It, written the one way.
  */
-const tidy = (key: string): string => key.toLowerCase().replace(/[^a-z0-9]/g, '');
+const tidy = (key: string): string => key.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 /**
  * The Valence account somebody who asked in Overseerr or Jellyseerr has: the one an import from
@@ -30,17 +30,17 @@ const accountOfRequester = (
 ): { id: string; name: string } | null => {
   const linked = imported.find(
     (link) =>
-      (link.sourceKind === 'plex' &&
+      (link.sourceKind === "plex" &&
         requester.plexId !== null &&
         tidy(link.sourceKey) === tidy(requester.plexId.toString())) ||
-      ((link.sourceKind === 'jellyfin' || link.sourceKind === 'emby') &&
+      ((link.sourceKind === "jellyfin" || link.sourceKind === "emby") &&
         requester.jellyfinUserId !== null &&
         tidy(link.sourceKey) === tidy(requester.jellyfinUserId)),
   );
-  const email = requester.email?.trim().toLowerCase() ?? '';
+  const email = requester.email?.trim().toLowerCase() ?? "";
   const found =
     accounts.find((account) => account.id === linked?.accountId) ??
-    (email === ''
+    (email === ""
       ? undefined
       : accounts.find((account) => realEmailOf(account.email)?.toLowerCase() === email));
 

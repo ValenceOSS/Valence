@@ -9,27 +9,27 @@
  * @returns The offset in milliseconds, positive east of UTC.
  */
 const offsetAt = (instant: Date, zone: string): number => {
-  const parts = new Intl.DateTimeFormat('en-US', {
+  const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: zone,
     hour12: false,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
   }).formatToParts(instant);
 
   const read = (type: string): number => Number(parts.find((part) => part.type === type)?.value);
 
   return (
     Date.UTC(
-      read('year'),
-      read('month') - 1,
-      read('day'),
-      read('hour') % 24,
-      read('minute'),
-      read('second'),
+      read("year"),
+      read("month") - 1,
+      read("day"),
+      read("hour") % 24,
+      read("minute"),
+      read("second"),
     ) - instant.getTime()
   );
 };

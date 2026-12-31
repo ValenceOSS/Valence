@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
-import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { useRemote } from '@ValenceTv/remote/useRemote';
-import { useQuery } from '@tanstack/react-query';
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Animated, StyleSheet, Text, View } from "react-native";
+import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { useRemote } from "@ValenceTv/remote/useRemote";
+import { useQuery } from "@tanstack/react-query";
 import {
   ChevronLeft,
   Heart as HeartOutline,
@@ -16,48 +16,49 @@ import {
   SlidersHorizontal,
   Sparkles,
   Users,
-} from '@keyline-icons/react-native';
-import { Heart, Pause, Play, SkipBack, SkipForward } from '@keyline-icons/react-native/fill';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { describeAudioQuality } from '@ValenceClient/music/describeAudioQuality';
-import { howTheFileSounds } from '@ValenceClient/music/howTheFileSounds';
-import { upcomingIn } from '@ValenceClient/music/playQueue';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import { useFavourites } from '@ValenceClient/library/useFavourites';
-import { useListeningParty } from '@ValenceClient/party/listeningParty';
-import { listenerControls } from '@ValenceClient/party/listenerControls';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { PartyPanel } from '@ValenceTv/components/PartyPanel/PartyPanel';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { Badges } from '@ValenceTv/components/Badges/Badges';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { CoverGlow } from '@ValenceTv/components/CoverGlow/CoverGlow';
-import { FocusFence } from '@ValenceTv/components/FocusFence/FocusFence';
-import { MusicCover } from '@ValenceTv/components/MusicCover/MusicCover';
-import { useHandOff } from '@ValenceTv/navigation/useHandOff';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { DevicesPanel } from './components/DevicesPanel/DevicesPanel';
-import { LyricLines } from './components/LyricLines/LyricLines';
-import { Marquee } from './components/Marquee/Marquee';
-import { Scrubber } from '@ValenceTv/components/Scrubber/Scrubber';
-import { QueuePanel } from './components/QueuePanel/QueuePanel';
-import { SoundPanel } from './components/SoundPanel/SoundPanel';
-import { shuffleModeOf } from '@ValenceClient/music/shuffleModeOf';
-import type { HWEvent } from 'react-native';
-import type { NowPlayingProps } from './NowPlaying.types';
-import { say } from '@ValenceI18n/say';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+} from "@keyline-icons/react-native";
+import { Heart, Pause, Play, SkipBack, SkipForward } from "@keyline-icons/react-native/fill";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { describeAudioQuality } from "@ValenceClient/music/describeAudioQuality";
+import { howTheFileSounds } from "@ValenceClient/music/howTheFileSounds";
+import { upcomingIn } from "@ValenceClient/music/playQueue";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { useWhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
+import { useFavourites } from "@ValenceClient/library/useFavourites";
+import { useListeningParty } from "@ValenceClient/party/listeningParty";
+import { listenerControls } from "@ValenceClient/party/listenerControls";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { PartyPanel } from "@ValenceTv/components/PartyPanel/PartyPanel";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
+import { Badges } from "@ValenceTv/components/Badges/Badges";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { CoverGlow } from "@ValenceTv/components/CoverGlow/CoverGlow";
+import { FocusFence } from "@ValenceTv/components/FocusFence/FocusFence";
+import { MusicCover } from "@ValenceTv/components/MusicCover/MusicCover";
+import { useHandOff } from "@ValenceTv/navigation/useHandOff";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
+import { DevicesPanel } from "./components/DevicesPanel/DevicesPanel";
+import { LyricLines } from "./components/LyricLines/LyricLines";
+import { Marquee } from "./components/Marquee/Marquee";
+import { Scrubber } from "@ValenceTv/components/Scrubber/Scrubber";
+import { QueuePanel } from "./components/QueuePanel/QueuePanel";
+import { SoundPanel } from "./components/SoundPanel/SoundPanel";
+import { shuffleModeOf } from "@ValenceClient/music/shuffleModeOf";
+import type { HWEvent } from "react-native";
+import type { NowPlayingProps } from "./NowPlaying.types";
+import { t } from "@ValenceI18n/t";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const SHUFFLE_LABELS = {
-  off: say('common.shuffle'),
-  on: say('tv.nowPlaying.shuffleIsOn'),
-  smart: say('tv.nowPlaying.smartShuffleIsOn'),
+  off: t("common.shuffle"),
+  on: t("tv.nowPlaying.shuffleIsOn"),
+  smart: t("tv.nowPlaying.smartShuffleIsOn"),
 } as const;
 
 const NO_PICKS: readonly string[] = [];
@@ -110,7 +111,8 @@ const HEART = 72;
  * In somebody else's listening party the song and where it has got to are the host's: skipping,
  * shuffling and repeating are put away, and pausing and moving through the song go to the host
  * unless they have let everybody. The party is opened from beside the other ways to send the music
- * elsewhere, to start one around the song playing, see who is listening, or leave.
+ * elsewhere, to start one around the song playing, see who is listening, or leave, by a profile the
+ * owner lets join parties.
  *
  * @param onEmpty - Told when nothing is playing any more, to close the screen.
  * @param onBack - Told when the button at the top left is pressed, to go back as Menu does.
@@ -123,11 +125,12 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
   const favourites = useFavourites(watching.data?.id ?? null);
   const trackId = shown?.trackId ?? null;
   const lyrics = useQuery({
-    ...musicQueries.lyrics(trackId ?? ''),
+    ...musicQueries.lyrics(trackId ?? ""),
     enabled: trackId !== null && state.current !== null && state.current.hasLyrics,
   });
   const [wantsWords, setWantsWords] = useState(true);
-  const [panel, setPanel] = useState<'queue' | 'devices' | 'party' | 'sound' | null>(null);
+  const [panel, setPanel] = useState<"queue" | "devices" | "party" | "sound" | null>(null);
+  const mayJoinParties = useWatchingMay("mayJoinParties");
   const listening = useListeningParty();
   const everyone = useQuery({
     ...sessionQueries.everyone(),
@@ -143,8 +146,8 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
   const [namesHeight, setNamesHeight] = useState(0);
   const [backButton, setBackButton] = useState<View | null>(null);
   const [heart, setHeart] = useState<View | null>(null);
-  const upToBack = useHandOff('up', backButton);
-  const downFromBack = useHandOff('down', heart);
+  const upToBack = useHandOff("up", backButton);
+  const downFromBack = useHandOff("down", heart);
 
   const atTheBack = useCallback(() => {
     upToBack.leave();
@@ -226,7 +229,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
 
   const hear = useCallback(
     (event: HWEvent) => {
-      if (event.eventType !== 'blur' && event.eventType !== 'focus') {
+      if (event.eventType !== "blur" && event.eventType !== "focus") {
         touch();
       }
     },
@@ -253,7 +256,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
   const cover = shown.artworkUrl ?? (shown.hasArtwork ? albumArtworkUrl(shown.albumId) : null);
   const isASong = shown.isEpisode !== true && (shown.live === undefined || shown.live === null);
   const isLiked = favourites.isKept(shown.trackId);
-  const repeat = state.queue?.repeat ?? 'off';
+  const repeat = state.queue?.repeat ?? "off";
   const shuffling = shuffleModeOf(state.queue);
   const isOrdered = state.queue?.isOrdered ?? false;
   const room =
@@ -266,7 +269,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
   const columnWidth = isBesideWords ? BESIDE_WORDS : ALONE;
   const coverSize = Math.max(Math.min(columnWidth, room), SMALLEST_COVER);
   const playingFile = state.remote === null ? state.current : null;
-  const isSentWhole = (state.playingQuality ?? state.quality) === 'lossless';
+  const isSentWhole = (state.playingQuality ?? state.quality) === "lossless";
   const quality =
     playingFile === null
       ? []
@@ -282,7 +285,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               ]
             : []),
         ];
-  const sungBy = shown.artists.map((artist) => artist.name).join(', ');
+  const sungBy = shown.artists.map((artist) => artist.name).join(", ");
   const whoAndWhere = shown.albumTitle === null ? sungBy : `${sungBy} — ${shown.albumTitle}`;
   const settles = (controlsHeight + tokens.space.lg) / 2;
   const controls = listenerControls(listening, shown, player);
@@ -296,7 +299,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
         <Animated.View style={[styles.back, { opacity: fade }]}>
           <Button
             ref={setBackButton}
-            label={say('common.back')}
+            label={t("common.back")}
             icon={ChevronLeft}
             variant="overlay"
             size="md"
@@ -357,8 +360,8 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
                     <Button
                       label={
                         isLiked
-                          ? say('common.unlikeTitle', { title: shown.title })
-                          : say('common.likeTitle', { title: shown.title })
+                          ? t("common.unlikeTitle", { title: shown.title })
+                          : t("common.likeTitle", { title: shown.title })
                       }
                       icon={isLiked ? Heart : HeartOutline}
                       variant="ghost"
@@ -383,7 +386,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               )}
               {state.remote === null ? null : (
                 <Text style={styles.remote}>
-                  {say('common.playingOnLabel', { label: state.remote.label })}
+                  {t("common.playingOnLabel", { label: state.remote.label })}
                 </Text>
               )}
             </Animated.View>
@@ -406,15 +409,15 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               <Button
                 onFocus={awayFromTheEdges}
                 label={SHUFFLE_LABELS[shuffling]}
-                icon={shuffling === 'smart' ? Sparkles : Shuffle}
-                variant={shuffling === 'off' ? 'ghost' : 'soft'}
+                icon={shuffling === "smart" ? Sparkles : Shuffle}
+                variant={shuffling === "off" ? "ghost" : "soft"}
                 isIconOnly
                 isDisabled={isOrdered || isFollowing}
                 onPress={player.cycleShuffle}
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.back')}
+                label={t("common.back")}
                 icon={SkipBack}
                 variant="ghost"
                 isIconOnly
@@ -424,7 +427,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={isPlaying ? say('common.pause') : say('common.play')}
+                label={isPlaying ? t("common.pause") : t("common.play")}
                 icon={isPlaying ? Pause : Play}
                 variant="ghost"
                 size="xl"
@@ -436,7 +439,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.next')}
+                label={t("common.next")}
                 icon={SkipForward}
                 variant="ghost"
                 isIconOnly
@@ -447,14 +450,14 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               <Button
                 onFocus={awayFromTheEdges}
                 label={
-                  repeat === 'one'
-                    ? say('tv.nowPlaying.repeatingThisSong')
-                    : repeat === 'all'
-                      ? say('tv.nowPlaying.repeating')
-                      : say('tv.nowPlaying.repeat')
+                  repeat === "one"
+                    ? t("tv.nowPlaying.repeatingThisSong")
+                    : repeat === "all"
+                      ? t("tv.nowPlaying.repeating")
+                      : t("tv.nowPlaying.repeat")
                 }
-                icon={repeat === 'one' ? Repeat1 : Repeat}
-                variant={repeat === 'off' ? 'ghost' : 'soft'}
+                icon={repeat === "one" ? Repeat1 : Repeat}
+                variant={repeat === "off" ? "ghost" : "soft"}
                 isIconOnly
                 isDisabled={isOrdered || isFollowing}
                 onPress={player.cycleRepeat}
@@ -465,12 +468,10 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               <Button
                 onFocus={awayFromTheEdges}
                 label={
-                  isBesideWords
-                    ? say('tv.nowPlaying.hideTheWords')
-                    : say('tv.nowPlaying.showTheWords')
+                  isBesideWords ? t("tv.nowPlaying.hideTheWords") : t("tv.nowPlaying.showTheWords")
                 }
                 icon={Mic}
-                variant={isBesideWords ? 'soft' : 'ghost'}
+                variant={isBesideWords ? "soft" : "ghost"}
                 size="md"
                 isIconOnly
                 isDisabled={!hasWords}
@@ -480,47 +481,47 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.upNext')}
+                label={t("common.upNext")}
                 icon={ListMusic}
                 variant="ghost"
                 size="md"
                 isIconOnly
                 onPress={() => {
-                  setPanel('queue');
+                  setPanel("queue");
                 }}
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.playOnAnotherDevice')}
+                label={t("common.playOnAnotherDevice")}
                 icon={LaptopSmartphone}
-                variant={state.remote === null ? 'ghost' : 'soft'}
+                variant={state.remote === null ? "ghost" : "soft"}
                 size="md"
                 isIconOnly
                 onPress={() => {
-                  setPanel('devices');
+                  setPanel("devices");
                 }}
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.quality')}
+                label={t("common.quality")}
                 icon={SlidersHorizontal}
                 variant="ghost"
                 size="md"
                 isIconOnly
                 onPress={() => {
-                  setPanel('sound');
+                  setPanel("sound");
                 }}
               />
-              {watchParty === undefined ? null : (
+              {watchParty === undefined || !mayJoinParties ? null : (
                 <Button
                   onFocus={awayFromTheEdges}
-                  label={say('common.listeningParty')}
+                  label={t("common.listeningParty")}
                   icon={Users}
-                  variant={listening === null ? 'ghost' : 'soft'}
+                  variant={listening === null ? "ghost" : "soft"}
                   size="md"
                   isIconOnly
                   onPress={() => {
-                    setPanel('party');
+                    setPanel("party");
                   }}
                 />
               )}
@@ -541,7 +542,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
         ) : null}
       </FocusFence>
 
-      {panel === 'queue' ? (
+      {panel === "queue" ? (
         <QueuePanel
           upcoming={upcoming}
           picks={state.queue?.picks ?? NO_PICKS}
@@ -552,10 +553,10 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
         />
       ) : null}
 
-      {panel === 'devices' ? <DevicesPanel shown={shown} onChosen={closePanel} /> : null}
-      {panel === 'sound' ? <SoundPanel /> : null}
+      {panel === "devices" ? <DevicesPanel shown={shown} onChosen={closePanel} /> : null}
+      {panel === "sound" ? <SoundPanel /> : null}
 
-      {panel === 'party' && watchParty !== undefined ? (
+      {panel === "party" && watchParty !== undefined && mayJoinParties ? (
         <PartyPanel
           kind="listen"
           watchParty={watchParty}
@@ -568,53 +569,53 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
   );
 };
 
-NowPlaying.displayName = 'NowPlaying';
+NowPlaying.displayName = "NowPlaying";
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: tokens.colours.canvas },
-  back: { position: 'absolute', top: tokens.space.lg, left: tokens.space.edge, zIndex: 1 },
+  back: { position: "absolute", top: tokens.space.lg, left: tokens.space.edge, zIndex: 1 },
   stage: {
     flex: 1,
-    flexDirection: 'row',
+    flexDirection: "row",
     paddingTop: BACK_ROOM,
     paddingHorizontal: tokens.space.edge,
     gap: tokens.space.xl * 1.5,
   },
-  side: { justifyContent: 'center', gap: tokens.space.lg },
-  alone: { flex: 1, alignItems: 'center' },
+  side: { justifyContent: "center", gap: tokens.space.lg },
+  alone: { flex: 1, alignItems: "center" },
   cover: {
-    alignSelf: 'center',
-    shadowColor: '#000000',
+    alignSelf: "center",
+    shadowColor: "#000000",
     shadowOpacity: 0.45,
     shadowRadius: 40,
     shadowOffset: { width: 0, height: 20 },
   },
   lead: { gap: tokens.space.lg },
   names: { gap: tokens.space.xs },
-  titled: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.sm },
+  titled: { flexDirection: "row", alignItems: "center", gap: tokens.space.sm },
   titleWords: { flex: 1 },
   heart: { marginVertical: (TITLE_LINE - HEART) / 2 },
-  badges: { flexDirection: 'row', gap: tokens.space.xs, marginTop: tokens.space.xs },
+  badges: { flexDirection: "row", gap: tokens.space.xs, marginTop: tokens.space.xs },
   title: {
     fontFamily: FONT_FAMILIES.sans,
-    color: '#ffffff',
+    color: "#ffffff",
     fontSize: tokens.type.heading + 4,
     lineHeight: TITLE_LINE,
-    fontWeight: '800',
+    fontWeight: "800",
   },
   artists: {
     fontFamily: FONT_FAMILIES.sans,
-    color: 'rgba(255,255,255,0.75)',
+    color: "rgba(255,255,255,0.75)",
     fontSize: tokens.type.body,
   },
   remote: {
     fontFamily: FONT_FAMILIES.sans,
-    color: 'rgba(255,255,255,0.6)',
+    color: "rgba(255,255,255,0.6)",
     fontSize: tokens.type.small,
   },
   controls: { gap: tokens.space.md },
-  transport: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  extras: { flexDirection: 'row', justifyContent: 'center', gap: tokens.space.lg },
+  transport: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  extras: { flexDirection: "row", justifyContent: "center", gap: tokens.space.lg },
   words: { flex: 1, paddingTop: 160, paddingBottom: tokens.space.xl },
 });
 

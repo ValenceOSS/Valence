@@ -1,6 +1,6 @@
-import { LogFacetsSchema } from '@ValenceContracts/schemas/Log';
-import { postForLogs } from './postForLogs';
-import type { LogFacets, LogFacetsQuery } from '@ValenceContracts/schemas/Log';
+import { LogFacetsSchema } from "@ValenceContracts/schemas/Log";
+import { postForLogs } from "./postForLogs";
+import type { LogFacets, LogFacetsQuery } from "@ValenceContracts/schemas/Log";
 
 const NOTHING: LogFacets = { sources: [], jobKinds: [] };
 
@@ -11,6 +11,6 @@ const NOTHING: LogFacets = { sources: [], jobKinds: [] };
  * @returns The most common of each, or none where the server could not say.
  */
 const fetchLogFacets = (query: Partial<LogFacetsQuery>): Promise<LogFacets> =>
-  postForLogs('/api/admin/logs/facets', query, LogFacetsSchema, NOTHING);
+  postForLogs("/api/admin/logs/facets", query, LogFacetsSchema, NOTHING);
 
 export { fetchLogFacets };

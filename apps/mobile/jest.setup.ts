@@ -1,24 +1,24 @@
-import { theFakePlayer as mockPlayer } from '@ValenceMobile/testing/theFakePlayer';
-import type { FakePlayer } from '@ValenceMobile/testing/theFakePlayer';
+import { theFakePlayer as mockPlayer } from "@ValenceMobile/testing/theFakePlayer";
+import type { FakePlayer } from "@ValenceMobile/testing/theFakePlayer";
 
-import mockAsyncStorage from '@react-native-async-storage/async-storage/jest/async-storage-mock';
+import mockAsyncStorage from "@react-native-async-storage/async-storage/jest/async-storage-mock";
 import {
   createContext as mockCreateContext,
   createElement as mockCreateElement,
   useEffect as mockUseEffect,
   useState as mockUseState,
-} from 'react';
-import type { ReactNode } from 'react';
+} from "react";
+import type { ReactNode } from "react";
 import {
   Image as mockNativeImage,
   Pressable as mockPressable,
   View as mockView,
-} from 'react-native';
-import type { ImageStyle, StyleProp, ViewProps } from 'react-native';
+} from "react-native";
+import type { ImageStyle, StyleProp, ViewProps } from "react-native";
 
-jest.mock('@react-native-async-storage/async-storage', () => mockAsyncStorage);
+jest.mock("@react-native-async-storage/async-storage", () => mockAsyncStorage);
 
-jest.mock('react-native-safe-area-context', () => {
+jest.mock("react-native-safe-area-context", () => {
   const room = { bottom: 34, left: 0, right: 0, top: 59 };
 
   return {
@@ -31,56 +31,58 @@ jest.mock('react-native-safe-area-context', () => {
   };
 });
 
-jest.mock('expo-device', () => ({
+jest.mock("expo-device", () => ({
   DeviceType: { UNKNOWN: 0, PHONE: 1, TABLET: 2, DESKTOP: 3, TV: 4 },
   deviceType: 1,
   deviceName: "Dan's iPhone",
-  modelName: 'iPhone',
+  modelName: "iPhone",
   isDevice: true,
 }));
 
-jest.mock('expo-network', () => ({
+jest.mock("expo-network", () => ({
   getNetworkStateAsync: () => Promise.resolve({ isConnected: true, isInternetReachable: true }),
   addNetworkStateListener: () => ({ remove: () => undefined }),
 }));
 
-jest.mock('expo-clipboard', () => ({
+jest.mock("expo-clipboard", () => ({
   setStringAsync: jest.fn(() => Promise.resolve(true)),
+  hasStringAsync: jest.fn(() => Promise.resolve(false)),
+  getStringAsync: jest.fn(() => Promise.resolve("")),
 }));
 
-jest.mock('expo-crypto', () => ({
-  CryptoDigestAlgorithm: { SHA256: 'SHA-256' },
-  digestStringAsync: jest.fn(() => Promise.resolve('')),
+jest.mock("expo-crypto", () => ({
+  CryptoDigestAlgorithm: { SHA256: "SHA-256" },
+  digestStringAsync: jest.fn(() => Promise.resolve("")),
   getRandomBytes: jest.fn((count: number) => new Uint8Array(count)),
   getRandomValues: jest.fn(<T>(array: T) => array),
-  randomUUID: jest.fn(() => '00000000-0000-4000-8000-000000000001'),
+  randomUUID: jest.fn(() => "00000000-0000-4000-8000-000000000001"),
 }));
 
-jest.mock('expo-notifications', () => ({
+jest.mock("expo-notifications", () => ({
   AndroidImportance: { HIGH: 4 },
   setNotificationChannelAsync: jest.fn(() => Promise.resolve(null)),
-  PermissionStatus: { DENIED: 'denied', GRANTED: 'granted', UNDETERMINED: 'undetermined' },
+  PermissionStatus: { DENIED: "denied", GRANTED: "granted", UNDETERMINED: "undetermined" },
   getPermissionsAsync: jest.fn(() => Promise.resolve({ granted: false })),
   requestPermissionsAsync: jest.fn(() => Promise.resolve({ granted: false })),
-  getDevicePushTokenAsync: jest.fn(() => Promise.resolve({ type: 'ios', data: 'a'.repeat(64) })),
+  getDevicePushTokenAsync: jest.fn(() => Promise.resolve({ type: "ios", data: "a".repeat(64) })),
   addNotificationResponseReceivedListener: jest.fn(() => ({ remove: jest.fn() })),
   getLastNotificationResponse: jest.fn(() => null),
   clearLastNotificationResponse: jest.fn(),
 }));
 
-jest.mock('expo-application', () => ({
-  getIosPushNotificationServiceEnvironmentAsync: jest.fn(() => Promise.resolve('development')),
+jest.mock("expo-application", () => ({
+  getIosPushNotificationServiceEnvironmentAsync: jest.fn(() => Promise.resolve("development")),
 }));
 
-jest.mock('expo-screen-orientation', () => ({
+jest.mock("expo-screen-orientation", () => ({
   lockAsync: jest.fn(() => Promise.resolve()),
   OrientationLock: { DEFAULT: 0, ALL: 1, PORTRAIT_UP: 3, LANDSCAPE: 5, LANDSCAPE_LEFT: 6 },
 }));
 
-jest.mock('expo', () => ({
-  ...jest.requireActual<object>('expo'),
+jest.mock("expo", () => ({
+  ...jest.requireActual<object>("expo"),
   requireOptionalNativeModule: (name: string) =>
-    name === 'ValenceMusic'
+    name === "ValenceMusic"
       ? {
           load: jest.fn(),
           play: jest.fn(),
@@ -109,11 +111,11 @@ jest.mock('expo', () => ({
   },
 }));
 
-jest.mock('@ValenceMobile/platform/theCookiesThisPhoneHolds', () => ({
+jest.mock("@ValenceMobile/platform/theCookiesThisPhoneHolds", () => ({
   theCookiesThisPhoneHolds: jest.fn(() => Promise.resolve(null)),
 }));
 
-jest.mock('react-native-gesture-handler', () => ({
+jest.mock("react-native-gesture-handler", () => ({
   GestureHandlerRootView: ({ children, style }: ViewProps & { children?: ReactNode }) =>
     mockCreateElement(mockView, { style }, children),
   GestureDetector: ({ children }: { children?: ReactNode }) => children,
@@ -121,26 +123,26 @@ jest.mock('react-native-gesture-handler', () => ({
   usePanGesture: <T>(config: T) => config,
 }));
 
-jest.mock('@shopify/react-native-skia', () => ({
+jest.mock("@shopify/react-native-skia", () => ({
   Canvas: ({ children, style }: ViewProps & { children?: ReactNode }) =>
-    mockCreateElement(mockView, { style, testID: 'skia-canvas' }, children),
+    mockCreateElement(mockView, { style, testID: "skia-canvas" }, children),
   ColorMatrix: ({ matrix }: { matrix: number[] }) =>
     mockCreateElement(mockView, {
-      testID: 'skia-colour-matrix',
-      accessibilityHint: matrix.join(','),
+      testID: "skia-colour-matrix",
+      accessibilityHint: matrix.join(","),
     }),
   Image: ({ children }: { children?: ReactNode }) =>
-    mockCreateElement(mockView, { testID: 'skia-image' }, children),
+    mockCreateElement(mockView, { testID: "skia-image" }, children),
   LinearGradient: () => null,
   RoundedRect: ({ children }: { children?: ReactNode }) =>
-    mockCreateElement(mockView, { testID: 'skia-rounded-rect' }, children),
+    mockCreateElement(mockView, { testID: "skia-rounded-rect" }, children),
   Circle: ({ children }: { children?: ReactNode }) =>
-    mockCreateElement(mockView, { testID: 'skia-circle' }, children),
+    mockCreateElement(mockView, { testID: "skia-circle" }, children),
   SweepGradient: () => null,
   vec: (x = 0, y = 0) => ({ x, y }),
   Rect: ({ color, opacity, blendMode }: { color: string; opacity: number; blendMode: string }) =>
     mockCreateElement(mockView, {
-      testID: 'skia-layer',
+      testID: "skia-layer",
       style: { backgroundColor: color, opacity },
       accessibilityHint: blendMode,
     }),
@@ -155,11 +157,11 @@ jest.mock('@shopify/react-native-skia', () => ({
   },
 }));
 
-jest.mock('expo-blur', () => ({
+jest.mock("expo-blur", () => ({
   BlurView: (props: ViewProps) => mockCreateElement(mockView, props),
 }));
 
-jest.mock('expo-glass-tabs', () => ({
+jest.mock("expo-glass-tabs", () => ({
   TabBarMinimizeProvider: ({ children }: { children?: ReactNode }) => children,
   GlassTabBar: ({ children, onLayout }: ViewProps & { children?: ReactNode }) =>
     mockCreateElement(mockView, { onLayout }, children),
@@ -171,27 +173,29 @@ jest.mock('expo-glass-tabs', () => ({
     mockCreateElement(
       mockPressable,
       {
-        accessibilityRole: 'button',
+        accessibilityRole: "button",
         accessibilityLabel: props.item.label,
         accessibilityState: { selected: props.isFocused === true },
         onPress: props.onPress,
       },
-      props.item.renderIcon?.({ tint: '#000000', size: 21 }),
+      props.item.renderIcon?.({ tint: "#000000", size: 21 }),
     ),
 }));
 
-jest.mock('expo-glass-tabs/build/minimize-context', () => ({
+jest.mock("expo-glass-tabs/build/minimize-context", () => ({
   useMinimizeState: () => ({}),
   setMinimized: jest.fn(),
 }));
 
-jest.mock('expo-haptics', () => ({
+jest.mock("expo-haptics", () => ({
   selectionAsync: jest.fn(() => Promise.resolve()),
   impactAsync: jest.fn(() => Promise.resolve()),
-  ImpactFeedbackStyle: { Light: 'light', Medium: 'medium', Heavy: 'heavy' },
+  notificationAsync: jest.fn(() => Promise.resolve()),
+  ImpactFeedbackStyle: { Light: "light", Medium: "medium", Heavy: "heavy" },
+  NotificationFeedbackType: { Success: "success", Warning: "warning", Error: "error" },
 }));
 
-jest.mock('expo-image', () => ({
+jest.mock("expo-image", () => ({
   Image: Object.assign(
     (props: {
       source: { uri: string; headers?: Record<string, string> };
@@ -218,7 +222,7 @@ jest.mock('expo-image', () => ({
   ),
 }));
 
-jest.mock('expo-video', () => ({
+jest.mock("expo-video", () => ({
   useVideoPlayer: (
     source: {
       uri: string;
@@ -244,7 +248,7 @@ jest.mock('expo-video', () => ({
       mockPlayer.sentWith = source.headers ?? null;
       mockPlayer.describedAs = source.metadata ?? null;
       void Promise.resolve().then(() => {
-        mockPlayer.say('sourceLoad', { loaded: true });
+        mockPlayer.say("sourceLoad", { loaded: true });
       });
     }, [source?.uri]);
 
@@ -267,7 +271,7 @@ jest.mock('expo-video', () => ({
   },
 }));
 
-jest.mock('react-native-google-cast', () => ({
+jest.mock("react-native-google-cast", () => ({
   __esModule: true,
   default: {
     showCastDialog: jest.fn(() => Promise.resolve(true)),
@@ -280,25 +284,25 @@ jest.mock('react-native-google-cast', () => ({
     })),
   },
   CastState: {
-    NO_DEVICES_AVAILABLE: 'noDevicesAvailable',
-    NOT_CONNECTED: 'notConnected',
-    CONNECTING: 'connecting',
-    CONNECTED: 'connected',
+    NO_DEVICES_AVAILABLE: "noDevicesAvailable",
+    NOT_CONNECTED: "notConnected",
+    CONNECTING: "connecting",
+    CONNECTED: "connected",
   },
   MediaPlayerIdleReason: {
-    CANCELLED: 'cancelled',
-    ERROR: 'error',
-    FINISHED: 'finished',
-    INTERRUPTED: 'interrupted',
+    CANCELLED: "cancelled",
+    ERROR: "error",
+    FINISHED: "finished",
+    INTERRUPTED: "interrupted",
   },
   MediaPlayerState: {
-    BUFFERING: 'buffering',
-    IDLE: 'idle',
-    LOADING: 'loading',
-    PAUSED: 'paused',
-    PLAYING: 'playing',
+    BUFFERING: "buffering",
+    IDLE: "idle",
+    LOADING: "loading",
+    PAUSED: "paused",
+    PLAYING: "playing",
   },
-  useCastState: jest.fn(() => 'notConnected'),
+  useCastState: jest.fn(() => "notConnected"),
   useCastDevice: jest.fn(() => null),
   useRemoteMediaClient: jest.fn(() => null),
   useMediaStatus: jest.fn(() => null),

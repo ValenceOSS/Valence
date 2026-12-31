@@ -1,4 +1,4 @@
-import type { LinkSharing } from '@ValenceContracts/schemas/LinkSharing';
+import type { LinkSharing } from "@ValenceContracts/schemas/LinkSharing";
 
 const NOTHING_SHARED: LinkSharing = {
   libraryIds: [],

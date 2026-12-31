@@ -1,14 +1,14 @@
-import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
-import type { ArrQueueRecord } from '@ValenceRequests/arrApps/schemas/ArrQueuePageSchema';
-import type { ArrRelease } from '@ValenceRequests/arrApps/schemas/ArrReleaseSchema';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import type { Fulfilment } from "@ValenceContracts/schemas/ArrApp";
+import type { ArrQueueRecord } from "@ValenceRequests/arrApps/schemas/ArrQueuePageSchema";
+import type { ArrRelease } from "@ValenceRequests/arrApps/schemas/ArrReleaseSchema";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
 type ItemSighting =
-  | { itemId: string; kind: 'imported'; path: string; folder: string; release?: string | null }
-  | { itemId: string; kind: 'queued'; record: ArrQueueRecord }
-  | { itemId: string; kind: 'missing' }
-  | { itemId: string; kind: 'unchanged' };
+  | { itemId: string; kind: "imported"; path: string; folder: string; release?: string | null }
+  | { itemId: string; kind: "queued"; record: ArrQueueRecord }
+  | { itemId: string; kind: "missing" }
+  | { itemId: string; kind: "unchanged" };
 
 type QueuedFor = { record: ArrQueueRecord; itemIds: string[] };
 

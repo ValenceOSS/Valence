@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type SwitchProps = {
   label: string;
@@ -8,7 +8,7 @@ type SwitchProps = {
   onToggle: () => void;
   icon?: ReactNode;
   disabled?: boolean;
-  tone?: 'default' | 'overlay';
+  tone?: "default" | "overlay";
   describedBy?: string;
   className?: string;
 };

@@ -1,7 +1,7 @@
-import { isMyAsk } from '@ValenceContracts/functions/isMyAsk';
-import type { Me } from '@ValenceContracts/functions/isMyAsk';
-import { say } from '@ValenceI18n/say';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { isMyAsk } from "@ValenceContracts/functions/isMyAsk";
+import type { Me } from "@ValenceContracts/functions/isMyAsk";
+import { t } from "@ValenceI18n/t";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * What became of the quality profile somebody asked at, where it is not the one the request is
@@ -16,7 +16,7 @@ import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 const describeMyProfileAsk = (
   request: Pick<
     MediaRequest,
-    'alsoAskedBy' | 'profileAsk' | 'profileId' | 'profileName' | 'versions'
+    "alsoAskedBy" | "profileAsk" | "profileId" | "profileName" | "versions"
   >,
   me: Me | null,
 ): string | null => {
@@ -34,10 +34,10 @@ const describeMyProfileAsk = (
   }
 
   return request.profileAsk !== null && isMyAsk(request.profileAsk.asker, me)
-    ? say('common.youAskedForProfileWaiting', { asked })
-    : say('common.youAskedForProfileKept', {
+    ? t("common.youAskedForProfileWaiting", { asked })
+    : t("common.youAskedForProfileKept", {
         asked,
-        current: request.profileName ?? say('common.itsLibrarysProfile'),
+        current: request.profileName ?? t("common.itsLibrarysProfile"),
       });
 };
 

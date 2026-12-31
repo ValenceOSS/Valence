@@ -1,4 +1,4 @@
-import type { DigestPart } from '@ValenceServer/notifications/splitDigest';
+import type { DigestPart } from "@ValenceServer/notifications/splitDigest";
 
 /**
  * Takes some accounts out of every part of a digest, so they are sent none of it and can be sent a

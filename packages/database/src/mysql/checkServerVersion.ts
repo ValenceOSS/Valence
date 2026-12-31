@@ -1,8 +1,8 @@
-import { sql } from 'drizzle-orm';
-import { z } from 'zod';
-import { readRows } from './readRows';
-import { serverProblem } from './serverProblem';
-import type { AnyDatabase } from './AnyDatabase';
+import { sql } from "drizzle-orm";
+import { z } from "zod";
+import { readRows } from "./readRows";
+import { serverProblem } from "./serverProblem";
+import type { AnyDatabase } from "./AnyDatabase";
 
 const ServerSchema = z.object({
   version: z.string(),
@@ -20,7 +20,7 @@ const ServerSchema = z.object({
 const checkServerVersion = async (db: AnyDatabase): Promise<void> => {
   const [server] = await readRows(
     db,
-    sql`select version() as version, @@collation_database as collation, database() as ${sql.identifier('database')}`,
+    sql`select version() as version, @@collation_database as collation, database() as ${sql.identifier("database")}`,
     ServerSchema,
   );
   const problem = server === undefined ? null : serverProblem(server);

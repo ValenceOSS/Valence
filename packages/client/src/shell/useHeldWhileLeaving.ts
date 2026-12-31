@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 
 /**
  * Keeps the last value something had while it is on its way out, so that a panel goes on showing

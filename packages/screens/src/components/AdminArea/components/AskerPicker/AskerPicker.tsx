@@ -1,5 +1,5 @@
-import { Checkbox } from '@ValenceUI/Checkbox';
-import type { AskerPickerProps } from './AskerPicker.types';
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import type { AskerPickerProps } from "./AskerPicker.types";
 
 /**
  * Who a quality profile is for, as roles or as accounts, each ticked or not, with one box above
@@ -25,7 +25,7 @@ const AskerPicker = ({
   isDisabled = false,
 }: AskerPickerProps) => (
   <fieldset className="flex flex-col gap-3">
-    <legend className="mb-3 text-xs font-medium text-text-muted">{legend}</legend>
+    <legend className="mb-3 text-xs font-medium text-muted">{legend}</legend>
 
     <Checkbox
       label={everyLabel}
@@ -63,6 +63,6 @@ const AskerPicker = ({
   </fieldset>
 );
 
-AskerPicker.displayName = 'AskerPicker';
+AskerPicker.displayName = "AskerPicker";
 
 export { AskerPicker };

@@ -1,32 +1,32 @@
-import { useQuery } from '@tanstack/react-query';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
-import { describePersonFacts } from '@ValenceClient/people/describePersonFacts';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { ACard } from '@ValenceMobile/components/ACard/ACard';
-import { ACardPart } from '@ValenceMobile/components/ACardPart/ACardPart';
-import { ACatalogueCard } from '@ValenceMobile/components/ACatalogueCard/ACatalogueCard';
-import { AnOverview } from '@ValenceMobile/components/AnOverview/AnOverview';
-import { APersonFacts } from '@ValenceMobile/components/APerson/components/APersonFacts/APersonFacts';
-import { APersonHead } from '@ValenceMobile/components/APerson/components/APersonHead/APersonHead';
-import { APersonTimeline } from '@ValenceMobile/components/APerson/components/APersonTimeline/APersonTimeline';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { ARising } from '@ValenceMobile/components/ARising/ARising';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { ATintedGround } from '@ValenceMobile/components/ATintedGround/ATintedGround';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useIsOpenedOut } from '@ValenceMobile/hooks/useIsOpenedOut';
-import { usePictureTint } from '@ValenceMobile/hooks/usePictureTint';
-import { GROUND } from '@ValenceMobile/theme/GROUND';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { CatalogueTitle, PersonCredit } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { APersonProps } from './APerson.types';
-import { say } from '@ValenceI18n/say';
+import { useQuery } from "@tanstack/react-query";
+import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { describePersonFacts } from "@ValenceClient/people/describePersonFacts";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { ACard } from "@ValenceMobile/components/ACard/ACard";
+import { ACardPart } from "@ValenceMobile/components/ACardPart/ACardPart";
+import { ACatalogueCard } from "@ValenceMobile/components/ACatalogueCard/ACatalogueCard";
+import { AnOverview } from "@ValenceMobile/components/AnOverview/AnOverview";
+import { APersonFacts } from "@ValenceMobile/components/APerson/components/APersonFacts/APersonFacts";
+import { APersonHead } from "@ValenceMobile/components/APerson/components/APersonHead/APersonHead";
+import { APersonTimeline } from "@ValenceMobile/components/APerson/components/APersonTimeline/APersonTimeline";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { ARising } from "@ValenceMobile/components/ARising/ARising";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { ATintedGround } from "@ValenceMobile/components/ATintedGround/ATintedGround";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useIsOpenedOut } from "@ValenceMobile/hooks/useIsOpenedOut";
+import { usePictureTint } from "@ValenceMobile/hooks/usePictureTint";
+import { GROUND } from "@ValenceMobile/theme/GROUND";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { CatalogueTitle, PersonCredit } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { APersonProps } from "./APerson.types";
+import { t } from "@ValenceI18n/t";
 
 const NO_WORK: readonly CatalogueTitle[] = [];
 
@@ -40,8 +40,8 @@ const CARD_WIDE = 132;
 
 const styles = StyleSheet.create({
   aside: { gap: 20 },
-  beside: { alignItems: 'flex-start', flexDirection: 'row', gap: 32, paddingTop: 12 },
-  name: { alignItems: 'center' },
+  beside: { alignItems: "flex-start", flexDirection: "row", gap: 32, paddingTop: 12 },
+  name: { alignItems: "center" },
   part: { gap: 10 },
   portrait: { borderRadius: 18 },
   reading: { flex: 1, gap: 20 },
@@ -74,7 +74,7 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
   const { width } = useWindowDimensions();
   const isOpenedOut = useIsOpenedOut();
   const { may } = useWhatIMayDo();
-  const askFor = may('requests.ask') ? onAsk : undefined;
+  const askFor = may("requests.ask") ? onAsk : undefined;
   const kinds = useRequestableKinds();
   const person = useQuery(libraryQueries.person(personId));
   const credits = useQuery(libraryQueries.credits(personId));
@@ -87,7 +87,7 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
     return (
       <Screen centres onBack={onBack}>
         <Words tone="muted" isCentred>
-          {say('common.anythingAboutThemCouldNotBeRead')}
+          {t("common.anythingAboutThemCouldNotBeRead")}
         </Words>
         <Button
           tone="ghost"
@@ -96,7 +96,7 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
             void credits.refetch();
           }}
         >
-          {say('common.tryAgain')}
+          {t("common.tryAgain")}
         </Button>
       </Screen>
     );
@@ -110,7 +110,7 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
     );
   }
 
-  const name = who?.name ?? say('common.somebody');
+  const name = who?.name ?? t("common.somebody");
   const films = credits.data?.films ?? [];
   const shows = credits.data?.shows ?? [];
   const episodes = credits.data?.episodes ?? [];
@@ -119,21 +119,21 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
   const facts = describePersonFacts(who, timeline.length);
   const biography = who?.biography ?? null;
   const notHeld = work.filter(
-    (title) => title.standing.status !== 'library' && title.standing.status !== 'linked',
+    (title) => title.standing.status !== "library" && title.standing.status !== "linked",
   );
   const held = [
-    { title: say('common.films'), items: films, asProgramme: false, isStill: false },
-    { title: say('common.programmes'), items: shows, asProgramme: true, isStill: false },
-    { title: say('common.episodes'), items: episodes, asProgramme: false, isStill: true },
+    { title: t("common.films"), items: films, asProgramme: false, isStill: false },
+    { title: t("common.programmes"), items: shows, asProgramme: true, isStill: false },
+    { title: t("common.episodes"), items: episodes, asProgramme: false, isStill: true },
   ].filter((shelf) => shelf.items.length > 0);
   const toAskFor = [
     {
-      title: films.length === 0 ? say('common.films') : say('screens.personDialog.moreFilms'),
-      items: kinds.has('film') ? notHeld.filter((title) => title.kind === 'film') : NO_WORK,
+      title: films.length === 0 ? t("common.films") : t("screens.personDialog.moreFilms"),
+      items: kinds.has("film") ? notHeld.filter((title) => title.kind === "film") : NO_WORK,
     },
     {
-      title: shows.length === 0 ? say('common.programmes') : say('screens.personDialog.moreShows'),
-      items: kinds.has('series') ? notHeld.filter((title) => title.kind === 'series') : NO_WORK,
+      title: shows.length === 0 ? t("common.programmes") : t("screens.personDialog.moreShows"),
+      items: kinds.has("series") ? notHeld.filter((title) => title.kind === "series") : NO_WORK,
     },
   ].filter((shelf) => shelf.items.length > 0);
   const isBeside = isOpenedOut && portraitUrl !== null;
@@ -144,10 +144,10 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
     <>
       <View style={styles.part}>
         <Words size="lead" isStrong>
-          {say('screens.personDialog.biography')}
+          {t("screens.personDialog.biography")}
         </Words>
         {biography === null ? (
-          <Words tone="muted">{say('screens.personDialog.noBiographyProvided')}</Words>
+          <Words tone="muted">{t("screens.personDialog.noBiographyProvided")}</Words>
         ) : (
           <AnOverview>{biography}</AnOverview>
         )}
@@ -172,14 +172,14 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
 
       {catalogued.isError ? (
         <View style={styles.part}>
-          <Words tone="muted">{say('phone.aPerson.theirWorkCouldNotBeRead')}</Words>
+          <Words tone="muted">{t("phone.aPerson.theirWorkCouldNotBeRead")}</Words>
           <Button
             tone="ghost"
             onPress={() => {
               void catalogued.refetch();
             }}
           >
-            {say('common.tryAgain')}
+            {t("common.tryAgain")}
           </Button>
         </View>
       ) : (
@@ -266,6 +266,6 @@ const APerson = ({ personId, onLookAt, onLookAtShow, onAsk, onBack }: APersonPro
   );
 };
 
-APerson.displayName = 'APerson';
+APerson.displayName = "APerson";
 
 export { APerson };

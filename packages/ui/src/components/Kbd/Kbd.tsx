@@ -1,9 +1,9 @@
-import { cn } from '@ValenceUI/cn';
-import type { KbdProps } from './Kbd.types';
+import { cn } from "@ValenceUI/cn";
+import type { KbdProps } from "./Kbd.types";
 
 const TONES = {
-  field: 'border border-[var(--surface-line)] bg-[var(--surface-active)] text-text-muted',
-  inverse: 'bg-surface/15',
+  field: "border border-[var(--surface-line)] bg-[var(--surface-active)] text-text-muted",
+  inverse: "bg-surface/15",
 } as const;
 
 /**
@@ -15,16 +15,16 @@ const TONES = {
  * @param size - How large the caps are: small inside a field, the usual size elsewhere.
  * @param className - Extra classes for the caller's own layout.
  */
-const Kbd = ({ keys, tone = 'field', size = 'md', className }: KbdProps) => (
-  <span className={cn('flex shrink-0', size === 'sm' ? 'gap-0.5' : 'gap-1', className)}>
+const Kbd = ({ keys, tone = "field", size = "md", className }: KbdProps) => (
+  <span className={cn("flex shrink-0", size === "sm" ? "gap-0.5" : "gap-1", className)}>
     {keys.map((key) => (
       <kbd
         key={key}
         className={cn(
-          'rounded-[0.3rem] text-center font-body',
-          size === 'sm'
-            ? 'min-w-4 px-1 text-[0.625rem] leading-4'
-            : 'min-w-5 px-1.5 py-0.5 text-[0.6875rem] leading-4',
+          "rounded-[0.3rem] text-center font-body",
+          size === "sm"
+            ? "min-w-4 px-1 text-[0.625rem] leading-4"
+            : "min-w-5 px-1.5 py-0.5 text-[0.6875rem] leading-4",
           TONES[tone],
         )}
       >
@@ -34,6 +34,6 @@ const Kbd = ({ keys, tone = 'field', size = 'md', className }: KbdProps) => (
   </span>
 );
 
-Kbd.displayName = 'Kbd';
+Kbd.displayName = "Kbd";
 
 export { Kbd };

@@ -1,19 +1,20 @@
-import { memo, useEffect, useRef, useState } from 'react';
-import { View } from 'react-native';
-import { Canvas, ColorMatrix, Image, Rect } from '@shopify/react-native-skia';
-import type { SkImage } from '@shopify/react-native-skia';
-import { toneMatrix } from '@ValenceCore/pictures/toneMatrix';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { readSkiaPicture } from '@ValenceMobile/pictures/readSkiaPicture';
-import type { PictureTone } from '@ValenceCore/pictures/PictureTone';
-import type { ATonedPictureProps } from './ATonedPicture.types';
+import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { View } from "react-native";
+import { Canvas, ColorMatrix, Image, Rect } from "@shopify/react-native-skia";
+import type { SkImage } from "@shopify/react-native-skia";
+import { toneMatrix } from "@ValenceCore/pictures/toneMatrix";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { readSkiaPicture } from "@ValenceMobile/pictures/readSkiaPicture";
+import { useSayingWhenDrawn } from "@ValenceMobile/carrying/useSayingWhenDrawn";
+import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
+import type { ATonedPictureProps } from "./ATonedPicture.types";
 
 const BLENDS = {
-  'soft-light': 'softLight',
-  overlay: 'overlay',
-  screen: 'screen',
-  difference: 'difference',
-} as const satisfies Record<NonNullable<PictureTone['layer']>['blend'], string>;
+  "soft-light": "softLight",
+  overlay: "overlay",
+  screen: "screen",
+  difference: "difference",
+} as const satisfies Record<NonNullable<PictureTone["layer"]>["blend"], string>;
 
 /**
  * Whether a tone leaves a picture exactly as it is.
@@ -47,6 +48,7 @@ const OnePicture = ({ uri, tone, style, onLoad, onMissing }: ATonedPictureProps)
   const [read, setRead] = useState<{ uri: string; image: SkImage } | null>(null);
   const [box, setBox] = useState<{ width: number; height: number } | null>(null);
   const told = useRef({ onLoad, onMissing });
+  const { drawn } = useSayingWhenDrawn(isPlain || tone === null ? null : uri);
 
   useEffect(() => {
     told.current = { onLoad, onMissing };
@@ -65,6 +67,7 @@ const OnePicture = ({ uri, tone, style, onLoad, onMissing }: ATonedPictureProps)
       }
 
       if (image === null) {
+        drawn();
         told.current.onMissing?.();
 
         return;
@@ -77,7 +80,16 @@ const OnePicture = ({ uri, tone, style, onLoad, onMissing }: ATonedPictureProps)
     return () => {
       isCurrent = false;
     };
-  }, [uri, isPlain]);
+  }, [uri, isPlain, drawn]);
+
+  const image = read?.uri === uri ? read.image : null;
+  const isDrawn = image !== null && box !== null;
+
+  useLayoutEffect(() => {
+    if (isDrawn) {
+      drawn();
+    }
+  }, [isDrawn, drawn]);
 
   if (isPlain || tone === null) {
     return (
@@ -89,8 +101,6 @@ const OnePicture = ({ uri, tone, style, onLoad, onMissing }: ATonedPictureProps)
       />
     );
   }
-
-  const image = read?.uri === uri ? read.image : null;
 
   return (
     <View
@@ -123,6 +133,6 @@ const OnePicture = ({ uri, tone, style, onLoad, onMissing }: ATonedPictureProps)
 
 const ATonedPicture = memo(OnePicture);
 
-ATonedPicture.displayName = 'ATonedPicture';
+ATonedPicture.displayName = "ATonedPicture";
 
 export { ATonedPicture };

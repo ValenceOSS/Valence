@@ -1,7 +1,7 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { MusicSongPageSchema } from '@ValenceContracts/schemas/MusicSongs';
-import type { MusicSongPage } from '@ValenceContracts/schemas/MusicSongs';
-import type { SongsWanted } from './SongsWanted';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { MusicSongPageSchema } from "@ValenceContracts/schemas/MusicSongs";
+import type { MusicSongPage } from "@ValenceContracts/schemas/MusicSongs";
+import type { SongsWanted } from "./SongsWanted";
 
 /**
  * Reads a page of every song this profile may hear, in the order and narrowed the way asked.
@@ -19,20 +19,20 @@ const fetchSongs = (wanted: SongsWanted, offset: number, limit: number): Promise
     limit: limit.toString(),
   });
 
-  if (wanted.q.trim() !== '') {
-    asked.set('q', wanted.q.trim());
+  if (wanted.q.trim() !== "") {
+    asked.set("q", wanted.q.trim());
   }
 
   if (wanted.genre !== null) {
-    asked.set('genre', wanted.genre);
+    asked.set("genre", wanted.genre);
   }
 
   if (wanted.isLiked) {
-    asked.set('liked', 'true');
+    asked.set("liked", "true");
   }
 
   if (wanted.quality !== null) {
-    asked.set('quality', wanted.quality);
+    asked.set("quality", wanted.quality);
   }
 
   return readFromServer(`/api/music/songs?${asked.toString()}`, MusicSongPageSchema);

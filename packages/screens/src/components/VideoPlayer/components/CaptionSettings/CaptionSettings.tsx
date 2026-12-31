@@ -1,37 +1,40 @@
-import { Icon } from '@ValenceUI/Icon';
-import { RotateCcw as RotateCcwIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { Slider } from '@ValenceUI/Slider';
-import { SwatchRow } from '@ValenceUI/SwatchRow';
-import { SelectField } from '@ValenceUI/SelectField';
-import { CAPTION_FONTS } from '@ValenceClient/playback/CAPTION_FONTS';
-import { CAPTION_WEIGHTS } from '@ValenceClient/playback/CAPTION_WEIGHTS';
-import { CAPTION_SIZES } from '@ValenceClient/playback/CAPTION_SIZES';
-import { nameCaptionFont } from '@ValenceClient/playback/nameCaptionFont';
-import { nameCaptionWeight } from '@ValenceClient/playback/nameCaptionWeight';
-import { CAPTION_COLOURS } from '@ValenceCore/tokens/CAPTION_COLOURS';
-import { CaptionField } from './components/CaptionField/CaptionField';
-import { toCueDeclarations } from '@ValenceScreens/playback/captionStyle';
-import type { CaptionSettingsProps } from './CaptionSettings.types';
-import { say } from '@ValenceI18n/say';
+import { RotateCcw } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { CAPTION_FONTS } from "@ValenceClient/playback/CAPTION_FONTS";
+import { CAPTION_WEIGHTS } from "@ValenceClient/playback/CAPTION_WEIGHTS";
+import { CAPTION_SIZES } from "@ValenceClient/playback/CAPTION_SIZES";
+import { nameCaptionFont } from "@ValenceClient/playback/nameCaptionFont";
+import { nameCaptionWeight } from "@ValenceClient/playback/nameCaptionWeight";
+import { CAPTION_COLOURS } from "@ValenceCore/tokens/CAPTION_COLOURS";
+import { CaptionField } from "./components/CaptionField/CaptionField";
+import { toCueDeclarations } from "@ValenceScreens/playback/captionStyle";
+import type { CaptionSettingsProps } from "./CaptionSettings.types";
+import { t } from "@ValenceI18n/t";
 
 const FONTS = CAPTION_FONTS.map((font) => ({ id: font, label: nameCaptionFont(font) }));
 
 const WEIGHTS = CAPTION_WEIGHTS.map((weight) => ({ id: weight, label: nameCaptionWeight(weight) }));
 
 const OUTLINE_NAMES = [
-  say('screens.videoPlayer.captionSettings.thin'),
-  say('common.medium'),
-  say('screens.videoPlayer.captionSettings.thick'),
-  say('common.heavy'),
+  t("screens.videoPlayer.captionSettings.thin"),
+  t("common.medium"),
+  t("screens.videoPlayer.captionSettings.thick"),
+  t("common.heavy"),
 ] as const;
 
 const EDGES = [
-  { id: 'none', label: say('common.none') },
-  { id: 'outline', label: say('common.outline') },
-  { id: 'shadow', label: say('common.shadow') },
-  { id: 'raised', label: say('common.raised') },
+  { id: "none", label: t("common.none") },
+  { id: "outline", label: t("common.outline") },
+  { id: "shadow", label: t("common.shadow") },
+  { id: "raised", label: t("common.raised") },
 ] as const;
 
 /**
@@ -54,156 +57,164 @@ const colourName = (id: string): string =>
  */
 const CaptionSettings = ({ style, onChange, onReset }: CaptionSettingsProps) => (
   <section
-    aria-label={say('common.captionSettings')}
+    aria-label={t("common.captionSettings")}
     className="flex w-full flex-col gap-5 text-sm text-text"
   >
-    <div className="mx-2 flex h-20 items-end justify-center overflow-hidden rounded-md border border-[var(--surface-line)] bg-linear-to-b from-[var(--surface-hover)] to-[var(--surface-active)] p-3">
+    <div className="flex h-20 items-end justify-center overflow-hidden rounded-lg bg-wash p-3">
       <p
-        aria-label={say('screens.videoPlayer.captionSettings.captionPreview')}
+        aria-label={t("screens.videoPlayer.captionSettings.captionPreview")}
         className="line-clamp-2 rounded-sm px-1.5 text-center leading-snug [box-decoration-break:clone]"
         style={{
           ...toCueDeclarations(style),
           fontSize: `calc(0.75rem * ${(style.fontScale / 100).toString()})`,
         }}
       >
-        {say('screens.videoPlayer.captionSettings.theQuickBrownFox')}
+        {t("screens.videoPlayer.captionSettings.theQuickBrownFox")}
       </p>
     </div>
 
-    <div className="flex flex-col gap-5 px-2">
-      <CaptionField label={say('common.font')}>
-        <SelectField
-          label={say('screens.videoPlayer.captionSettings.captionFont')}
-          isLabelHidden
-          size="sm"
-          options={FONTS}
+    <CaptionField label={t("common.font")}>
+      <Field label={t("screens.videoPlayer.captionSettings.captionFont")} hideLabel>
+        <Select
           value={style.fontFamily}
-          onSelect={(id) => {
+          onValueChange={(id) => {
             onChange({
               ...style,
               fontFamily: CAPTION_FONTS.find((font) => font === id) ?? style.fontFamily,
             });
           }}
-        />
-      </CaptionField>
-
-      <CaptionField label={say('common.weight')}>
-        <SegmentedRow
-          label={say('common.weight')}
-          size="sm"
-          fills
-          items={WEIGHTS}
-          value={style.fontWeight}
-          onSelect={(id) => {
-            onChange({
-              ...style,
-              fontWeight: CAPTION_WEIGHTS.find((weight) => weight === id) ?? style.fontWeight,
-            });
-          }}
-        />
-      </CaptionField>
-
-      <CaptionField label={say('common.size')} value={`${style.fontScale.toString()}%`}>
-        <Slider
-          label={say('screens.videoPlayer.captionSettings.captionSize')}
-          tone="glass"
-          value={style.fontScale}
-          min={CAPTION_SIZES.smallest}
-          max={CAPTION_SIZES.largest}
-          step={5}
-          onValueChange={(value) => {
-            onChange({ ...style, fontScale: value });
-          }}
-        />
-      </CaptionField>
-
-      <CaptionField label={say('common.textColour')} value={colourName(style.color)}>
-        <SwatchRow
-          label={say('screens.videoPlayer.captionSettings.captionTextColour')}
-          swatches={CAPTION_COLOURS}
-          value={style.color}
-          onSelect={(id) => {
-            onChange({ ...style, color: id });
-          }}
-        />
-      </CaptionField>
-
-      <CaptionField label={say('common.background')} value={colourName(style.backgroundColor)}>
-        <SwatchRow
-          label={say('screens.videoPlayer.captionSettings.captionBackgroundColour')}
-          swatches={CAPTION_COLOURS}
-          value={style.backgroundColor}
-          onSelect={(id) => {
-            onChange({ ...style, backgroundColor: id });
-          }}
-        />
-      </CaptionField>
-
-      <CaptionField
-        label={say('common.backgroundOpacity')}
-        value={`${Math.round(style.backgroundOpacity * 100).toString()}%`}
-      >
-        <Slider
-          label={say('screens.videoPlayer.captionSettings.captionBackgroundOpacity')}
-          tone="glass"
-          value={Math.round(style.backgroundOpacity * 100)}
-          max={100}
-          step={5}
-          onValueChange={(value) => {
-            onChange({ ...style, backgroundOpacity: value / 100 });
-          }}
-        />
-      </CaptionField>
-
-      <CaptionField label={say('common.edge')}>
-        <SegmentedRow
-          label={say('screens.videoPlayer.captionSettings.captionEdge')}
-          size="sm"
-          fills
-          items={EDGES}
-          value={style.edgeStyle}
-          onSelect={(id) => {
-            onChange({
-              ...style,
-              edgeStyle: EDGES.find((edge) => edge.id === id)?.id ?? 'outline',
-            });
-          }}
-        />
-      </CaptionField>
-
-      {style.edgeStyle !== 'outline' ? null : (
-        <CaptionField
-          label={say('screens.videoPlayer.captionSettings.outlineThickness')}
-          value={OUTLINE_NAMES[style.outlineThickness - 1] ?? ''}
         >
-          <Slider
-            label={say('screens.videoPlayer.captionSettings.captionOutlineThickness')}
-            tone="glass"
-            value={style.outlineThickness - 1}
-            max={3}
-            step={1}
-            onValueChange={(value) => {
-              onChange({ ...style, outlineThickness: value + 1 });
-            }}
-          />
-        </CaptionField>
-      )}
-    </div>
+          {FONTS.map((font) => (
+            <SelectItem key={font.id} value={font.id}>
+              {font.label}
+            </SelectItem>
+          ))}
+        </Select>
+      </Field>
+    </CaptionField>
 
-    <div className="border-t border-[var(--surface-line)] pt-1">
-      <Button
-        variant="row"
-        size="none"
-        onClick={onReset}
-        className="items-center gap-4 px-3 py-2.5 text-sm font-semibold"
+    <CaptionField label={t("common.weight")}>
+      <ToggleGroup
+        label={t("common.weight")}
+        size="sm"
+        fill
+        value={style.fontWeight}
+        onValueChange={(id) => {
+          onChange({
+            ...style,
+            fontWeight: CAPTION_WEIGHTS.find((weight) => weight === id) ?? style.fontWeight,
+          });
+        }}
       >
-        <Icon of={RotateCcwIcon} size={18} tone="muted" />
-        {say('screens.videoPlayer.captionSettings.resetToDefaults')}
-      </Button>
-    </div>
+        {WEIGHTS.map((weight) => (
+          <Toggle key={weight.id} value={weight.id}>
+            {weight.label}
+          </Toggle>
+        ))}
+      </ToggleGroup>
+    </CaptionField>
+
+    <CaptionField label={t("common.size")}>
+      <Slider
+        aria-label={t("screens.videoPlayer.captionSettings.captionSize")}
+        value={style.fontScale}
+        min={CAPTION_SIZES.smallest}
+        max={CAPTION_SIZES.largest}
+        step={5}
+        valueLabel={(value) => `${value.toString()}%`}
+        onValueChange={(value) => {
+          onChange({ ...style, fontScale: value });
+        }}
+      />
+    </CaptionField>
+
+    <CaptionField label={t("common.textColour")} value={colourName(style.color)}>
+      <RadioGroup
+        look="swatches"
+        label={t("screens.videoPlayer.captionSettings.captionTextColour")}
+        hideLabel
+        value={style.color}
+        onValueChange={(id) => {
+          onChange({ ...style, color: id });
+        }}
+      >
+        {CAPTION_COLOURS.map((colour) => (
+          <Radio key={colour.id} value={colour.id} label={colour.label} />
+        ))}
+      </RadioGroup>
+    </CaptionField>
+
+    <CaptionField label={t("common.background")} value={colourName(style.backgroundColor)}>
+      <RadioGroup
+        look="swatches"
+        label={t("screens.videoPlayer.captionSettings.captionBackgroundColour")}
+        hideLabel
+        value={style.backgroundColor}
+        onValueChange={(id) => {
+          onChange({ ...style, backgroundColor: id });
+        }}
+      >
+        {CAPTION_COLOURS.map((colour) => (
+          <Radio key={colour.id} value={colour.id} label={colour.label} />
+        ))}
+      </RadioGroup>
+    </CaptionField>
+
+    <CaptionField label={t("common.backgroundOpacity")}>
+      <Slider
+        aria-label={t("screens.videoPlayer.captionSettings.captionBackgroundOpacity")}
+        value={Math.round(style.backgroundOpacity * 100)}
+        max={100}
+        step={5}
+        valueLabel={(value) => `${value.toString()}%`}
+        onValueChange={(value) => {
+          onChange({ ...style, backgroundOpacity: value / 100 });
+        }}
+      />
+    </CaptionField>
+
+    <CaptionField label={t("common.edge")}>
+      <ToggleGroup
+        label={t("screens.videoPlayer.captionSettings.captionEdge")}
+        size="sm"
+        fill
+        value={style.edgeStyle}
+        onValueChange={(id) => {
+          onChange({
+            ...style,
+            edgeStyle: EDGES.find((edge) => edge.id === id)?.id ?? "outline",
+          });
+        }}
+      >
+        {EDGES.map((edge) => (
+          <Toggle key={edge.id} value={edge.id}>
+            {edge.label}
+          </Toggle>
+        ))}
+      </ToggleGroup>
+    </CaptionField>
+
+    {style.edgeStyle !== "outline" ? null : (
+      <CaptionField label={t("screens.videoPlayer.captionSettings.outlineThickness")}>
+        <Slider
+          aria-label={t("screens.videoPlayer.captionSettings.captionOutlineThickness")}
+          value={style.outlineThickness - 1}
+          max={3}
+          step={1}
+          valueLabel={(value) => OUTLINE_NAMES[value] ?? ""}
+          onValueChange={(value) => {
+            onChange({ ...style, outlineThickness: value + 1 });
+          }}
+        />
+      </CaptionField>
+    )}
+
+    <Button variant="secondary" size="sm" icon={RotateCcw} onClick={onReset} className="self-start">
+      {t("screens.videoPlayer.captionSettings.resetToDefaults")}
+    </Button>
   </section>
 );
 
-CaptionSettings.displayName = 'CaptionSettings';
+CaptionSettings.displayName = "CaptionSettings";
 
 export { CaptionSettings };

@@ -1,10 +1,10 @@
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import type { CoverGlowProps } from './CoverGlow.types';
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { CoverGlowProps } from "./CoverGlow.types";
 
-const DISSOLVING = { duration: 0.9, ease: 'easeInOut' } as const;
+const DISSOLVING = { duration: 0.9, ease: "easeInOut" } as const;
 
-const STILL = { duration: 0.18, ease: 'easeOut' } as const;
+const STILL = { duration: 0.18, ease: "easeOut" } as const;
 
 /**
  * The light a song's cover gives off: the cover itself, blown up and blurred until only its
@@ -19,7 +19,7 @@ const CoverGlow = ({ src, className }: CoverGlowProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
 
   return (
-    <div aria-hidden className={cn('pointer-events-none overflow-hidden bg-shade', className)}>
+    <div aria-hidden className={cn("pointer-events-none overflow-hidden bg-shade", className)}>
       <AnimatePresence initial={false}>
         {src === null ? null : (
           <motion.img
@@ -40,6 +40,6 @@ const CoverGlow = ({ src, className }: CoverGlowProps) => {
   );
 };
 
-CoverGlow.displayName = 'CoverGlow';
+CoverGlow.displayName = "CoverGlow";
 
 export { CoverGlow };

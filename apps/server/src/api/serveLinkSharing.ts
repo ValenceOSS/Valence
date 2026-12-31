@@ -1,10 +1,10 @@
-import { createMiddleware } from 'hono/factory';
-import { z } from 'zod';
+import { createMiddleware } from "hono/factory";
+import { z } from "zod";
 import {
   catalogueRoute,
   sharedActivityRoute,
   sharedLibrariesRoute,
-} from '@ValenceServer/routes/FederationRoute';
+} from "@ValenceServer/routes/FederationRoute";
 import {
   activityRoute,
   blockPersonRoute,
@@ -18,39 +18,39 @@ import {
   theirLibrariesRoute,
   chooseTheirLibraryRoute,
   unblockPersonRoute,
-} from '@ValenceServer/routes/LinkSharingRoute';
-import { createLinkKeeper } from '@ValenceServer/api/createLinkKeeper';
-import { handlePartyMessage } from '@ValenceServer/parties/handlePartyMessage';
-import { asALinkedServerReadsIt } from '@ValenceServer/linking/asALinkedServerReadsIt';
-import { innerRequestOf } from '@ValenceServer/linking/innerRequestOf';
-import { peerMayReach } from '@ValenceServer/linking/peerMayReach';
-import { innerAddressOf } from '@ValenceServer/linking/innerAddressOf';
-import { whatAPeerMayAsk } from '@ValenceServer/linking/whatAPeerMayAsk';
-import { PEER_MEMBER } from '@ValenceServer/linking/parties/PEER_MEMBER';
-import { inNameOrder } from '@ValenceServer/linking/parties/inNameOrder';
-import { FromClientSchema } from '@ValenceContracts/schemas/Realtime';
-import { AskedAlongSchema } from '@ValenceContracts/schemas/LinkSharing';
-import { MediaRequestAskSchema } from '@ValenceContracts/schemas/MediaRequest';
-import { StartResponse } from '@ValenceServer/routes/PlaybackRoute';
-import { PeerAskSchema } from '@ValenceServer/linking/content/PeerAskSchema';
-import { startBodyWithin } from '@ValenceServer/linking/content/startBodyWithin';
-import { createStreamSlots } from '@ValenceServer/linking/content/createStreamSlots';
-import { createDirectTickets } from '@ValenceServer/linking/content/createDirectTickets';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { PeerAsk } from '@ValenceServer/linking/content/PeerAskSchema';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { FEDERATION_PATH } from '@ValenceServer/linking/FEDERATION_PATH';
-import { createSoonSync } from '@ValenceServer/linking/createSoonSync';
-import type { Admission } from '@ValenceServer/linking/LinkSharingService';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
-import { saying } from '@ValenceI18n/saying';
-import { say } from '@ValenceI18n/say';
-import { PlaybackHealthSchema } from '@ValenceServer/presence/PlaybackHealthSchema';
-import { quietLinkedViewers } from '@ValenceServer/linking/quietLinkedViewers';
+} from "@ValenceServer/routes/LinkSharingRoute";
+import { createLinkKeeper } from "@ValenceServer/api/createLinkKeeper";
+import { handlePartyMessage } from "@ValenceServer/parties/handlePartyMessage";
+import { asALinkedServerReadsIt } from "@ValenceServer/linking/asALinkedServerReadsIt";
+import { innerRequestOf } from "@ValenceServer/linking/innerRequestOf";
+import { peerMayReach } from "@ValenceServer/linking/peerMayReach";
+import { innerAddressOf } from "@ValenceServer/linking/innerAddressOf";
+import { whatAPeerMayAsk } from "@ValenceServer/linking/whatAPeerMayAsk";
+import { PEER_MEMBER } from "@ValenceServer/linking/parties/PEER_MEMBER";
+import { inNameOrder } from "@ValenceServer/linking/parties/inNameOrder";
+import { FromClientSchema } from "@ValenceContracts/schemas/Realtime";
+import { AskedAlongSchema } from "@ValenceContracts/schemas/LinkSharing";
+import { MediaRequestAskSchema } from "@ValenceContracts/schemas/MediaRequest";
+import { StartResponse } from "@ValenceServer/routes/PlaybackRoute";
+import { PeerAskSchema } from "@ValenceServer/linking/content/PeerAskSchema";
+import { startBodyWithin } from "@ValenceServer/linking/content/startBodyWithin";
+import { createStreamSlots } from "@ValenceServer/linking/content/createStreamSlots";
+import { createDirectTickets } from "@ValenceServer/linking/content/createDirectTickets";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { PeerAsk } from "@ValenceServer/linking/content/PeerAskSchema";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { FEDERATION_PATH } from "@ValenceServer/linking/FEDERATION_PATH";
+import { createSoonSync } from "@ValenceServer/linking/createSoonSync";
+import type { Admission } from "@ValenceServer/linking/LinkSharingService";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { t } from "@ValenceI18n/t";
+import { PlaybackHealthSchema } from "@ValenceServer/presence/PlaybackHealthSchema";
+import { quietLinkedViewers } from "@ValenceServer/linking/quietLinkedViewers";
 
-type Admitted = Extract<Admission, { kind: 'admitted' }>;
+type Admitted = Extract<Admission, { kind: "admitted" }>;
 
 const ABOUT_A_SESSION = /^\/api\/playback\/session\/([^/]+)/;
 
@@ -60,7 +60,7 @@ const LOOKS_FOR_QUIET_SESSIONS_EVERY_MS = 30_000;
 
 const SYNCS_AFTER_MS = 5000;
 
-const FORWARDED_HEADERS = ['accept', 'content-type', 'range', 'if-none-match', 'if-range'] as const;
+const FORWARDED_HEADERS = ["accept", "content-type", "range", "if-none-match", "if-range"] as const;
 
 const STARTED_SESSION = /^\/api\/playback\/[0-9a-fA-F-]{36}\/session$/;
 
@@ -70,7 +70,7 @@ const STOPPED_SESSION = /^\/api\/playback\/session\/([^/]+)$/;
 
 const StartedSchema = z.object({
   sessionId: z.string().min(1),
-  delivery: z.object({ kind: z.enum(['hls', 'direct']) }),
+  delivery: z.object({ kind: z.enum(["hls", "direct"]) }),
 });
 
 const BeatSchema = z.object({
@@ -83,7 +83,7 @@ const PartySaySchema = z.object({
   message: FromClientSchema,
 });
 
-const PEER_ACCOUNT = 'peer:';
+const PEER_ACCOUNT = "peer:";
 
 const DirectAskSchema = z
   .object({
@@ -162,7 +162,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     const watcher = viewerOf(serverId, sessionId);
 
     lastHeard.delete(watcher);
-    peerClaims.release('session', sessionId, serverId);
+    peerClaims.release("session", sessionId, serverId);
     presence.stopPlayback(watcher);
     presence.disconnect(watcher, watcher);
     asking.delete(sessionId);
@@ -181,10 +181,10 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       now,
       LINKED_SESSION_GOES_QUIET_MS,
     )) {
-      const [, serverId, ...session] = watcher.split('~');
+      const [, serverId, ...session] = watcher.split("~");
 
       if (serverId !== undefined && session.length > 0) {
-        letGo(serverId, session.join('~'));
+        letGo(serverId, session.join("~"));
       }
     }
   }, LOOKS_FOR_QUIET_SESSIONS_EVERY_MS).unref();
@@ -198,14 +198,14 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       const admission = await linkSharing.admit({
         method: context.req.method,
         path: context.req.path,
-        authorization: context.req.header('authorization'),
+        authorization: context.req.header("authorization"),
       });
 
-      if (admission.kind === 'refused') {
+      if (admission.kind === "refused") {
         return context.json(refuse(admission.code), admission.status);
       }
 
-      if (admission.kind === 'admitted') {
+      if (admission.kind === "admitted") {
         admitted.set(context.req.raw, admission);
       }
 
@@ -219,7 +219,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     const who = admitted.get(context.req.raw);
 
     return who === undefined
-      ? context.json(refuse('error.linking.notSignedByALinkedServer'), 401)
+      ? context.json(refuse("error.linking.notSignedByALinkedServer"), 401)
       : context.json(
           {
             libraries: await linkSharing.sharedWith(who.serverId),
@@ -234,17 +234,17 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     const who = admitted.get(context.req.raw);
 
     if (who === undefined) {
-      return context.json(refuse('error.linking.notSignedByALinkedServer'), 401);
+      return context.json(refuse("error.linking.notSignedByALinkedServer"), 401);
     }
 
-    const { since } = context.req.valid('query');
+    const { since } = context.req.valid("query");
     const entries = await linkSharing.activityFor(
       who.serverId,
       since === undefined ? undefined : new Date(since),
     );
 
     return entries === null
-      ? context.json(refuse('error.linking.thatServerDoesNotShowItsRecord'), 403)
+      ? context.json(refuse("error.linking.thatServerDoesNotShowItsRecord"), 403)
       : context.json({ entries: entries.map(asALinkedServerReadsIt) }, 200);
   });
 
@@ -252,7 +252,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     const who = admitted.get(context.req.raw);
 
     if (who === undefined) {
-      return context.json(refuse('error.linking.notSignedByALinkedServer'), 401);
+      return context.json(refuse("error.linking.notSignedByALinkedServer"), 401);
     }
 
     syncSoon(who.serverId);
@@ -264,7 +264,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     const who = admitted.get(context.req.raw);
 
     if (who === undefined || linkParties === null) {
-      return context.json(refuse('error.linking.notSignedByALinkedServer'), 401);
+      return context.json(refuse("error.linking.notSignedByALinkedServer"), 401);
     }
 
     const sent = PartySaySchema.safeParse(
@@ -278,26 +278,26 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       ),
     );
 
-    if (!sent.success || !sent.data.message.kind.startsWith('party')) {
-      return context.json(refuse('error.linking.thatIsNotSharedWithYourServer'), 400);
+    if (!sent.success || !sent.data.message.kind.startsWith("party")) {
+      return context.json(refuse("error.linking.thatIsNotSharedWithYourServer"), 400);
     }
 
     const { connection, message } = sent.data;
     const member = linkParties.hub.memberOf(who.serverId, connection);
     const joining =
-      message.kind === 'partyJoin' ? linkParties.binding.registry.find(message.partyId) : null;
+      message.kind === "partyJoin" ? linkParties.binding.registry.find(message.partyId) : null;
     const subject = joining === null ? null : await linkSharing.subjectOfTitle(joining.mediaId);
 
     if (
-      message.kind === 'partyJoin' &&
+      message.kind === "partyJoin" &&
       (joining === null ||
         subject === null ||
         who.sharing === null ||
-        peerMayReach(who.sharing, subject) !== 'allowed')
+        peerMayReach(who.sharing, subject) !== "allowed")
     ) {
       linkParties.hub.write(member, {
-        kind: 'refused',
-        why: saying('error.linking.thatIsNotSharedWithYourServer'),
+        kind: "refused",
+        why: toMessage("error.linking.thatIsNotSharedWithYourServer"),
       });
 
       return context.body(null, 204);
@@ -309,7 +309,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
         connectionId: member,
         accountId: `${PEER_ACCOUNT}${who.serverId}`,
         profileId: null,
-        name: who.personName ?? say('common.someoneFromName', { name: who.serverName }),
+        name: who.personName ?? t("common.someoneFromName", { name: who.serverName }),
       },
       (answer) => {
         linkParties.hub.write(member, answer);
@@ -325,10 +325,10 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     const who = admitted.get(context.req.raw);
 
     if (who === undefined || linkParties === null) {
-      return context.json(refuse('error.linking.notSignedByALinkedServer'), 401);
+      return context.json(refuse("error.linking.notSignedByALinkedServer"), 401);
     }
 
-    const waitSeconds = Math.min(Math.max(Number(context.req.query('wait') ?? '0') || 0, 0), 25);
+    const waitSeconds = Math.min(Math.max(Number(context.req.query("wait") ?? "0") || 0, 0), 25);
     const heard = await linkParties.hub.hear(who.serverId, waitSeconds * 1000);
 
     return context.json({ heard, serverAtMs: Date.now() }, 200);
@@ -338,13 +338,13 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     const who = admitted.get(context.req.raw);
 
     if (who === undefined || linkParties === null) {
-      return context.json(refuse('error.linking.notSignedByALinkedServer'), 401);
+      return context.json(refuse("error.linking.notSignedByALinkedServer"), 401);
     }
 
     const asked = AskedAlongSchema.safeParse(await context.req.json().catch(() => null));
 
     if (!asked.success) {
-      return context.json(refuse('error.linking.thatIsNotSharedWithYourServer'), 400);
+      return context.json(refuse("error.linking.thatIsNotSharedWithYourServer"), 400);
     }
 
     await linkParties.onAskedAlong(who.serverId, asked.data);
@@ -356,20 +356,20 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     const who = admitted.get(context.req.raw);
 
     if (who === undefined) {
-      return context.json(refuse('error.linking.notSignedByALinkedServer'), 401);
+      return context.json(refuse("error.linking.notSignedByALinkedServer"), 401);
     }
 
     const asked = DirectAskSchema.safeParse(await context.req.json().catch(() => null));
 
     if (!asked.success) {
-      return context.json(refuse('error.linking.thatIsNotSharedWithYourServer'), 400);
+      return context.json(refuse("error.linking.thatIsNotSharedWithYourServer"), 400);
     }
 
     const { sessionId, mediaId } = asked.data;
 
     if (sessionId !== undefined) {
-      return peerClaims.claimedBy('session', sessionId, who.serverId) === null
-        ? context.json(refuse('error.linking.thatIsNotSharedWithYourServer'), 403)
+      return peerClaims.claimedBy("session", sessionId, who.serverId) === null
+        ? context.json(refuse("error.linking.thatIsNotSharedWithYourServer"), 403)
         : context.json(
             {
               ticket: tickets.issue(
@@ -390,8 +390,8 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
 
     return subject === null ||
       who.sharing === null ||
-      peerMayReach(who.sharing, subject) !== 'allowed'
-      ? context.json(refuse('error.linking.thatIsNotSharedWithYourServer'), 403)
+      peerMayReach(who.sharing, subject) !== "allowed"
+      ? context.json(refuse("error.linking.thatIsNotSharedWithYourServer"), 403)
       : context.json(
           {
             ticket: tickets.issue(
@@ -409,17 +409,17 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.get(`${FEDERATION_PATH}/direct/:ticket/:name`, async (context) => {
-    const ticketed = tickets.read(context.req.param('ticket'));
+    const ticketed = tickets.read(context.req.param("ticket"));
 
     if (ticketed === null || !(await linkSharing.stillReaches(ticketed))) {
-      return context.json(refuse('error.linking.thatIsNotSharedWithYourServer'), 403);
+      return context.json(refuse("error.linking.thatIsNotSharedWithYourServer"), 403);
     }
 
     const headers = new Headers();
-    const range = context.req.header('range');
+    const range = context.req.header("range");
 
     if (range !== undefined) {
-      headers.set('range', range);
+      headers.set("range", range);
     }
 
     const asked = new URL(context.req.url);
@@ -427,10 +427,10 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       new URL(
         ticketed.isWhole
           ? ticketed.route
-          : `${ticketed.route}/${encodeURIComponent(context.req.param('name'))}`,
+          : `${ticketed.route}/${encodeURIComponent(context.req.param("name"))}`,
         asked.origin,
       ),
-      { method: 'GET', headers },
+      { method: "GET", headers },
     );
 
     peerRequests.set(inner.headers, ticketed.serverId);
@@ -438,7 +438,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     const answered = await app.fetch(inner);
     const passedBack = new Headers(answered.headers);
 
-    passedBack.delete('set-cookie');
+    passedBack.delete("set-cookie");
 
     return new Response(answered.body, { status: answered.status, headers: passedBack });
   });
@@ -447,32 +447,32 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     const who = admitted.get(context.req.raw);
 
     if (who === undefined) {
-      return context.json(refuse('error.linking.notSignedByALinkedServer'), 401);
+      return context.json(refuse("error.linking.notSignedByALinkedServer"), 401);
     }
 
     if (requestsClient === null) {
-      return context.json(refuse('error.common.requestingIsOff'), 503);
+      return context.json(refuse("error.common.requestingIsOff"), 503);
     }
 
     if (who.sharing?.takesTheirRequests !== true) {
-      return context.json(refuse('error.linking.thatServerTakesNoRequestsFromYours'), 403);
+      return context.json(refuse("error.linking.thatServerTakesNoRequestsFromYours"), 403);
     }
 
     const asked = MediaRequestAskSchema.safeParse(await context.req.json().catch(() => null));
 
-    if (!asked.success || (asked.data.kind !== 'film' && asked.data.kind !== 'series')) {
-      return context.json(refuse('error.common.theCatalogueDoesNotKnowThat'), 400);
+    if (!asked.success || (asked.data.kind !== "film" && asked.data.kind !== "series")) {
+      return context.json(refuse("error.common.theCatalogueDoesNotKnowThat"), 400);
     }
 
     const drafted = await draftFor(
       {
         account: () =>
           Promise.resolve({
-            id: `${PEER_ACCOUNT}${who.serverId}:${who.personId ?? 'server'}`,
+            id: `${PEER_ACCOUNT}${who.serverId}:${who.personId ?? "server"}`,
             name:
               who.personName === null
-                ? say('common.someoneFromName', { name: who.serverName })
-                : say('common.nameFromServer', { name: who.personName, server: who.serverName }),
+                ? t("common.someoneFromName", { name: who.serverName })
+                : t("common.nameFromServer", { name: who.personName, server: who.serverName }),
           }),
         holds: () => Promise.resolve(false),
       },
@@ -480,59 +480,59 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       undefined,
     );
 
-    if (drafted.kind === 'refused') {
-      return context.json(refuse('error.common.theCatalogueDoesNotKnowThat'), 400);
+    if (drafted.kind === "refused") {
+      return context.json(refuse("error.common.theCatalogueDoesNotKnowThat"), 400);
     }
 
     const added = await requestsClient.addRequest(drafted.draft);
 
-    return added.kind === 'answered'
+    return added.kind === "answered"
       ? context.json({ title: added.value.request.title, isNew: added.value.isNew }, 201)
-      : context.json(refuse('error.common.requestingIsOff'), 503);
+      : context.json(refuse("error.common.requestingIsOff"), 503);
   });
 
-  app.post('/api/linked-servers/:id/requests', async (context) => {
+  app.post("/api/linked-servers/:id/requests", async (context) => {
     const { headers } = context.req.raw;
 
     if ((await readAccount(headers)) === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    if (!(await requires(headers, 'requests.ask'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (!(await requires(headers, "requests.ask"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     const asked = MediaRequestAskSchema.safeParse(await context.req.json().catch(() => null));
 
     if (!asked.success) {
-      return context.json(refuse('error.common.theCatalogueDoesNotKnowThat'), 400);
+      return context.json(refuse("error.common.theCatalogueDoesNotKnowThat"), 400);
     }
 
-    const answered = await linkedAsk(context.req.param('id'), '/requests', {
-      method: 'POST',
-      headers: new Headers({ 'content-type': 'application/json' }),
+    const answered = await linkedAsk(context.req.param("id"), "/requests", {
+      method: "POST",
+      headers: new Headers({ "content-type": "application/json" }),
       body: new TextEncoder().encode(JSON.stringify(whatAPeerMayAsk(asked.data))).buffer,
     });
 
     if (answered === null) {
-      return context.json(refuse('error.linking.thatServerCouldNotBeReached'), 502);
+      return context.json(refuse("error.linking.thatServerCouldNotBeReached"), 502);
     }
 
     return new Response(answered.body, {
       status: answered.status,
-      headers: { 'content-type': 'application/json' },
+      headers: { "content-type": "application/json" },
     });
   });
 
   app.openapi(askableRoute, async (context) => {
     if ((await readAccount(context.req.raw.headers)) === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     const { servers } = await linking.linking();
     const people = await Promise.all(
       servers
-        .filter((server) => server.state === 'linked')
+        .filter((server) => server.state === "linked")
         .map(async (server) =>
           (await linkSharingStore.readSharing(server.id))?.invitesTheirPeople !== true
             ? []
@@ -542,7 +542,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
                   : [
                       {
                         id: `${PEER_MEMBER}${server.id}~${person.id}`,
-                        name: say('common.nameFromServer', {
+                        name: t("common.nameFromServer", {
                           name: person.name,
                           server: server.name,
                         }),
@@ -561,17 +561,17 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     const who = admitted.get(context.req.raw);
 
     if (who?.libraryId === null || who === undefined) {
-      return context.json(refuse('error.linking.notSignedByALinkedServer'), 401);
+      return context.json(refuse("error.linking.notSignedByALinkedServer"), 401);
     }
 
     const page = await linkCatalogue(
       who.libraryId,
-      context.req.valid('query').after ?? null,
+      context.req.valid("query").after ?? null,
       who.sharing ?? null,
     );
 
     return page === null
-      ? context.json(refuse('error.linking.thatIsNotSharedWithYourServer'), 403)
+      ? context.json(refuse("error.linking.thatIsNotSharedWithYourServer"), 403)
       : context.json(page, 200);
   });
 
@@ -579,7 +579,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     const who = admitted.get(context.req.raw);
 
     if (who?.inner === null || who === undefined) {
-      return context.json(refuse('error.linking.notSignedByALinkedServer'), 401);
+      return context.json(refuse("error.linking.notSignedByALinkedServer"), 401);
     }
 
     const { method } = context.req;
@@ -594,19 +594,19 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const asked = new URL(context.req.url);
-    const isStarting = method === 'POST' && STARTED_SESSION.test(who.inner);
-    const sent = method === 'GET' || method === 'HEAD' ? null : await context.req.arrayBuffer();
+    const isStarting = method === "POST" && STARTED_SESSION.test(who.inner);
+    const sent = method === "GET" || method === "HEAD" ? null : await context.req.arrayBuffer();
     const { mostStreams, qualityCeiling } = who.sharing ?? {
       mostStreams: null,
       qualityCeiling: null,
     };
 
     const giveBack = isStarting
-      ? streamSlots.take(who.serverId, mostStreams, peerClaims.countOf('session', who.serverId))
+      ? streamSlots.take(who.serverId, mostStreams, peerClaims.countOf("session", who.serverId))
       : () => undefined;
 
     if (giveBack === null) {
-      return context.json(refuse('error.linking.yourServerIsPlayingAsMuchAsItMay'), 429);
+      return context.json(refuse("error.linking.yourServerIsPlayingAsMuchAsItMay"), 429);
     }
 
     const body =
@@ -615,7 +615,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     if (isStarting && qualityCeiling !== null && body === null) {
       giveBack();
 
-      return context.json(refuse('error.linking.thatStartCouldNotBeRead'), 400);
+      return context.json(refuse("error.linking.thatStartCouldNotBeRead"), 400);
     }
 
     const address = innerAddressOf(who.inner, asked.search, asked.origin);
@@ -623,7 +623,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     if (address === null) {
       giveBack();
 
-      return context.json(refuse('error.linking.thatIsNotSharedWithYourServer'), 403);
+      return context.json(refuse("error.linking.thatIsNotSharedWithYourServer"), 403);
     }
 
     const inner = innerRequestOf(address, method, headers, body);
@@ -639,7 +639,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
         throw error;
       }
     })();
-    const stopped = method === 'DELETE' ? STOPPED_SESSION.exec(who.inner)?.[1] : undefined;
+    const stopped = method === "DELETE" ? STOPPED_SESSION.exec(who.inner)?.[1] : undefined;
     const about = ABOUT_A_SESSION.exec(who.inner)?.[1];
 
     if (
@@ -648,7 +648,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     ) {
       lastHeard.set(viewerOf(who.serverId, about), Date.now());
     }
-    const beating = method === 'POST' ? HEARTBEAT.exec(who.inner)?.[1] : undefined;
+    const beating = method === "POST" ? HEARTBEAT.exec(who.inner)?.[1] : undefined;
 
     try {
       if (answered.ok && isStarting) {
@@ -661,7 +661,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
           const item =
             who.title.mediaId === null ? null : await library.getMedia(who.title.mediaId);
 
-          peerClaims.claim('session', sessionId, who.serverId, who.title);
+          peerClaims.claim("session", sessionId, who.serverId, who.title);
           lastHeard.set(watcher, Date.now());
           presence.connect({
             clientId: watcher,
@@ -688,9 +688,9 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
               episodeNumber: item.metadata.episodeNumber ?? null,
               hasPoster: item.metadata.hasPoster,
               hasBackdrop: item.metadata.hasBackdrop,
-              mode: started.data.delivery.kind === 'hls' ? 'transcode' : 'direct',
+              mode: started.data.delivery.kind === "hls" ? "transcode" : "direct",
               reuse: plan.data.reuse,
-              transcoderSessionId: started.data.delivery.kind === 'hls' ? sessionId : null,
+              transcoderSessionId: started.data.delivery.kind === "hls" ? sessionId : null,
               plan: plan.data.plan,
             });
           }
@@ -720,11 +720,11 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       }
     }
 
-    if (answered.ok && method === 'POST' && READ_THUMBNAILS.test(who.inner)) {
+    if (answered.ok && method === "POST" && READ_THUMBNAILS.test(who.inner)) {
       const thumbnails = ThumbnailsSchema.safeParse(await answered.clone().json());
 
       if (thumbnails.success) {
-        peerClaims.claim('trickplay', thumbnails.data.id, who.serverId, who.title);
+        peerClaims.claim("trickplay", thumbnails.data.id, who.serverId, who.title);
       }
     }
 
@@ -734,7 +734,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
 
     const passedBack = new Headers(answered.headers);
 
-    passedBack.delete('set-cookie');
+    passedBack.delete("set-cookie");
 
     return new Response(answered.body, { status: answered.status, headers: passedBack });
   });
@@ -746,10 +746,10 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refusal.body, refusal.status);
     }
 
-    const sharing = await linkSharing.sharingOf(context.req.valid('param').id);
+    const sharing = await linkSharing.sharingOf(context.req.valid("param").id);
 
     return sharing === null
-      ? context.json(refuse('error.linking.noSuchServer'), 404)
+      ? context.json(refuse("error.linking.noSuchServer"), 404)
       : context.json(sharing, 200);
   });
 
@@ -761,19 +761,19 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const changed = await linkSharing.changeSharing(
-      context.req.valid('param').id,
-      context.req.valid('json'),
+      context.req.valid("param").id,
+      context.req.valid("json"),
     );
 
-    if (changed.kind === 'noSuchLibrary') {
-      return context.json(refuse('error.common.noSuchLibrary'), 400);
+    if (changed.kind === "noSuchLibrary") {
+      return context.json(refuse("error.common.noSuchLibrary"), 400);
     }
 
-    if (changed.kind === 'noSuchServer') {
-      return context.json(refuse('error.linking.noSuchServer'), 404);
+    if (changed.kind === "noSuchServer") {
+      return context.json(refuse("error.linking.noSuchServer"), 404);
     }
 
-    void tellLinkedOfChange({ serverId: context.req.valid('param').id });
+    void tellLinkedOfChange({ serverId: context.req.valid("param").id });
 
     return context.json(changed.sharing, 200);
   });
@@ -785,10 +785,10 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refusal.body, refusal.status);
     }
 
-    const people = await linkSharing.people(context.req.valid('param').id);
+    const people = await linkSharing.people(context.req.valid("param").id);
 
     return people === null
-      ? context.json(refuse('error.linking.noSuchServer'), 404)
+      ? context.json(refuse("error.linking.noSuchServer"), 404)
       : context.json({ people }, 200);
   });
 
@@ -799,11 +799,11 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refusal.body, refusal.status);
     }
 
-    const { id, personId } = context.req.valid('param');
+    const { id, personId } = context.req.valid("param");
     const person = await linkSharing.block(id, personId, true);
 
     return person === null
-      ? context.json(refuse('error.linking.noSuchPerson'), 404)
+      ? context.json(refuse("error.linking.noSuchPerson"), 404)
       : context.json(person, 200);
   });
 
@@ -814,11 +814,11 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refusal.body, refusal.status);
     }
 
-    const { id, personId } = context.req.valid('param');
+    const { id, personId } = context.req.valid("param");
     const person = await linkSharing.block(id, personId, false);
 
     return person === null
-      ? context.json(refuse('error.linking.noSuchPerson'), 404)
+      ? context.json(refuse("error.linking.noSuchPerson"), 404)
       : context.json(person, 200);
   });
 
@@ -829,10 +829,10 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refusal.body, refusal.status);
     }
 
-    const entries = await linkSharing.activity(context.req.valid('param').id);
+    const entries = await linkSharing.activity(context.req.valid("param").id);
 
     return entries === null
-      ? context.json(refuse('error.linking.noSuchServer'), 404)
+      ? context.json(refuse("error.linking.noSuchServer"), 404)
       : context.json({ entries }, 200);
   });
 
@@ -843,10 +843,10 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refusal.body, refusal.status);
     }
 
-    const theirs = await linkSharing.theirLibraries(context.req.valid('param').id);
+    const theirs = await linkSharing.theirLibraries(context.req.valid("param").id);
 
     return theirs === null
-      ? context.json(refuse('error.linking.noSuchServer'), 404)
+      ? context.json(refuse("error.linking.noSuchServer"), 404)
       : context.json(theirs, 200);
   });
 
@@ -857,17 +857,17 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refusal.body, refusal.status);
     }
 
-    const { id, libraryId } = context.req.valid('param');
-    const { isTaken } = context.req.valid('json');
+    const { id, libraryId } = context.req.valid("param");
+    const { isTaken } = context.req.valid("json");
 
     return (await linkSharing.chooseTheirLibrary(id, libraryId, isTaken))
       ? context.json({ isTaken }, 200)
-      : context.json(refuse('error.linking.noSuchServer'), 404);
+      : context.json(refuse("error.linking.noSuchServer"), 404);
   });
 
   app.openapi(facesRoute, async (context) => {
     if ((await readAccount(context.req.raw.headers)) === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     const { identity, servers } = await linking.linking();
@@ -876,7 +876,7 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       {
         here: { name: identity.name, colour: identity.colour, pictureAt: identity.pictureAt },
         servers: servers
-          .filter((server) => server.state === 'linked')
+          .filter((server) => server.state === "linked")
           .map((server) => ({
             id: server.id,
             name: server.name,
@@ -897,10 +897,10 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refusal.body, refusal.status);
     }
 
-    const synced = await syncLinkedServer(context.req.valid('param').id);
+    const synced = await syncLinkedServer(context.req.valid("param").id);
 
     return synced === null
-      ? context.json(refuse('error.linking.thatServerCouldNotBeReached'), 404)
+      ? context.json(refuse("error.linking.thatServerCouldNotBeReached"), 404)
       : context.json(
           { libraries: synced.libraries, kept: synced.kept, forgotten: synced.forgotten },
           200,
@@ -914,10 +914,10 @@ const serveLinkSharing = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refusal.body, refusal.status);
     }
 
-    const theirs = await linkSharing.theirActivity(context.req.valid('param').id);
+    const theirs = await linkSharing.theirActivity(context.req.valid("param").id);
 
     return theirs === null
-      ? context.json(refuse('error.linking.noSuchServer'), 404)
+      ? context.json(refuse("error.linking.noSuchServer"), 404)
       : context.json(theirs, 200);
   });
 };

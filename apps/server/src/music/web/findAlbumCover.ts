@@ -1,13 +1,13 @@
 /* oxlint-disable valence/no-hard-coded-strings -- a MusicBrainz search query */
-import { z } from 'zod';
-import { quotedForMusicBrainz } from './quotedForMusicBrainz';
-import { tidyAlbumTitle } from './tidyAlbumTitle';
-import type { MusicWeb } from './createMusicWeb';
+import { z } from "zod";
+import { quotedForMusicBrainz } from "./quotedForMusicBrainz";
+import { tidyAlbumTitle } from "./tidyAlbumTitle";
+import type { MusicWeb } from "./createMusicWeb";
 
 const SURE_ENOUGH = 90;
 
 const ReleaseGroupsSchema = z.object({
-  'release-groups': z
+  "release-groups": z
     .array(z.object({ id: z.string().min(1), score: z.number().catch(0) }))
     .catch([]),
 });
@@ -43,7 +43,7 @@ const findAlbumCover = async (web: MusicWeb, album: AlbumToFind): Promise<Uint8A
   }
 
   const titles = [...new Set([album.title, tidyAlbumTitle(album.title)])].filter(
-    (title) => title !== '',
+    (title) => title !== "",
   );
 
   let best: { id: string } | undefined;
@@ -57,7 +57,7 @@ const findAlbumCover = async (web: MusicWeb, album: AlbumToFind): Promise<Uint8A
     );
 
     best = found.success
-      ? found.data['release-groups'].find((group) => group.score >= SURE_ENOUGH)
+      ? found.data["release-groups"].find((group) => group.score >= SURE_ENOUGH)
       : undefined;
 
     if (best !== undefined) {

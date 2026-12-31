@@ -1,12 +1,12 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { Logo } from '@ValenceUI/Logo';
-import { cn } from '@ValenceUI/cn';
-import type { StackingMarkProps } from './StackingMark.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { Logo } from "@ValenceUI/Logo";
+import { cn } from "@ValenceUI/cn";
+import type { StackingMarkProps } from "./StackingMark.types";
 
 const BANDS = [
-  { src: '/valence-layers-base.svg', after: 0, takes: 0.56 },
-  { src: '/valence-layers-middle.svg', after: 0.13, takes: 0.54 },
-  { src: '/valence-layers-top.svg', after: 0.24, takes: 0.52 },
+  { src: "/valence-layers-base.svg", after: 0, takes: 0.56 },
+  { src: "/valence-layers-middle.svg", after: 0.13, takes: 0.54 },
+  { src: "/valence-layers-top.svg", after: 0.24, takes: 0.52 },
 ] as const;
 
 const FALL = [0.5, 0, 0.75, 0] as const;
@@ -50,9 +50,9 @@ const StackingMark = ({
 
   return (
     <span
-      {...(label === undefined ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label })}
+      {...(label === undefined ? { "aria-hidden": true } : { role: "img", "aria-label": label })}
       style={{ aspectRatio: (140 / 132).toString() }}
-      className={cn('relative inline-block shrink-0', className)}
+      className={cn("relative inline-block shrink-0", className)}
     >
       {BANDS.map((band) => {
         const mark = (
@@ -79,15 +79,15 @@ const StackingMark = ({
           <motion.span
             key={band.src}
             className="absolute inset-0 origin-bottom"
-            initial={{ y: '-55%', opacity: 0 }}
+            initial={{ y: "-55%", opacity: 0 }}
             animate={
               isLooping
                 ? {
-                    y: ['-55%', '0%', '0%', '0%', '0%', '0%', '0%', '-55%', '-55%'],
+                    y: ["-55%", "0%", "0%", "0%", "0%", "0%", "0%", "-55%", "-55%"],
                     scaleY: [1, 1, 0.9, 1, 1, 0.9, 1, 1, 1],
                     opacity: [0, 1, 1, 1, 1, 1, 1, 0, 0],
                   }
-                : { y: ['-55%', '0%', '0%', '0%'], scaleY: [1, 1, 0.9, 1], opacity: [0, 1, 1, 1] }
+                : { y: ["-55%", "0%", "0%", "0%"], scaleY: [1, 1, 0.9, 1], opacity: [0, 1, 1, 1] }
             }
             transition={{
               duration: isLooping ? CYCLE : band.takes,
@@ -106,7 +106,7 @@ const StackingMark = ({
                   ]
                 : [0, 0.42, 0.6, 1],
               ease: isLooping
-                ? [FALL, LAND, SETTLE, 'linear', UNSETTLE, UNLAND, RISE, 'linear']
+                ? [FALL, LAND, SETTLE, "linear", UNSETTLE, UNLAND, RISE, "linear"]
                 : [FALL, LAND, SETTLE],
               ...(isLooping ? { repeat: Infinity } : {}),
             }}
@@ -119,6 +119,6 @@ const StackingMark = ({
   );
 };
 
-StackingMark.displayName = 'StackingMark';
+StackingMark.displayName = "StackingMark";
 
 export { StackingMark };

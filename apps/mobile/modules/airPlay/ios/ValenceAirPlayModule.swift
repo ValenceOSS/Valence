@@ -27,7 +27,8 @@ public class ValenceAirPlayModule: Module {
 }
 
 /// Holds an `AVRoutePickerView` the size of the view, preferring screens, over
-/// a circle shown while the sound is going out over AirPlay.
+/// a circle shown while the sound is going out over AirPlay, with no highlight
+/// under a pointer.
 public class ValenceAirPlayView: ExpoView {
   let picker = AVRoutePickerView()
 
@@ -65,6 +66,25 @@ public class ValenceAirPlayView: ExpoView {
     picker.frame = bounds
     lit.frame = bounds
     lit.layer.cornerRadius = min(bounds.width, bounds.height) / 2
+    unlightUnderThePointer(picker)
+  }
+
+  /// Turns off the highlight iPadOS draws under a pointer over the picker's own button, so it rests
+  /// as the round buttons beside it do.
+  private func unlightUnderThePointer(_ view: UIView) {
+    if let button = view as? UIButton {
+      button.isPointerInteractionEnabled = false
+    }
+
+    if #available(iOS 17.0, *) {
+      view.hoverStyle = nil
+    }
+
+    for interaction in view.interactions where interaction is UIPointerInteraction {
+      view.removeInteraction(interaction)
+    }
+
+    view.subviews.forEach(unlightUnderThePointer)
   }
 
   /// Shows the circle while the sound is going out over AirPlay, and hides it otherwise.

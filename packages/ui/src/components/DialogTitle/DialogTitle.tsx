@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import type { DialogTitleProps } from './DialogTitle.types';
+import { cn } from "@ValenceUI/cn";
+import type { DialogTitleProps } from "./DialogTitle.types";
 
 /**
  * The head of a dialog: what it is, optionally a face or a mark before it, a line explaining it,
@@ -17,6 +17,8 @@ import type { DialogTitleProps } from './DialogTitle.types';
  *
  * @param title - What the dialog is about.
  * @param detail - A line explaining it, where the title alone leaves something unsaid.
+ * @param isDetailWrapped - Whether a long explaining line runs onto more lines rather than being cut
+ *   short, for one that says something a narrow screen should not lose.
  * @param icon - Something to draw before the title, such as whose account this is.
  * @param below - A row beneath the head, such as the dialog's own tabs.
  * @param children - Anything to sit beside the title, such as a close button.
@@ -28,31 +30,32 @@ import type { DialogTitleProps } from './DialogTitle.types';
 const DialogTitle = ({
   title,
   detail,
+  isDetailWrapped = false,
   icon,
   below,
   children,
-  size = 'default',
+  size = "default",
   className,
 }: DialogTitleProps) => {
-  const isCompact = size === 'compact';
+  const isCompact = size === "compact";
 
   return (
     <header
       className={cn(
-        'flex shrink-0 flex-col border-b border-[var(--surface-card-line)]',
-        isCompact ? 'gap-1 px-5 py-3' : 'gap-4 px-6 py-5',
+        "flex shrink-0 flex-col border-b border-[var(--surface-card-line)]",
+        isCompact ? "gap-1 px-5 py-3" : "gap-4 px-6 py-5",
         className,
       )}
     >
       <div className="flex items-center justify-between gap-4">
-        <div className={cn('flex min-w-0 items-center', isCompact ? 'gap-2.5' : 'gap-4')}>
+        <div className={cn("flex min-w-0 items-center", isCompact ? "gap-2.5" : "gap-4")}>
           {icon === undefined ? null : <span className="flex shrink-0 items-center">{icon}</span>}
 
           <div className="flex min-w-0 flex-col gap-0.5">
             <h2
               className={cn(
-                'truncate font-semibold text-text',
-                isCompact ? 'shrink-0 text-base' : 'text-2xl tracking-[-0.02em]',
+                "truncate font-semibold text-text",
+                isCompact ? "shrink-0 text-base" : "text-2xl tracking-[-0.02em]",
               )}
             >
               {title}
@@ -61,8 +64,9 @@ const DialogTitle = ({
             {detail === undefined ? null : (
               <p
                 className={cn(
-                  'truncate font-body text-text-muted',
-                  isCompact ? 'text-xs' : 'text-sm',
+                  "font-body text-text-muted",
+                  isDetailWrapped ? "text-pretty" : "truncate",
+                  isCompact ? "text-xs" : "text-sm",
                 )}
               >
                 {detail}
@@ -81,6 +85,6 @@ const DialogTitle = ({
   );
 };
 
-DialogTitle.displayName = 'DialogTitle';
+DialogTitle.displayName = "DialogTitle";
 
 export { DialogTitle };

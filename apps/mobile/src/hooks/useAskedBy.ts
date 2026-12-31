@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { askersOf } from '@ValenceContracts/functions/askersOf';
-import type { Requester } from '@ValenceContracts/schemas/MediaRequest';
-import { thePictureFor } from '@ValenceMobile/components/AFace/thePictureFor';
-import { useAsked } from '@ValenceMobile/hooks/useAsked';
+import { useState } from "react";
+import { askersOf } from "@ValenceContracts/functions/askersOf";
+import type { Requester } from "@ValenceContracts/schemas/MediaRequest";
+import { thePictureFor } from "@ValenceMobile/components/AFace/thePictureFor";
+import { useAsked } from "@ValenceMobile/hooks/useAsked";
 
 type AnAsker = readonly [string, { name: string; face: string | null }];
 

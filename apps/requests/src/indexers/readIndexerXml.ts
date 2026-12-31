@@ -1,13 +1,13 @@
-import { XMLParser } from 'fast-xml-parser';
-import { z } from 'zod';
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import { saying } from '@ValenceI18n/saying';
+import { XMLParser } from "fast-xml-parser";
+import { z } from "zod";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import { toMessage } from "@ValenceI18n/toMessage";
 
-const LISTED = new Set(['category', 'subcat', 'item', 'attr']);
+const LISTED = new Set(["category", "subcat", "item", "attr"]);
 
 const parser = new XMLParser({
   ignoreAttributes: false,
-  attributeNamePrefix: '@',
+  attributeNamePrefix: "@",
   removeNSPrefix: true,
   parseTagValue: false,
   parseAttributeValue: false,
@@ -16,8 +16,8 @@ const parser = new XMLParser({
 
 const RefusalSchema = z.object({
   error: z.union([
-    z.object({ '@code': z.string().optional(), '@description': z.string().optional() }),
-    z.literal('').transform(() => ({ '@code': undefined, '@description': undefined })),
+    z.object({ "@code": z.string().optional(), "@description": z.string().optional() }),
+    z.literal("").transform(() => ({ "@code": undefined, "@description": undefined })),
   ]),
 });
 
@@ -32,9 +32,9 @@ const RefusalSchema = z.object({
 const readIndexerXml = (xml: string): object => {
   const trimmed = xml.trim();
 
-  if (!trimmed.startsWith('<')) {
+  if (!trimmed.startsWith("<")) {
     throw new IndexerFailure(
-      saying('requests.indexers.readIndexerXml.theIndexerAnsweredSomethingThatWas'),
+      toMessage("requests.indexers.readIndexerXml.theIndexerAnsweredSomethingThatWas"),
     );
   }
 
@@ -42,16 +42,16 @@ const readIndexerXml = (xml: string): object => {
   const refusal = RefusalSchema.safeParse(document);
 
   if (refusal.success) {
-    const { '@code': code, '@description': description } = refusal.data.error;
+    const { "@code": code, "@description": description } = refusal.data.error;
 
     throw new IndexerFailure(
-      code === '100' || code === '101' || code === '102'
-        ? saying('common.theIndexerRefusedTheAPIKey')
+      code === "100" || code === "101" || code === "102"
+        ? toMessage("common.theIndexerRefusedTheAPIKey")
         : description !== undefined
-          ? saying('requests.indexers.indexerSaid', { said: description })
+          ? toMessage("requests.indexers.indexerSaid", { said: description })
           : code !== undefined
-            ? saying('requests.indexers.indexerAnsweredError', { code })
-            : saying('requests.indexers.indexerAnsweredAnError'),
+            ? toMessage("requests.indexers.indexerAnsweredError", { code })
+            : toMessage("requests.indexers.indexerAnsweredAnError"),
     );
   }
 

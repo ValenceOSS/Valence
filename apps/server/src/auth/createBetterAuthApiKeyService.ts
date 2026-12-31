@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { PermissionOrRetiredSchema } from '@ValenceContracts/schemas/Permission';
-import type { ApiKeyService } from './ApiKeyService';
-import type { ValenceAuth } from './Auth';
-import type { ApiKey } from '@ValenceContracts/schemas/ApiKey';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
+import { z } from "zod";
+import { PermissionOrRetiredSchema } from "@ValenceContracts/schemas/Permission";
+import type { ApiKeyService } from "./ApiKeyService";
+import type { ValenceAuth } from "./Auth";
+import type { ApiKey } from "@ValenceContracts/schemas/ApiKey";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
 
-const NAMESPACE = 'valence';
+const NAMESPACE = "valence";
 
 const A_DAY = 86_400_000;
 
@@ -14,7 +14,7 @@ const RowSchema = z.object({
   name: z
     .string()
     .nullish()
-    .transform((value) => value ?? ''),
+    .transform((value) => value ?? ""),
   start: z
     .string()
     .nullish()
@@ -44,7 +44,7 @@ const RowSchema = z.object({
  * @returns It in ISO form, or an empty string where there was none.
  */
 const asIsoString = (value: Date | string | null | undefined): string =>
-  value instanceof Date ? value.toISOString() : (value ?? '');
+  value instanceof Date ? value.toISOString() : (value ?? "");
 
 /**
  * Reads the Valence permissions stored against an API key, through a schema rather than trusting the
@@ -88,14 +88,14 @@ const createBetterAuthApiKeyService = (auth: ValenceAuth): ApiKeyService => {
       name: row.name,
       start: row.start,
       enabled: row.enabled,
-      expiresAt: asIsoString(row.expiresAt) === '' ? null : asIsoString(row.expiresAt),
-      lastRequestAt: asIsoString(row.lastRequest) === '' ? null : asIsoString(row.lastRequest),
+      expiresAt: asIsoString(row.expiresAt) === "" ? null : asIsoString(row.expiresAt),
+      lastRequestAt: asIsoString(row.lastRequest) === "" ? null : asIsoString(row.lastRequest),
       requestCount: row.requestCount,
       permissions: readPermissions(row.permissions),
       rateLimit:
         row.rateLimitEnabled === true &&
-        typeof row.rateLimitMax === 'number' &&
-        typeof row.rateLimitTimeWindow === 'number'
+        typeof row.rateLimitMax === "number" &&
+        typeof row.rateLimitTimeWindow === "number"
           ? { max: row.rateLimitMax, everySeconds: Math.round(row.rateLimitTimeWindow / 1000) }
           : null,
       createdAt: asIsoString(row.createdAt),

@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { TitleValuesSchema } from '@ValenceContracts/schemas/TitleList';
-import type { TitleValueField, TitleValues } from '@ValenceContracts/schemas/TitleList';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { TitleValuesSchema } from "@ValenceContracts/schemas/TitleList";
+import type { TitleValueField, TitleValues } from "@ValenceContracts/schemas/TitleList";
 
 /**
  * Reads the words in use in one field of a library's titles, with how many titles use each, for

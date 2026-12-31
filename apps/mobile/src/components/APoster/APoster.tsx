@@ -1,68 +1,67 @@
-import { Check } from '@keyline-icons/react-native';
-import { inkFor } from '@ValenceClient/library/inkFor';
-import { LETTER_INKS } from '@ValenceNative/library/LETTER_INKS';
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { ACornerWord } from '@ValenceMobile/components/ACornerWord/ACornerWord';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { POSTER_WIDTH } from '@ValenceMobile/components/APoster/POSTER_WIDTH';
-import { STILL_WIDTH } from '@ValenceMobile/components/APoster/STILL_WIDTH';
-import { HowFar } from '@ValenceMobile/components/HowFar/HowFar';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { APosterProps } from './APoster.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { Check } from "@keyline-icons/react-native";
+import { inkFor } from "@ValenceClient/library/inkFor";
+import { LETTER_INKS } from "@ValenceNative/library/LETTER_INKS";
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { ACornerWord } from "@ValenceMobile/components/ACornerWord/ACornerWord";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { POSTER_WIDTH } from "@ValenceMobile/components/APoster/POSTER_WIDTH";
+import { STILL_WIDTH } from "@ValenceMobile/components/APoster/STILL_WIDTH";
+import { HowFar } from "@ValenceMobile/components/HowFar/HowFar";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { APosterProps } from "./APoster.types";
+import { t } from "@ValenceI18n/t";
 
 const RATIO = 3 / 2;
 
 const STILL_RATIO = 9 / 16;
 
-const PILL = '#ffffff';
+const PILL = "#ffffff";
 
-const PILL_INK = '#000000';
+const PILL_INK = "#000000";
 
 const styles = StyleSheet.create({
-  howFar: { bottom: 0, left: 0, position: 'absolute', right: 0 },
+  howFar: { bottom: 0, left: 0, position: "absolute", right: 0 },
   count: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 12,
     borderWidth: StyleSheet.hairlineWidth,
     height: 24,
-    justifyContent: 'center',
+    justifyContent: "center",
     minWidth: 24,
     paddingHorizontal: 7,
-    position: 'absolute',
+    position: "absolute",
     right: 8,
     top: 8,
   },
-  countWords: { fontSize: 12, fontVariant: ['tabular-nums'], fontWeight: '700' },
+  countWords: { fontSize: 12, fontVariant: ["tabular-nums"], fontWeight: "700" },
   seen: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 12,
     height: 24,
-    justifyContent: 'center',
-    position: 'absolute',
+    justifyContent: "center",
+    position: "absolute",
     right: 8,
     top: 8,
     width: 24,
   },
   origin: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 11,
     bottom: 8,
     height: 22,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: 8,
-    position: 'absolute',
+    position: "absolute",
     width: 22,
   },
-  originWords: { fontSize: 11, fontWeight: '700' },
-  poster: { height: '100%', width: '100%' },
-  standIn: { alignItems: 'center', justifyContent: 'center', padding: 8 },
-  tile: { borderRadius: 12, overflow: 'hidden' },
+  originWords: { fontSize: 11, fontWeight: "700" },
+  poster: { height: "100%", width: "100%" },
+  standIn: { alignItems: "center", justifyContent: "center", padding: 8 },
+  tile: { borderRadius: 12, overflow: "hidden" },
   whole: { gap: 6 },
 });
 
@@ -138,20 +137,20 @@ const APoster = ({
             style={[styles.count, { backgroundColor: PILL, borderColor: PILL }]}
             accessible
             accessibilityRole="image"
-            accessibilityLabel={countLabel ?? sayCount('common.countEpisodesLeft', count)}
+            accessibilityLabel={countLabel ?? t("common.countEpisodesLeft", { count })}
           >
             <Text style={[styles.countWords, { color: PILL_INK }]}>
-              {count > 99 ? '99+' : count.toString()}
+              {count > 99 ? "99+" : count.toString()}
             </Text>
           </View>
         ) : null}
 
         {watched >= 1 ? (
           <View
-            style={[styles.seen, { backgroundColor: withAlpha('#000000', 0.6) }]}
+            style={[styles.seen, { backgroundColor: withAlpha("#000000", 0.6) }]}
             accessible
             accessibilityRole="image"
-            accessibilityLabel={say('common.watched')}
+            accessibilityLabel={t("common.watched")}
           >
             <Icon of={Check} size={14} colour="#ffffff" />
           </View>
@@ -175,7 +174,7 @@ const APoster = ({
 
         {watched > 0 && watched < 1 ? (
           <View style={styles.howFar}>
-            <HowFar fraction={watched} label={say('common.howFarThroughTitle', { title })} />
+            <HowFar fraction={watched} label={t("common.howFarThroughTitle", { title })} />
           </View>
         ) : null}
       </View>
@@ -205,6 +204,6 @@ const APoster = ({
   );
 };
 
-APoster.displayName = 'APoster';
+APoster.displayName = "APoster";
 
 export { APoster };

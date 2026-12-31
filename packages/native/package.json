@@ -12,11 +12,13 @@
     "@valence/i18n": "workspace:*"
   },
   "devDependencies": {
+    "@keyline-icons/react-native": "3.7.0",
     "@testing-library/react-native": "14.0.1",
     "@types/jest": "30.0.0",
     "@types/react": "19.2.18"
   },
   "peerDependencies": {
+    "@keyline-icons/react-native": "3.7.0",
     "@tanstack/react-query": "^5.0.0",
     "react": "^19.0.0",
     "react-native": "*"

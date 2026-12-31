@@ -1,7 +1,7 @@
-import { jellyfinIdOf } from '@ValenceServer/jellyfin/jellyfinIdOf';
-import { ticksOf } from '@ValenceServer/jellyfin/ticksOf';
-import type { JellyfinUserData } from '@ValenceServer/jellyfin/JellyfinDtos';
-import type { JellyfinViewing } from '@ValenceServer/jellyfin/JellyfinViewing';
+import { jellyfinIdOf } from "@ValenceServer/jellyfin/jellyfinIdOf";
+import { ticksOf } from "@ValenceServer/jellyfin/ticksOf";
+import type { JellyfinUserData } from "@ValenceServer/jellyfin/JellyfinDtos";
+import type { JellyfinViewing } from "@ValenceServer/jellyfin/JellyfinViewing";
 
 const WHOLE = 100;
 

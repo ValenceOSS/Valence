@@ -1,4 +1,4 @@
-import type { EngineSupport } from './EngineSupport';
+import type { EngineSupport } from "./EngineSupport";
 
 /**
  * How the browser plays a file the media element cannot play from the file by itself: repackaged
@@ -19,11 +19,11 @@ const chooseBrowserRoute = (
   film: { videoCodec: string; videoBitDepth: number | null; videoRange: string },
   support: EngineSupport,
   isHdrScreen: boolean,
-): 'remux' | 'webgpu' => {
-  const isHdr = film.videoRange !== 'SDR';
+): "remux" | "webgpu" => {
+  const isHdr = film.videoRange !== "SDR";
 
   if (isHdr && !isHdrScreen && support.toneMappedCodecs.includes(film.videoCodec)) {
-    return 'webgpu';
+    return "webgpu";
   }
 
   const isDeep = (film.videoBitDepth ?? 8) > 8;
@@ -31,7 +31,7 @@ const chooseBrowserRoute = (
     ? support.remuxTenBitVideoCodecs.includes(film.videoCodec)
     : support.remuxVideoCodecs.includes(film.videoCodec);
 
-  return isRemuxed ? 'remux' : 'webgpu';
+  return isRemuxed ? "remux" : "webgpu";
 };
 
 export { chooseBrowserRoute };

@@ -1,6 +1,6 @@
-import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
-import { cn } from '@ValenceUI/cn';
-import type { FormFieldProps } from './FormField.types';
+import { FIELD_TEXT } from "@ValenceUI/tokens/FIELD_TEXT";
+import { cn } from "@ValenceUI/cn";
+import type { FormFieldProps } from "./FormField.types";
 
 /**
  * One thing a form asks for: what it is, what answering it means, and the control that answers it,
@@ -36,14 +36,14 @@ const FormField = ({
   children,
   className,
 }: FormFieldProps) => (
-  <div data-slot="form-field" className={cn('flex flex-col gap-2', className)}>
+  <div data-slot="form-field" className={cn("flex flex-col gap-2", className)}>
     {isLabelHidden ? (
       <>
         <h4 className="sr-only">{label}</h4>
         <div
           className={cn(
-            'relative flex min-w-0 flex-col gap-2',
-            aside === undefined ? '' : '[&_input]:pe-24 [&_textarea]:pe-24',
+            "relative flex min-w-0 flex-col gap-2",
+            aside === undefined ? "" : "[&_input]:pe-24 [&_textarea]:pe-24",
           )}
         >
           {children}
@@ -56,10 +56,10 @@ const FormField = ({
       <>
         <div className="flex flex-col gap-0.5">
           {aside === undefined ? (
-            <h4 className={cn(FIELD_TEXT.label, 'leading-tight')}>{label}</h4>
+            <h4 className={cn(FIELD_TEXT.label, "leading-tight")}>{label}</h4>
           ) : (
             <div className="flex min-h-6 items-center gap-2">
-              <h4 className={cn(FIELD_TEXT.label, 'leading-tight')}>{label}</h4>
+              <h4 className={cn(FIELD_TEXT.label, "leading-tight")}>{label}</h4>
               {aside}
             </div>
           )}
@@ -80,13 +80,13 @@ const FormField = ({
     )}
 
     {hint === undefined ? null : (
-      <div className={cn(FIELD_TEXT.note, 'flex flex-wrap items-center gap-x-2 gap-y-1')}>
+      <div className={cn(FIELD_TEXT.note, "flex flex-wrap items-center gap-x-2 gap-y-1")}>
         {hint}
       </div>
     )}
   </div>
 );
 
-FormField.displayName = 'FormField';
+FormField.displayName = "FormField";
 
 export { FormField };

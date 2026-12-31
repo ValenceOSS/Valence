@@ -1,5 +1,5 @@
-import type { Context, Hono } from 'hono';
-import type { JellyfinCaller, JellyfinOrigin } from '@ValenceServer/jellyfin/JellyfinBackend';
+import type { Context, Hono } from "hono";
+import type { JellyfinCaller, JellyfinOrigin } from "@ValenceServer/jellyfin/JellyfinBackend";
 
 type JellyfinEnv = {
   Variables: {

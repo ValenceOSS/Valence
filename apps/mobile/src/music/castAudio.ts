@@ -1,11 +1,11 @@
-import { MediaPlayerIdleReason, MediaPlayerState } from 'react-native-google-cast';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { castTrackAddressOf } from '@ValenceClient/music/castTrackAddressOf';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { whichTrackIsAt } from '@ValenceMobile/music/whichTrackIsAt';
-import type { MediaInfo, MediaStatus } from 'react-native-google-cast';
-import type { AudioLike } from '@ValenceClient/music/createMusicPlayer';
-import type { CastAudioOptions, CastClient } from './castAudio.types';
+import { MediaPlayerIdleReason, MediaPlayerState } from "react-native-google-cast";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { castTrackAddressOf } from "@ValenceClient/music/castTrackAddressOf";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { whichTrackIsAt } from "@ValenceMobile/music/whichTrackIsAt";
+import type { MediaInfo, MediaStatus } from "react-native-google-cast";
+import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
+import type { CastAudioOptions, CastClient } from "./castAudio.types";
 
 /**
  * A Chromecast, dressed as the audio element the music player was written against, so the queue,
@@ -33,7 +33,7 @@ const castAudio = (
   const listeners = new Map<string, Set<() => void>>();
   const ours = new Set<string>();
   const queued = new Set<string>();
-  let source = '';
+  let source = "";
   let at = 0;
   let long = Number.NaN;
   let isPaused = true;
@@ -44,7 +44,7 @@ const castAudio = (
   let lastState: MediaPlayerState | null = null;
   let handedOver: Promise<void> = Promise.resolve();
   let asked = 0;
-  let upNext = '';
+  let upNext = "";
   let linedUp = 0;
 
   const tell = (type: string): void => {
@@ -67,12 +67,12 @@ const castAudio = (
       contentId: src,
       contentUrl: onThisServer(address),
       metadata: {
-        type: 'musicTrack',
+        type: "musicTrack",
         ...(track === null
           ? {}
           : {
               title: track.title,
-              artist: track.artists.map((artist) => artist.name).join(', '),
+              artist: track.artists.map((artist) => artist.name).join(", "),
               albumTitle: track.album.title,
               images: track.album.hasArtwork
                 ? [{ url: onThisServer(albumArtworkUrl(track.album.id)) }]
@@ -90,7 +90,7 @@ const castAudio = (
     }
 
     if (!ours.has(playing)) {
-      if (source !== '') {
+      if (source !== "") {
         onLost();
       }
 
@@ -104,10 +104,10 @@ const castAudio = (
     if (playing !== source) {
       queued.delete(playing);
       source = playing;
-      upNext = '';
+      upNext = "";
       long = Number.NaN;
       isLoaded = false;
-      tell('advanced');
+      tell("advanced");
     }
 
     at = status.streamPosition;
@@ -117,7 +117,7 @@ const castAudio = (
     if (!isLoaded && lasts > 0) {
       long = lasts;
       isLoaded = true;
-      tell('loadedmetadata');
+      tell("loadedmetadata");
     }
 
     if (status.playerState !== lastState) {
@@ -126,23 +126,23 @@ const castAudio = (
       switch (status.playerState) {
         case MediaPlayerState.PLAYING:
           isPaused = false;
-          tell('canplay');
-          tell('playing');
+          tell("canplay");
+          tell("playing");
           break;
         case MediaPlayerState.PAUSED:
           isPaused = true;
-          tell('pause');
+          tell("pause");
           break;
         case MediaPlayerState.BUFFERING:
         case MediaPlayerState.LOADING:
-          tell('waiting');
+          tell("waiting");
           break;
         case MediaPlayerState.IDLE:
           if (status.idleReason === MediaPlayerIdleReason.FINISHED) {
             isPaused = true;
-            tell('ended');
+            tell("ended");
           } else if (status.idleReason === MediaPlayerIdleReason.ERROR) {
-            tell('error');
+            tell("error");
           }
           break;
         case null:
@@ -150,7 +150,7 @@ const castAudio = (
       }
     }
 
-    tell('timeupdate');
+    tell("timeupdate");
   };
 
   const hearing = client.onMediaStatusUpdated(heard);
@@ -165,7 +165,7 @@ const castAudio = (
       .then((position) => {
         if (position !== null) {
           at = position;
-          tell('timeupdate');
+          tell("timeupdate");
         }
       })
       .catch(() => undefined);
@@ -177,7 +177,7 @@ const castAudio = (
     },
     set src(to: string) {
       source = to;
-      upNext = '';
+      upNext = "";
       at = 0;
       startAt = 0;
       long = Number.NaN;
@@ -187,7 +187,7 @@ const castAudio = (
 
       const thisAsk = asked;
 
-      if (to === '') {
+      if (to === "") {
         isPaused = true;
         handedOver = Promise.resolve();
         void client.stop().catch(() => undefined);
@@ -205,7 +205,7 @@ const castAudio = (
           }
 
           if (mediaInfo === null) {
-            tell('error');
+            tell("error");
 
             return;
           }
@@ -213,7 +213,7 @@ const castAudio = (
           await client
             .loadMedia({ mediaInfo, autoplay: !isPaused, startTime: startAt })
             .catch(() => {
-              tell('error');
+              tell("error");
             });
         });
     },
@@ -270,7 +270,7 @@ const castAudio = (
       const thisAsk = asked;
       const thisLine = linedUp;
 
-      if (to === '') {
+      if (to === "") {
         return;
       }
 

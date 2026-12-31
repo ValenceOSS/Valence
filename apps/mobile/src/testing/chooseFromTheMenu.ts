@@ -1,5 +1,5 @@
-import { fireEvent } from '@testing-library/react-native';
-import { theMenu } from '@ValenceMobile/testing/theMenu';
+import { fireEvent } from "@testing-library/react-native";
+import { theMenu } from "@ValenceMobile/testing/theMenu";
 
 /**
  * Chooses from a system pop-up menu as somebody picking from it would.
@@ -8,7 +8,7 @@ import { theMenu } from '@ValenceMobile/testing/theMenu';
  * @param chosen - The id of the choice picked.
  */
 const chooseFromTheMenu = async (label: string, chosen: string): Promise<void> => {
-  await fireEvent(theMenu(label), 'selectionChange', { nativeEvent: { selection: chosen } });
+  await fireEvent(theMenu(label), "selectionChange", { nativeEvent: { selection: chosen } });
 };
 
 export { chooseFromTheMenu };

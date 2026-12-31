@@ -1,7 +1,7 @@
-import { memo } from 'react';
-import { NumberedRow } from '@ValenceTv/components/NumberedRow/NumberedRow';
-import type { TrackRowProps } from './TrackRow.types';
-import { say } from '@ValenceI18n/say';
+import { memo } from "react";
+import { NumberedRow } from "@ValenceTv/components/NumberedRow/NumberedRow";
+import type { TrackRowProps } from "./TrackRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One song in a list of them: where it comes in the list, or bars rising and falling where it is
@@ -27,13 +27,13 @@ const TrackRowLine = ({
   onPress,
   onFocus,
 }: TrackRowProps) => {
-  const artists = track.artists.map((artist) => artist.name).join(', ');
+  const artists = track.artists.map((artist) => artist.name).join(", ");
 
   return (
     <NumberedRow
       label={`${track.title}, ${artists}`}
       title={track.title}
-      detail={`${isPick ? say('tv.trackRow.smartShuffle') : ''}${track.isExplicit ? say('tv.trackRow.e') : ''}${artists}`}
+      detail={`${isPick ? t("tv.trackRow.smartShuffle") : ""}${track.isExplicit ? t("tv.trackRow.e") : ""}${artists}`}
       {...(showsAlbum ? { aside: track.album.title } : {})}
       length={track.durationSeconds}
       place={place}
@@ -47,6 +47,6 @@ const TrackRowLine = ({
 
 const TrackRow = memo(TrackRowLine);
 
-TrackRow.displayName = 'TrackRow';
+TrackRow.displayName = "TrackRow";
 
 export { TrackRow };

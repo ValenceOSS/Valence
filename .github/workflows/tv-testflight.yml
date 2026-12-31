@@ -1,4 +1,4 @@
-name: 'Deploy: Apple TV app to TestFlight'
+name: "Deploy: Apple TV app to TestFlight"
 
 # Builds the television app for tvOS on one of GitHub's macOS runners and uploads it to TestFlight,
 # the same way phone-testflight.yml sends the phone app. The build profile in apps/tv/eas.json sets
@@ -8,10 +8,11 @@ name: 'Deploy: Apple TV app to TestFlight'
 # Started by hand only, for now: a TestFlight build is something somebody decides to send rather
 # than something every push wants.
 #
-# It runs on the Macs the repository variable APPLE_RUNNER names by their label, such as
-# valence-apple for the maintainers' own, and on GitHub's macOS image where that is not set. A Mac
-# of our own needs Xcode 27.3 (27C47) at /Applications/Xcode_27.3.app, and fastlane and CocoaPods from
-# Homebrew, which the job checks for before it builds.
+# It runs on the Mac the repository variable SLOW_MAC_RUNNER names by its label, valence-slow for
+# the slower of the maintainers' Macs, which leaves the faster one for the phone app, the bigger
+# build, and on GitHub's macOS image where that is not set. A Mac of our own needs Xcode 27.3
+# (27C47) at /Applications/Xcode_27.3.app, and fastlane and CocoaPods from Homebrew, which the job
+# checks for before it builds.
 #
 # The build runs here rather than on Expo's cloud, so it never waits in their queue. EAS is still
 # asked for two things, both in a few seconds: the signing certificate and provisioning profile it
@@ -41,7 +42,7 @@ on:
       ref:
         type: string
         required: false
-        default: ''
+        default: ""
       profile:
         type: string
         required: false
@@ -49,13 +50,13 @@ on:
       version:
         type: string
         required: false
-        default: ''
+        default: ""
   workflow_dispatch:
     inputs:
       ref:
         description: Branch or commit to build, where it should not be the one this is started from
         required: false
-        default: ''
+        default: ""
       profile:
         description: Which EAS build profile to build with
         type: choice
@@ -66,7 +67,7 @@ on:
       version:
         description: Empty for a build of the code as it is, or a release for the App Store, such as 1.12.0-release
         required: false
-        default: ''
+        default: ""
 
 concurrency:
   group: tv-testflight
@@ -79,7 +80,7 @@ jobs:
   testflight:
     name: Build and send to TestFlight
     if: github.repository == 'ValenceOSS/Valence'
-    runs-on: ${{ vars.APPLE_RUNNER || 'macos-26' }}
+    runs-on: ${{ vars.SLOW_MAC_RUNNER || 'macos-26' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -155,9 +156,9 @@ jobs:
           --output "$RUNNER_TEMP/valence-tv.ipa"
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-          EXPO_TV: '1'
+          EXPO_TV: "1"
           PROFILE: ${{ inputs.profile }}
-          EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: '1'
+          EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: "1"
 
       - name: Send to TestFlight
         run: >

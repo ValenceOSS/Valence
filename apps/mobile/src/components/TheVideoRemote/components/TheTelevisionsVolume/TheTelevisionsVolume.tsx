@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { AVolumeRow } from '@ValenceMobile/components/AVolumeRow/AVolumeRow';
-import { TheSystemVolume } from '@ValenceMobile/components/TheSystemVolume/TheSystemVolume';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { useVolumeButtons } from '@ValenceMobile/hooks/useVolumeButtons';
-import type { TheTelevisionsVolumeProps } from './TheTelevisionsVolume.types';
+import { useEffect, useRef, useState } from "react";
+import { AVolumeRow } from "@ValenceMobile/components/AVolumeRow/AVolumeRow";
+import { TheSystemVolume } from "@ValenceMobile/components/TheSystemVolume/TheSystemVolume";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { useVolumeButtons } from "@ValenceMobile/hooks/useVolumeButtons";
+import type { TheTelevisionsVolumeProps } from "./TheTelevisionsVolume.types";
 
 const HELD_FOR_MS = 2_000;
 
@@ -86,6 +86,6 @@ const TheTelevisionsVolume = ({ level, onTurn }: TheTelevisionsVolumeProps) => {
   );
 };
 
-TheTelevisionsVolume.displayName = 'TheTelevisionsVolume';
+TheTelevisionsVolume.displayName = "TheTelevisionsVolume";
 
 export { TheTelevisionsVolume };

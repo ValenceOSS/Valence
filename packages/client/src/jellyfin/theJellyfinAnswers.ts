@@ -1,13 +1,13 @@
 /* oxlint-disable valence/no-hard-coded-strings -- the app's name as a Jellyfin server lists the apps signed in to it */
-import { createJellyfinAnswers } from '@ValenceClient/jellyfin/createJellyfinAnswers';
-import { createJellyfinIdBook } from '@ValenceClient/jellyfin/createJellyfinIdBook';
-import { jellyfinLinks } from '@ValenceClient/jellyfin/jellyfinLinks';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { thisDevicesId } from '@ValenceClient/platform/thisDevicesId';
-import type { JellyfinAnswers } from '@ValenceClient/jellyfin/createJellyfinAnswers';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import { createJellyfinAnswers } from "@ValenceClient/jellyfin/createJellyfinAnswers";
+import { createJellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import { jellyfinLinks } from "@ValenceClient/jellyfin/jellyfinLinks";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { thisDevicesId } from "@ValenceClient/platform/thisDevicesId";
+import type { JellyfinAnswers } from "@ValenceClient/jellyfin/createJellyfinAnswers";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
-const APP = 'Valence';
+const APP = "Valence";
 
 let made: {
   store: DeviceStore;
@@ -47,7 +47,7 @@ const theJellyfinAnswers = (send: (input: string, init?: RequestInit) => Promise
           app: APP,
           device: hints.name ?? hints.model ?? platform.describeThisClient(),
           deviceId: thisDevicesId(),
-          version: platform.buildInfo()?.version ?? '0',
+          version: platform.buildInfo()?.version ?? "0",
         };
       },
     }),

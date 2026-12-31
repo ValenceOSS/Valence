@@ -1,5 +1,5 @@
-import { tvMakerOf } from '@ValenceCore/functions/tvMakerOf';
-import type { theTvsMaker as onTheTelevision } from '@ValenceTv/platform/theTvsMaker';
+import { tvMakerOf } from "@ValenceCore/functions/tvMakerOf";
+import type { theTvsMaker as onTheTelevision } from "@ValenceTv/platform/theTvsMaker";
 
 /**
  * Who made the television whose browser this is, where the browser says.

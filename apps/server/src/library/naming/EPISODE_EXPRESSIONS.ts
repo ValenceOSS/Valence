@@ -1,4 +1,4 @@
-import type { EpisodeExpression } from './EpisodeExpression.types';
+import type { EpisodeExpression } from "./EpisodeExpression.types";
 
 const PLAIN = {
   isNamed: false,

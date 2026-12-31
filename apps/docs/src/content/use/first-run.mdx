@@ -21,17 +21,25 @@ Open Valence at the address you will normally use to reach it, not at `localhost
 
 ## The setup wizard
 
-Until an account exists, every page of the web app resolves to the wizard, titled **Set up Valence**. Only whoever runs the server can complete it: the first step asks for a setup code, which Valence prints in its log each time it starts with no accounts. Find it with `docker compose logs valence`, on a line that contains `Nobody has an account here yet`. The code is four groups of four letters and digits, and it can be typed in any case. A new one is printed every time the server restarts.
+Until an account exists, every page of the web app resolves to the wizard, titled **Set up Valence**. Only whoever runs the server can complete it: the first step asks for a setup code, which only they can see. Show it by running this in the folder that holds your compose file:
+
+```bash
+docker compose exec valence setup-code
+```
+
+Without Compose, run `docker exec CONTAINER setup-code` with your container's name. The wizard shows the Compose command too, ready to copy.
+
+The code is four groups of four letters and digits, and it can be typed in any case. A new one is made every time the server starts, so only the latest works. Until there is an account, Valence also prints it in the container's log when it starts and every five minutes, in a banner that begins `Nobody has an account here yet`, and keeps it in `/config/setup-code`, a file it deletes once there is an account.
 
 The wizard is a series of short steps, listed down the left (or as a bar of segments on a phone) with the steps already done ticked. **Back** moves to the step before until your account is made; after that the earlier steps are fixed.
 
 | Step                       | What it asks                                                                                                                                | Can be skipped |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
-| Welcome                    | The setup code from the server's log. It says what setup will do.                                                                           |                |
+| Welcome                    | The setup code, with the command that shows it. It says what setup will do.                                                                 |                |
 | Your account               | Name, username, email (optional) and password.                                                                                              | No             |
 | How Valence is reached     | The trusted addresses, whether Valence is served over HTTPS, and whether it shares anonymous usage statistics. This step makes the account. | No             |
 | Your profile               | How you appear: display name, face, colour, theme, movement, and the still-watching question.                                               | Saved as is    |
-| Your household             | The household's name and picture, the other people who watch on your account, and a passkey.                                                | Partly         |
+| Your household             | The other people who watch on your account, and a passkey.                                                                                  | Partly         |
 | Titles and artwork         | A free catalogue key from The Movie Database.                                                                                               | Yes            |
 | Libraries                  | The folders Valence reads, each scanned as soon as it is added.                                                                             | Yes            |
 | Import from another server | Jellyfin, Emby or Plex, or only your requesting apps, or start fresh.                                                                       | Yes            |
@@ -62,7 +70,7 @@ Press **Create my account**. The account is made, made the administrator, and si
 
 ### Your profile and your household
 
-**Your profile** is the same editor as the Profile panel of your account, so what you choose here is what you will find there later. **Your household** names the household and gives it a picture (the same name and picture the way in shows), adds a profile for each other person who watches on your account, and offers a passkey for this device. Because these are done here, the household setup that normally follows a first sign-in is not shown again.
+**Your profile** is the same editor as the Profile panel of your account, so what you choose here is what you will find there later. **Your household** adds a profile for each other person who watches on your account, and offers a passkey for this device. Your account has no name or picture of its own: the way in shows it by your profile's name and picture. Because these are done here, the household setup that normally follows a first sign-in is not shown again.
 
 ### Titles and artwork
 
@@ -84,7 +92,7 @@ Both imports are also in the admin area under **Import**, so they can be run lat
 
 ### Done
 
-The last step welcomes you by your household's name and lists what was set up and what was left for later. If the HTTPS choice needs Valence started again, it says so here. **Start watching** opens Valence.
+The last step lists what was set up and what was left for later. If the HTTPS choice needs Valence started again, it says so here. **Start watching** opens Valence.
 
 ### Leaving partway
 

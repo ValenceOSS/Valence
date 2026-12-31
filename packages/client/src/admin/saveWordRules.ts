@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import type { WordRule } from '@ValenceContracts/schemas/WordRule';
-import { say } from '@ValenceI18n/say';
+import { z } from "zod";
+import type { WordRule } from "@ValenceContracts/schemas/WordRule";
+import { t } from "@ValenceI18n/t";
 
 const RefusalSchema = z.object({ error: z.string() });
 
@@ -16,14 +16,14 @@ const saveWordRules = async (
   rules: readonly WordRule[],
 ): Promise<{ problem: string } | null> => {
   const response = await fetch(`/api/libraries/${libraryId}/word-rules`, {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ rules }),
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: say('common.theServerCouldNotBeReached') };
+    return { problem: t("common.theServerCouldNotBeReached") };
   }
 
   if (response.ok) {
@@ -35,7 +35,7 @@ const saveWordRules = async (
   return {
     problem: refused.success
       ? refused.data.error
-      : say('common.theServerAnsweredStatus', { status: response.status.toString() }),
+      : t("common.theServerAnsweredStatus", { status: response.status.toString() }),
   };
 };
 

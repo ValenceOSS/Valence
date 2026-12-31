@@ -18,7 +18,7 @@ const isSchedulableZone = (zone: string | undefined): zone is string => {
   }
 
   try {
-    new Intl.DateTimeFormat('en-GB', { timeZone: zone });
+    new Intl.DateTimeFormat("en-GB", { timeZone: zone });
 
     return true;
   } catch {

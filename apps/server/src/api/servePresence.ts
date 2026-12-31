@@ -1,10 +1,10 @@
 import {
   presenceHeartbeatRoute,
   presenceStopWatchingRoute,
-} from '@ValenceServer/routes/PresenceRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/PresenceRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Registers the presence endpoints.
@@ -16,11 +16,11 @@ const servePresence = (app: OpenAPIHono, context: AppContext): void => {
   const { presence, playback, isTheDeviceOfWhoeverIsAsking } = context;
 
   app.openapi(presenceHeartbeatRoute, async (context) => {
-    const { clientId } = context.req.valid('param');
-    const { isPlaying, health } = context.req.valid('json');
+    const { clientId } = context.req.valid("param");
+    const { isPlaying, health } = context.req.valid("json");
 
     if (!(await isTheDeviceOfWhoeverIsAsking(context.req.raw.headers, clientId))) {
-      return context.json(refuse('error.common.thatIsNotYourDevice'), 403);
+      return context.json(refuse("error.common.thatIsNotYourDevice"), 403);
     }
 
     presence.heartbeatPlayback(clientId, isPlaying, health);
@@ -35,10 +35,10 @@ const servePresence = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(presenceStopWatchingRoute, async (context) => {
-    const { clientId } = context.req.valid('param');
+    const { clientId } = context.req.valid("param");
 
     if (!(await isTheDeviceOfWhoeverIsAsking(context.req.raw.headers, clientId))) {
-      return context.json(refuse('error.common.thatIsNotYourDevice'), 403);
+      return context.json(refuse("error.common.thatIsNotYourDevice"), 403);
     }
 
     presence.stopPlayback(clientId);

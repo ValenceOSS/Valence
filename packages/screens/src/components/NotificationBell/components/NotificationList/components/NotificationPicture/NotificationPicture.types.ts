@@ -1,7 +1,7 @@
-import type { Notification } from '@ValenceContracts/schemas/Notification';
+import type { Notification } from "@ValenceContracts/schemas/Notification";
 
 type NotificationPictureProps = {
-  notification: Pick<Notification, 'event' | 'title' | 'link' | 'picture'>;
+  notification: Pick<Notification, "event" | "title" | "link" | "picture">;
   isUnread: boolean;
 };
 

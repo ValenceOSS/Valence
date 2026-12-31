@@ -1,12 +1,12 @@
-import { leastCardWidth } from '@ValenceScreens/library/leastCardWidth';
-import { cardArtworkOf } from '@ValenceClient/library/cardArtworkOf';
-import { useArtworkWarming } from '@ValenceScreens/library/useArtworkWarming';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
-import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { groupCopies } from '@ValenceScreens/library/groupCopies';
-import type { MediaGridProps } from './MediaGrid.types';
-import { say } from '@ValenceI18n/say';
+import { leastCardWidth } from "@ValenceScreens/library/leastCardWidth";
+import { cardArtworkOf } from "@ValenceClient/library/cardArtworkOf";
+import { useArtworkWarming } from "@ValenceScreens/library/useArtworkWarming";
+import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid";
+import { RailCard } from "@ValenceScreens/components/RailCard/RailCard";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { groupCopies } from "@ValenceScreens/library/groupCopies";
+import type { MediaGridProps } from "./MediaGrid.types";
+import { t } from "@ValenceI18n/t";
 
 const POSTER_TO_WIDTH = 1.5;
 
@@ -47,20 +47,20 @@ const MediaGrid = ({
   isKept,
   onToggleKept,
   onHide,
-  size = 'medium',
+  size = "medium",
   isSeries = false,
   onOpenShow,
-  shape = 'wide',
+  shape = "wide",
 }: MediaGridProps) => {
   const originOf = useOriginOf();
   const titles = groupCopies(items, (media) => originOf(media.libraryId) === null);
 
   useArtworkWarming(
     titles.slice(0, WARMED_AHEAD).map(({ media }) => {
-      const standsForShow = typeof isSeries === 'function' ? isSeries(media) : isSeries;
+      const standsForShow = typeof isSeries === "function" ? isSeries(media) : isSeries;
 
       return cardArtworkOf(media, {
-        shape: standsForShow ? 'poster' : shape,
+        shape: standsForShow ? "poster" : shape,
         isSeries: standsForShow,
         drawsLarge: true,
       }).resting;
@@ -70,12 +70,12 @@ const MediaGrid = ({
   return (
     <VirtualGrid
       count={titles.length}
-      label={say('screens.mediaGrid.whatIsHere')}
-      leastCardWidth={leastCardWidth(shape === 'poster' ? 'poster' : 'wide', size)}
+      label={t("screens.mediaGrid.whatIsHere")}
+      leastCardWidth={leastCardWidth(shape === "poster" ? "poster" : "wide", size)}
       rowHeight={
-        (shape === 'poster'
-          ? leastCardWidth('poster', size) * POSTER_TO_WIDTH
-          : leastCardWidth('wide', size) * WIDE_TO_WIDTH) + UNDER_A_CARD
+        (shape === "poster"
+          ? leastCardWidth("poster", size) * POSTER_TO_WIDTH
+          : leastCardWidth("wide", size) * WIDE_TO_WIDTH) + UNDER_A_CARD
       }
     >
       {(at) => {
@@ -103,7 +103,7 @@ const MediaGrid = ({
                 : { resumeSeconds: Math.floor(resumeFor(media.id) ?? 0) })}
               onPlay={onPlay}
               onInspect={onInspect}
-              isSeries={typeof isSeries === 'function' ? isSeries(media) : isSeries}
+              isSeries={typeof isSeries === "function" ? isSeries(media) : isSeries}
               shape={shape}
               drawsLarge
               {...(onOpenShow === undefined ? {} : { onOpenShow })}
@@ -118,6 +118,6 @@ const MediaGrid = ({
   );
 };
 
-MediaGrid.displayName = 'MediaGrid';
+MediaGrid.displayName = "MediaGrid";
 
 export { MediaGrid };

@@ -1,12 +1,12 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
 import {
   ExceptionHolderListSchema,
   LibraryAccessSchema,
-} from '@ValenceContracts/schemas/LibraryAccess';
-import { readRefusal } from '@ValenceClient/admin/readRefusal';
-import type { ExceptionHolder, LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
-import type { Refusal } from '@ValenceClient/admin/readRefusal';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceContracts/schemas/LibraryAccess";
+import { readRefusal } from "@ValenceClient/admin/readRefusal";
+import type { ExceptionHolder, LibraryReach } from "@ValenceContracts/schemas/LibraryAccess";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Every library on this server, and whether this account is allowed to see it.
@@ -37,12 +37,12 @@ const setLibraryAccess = async (
   mayView: boolean,
 ): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}/libraries/${libraryId}`, {
-    method: mayView ? 'PUT' : 'DELETE',
-    credentials: 'same-origin',
+    method: mayView ? "PUT" : "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -66,17 +66,17 @@ const setCeiling = async (
   const response = await fetch(
     `/api/admin/accounts/${userId}/libraries/${libraryId}/ceiling`,
     ceiling === null
-      ? { method: 'DELETE', credentials: 'same-origin' }
+      ? { method: "DELETE", credentials: "same-origin" }
       : {
-          method: 'PUT',
-          credentials: 'same-origin',
-          headers: { 'content-type': 'application/json' },
+          method: "PUT",
+          credentials: "same-origin",
+          headers: { "content-type": "application/json" },
           body: JSON.stringify(ceiling),
         },
   ).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -89,15 +89,15 @@ const setCeiling = async (
  */
 const clearException = async (
   userId: string,
-  exception: { kind: 'item' | 'series'; subjectId: string },
+  exception: { kind: "item" | "series"; subjectId: string },
 ): Promise<Refusal> => {
   const response = await fetch(
     `/api/admin/accounts/${userId}/exceptions/${exception.kind}/${exception.subjectId}`,
-    { method: 'DELETE', credentials: 'same-origin' },
+    { method: "DELETE", credentials: "same-origin" },
   ).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -109,7 +109,7 @@ const clearException = async (
  * @returns The accounts carrying an exception on it.
  */
 const fetchExceptionsOn = async (subject: {
-  kind: 'item' | 'series';
+  kind: "item" | "series";
   subjectId: string;
 }): Promise<ExceptionHolder[]> => {
   return (
@@ -130,18 +130,18 @@ const fetchExceptionsOn = async (subject: {
  */
 const setException = async (
   userId: string,
-  subject: { kind: 'item' | 'series'; subjectId: string },
-  effect: 'allow' | 'deny',
+  subject: { kind: "item" | "series"; subjectId: string },
+  effect: "allow" | "deny",
 ): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}/exceptions`, {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ ...subject, effect }),
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 

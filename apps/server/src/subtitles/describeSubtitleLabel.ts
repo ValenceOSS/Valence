@@ -1,5 +1,5 @@
-import { describeLanguage } from '@ValenceCore/functions/describeTrack';
-import { say } from '@ValenceI18n/say';
+import { describeLanguage } from "@ValenceCore/functions/describeTrack";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Names a subtitle track the way it should read in a menu: the language in its own words, then what
@@ -16,12 +16,12 @@ const describeSubtitleLabel = (
   isForced: boolean,
   isHearingImpaired: boolean,
 ): string => {
-  const base = describeLanguage(language) ?? say('server.subtitles.findSidecarSubtitles.unknown');
-  const notes = [isForced ? 'forced' : '', isHearingImpaired ? 'SDH' : ''].filter(
-    (note) => note !== '',
+  const base = describeLanguage(language) ?? t("server.subtitles.findSidecarSubtitles.unknown");
+  const notes = [isForced ? "forced" : "", isHearingImpaired ? "SDH" : ""].filter(
+    (note) => note !== "",
   );
 
-  return notes.length === 0 ? base : `${base} (${notes.join(', ')})`;
+  return notes.length === 0 ? base : `${base} (${notes.join(", ")})`;
 };
 
 export { describeSubtitleLabel };

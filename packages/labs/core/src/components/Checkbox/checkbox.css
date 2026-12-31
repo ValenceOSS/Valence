@@ -1,0 +1,5 @@
+@keyframes v-check-pop {
+  40% {
+    transform: scale(1.1);
+  }
+}

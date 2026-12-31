@@ -1,4 +1,4 @@
-import { encodeUrlText } from '@ValenceRequests/cardigann/encodeUrlText';
+import { encodeUrlText } from "@ValenceRequests/cardigann/encodeUrlText";
 
 type FormPair = { key: string; value: string; isEncoded: boolean };
 
@@ -17,7 +17,7 @@ const encodeForm = (pairs: readonly FormPair[], encoding: string): string =>
         ? `${key}=${value}`
         : `${encodeUrlText(key, encoding)}=${encodeUrlText(value, encoding)}`,
     )
-    .join('&');
+    .join("&");
 
 export type { FormPair };
 

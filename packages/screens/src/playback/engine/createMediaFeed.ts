@@ -5,23 +5,24 @@ import {
   ConversionCanceledError,
   Mp4OutputFormat,
   Output,
+  Quality,
   StreamTarget,
-} from 'mediabunny';
-import { chooseSoundRoute } from './chooseSoundRoute';
-import { downmixToStereo } from './downmixToStereo';
-import { readAacChannelOrder } from './readAacChannelOrder';
-import { registerCodecExtensions } from './registerCodecExtensions';
-import { loadBrowserDecoders } from './loadBrowserDecoders';
+} from "mediabunny";
+import { chooseSoundRoute } from "./chooseSoundRoute";
+import { downmixToStereo } from "./downmixToStereo";
+import { readAacChannelOrder } from "./readAacChannelOrder";
+import { registerCodecExtensions } from "./registerCodecExtensions";
+import { loadBrowserDecoders } from "./loadBrowserDecoders";
 import type {
   EncodedPacketSink,
   Input,
   InputAudioTrack,
   InputVideoTrack,
   StreamTargetChunk,
-} from 'mediabunny';
-import type { SoundRoute } from './chooseSoundRoute';
-import type { EngineFault } from '@ValenceContracts/schemas/EngineFault';
-import { faultOf } from './faultOf';
+} from "mediabunny";
+import type { SoundRoute } from "./chooseSoundRoute";
+import type { EngineFault } from "@ValenceContracts/schemas/EngineFault";
+import { faultOf } from "./faultOf";
 
 const HELD_AHEAD_SECONDS = 30;
 
@@ -83,7 +84,7 @@ const planesOf = (sample: AudioSample): Float32Array[] =>
   Array.from({ length: sample.numberOfChannels }, (_, planeIndex) => {
     const plane = new Float32Array(sample.numberOfFrames);
 
-    sample.copyTo(plane, { planeIndex, format: 'f32-planar' });
+    sample.copyTo(plane, { planeIndex, format: "f32-planar" });
 
     return plane;
   });
@@ -105,7 +106,7 @@ const sampleOf = (planes: readonly Float32Array[], was: AudioSample): AudioSampl
 
   const made = new AudioSample({
     data,
-    format: 'f32-planar',
+    format: "f32-planar",
     numberOfChannels: planes.length,
     sampleRate: was.sampleRate,
     timestamp: was.timestamp,
@@ -191,10 +192,10 @@ const createMediaFeed = async ({
   element: HTMLVideoElement;
   input: Input;
   duration: number;
-  track: Pick<InputAudioTrack, 'id' | 'codec' | 'getCodecParameterString' | 'getNumberOfChannels'>;
-  picture?: Pick<InputVideoTrack, 'id' | 'getCodecParameterString'> | null;
-  decodesHere?: 'truehd' | null;
-  soundPackets?: Pick<EncodedPacketSink, 'getPacket' | 'getFirstPacket' | 'packets'> | null;
+  track: Pick<InputAudioTrack, "id" | "codec" | "getCodecParameterString" | "getNumberOfChannels">;
+  picture?: Pick<InputVideoTrack, "id" | "getCodecParameterString"> | null;
+  decodesHere?: "truehd" | null;
+  soundPackets?: Pick<EncodedPacketSink, "getPacket" | "getFirstPacket" | "packets"> | null;
   onFault: (fault: EngineFault) => void;
 }): Promise<MediaFeed> => {
   const plays = (mimeType: string) => MediaSource.isTypeSupported(mimeType);
@@ -207,23 +208,24 @@ const createMediaFeed = async ({
     decodesHere !== null &&
     (decoders === null || soundPackets === null || !plays(LOSSLESS_TYPE))
   ) {
-    throw new Error('This browser cannot decode that sound here.');
+    throw new Error("This browser cannot decode that sound here.");
   }
 
   const sound: SoundRoute =
     decodesHere === null
       ? await chooseSoundRoute(track, plays, await readAacChannelOrder())
       : {
-          kind: 'encoded',
-          codec: 'flac',
-          parameter: 'flac',
+          kind: "encoded",
+          codec: "flac",
+          parameter: "flac",
           numberOfChannels: 8,
           isReordered: false,
+          bitrate: null,
         };
   const pictureCodec = picture === null ? null : await picture.getCodecParameterString();
   const source = new MediaSource();
   const address = URL.createObjectURL(source);
-  const opened = once(source, 'sourceopen');
+  const opened = once(source, "sourceopen");
 
   element.src = address;
   await opened;
@@ -242,10 +244,10 @@ const createMediaFeed = async ({
     fragments: [],
   };
   const onRefused = () => {
-    onFault(faultOf('refused', element.error));
+    onFault(faultOf("refused", element.error));
   };
 
-  element.addEventListener('error', onRefused);
+  element.addEventListener("error", onRefused);
 
   const inTurn = (work: () => Promise<void>): Promise<void> => {
     const next = state.queue.then(work);
@@ -257,15 +259,15 @@ const createMediaFeed = async ({
 
   const settle = async () => {
     if (buffer.updating) {
-      await once(buffer, 'updateend');
+      await once(buffer, "updateend");
     }
   };
 
   const remove = async (from: number, until: number) => {
-    if (until > from && source.readyState !== 'closed') {
+    if (until > from && source.readyState !== "closed") {
       await settle();
       buffer.remove(from, until);
-      await once(buffer, 'updateend');
+      await once(buffer, "updateend");
     }
   };
 
@@ -286,11 +288,11 @@ const createMediaFeed = async ({
       try {
         await settle();
         buffer.appendBuffer(data);
-        await once(buffer, 'updateend');
+        await once(buffer, "updateend");
 
         return;
       } catch (error) {
-        if (!(error instanceof DOMException) || error.name !== 'QuotaExceededError') {
+        if (!(error instanceof DOMException) || error.name !== "QuotaExceededError") {
           throw error;
         }
 
@@ -322,7 +324,7 @@ const createMediaFeed = async ({
   const feedFrom = async (seconds: number, run: number, firstAppended: () => void) => {
     const output = new Output({
       format: new Mp4OutputFormat({
-        fastStart: 'fragmented',
+        fastStart: "fragmented",
         minimumFragmentDuration: FRAGMENT_SECONDS,
         onMoof: (data, _, timestamp) => {
           if (run === state.run) {
@@ -362,14 +364,17 @@ const createMediaFeed = async ({
       audio: (candidate) =>
         candidate.id !== track.id || decodesHere !== null
           ? { discard: true }
-          : sound.kind === 'carried'
+          : sound.kind === "carried"
             ? {}
             : {
                 codec: sound.codec,
-                ...(sound.codec === 'flac' ? {} : { sampleRate: SAMPLE_RATE }),
+                ...(sound.codec === "flac" ? {} : { sampleRate: SAMPLE_RATE }),
+                ...(sound.bitrate === null
+                  ? {}
+                  : { quality: new Quality({ bitrate: sound.bitrate }) }),
                 forceTranscode: true,
-                ...(sound.codec === 'flac'
-                  ? { numberOfChannels: sound.numberOfChannels, sampleFormat: 's16' }
+                ...(sound.codec === "flac"
+                  ? { numberOfChannels: sound.numberOfChannels, sampleFormat: "s16" }
                   : sound.numberOfChannels === 2
                     ? { process: stereoOf, processedNumberOfChannels: 2 }
                     : sound.isReordered
@@ -377,7 +382,7 @@ const createMediaFeed = async ({
                       : { numberOfChannels: sound.numberOfChannels }),
               },
       trim: { start: seconds },
-      copy: { boundaryPolicy: 'expand' },
+      copy: { boundaryPolicy: "expand" },
       showWarnings: false,
       composable: decodesHere !== null,
     });
@@ -404,19 +409,19 @@ const createMediaFeed = async ({
       await inTurn(async () => {
         await settle();
 
-        if (run !== state.run || source.readyState !== 'open') {
+        if (run !== state.run || source.readyState !== "open") {
           return;
         }
 
         if (heldUntil() < duration - ENDS_EARLY_SECONDS) {
-          throw new Error('The file stopped being readable before its end.');
+          throw new Error("The file stopped being readable before its end.");
         }
 
         source.endOfStream();
       });
     } catch (error) {
       if (run === state.run && !(error instanceof ConversionCanceledError)) {
-        onFault(faultOf('repackaging', error instanceof Error ? error : null));
+        onFault(faultOf("repackaging", error instanceof Error ? error : null));
       }
     } finally {
       firstAppended();
@@ -434,7 +439,7 @@ const createMediaFeed = async ({
     }
 
     const decoding = decoders.createTrueHd();
-    const voice = new AudioSampleSource({ codec: 'flac' });
+    const voice = new AudioSampleSource({ codec: "flac" });
 
     output.addAudioTrack(voice);
     await output.start();
@@ -467,7 +472,7 @@ const createMediaFeed = async ({
             data: Int16Array.from(decoded.samples, (value) =>
               Math.round(Math.max(-1, Math.min(1, value)) * SIXTEEN_BITS),
             ),
-            format: 's16',
+            format: "s16",
             numberOfChannels: decoded.channels,
             sampleRate: decoded.sampleRate,
             timestamp: Math.max(0, clock - seconds),
@@ -528,7 +533,7 @@ const createMediaFeed = async ({
       await inTurn(async () => {
         await settle();
 
-        if (source.readyState === 'open') {
+        if (source.readyState === "open") {
           buffer.abort();
         }
 
@@ -555,9 +560,9 @@ const createMediaFeed = async ({
     },
 
     stop: async () => {
-      element.removeEventListener('error', onRefused);
+      element.removeEventListener("error", onRefused);
       await cancelRunning();
-      element.removeAttribute('src');
+      element.removeAttribute("src");
       element.load();
       URL.revokeObjectURL(address);
     },

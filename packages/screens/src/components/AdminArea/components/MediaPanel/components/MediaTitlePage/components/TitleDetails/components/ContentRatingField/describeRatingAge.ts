@@ -1,5 +1,5 @@
-import { certificationAge } from '@ValenceCore/functions/certificationAge';
-import { say } from '@ValenceI18n/say';
+import { certificationAge } from "@ValenceCore/functions/certificationAge";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says what age a content rating is for in a country, so a rating is never picked without seeing
@@ -17,8 +17,8 @@ const describeRatingAge = (region: string, rating: string): string | null => {
   }
 
   return age === 0
-    ? say('screens.adminArea.contentRatingField.forEveryone')
-    : say('screens.adminArea.contentRatingField.forAgeAndOver', { age: age.toString() });
+    ? t("screens.adminArea.contentRatingField.forEveryone")
+    : t("screens.adminArea.contentRatingField.forAgeAndOver", { age: age.toString() });
 };
 
 export { describeRatingAge };

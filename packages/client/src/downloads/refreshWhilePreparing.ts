@@ -1,4 +1,4 @@
-import type { Download } from '@ValenceContracts/schemas/Download';
+import type { Download } from "@ValenceContracts/schemas/Download";
 
 const WHILE_PREPARING_MS = 10_000;
 
@@ -11,7 +11,7 @@ const WHILE_PREPARING_MS = 10_000;
  */
 const refreshWhilePreparing = (downloads: readonly Download[] | undefined): number | false =>
   (downloads ?? []).some(
-    (download) => download.state === 'queued' || download.state === 'preparing',
+    (download) => download.state === "queued" || download.state === "preparing",
   )
     ? WHILE_PREPARING_MS
     : false;

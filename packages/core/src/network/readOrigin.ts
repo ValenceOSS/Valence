@@ -8,7 +8,7 @@
 const readOrigin = (typed: string): string | null => {
   const parsed = URL.parse(typed.trim());
 
-  return parsed === null || (parsed.protocol !== 'http:' && parsed.protocol !== 'https:')
+  return parsed === null || (parsed.protocol !== "http:" && parsed.protocol !== "https:")
     ? null
     : parsed.origin;
 };

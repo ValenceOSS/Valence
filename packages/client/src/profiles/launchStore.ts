@@ -1,5 +1,5 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 const remembered = new Map<string, string>();
 

@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import {
   CloudAlert as CloudAlertIcon,
   FileAlert as FileAlertIcon,
   ShieldAlert as ShieldAlertIcon,
   SquarePlayOff as SquarePlayOffIcon,
   TriangleAlert as TriangleAlertIcon,
-} from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import type { PlaybackProblemGroup } from '@ValenceContracts/schemas/PlaybackProblem';
-import type { ProblemScreenProps } from './ProblemScreen.types';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import type { PlaybackProblemGroup } from "@ValenceContracts/schemas/PlaybackProblem";
+import type { ProblemScreenProps } from "./ProblemScreen.types";
+import { t } from "@ValenceI18n/t";
 
 const ICONS: Readonly<Record<PlaybackProblemGroup, typeof FileAlertIcon>> = {
   file: FileAlertIcon,
@@ -53,7 +53,7 @@ const ProblemScreen = ({ problem, details, onRetry, onSignIn }: ProblemScreenPro
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 z-30 grid place-items-center bg-shade/90 px-6 text-center text-on-scrim supports-[backdrop-filter:blur(1px)]:bg-shade/55 supports-[backdrop-filter:blur(1px)]:backdrop-blur-[40px] supports-[backdrop-filter:blur(1px)]:backdrop-saturate-125"
+          className="absolute inset-0 z-30 grid place-items-center bg-void/90 px-6 text-center text-(--player-ink) supports-[backdrop-filter:blur(1px)]:bg-void/55 supports-[backdrop-filter:blur(1px)]:backdrop-blur-[40px] supports-[backdrop-filter:blur(1px)]:backdrop-saturate-125"
         >
           <motion.div
             initial={prefersReducedMotion ? false : { y: 8, opacity: 0 }}
@@ -61,33 +61,32 @@ const ProblemScreen = ({ problem, details, onRetry, onSignIn }: ProblemScreenPro
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="flex max-w-xl flex-col items-center"
           >
-            <span className="mb-5 grid size-15 place-items-center rounded-full border border-overlay-line bg-overlay backdrop-blur-md">
+            <span className="mb-5 grid size-15 place-items-center rounded-full border border-(--glass-edge) bg-(--glass-fill) backdrop-blur-md">
               <Icon of={ICONS[problem.group]} size={28} />
             </span>
 
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{problem.heading}</h2>
 
-            <p className="mt-2.5 text-base font-medium text-on-scrim/70 sm:text-lg">
+            <p className="mt-2.5 text-base font-medium text-(--player-ink-soft) sm:text-lg">
               {problem.line}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              {problem.action === 'retry' && onRetry !== undefined ? (
-                <Button variant="confirm" size="lg" isPill onClick={onRetry}>
-                  {say('common.tryAgain')}
+              {problem.action === "retry" && onRetry !== undefined ? (
+                <Button variant="primary" size="lg" shape="pill" onClick={onRetry}>
+                  {t("common.tryAgain")}
                 </Button>
               ) : null}
 
-              {problem.action === 'signIn' && onSignIn !== undefined ? (
-                <Button variant="confirm" size="lg" isPill onClick={onSignIn}>
-                  {say('screens.profileGate.signIn')}
+              {problem.action === "signIn" && onSignIn !== undefined ? (
+                <Button variant="primary" size="lg" shape="pill" onClick={onSignIn}>
+                  {t("screens.profileGate.signIn")}
                 </Button>
               ) : null}
 
               <Button
-                variant="overlay"
-                size="md"
-                isPill
+                variant="glass"
+                shape="pill"
                 onClick={() => {
                   void navigator.clipboard.writeText(details).then(
                     () => {
@@ -100,14 +99,12 @@ const ProblemScreen = ({ problem, details, onRetry, onSignIn }: ProblemScreenPro
                   );
                 }}
               >
-                {isCopied
-                  ? say('common.copied')
-                  : say('client.playback.playbackProblems.copyDetails')}
+                {isCopied ? t("common.copied") : t("client.playback.playbackProblems.copyDetails")}
               </Button>
             </div>
 
-            <p className="mt-5 text-xs font-semibold tracking-wide text-on-scrim/50">
-              {say('client.playback.playbackProblems.errorCode', { code: problem.code.toString() })}
+            <p className="mt-5 text-xs font-semibold tracking-wide text-(--player-ink-soft)">
+              {t("client.playback.playbackProblems.errorCode", { code: problem.code.toString() })}
             </p>
           </motion.div>
         </motion.div>
@@ -116,6 +113,6 @@ const ProblemScreen = ({ problem, details, onRetry, onSignIn }: ProblemScreenPro
   );
 };
 
-ProblemScreen.displayName = 'ProblemScreen';
+ProblemScreen.displayName = "ProblemScreen";
 
 export { ProblemScreen };

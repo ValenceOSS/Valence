@@ -1,10 +1,10 @@
-import { withFrameQuery } from '@ValenceContracts/functions/withFrameQuery';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { HouseholdSchema, OnboardingSchema } from '@ValenceContracts/schemas/Household';
-import type { Household, HouseholdRequest, Onboarding } from '@ValenceContracts/schemas/Household';
-import { say } from '@ValenceI18n/say';
+import { withFrameQuery } from "@ValenceContracts/functions/withFrameQuery";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { HouseholdSchema, OnboardingSchema } from "@ValenceContracts/schemas/Household";
+import type { Household, HouseholdRequest, Onboarding } from "@ValenceContracts/schemas/Household";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The household, and whether anybody has finished setting it up.
@@ -12,7 +12,7 @@ import { say } from '@ValenceI18n/say';
  * @returns What the household is, and whether it is set up.
  */
 const fetchOnboarding = async (): Promise<Onboarding> =>
-  readFromServer('/api/account/onboarding', OnboardingSchema);
+  readFromServer("/api/account/onboarding", OnboardingSchema);
 
 /**
  * Changes what the household is called, or what it is drawn with.
@@ -21,10 +21,10 @@ const fetchOnboarding = async (): Promise<Onboarding> =>
  * @returns The household as it now stands, or null where the change was refused.
  */
 const saveHousehold = async (request: HouseholdRequest): Promise<Household | null> => {
-  const response = await fetch('/api/account', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/account", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(request),
   }).catch(() => null);
 
@@ -46,15 +46,15 @@ const uploadHouseholdPhoto = async (
   file: File,
   frame: PhotoFrame | null = null,
 ): Promise<string | null> => {
-  const response = await fetch(withFrameQuery('/api/account/photo', frame), {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': file.type },
+  const response = await fetch(withFrameQuery("/api/account/photo", frame), {
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": file.type },
     body: file,
   }).catch(() => null);
 
   if (response === null) {
-    return say('common.thatPictureCouldNotBeSent');
+    return t("common.thatPictureCouldNotBeSent");
   }
 
   if (response.ok) {
@@ -63,7 +63,7 @@ const uploadHouseholdPhoto = async (
 
   const said = RefusalSchema.safeParse(await response.json().catch(() => null));
 
-  return said.success ? said.data.error : say('common.thatPictureCouldNotBeUsed');
+  return said.success ? said.data.error : t("common.thatPictureCouldNotBeUsed");
 };
 
 /**
@@ -75,9 +75,9 @@ const uploadHouseholdPhoto = async (
  * @returns Whether it was recorded.
  */
 const finishOnboarding = async (): Promise<boolean> => {
-  const response = await fetch('/api/account/onboarding', {
-    method: 'POST',
-    credentials: 'same-origin',
+  const response = await fetch("/api/account/onboarding", {
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;

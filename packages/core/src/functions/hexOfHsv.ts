@@ -17,9 +17,9 @@ const hexOfHsv = (hue: number, saturation: number, brightness: number): string =
     .map((part) =>
       Math.round(part * 255)
         .toString(16)
-        .padStart(2, '0'),
+        .padStart(2, "0"),
     )
-    .join('')}`;
+    .join("")}`;
 };
 
 export { hexOfHsv };

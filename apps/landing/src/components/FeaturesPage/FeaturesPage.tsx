@@ -1,6 +1,6 @@
-import { LandingPageHero } from '@ValenceLanding/components/LandingPageHero/LandingPageHero';
-import { FEATURE_GROUPS } from '@ValenceLanding/content/features/FEATURE_GROUPS';
-import { FeaturesTable } from '@ValenceLanding/components/FeaturesPage/components/FeaturesTable/FeaturesTable';
+import { LandingPageHero } from "@ValenceLanding/components/LandingPageHero/LandingPageHero";
+import { FEATURE_GROUPS } from "@ValenceLanding/content/features/FEATURE_GROUPS";
+import { FeaturesTable } from "@ValenceLanding/components/FeaturesPage/components/FeaturesTable/FeaturesTable";
 const FEATURE_COUNT = FEATURE_GROUPS.reduce((sum, group) => sum + group.features.length, 0);
 
 /**
@@ -25,6 +25,6 @@ const FeaturesPage = () => (
   </>
 );
 
-FeaturesPage.displayName = 'FeaturesPage';
+FeaturesPage.displayName = "FeaturesPage";
 
 export { FeaturesPage };

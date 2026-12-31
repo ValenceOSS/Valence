@@ -1,5 +1,5 @@
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
-import { say } from '@ValenceI18n/say';
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Names a chapter by the title its file gives it, or by its number where it gives none.
@@ -9,9 +9,9 @@ import { say } from '@ValenceI18n/say';
  * @returns What to call it.
  */
 const nameOfChapter = (chapter: VideoChapter, number: number): string => {
-  const title = chapter.title?.trim() ?? '';
+  const title = chapter.title?.trim() ?? "";
 
-  return title === '' ? say('server.books.chapterNumbered', { number: number.toString() }) : title;
+  return title === "" ? t("server.books.chapterNumbered", { number: number.toString() }) : title;
 };
 
 export { nameOfChapter };

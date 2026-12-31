@@ -1,44 +1,44 @@
-import { askersOf } from '@ValenceContracts/functions/askersOf';
-import { describeAskers } from '@ValenceClient/requests/describeAskers';
-import { useEffect } from 'react';
-import { Linking, StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { useQueryClient } from '@tanstack/react-query';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { mayBeInTheLibrary } from '@ValenceClient/requests/mayBeInTheLibrary';
-import { describeRequestBadge } from '@ValenceClient/requests/describeRequestBadge';
-import { describeRequestProgress } from '@ValenceClient/requests/describeRequestProgress';
-import { progressOfRequest } from '@ValenceClient/requests/progressOfRequest';
-import { describeDownloadLine } from '@ValenceClient/requests/describeDownloadLine';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { ABadge } from '@ValenceMobile/components/ABadge/ABadge';
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
-import { CircleCheck, CircleX, Clock, TriangleAlert } from '@keyline-icons/react-native/fill';
-import type { ABadgeTone } from '@ValenceMobile/components/ABadge/ABadge.types';
-import type { StatusTone } from '@ValenceClient/status/StatusTone';
-import { ARequesterFaces } from '@ValenceMobile/components/TheSearch/components/ARequest/components/ARequesterFaces/ARequesterFaces';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { HowFar } from '@ValenceMobile/components/HowFar/HowFar';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { whatAPhoneAsksFor } from '@ValenceMobile/components/TheSearch/whatAPhoneAsksFor';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { pictureOnThisServer } from '@ValenceMobile/platform/pictureOnThisServer';
-import type { ARequestProps } from './ARequest.types';
-import { say } from '@ValenceI18n/say';
+import { askersOf } from "@ValenceContracts/functions/askersOf";
+import { describeAskers } from "@ValenceClient/requests/describeAskers";
+import { useEffect } from "react";
+import { Linking, StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { useQueryClient } from "@tanstack/react-query";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { mayBeInTheLibrary } from "@ValenceClient/requests/mayBeInTheLibrary";
+import { describeRequestBadge } from "@ValenceClient/requests/describeRequestBadge";
+import { describeRequestProgress } from "@ValenceClient/requests/describeRequestProgress";
+import { progressOfRequest } from "@ValenceClient/requests/progressOfRequest";
+import { describeDownloadLine } from "@ValenceClient/requests/describeDownloadLine";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { ABadge } from "@ValenceMobile/components/ABadge/ABadge";
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
+import { CircleCheck, CircleX, Clock, TriangleAlert } from "@keyline-icons/react-native/fill";
+import type { ABadgeTone } from "@ValenceMobile/components/ABadge/ABadge.types";
+import type { StatusTone } from "@ValenceClient/status/StatusTone";
+import { ARequesterFaces } from "@ValenceMobile/components/TheSearch/components/ARequest/components/ARequesterFaces/ARequesterFaces";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { HowFar } from "@ValenceMobile/components/HowFar/HowFar";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { whatAPhoneAsksFor } from "@ValenceMobile/components/TheSearch/whatAPhoneAsksFor";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
+import type { ARequestProps } from "./ARequest.types";
+import { t } from "@ValenceI18n/t";
 
 const POSTER_WIDE = 88;
 
 const TONES = {
-  waiting: 'busy',
-  busy: 'busy',
-  warning: 'busy',
-  success: 'success',
-  danger: 'danger',
-  quiet: 'quiet',
-  ended: 'quiet',
+  waiting: "busy",
+  busy: "busy",
+  warning: "busy",
+  success: "success",
+  danger: "danger",
+  quiet: "quiet",
+  ended: "quiet",
 } as const satisfies Record<StatusTone, ABadgeTone>;
 
-const EXPLAINED: ReadonlySet<StatusTone> = new Set(['danger', 'warning', 'waiting']);
+const EXPLAINED: ReadonlySet<StatusTone> = new Set(["danger", "warning", "waiting"]);
 
 const MARKS: Partial<Record<StatusTone, AGlyph>> = {
   success: CircleCheck,
@@ -48,15 +48,15 @@ const MARKS: Partial<Record<StatusTone, AGlyph>> = {
 };
 
 const styles = StyleSheet.create({
-  askers: { alignItems: 'center', flexDirection: 'row', gap: 8, marginTop: 2 },
+  askers: { alignItems: "center", flexDirection: "row", gap: 8, marginTop: 2 },
   askersSaid: { flexShrink: 1 },
-  card: { borderRadius: 20, flexDirection: 'row', gap: 14, padding: 12 },
-  fix: { alignSelf: 'flex-start', marginTop: 4 },
+  card: { borderRadius: 20, flexDirection: "row", gap: 14, padding: 12 },
+  fix: { alignSelf: "flex-start", marginTop: 4 },
   poster: { borderRadius: 12, height: POSTER_WIDE * 1.5, width: POSTER_WIDE },
-  head: { alignItems: 'flex-start', flexDirection: 'row', gap: 8 },
+  head: { alignItems: "flex-start", flexDirection: "row", gap: 8 },
   named: { flex: 1 },
   top: { gap: 8 },
-  words: { flex: 1, gap: 12, justifyContent: 'space-between' },
+  words: { flex: 1, gap: 12, justifyContent: "space-between" },
 });
 
 /**
@@ -79,11 +79,11 @@ const styles = StyleSheet.create({
  */
 const ARequest = ({ request, progress, me, faces, onAsk }: ARequestProps) => {
   const colours = useTheColours();
-  const cardColour = colours.surface === theColours.dark.surface ? '#1c1c1e' : '#ffffff';
+  const cardColour = colours.surface === theColours.dark.surface ? "#1c1c1e" : "#ffffff";
   const askers = askersOf(request);
   const badge = describeRequestBadge(request);
   const across = describeRequestProgress(request);
-  const going = request.state === 'downloading' ? progressOfRequest(request, progress) : null;
+  const going = request.state === "downloading" ? progressOfRequest(request, progress) : null;
   const saidOfGoing = going === null ? null : describeDownloadLine(going);
   const { kind, tmdbId } = request;
   const openAs =
@@ -132,7 +132,7 @@ const ARequest = ({ request, progress, me, faces, onAsk }: ARequestProps) => {
           </View>
 
           {badge.detail === null || !EXPLAINED.has(badge.tone) ? null : (
-            <Words size="small" tone={badge.tone === 'danger' ? 'danger' : 'muted'} lines={2}>
+            <Words size="small" tone={badge.tone === "danger" ? "danger" : "muted"} lines={2}>
               {badge.detail}
             </Words>
           )}
@@ -146,7 +146,7 @@ const ARequest = ({ request, progress, me, faces, onAsk }: ARequestProps) => {
           {going === null ? null : (
             <HowFar
               fraction={going.progress}
-              label={say('common.howFarTitleHasDownloaded', { title: request.title })}
+              label={t("common.howFarTitleHasDownloaded", { title: request.title })}
             />
           )}
 
@@ -172,13 +172,13 @@ const ARequest = ({ request, progress, me, faces, onAsk }: ARequestProps) => {
           <View style={styles.fix}>
             <Button
               tone="bare"
-              label={say('common.howToFixThis')}
+              label={t("common.howToFixThis")}
               onPress={() => {
                 void Linking.openURL(help);
               }}
             >
               <Words size="small" tone="accent">
-                {say('common.howToFixThis')}
+                {t("common.howToFixThis")}
               </Words>
             </Button>
           </View>
@@ -202,6 +202,6 @@ const ARequest = ({ request, progress, me, faces, onAsk }: ARequestProps) => {
   );
 };
 
-ARequest.displayName = 'ARequest';
+ARequest.displayName = "ARequest";
 
 export { ARequest };

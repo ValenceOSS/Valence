@@ -1,12 +1,11 @@
-import { Icon } from '@ValenceUI/Icon';
-import { Users as UsersIcon } from '@keyline-icons/react';
-import { useEffect, useRef, useState } from 'react';
-import { PopoverPanel } from '@ValenceUI/PopoverPanel';
-import { Button } from '@ValenceUI/Button';
-import { PartyPanel } from '@ValenceScreens/components/PartyPanel/PartyPanel';
-import { PLAYER_MENU_OFFSET } from '@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET';
-import type { PartyMenuProps } from './PartyMenu.types';
-import { say } from '@ValenceI18n/say';
+import { Users as UsersIcon } from "@keyline-icons/react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { PartyPanel } from "@ValenceScreens/components/PartyPanel/PartyPanel";
+import { PLAYER_MENU_OFFSET } from "@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET";
+import type { PartyMenuProps } from "./PartyMenu.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The watch party, from the player's own bar: who is in it and what they may do while it is running,
@@ -86,40 +85,45 @@ const PartyMenu = ({
   }, [partyId, startedHere, isHidden, onOpenChange]);
 
   return (
-    <PopoverPanel
-      tone="default"
-      isPill
+    <Popover
+      side="top"
+      align="end"
       offset={PLAYER_MENU_OFFSET}
-      label={
-        party === null
-          ? say('common.partyMenu.watchParty')
-          : say('common.partyMenu.watchPartyCountInTheParty', {
-              count: party.members.length.toString(),
-            })
-      }
-      heading={say('common.partyMenu.watchParty')}
-      isDisabled={isDisabled}
-      isOpen={isOpen}
+      label={t("common.partyMenu.watchParty")}
+      {...(party === null ? { title: t("common.partyMenu.watchParty") } : {})}
+      open={isOpen && !isDisabled}
       onOpenChange={show}
+      className="max-w-[min(26rem,calc(100vw-24px))]"
       trigger={
-        party === null ? <Icon of={UsersIcon} size={20} /> : <Icon of={UsersIcon} size={20} />
+        <Button
+          variant="glass"
+          shape="pill"
+          icon={UsersIcon}
+          disabled={isDisabled}
+          label={
+            party === null
+              ? t("common.partyMenu.watchParty")
+              : t("common.partyMenu.watchPartyCountInTheParty", {
+                  count: party.members.length.toString(),
+                })
+          }
+        />
       }
-      className="mb-7.5"
     >
       {party === null ? (
-        <div className="flex w-96 max-w-[calc(100vw-3rem)] flex-col gap-3 px-1 text-text">
-          <p className="text-xs leading-relaxed text-text-muted">
-            {say('common.partyMenu.watchThisWithOtherPeopleHere')}
+        <div className="flex w-80 max-w-full flex-col gap-3 text-text">
+          <p className="text-sm leading-relaxed text-muted">
+            {t("common.partyMenu.watchThisWithOtherPeopleHere")}
           </p>
 
           <Button
-            variant="secondary"
-            size="sm"
+            variant="primary"
+            icon={UsersIcon}
             onClick={() => {
               onOpen?.();
             }}
           >
-            {say('common.partyMenu.startAWatchParty')}
+            {t("common.partyMenu.startAWatchParty")}
           </Button>
         </div>
       ) : (
@@ -141,10 +145,10 @@ const PartyMenu = ({
           {...(onCopyInvitation === undefined ? {} : { onCopyInvitation })}
         />
       )}
-    </PopoverPanel>
+    </Popover>
   );
 };
 
-PartyMenu.displayName = 'PartyMenu';
+PartyMenu.displayName = "PartyMenu";
 
 export { PartyMenu };

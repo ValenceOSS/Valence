@@ -1,44 +1,43 @@
-import { useEffect, useRef } from 'react';
-import { useQueries } from '@tanstack/react-query';
-import { useForm } from '@tanstack/react-form';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { cn } from '@ValenceUI/cn';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { Badge } from '@ValenceUI/Badge';
-import { SectionIndex } from '@ValenceUI/SectionIndex';
-import { notify } from '@ValenceUI/notify';
-import { sortKeyOf } from '@ValenceCore/functions/sortKeyOf';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { FIELDS_OF_KIND } from '@ValenceContracts/schemas/TitleEdit';
-import { TITLE_VALUE_FIELDS } from '@ValenceContracts/schemas/TitleList';
-import { textOfValue } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/textOfValue';
-import { savesAfterMs } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/savesAfterMs';
-import { useTitleChange } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/useTitleChange';
-import { TITLE_FIELD_CARDS } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/TITLE_FIELD_CARDS';
-import { MetadataField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/MetadataField/MetadataField';
-import { CatalogueIdRow } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/CatalogueIdRow/CatalogueIdRow';
-import type { TitleField, TitleMetadata, TitleValue } from '@ValenceContracts/schemas/TitleEdit';
-import type { TitleFormProps } from './TitleForm.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { useEffect, useRef } from "react";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { useQueries } from "@tanstack/react-query";
+import { useForm } from "@tanstack/react-form";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { SectionIndex } from "@ValenceLabs/core/components/SectionIndex/SectionIndex";
+import { sortKeyOf } from "@ValenceCore/functions/sortKeyOf";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { FIELDS_OF_KIND } from "@ValenceContracts/schemas/TitleEdit";
+import { TITLE_VALUE_FIELDS } from "@ValenceContracts/schemas/TitleList";
+import { textOfValue } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/textOfValue";
+import { savesAfterMs } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/savesAfterMs";
+import { useTitleChange } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/useTitleChange";
+import { TITLE_FIELD_CARDS } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/TITLE_FIELD_CARDS";
+import { MetadataField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/MetadataField/MetadataField";
+import { CatalogueIdRow } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/CatalogueIdRow/CatalogueIdRow";
+import type { TitleField, TitleMetadata, TitleValue } from "@ValenceContracts/schemas/TitleEdit";
+import type { TitleFormProps } from "./TitleForm.types";
+import { t } from "@ValenceI18n/t";
 
-const FULL_WIDTH: readonly TitleField[] = ['tagline', 'overview', 'note'];
+const FULL_WIDTH: readonly TitleField[] = ["tagline", "overview", "note"];
 
-const ANIME_ONLY: readonly TitleField[] = ['anilistId', 'malId'];
+const ANIME_ONLY: readonly TitleField[] = ["anilistId", "malId"];
 
 const HALF_WIDTH: readonly TitleField[] = [
-  'title',
-  'originalTitle',
-  'sortTitle',
-  'genres',
-  'tags',
-  'studios',
-  'networks',
-  'trailer',
-  'countries',
-  'creators',
-  'directors',
-  'writers',
+  "title",
+  "originalTitle",
+  "sortTitle",
+  "genres",
+  "tags",
+  "studios",
+  "networks",
+  "trailer",
+  "countries",
+  "creators",
+  "directors",
+  "writers",
 ];
 
 const EVERY_FIELD: readonly TitleField[] = TITLE_FIELD_CARDS.flatMap((card) => card.fields);
@@ -55,14 +54,14 @@ const EVERY_FIELD: readonly TitleField[] = TITLE_FIELD_CARDS.flatMap((card) => c
  */
 const widthOf = (field: TitleField, fields: readonly TitleField[]): string =>
   cn(
-    'min-w-0 grow',
-    FULL_WIDTH.includes(field) || (field === 'studios' && !fields.includes('networks'))
-      ? 'basis-full'
-      : field === 'certifications'
-        ? 'basis-[26rem] has-[[data-open]]:basis-full'
+    "min-w-0 grow",
+    FULL_WIDTH.includes(field) || (field === "studios" && !fields.includes("networks"))
+      ? "basis-full"
+      : field === "certifications"
+        ? "basis-[26rem] has-[[data-open]]:basis-full"
         : HALF_WIDTH.includes(field)
-          ? 'basis-[22rem]'
-          : 'basis-[11rem]',
+          ? "basis-[22rem]"
+          : "basis-[11rem]",
   );
 
 /**
@@ -141,7 +140,7 @@ const TitleForm = ({
       }
 
       if (!outcome.isSaved) {
-        notify.failed(outcome.reason);
+        failed(outcome.reason);
         form.setFieldValue(field, serverNow.current[field] ?? null, {
           dontRunListeners: true,
           dontUpdateMeta: true,
@@ -181,7 +180,7 @@ const TitleForm = ({
     const changed = fields.filter((field) => {
       const source = metadata.fields[field]?.source;
 
-      return source === 'edited' || source === 'locked';
+      return source === "edited" || source === "locked";
     }).length;
 
     return fields.length === 0 ? [] : [{ card, fields, changed, id: `title-${card.id}` }];
@@ -217,10 +216,10 @@ const TitleForm = ({
             {...(metadata.certificationRegion === undefined
               ? {}
               : { region: metadata.certificationRegion })}
-            {...(field === 'sortTitle'
+            {...(field === "sortTitle"
               ? { placeholder: sortKeyOf(textOfValue(metadata.fields.title?.value ?? null)) }
-              : field === 'trailer'
-                ? { placeholder: say('screens.adminArea.titleDetails.aYouTubeLinkOrVideoId') }
+              : field === "trailer"
+                ? { placeholder: t("screens.adminArea.titleDetails.aYouTubeLinkOrVideoId") }
                 : {})}
             isLabelHidden={fields.length === 1}
             className={widthOf(field, fields)}
@@ -231,22 +230,22 @@ const TitleForm = ({
   };
 
   const changedNote = (count: number) =>
-    count === 0 ? undefined : sayCount('client.admin.describeScanResult.changed', count);
+    count === 0 ? undefined : t("client.admin.describeScanResult.changed", { count });
 
   return (
     <div className="@container min-w-0">
       <div className="flex flex-col gap-5 @5xl:grid @5xl:grid-cols-[13rem_minmax(0,1fr)] @5xl:gap-8">
         <SectionIndex
-          label={say('screens.adminArea.titleDetails.sectionsOfTheDetails')}
+          label={t("screens.adminArea.titleDetails.sectionsOfTheDetails")}
           sections={[
             ...sections.map(({ card, changed, id }) => {
               const note = changedNote(changed);
 
               return { id, label: card.title, ...(note === undefined ? {} : { note }) };
             }),
-            ...(after === undefined ? [] : [{ id: 'title-after', label: after.label }]),
+            ...(after === undefined ? [] : [{ id: "title-after", label: after.label }]),
           ]}
-          className="sticky top-[calc(var(--valence-window-bar,0px)+var(--admin-chrome,3.5rem)+1rem)] hidden self-start pt-1.5 @5xl:flex"
+          className="sticky top-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,3.5rem)+1rem)] hidden self-start pt-1.5 @5xl:flex"
         />
 
         <div className="flex min-w-0 flex-col gap-5">
@@ -257,9 +256,9 @@ const TitleForm = ({
               <div
                 key={card.id}
                 id={id}
-                className="scroll-mt-[calc(var(--valence-window-bar,0px)+var(--admin-chrome,3.5rem)+1rem)]"
+                className="scroll-mt-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,3.5rem)+1rem)]"
               >
-                <PanelCard
+                <Card
                   title={card.title}
                   {...(note === undefined && card.about === undefined
                     ? {}
@@ -273,7 +272,7 @@ const TitleForm = ({
                             )}
                             {card.about === undefined ? null : (
                               <PanelCardInfo
-                                label={say('screens.adminArea.statStrip.aboutLabel', {
+                                label={t("screens.adminArea.statStrip.aboutLabel", {
                                   label: card.title,
                                 })}
                                 detail={card.about}
@@ -284,18 +283,18 @@ const TitleForm = ({
                       })}
                 >
                   <div className="flex flex-wrap gap-x-4 gap-y-5">
-                    {card.id === 'ids' && (kind === 'film' || kind === 'show') ? (
+                    {card.id === "ids" && (kind === "film" || kind === "show") ? (
                       <div className="min-w-0 grow basis-[22rem]">
                         <CatalogueIdRow
                           subjectKey={metadata.subject.key}
-                          isShow={kind === 'show'}
+                          isShow={kind === "show"}
                           {...(onFixMatch === undefined ? {} : { onFixMatch })}
                         />
                       </div>
                     ) : null}
                     {fields.map((field) => fieldOf(field, fields))}
                   </div>
-                </PanelCard>
+                </Card>
               </div>
             );
           })}
@@ -303,7 +302,7 @@ const TitleForm = ({
           {after === undefined ? null : (
             <div
               id="title-after"
-              className="scroll-mt-[calc(var(--valence-window-bar,0px)+var(--admin-chrome,3.5rem)+1rem)]"
+              className="scroll-mt-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,3.5rem)+1rem)]"
             >
               {after.content}
             </div>
@@ -314,6 +313,6 @@ const TitleForm = ({
   );
 };
 
-TitleForm.displayName = 'TitleForm';
+TitleForm.displayName = "TitleForm";
 
 export { TitleForm };

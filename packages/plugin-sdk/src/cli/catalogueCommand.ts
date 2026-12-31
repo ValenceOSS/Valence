@@ -1,12 +1,12 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
-import type { Catalogue, CatalogueVersion } from '@ValenceSDK/package/CatalogueSchema';
-import { CatalogueSchema } from '@ValenceSDK/package/CatalogueSchema';
-import { readPluginPackage } from '@ValenceSDK/package/readPluginPackage';
-import { sha256Of } from '@ValenceSDK/package/sha256Of';
-import { compareVersions } from '@ValenceSDK/package/compareVersions';
-import { signBytes } from '@ValenceSDK/package/signBytes';
-import { fillTemplate } from './fillTemplate';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, join } from "node:path";
+import type { Catalogue, CatalogueVersion } from "@ValenceSDK/package/CatalogueSchema";
+import { CatalogueSchema } from "@ValenceSDK/package/CatalogueSchema";
+import { readPluginPackage } from "@ValenceSDK/package/readPluginPackage";
+import { sha256Of } from "@ValenceSDK/package/sha256Of";
+import { compareVersions } from "@ValenceSDK/package/compareVersions";
+import { signBytes } from "@ValenceSDK/package/signBytes";
+import { fillTemplate } from "./fillTemplate";
 
 const MOST_EARLIER_VERSIONS = 20;
 
@@ -34,10 +34,10 @@ type CatalogueOptions = {
  */
 const catalogueCommand = (options: CatalogueOptions): Catalogue => {
   const files = readdirSync(options.packagesDirectory)
-    .filter((name) => name.endsWith('.vplugin'))
+    .filter((name) => name.endsWith(".vplugin"))
     .sort();
 
-  mkdirSync(join(options.outDirectory, 'icons'), { recursive: true });
+  mkdirSync(join(options.outDirectory, "icons"), { recursive: true });
 
   const packed = files.map((file) => {
     const bytes = readFileSync(join(options.packagesDirectory, file));
@@ -62,8 +62,8 @@ const catalogueCommand = (options: CatalogueOptions): Catalogue => {
       version: manifest.version,
       apiVersion: manifest.apiVersion,
       kinds: [
-        ...(manifest.entry === undefined ? [] : (['extension'] as const)),
-        ...(manifest.contributes.themes.length === 0 ? [] : (['theme'] as const)),
+        ...(manifest.entry === undefined ? [] : (["extension"] as const)),
+        ...(manifest.contributes.themes.length === 0 ? [] : (["theme"] as const)),
       ],
       permissions: manifest.permissions,
       packageUrl: fillTemplate(options.packageUrl, holes),
@@ -90,12 +90,12 @@ const catalogueCommand = (options: CatalogueOptions): Catalogue => {
     );
 
     if (newest === undefined) {
-      throw new Error('A plugin with no versions cannot be listed.');
+      throw new Error("A plugin with no versions cannot be listed.");
     }
 
     const twice = rest.find(
       (each, at) =>
-        compareVersions(each.version, (at === 0 ? newest : rest[at - 1])?.version ?? '') === 0,
+        compareVersions(each.version, (at === 0 ? newest : rest[at - 1])?.version ?? "") === 0,
     );
 
     if (twice !== undefined) {
@@ -117,8 +117,8 @@ const catalogueCommand = (options: CatalogueOptions): Catalogue => {
 
     if (iconBytes !== undefined && iconFile !== undefined) {
       writeFileSync(
-        join(options.outDirectory, 'icons', iconFile),
-        Buffer.from(iconBytes, 'base64'),
+        join(options.outDirectory, "icons", iconFile),
+        Buffer.from(iconBytes, "base64"),
       );
     }
 
@@ -132,9 +132,9 @@ const catalogueCommand = (options: CatalogueOptions): Catalogue => {
   });
   const text = `${JSON.stringify(catalogue, null, 2)}\n`;
 
-  writeFileSync(join(options.outDirectory, 'catalogue.json'), text);
+  writeFileSync(join(options.outDirectory, "catalogue.json"), text);
   writeFileSync(
-    join(options.outDirectory, 'catalogue.json.sig'),
+    join(options.outDirectory, "catalogue.json.sig"),
     `${signBytes(Buffer.from(text), options.privateKeyPem)}\n`,
   );
 

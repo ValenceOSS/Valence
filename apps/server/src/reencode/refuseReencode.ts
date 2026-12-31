@@ -1,9 +1,9 @@
-import { wouldGainNothing } from '@ValenceCore/functions/wouldGainNothing';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { ReencodeRefusal, ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
-import { saying } from '@ValenceI18n/saying';
+import { wouldGainNothing } from "@ValenceCore/functions/wouldGainNothing";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { ReencodeRefusal, ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
+import { toMessage } from "@ValenceI18n/toMessage";
 
-const CANNOT_CARRY_SUBTITLES = new Set(['avi', 'm2ts']);
+const CANNOT_CARRY_SUBTITLES = new Set(["avi", "m2ts"]);
 
 type ReencodeConditions = {
   item: MediaItem;
@@ -49,49 +49,49 @@ const refuseReencode = ({
 }: ReencodeConditions): ReencodeRefusal | null => {
   if (isAlreadyUnderWay) {
     return {
-      code: 'AlreadyUnderWay',
-      detail: saying('server.reencode.refuseReencode.thisOneIsAlreadyQueuedOr'),
+      code: "AlreadyUnderWay",
+      detail: toMessage("server.reencode.refuseReencode.thisOneIsAlreadyQueuedOr"),
     };
   }
 
   if (isBeingWatched) {
     return {
-      code: 'BeingWatched',
-      detail: saying('server.reencode.refuseReencode.somebodyIsWatchingThisNowReplacing'),
+      code: "BeingWatched",
+      detail: toMessage("server.reencode.refuseReencode.somebodyIsWatchingThisNowReplacing"),
     };
   }
 
   if (!isFolderWritable) {
     return {
-      code: 'FolderIsReadOnly',
-      detail: saying('server.reencode.refuseReencode.valenceCannotWriteToTheFolder'),
+      code: "FolderIsReadOnly",
+      detail: toMessage("server.reencode.refuseReencode.valenceCannotWriteToTheFolder"),
     };
   }
 
-  if (isSplit && settings.mode !== 'keep') {
+  if (isSplit && settings.mode !== "keep") {
     return {
-      code: 'SplitFilm',
-      detail: saying('server.reencode.refuseReencode.thisFilmIsSplitAcrossSeveral'),
+      code: "SplitFilm",
+      detail: toMessage("server.reencode.refuseReencode.thisFilmIsSplitAcrossSeveral"),
     };
   }
 
   if (isAlreadyKept) {
     return {
-      code: 'AlreadyKept',
-      detail: saying('server.reencode.refuseReencode.thisCopyIsAlreadyKept'),
+      code: "AlreadyKept",
+      detail: toMessage("server.reencode.refuseReencode.thisCopyIsAlreadyKept"),
     };
   }
 
   if (takenName !== null) {
     return {
-      code: 'NameIsTaken',
-      detail: saying('server.reencode.refuseReencode.aFileOfThatNameIsAlready', {
+      code: "NameIsTaken",
+      detail: toMessage("server.reencode.refuseReencode.aFileOfThatNameIsAlready", {
         fileName: takenName,
       }),
     };
   }
 
-  const keepsTheContainer = settings.mode !== 'keep' || settings.container === undefined;
+  const keepsTheContainer = settings.mode !== "keep" || settings.container === undefined;
 
   if (
     keepsTheContainer &&
@@ -99,8 +99,8 @@ const refuseReencode = ({
     CANNOT_CARRY_SUBTITLES.has(item.container.toLowerCase())
   ) {
     return {
-      code: 'SubtitlesWouldNotSurvive',
-      detail: saying('server.reencode.refuseReencode.thisFileCarriesSubtitlesThatA', {
+      code: "SubtitlesWouldNotSurvive",
+      detail: toMessage("server.reencode.refuseReencode.thisFileCarriesSubtitlesThatA", {
         container: item.container,
       }),
     };
@@ -108,11 +108,11 @@ const refuseReencode = ({
 
   if (wouldGainNothing(item, settings)) {
     return {
-      code: 'AlreadyAsSmall',
+      code: "AlreadyAsSmall",
       detail:
-        settings.mode === 'keep'
-          ? saying('server.reencode.refuseReencode.thisWouldBeTheSamePicture')
-          : saying('server.reencode.refuseReencode.thisFileIsAlreadyAtOr'),
+        settings.mode === "keep"
+          ? toMessage("server.reencode.refuseReencode.thisWouldBeTheSamePicture")
+          : toMessage("server.reencode.refuseReencode.thisFileIsAlreadyAtOr"),
     };
   }
 

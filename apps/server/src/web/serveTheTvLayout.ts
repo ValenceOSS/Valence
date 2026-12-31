@@ -1,19 +1,19 @@
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
-import { createMiddleware } from 'hono/factory';
-import { serveStatic } from '@hono/node-server/serve-static';
-import { isAppAddress } from '@ValenceServer/web/isAppAddress';
-import { LAYOUT_COOKIE } from '@ValenceCore/functions/LAYOUT_COOKIE';
-import { LAYOUT_COOKIE_SECONDS } from '@ValenceCore/functions/LAYOUT_COOKIE_SECONDS';
-import { LAYOUT_KEPT_COOKIE } from '@ValenceCore/functions/LAYOUT_KEPT_COOKIE';
-import { LAYOUT_ON_TRIAL_COOKIE } from '@ValenceCore/functions/LAYOUT_ON_TRIAL_COOKIE';
-import { layoutFor } from '@ValenceServer/web/layoutFor';
-import { isATvBrowser } from '@ValenceServer/web/isATvBrowser';
-import { withAWayBackToTheTvLayout } from '@ValenceServer/web/withAWayBackToTheTvLayout';
-import { keepForAsLongAsItShould } from '@ValenceServer/web/keepForAsLongAsItShould';
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { deleteCookie, getCookie, setCookie } from "hono/cookie";
+import { createMiddleware } from "hono/factory";
+import { serveStatic } from "@hono/node-server/serve-static";
+import { isAppAddress } from "@ValenceServer/web/isAppAddress";
+import { LAYOUT_COOKIE } from "@ValenceCore/functions/LAYOUT_COOKIE";
+import { LAYOUT_COOKIE_SECONDS } from "@ValenceCore/functions/LAYOUT_COOKIE_SECONDS";
+import { LAYOUT_KEPT_COOKIE } from "@ValenceCore/functions/LAYOUT_KEPT_COOKIE";
+import { LAYOUT_ON_TRIAL_COOKIE } from "@ValenceCore/functions/LAYOUT_ON_TRIAL_COOKIE";
+import { layoutFor } from "@ValenceServer/web/layoutFor";
+import { isATvBrowser } from "@ValenceServer/web/isATvBrowser";
+import { withAWayBackToTheTvLayout } from "@ValenceServer/web/withAWayBackToTheTvLayout";
+import { keepForAsLongAsItShould } from "@ValenceServer/web/keepForAsLongAsItShould";
 
-const PREFIX = '/tv';
+const PREFIX = "/tv";
 
 /**
  * Serves the TV layout to a television's browser at the same addresses as the web app, so nobody
@@ -43,12 +43,12 @@ const PREFIX = '/tv';
  * @returns The middleware.
  */
 const serveTheTvLayout = (root: string) => {
-  const page = join(root, 'index.html');
+  const page = join(root, "index.html");
   const files = keepForAsLongAsItShould(
     serveStatic({
       root,
       precompressed: true,
-      rewriteRequestPath: (path) => path.slice(PREFIX.length) || '/',
+      rewriteRequestPath: (path) => path.slice(PREFIX.length) || "/",
     }),
   );
 
@@ -65,7 +65,7 @@ const serveTheTvLayout = (root: string) => {
       return files(context, next);
     }
 
-    const isPage = context.req.method === 'GET' && (path === '/' || isAppAddress(path));
+    const isPage = context.req.method === "GET" && (path === "/" || isAppAddress(path));
 
     if (!isPage) {
       await next();
@@ -73,48 +73,48 @@ const serveTheTvLayout = (root: string) => {
       return;
     }
 
-    context.header('Vary', 'User-Agent, Cookie');
+    context.header("Vary", "User-Agent, Cookie");
 
-    const asked = context.req.query('layout');
+    const asked = context.req.query("layout");
 
-    if (asked === 'tv' || asked === 'web') {
+    if (asked === "tv" || asked === "web") {
       setCookie(context, LAYOUT_COOKIE, asked, {
-        path: '/',
+        path: "/",
         maxAge: LAYOUT_COOKIE_SECONDS,
-        sameSite: 'Lax',
+        sameSite: "Lax",
       });
-      deleteCookie(context, LAYOUT_KEPT_COOKIE, { path: '/' });
+      deleteCookie(context, LAYOUT_KEPT_COOKIE, { path: "/" });
 
       const without = new URL(context.req.url);
 
-      without.searchParams.delete('layout');
+      without.searchParams.delete("layout");
 
-      return context.redirect(`/${without.pathname.replace(/^[/\\]+/u, '')}${without.search}`, 302);
+      return context.redirect(`/${without.pathname.replace(/^[/\\]+/u, "")}${without.search}`, 302);
     }
 
     const chosen = getCookie(context, LAYOUT_COOKIE);
 
-    const userAgent = context.req.header('user-agent');
+    const userAgent = context.req.header("user-agent");
 
-    if (layoutFor(userAgent, chosen) === 'tv') {
+    if (layoutFor(userAgent, chosen) === "tv") {
       return keepForAsLongAsItShould(serveStatic({ path: page }))(context, next);
     }
 
     await next();
 
-    const type = context.res.headers.get('content-type') ?? '';
+    const type = context.res.headers.get("content-type") ?? "";
 
     const isOnTrial =
-      chosen === 'web' &&
+      chosen === "web" &&
       getCookie(context, LAYOUT_KEPT_COOKIE) === undefined &&
       (isATvBrowser(userAgent) || getCookie(context, LAYOUT_ON_TRIAL_COOKIE) !== undefined);
 
-    if (isOnTrial && type.startsWith('text/html')) {
+    if (isOnTrial && type.startsWith("text/html")) {
       const answered = withAWayBackToTheTvLayout(await context.res.text());
       const { status } = context.res;
 
-      context.res.headers.delete('content-length');
-      context.res = new Response(answered, { status, headers: { 'content-type': type } });
+      context.res.headers.delete("content-length");
+      context.res = new Response(answered, { status, headers: { "content-type": type } });
     }
   });
 };

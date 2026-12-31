@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const STORAGE_KEY = 'valence.updateStepsShown';
+const STORAGE_KEY = "valence.updateStepsShown";
 
 /**
  * Reads whether this viewer left the steps for updating open on the updates page, on this device,

@@ -1,7 +1,7 @@
-import { describeTheServer } from '@ValenceClient/about/describeTheServer';
-import type { BuildInfo } from '@ValenceClient/platform/Platform.types';
-import type { About } from '@ValenceContracts/schemas/About';
-import { say } from '@ValenceI18n/say';
+import { describeTheServer } from "@ValenceClient/about/describeTheServer";
+import type { BuildInfo } from "@ValenceClient/platform/Platform.types";
+import type { About } from "@ValenceContracts/schemas/About";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says what this build is, and what the server it is talking to runs, in the one line somebody pastes
@@ -20,11 +20,11 @@ const describeTheBuild = (info: BuildInfo | null, server: About | null): string 
     info === null
       ? null
       : info.commit === null
-        ? say('client.about.describeTheBuild.valenceVersionRunsOn', {
+        ? t("client.about.describeTheBuild.valenceVersionRunsOn", {
             version: info.version,
             runsOn: info.runsOn,
           })
-        : say('client.about.describeTheBuild.valenceVersionCommitRunsOn', {
+        : t("client.about.describeTheBuild.valenceVersionCommitRunsOn", {
             version: info.version,
             commit: info.commit,
             runsOn: info.runsOn,
@@ -32,7 +32,7 @@ const describeTheBuild = (info: BuildInfo | null, server: About | null): string 
     describeTheServer(server),
   ].filter((part) => part !== null);
 
-  return parts.length === 0 ? null : parts.join(' · ');
+  return parts.length === 0 ? null : parts.join(" · ");
 };
 
 export { describeTheBuild };

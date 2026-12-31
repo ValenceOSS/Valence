@@ -18,7 +18,7 @@ const fingerprintOfText = (text: string): string =>
       hash = Math.imul(hash ^ text.charCodeAt(index), FNV_PRIME) >>> 0;
     }
 
-    return hash.toString(16).padStart(8, '0');
-  }).join('');
+    return hash.toString(16).padStart(8, "0");
+  }).join("");
 
 export { fingerprintOfText };

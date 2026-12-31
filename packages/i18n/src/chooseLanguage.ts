@@ -1,6 +1,6 @@
-import { LANGUAGES } from './LANGUAGES';
-import type { Language } from './LANGUAGES';
-import { isLanguage } from './isLanguage';
+import { LANGUAGES } from "./LANGUAGES";
+import type { Language } from "./LANGUAGES";
+import { isLanguage } from "./isLanguage";
 
 /**
  * Picks the language to speak from somebody's preferences, in order: an exact match first, then a
@@ -20,19 +20,19 @@ const chooseLanguage = (wanted: readonly string[]): Language => {
     }
 
     const parts = tag.split(/[-_]/u);
-    const base = (parts[0] ?? '').toLowerCase();
+    const base = (parts[0] ?? "").toLowerCase();
     const rest = parts.slice(1).map((part) => part.toUpperCase());
 
-    if (base === 'zh') {
-      return rest.some((part) => ['HANT', 'TW', 'HK', 'MO'].includes(part)) ? 'zh-Hant' : 'zh-Hans';
+    if (base === "zh") {
+      return rest.some((part) => ["HANT", "TW", "HK", "MO"].includes(part)) ? "zh-Hant" : "zh-Hans";
     }
 
-    if (base === 'pt') {
-      return rest.includes('BR') ? 'pt-BR' : 'pt-PT';
+    if (base === "pt") {
+      return rest.includes("BR") ? "pt-BR" : "pt-PT";
     }
 
-    if (base === 'no' || base === 'nb') {
-      return 'nb';
+    if (base === "no" || base === "nb") {
+      return "nb";
     }
 
     if (isLanguage(base)) {
@@ -40,7 +40,7 @@ const chooseLanguage = (wanted: readonly string[]): Language => {
     }
   }
 
-  return 'en';
+  return "en";
 };
 
 export { chooseLanguage };

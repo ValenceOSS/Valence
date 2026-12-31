@@ -1,7 +1,7 @@
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MusicAlbum } from '@ValenceContracts/schemas/Music';
-import type { MusicMixSummary } from '@ValenceContracts/schemas/MusicMix';
-import type { MusicFeatured } from './components/MusicFeature/MusicFeature.types';
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
+import type { MusicMixSummary } from "@ValenceContracts/schemas/MusicMix";
+import type { MusicFeatured } from "./components/MusicFeature/MusicFeature.types";
 
 const MOST_SLIDES = 5;
 
@@ -25,9 +25,9 @@ type HeroSlideSources = {
  * @returns Its key.
  */
 const keyOf = (slide: MusicFeatured): string =>
-  slide.kind === 'album'
+  slide.kind === "album"
     ? `album:${slide.album.id}`
-    : slide.kind === 'mix'
+    : slide.kind === "mix"
       ? `mix:${slide.mix.id}`
       : `release:${slide.title.id}`;
 
@@ -56,14 +56,14 @@ const heroSlidesOf = (
     chosen,
     ...(newestAlbum === undefined
       ? []
-      : [{ kind: 'album' as const, album: newestAlbum, eyebrow: eyebrows.newest }]),
+      : [{ kind: "album" as const, album: newestAlbum, eyebrow: eyebrows.newest }]),
     ...(release === undefined
       ? []
-      : [{ kind: 'release' as const, title: release, eyebrow: eyebrows.followedReleases }]),
-    ...(mix === undefined ? [] : [{ kind: 'mix' as const, mix, eyebrow: eyebrows.featuredMix }]),
+      : [{ kind: "release" as const, title: release, eyebrow: eyebrows.followedReleases }]),
+    ...(mix === undefined ? [] : [{ kind: "mix" as const, mix, eyebrow: eyebrows.featuredMix }]),
     ...(playedAlbum === undefined
       ? []
-      : [{ kind: 'album' as const, album: playedAlbum, eyebrow: eyebrows.recentlyPlayed }]),
+      : [{ kind: "album" as const, album: playedAlbum, eyebrow: eyebrows.recentlyPlayed }]),
   ];
 
   return [...new Map(every.map((slide) => [keyOf(slide), slide])).values()].slice(0, MOST_SLIDES);

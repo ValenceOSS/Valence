@@ -1,14 +1,14 @@
-import { PanelCardChoice } from '@ValenceScreens/components/PanelCardChoice/PanelCardChoice';
-import { STATISTICS_RANGES, StatisticsRangeSchema } from '@ValenceContracts/schemas/Statistics';
-import type { StatisticsRange } from '@ValenceContracts/schemas/Statistics';
-import { say } from '@ValenceI18n/say';
-import type { StatisticsRangeChoiceProps } from './StatisticsRangeChoice.types';
+import { PanelCardChoice } from "@ValenceScreens/components/PanelCardChoice/PanelCardChoice";
+import { STATISTICS_RANGES, StatisticsRangeSchema } from "@ValenceContracts/schemas/Statistics";
+import type { StatisticsRange } from "@ValenceContracts/schemas/Statistics";
+import { t } from "@ValenceI18n/t";
+import type { StatisticsRangeChoiceProps } from "./StatisticsRangeChoice.types";
 
 const RANGE_NAMES: Readonly<Record<StatisticsRange, string>> = {
-  week: say('client.admin.logRanges.last7Days'),
-  month: say('screens.adminArea.statisticsRangeChoice.last30Days'),
-  quarter: say('screens.adminArea.statisticsRangeChoice.last90Days'),
-  year: say('screens.adminArea.statisticsRangeChoice.lastYear'),
+  week: t("client.admin.logRanges.last7Days"),
+  month: t("screens.adminArea.statisticsRangeChoice.last30Days"),
+  quarter: t("screens.adminArea.statisticsRangeChoice.last90Days"),
+  year: t("screens.adminArea.statisticsRangeChoice.lastYear"),
 };
 
 const OPTIONS = STATISTICS_RANGES.map((range) => ({ id: range, label: RANGE_NAMES[range] }));
@@ -21,7 +21,7 @@ const OPTIONS = STATISTICS_RANGES.map((range) => ({ id: range, label: RANGE_NAME
  */
 const StatisticsRangeChoice = ({ value, onChange }: StatisticsRangeChoiceProps) => (
   <PanelCardChoice
-    label={say('screens.adminArea.statisticsRangeChoice.howFarBackToLook')}
+    label={t("screens.adminArea.statisticsRangeChoice.howFarBackToLook")}
     options={OPTIONS}
     value={value}
     onSelect={(id) => {
@@ -34,6 +34,6 @@ const StatisticsRangeChoice = ({ value, onChange }: StatisticsRangeChoiceProps) 
   />
 );
 
-StatisticsRangeChoice.displayName = 'StatisticsRangeChoice';
+StatisticsRangeChoice.displayName = "StatisticsRangeChoice";
 
 export { StatisticsRangeChoice };

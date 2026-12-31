@@ -9,26 +9,26 @@
  */
 const xtreamClockOf = (at: Date, timezone: string): string => {
   const formatOf = (zone: string) =>
-    new Intl.DateTimeFormat('en-GB', {
+    new Intl.DateTimeFormat("en-GB", {
       timeZone: zone,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23',
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
     });
   let format: Intl.DateTimeFormat;
 
   try {
     format = formatOf(timezone);
   } catch {
-    format = formatOf('UTC');
+    format = formatOf("UTC");
   }
 
   const parts = new Map(format.formatToParts(at).map((part) => [part.type, part.value]));
 
-  return `${parts.get('year') ?? ''}-${parts.get('month') ?? ''}-${parts.get('day') ?? ''}:${parts.get('hour') ?? ''}-${parts.get('minute') ?? ''}`;
+  return `${parts.get("year") ?? ""}-${parts.get("month") ?? ""}-${parts.get("day") ?? ""}:${parts.get("hour") ?? ""}-${parts.get("minute") ?? ""}`;
 };
 
 export { xtreamClockOf };

@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes } from "node:crypto";
 
 type Ticketed = { serverId: string; route: string; isWhole: boolean; subjectId: string };
 
@@ -52,7 +52,7 @@ const createDirectTickets = <T extends object = Ticketed>(now: () => number = Da
         dropTheOldest(() => true);
       }
 
-      const ticket = randomBytes(32).toString('base64url');
+      const ticket = randomBytes(32).toString("base64url");
 
       held.set(ticket, { ...ticketed, until: now() + TICKET_LASTS_MS, owner });
 

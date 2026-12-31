@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { HiddenListSchema, hiddenAddressOf } from '@ValenceContracts/schemas/Hidden';
-import type { Hidden, HiddenKind } from '@ValenceContracts/schemas/Hidden';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { HiddenListSchema, hiddenAddressOf } from "@ValenceContracts/schemas/Hidden";
+import type { Hidden, HiddenKind } from "@ValenceContracts/schemas/Hidden";
 
 type HiddenSubject = {
   kind: HiddenKind;
@@ -17,7 +17,7 @@ type HiddenSubject = {
  * @returns What they have hidden.
  */
 const fetchHidden = async (): Promise<Hidden[]> => {
-  return (await readFromServer('/api/hidden', HiddenListSchema)).hidden;
+  return (await readFromServer("/api/hidden", HiddenListSchema)).hidden;
 };
 
 /**
@@ -30,8 +30,8 @@ const fetchHidden = async (): Promise<Hidden[]> => {
  */
 const setHidden = async (subject: HiddenSubject, isHidden: boolean): Promise<boolean> => {
   const response = await fetch(hiddenAddressOf(subject), {
-    method: isHidden ? 'PUT' : 'DELETE',
-    credentials: 'same-origin',
+    method: isHidden ? "PUT" : "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;

@@ -1,14 +1,14 @@
 type MigrationPlan =
-  | { kind: 'inStep' }
-  | { kind: 'apply'; pending: readonly string[]; saying: string }
-  | { kind: 'refuse'; pending: readonly string[]; saying: string };
+  | { kind: "inStep" }
+  | { kind: "apply"; pending: readonly string[]; saying: string }
+  | { kind: "refuse"; pending: readonly string[]; saying: string };
 
 type PlanMigrationOptions = {
   pending: readonly string[];
   isAllowed: boolean;
 };
 
-const HOW_TO_MIGRATE_BY_HAND = 'docker compose exec valence node apps/server/dist/Migrate.js';
+const HOW_TO_MIGRATE_BY_HAND = "docker compose exec valence node apps/server/dist/Migrate.js";
 
 /**
  * Counts migrations in words that read the same for one as for several.
@@ -17,7 +17,7 @@ const HOW_TO_MIGRATE_BY_HAND = 'docker compose exec valence node apps/server/dis
  * @returns The count, worded.
  */
 const counted = (pending: readonly string[]): string =>
-  `${pending.length.toString()} migration${pending.length === 1 ? '' : 's'}`;
+  `${pending.length.toString()} migration${pending.length === 1 ? "" : "s"}`;
 
 /**
  * Decides what to do about a database that is behind the migrations the release carries.
@@ -39,21 +39,21 @@ const counted = (pending: readonly string[]): string =>
  */
 const planMigration = ({ pending, isAllowed }: PlanMigrationOptions): MigrationPlan => {
   if (pending.length === 0) {
-    return { kind: 'inStep' };
+    return { kind: "inStep" };
   }
 
   if (!isAllowed) {
     return {
-      kind: 'refuse',
+      kind: "refuse",
       pending,
-      saying: `This database has not run ${counted(pending)} this release carries: ${pending.join(', ')}. MIGRATE_ON_START is false, so they have been left alone and reads of the tables they change will fail. Run them with \`${HOW_TO_MIGRATE_BY_HAND}\`, or set MIGRATE_ON_START to true and restart.`,
+      saying: `This database has not run ${counted(pending)} this release carries: ${pending.join(", ")}. MIGRATE_ON_START is false, so they have been left alone and reads of the tables they change will fail. Run them with \`${HOW_TO_MIGRATE_BY_HAND}\`, or set MIGRATE_ON_START to true and restart.`,
     };
   }
 
   return {
-    kind: 'apply',
+    kind: "apply",
     pending,
-    saying: `Applying ${counted(pending)} this database has not run: ${pending.join(', ')}.`,
+    saying: `Applying ${counted(pending)} this database has not run: ${pending.join(", ")}.`,
   };
 };
 

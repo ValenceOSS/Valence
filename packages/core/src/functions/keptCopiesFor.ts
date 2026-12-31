@@ -1,9 +1,9 @@
-import { QUALITY_STEP_IDS, QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import { chooseSource } from '@ValenceCore/functions/chooseSource';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { KeptCopy } from '@ValenceContracts/schemas/KeptCopy';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import type { ChosenSource, PlayableSource } from '@ValenceCore/functions/chooseSource';
+import { QUALITY_STEP_IDS, QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import { chooseSource } from "@ValenceCore/functions/chooseSource";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { KeptCopy } from "@ValenceContracts/schemas/KeptCopy";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import type { ChosenSource, PlayableSource } from "@ValenceCore/functions/chooseSource";
 
 /**
  * The quality step a picture of this size belongs to: the largest whose frame it reaches in either
@@ -14,7 +14,7 @@ import type { ChosenSource, PlayableSource } from '@ValenceCore/functions/choose
  * @returns The step.
  */
 const stepOfPicture = (width: number, height: number): QualityStepId =>
-  QUALITY_STEPS.find((step) => width >= step.maxWidth || height >= step.maxHeight)?.id ?? '144p';
+  QUALITY_STEPS.find((step) => width >= step.maxWidth || height >= step.maxHeight)?.id ?? "144p";
 
 /**
  * The copies kept beside an item that a device can be handed as they are, each under its own

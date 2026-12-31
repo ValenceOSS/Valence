@@ -1,8 +1,7 @@
-import type { MenuOption } from '@ValenceUI/OptionMenu.types';
-import { MINUTES_IN } from '@ValenceScreens/admin/MINUTES_IN';
-import { unitOfWait } from '@ValenceScreens/admin/unitOfWait';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import type { WaitOption } from "@ValenceScreens/admin/WaitOption";
+import { MINUTES_IN } from "@ValenceScreens/admin/MINUTES_IN";
+import { unitOfWait } from "@ValenceScreens/admin/unitOfWait";
+import { t } from "@ValenceI18n/t";
 
 /**
  * How long Valence waits before giving up on a download, in words: the name of the choice it is
@@ -13,9 +12,9 @@ import { sayCount } from '@ValenceI18n/sayCount';
  * @param choices - The waits that have names of their own, each by its minutes.
  * @returns The wait in words.
  */
-const nameOfWait = (minutes: number | null, choices: readonly MenuOption[]): string => {
+const nameOfWait = (minutes: number | null, choices: readonly WaitOption[]): string => {
   if (minutes === null) {
-    return say('common.never');
+    return t("common.never");
   }
 
   const named = choices.find((choice) => choice.id === String(minutes))?.label;
@@ -27,11 +26,11 @@ const nameOfWait = (minutes: number | null, choices: readonly MenuOption[]): str
   const unit = unitOfWait(minutes);
   const count = minutes / MINUTES_IN[unit];
 
-  return unit === 'minutes'
-    ? sayCount('common.count.minutes', count)
-    : unit === 'hours'
-      ? sayCount('common.count.hours', count)
-      : sayCount('common.count.days', count);
+  return unit === "minutes"
+    ? t("common.count.minutes", { count })
+    : unit === "hours"
+      ? t("common.count.hours", { count })
+      : t("common.count.days", { count });
 };
 
 export { nameOfWait };

@@ -1,7 +1,7 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { StatsGroupProps } from './StatsGroup.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { StatsGroupProps } from "./StatsGroup.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * A titled group of the stream's statistics, drawn as a card the way the web's are: its name at the
@@ -28,23 +28,23 @@ const StatsGroup = ({ name, rows }: StatsGroupProps) => (
   </View>
 );
 
-StatsGroup.displayName = 'StatsGroup';
+StatsGroup.displayName = "StatsGroup";
 
 const styles = StyleSheet.create({
   card: {
     gap: 4,
     padding: tokens.space.sm,
     borderRadius: tokens.radii.lg,
-    backgroundColor: 'rgba(255,255,255,0.07)',
+    backgroundColor: "rgba(255,255,255,0.07)",
   },
   heading: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '700',
+    fontWeight: "700",
     marginBottom: 4,
   },
-  row: { flexDirection: 'row', alignItems: 'flex-start', gap: tokens.space.sm },
+  row: { flexDirection: "row", alignItems: "flex-start", gap: tokens.space.sm },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     flexShrink: 0,
@@ -58,9 +58,9 @@ const styles = StyleSheet.create({
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     lineHeight: 28,
-    fontWeight: '500',
-    textAlign: 'right',
-    fontVariant: ['tabular-nums'],
+    fontWeight: "500",
+    textAlign: "right",
+    fontVariant: ["tabular-nums"],
   },
 });
 

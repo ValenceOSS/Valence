@@ -1,10 +1,10 @@
-import { useCallback, useMemo } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { saveListeningProgress } from '@ValenceClient/books/fetchListening';
-import { saveReadingProgress } from '@ValenceClient/books/fetchBooks';
-import type { BookStanding, BookStandingStatus } from '@ValenceContracts/schemas/BookStanding';
-import { saveBookStanding } from './saveBookStanding';
+import { useCallback, useMemo } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { saveListeningProgress } from "@ValenceClient/books/fetchListening";
+import { saveReadingProgress } from "@ValenceClient/books/fetchBooks";
+import type { BookStanding, BookStandingStatus } from "@ValenceContracts/schemas/BookStanding";
+import { saveBookStanding } from "./saveBookStanding";
 
 type Leaving = { status: BookStandingStatus; note?: string | null };
 
@@ -40,11 +40,11 @@ const useBookStandings = () => {
           : {
               status: leaving.status,
               note: leaving.note ?? null,
-              droppedAt: leaving.status === 'paused' ? droppedAt : null,
+              droppedAt: leaving.status === "paused" ? droppedAt : null,
             },
       );
 
-      if (isKept && leaving?.status === 'finished') {
+      if (isKept && leaving?.status === "finished") {
         await Promise.all([
           heard === undefined
             ? Promise.resolve(true)

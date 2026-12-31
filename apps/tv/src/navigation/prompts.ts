@@ -1,6 +1,6 @@
 type PromptButton = {
   text: string;
-  style?: 'default' | 'cancel' | 'destructive';
+  style?: "default" | "cancel" | "destructive";
   onPress?: () => void;
 };
 

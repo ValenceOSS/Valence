@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 
-const EMAIL_KINDS = ['setupLink', 'passwordReset', 'test'] as const;
+const EMAIL_KINDS = ["setupLink", "passwordReset", "test"] as const;
 
-const EMAIL_SEND_STATES = ['sent', 'failed'] as const;
+const EMAIL_SEND_STATES = ["sent", "failed"] as const;
 
 const EmailKindSchema = z.enum(EMAIL_KINDS);
 
@@ -14,7 +14,7 @@ const EmailSendSchema = z.object({
   kind: EmailKindSchema,
   recipient: z.string(),
   state: EmailSendStateSchema,
-  failure: SaidSchema.nullable(),
+  failure: MessageSchema.nullable(),
   createdAt: z.string(),
 });
 

@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-type DialogSize = 'default' | 'stage' | 'drawer' | 'sheet';
+type DialogSize = "default" | "stage" | "drawer" | "sheet";
 
 type DialogProps = {
   label: string;

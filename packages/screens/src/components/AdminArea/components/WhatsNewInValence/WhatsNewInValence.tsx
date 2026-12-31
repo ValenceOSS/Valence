@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { NoticeCard } from '@ValenceUI/NoticeCard';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { readChangelogSeen, saveChangelogSeen } from '@ValenceScreens/admin/changelogSeen';
-import { readReleaseNotes } from '@ValenceScreens/admin/readReleaseNotes';
-import type { WhatsNewInValenceProps } from './WhatsNewInValence.types';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { NoticeCard } from "@ValenceScreens/components/NoticeCard/NoticeCard";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { readChangelogSeen, saveChangelogSeen } from "@ValenceScreens/admin/changelogSeen";
+import { readReleaseNotes } from "@ValenceScreens/admin/readReleaseNotes";
+import type { WhatsNewInValenceProps } from "./WhatsNewInValence.types";
+import { t } from "@ValenceI18n/t";
 
 const RELEASED = /^v?\d+\.\d+\.\d+$/u;
 
@@ -33,7 +33,7 @@ const WhatsNewInValence = ({ onOpenUpdates }: WhatsNewInValenceProps) => {
     setSeen(current);
   }
 
-  const bare = (version: string | null) => version?.replace(/^v/u, '') ?? null;
+  const bare = (version: string | null) => version?.replace(/^v/u, "") ?? null;
   const release = check?.history.find((one) => bare(one.version) === bare(current)) ?? null;
   const notes =
     release?.notes ?? (check !== undefined && check.latest === current ? check.notes : null);
@@ -57,16 +57,16 @@ const WhatsNewInValence = ({ onOpenUpdates }: WhatsNewInValenceProps) => {
           initial={isStill ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={isStill ? { opacity: 0 } : { opacity: 0, y: 12 }}
-          transition={isStill ? { duration: 0 } : { type: 'spring', bounce: 0.3, duration: 0.5 }}
+          transition={isStill ? { duration: 0 } : { type: "spring", bounce: 0.3, duration: 0.5 }}
           className="pointer-events-auto"
         >
           <NoticeCard
             tone="info"
-            title={say('screens.adminArea.whatsNewInValence.title', {
-              version: bare(current) ?? '',
+            title={t("screens.adminArea.whatsNewInValence.title", {
+              version: bare(current) ?? "",
             })}
             action={{
-              label: say('screens.adminArea.whatsNewInValence.seeEverythingNew'),
+              label: t("screens.adminArea.whatsNewInValence.seeEverythingNew"),
               onPress: () => {
                 close();
                 onOpenUpdates();
@@ -75,7 +75,7 @@ const WhatsNewInValence = ({ onOpenUpdates }: WhatsNewInValenceProps) => {
             onDismiss={close}
           >
             {points.length === 0 ? undefined : (
-              <ul className="flex flex-col gap-2 text-[0.8125rem] leading-snug text-text-muted">
+              <ul className="flex flex-col gap-2 text-[0.8125rem] leading-snug text-muted">
                 {points.map((point) => (
                   <li key={point.text} className="flex gap-2">
                     <span
@@ -94,6 +94,6 @@ const WhatsNewInValence = ({ onOpenUpdates }: WhatsNewInValenceProps) => {
   );
 };
 
-WhatsNewInValence.displayName = 'WhatsNewInValence';
+WhatsNewInValence.displayName = "WhatsNewInValence";
 
 export { WhatsNewInValence };

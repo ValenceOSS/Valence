@@ -1,5 +1,5 @@
-import { addDays } from '@ValenceCore/functions/addDays';
-import { say } from '@ValenceI18n/say';
+import { addDays } from "@ValenceCore/functions/addDays";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What a day is called above the things happening on it: today and tomorrow by name, and any other
@@ -15,19 +15,19 @@ import { say } from '@ValenceI18n/say';
  */
 const nameTheDay = (day: string, today: string, locale?: string): string => {
   if (day === today) {
-    return say('common.today');
+    return t("common.today");
   }
 
   if (day === addDays(today, 1)) {
-    return say('common.tomorrow');
+    return t("common.tomorrow");
   }
 
   return new Intl.DateTimeFormat(locale, {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    ...(day.slice(0, 4) === today.slice(0, 4) ? {} : { year: 'numeric' }),
-    timeZone: 'UTC',
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    ...(day.slice(0, 4) === today.slice(0, 4) ? {} : { year: "numeric" }),
+    timeZone: "UTC",
   }).format(new Date(`${day}T00:00:00Z`));
 };
 

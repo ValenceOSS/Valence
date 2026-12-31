@@ -1,14 +1,14 @@
-import { ArrReleaseSchema } from '@ValenceRequests/arrApps/schemas/ArrReleaseSchema';
-import { dirname } from 'node:path';
-import { z } from 'zod';
-import { saying } from '@ValenceI18n/saying';
-import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
-import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
-import type { HandOffHandler, ItemSighting } from '@ValenceRequests/arrApps/handOff/HandOffHandler';
-import { ArrAcknowledgementSchema } from '@ValenceRequests/arrApps/schemas/ArrAcknowledgementSchema';
-import { ArrCommandSchema } from '@ValenceRequests/arrApps/schemas/ArrCommandSchema';
-import { ArrIdSchema } from '@ValenceRequests/arrApps/schemas/ArrIdSchema';
-import { RadarrMovieSchema } from '@ValenceRequests/arrApps/schemas/RadarrMovieSchema';
+import { ArrReleaseSchema } from "@ValenceRequests/arrApps/schemas/ArrReleaseSchema";
+import { dirname } from "node:path";
+import { z } from "zod";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { ArrAppFailure } from "@ValenceRequests/arrApps/ArrAppFailure";
+import type { ArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import type { HandOffHandler, ItemSighting } from "@ValenceRequests/arrApps/handOff/HandOffHandler";
+import { ArrAcknowledgementSchema } from "@ValenceRequests/arrApps/schemas/ArrAcknowledgementSchema";
+import { ArrCommandSchema } from "@ValenceRequests/arrApps/schemas/ArrCommandSchema";
+import { ArrIdSchema } from "@ValenceRequests/arrApps/schemas/ArrIdSchema";
+import { RadarrMovieSchema } from "@ValenceRequests/arrApps/schemas/RadarrMovieSchema";
 
 const RadarrMoviesSchema = z.array(RadarrMovieSchema);
 
@@ -21,21 +21,21 @@ const RadarrMoviesSchema = z.array(RadarrMovieSchema);
  * @param caller - How to ask Radarr.
  * @returns The hand-off.
  */
-const createRadarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffHandler => ({
+const createRadarrHandOff = (caller: Pick<ArrCaller, "read" | "send">): HandOffHandler => ({
   place: async (request, _items, handOff) => {
     if (request.tmdbId === null) {
-      throw new ArrAppFailure(saying('requests.arrApps.handOff.itHasNoTmdbIdToHandOver'));
+      throw new ArrAppFailure(toMessage("requests.arrApps.handOff.itHasNoTmdbIdToHandOver"));
     }
 
-    const [kept] = await caller.read('/movie', RadarrMoviesSchema, {
+    const [kept] = await caller.read("/movie", RadarrMoviesSchema, {
       tmdbId: request.tmdbId.toString(),
     });
 
     if (kept === undefined) {
       return (
         await caller.send(
-          'POST',
-          '/movie',
+          "POST",
+          "/movie",
           {
             title: request.title,
             year: request.year ?? 0,
@@ -43,7 +43,7 @@ const createRadarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
             qualityProfileId: handOff.qualityProfileId,
             rootFolderPath: handOff.rootFolderPath,
             monitored: true,
-            minimumAvailability: 'released',
+            minimumAvailability: "released",
             addOptions: { searchForMovie: handOff.searchesOnAdd },
           },
           ArrIdSchema,
@@ -53,8 +53,8 @@ const createRadarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
 
     if (!kept.monitored) {
       await caller.send(
-        'PUT',
-        '/movie/editor',
+        "PUT",
+        "/movie/editor",
         { movieIds: [kept.id], monitored: true },
         ArrAcknowledgementSchema,
       );
@@ -62,9 +62,9 @@ const createRadarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
 
     if (!kept.hasFile && handOff.searchesOnAdd) {
       await caller.send(
-        'POST',
-        '/command',
-        { name: 'MoviesSearch', movieIds: [kept.id] },
+        "POST",
+        "/command",
+        { name: "MoviesSearch", movieIds: [kept.id] },
         ArrCommandSchema,
       );
     }
@@ -74,15 +74,15 @@ const createRadarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
 
   search: async (_request, handOffId) => {
     await caller.send(
-      'POST',
-      '/command',
-      { name: 'MoviesSearch', movieIds: [handOffId] },
+      "POST",
+      "/command",
+      { name: "MoviesSearch", movieIds: [handOffId] },
       ArrCommandSchema,
     );
   },
 
   releases: (_request, _items, handOffId) =>
-    caller.read('/release', ArrReleaseSchema.array(), { movieId: handOffId.toString() }),
+    caller.read("/release", ArrReleaseSchema.array(), { movieId: handOffId.toString() }),
 
   queued: (_request, items, handOffId, queue) =>
     Promise.resolve(
@@ -93,8 +93,8 @@ const createRadarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
 
   monitor: async (_request, _items, handOffId, isMonitored) => {
     await caller.send(
-      'PUT',
-      '/movie/editor',
+      "PUT",
+      "/movie/editor",
       { movieIds: [handOffId], monitored: isMonitored },
       ArrAcknowledgementSchema,
     );
@@ -112,7 +112,7 @@ const createRadarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
       if (filePath !== null) {
         return {
           itemId: item.id,
-          kind: 'imported',
+          kind: "imported",
           path: filePath,
           folder: movie.path ?? dirname(filePath),
           release: movie.movieFile?.sceneName ?? null,
@@ -120,8 +120,8 @@ const createRadarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
       }
 
       return queued === undefined
-        ? { itemId: item.id, kind: 'missing' }
-        : { itemId: item.id, kind: 'queued', record: queued };
+        ? { itemId: item.id, kind: "missing" }
+        : { itemId: item.id, kind: "queued", record: queued };
     });
   },
 });

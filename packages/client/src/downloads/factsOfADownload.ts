@@ -1,9 +1,9 @@
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import type { Download } from '@ValenceContracts/schemas/Download';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import { say } from '@ValenceI18n/say';
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { howLongItRuns } from "@ValenceClient/library/howLongItRuns";
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import type { Download } from "@ValenceContracts/schemas/Download";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What there is to know about a download at a glance: its quality, how large it is and how long it
@@ -15,8 +15,8 @@ import { say } from '@ValenceI18n/say';
  * @returns The facts, in that order.
  */
 const factsOfADownload = (
-  download: Pick<Download, 'quality' | 'sizeBytes'> | null,
-  file: Pick<HeldFile, 'quality' | 'ofBytes' | 'durationSeconds'> | null,
+  download: Pick<Download, "quality" | "sizeBytes"> | null,
+  file: Pick<HeldFile, "quality" | "ofBytes" | "durationSeconds"> | null,
 ): string[] => {
   const quality = file?.quality ?? download?.quality ?? null;
   const size = file?.ofBytes ?? download?.sizeBytes ?? null;
@@ -25,8 +25,8 @@ const factsOfADownload = (
   return [
     quality === null
       ? null
-      : quality === 'original'
-        ? say('common.original')
+      : quality === "original"
+        ? t("common.original")
         : (QUALITY_STEPS.find((step) => step.id === quality)?.label ?? quality),
     size === null || size === 0 ? null : formatBytes(size),
     runs === null ? null : howLongItRuns(runs),

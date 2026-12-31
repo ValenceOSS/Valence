@@ -1,14 +1,14 @@
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
 import {
   listFavouritesRoute,
   keepFavouriteRoute,
   dropFavouriteRoute,
   keepBookFavouriteRoute,
   dropBookFavouriteRoute,
-} from '@ValenceServer/routes/FavouriteRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/FavouriteRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Registers the favourite endpoints.
@@ -27,9 +27,9 @@ const serveFavourite = (app: OpenAPIHono, context: AppContext): void => {
    */
   const tellTheirScreens = (profileId: string): void => {
     realtime?.publish(
-      'profile',
-      { event: 'favourites' },
-      { kind: 'profiles', profileIds: [profileId] },
+      "profile",
+      { event: "favourites" },
+      { kind: "profiles", profileIds: [profileId] },
     );
   };
 
@@ -37,7 +37,7 @@ const serveFavourite = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     return context.json(
@@ -53,15 +53,15 @@ const serveFavourite = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const { mediaId } = context.req.valid('param');
+    const { mediaId } = context.req.valid("param");
     const isTrack =
       music !== undefined && (await music.library.listTracks(asTheServer, [mediaId])).length > 0;
 
     if (!isTrack && (await library.getMedia(mediaId)) === null) {
-      return context.json(refuse('error.common.noSuchMediaItem'), 404);
+      return context.json(refuse("error.common.noSuchMediaItem"), 404);
     }
 
     await favourites.keep(profileId, mediaId);
@@ -74,10 +74,10 @@ const serveFavourite = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    await favourites.drop(profileId, context.req.valid('param').mediaId);
+    await favourites.drop(profileId, context.req.valid("param").mediaId);
     tellTheirScreens(profileId);
 
     return context.body(null, 204);
@@ -87,13 +87,13 @@ const serveFavourite = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const { bookId } = context.req.valid('param');
+    const { bookId } = context.req.valid("param");
 
     if (!(await bookInReach(context.req.raw.headers, bookId))) {
-      return context.json(refuse('error.common.noSuchBook'), 404);
+      return context.json(refuse("error.common.noSuchBook"), 404);
     }
 
     await favourites.keepBook(profileId, bookId);
@@ -106,10 +106,10 @@ const serveFavourite = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    await favourites.dropBook(profileId, context.req.valid('param').bookId);
+    await favourites.dropBook(profileId, context.req.valid("param").bookId);
     tellTheirScreens(profileId);
 
     return context.body(null, 204);

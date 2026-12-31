@@ -1,8 +1,8 @@
-import { artworkAddresses } from '@ValenceClient/library/artworkAddresses';
-import { artworkRevisions } from '@ValenceClient/library/artworkRevisions';
-import { ARTWORK_WIDTHS } from '@ValenceContracts/constants/ARTWORK_WIDTHS';
+import { artworkAddresses } from "@ValenceClient/library/artworkAddresses";
+import { artworkRevisions } from "@ValenceClient/library/artworkRevisions";
+import { ARTWORK_WIDTHS } from "@ValenceContracts/constants/ARTWORK_WIDTHS";
 
-type Artwork = 'poster' | 'backdrop' | 'logo';
+type Artwork = "poster" | "backdrop" | "logo";
 
 /**
  * Where the server keeps one of a title's pictures.
@@ -39,7 +39,7 @@ const artworkUrl = (
       ? undefined
       : artworkAddresses.of(mediaId, kind, revision, options.isOfTitle);
 
-  if (named?.includes('?') === true) {
+  if (named?.includes("?") === true) {
     return options.size === undefined
       ? named
       : `${named}&maxWidth=${ARTWORK_WIDTHS[options.size].toString()}`;
@@ -50,24 +50,24 @@ const artworkUrl = (
   }
 
   if (options.isOfTitle === true) {
-    query.set('of', 'title');
+    query.set("of", "title");
   }
 
   if (options.isBare === true) {
-    query.set('lettering', 'none');
+    query.set("lettering", "none");
   }
 
   if (options.size !== undefined) {
-    query.set('size', options.size);
+    query.set("size", options.size);
   }
 
   if (revision > 0) {
-    query.set('v', revision.toString());
+    query.set("v", revision.toString());
   }
 
   const asked = query.toString();
 
-  return `/api/media/${mediaId}/image/${kind}${asked === '' ? '' : `?${asked}`}`;
+  return `/api/media/${mediaId}/image/${kind}${asked === "" ? "" : `?${asked}`}`;
 };
 
 export type { Artwork };

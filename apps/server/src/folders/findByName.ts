@@ -1,5 +1,5 @@
-import { join } from 'node:path';
-import type { FolderDisk } from '@ValenceServer/folders/FolderDisk';
+import { join } from "node:path";
+import type { FolderDisk } from "@ValenceServer/folders/FolderDisk";
 
 const DEEPEST = 4;
 
@@ -48,12 +48,12 @@ const findByName = async (
 
       const listed = await disk.readDirectory(folder);
 
-      if (listed.kind !== 'read') {
+      if (listed.kind !== "read") {
         continue;
       }
 
       const inside = listed.entries
-        .filter((entry) => !entry.isSymbolicLink && !entry.name.startsWith('.'))
+        .filter((entry) => !entry.isSymbolicLink && !entry.name.startsWith("."))
         .map((entry) => ({
           name: entry.name,
           path: join(folder, entry.name),
@@ -61,7 +61,7 @@ const findByName = async (
         }))
         .sort((left, right) =>
           left.isFolder === right.isFolder
-            ? left.name.localeCompare(right.name, undefined, { numeric: true, sensitivity: 'base' })
+            ? left.name.localeCompare(right.name, undefined, { numeric: true, sensitivity: "base" })
             : left.isFolder
               ? -1
               : 1,

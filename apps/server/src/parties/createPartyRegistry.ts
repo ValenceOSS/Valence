@@ -1,7 +1,7 @@
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { partyAllows, powersOf, whoKeepsTime } from '@ValenceContracts/schemas/WatchParty';
-import { whoIsHoldingUp } from '@ValenceCore/functions/whoIsHoldingUp';
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { partyAllows, powersOf, whoKeepsTime } from "@ValenceContracts/schemas/WatchParty";
+import { whoIsHoldingUp } from "@ValenceCore/functions/whoIsHoldingUp";
 import type {
   PartyCommand,
   PartyKind,
@@ -10,7 +10,7 @@ import type {
   PartyRole,
   SequencedCommand,
   WatchParty,
-} from '@ValenceContracts/schemas/WatchParty';
+} from "@ValenceContracts/schemas/WatchParty";
 
 type Joining = {
   partyId: string;
@@ -22,19 +22,19 @@ type Joining = {
 };
 
 type Joined =
-  | { kind: 'joined'; party: WatchParty; left?: WatchParty }
-  | { kind: 'needsPassword'; wasWrong: boolean }
-  | { kind: 'notWelcome' }
-  | { kind: 'unknown' };
+  | { kind: "joined"; party: WatchParty; left?: WatchParty }
+  | { kind: "needsPassword"; wasWrong: boolean }
+  | { kind: "notWelcome" }
+  | { kind: "unknown" };
 
 type Issued =
-  | { kind: 'sent'; party: WatchParty; command?: SequencedCommand }
-  | { kind: 'refused'; why: Said };
+  | { kind: "sent"; party: WatchParty; command?: SequencedCommand }
+  | { kind: "refused"; why: Message };
 
 type PartyRegistry = {
   open: (options: {
     mediaId: string;
-    host: Omit<Joining, 'partyId'>;
+    host: Omit<Joining, "partyId">;
     kind?: PartyKind;
     isPlaying?: boolean;
     onClosed?: (party: WatchParty) => void;
@@ -72,15 +72,17 @@ type PartyRegistry = {
   count: () => number;
 };
 
-type Asking = { kind: 'may'; party: WatchParty; byName: string } | { kind: 'refused'; why: Said };
+type Asking =
+  | { kind: "may"; party: WatchParty; byName: string }
+  | { kind: "refused"; why: Message };
 
 type Removed =
-  | { kind: 'removed'; party: WatchParty | null; connectionId: string; byName: string }
-  | { kind: 'refused'; why: Said };
+  | { kind: "removed"; party: WatchParty | null; connectionId: string; byName: string }
+  | { kind: "refused"; why: Message };
 
 type Spoken =
-  | { kind: 'said'; party: WatchParty; line: PartyChatLine }
-  | { kind: 'refused'; why: Said };
+  | { kind: "said"; party: WatchParty; line: PartyChatLine }
+  | { kind: "refused"; why: Message };
 
 type Held = {
   party: WatchParty;
@@ -98,15 +100,15 @@ const CHAT_KEPT = 200;
 
 const MOST_PARTIES_HOSTED_PER_ACCOUNT = 10;
 
-const REFUSED_CHAT_OFF = saying('server.parties.partyRegistry.chatIsOffInThisParty');
+const REFUSED_CHAT_OFF = toMessage("server.parties.partyRegistry.chatIsOffInThisParty");
 
-const REFUSED_UNKNOWN = saying('common.thatPartyIsNotRunning');
+const REFUSED_UNKNOWN = toMessage("common.thatPartyIsNotRunning");
 
-const REFUSED_NOT_IN = saying('server.parties.partyRegistry.youAreNotInThatParty');
+const REFUSED_NOT_IN = toMessage("server.parties.partyRegistry.youAreNotInThatParty");
 
-const REFUSED_NOT_ALLOWED = saying('server.parties.partyRegistry.theHostHasNotGivenYou');
+const REFUSED_NOT_ALLOWED = toMessage("server.parties.partyRegistry.theHostHasNotGivenYou");
 
-const REFUSED_ONESELF = saying('server.parties.partyRegistry.youCannotRemoveYourselfFromA');
+const REFUSED_ONESELF = toMessage("server.parties.partyRegistry.youCannotRemoveYourselfFromA");
 
 /**
  * Every watch party running, who is in each, and what each of them may do.
@@ -142,7 +144,7 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
   const whereEveryoneIs = new Map<string, string>();
 
   const asMember = (
-    joining: Omit<Joining, 'partyId'>,
+    joining: Omit<Joining, "partyId">,
     role: PartyRole,
     atMs: number,
   ): PartyMember => ({
@@ -216,14 +218,14 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
       return null;
     }
 
-    const stillHosted = left.some((one) => one.role === 'host');
+    const stillHosted = left.some((one) => one.role === "host");
 
     return save(
       {
         ...holding.party,
         members: stillHosted
           ? left
-          : left.map((one, index) => (index === 0 ? { ...one, role: 'host' } : one)),
+          : left.map((one, index) => (index === 0 ? { ...one, role: "host" } : one)),
       },
       holding.sequence,
       holding,
@@ -231,9 +233,9 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
   };
 
   return {
-    open: ({ mediaId, host, kind = 'watch', isPlaying = true, onClosed }) => {
+    open: ({ mediaId, host, kind = "watch", isPlaying = true, onClosed }) => {
       const atMs = Date.now();
-      const isShared = kind === 'watch';
+      const isShared = kind === "watch";
 
       const party: WatchParty = {
         id: newId(),
@@ -245,7 +247,7 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
         hasPassword: false,
         isPlaying,
         isHeld: false,
-        members: [asMember(host, 'host', atMs)],
+        members: [asMember(host, "host", atMs)],
         timekeeperId: null,
         chatIsOn: false,
       };
@@ -253,7 +255,7 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
       const hosted = [...parties.values()]
         .filter((one) =>
           one.party.members.some(
-            (member) => member.role === 'host' && member.accountId === host.accountId,
+            (member) => member.role === "host" && member.accountId === host.accountId,
           ),
         )
         .sort((one, other) => one.party.createdAtMs - other.party.createdAtMs);
@@ -279,21 +281,21 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
       const holding = held(joining.partyId);
 
       if (holding === undefined) {
-        return { kind: 'unknown' };
+        return { kind: "unknown" };
       }
 
       if (memberIn(holding.party, joining.connectionId) !== undefined) {
-        return { kind: 'joined', party: holding.party };
+        return { kind: "joined", party: holding.party };
       }
 
       if (holding.notWelcome.has(joining.accountId)) {
-        return { kind: 'notWelcome' };
+        return { kind: "notWelcome" };
       }
 
       const alreadyIn = holding.party.members.some((one) => one.accountId === joining.accountId);
 
       if (holding.password !== null && !alreadyIn && joining.password !== holding.password) {
-        return { kind: 'needsPassword', wasWrong: joining.password !== undefined };
+        return { kind: "needsPassword", wasWrong: joining.password !== undefined };
       }
 
       const previousId = whereEveryoneIs.get(joining.connectionId);
@@ -302,11 +304,11 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
       whereEveryoneIs.set(joining.connectionId, joining.partyId);
 
       return {
-        kind: 'joined',
+        kind: "joined",
         party: save(
           {
             ...holding.party,
-            members: [...holding.party.members, asMember(joining, 'guest', Date.now())],
+            members: [...holding.party.members, asMember(joining, "guest", Date.now())],
           },
           holding.sequence,
           holding,
@@ -325,17 +327,17 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
       const holding = held(partyId);
 
       if (holding === undefined) {
-        return { kind: 'refused', why: REFUSED_UNKNOWN };
+        return { kind: "refused", why: REFUSED_UNKNOWN };
       }
 
       const member = memberIn(holding.party, connectionId);
 
       if (member === undefined) {
-        return { kind: 'refused', why: REFUSED_NOT_IN };
+        return { kind: "refused", why: REFUSED_NOT_IN };
       }
 
       if (!partyAllows(holding.party, member.role, command)) {
-        return { kind: 'refused', why: REFUSED_NOT_ALLOWED };
+        return { kind: "refused", why: REFUSED_NOT_ALLOWED };
       }
 
       const sequence = holding.sequence + 1;
@@ -343,19 +345,19 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
       holding.movedAtMs = Date.now();
 
       const intended =
-        command.kind === 'play' || command.kind === 'pause'
-          ? { ...holding.party, isPlaying: command.kind === 'play' }
+        command.kind === "play" || command.kind === "pause"
+          ? { ...holding.party, isPlaying: command.kind === "play" }
           : holding.party;
 
       const party =
-        command.kind === 'changeWhatIsPlaying'
+        command.kind === "changeWhatIsPlaying"
           ? save(
               {
                 ...intended,
                 mediaId: command.mediaId,
-                isPlaying: intended.kind === 'watch' ? true : intended.isPlaying,
+                isPlaying: intended.kind === "watch" ? true : intended.isPlaying,
                 members: intended.members.map((one) =>
-                  intended.kind !== 'watch'
+                  intended.kind !== "watch"
                     ? one
                     : {
                         ...one,
@@ -368,12 +370,12 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
                 ),
               },
               sequence,
-              intended.kind === 'watch' ? { ...holding, heldSinceMs: null } : holding,
+              intended.kind === "watch" ? { ...holding, heldSinceMs: null } : holding,
             )
           : save(intended, sequence, holding);
 
       return {
-        kind: 'sent',
+        kind: "sent",
         party,
         command: {
           sequence,
@@ -411,17 +413,17 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
       const holding = held(partyId);
 
       if (holding === undefined) {
-        return { kind: 'refused', why: REFUSED_UNKNOWN };
+        return { kind: "refused", why: REFUSED_UNKNOWN };
       }
 
       const actor = memberIn(holding.party, byConnectionId);
 
       if (actor === undefined) {
-        return { kind: 'refused', why: REFUSED_NOT_IN };
+        return { kind: "refused", why: REFUSED_NOT_IN };
       }
 
-      if (actor.role !== 'host') {
-        return { kind: 'refused', why: REFUSED_NOT_ALLOWED };
+      if (actor.role !== "host") {
+        return { kind: "refused", why: REFUSED_NOT_ALLOWED };
       }
 
       const party = save(
@@ -435,34 +437,34 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
         holding,
       );
 
-      return { kind: 'sent', party };
+      return { kind: "sent", party };
     },
 
     remove: (partyId, byConnectionId, ofConnectionId) => {
       const holding = held(partyId);
 
       if (holding === undefined) {
-        return { kind: 'refused', why: REFUSED_UNKNOWN };
+        return { kind: "refused", why: REFUSED_UNKNOWN };
       }
 
       const actor = memberIn(holding.party, byConnectionId);
 
       if (actor === undefined) {
-        return { kind: 'refused', why: REFUSED_NOT_IN };
+        return { kind: "refused", why: REFUSED_NOT_IN };
       }
 
-      if (actor.role !== 'host') {
-        return { kind: 'refused', why: REFUSED_NOT_ALLOWED };
+      if (actor.role !== "host") {
+        return { kind: "refused", why: REFUSED_NOT_ALLOWED };
       }
 
       if (byConnectionId === ofConnectionId) {
-        return { kind: 'refused', why: REFUSED_ONESELF };
+        return { kind: "refused", why: REFUSED_ONESELF };
       }
 
       const going = memberIn(holding.party, ofConnectionId);
 
       if (going === undefined) {
-        return { kind: 'refused', why: REFUSED_NOT_IN };
+        return { kind: "refused", why: REFUSED_NOT_IN };
       }
 
       holding.notWelcome.add(going.accountId);
@@ -473,11 +475,11 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
       if (left.length === 0) {
         parties.delete(partyId);
 
-        return { kind: 'removed', party: null, connectionId: ofConnectionId, byName: actor.name };
+        return { kind: "removed", party: null, connectionId: ofConnectionId, byName: actor.name };
       }
 
       return {
-        kind: 'removed',
+        kind: "removed",
         party: save({ ...holding.party, members: left }, holding.sequence, holding),
         connectionId: ofConnectionId,
         byName: actor.name,
@@ -488,43 +490,43 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
       const holding = held(partyId);
 
       if (holding === undefined) {
-        return { kind: 'refused', why: REFUSED_UNKNOWN };
+        return { kind: "refused", why: REFUSED_UNKNOWN };
       }
 
       const actor = memberIn(holding.party, byConnectionId);
 
       if (actor === undefined) {
-        return { kind: 'refused', why: REFUSED_NOT_IN };
+        return { kind: "refused", why: REFUSED_NOT_IN };
       }
 
-      if (!powersOf(actor.role).includes('invite')) {
-        return { kind: 'refused', why: REFUSED_NOT_ALLOWED };
+      if (!powersOf(actor.role).includes("invite")) {
+        return { kind: "refused", why: REFUSED_NOT_ALLOWED };
       }
 
-      return { kind: 'may', party: holding.party, byName: actor.name };
+      return { kind: "may", party: holding.party, byName: actor.name };
     },
 
     setPassword: (partyId, byConnectionId, password) => {
       const holding = held(partyId);
 
       if (holding === undefined) {
-        return { kind: 'refused', why: REFUSED_UNKNOWN };
+        return { kind: "refused", why: REFUSED_UNKNOWN };
       }
 
       const actor = memberIn(holding.party, byConnectionId);
 
       if (actor === undefined) {
-        return { kind: 'refused', why: REFUSED_NOT_IN };
+        return { kind: "refused", why: REFUSED_NOT_IN };
       }
 
-      if (actor.role !== 'host') {
-        return { kind: 'refused', why: REFUSED_NOT_ALLOWED };
+      if (actor.role !== "host") {
+        return { kind: "refused", why: REFUSED_NOT_ALLOWED };
       }
 
       holding.password = password;
 
       return {
-        kind: 'sent',
+        kind: "sent",
         party: save(
           { ...holding.party, hasPassword: password !== null },
           holding.sequence,
@@ -537,17 +539,17 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
       const holding = held(partyId);
 
       if (holding === undefined) {
-        return { kind: 'refused', why: REFUSED_UNKNOWN };
+        return { kind: "refused", why: REFUSED_UNKNOWN };
       }
 
       const actor = memberIn(holding.party, byConnectionId);
 
       if (actor === undefined) {
-        return { kind: 'refused', why: REFUSED_NOT_IN };
+        return { kind: "refused", why: REFUSED_NOT_IN };
       }
 
-      if (actor.role !== 'host') {
-        return { kind: 'refused', why: REFUSED_NOT_ALLOWED };
+      if (actor.role !== "host") {
+        return { kind: "refused", why: REFUSED_NOT_ALLOWED };
       }
 
       const party = save(
@@ -561,24 +563,24 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
         how.chatIsOn === false ? { ...holding, chat: [] } : holding,
       );
 
-      return { kind: 'sent', party };
+      return { kind: "sent", party };
     },
 
     say: (partyId, byConnectionId, text, atMs) => {
       const holding = held(partyId);
 
       if (holding === undefined) {
-        return { kind: 'refused', why: REFUSED_UNKNOWN };
+        return { kind: "refused", why: REFUSED_UNKNOWN };
       }
 
       const speaker = memberIn(holding.party, byConnectionId);
 
       if (speaker === undefined) {
-        return { kind: 'refused', why: REFUSED_NOT_IN };
+        return { kind: "refused", why: REFUSED_NOT_IN };
       }
 
       if (!holding.party.chatIsOn) {
-        return { kind: 'refused', why: REFUSED_CHAT_OFF };
+        return { kind: "refused", why: REFUSED_CHAT_OFF };
       }
 
       const line: PartyChatLine = {
@@ -591,7 +593,7 @@ const createPartyRegistry = (newId: () => string): PartyRegistry => {
 
       holding.chat = [...holding.chat, line].slice(-CHAT_KEPT);
 
-      return { kind: 'said', party: holding.party, line };
+      return { kind: "said", party: holding.party, line };
     },
 
     chatOf: (partyId) => held(partyId)?.chat ?? [],

@@ -1,7 +1,7 @@
-import { SUBTITLE_REASON_LABELS } from '@ValenceClient/library/SUBTITLE_REASON_LABELS';
-import { SUBTITLE_SITE_NAMES } from '@ValenceClient/library/SUBTITLE_SITE_NAMES';
-import { say } from '@ValenceI18n/say';
-import type { FoundSubtitle } from '@ValenceContracts/schemas/SubtitleFinding';
+import { SUBTITLE_REASON_LABELS } from "@ValenceClient/library/SUBTITLE_REASON_LABELS";
+import { SUBTITLE_SITE_NAMES } from "@ValenceClient/library/SUBTITLE_SITE_NAMES";
+import { t } from "@ValenceI18n/t";
+import type { FoundSubtitle } from "@ValenceContracts/schemas/SubtitleFinding";
 
 /**
  * One line saying how well a subtitle found on a subtitle site fits the file and what else is worth
@@ -13,11 +13,11 @@ import type { FoundSubtitle } from '@ValenceContracts/schemas/SubtitleFinding';
  */
 const describeFoundSubtitle = (subtitle: FoundSubtitle): string =>
   [
-    say('client.library.describeFoundSubtitle.scoreMatch', { score: subtitle.score.toString() }),
+    t("client.library.describeFoundSubtitle.scoreMatch", { score: subtitle.score.toString() }),
     ...subtitle.reasons.map((reason) => SUBTITLE_REASON_LABELS[reason]),
-    ...(subtitle.isHearingImpaired ? [say('screens.findSubtitlesDialog.sdh')] : []),
-    ...(subtitle.isMachineTranslated ? [say('screens.findSubtitlesDialog.machineTranslated')] : []),
+    ...(subtitle.isHearingImpaired ? [t("screens.findSubtitlesDialog.sdh")] : []),
+    ...(subtitle.isMachineTranslated ? [t("screens.findSubtitlesDialog.machineTranslated")] : []),
     SUBTITLE_SITE_NAMES[subtitle.source],
-  ].join(' · ');
+  ].join(" · ");
 
 export { describeFoundSubtitle };

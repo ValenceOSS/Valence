@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { fittedTo } from '@ValenceTv/platform/fittedTo';
-import type { useTheScreen as onTheTelevision } from '@ValenceTv/platform/useTheScreen';
+import { useEffect, useState } from "react";
+import { fittedTo } from "@ValenceTv/platform/fittedTo";
+import type { useTheScreen as onTheTelevision } from "@ValenceTv/platform/useTheScreen";
 
 /**
  * The screen a television's browser lays the TV layout out on: 1920 points across whatever the
@@ -16,10 +16,10 @@ const useTheScreen: typeof onTheTelevision = () => {
       setScreen(fittedTo(window.innerWidth, window.innerHeight));
     };
 
-    window.addEventListener('resize', refit);
+    window.addEventListener("resize", refit);
 
     return () => {
-      window.removeEventListener('resize', refit);
+      window.removeEventListener("resize", refit);
     };
   }, []);
 

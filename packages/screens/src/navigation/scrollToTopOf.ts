@@ -15,10 +15,10 @@ const scrollToTopOf = (from: HTMLElement | null, isSmooth = true): void => {
 
   while (holder !== null) {
     const style = window.getComputedStyle(holder);
-    const scrolls = style.overflowY === 'auto' || style.overflowY === 'scroll';
+    const scrolls = style.overflowY === "auto" || style.overflowY === "scroll";
 
     if (scrolls && holder.scrollHeight > holder.clientHeight) {
-      holder.scrollTo({ top: 0, behavior: isSmooth ? 'smooth' : 'auto' });
+      holder.scrollTo({ top: 0, behavior: isSmooth ? "smooth" : "auto" });
 
       return;
     }

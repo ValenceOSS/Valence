@@ -1,7 +1,7 @@
-import { DeviceHintsSchema } from '@ValenceContracts/schemas/DeviceHints';
-import type { DeviceHints } from '@ValenceContracts/schemas/DeviceHints';
-import { platformIfAny } from '@ValenceClient/platform/installPlatform';
-import { thisDevicesId } from '@ValenceClient/platform/thisDevicesId';
+import { DeviceHintsSchema } from "@ValenceContracts/schemas/DeviceHints";
+import type { DeviceHints } from "@ValenceContracts/schemas/DeviceHints";
+import { platformIfAny } from "@ValenceClient/platform/installPlatform";
+import { thisDevicesId } from "@ValenceClient/platform/thisDevicesId";
 
 /**
  * What this client says about the device it runs on — which device it is, and what its host knows

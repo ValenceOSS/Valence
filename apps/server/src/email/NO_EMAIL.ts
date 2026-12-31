@@ -1,6 +1,6 @@
-import { EMAIL_DEFAULTS } from '@ValenceContracts/schemas/EmailSettings';
-import type { EmailSetup } from '@ValenceContracts/schemas/EmailSetup';
-import type { EmailService } from './EmailService';
+import { EMAIL_DEFAULTS } from "@ValenceContracts/schemas/EmailSettings";
+import type { EmailSetup } from "@ValenceContracts/schemas/EmailSetup";
+import type { EmailService } from "./EmailService";
 
 const UNSET: EmailSetup = {
   isEnabled: false,
@@ -19,9 +19,9 @@ const UNSET: EmailSetup = {
 
 const NO_EMAIL: EmailService = {
   isOn: () => Promise.resolve(false),
-  sendSetupLink: () => Promise.resolve({ kind: 'off' }),
-  sendPasswordReset: () => Promise.resolve({ kind: 'off' }),
-  sendTest: () => Promise.resolve({ kind: 'off' }),
+  sendSetupLink: () => Promise.resolve({ kind: "off" }),
+  sendPasswordReset: () => Promise.resolve({ kind: "off" }),
+  sendTest: () => Promise.resolve({ kind: "off" }),
   setup: () => Promise.resolve(UNSET),
   change: () => Promise.resolve(UNSET),
 };

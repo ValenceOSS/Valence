@@ -1,6 +1,6 @@
-import type { Notification } from '@ValenceContracts/schemas/Notification';
+import type { Notification } from "@ValenceContracts/schemas/Notification";
 
-type NotificationDay = 'today' | 'yesterday' | 'earlier';
+type NotificationDay = "today" | "yesterday" | "earlier";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -25,10 +25,10 @@ const groupByDay = (
   const dayOf = (createdAt: string): NotificationDay => {
     const at = new Date(createdAt).getTime();
 
-    return at >= startOfToday ? 'today' : at >= startOfToday - DAY_MS ? 'yesterday' : 'earlier';
+    return at >= startOfToday ? "today" : at >= startOfToday - DAY_MS ? "yesterday" : "earlier";
   };
 
-  const days: NotificationDay[] = ['today', 'yesterday', 'earlier'];
+  const days: NotificationDay[] = ["today", "yesterday", "earlier"];
 
   return days
     .map((day) => ({

@@ -1,4 +1,4 @@
-import type { MediaRequestKind, MusicRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import type { MediaRequestKind, MusicRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Whether a kind of request is for music, which is found by its MusicBrainz id rather than its
@@ -8,6 +8,6 @@ import type { MediaRequestKind, MusicRequestKind } from '@ValenceContracts/schem
  * @returns Whether it is an artist, an album or a song.
  */
 const isMusicRequest = (kind: MediaRequestKind): kind is MusicRequestKind =>
-  kind === 'artist' || kind === 'album' || kind === 'song';
+  kind === "artist" || kind === "album" || kind === "song";
 
 export { isMusicRequest };

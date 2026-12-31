@@ -1,16 +1,18 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { arrangeSubtitleLines } from '@ValenceClient/playback/arrangeSubtitleLines';
-import { cornerOf } from '@ValenceClient/playback/cornerOf';
-import { howItLinesUp } from '@ValenceClient/playback/howItLinesUp';
-import { useSubtitleMoment } from '@ValenceClient/playback/useSubtitleMoment';
-import { captionTextStyle } from '@ValenceNative/playback/captionTextStyle';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { ArrangedLines, SubtitleRow } from '@ValenceClient/playback/arrangeSubtitleLines';
-import type { SubtitleCue } from '@ValenceClient/playback/fetchSubtitleCues';
-import type { CaptionTextStyle } from '@ValenceNative/playback/captionTextStyle';
-import type { SubtitleLineProps } from './SubtitleLine.types';
+import { StyleSheet, Text, View } from "react-native";
+import { arrangeSubtitleLines } from "@ValenceClient/playback/arrangeSubtitleLines";
+import { cornerOf } from "@ValenceClient/playback/cornerOf";
+import { howItLinesUp } from "@ValenceClient/playback/howItLinesUp";
+import { useSubtitleMoment } from "@ValenceClient/playback/useSubtitleMoment";
+import { captionTextStyle } from "@ValenceNative/playback/captionTextStyle";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { ArrangedLines, SubtitleRow } from "@ValenceClient/playback/arrangeSubtitleLines";
+import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
+import type { CaptionTextStyle } from "@ValenceNative/playback/captionTextStyle";
+import type { SubtitleLineProps } from "./SubtitleLine.types";
 
 const LIFTS_BY = 300;
+
+const LIFTS_OVER_THE_CAST_BY = 420;
 
 const LOWERS_BY = 220;
 
@@ -73,16 +75,24 @@ const linesOf = (lines: readonly SubtitleCue[], caption: CaptionTextStyle) =>
  * @param position - The moment playing, in seconds, as the player last said.
  * @param isPlaying - Whether it is playing, which is when the moment moves on between reports.
  * @param isLifted - Whether the controls are showing.
+ * @param isOverCast - Whether who is on screen is showing above them, to keep clear of as well.
  * @param captionStyle - How this television draws the lines.
  */
-const SubtitleLine = ({ cues, position, isPlaying, isLifted, captionStyle }: SubtitleLineProps) => {
+const SubtitleLine = ({
+  cues,
+  position,
+  isPlaying,
+  isLifted,
+  isOverCast = false,
+  captionStyle,
+}: SubtitleLineProps) => {
   const moment = useSubtitleMoment(cues, position, isPlaying);
   const arranged = arrangeSubtitleLines(
     cues.filter((cue) => moment >= cue.from && moment < cue.to),
   );
-  const top = rowOf(arranged, 'top');
-  const middle = rowOf(arranged, 'middle');
-  const bottom = rowOf(arranged, 'bottom');
+  const top = rowOf(arranged, "top");
+  const middle = rowOf(arranged, "middle");
+  const bottom = rowOf(arranged, "bottom");
 
   if (top.length + middle.length + bottom.length === 0) {
     return null;
@@ -103,7 +113,13 @@ const SubtitleLine = ({ cues, position, isPlaying, isLifted, captionStyle }: Sub
       )}
 
       {bottom.length === 0 ? null : (
-        <View style={[styles.row, styles.bottom, isLifted && { bottom: LIFTS_BY }]}>
+        <View
+          style={[
+            styles.row,
+            styles.bottom,
+            isLifted && { bottom: isOverCast ? LIFTS_OVER_THE_CAST_BY : LIFTS_BY },
+          ]}
+        >
           {linesOf(bottom, caption).reverse()}
         </View>
       )}
@@ -111,21 +127,21 @@ const SubtitleLine = ({ cues, position, isPlaying, isLifted, captionStyle }: Sub
   );
 };
 
-SubtitleLine.displayName = 'SubtitleLine';
+SubtitleLine.displayName = "SubtitleLine";
 
 const styles = StyleSheet.create({
   row: {
-    position: 'absolute',
+    position: "absolute",
     left: tokens.space.edge,
     right: tokens.space.edge,
-    alignItems: 'center',
+    alignItems: "center",
   },
   bottom: { bottom: tokens.space.sm * 2 },
   top: { top: tokens.space.xl },
-  middle: { top: 0, bottom: 0, justifyContent: 'center' },
+  middle: { top: 0, bottom: 0, justifyContent: "center" },
   text: { paddingHorizontal: tokens.space.xs },
-  bold: { fontWeight: '800' },
-  italic: { fontStyle: 'italic' },
+  bold: { fontWeight: "800" },
+  italic: { fontStyle: "italic" },
 });
 
 export { SubtitleLine };

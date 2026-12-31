@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Spinner } from '@ValenceUI/Spinner';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { ThisServerCard } from './components/ThisServerCard/ThisServerCard';
-import { LinkedServerList } from './components/LinkedServerList/LinkedServerList';
-import { LinkedServerPage } from './components/LinkedServerPage/LinkedServerPage';
-import { say } from '@ValenceI18n/say';
-import type { LinkedServersPanelProps } from './LinkedServersPanel.types';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { CouldNotRead } from "@ValenceUI/CouldNotRead";
+import { Spinner } from "@ValenceUI/Spinner";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { ThisServerCard } from "./components/ThisServerCard/ThisServerCard";
+import { LinkedServerList } from "./components/LinkedServerList/LinkedServerList";
+import { LinkedServerPage } from "./components/LinkedServerPage/LinkedServerPage";
+import { t } from "@ValenceI18n/t";
+import type { LinkedServersPanelProps } from "./LinkedServersPanel.types";
 
 const ASKS_AGAIN_MS = 15_000;
 
@@ -26,7 +26,7 @@ const LinkedServersPanel = ({ openedServer, onOpenServer }: LinkedServersPanelPr
     ...adminQueries.linking(),
     refetchInterval: (query) =>
       (query.state.data?.servers ?? []).some(
-        (server) => server.state === 'awaitingThem' || server.state === 'awaitingUs',
+        (server) => server.state === "awaitingThem" || server.state === "awaitingUs",
       )
         ? ASKS_AGAIN_MS
         : false,
@@ -35,7 +35,7 @@ const LinkedServersPanel = ({ openedServer, onOpenServer }: LinkedServersPanelPr
   if (asked.isError) {
     return (
       <CouldNotRead
-        said={say('screens.adminArea.linkedServersPanel.linkedServersCouldNotBeRead')}
+        said={t("screens.adminArea.linkedServersPanel.linkedServersCouldNotBeRead")}
         isTryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
@@ -49,13 +49,13 @@ const LinkedServersPanel = ({ openedServer, onOpenServer }: LinkedServersPanelPr
       <Spinner
         isCentered
         size="sm"
-        label={say('screens.adminArea.linkedServersPanel.readingLinkedServers')}
+        label={t("screens.adminArea.linkedServersPanel.readingLinkedServers")}
       />
     );
   }
 
   const { identity, invites, servers } = asked.data;
-  const managed = servers.find((server) => server.id === managing && server.state === 'linked');
+  const managed = servers.find((server) => server.id === managing && server.state === "linked");
 
   if (managed !== undefined) {
     return (
@@ -77,6 +77,6 @@ const LinkedServersPanel = ({ openedServer, onOpenServer }: LinkedServersPanelPr
   );
 };
 
-LinkedServersPanel.displayName = 'LinkedServersPanel';
+LinkedServersPanel.displayName = "LinkedServersPanel";
 
 export { LinkedServersPanel };

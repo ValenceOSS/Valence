@@ -1,5 +1,5 @@
-import { askOfEntry } from '@ValenceClient/requests/askOfEntry';
-import type { CatalogueEntry } from '@ValenceContracts/schemas/AdminCatalogue';
+import { askOfEntry } from "@ValenceClient/requests/askOfEntry";
+import type { CatalogueEntry } from "@ValenceContracts/schemas/AdminCatalogue";
 
 /**
  * Which of the Catalogue's titles following everything follows: every film, series, artist and
@@ -17,15 +17,15 @@ const titlesToFollow = (
 ): { titles: CatalogueEntry[]; elsewhere: number } => {
   const artists = new Set(
     entries
-      .filter((entry) => entry.kind === 'artist')
+      .filter((entry) => entry.kind === "artist")
       .map((entry) => entry.title.trim().toLowerCase()),
   );
   const followable = entries.filter(
     (entry) =>
-      entry.status === 'notFollowed' &&
+      entry.status === "notFollowed" &&
       entry.libraryId !== null &&
       askOfEntry(entry) !== null &&
-      !(entry.kind === 'album' && artists.has((entry.subtitle ?? '').trim().toLowerCase())),
+      !(entry.kind === "album" && artists.has((entry.subtitle ?? "").trim().toLowerCase())),
   );
   const titles = followable.filter(
     (entry) => entry.libraryId !== null && takesRequests.has(entry.libraryId),

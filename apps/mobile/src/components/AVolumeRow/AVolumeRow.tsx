@@ -1,12 +1,12 @@
-import { Volume, VolumeLow } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Slider } from '@ValenceMobile/components/Slider/Slider';
-import type { AVolumeRowProps } from './AVolumeRow.types';
-import { say } from '@ValenceI18n/say';
+import { Volume, VolumeLow } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Slider } from "@ValenceMobile/components/Slider/Slider";
+import type { AVolumeRowProps } from "./AVolumeRow.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
-  row: { alignItems: 'center', flexDirection: 'row', gap: 10 },
+  row: { alignItems: "center", flexDirection: "row", gap: 10 },
   slider: { flex: 1 },
 });
 
@@ -32,7 +32,7 @@ const AVolumeRow = ({
     <Icon of={VolumeLow} size={16} colour={quietColour} />
     <View style={styles.slider}>
       <Slider
-        label={say('common.volume')}
+        label={t("common.volume")}
         value={level}
         furthest={1}
         colour={colour}
@@ -46,6 +46,6 @@ const AVolumeRow = ({
   </View>
 );
 
-AVolumeRow.displayName = 'AVolumeRow';
+AVolumeRow.displayName = "AVolumeRow";
 
 export { AVolumeRow };

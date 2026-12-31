@@ -1,6 +1,6 @@
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from "node:fs/promises";
 
-const PROBE_NAME = '.valence-write-probe';
+const PROBE_NAME = ".valence-write-probe";
 
 /**
  * Whether Valence can actually write into a directory, asked by writing.
@@ -22,7 +22,7 @@ const canWriteInto = async (directory: string): Promise<boolean> => {
 
   try {
     await mkdir(directory, { recursive: true });
-    await writeFile(probe, '');
+    await writeFile(probe, "");
 
     return true;
   } catch {

@@ -1,15 +1,15 @@
-import { Shuffle } from '@keyline-icons/react-native';
-import { Children } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { APlayButton } from '@ValenceMobile/components/APlayButton/APlayButton';
-import { ARising } from '@ValenceMobile/components/ARising/ARising';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import type { AMusicHeadProps } from './AMusicHead.types';
-import { say } from '@ValenceI18n/say';
+import { Shuffle } from "@keyline-icons/react-native";
+import { Children } from "react";
+import { StyleSheet, View } from "react-native";
+import { APlayButton } from "@ValenceMobile/components/APlayButton/APlayButton";
+import { ARising } from "@ValenceMobile/components/ARising/ARising";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import type { AMusicHeadProps } from "./AMusicHead.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
-  actions: { flexDirection: 'row', justifyContent: 'space-evenly' },
-  said: { alignItems: 'center', gap: 6 },
+  actions: { flexDirection: "row", justifyContent: "space-evenly" },
+  said: { alignItems: "center", gap: 6 },
   whole: { gap: 18 },
 });
 
@@ -40,7 +40,7 @@ const AMusicHead = ({
     <ARising>
       <View style={styles.said}>
         <Words size="lead" tone="muted" isCentred>
-          {[kind, detail].filter((part) => part !== null && part !== '').join(' · ')}
+          {[kind, detail].filter((part) => part !== null && part !== "").join(" · ")}
         </Words>
         {about === null ? null : (
           <Words tone="muted" isCentred lines={3}>
@@ -53,9 +53,9 @@ const AMusicHead = ({
     {canPlay ? (
       <ARising turn={1}>
         <APlayButton
-          says={say('common.play')}
+          says={t("common.play")}
           onPress={onPlay}
-          aside={{ icon: Shuffle, label: say('common.shuffle'), onPress: onShuffle }}
+          aside={{ icon: Shuffle, label: t("common.shuffle"), onPress: onShuffle }}
         />
       </ARising>
     ) : null}
@@ -68,6 +68,6 @@ const AMusicHead = ({
   </View>
 );
 
-AMusicHead.displayName = 'AMusicHead';
+AMusicHead.displayName = "AMusicHead";
 
 export { AMusicHead };

@@ -1,20 +1,21 @@
-import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import { askThrough } from '@ValenceRequests/solver/askThrough';
-import type { Solved } from '@ValenceRequests/solver/askThrough';
-import { createGate } from '@ValenceRequests/solver/createGate';
-import { inTime } from '@ValenceRequests/solver/inTime';
-import { solveRequest } from '@ValenceRequests/solver/solveRequest';
-import type { SiteRequest } from '@ValenceRequests/cardigann/SiteRequest';
-import type { PageRequest } from '@ValenceRequests/solver/PageRequest';
-import type { SiteAgent } from '@ValenceRequests/solver/createSiteAgent';
-import type { SitePool } from '@ValenceRequests/solver/createSitePool';
-import type { SitePage } from '@ValenceRequests/solver/toSitePage';
-import { saying } from '@ValenceI18n/saying';
+import type { ProblemCode } from "@ValenceContracts/schemas/ProblemCode";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import { askThrough } from "@ValenceRequests/solver/askThrough";
+import type { Solved } from "@ValenceRequests/solver/askThrough";
+import { checkFailed } from "@ValenceRequests/solver/checkFailed";
+import { createGate } from "@ValenceRequests/solver/createGate";
+import { inTime } from "@ValenceRequests/solver/inTime";
+import { solveRequest } from "@ValenceRequests/solver/solveRequest";
+import type { SiteRequest } from "@ValenceRequests/cardigann/SiteRequest";
+import type { PageRequest } from "@ValenceRequests/solver/PageRequest";
+import type { SiteAgent } from "@ValenceRequests/solver/createSiteAgent";
+import type { SitePool } from "@ValenceRequests/solver/createSitePool";
+import type { SitePage } from "@ValenceRequests/solver/toSitePage";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 type Agent = Pick<
   SiteAgent,
-  'withPage' | 'addCookies' | 'cookies' | 'userAgent' | 'busy' | 'isOpen' | 'close'
+  "withPage" | "addCookies" | "cookies" | "userAgent" | "busy" | "isOpen" | "close"
 >;
 
 type Solution = {
@@ -27,21 +28,21 @@ type Solution = {
 };
 
 type CreateSolverOptions<A extends Agent> = {
-  pool: Pick<SitePool<A>, 'use' | 'forget' | 'has'>;
+  pool: Pick<SitePool<A>, "use" | "forget" | "has">;
   timeoutMs?: number;
   now?: () => number;
 };
 
-const A_FORM = 'application/x-www-form-urlencoded';
+const A_FORM = "application/x-www-form-urlencoded";
 
-const THE_BROWSERS_OWN = new Set(['cookie', 'host', 'referer', 'user-agent']);
+const THE_BROWSERS_OWN = new Set(["cookie", "host", "referer", "user-agent"]);
 
 const THE_CHECKS_OWN: ReadonlySet<ProblemCode> = new Set([
-  'CloudflareCheckFailed',
-  'CloudflareRefusesAddress',
+  "CloudflareCheckFailed",
+  "CloudflareRefusesAddress",
 ]);
 
-const REFUSALS: ReadonlySet<ProblemCode> = new Set(['CloudflareRefusesAddress']);
+const REFUSALS: ReadonlySet<ProblemCode> = new Set(["CloudflareRefusesAddress"]);
 
 /**
  * Fetches a page past its site's browser check, in a browser of the service's own. Each site has an
@@ -80,11 +81,10 @@ const createSolver = <A extends Agent>({
   now = Date.now,
 }: CreateSolverOptions<A>) => {
   const timedOut = (): IndexerFailure =>
-    new IndexerFailure(
-      saying('requests.solver.timedOutGettingPast', {
+    checkFailed(
+      toMessage("requests.solver.timedOutGettingPast", {
         seconds: Math.round(timeoutMs / 1000).toString(),
       }),
-      'CloudflareCheckFailed',
     );
 
   const turns = createGate(1);
@@ -126,7 +126,7 @@ const createSolver = <A extends Agent>({
                 url: request.url,
                 method: request.method,
                 body: request.body,
-                headers: request.body === null ? headers : { 'content-type': A_FORM, ...headers },
+                headers: request.body === null ? headers : { "content-type": A_FORM, ...headers },
               },
               deadline,
             );
@@ -213,7 +213,9 @@ const createSolver = <A extends Agent>({
       const failed = failedChecks.get(hostname);
 
       if (failed !== undefined && ticket <= failed.upTo) {
-        return Promise.reject(new IndexerFailure(failed.failure.said, failed.failure.problemCode));
+        const { translatable, problemCode, pause } = failed.failure;
+
+        return Promise.reject(new IndexerFailure(translatable, problemCode, pause));
       }
 
       return noted(

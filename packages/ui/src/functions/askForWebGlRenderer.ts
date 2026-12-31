@@ -7,17 +7,17 @@
  */
 const askForWebGlRenderer = (): string | null => {
   const gl = document
-    .createElement('canvas')
-    .getContext('webgl', { failIfMajorPerformanceCaveat: true });
+    .createElement("canvas")
+    .getContext("webgl", { failIfMajorPerformanceCaveat: true });
 
   if (gl === null) {
     return null;
   }
 
-  const debug = gl.getExtension('WEBGL_debug_renderer_info');
-  const renderer = debug === null ? '' : String(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
+  const debug = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer = debug === null ? "" : String(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
 
-  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
 
   return renderer;
 };

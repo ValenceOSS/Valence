@@ -1,9 +1,9 @@
-import { saying } from '@ValenceI18n/saying';
-import { soundOf } from '@ValenceServer/library/unreadable/soundOf';
-import { SoundlessFileError } from '@ValenceServer/library/unreadable/SoundlessFileError';
-import { parseAudioFile } from '@ValenceServer/music/parseAudioFile';
-import { audiobookFromMetadata } from './audiobookFromMetadata';
-import type { ListenBook } from './BookFile';
+import { toMessage } from "@ValenceI18n/toMessage";
+import { soundOf } from "@ValenceServer/library/unreadable/soundOf";
+import { SoundlessFileError } from "@ValenceServer/library/unreadable/SoundlessFileError";
+import { parseAudioFile } from "@ValenceServer/music/parseAudioFile";
+import { audiobookFromMetadata } from "./audiobookFromMetadata";
+import type { ListenBook } from "./BookFile";
 
 /**
  * Opens an audiobook's file — an m4b holding a whole book, or one track of many — for its length,
@@ -21,7 +21,7 @@ const openAudiobook = async (path: string): Promise<ListenBook> => {
   const book = audiobookFromMetadata(meta);
 
   if (book === null) {
-    throw new SoundlessFileError(saying('server.library.unreadable.noSound'));
+    throw new SoundlessFileError(toMessage("server.library.unreadable.noSound"));
   }
 
   return book;

@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { SetupLinkSection } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/SetupLinkSection/SetupLinkSection';
-import { AccountPasswordDialog } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountPasswordDialog/AccountPasswordDialog';
-import { say } from '@ValenceI18n/say';
-import type { AccountSecurityPageProps } from './AccountSecurityPage.types';
+import { useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { SettingList } from "@ValenceUI/SettingList";
+import { SettingRow } from "@ValenceUI/SettingRow";
+import { SetupLinkSection } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/SetupLinkSection/SetupLinkSection";
+import { AccountPasswordDialog } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountPasswordDialog/AccountPasswordDialog";
+import { t } from "@ValenceI18n/t";
+import type { AccountSecurityPageProps } from "./AccountSecurityPage.types";
 
 /**
  * How somebody else's account is signed in to, as their own Security page shows them: its setup
@@ -41,11 +41,11 @@ const AccountSecurityPage = ({
       />
 
       {mayManage ? (
-        <PanelCard title={say('common.signingIn')} isFlush>
+        <PanelCard title={t("common.signingIn")} isFlush>
           <SettingList isInset>
             <SettingRow
-              title={say('common.password')}
-              description={say('screens.adminArea.accountsPanel.endsEverySessionThisAccountHolds2')}
+              title={t("common.password")}
+              description={t("screens.adminArea.accountsPanel.endsEverySessionThisAccountHolds2")}
             >
               <Button
                 variant="secondary"
@@ -54,14 +54,14 @@ const AccountSecurityPage = ({
                   setIsSettingAPassword(true);
                 }}
               >
-                {say('screens.adminArea.accountsPanel.setAPassword')}
+                {t("screens.adminArea.accountsPanel.setAPassword")}
               </Button>
             </SettingRow>
           </SettingList>
         </PanelCard>
       ) : (
         <p className="text-sm text-text-muted">
-          {say('screens.adminArea.accountsPanel.youDoNotHoldThePermission')}
+          {t("screens.adminArea.accountsPanel.youDoNotHoldThePermission")}
         </p>
       )}
 
@@ -76,6 +76,6 @@ const AccountSecurityPage = ({
   );
 };
 
-AccountSecurityPage.displayName = 'AccountSecurityPage';
+AccountSecurityPage.displayName = "AccountSecurityPage";
 
 export { AccountSecurityPage };

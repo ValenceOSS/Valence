@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const HISTORY_SUMMARY_RANGES = ['week', 'month', 'year', 'all'] as const;
+const HISTORY_SUMMARY_RANGES = ["week", "month", "year", "all"] as const;
 
 const HistorySummaryRangeSchema = z.enum(HISTORY_SUMMARY_RANGES);
 

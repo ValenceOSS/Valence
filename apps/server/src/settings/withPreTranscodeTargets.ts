@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { PreTranscodeTargetSchema } from '@ValenceContracts/schemas/PreTranscoding';
+import { z } from "zod";
+import { PreTranscodeTargetSchema } from "@ValenceContracts/schemas/PreTranscoding";
 
 const SingleTargetSchema = PreTranscodeTargetSchema.extend({
   quality: PreTranscodeTargetSchema.shape.quality.unwrap(),

@@ -1,7 +1,7 @@
-import { localDayOf } from '@ValenceCore/functions/localDayOf';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { ReleaseCalendarSchema } from '@ValenceContracts/schemas/ReleaseCalendar';
-import type { CalendarAudience, CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
+import { localDayOf } from "@ValenceCore/functions/localDayOf";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { ReleaseCalendarSchema } from "@ValenceContracts/schemas/ReleaseCalendar";
+import type { CalendarAudience, CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 /**
  * Reads what is released between two days: episodes of shows in the library, and requested films

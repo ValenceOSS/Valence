@@ -1,11 +1,11 @@
-import { renderHook } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { useCardInks } from './useCardInks';
+import { renderHook } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { useCardInks } from "./useCardInks";
 
-describe('useCardInks', () => {
-  it('writes everything in light letters until there is a picture to read', () => {
+describe("useCardInks", () => {
+  it("writes everything in light letters until there is a picture to read", () => {
     const { result } = renderHook(() => useCardInks(null));
 
-    expect(result.current).toEqual({ mark: 'light', badge: 'light', name: 'light' });
+    expect(result.current).toEqual({ mark: "light", badge: "light", name: "light" });
   });
 });

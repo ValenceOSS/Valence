@@ -1,17 +1,17 @@
-import { Badge } from '@ValenceUI/Badge';
-import type { BadgeTone } from '@ValenceUI/Badge.types';
-import { say } from '@ValenceI18n/say';
-import { describeLinkLife } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/describeLinkLife';
-import { accountStandingOf } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/accountStandingOf';
-import type { AccountStandingKind } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/accountStandingOf';
-import type { AccountStandingProps } from './AccountStanding.types';
+import { Badge } from "@ValenceUI/Badge";
+import type { BadgeTone } from "@ValenceUI/Badge.types";
+import { t } from "@ValenceI18n/t";
+import { describeLinkLife } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/describeLinkLife";
+import { accountStandingOf } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/accountStandingOf";
+import type { AccountStandingKind } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/accountStandingOf";
+import type { AccountStandingProps } from "./AccountStanding.types";
 
 const TONES: Record<AccountStandingKind, BadgeTone> = {
-  banned: 'solid',
-  waiting: 'accent',
-  expired: 'warning',
-  cannotSignIn: 'warning',
-  active: 'success',
+  banned: "solid",
+  waiting: "accent",
+  expired: "warning",
+  cannotSignIn: "warning",
+  active: "success",
 };
 
 /**
@@ -22,16 +22,16 @@ const TONES: Record<AccountStandingKind, BadgeTone> = {
  */
 const nameOf = (kind: AccountStandingKind): string => {
   switch (kind) {
-    case 'banned':
-      return say('screens.adminArea.accountsPanel.banned');
-    case 'waiting':
-      return say('screens.accountStanding.waitingForSetup');
-    case 'expired':
-      return say('screens.accountStanding.linkExpired');
-    case 'cannotSignIn':
-      return say('common.partyPanel.noPassword');
-    case 'active':
-      return say('screens.accountStanding.active');
+    case "banned":
+      return t("screens.adminArea.accountsPanel.banned");
+    case "waiting":
+      return t("screens.accountStanding.waitingForSetup");
+    case "expired":
+      return t("screens.accountStanding.linkExpired");
+    case "cannotSignIn":
+      return t("common.partyPanel.noPassword");
+    case "active":
+      return t("screens.accountStanding.active");
   }
 };
 
@@ -49,9 +49,9 @@ const AccountStanding = ({ account, now, hasDetail = true }: AccountStandingProp
   const expiresAt = account.setup.expiresAt;
   const detail = !hasDetail
     ? null
-    : kind === 'banned'
+    : kind === "banned"
       ? account.banReason
-      : account.setup.state === 'waiting' && expiresAt !== null
+      : account.setup.state === "waiting" && expiresAt !== null
         ? describeLinkLife(expiresAt, now)
         : null;
 
@@ -59,8 +59,8 @@ const AccountStanding = ({ account, now, hasDetail = true }: AccountStandingProp
     <span className="flex min-w-0 flex-col items-start gap-1">
       <span
         title={
-          kind === 'cannotSignIn'
-            ? say('screens.adminArea.accountStanding.noPasswordDetail')
+          kind === "cannotSignIn"
+            ? t("screens.adminArea.accountStanding.noPasswordDetail")
             : undefined
         }
       >
@@ -74,6 +74,6 @@ const AccountStanding = ({ account, now, hasDetail = true }: AccountStandingProp
   );
 };
 
-AccountStanding.displayName = 'AccountStanding';
+AccountStanding.displayName = "AccountStanding";
 
 export { AccountStanding };

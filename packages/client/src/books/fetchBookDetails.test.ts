@@ -1,14 +1,14 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fetchBookDetails } from './fetchBookDetails';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { fetchBookDetails } from "./fetchBookDetails";
 
 const DETAILS = {
-  source: 'audible',
+  source: "audible",
   openLibraryId: null,
-  overview: 'A long way.',
+  overview: "A long way.",
   subjects: [],
   firstPublished: null,
   pages: null,
-  publishers: ['Big House'],
+  publishers: ["Big House"],
   languages: [],
   editions: null,
   rating: { average: 4.5, count: 10 },
@@ -29,7 +29,7 @@ const answering = (body: object | null) => {
     Promise.resolve(Response.json(body)),
   );
 
-  vi.stubGlobal('fetch', fetchMock);
+  vi.stubGlobal("fetch", fetchMock);
 
   return fetchMock.mock.calls;
 };
@@ -38,23 +38,23 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('fetchBookDetails', () => {
-  it('asks about a book in the library by its id', async () => {
+describe("fetchBookDetails", () => {
+  it("asks about a book in the library by its id", async () => {
     const asked = answering(DETAILS);
 
-    expect(await fetchBookDetails({ bookId: 'b1' })).toMatchObject({
-      source: 'audible',
+    expect(await fetchBookDetails({ bookId: "b1" })).toMatchObject({
+      source: "audible",
       rating: { average: 4.5, count: 10 },
     });
-    expect(asked[0]?.[0]).toBe('/api/book-details?bookId=b1');
+    expect(asked[0]?.[0]).toBe("/api/book-details?bookId=b1");
   });
 
-  it('asks about any other book by its title, author and whether it is to be heard', async () => {
+  it("asks about any other book by its title, author and whether it is to be heard", async () => {
     const asked = answering(null);
 
     expect(
-      await fetchBookDetails({ title: 'Long Way', author: 'Ada Writer', isHeard: true }),
+      await fetchBookDetails({ title: "Long Way", author: "Ada Writer", isHeard: true }),
     ).toBeNull();
-    expect(asked[0]?.[0]).toBe('/api/book-details?title=Long+Way&author=Ada+Writer&heard=true');
+    expect(asked[0]?.[0]).toBe("/api/book-details?title=Long+Way&author=Ada+Writer&heard=true");
   });
 });

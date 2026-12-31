@@ -1,6 +1,6 @@
-import type { RefObject } from 'react';
-import type { CaptionStyle } from '@ValenceClient/playback/captionStyle';
-import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
+import type { RefObject } from "react";
+import type { CaptionStyle } from "@ValenceClient/playback/captionStyle";
+import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
 
 type PictureSize = {
   width: number;
@@ -16,6 +16,7 @@ type SubtitleCuesProps = {
   offsetSeconds?: number;
   style: CaptionStyle;
   isLifted?: boolean;
+  isOverCards?: boolean;
 };
 
 export type { PictureSize, SubtitleCuesProps };

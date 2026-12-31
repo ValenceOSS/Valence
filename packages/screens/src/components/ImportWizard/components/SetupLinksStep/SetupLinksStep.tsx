@@ -1,20 +1,20 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { Spinner } from '@ValenceUI/Spinner';
-import { emailSetupLink } from '@ValenceClient/admin/emailSetupLink';
-import { makeImportSetupLinks } from '@ValenceClient/imports/makeImportSetupLinks';
-import type { ImportedSetupLink, ImportedSetupLinks } from '@ValenceContracts/schemas/MediaImport';
-import { DEFAULT_SETUP_LINK_LIFETIME } from '@ValenceContracts/schemas/SetupLink';
-import type { SetupLinkLifetime } from '@ValenceContracts/schemas/SetupLink';
-import { say } from '@ValenceI18n/say';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { LifetimeChoice } from '@ValenceScreens/components/LifetimeChoice/LifetimeChoice';
-import { SetupLinkHandover } from '@ValenceScreens/components/SetupLinkHandover/SetupLinkHandover';
-import { ImportReportView } from '@ValenceScreens/components/ImportWizard/components/ImportReportView/ImportReportView';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import type { SetupLinksStepProps } from './SetupLinksStep.types';
+import { useCallback, useEffect, useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { Callout } from "@ValenceUI/Callout";
+import { Spinner } from "@ValenceUI/Spinner";
+import { emailSetupLink } from "@ValenceClient/admin/emailSetupLink";
+import { makeImportSetupLinks } from "@ValenceClient/imports/makeImportSetupLinks";
+import type { ImportedSetupLink, ImportedSetupLinks } from "@ValenceContracts/schemas/MediaImport";
+import { DEFAULT_SETUP_LINK_LIFETIME } from "@ValenceContracts/schemas/SetupLink";
+import type { SetupLinkLifetime } from "@ValenceContracts/schemas/SetupLink";
+import { t } from "@ValenceI18n/t";
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { LifetimeChoice } from "@ValenceScreens/components/LifetimeChoice/LifetimeChoice";
+import { SetupLinkHandover } from "@ValenceScreens/components/SetupLinkHandover/SetupLinkHandover";
+import { ImportReportView } from "@ValenceScreens/components/ImportWizard/components/ImportReportView/ImportReportView";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import type { SetupLinksStepProps } from "./SetupLinksStep.types";
 
 /**
  * The end of bringing everything across: each person the import added, with the link they sign in
@@ -35,8 +35,8 @@ const SetupLinksStep = ({ run, onFinish }: SetupLinksStepProps) => {
 
       const answer = await makeImportSetupLinks(run.id, days);
 
-      if (answer.kind === 'refused') {
-        setProblem(answer.refusal?.message ?? say('error.common.thatCouldNotBeDone'));
+      if (answer.kind === "refused") {
+        setProblem(answer.refusal?.message ?? t("error.common.thatCouldNotBeDone"));
 
         return;
       }
@@ -59,17 +59,17 @@ const SetupLinksStep = ({ run, onFinish }: SetupLinksStepProps) => {
 
     setSending(null);
     tellOutcome(
-      say('screens.importWizard.setupLinksStep.sentNamesLink', { name: link.name }),
-      failureOfRefusal(answer.kind === 'refused' ? answer.refusal : null),
+      t("screens.importWizard.setupLinksStep.sentNamesLink", { name: link.name }),
+      failureOfRefusal(answer.kind === "refused" ? answer.refusal : null),
     );
   };
 
   return (
     <div className="flex flex-col gap-6">
-      <PanelCard title={say('screens.importWizard.setupLinksStep.signingInTheFirstTime')}>
+      <PanelCard title={t("screens.importWizard.setupLinksStep.signingInTheFirstTime")}>
         <div className="flex flex-col gap-4">
           <p className="text-sm text-text-muted">
-            {say('screens.importWizard.setupLinksStep.passwordsCannotBeCopied')}
+            {t("screens.importWizard.setupLinksStep.passwordsCannotBeCopied")}
           </p>
 
           <LifetimeChoice value={lifetime} onChoose={setLifetime} />
@@ -80,13 +80,13 @@ const SetupLinksStep = ({ run, onFinish }: SetupLinksStepProps) => {
             <Spinner
               isCentered
               size="sm"
-              label={say('screens.importWizard.setupLinksStep.makingTheLinks')}
+              label={t("screens.importWizard.setupLinksStep.makingTheLinks")}
             />
           ) : null}
 
           {links !== null && links.links.length === 0 ? (
             <p className="text-sm text-text-muted">
-              {say('screens.importWizard.setupLinksStep.nobodyNewWasAdded')}
+              {t("screens.importWizard.setupLinksStep.nobodyNewWasAdded")}
             </p>
           ) : null}
 
@@ -112,13 +112,13 @@ const SetupLinksStep = ({ run, onFinish }: SetupLinksStepProps) => {
 
       <div className="flex justify-end">
         <Button variant="confirm" size="lg" onClick={onFinish}>
-          {say('common.done')}
+          {t("common.done")}
         </Button>
       </div>
     </div>
   );
 };
 
-SetupLinksStep.displayName = 'SetupLinksStep';
+SetupLinksStep.displayName = "SetupLinksStep";
 
 export { SetupLinksStep };

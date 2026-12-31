@@ -1,10 +1,10 @@
 /* oxlint-disable valence/no-hard-coded-strings -- MusicBrainz's own release types, matched rather than shown */
-import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
+import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
 
 const PRIMARY_TYPES: ReadonlyMap<string, ReleaseType> = new Map([
-  ['Album', 'album'],
-  ['EP', 'ep'],
-  ['Single', 'single'],
+  ["Album", "album"],
+  ["EP", "ep"],
+  ["Single", "single"],
 ]);
 
 /**
@@ -21,16 +21,16 @@ const releaseTypeOf = (
   primary: string | null,
   secondary: readonly string[],
 ): ReleaseType | null => {
-  if (secondary.includes('Live')) {
-    return 'live';
+  if (secondary.includes("Live")) {
+    return "live";
   }
 
-  if (secondary.includes('Mixtape/Street')) {
-    return 'mixtape';
+  if (secondary.includes("Mixtape/Street")) {
+    return "mixtape";
   }
 
-  if (secondary.includes('Compilation')) {
-    return 'compilation';
+  if (secondary.includes("Compilation")) {
+    return "compilation";
   }
 
   if (secondary.length > 0) {

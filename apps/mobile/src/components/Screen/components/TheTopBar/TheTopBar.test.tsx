@@ -1,21 +1,35 @@
-import { Animated } from 'react-native';
-import { render } from '@testing-library/react-native';
-import { TheTopBar } from './TheTopBar';
+import { Animated } from "react-native";
+import { render } from "@testing-library/react-native";
+import { CLOCK_LINE } from "@ValenceMobile/platform/CLOCK_LINE";
+import { TheTopBar } from "./TheTopBar";
 
-describe('TheTopBar', () => {
-  it('names the page once it has scrolled past its head', async () => {
+const CLOCK_TAKES = 120;
+
+const HALF_THE_BAR = 26;
+
+describe("TheTopBar", () => {
+  it("names the page once it has scrolled past its head", async () => {
     const drawn = await render(
       <TheTopBar title="Arrival" scrolled={new Animated.Value(200)} from={100} isPast />,
     );
 
-    expect(drawn.getByText('Arrival')).toBeTruthy();
+    expect(drawn.getByText("Arrival")).toBeTruthy();
   });
 
-  it('names nothing on a page with no name to give', async () => {
+  it("names the page in the clock’s row, short of the clock, where the clock sits at the right", async () => {
     const drawn = await render(
-      <TheTopBar scrolled={new Animated.Value(0)} from={100} isPast={false} />,
+      <TheTopBar
+        title="Arrival"
+        scrolled={new Animated.Value(200)}
+        from={100}
+        isPast
+        clockTakes={CLOCK_TAKES}
+      />,
     );
 
-    expect(drawn.queryByText('Arrival')).toBeNull();
+    expect(drawn.getByText("Arrival").parent).toHaveStyle({
+      right: CLOCK_TAKES + 12,
+      top: CLOCK_LINE - HALF_THE_BAR,
+    });
   });
 });

@@ -1,16 +1,16 @@
-import { withOpacity } from '@ValenceClient/playback/captionStyle';
-import type { CaptionStyle } from '@ValenceClient/playback/captionStyle';
-import { say } from '@ValenceI18n/say';
-import { CAPTION_WEIGHT_VALUES } from '@ValenceClient/playback/CAPTION_WEIGHT_VALUES';
+import { withOpacity } from "@ValenceClient/playback/captionStyle";
+import type { CaptionStyle } from "@ValenceClient/playback/captionStyle";
+import { t } from "@ValenceI18n/t";
+import { CAPTION_WEIGHT_VALUES } from "@ValenceClient/playback/CAPTION_WEIGHT_VALUES";
 
 const SANS = 'system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
 const FONT_FAMILIES = {
   sans: SANS,
-  serif: say('common.georgiaTimesNewRomanSerif'),
+  serif: t("common.georgiaTimesNewRomanSerif"),
   mono: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
   typewriter: '"Courier New", Courier, "Nimbus Mono PS", monospace',
-  casual: say('screens.playback.captionStyle.comicSansMSChalkboardSECursive'),
+  casual: t("screens.playback.captionStyle.comicSansMSChalkboardSECursive"),
   script: '"Snell Roundhand", "Segoe Script", "Brush Script MT", cursive',
   smallCapitals: SANS,
   condensed: '"Arial Narrow", "Roboto Condensed", "Avenir Next Condensed", sans-serif',
@@ -30,18 +30,18 @@ const FONT_FAMILIES = {
  * @param thickness - How thick an outline is, in steps from one to four.
  * @returns The CSS that draws it.
  */
-const edgeStyle = (edge: CaptionStyle['edgeStyle'], opacity: number, thickness: number): string => {
+const edgeStyle = (edge: CaptionStyle["edgeStyle"], opacity: number, thickness: number): string => {
   const ink = (strength: number): string => `rgba(0, 0, 0, ${(strength * opacity).toFixed(2)})`;
 
-  if (edge === 'none') {
-    return 'none';
+  if (edge === "none") {
+    return "none";
   }
 
-  if (edge === 'shadow') {
+  if (edge === "shadow") {
     return `2px 2px 4px ${ink(0.9)}`;
   }
 
-  if (edge === 'raised') {
+  if (edge === "raised") {
     return `1px 1px 0 rgba(255, 255, 255, ${(0.4 * opacity).toFixed(2)}), 2px 2px 3px ${ink(0.9)}`;
   }
 
@@ -54,7 +54,7 @@ const edgeStyle = (edge: CaptionStyle['edgeStyle'], opacity: number, thickness: 
       return `${em(Math.cos(turn) * reach)} ${em(Math.sin(turn) * reach)} 0 ${ink(1)}`;
     }),
     `0 0 ${em(reach * 2)} ${ink(0.9)}`,
-  ].join(', ');
+  ].join(", ");
 };
 
 const OUTLINE_DIRECTIONS = 16;
@@ -89,7 +89,7 @@ const toCueDeclarations = (style: CaptionStyle): CueDeclarations => ({
   fontFamily: FONT_FAMILIES[style.fontFamily],
   fontSize: `${style.fontScale.toString()}%`,
   fontWeight: CAPTION_WEIGHT_VALUES[style.fontWeight],
-  fontVariant: style.fontFamily === 'smallCapitals' ? 'small-caps' : 'normal',
+  fontVariant: style.fontFamily === "smallCapitals" ? "small-caps" : "normal",
   color: withOpacity(style.color, style.opacity),
   backgroundColor: withOpacity(style.backgroundColor, style.backgroundOpacity),
   textShadow: edgeStyle(style.edgeStyle, style.opacity, style.outlineThickness),
@@ -113,7 +113,7 @@ const toCueCss = (style: CaptionStyle): string => {
     `color: ${declarations.color};`,
     `background-color: ${declarations.backgroundColor};`,
     `text-shadow: ${declarations.textShadow};`,
-  ].join(' ');
+  ].join(" ");
 };
 
 export { toCueCss, toCueDeclarations };

@@ -1,5 +1,5 @@
-import { isImageSubtitle } from './isImageSubtitle';
-import { readLanguage } from './describeTrack';
+import { isImageSubtitle } from "./isImageSubtitle";
+import { readLanguage } from "./describeTrack";
 
 type ForcedCandidate = {
   format: string;

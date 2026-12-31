@@ -1,4 +1,4 @@
-import type { MediaDetail } from '@ValenceContracts/schemas/Library';
+import type { MediaDetail } from "@ValenceContracts/schemas/Library";
 
 type TitleBadgesProps = {
   detail: MediaDetail | null;

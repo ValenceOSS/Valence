@@ -1,6 +1,6 @@
-import type { HTMLInputAutoCompleteAttribute, KeyboardEvent, ReactNode, Ref } from 'react';
+import type { HTMLInputAutoCompleteAttribute, KeyboardEvent, ReactNode, Ref } from "react";
 
-type TextFieldType = 'text' | 'email' | 'password' | 'url' | 'search' | 'number' | 'time' | 'date';
+type TextFieldType = "text" | "email" | "password" | "url" | "search" | "number" | "time" | "date";
 
 type TextFieldProps = {
   label: string;
@@ -11,7 +11,7 @@ type TextFieldProps = {
   onBlur?: () => void;
   type?: TextFieldType;
   description?: string;
-  descriptionPlacement?: 'above' | 'below';
+  descriptionPlacement?: "above" | "below";
   error?: string;
   placeholder?: string;
   required?: boolean;
@@ -19,7 +19,7 @@ type TextFieldProps = {
   min?: number;
   max?: number;
   isPill?: boolean;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: "sm" | "md" | "lg" | "xl";
   isBare?: boolean;
   isInset?: boolean;
   isLabelHidden?: boolean;
@@ -27,7 +27,7 @@ type TextFieldProps = {
   trailing?: ReactNode;
   unit?: string;
   inside?: ReactNode;
-  joins?: 'next';
+  joins?: "next";
   hasFocusOnMount?: boolean;
   ref?: Ref<HTMLInputElement>;
   rows?: number;
@@ -35,7 +35,7 @@ type TextFieldProps = {
   isCode?: boolean;
   areaRef?: Ref<HTMLTextAreaElement>;
   autoComplete?: HTMLInputAutoCompleteAttribute;
-  inputMode?: 'text' | 'numeric' | 'decimal' | 'email' | 'url' | 'search' | 'tel';
+  inputMode?: "text" | "numeric" | "decimal" | "email" | "url" | "search" | "tel";
   className?: string;
 };
 

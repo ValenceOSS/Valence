@@ -1,8 +1,8 @@
-import { cn } from '@ValenceUI/cn';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import type { DownloadProgressProps } from './DownloadProgress.types';
-import { say } from '@ValenceI18n/say';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import type { DownloadProgressProps } from "./DownloadProgress.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * How far one download has got, the same in Valence's own queue and in a connected app's: the share
@@ -25,7 +25,7 @@ const DownloadProgress = ({
   title,
   label,
   progress,
-  tone = 'primary',
+  tone = "primary",
   isMeasuring = false,
   hasBar = true,
   children,
@@ -33,36 +33,36 @@ const DownloadProgress = ({
   <span className="flex w-full min-w-28 flex-col gap-2">
     <span className="flex items-baseline justify-between gap-3">
       {isMeasuring ? (
-        <span className="text-sm text-text-muted">—</span>
+        <span className="text-sm text-muted">—</span>
       ) : (
         <FormattedNumber
           value={Math.floor(progress * 100)}
           suffix="%"
           className={cn(
-            'text-sm font-medium tabular-nums',
-            tone === 'quiet' || tone === 'danger' ? 'text-text-muted' : 'text-text',
+            "text-sm font-medium tabular-nums",
+            tone === "quiet" || tone === "error" ? "text-muted" : "text-text",
           )}
         />
       )}
 
       {children === undefined || children === null ? null : (
-        <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-text-muted">
+        <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-muted">
           {children}
         </span>
       )}
     </span>
 
     {hasBar ? (
-      <ProgressBar
-        label={label ?? say('common.howFarTitleHasDownloaded', { title })}
+      <Progress
+        label={label ?? t("common.howFarTitleHasDownloaded", { title })}
         value={isMeasuring ? null : Math.round(progress * 1000) / 10}
         tone={tone}
-        isFull
+        full
       />
     ) : null}
   </span>
 );
 
-DownloadProgress.displayName = 'DownloadProgress';
+DownloadProgress.displayName = "DownloadProgress";
 
 export { DownloadProgress };

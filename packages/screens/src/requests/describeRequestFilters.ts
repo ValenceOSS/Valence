@@ -1,9 +1,9 @@
-import { askersOf } from '@ValenceContracts/functions/askersOf';
-import { REQUEST_KIND_NAMES } from '@ValenceScreens/requests/REQUEST_KIND_NAMES';
-import { describeRequestBadge } from '@ValenceClient/requests/describeRequestBadge';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
-import { say } from '@ValenceI18n/say';
+import { askersOf } from "@ValenceContracts/functions/askersOf";
+import { REQUEST_KIND_NAMES } from "@ValenceScreens/requests/REQUEST_KIND_NAMES";
+import { describeRequestBadge } from "@ValenceClient/requests/describeRequestBadge";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { FilterGroup } from "@ValenceUI/FilterMenu.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A group of choices, left out where there is nothing to choose between.
@@ -36,29 +36,29 @@ const describeRequestFilters = (
 
   return [
     {
-      name: say('common.kind'),
+      name: t("common.kind"),
       options: Object.entries(REQUEST_KIND_NAMES).map(([id, label]) => ({
         id: `kind:${id}`,
         label,
       })),
     },
     {
-      name: say('common.status'),
+      name: t("common.status"),
       options: sorted(requests.map((request) => describeRequestBadge(request).label)).map(
         (label) => ({ id: `state:${label}`, label }),
       ),
     },
     ...groupOf(
-      say('common.library'),
+      t("common.library"),
       [...new Set(requests.map((request) => request.libraryId))]
         .map((id) => ({
           id: `library:${id}`,
-          label: libraryNames.get(id) ?? say('common.aLibraryThatHasGone'),
+          label: libraryNames.get(id) ?? t("common.aLibraryThatHasGone"),
         }))
         .toSorted((left, right) => left.label.localeCompare(right.label)),
     ),
     ...groupOf(
-      say('screens.requests.describeRequestFilters.askedBy'),
+      t("screens.requests.describeRequestFilters.askedBy"),
       [
         ...new Map(
           requests.flatMap((request) =>
@@ -70,10 +70,10 @@ const describeRequestFilters = (
         .toSorted((left, right) => left.label.localeCompare(right.label)),
     ),
     ...groupOf(
-      say('common.quality'),
-      sorted(requests.map((request) => request.profileName ?? '')).map((name) => ({
+      t("common.quality"),
+      sorted(requests.map((request) => request.profileName ?? "")).map((name) => ({
         id: `quality:${name}`,
-        label: name === '' ? say('screens.requests.describeRequestFilters.noQualitySet') : name,
+        label: name === "" ? t("screens.requests.describeRequestFilters.noQualitySet") : name,
       })),
     ),
   ];

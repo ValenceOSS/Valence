@@ -1,17 +1,17 @@
-import { useLayoutEffect, useRef } from 'react';
-import { useMotionValueEvent } from 'motion/react';
-import { applyMatrix } from '@ValenceCore/functions/applyMatrix';
-import { clampCurl } from '@ValenceCore/functions/clampCurl';
-import { composeMatrices } from '@ValenceCore/functions/composeMatrices';
-import { mirrorAcrossSpine } from '@ValenceCore/functions/mirrorAcrossSpine';
-import { pageCurlOf } from '@ValenceCore/functions/pageCurlOf';
-import type { CurlFold, CurlMatrix, CurlPoint } from '@ValenceCore/functions/pageCurl.types';
-import type { PageCurlProps } from './PageCurl.types';
-import { say } from '@ValenceI18n/say';
+import { useLayoutEffect, useRef } from "react";
+import { useMotionValueEvent } from "motion/react";
+import { applyMatrix } from "@ValenceCore/functions/applyMatrix";
+import { clampCurl } from "@ValenceCore/functions/clampCurl";
+import { composeMatrices } from "@ValenceCore/functions/composeMatrices";
+import { mirrorAcrossSpine } from "@ValenceCore/functions/mirrorAcrossSpine";
+import { pageCurlOf } from "@ValenceCore/functions/pageCurlOf";
+import type { CurlFold, CurlMatrix, CurlPoint } from "@ValenceCore/functions/pageCurl.types";
+import type { PageCurlProps } from "./PageCurl.types";
+import { t } from "@ValenceI18n/t";
 
 const SHADE_DEPTH = 0.16;
 
-const NOWHERE = 'polygon(0 0, 0 0, 0 0)';
+const NOWHERE = "polygon(0 0, 0 0, 0 0)";
 
 const SHADE_FADES_FROM = 0.75;
 
@@ -26,7 +26,7 @@ const GLOW_PX = 14;
 const clipOf = (points: readonly CurlPoint[]): string =>
   points.length < 3
     ? NOWHERE
-    : `polygon(${points.map((point) => say('ui.pageCurl.xPxYPx', { x: point.x.toString(), y: point.y.toString() })).join(', ')})`;
+    : `polygon(${points.map((point) => t("ui.pageCurl.xPxYPx", { x: point.x.toString(), y: point.y.toString() })).join(", ")})`;
 
 /**
  * Writes an affine matrix as a CSS transform.
@@ -34,7 +34,7 @@ const clipOf = (points: readonly CurlPoint[]): string =>
  * @param matrix - The matrix.
  * @returns The transform.
  */
-const cssOf = (matrix: CurlMatrix): string => `matrix(${matrix.join(', ')})`;
+const cssOf = (matrix: CurlMatrix): string => `matrix(${matrix.join(", ")})`;
 
 /**
  * Lays a long strip along a crease, reaching from it towards the flap, so a gradient drawn down the
@@ -150,9 +150,9 @@ const PageCurl = ({
     }
 
     if (curl === null) {
-      shown.style.clipPath = 'none';
-      shadow.style.visibility = 'hidden';
-      lift.style.visibility = 'hidden';
+      shown.style.clipPath = "none";
+      shadow.style.visibility = "hidden";
+      lift.style.visibility = "hidden";
 
       return;
     }
@@ -169,16 +169,16 @@ const PageCurl = ({
     const shade = Math.min(Math.max((1 - covered) / (1 - SHADE_FADES_FROM), 0), 1);
 
     shown.style.clipPath = clipOf(curl.front);
-    shadow.style.visibility = 'visible';
+    shadow.style.visibility = "visible";
     shadow.style.opacity = shade.toString();
     backStrip.style.opacity = shade.toString();
     glowRef.current?.style.setProperty(
-      'filter',
+      "filter",
       `drop-shadow(0 0 ${GLOW_PX.toString()}px color-mix(in oklab, var(--color-scrim) ${(shade * 100).toString()}%, transparent))`,
     );
     shadow.style.clipPath = clipOf(curl.flap);
     shadowStrip.style.transform = stripAlong(curl.fold, reach);
-    lift.style.visibility = 'visible';
+    lift.style.visibility = "visible";
     reverse.style.transform = cssOf(toBack);
     reverse.style.clipPath = clipOf(
       isBackFacing ? curl.flap.map((point) => applyMatrix(spine, point)) : curl.flap,
@@ -187,8 +187,8 @@ const PageCurl = ({
   };
 
   useLayoutEffect(paint);
-  useMotionValueEvent(x, 'change', paint);
-  useMotionValueEvent(y, 'change', paint);
+  useMotionValueEvent(x, "change", paint);
+  useMotionValueEvent(y, "change", paint);
 
   const strip = {
     width: `${reach.toString()}px`,
@@ -234,6 +234,6 @@ const PageCurl = ({
   );
 };
 
-PageCurl.displayName = 'PageCurl';
+PageCurl.displayName = "PageCurl";
 
 export { PageCurl };

@@ -1,10 +1,10 @@
-import { randomUUID } from 'node:crypto';
-import { eq, isNotNull } from 'drizzle-orm';
-import { user } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { NO_EMAIL_DOMAIN } from '@ValenceContracts/constants/NO_EMAIL_DOMAIN';
-import { placeholderEmailOf } from '@ValenceServer/accounts/placeholderEmailOf';
-import { deriveUsername } from '@ValenceServer/auth/deriveUsername';
+import { randomUUID } from "node:crypto";
+import { eq, isNotNull } from "drizzle-orm";
+import { user } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { NO_EMAIL_DOMAIN } from "@ValenceContracts/constants/NO_EMAIL_DOMAIN";
+import { placeholderEmailOf } from "@ValenceServer/accounts/placeholderEmailOf";
+import { deriveUsername } from "@ValenceServer/auth/deriveUsername";
 
 type MakesUsers = {
   api: {
@@ -32,9 +32,9 @@ type AccountWithoutPasswordRequest = {
 };
 
 type AccountWithoutPasswordOutcome =
-  | { kind: 'created'; userId: string }
-  | { kind: 'taken'; field: 'username' | 'email' }
-  | { kind: 'failed' };
+  | { kind: "created"; userId: string }
+  | { kind: "taken"; field: "username" | "email" }
+  | { kind: "failed" };
 
 /**
  * Makes an account nobody can sign in to yet: it has no password, and where no address was given it
@@ -54,7 +54,7 @@ const createAccountWithoutPassword = async (
   const username = request.username?.trim();
   const email = request.email?.trim().toLowerCase();
 
-  if (username !== undefined && username !== '') {
+  if (username !== undefined && username !== "") {
     const [holder] = await maker.db
       .select({ id: user.id })
       .from(user)
@@ -62,13 +62,13 @@ const createAccountWithoutPassword = async (
       .limit(1);
 
     if (holder !== undefined) {
-      return { kind: 'taken', field: 'username' };
+      return { kind: "taken", field: "username" };
     }
   }
 
-  if (email !== undefined && email !== '') {
+  if (email !== undefined && email !== "") {
     if (email.endsWith(`@${NO_EMAIL_DOMAIN}`)) {
-      return { kind: 'failed' };
+      return { kind: "failed" };
     }
 
     const [holder] = await maker.db
@@ -78,15 +78,15 @@ const createAccountWithoutPassword = async (
       .limit(1);
 
     if (holder !== undefined) {
-      return { kind: 'taken', field: 'email' };
+      return { kind: "taken", field: "email" };
     }
   }
 
-  const hasEmail = email !== undefined && email !== '';
+  const hasEmail = email !== undefined && email !== "";
   const chosen =
-    username === undefined || username === ''
+    username === undefined || username === ""
       ? deriveUsername(
-          { name: request.name, email: hasEmail ? email : placeholderEmailOf('') },
+          { name: request.name, email: hasEmail ? email : placeholderEmailOf("") },
           new Set(
             (
               await maker.db
@@ -116,9 +116,9 @@ const createAccountWithoutPassword = async (
 
     maker.onMade?.(made.id, request.by);
 
-    return { kind: 'created', userId: made.id };
+    return { kind: "created", userId: made.id };
   } catch {
-    return { kind: 'failed' };
+    return { kind: "failed" };
   }
 };
 

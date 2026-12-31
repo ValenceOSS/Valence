@@ -1,5 +1,5 @@
-import { mayInviteTo } from './mayInviteTo';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { mayInviteTo } from "./mayInviteTo";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type Invitation = {
   mediaId: string;
@@ -9,7 +9,7 @@ type Invitation = {
   titleOf: (mediaId: string) => Promise<string | null>;
 };
 
-type Naming = { kind: 'refused' } | { kind: 'named'; title: string | null };
+type Naming = { kind: "refused" } | { kind: "named"; title: string | null };
 
 /**
  * Decides whether somebody may invite another to a party for an item, and whether the invitation
@@ -25,14 +25,14 @@ const titleAnInvitationMayName = async (invitation: Invitation): Promise<Naming>
   const { mediaId, inviter, invitee, isOutOfReach, titleOf } = invitation;
 
   if (!(await mayInviteTo(inviter, mediaId, isOutOfReach))) {
-    return { kind: 'refused' };
+    return { kind: "refused" };
   }
 
   if (await isOutOfReach(invitee, mediaId)) {
-    return { kind: 'named', title: null };
+    return { kind: "named", title: null };
   }
 
-  return { kind: 'named', title: await titleOf(mediaId) };
+  return { kind: "named", title: await titleOf(mediaId) };
 };
 
 export type { Invitation, Naming };

@@ -1,28 +1,17 @@
-import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { say } from '@ValenceI18n/say';
-import { glassSquare } from '@ValenceScreens/components/PlayWithRestart/glassSquare';
-import type { ArtworkCloseButtonProps } from './ArtworkCloseButton.types';
+import { X as XIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { t } from "@ValenceI18n/t";
+import type { ArtworkCloseButtonProps } from "./ArtworkCloseButton.types";
 
 /**
- * Closes a title's dialog from the top of its artwork, drawn as the buttons beside its play button
- * are: a square lit faintly over the picture.
+ * Closes a title's dialog from the top of its artwork, as a glass button over the picture.
  *
  * @param onClose - Told the dialog was dismissed.
  */
 const ArtworkCloseButton = ({ onClose }: ArtworkCloseButtonProps) => (
-  <Button
-    variant="ghost"
-    size="none"
-    label={say('common.close')}
-    className={glassSquare}
-    onClick={onClose}
-  >
-    <Icon of={XIcon} size={22} />
-  </Button>
+  <Button variant="glass" size="lg" icon={XIcon} label={t("common.close")} onClick={onClose} />
 );
 
-ArtworkCloseButton.displayName = 'ArtworkCloseButton';
+ArtworkCloseButton.displayName = "ArtworkCloseButton";
 
 export { ArtworkCloseButton };

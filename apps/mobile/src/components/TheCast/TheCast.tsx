@@ -1,29 +1,28 @@
-import { User } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { canOpenPerson } from '@ValenceContracts/schemas/Person';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { POSTER_WIDTH } from '@ValenceMobile/components/APoster/POSTER_WIDTH';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheCastProps } from './TheCast.types';
-import { say } from '@ValenceI18n/say';
+import { User } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { canOpenPerson } from "@ValenceContracts/schemas/Person";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { POSTER_WIDTH } from "@ValenceMobile/components/APoster/POSTER_WIDTH";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheCastProps } from "./TheCast.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   face: {
-    alignItems: 'center',
+    alignItems: "center",
     aspectRatio: 2 / 3,
     borderRadius: 8,
     borderWidth: StyleSheet.hairlineWidth,
-    justifyContent: 'center',
-    overflow: 'hidden',
-    width: POSTER_WIDTH,
+    justifyContent: "center",
+    overflow: "hidden",
   },
-  photo: { height: '100%', width: '100%' },
-  said: { alignItems: 'center', gap: 2 },
-  whole: { gap: 10, width: POSTER_WIDTH },
+  photo: { height: "100%", width: "100%" },
+  said: { alignItems: "center", gap: 2 },
+  whole: { gap: 10 },
 });
 
 /**
@@ -36,19 +35,21 @@ const styles = StyleSheet.create({
  */
 const TheCast = ({ cast, onLookAtPerson }: TheCastProps) => {
   const colours = useTheColours();
+  const wide = { width: POSTER_WIDTH };
 
   if (cast.length === 0) {
     return null;
   }
 
   return (
-    <AShelf title={say('common.cast')}>
+    <AShelf title={t("common.cast")}>
       {cast.map((member) => {
         const face = (
-          <View style={styles.whole}>
+          <View style={[styles.whole, wide]}>
             <View
               style={[
                 styles.face,
+                wide,
                 { backgroundColor: colours.surfaceRaised, borderColor: colours.border },
               ]}
             >
@@ -89,6 +90,6 @@ const TheCast = ({ cast, onLookAtPerson }: TheCastProps) => {
   );
 };
 
-TheCast.displayName = 'TheCast';
+TheCast.displayName = "TheCast";
 
 export { TheCast };

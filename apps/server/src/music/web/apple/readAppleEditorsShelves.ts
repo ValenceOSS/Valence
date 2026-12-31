@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import type { EditorsShelf } from '@ValenceContracts/schemas/MusicEditors';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import { appleImageAt } from './appleImageAt';
-import { appleShelvesIn } from './appleShelvesIn';
-import { chartOf } from '@ValenceServer/music/editors/chartOf';
+import { z } from "zod";
+import type { EditorsShelf } from "@ValenceContracts/schemas/MusicEditors";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import { appleImageAt } from "./appleImageAt";
+import { appleShelvesIn } from "./appleShelvesIn";
+import { chartOf } from "@ValenceServer/music/editors/chartOf";
 
 const FEWEST = 4;
 
@@ -17,7 +17,7 @@ const PlaylistSchema = z.object({
     .optional()
     .catch(undefined),
   contentDescriptor: z.object({
-    kind: z.literal('playlist'),
+    kind: z.literal("playlist"),
     identifiers: z.object({ storeAdamID: z.string().min(1) }),
     url: z.string().url(),
   }),
@@ -62,13 +62,13 @@ const readAppleEditorsShelves = async (web: MusicWeb, country: string): Promise<
             {
               id: `apple:${contentDescriptor.identifiers.storeAdamID}`,
               url: contentDescriptor.url,
-              title: titleLinks[0]?.title ?? '',
+              title: titleLinks[0]?.title ?? "",
               curator: curatorOf(subtitleLinks[0]?.title),
               coverUrl:
                 artwork === undefined ? null : appleImageAt(artwork.dictionary.url, COVER_EDGE),
-              source: 'apple' as const,
+              source: "apple" as const,
               leadArtist: null,
-              chart: chartOf(titleLinks[0]?.title ?? ''),
+              chart: chartOf(titleLinks[0]?.title ?? ""),
             },
           ];
         });

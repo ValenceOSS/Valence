@@ -1,4 +1,4 @@
-type ImportStepId = 'source' | 'people' | 'libraries' | 'plan' | 'importing' | 'requests' | 'links';
+type ImportStepId = "source" | "people" | "libraries" | "plan" | "importing" | "requests" | "links";
 
 type ImportWizardProps = {
   onFinished?: () => void;

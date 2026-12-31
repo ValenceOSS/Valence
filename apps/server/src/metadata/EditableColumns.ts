@@ -1,4 +1,4 @@
-import type { CastEntry } from '@ValenceContracts/schemas/TitleEdit';
+import type { CastEntry } from "@ValenceContracts/schemas/TitleEdit";
 
 type EditableColumns = {
   title: string;
@@ -32,6 +32,6 @@ type EditableColumns = {
   seriesSortTitle: string | null;
 };
 
-type EditScope = 'film' | 'show' | 'episode';
+type EditScope = "film" | "show" | "episode";
 
 export type { EditableColumns, EditScope };

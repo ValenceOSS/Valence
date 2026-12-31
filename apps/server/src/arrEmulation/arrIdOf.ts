@@ -9,7 +9,7 @@ const HEX_DIGITS = 7;
  * @returns A positive whole number.
  */
 const arrIdOf = (id: string): number => {
-  const read = Number.parseInt(id.replaceAll('-', '').slice(0, HEX_DIGITS), 16);
+  const read = Number.parseInt(id.replaceAll("-", "").slice(0, HEX_DIGITS), 16);
 
   return Number.isNaN(read) || read === 0 ? 1 : read;
 };

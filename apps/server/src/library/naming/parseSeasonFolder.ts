@@ -1,21 +1,21 @@
-import { readWholeNumber } from './readWholeNumber';
+import { readWholeNumber } from "./readWholeNumber";
 
 const KEYWORDS =
-  '시즌|シーズン|сезон|season|sæson|saison|staffel|series|stagione|säsong|seizoen|seasong|sezon|sezona|sezóna|sezonul|série|séria|serie|seria|temporada|kausi';
+  "시즌|シーズン|сезон|season|sæson|saison|staffel|series|stagione|säsong|seizoen|seasong|sezon|sezona|sezóna|sezonul|série|séria|serie|seria|temporada|kausi";
 
 const NUMBER_FIRST = new RegExp(
   `^\\s*((?<seasonnumber>(?=(?<digits>\\d+))\\k<digits>)(?:st|nd|rd|th|\\.)*(?!\\s*[Ee]\\d+))\\s*(?:${KEYWORDS})\\s*(?<rightpart>.*)$`,
-  'iu',
+  "iu",
 );
 
 const KEYWORD_FIRST = new RegExp(
   `^\\s*(?:${KEYWORDS})\\s*(?<seasonnumber>\\d+?)(?=\\d{3,4}p|[^\\d]|$)(?!\\s*[Ee]\\d)(?<rightpart>.*)$`,
-  'iu',
+  "iu",
 );
 
 const SEASON_PREFIX = /[sS](\d{1,4})(?!\d|[eE]\d)(?=\.|_|-|\[|\]|\s|$)/u;
 
-const SEASON_KEYWORD = new RegExp(KEYWORDS, 'iu');
+const SEASON_KEYWORD = new RegExp(KEYWORDS, "iu");
 
 const SEPARATORS = /[ ._\-[\]]/gu;
 
@@ -27,9 +27,9 @@ const SEPARATORS = /[ ._\-[\]]/gu;
  * @returns The text without it.
  */
 const withoutPiece = (text: string, piece: string): string =>
-  piece === ''
+  piece === ""
     ? text
-    : text.replace(new RegExp(piece.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'giu'), '');
+    : text.replace(new RegExp(piece.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "giu"), "");
 
 /**
  * Reads the season a folder inside a programme stands for, the way Jellyfin does — `Season 2`,
@@ -51,7 +51,7 @@ const parseSeasonFolder = (
   supportsSpecialAliases = true,
   supportsNumericFolders = true,
 ): { seasonNumber: number | null; isSeasonFolder: boolean } => {
-  const folderName = path.slice(path.lastIndexOf('/') + 1);
+  const folderName = path.slice(path.lastIndexOf("/") + 1);
   const prefixed = SEASON_PREFIX.exec(folderName);
   const prefixedNumber = readWholeNumber(prefixed?.[1]);
 
@@ -59,10 +59,10 @@ const parseSeasonFolder = (
     return { seasonNumber: prefixedNumber, isSeasonFolder: true };
   }
 
-  const parentName = parentPath === null ? null : parentPath.slice(parentPath.lastIndexOf('/') + 1);
+  const parentName = parentPath === null ? null : parentPath.slice(parentPath.lastIndexOf("/") + 1);
   const cleaned = withoutPiece(
-    folderName.replace(SEPARATORS, ''),
-    parentName === null ? '' : parentName.replace(SEPARATORS, ''),
+    folderName.replace(SEPARATORS, ""),
+    parentName === null ? "" : parentName.replace(SEPARATORS, ""),
   );
 
   if (supportsSpecialAliases && /^(?:specials|extras)$/iu.test(cleaned)) {

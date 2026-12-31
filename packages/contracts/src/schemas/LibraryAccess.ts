@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { z } from "zod";
+import { t } from "@ValenceI18n/t";
 
 const LibraryReachSchema = z.object({
   id: z.string().uuid(),
@@ -10,17 +10,18 @@ const LibraryReachSchema = z.object({
 });
 
 const AgeExceptionSchema = z.object({
-  kind: z.enum(['item', 'series']),
+  kind: z.enum(["item", "series"]),
   subjectId: z.string().uuid(),
   title: z.string(),
-  effect: z.enum(['allow', 'deny']),
+  effect: z.enum(["allow", "deny"]),
+  artworkMediaId: z.string().nullable().default(null),
 });
 
 const AgeExceptionListSchema = z.object({ exceptions: z.array(AgeExceptionSchema) });
 
 const ExceptionHolderSchema = z.object({
   accountId: z.string(),
-  effect: z.enum(['allow', 'deny']),
+  effect: z.enum(["allow", "deny"]),
 });
 
 const ExceptionHolderListSchema = z.object({ accounts: z.array(ExceptionHolderSchema) });
@@ -31,9 +32,9 @@ const SetCeilingSchema = z.object({
 });
 
 const SetExceptionSchema = z.object({
-  kind: z.enum(['item', 'series']),
+  kind: z.enum(["item", "series"]),
   subjectId: z.string().uuid(),
-  effect: z.enum(['allow', 'deny']),
+  effect: z.enum(["allow", "deny"]),
 });
 
 const LibraryAccessSchema = z.object({ libraries: z.array(LibraryReachSchema) });
@@ -52,10 +53,10 @@ type ExceptionHolder = z.infer<typeof ExceptionHolderSchema>;
  */
 const describeCeiling = (maximumAge: number | null): string =>
   maximumAge === null
-    ? say('common.noCeiling')
+    ? t("common.noCeiling")
     : maximumAge === 0
-      ? say('common.suitableForAll')
-      : say('contracts.schemas.libraryAccess.upToMaximumAge', { maximumAge: String(maximumAge) });
+      ? t("common.suitableForAll")
+      : t("contracts.schemas.libraryAccess.upToMaximumAge", { maximumAge: String(maximumAge) });
 
 /**
  * Whether an operator is about to take away the last library an account could reach.

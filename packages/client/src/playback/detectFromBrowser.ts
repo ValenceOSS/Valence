@@ -1,9 +1,9 @@
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import { say } from '@ValenceI18n/say';
-import type { BrowsersMedia } from '@ValenceClient/playback/BrowsersMedia';
-import type { CodecProbe } from '@ValenceClient/playback/CodecProbe';
-import { detectDeviceProfile } from '@ValenceClient/playback/detectDeviceProfile';
-import { needsIdrKeyframes } from '@ValenceClient/playback/needsIdrKeyframes';
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import { t } from "@ValenceI18n/t";
+import type { BrowsersMedia } from "@ValenceClient/playback/BrowsersMedia";
+import type { CodecProbe } from "@ValenceClient/playback/CodecProbe";
+import { detectDeviceProfile } from "@ValenceClient/playback/detectDeviceProfile";
+import { needsIdrKeyframes } from "@ValenceClient/playback/needsIdrKeyframes";
 
 const STEREO = 2;
 
@@ -47,24 +47,24 @@ const channelsTheOutputAccepts = (page: BrowsersMedia): number => {
 const detectFromBrowser = (
   page: BrowsersMedia,
   video: { canPlayType: (mimeType: string) => string },
-  name = say('common.browser'),
+  name = t("common.browser"),
 ): DeviceProfile => {
   const source = page.MediaSource;
   const isTypeSupported: CodecProbe =
-    source !== undefined && typeof source.isTypeSupported === 'function'
+    source !== undefined && typeof source.isTypeSupported === "function"
       ? (mimeType) => source.isTypeSupported(mimeType)
       : () => false;
 
   return detectDeviceProfile({
     isTypeSupported,
-    canPlayFile: (mimeType) => video.canPlayType(mimeType) !== '',
+    canPlayFile: (mimeType) => video.canPlayType(mimeType) !== "",
     platform: page.navigator.platform,
-    supportsHdr: page.matchMedia?.('(dynamic-range: high)').matches ?? false,
+    supportsHdr: page.matchMedia?.("(dynamic-range: high)").matches ?? false,
     screenWidth: Math.round(page.screen.width * page.devicePixelRatio),
     screenHeight: Math.round(page.screen.height * page.devicePixelRatio),
     name,
     maxAudioChannels: channelsTheOutputAccepts(page),
-    needsIdrKeyframes: needsIdrKeyframes(page.navigator.userAgent ?? ''),
+    needsIdrKeyframes: needsIdrKeyframes(page.navigator.userAgent ?? ""),
   });
 };
 

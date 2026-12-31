@@ -1,11 +1,11 @@
 const VIDEO_HOSTS = [
-  'www.youtube-nocookie.com',
-  'youtube-nocookie.com',
-  'www.youtube.com',
-  'youtube.com',
+  "www.youtube-nocookie.com",
+  "youtube-nocookie.com",
+  "www.youtube.com",
+  "youtube.com",
 ];
 
-const AS = 'https://getvalence.app';
+const AS = "https://getvalence.app";
 
 /**
  * Whether a request is going to the host a catalogue trailer is framed from.

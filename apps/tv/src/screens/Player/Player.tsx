@@ -1,109 +1,114 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { useRemote } from '@ValenceTv/remote/useRemote';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useVideoPlayer, VideoView } from 'expo-video';
-import { moveTheVideoTo } from '@ValenceTv/playback/moveTheVideoTo';
-import { playTheVideoAt } from '@ValenceTv/playback/playTheVideoAt';
-import { SkipForward, Undo } from '@keyline-icons/react-native';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { playbackQueries } from '@ValenceClient/query/playbackQueries';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
-import { useShuffledNext } from '@ValenceClient/playback/useShuffledNext';
-import { useTheProgrammeOfEpisode } from '@ValenceClient/library/useTheProgrammeOfEpisode';
-import { summariseDetail } from '@ValenceClient/library/summariseDetail';
-import { decideWhatFollows } from '@ValenceClient/playback/decideWhatFollows';
-import { describeSkip, skippableAt } from '@ValenceClient/playback/fetchSegments';
-import { useSkippingIntros } from '@ValenceClient/playback/useSkippingIntros';
-import { nextEpisodeOfferAt } from '@ValenceClient/playback/nextEpisodeOfferAt';
-import { hasReachedTheEnd } from '@ValenceClient/playback/hasReachedTheEnd';
-import { isTimeToReadyAhead } from '@ValenceClient/playback/isTimeToReadyAhead';
-import { theReadiedEpisode } from '@ValenceClient/playback/theReadiedEpisode';
-import { startPlaybackSession } from '@ValenceClient/playback/startPlaybackSession';
-import { qualityStepCostsFor } from '@ValenceClient/playback/qualityStepCostsFor';
-import { qualityStepDetail } from '@ValenceClient/playback/qualityStepDetail';
-import { stepsThatSaveNothing } from '@ValenceClient/playback/stepsThatSaveNothing';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { useRemote } from "@ValenceTv/remote/useRemote";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useVideoPlayer, VideoView } from "expo-video";
+import { moveTheVideoTo } from "@ValenceTv/playback/moveTheVideoTo";
+import { playTheVideoAt } from "@ValenceTv/playback/playTheVideoAt";
+import { SkipForward, Undo } from "@keyline-icons/react-native";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { playbackQueries } from "@ValenceClient/query/playbackQueries";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { nextEpisode } from "@ValenceCore/functions/nextEpisode";
+import { useShuffledNext } from "@ValenceClient/playback/useShuffledNext";
+import { useTheProgrammeOfEpisode } from "@ValenceClient/library/useTheProgrammeOfEpisode";
+import { summariseDetail } from "@ValenceClient/library/summariseDetail";
+import { decideWhatFollows } from "@ValenceClient/playback/decideWhatFollows";
+import { describeSkip, skippableAt } from "@ValenceClient/playback/fetchSegments";
+import { useSkippingIntros } from "@ValenceClient/playback/useSkippingIntros";
+import { nextEpisodeOfferAt } from "@ValenceClient/playback/nextEpisodeOfferAt";
+import { hasReachedTheEnd } from "@ValenceClient/playback/hasReachedTheEnd";
+import { isTimeToReadyAhead } from "@ValenceClient/playback/isTimeToReadyAhead";
+import { theReadiedEpisode } from "@ValenceClient/playback/theReadiedEpisode";
+import { startPlaybackSession } from "@ValenceClient/playback/startPlaybackSession";
+import { qualityStepCostsFor } from "@ValenceClient/playback/qualityStepCostsFor";
+import { qualityStepDetail } from "@ValenceClient/playback/qualityStepDetail";
+import { stepsThatSaveNothing } from "@ValenceClient/playback/stepsThatSaveNothing";
 import {
   defaultTrackId,
   SUBTITLES_OFF,
   trackForLanguage,
-} from '@ValenceClient/playback/fetchSubtitles';
-import { REPORT_EVERY_MILLISECONDS } from '@ValenceClient/playback/watchProgress';
-import { createProgressReporter } from '@ValenceClient/playback/createProgressReporter';
-import { useSavedPlaceToKeep } from '@ValenceClient/playback/useSavedPlaceToKeep';
-import { useSubtitleCues } from '@ValenceClient/playback/useSubtitleCues';
-import { soundtrackOnceKnown } from '@ValenceTv/playback/soundtrackOnceKnown';
-import { soundtrackToAsk } from '@ValenceClient/playback/soundtrackToAsk';
-import { readAudioLanguage, saveAudioLanguage } from '@ValenceClient/playback/languagePreference';
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
+} from "@ValenceClient/playback/fetchSubtitles";
+import { REPORT_EVERY_MILLISECONDS } from "@ValenceClient/playback/watchProgress";
+import { createProgressReporter } from "@ValenceClient/playback/createProgressReporter";
+import { useSavedPlaceToKeep } from "@ValenceClient/playback/useSavedPlaceToKeep";
+import { useSubtitleCues } from "@ValenceClient/playback/useSubtitleCues";
+import { soundtrackOnceKnown } from "@ValenceTv/playback/soundtrackOnceKnown";
+import { soundtrackToAsk } from "@ValenceClient/playback/soundtrackToAsk";
+import { readAudioLanguage, saveAudioLanguage } from "@ValenceClient/playback/languagePreference";
+import { aboutQueries } from "@ValenceClient/query/aboutQueries";
 import {
   QualityPreferenceSchema,
   readQualityPreference,
   saveQualityPreference,
-} from '@ValenceClient/playback/qualityPreference';
-import { describeAudioTrack } from '@ValenceCore/functions/describeTrack';
-import { originalLabel } from '@ValenceCore/functions/originalLabel';
-import { sharpestStepOf } from '@ValenceCore/functions/sharpestStepOf';
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import { STILL_WATCHING_OFF } from '@ValenceContracts/schemas/StillWatching';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import { useRemoteRing } from '@ValenceTv/remote/useRemoteRing';
-import { usePlaybackSession } from '@ValenceTv/playback/usePlaybackSession';
-import { theTvsProfile } from '@ValenceTv/playback/theTvsProfile';
-import { useRemoteControlled } from '@ValenceTv/playback/useRemoteControlled';
-import { useStreamReadings } from '@ValenceTv/playback/useStreamReadings';
-import { useRemoteVolume } from '@ValenceTv/playback/useRemoteVolume';
-import { PlayerControls } from '@ValenceTv/screens/Player/components/PlayerControls/PlayerControls';
-import { SubtitleLine } from '@ValenceTv/screens/Player/components/SubtitleLine/SubtitleLine';
-import { SettingsMenu } from '@ValenceTv/screens/Player/components/SettingsMenu/SettingsMenu';
-import { ratingOf } from '@ValenceTv/library/ratingOf';
-import { StartedFrom } from '@ValenceTv/screens/Player/components/StartedFrom/StartedFrom';
-import { VolumeIndicator } from '@ValenceTv/screens/Player/components/VolumeIndicator/VolumeIndicator';
-import { StreamStats } from '@ValenceTv/screens/Player/components/StreamStats/StreamStats';
-import { TrackMenu } from '@ValenceTv/screens/Player/components/TrackMenu/TrackMenu';
-import { SubtitleSearch } from '@ValenceTv/screens/Player/components/SubtitleSearch/SubtitleSearch';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { useQualityLimit } from '@ValenceClient/streams/useQualityLimit';
-import { isAboveQuality } from '@ValenceContracts/functions/isAboveQuality';
-import { UpNext } from '@ValenceTv/screens/Player/components/UpNext/UpNext';
-import { PartyPanel } from '@ValenceTv/components/PartyPanel/PartyPanel';
-import { roomPlayerOfExpo } from '@ValenceNative/party/roomPlayerOfExpo';
-import { presenceHealthOfExpo } from '@ValenceNative/playback/presenceHealthOfExpo';
-import { useFollowTheRoom } from '@ValenceClient/party/useFollowTheRoom';
-import { usePartyPlayback } from '@ValenceClient/party/usePartyPlayback';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { useAskableAlong } from '@ValenceClient/party/useAskableAlong';
-import type { HWEvent } from 'react-native';
-import type { QualityPreference } from '@ValenceClient/playback/qualityPreference';
-import type { SoundtrackAsked } from '@ValenceClient/playback/soundtrackAsked';
-import type { PlayerProps, StoppedBy } from './Player.types';
-import { PlaybackProblem } from '@ValenceTv/screens/Player/components/PlaybackProblem/PlaybackProblem';
-import { describePlaybackProblem } from '@ValenceClient/playback/describePlaybackProblem';
-import { reportWhatStopped } from '@ValenceClient/playback/reportWhatStopped';
-import { isTheServerUp } from '@ValenceClient/session/isTheServerUp';
-import { waitForTheServer } from '@ValenceClient/session/waitForTheServer';
-import { signOutHere } from '@ValenceTv/session/signOutHere';
-import { forgetWhatWasRead } from '@ValenceClient/session/forgetWhatWasRead';
-import type { PlaybackProblem as APlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { placeOfEpisode } from '@ValenceTv/library/placeOfEpisode';
-import { captionChoices } from '@ValenceClient/playback/captionChoices';
-import type { CaptionChoiceSet } from '@ValenceClient/playback/captionChoices';
-import { useCaptionStyle } from '@ValenceClient/playback/useCaptionStyle';
-import { SUBTITLE_NUDGES } from '@ValenceClient/playback/SUBTITLE_NUDGES';
-import { describeSubtitleOffset } from '@ValenceClient/playback/describeSubtitleOffset';
-import { say } from '@ValenceI18n/say';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { whatToConvertNext } from '@ValenceClient/playback/whatToConvertNext';
-import type { Converted } from '@ValenceContracts/schemas/Converted';
-import { videoFill } from '@ValenceTv/theme/videoFill';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+} from "@ValenceClient/playback/qualityPreference";
+import { describeAudioTrack } from "@ValenceCore/functions/describeTrack";
+import { originalLabel } from "@ValenceCore/functions/originalLabel";
+import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import { STILL_WATCHING_OFF } from "@ValenceContracts/schemas/StillWatching";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { useRemoteRing } from "@ValenceTv/remote/useRemoteRing";
+import { usePlaybackSession } from "@ValenceTv/playback/usePlaybackSession";
+import { theTvsProfile } from "@ValenceTv/playback/theTvsProfile";
+import { useRemoteControlled } from "@ValenceTv/playback/useRemoteControlled";
+import { useStreamReadings } from "@ValenceTv/playback/useStreamReadings";
+import { useRemoteVolume } from "@ValenceTv/playback/useRemoteVolume";
+import { onScreenAt } from "@ValenceClient/playback/onScreenAt";
+import { useOnScreen } from "@ValenceClient/playback/useOnScreen";
+import { OnScreenPanel } from "@ValenceTv/screens/Player/components/OnScreenPanel/OnScreenPanel";
+import { PlayerControls } from "@ValenceTv/screens/Player/components/PlayerControls/PlayerControls";
+import { SubtitleLine } from "@ValenceTv/screens/Player/components/SubtitleLine/SubtitleLine";
+import { SettingsMenu } from "@ValenceTv/screens/Player/components/SettingsMenu/SettingsMenu";
+import { ratingOf } from "@ValenceTv/library/ratingOf";
+import { StartedFrom } from "@ValenceTv/screens/Player/components/StartedFrom/StartedFrom";
+import { useScreenTimeNote } from "@ValenceClient/screenTime/useScreenTimeNote";
+import { VolumeIndicator } from "@ValenceTv/screens/Player/components/VolumeIndicator/VolumeIndicator";
+import { StreamStats } from "@ValenceTv/screens/Player/components/StreamStats/StreamStats";
+import { TrackMenu } from "@ValenceTv/screens/Player/components/TrackMenu/TrackMenu";
+import { SubtitleSearch } from "@ValenceTv/screens/Player/components/SubtitleSearch/SubtitleSearch";
+import { useMayFindSubtitles } from "@ValenceClient/session/useMayFindSubtitles";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
+import { useQualityLimit } from "@ValenceClient/streams/useQualityLimit";
+import { isAboveQuality } from "@ValenceContracts/functions/isAboveQuality";
+import { UpNext } from "@ValenceTv/screens/Player/components/UpNext/UpNext";
+import { PartyPanel } from "@ValenceTv/components/PartyPanel/PartyPanel";
+import { roomPlayerOfExpo } from "@ValenceNative/party/roomPlayerOfExpo";
+import { presenceHealthOfExpo } from "@ValenceNative/playback/presenceHealthOfExpo";
+import { useFollowTheRoom } from "@ValenceClient/party/useFollowTheRoom";
+import { usePartyPlayback } from "@ValenceClient/party/usePartyPlayback";
+import { t } from "@ValenceI18n/t";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { useAskableAlong } from "@ValenceClient/party/useAskableAlong";
+import type { HWEvent } from "react-native";
+import type { QualityPreference } from "@ValenceClient/playback/qualityPreference";
+import type { SoundtrackAsked } from "@ValenceClient/playback/soundtrackAsked";
+import type { PlayerProps, StoppedBy } from "./Player.types";
+import { PlaybackProblem } from "@ValenceTv/screens/Player/components/PlaybackProblem/PlaybackProblem";
+import { describePlaybackProblem } from "@ValenceClient/playback/describePlaybackProblem";
+import { reportWhatStopped } from "@ValenceClient/playback/reportWhatStopped";
+import { isTheServerUp } from "@ValenceClient/session/isTheServerUp";
+import { waitForTheServer } from "@ValenceClient/session/waitForTheServer";
+import { signOutHere } from "@ValenceTv/session/signOutHere";
+import { forgetWhatWasRead } from "@ValenceClient/session/forgetWhatWasRead";
+import type { PlaybackProblem as APlaybackProblem } from "@ValenceContracts/schemas/PlaybackProblem";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import { placeOfEpisode } from "@ValenceTv/library/placeOfEpisode";
+import { captionChoices } from "@ValenceClient/playback/captionChoices";
+import type { CaptionChoiceSet } from "@ValenceClient/playback/captionChoices";
+import { useCaptionStyle } from "@ValenceClient/playback/useCaptionStyle";
+import { SUBTITLE_NUDGES } from "@ValenceClient/playback/SUBTITLE_NUDGES";
+import { describeSubtitleOffset } from "@ValenceClient/playback/describeSubtitleOffset";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { whatToConvertNext } from "@ValenceClient/playback/whatToConvertNext";
+import type { Converted } from "@ValenceContracts/schemas/Converted";
+import { videoFill } from "@ValenceTv/theme/videoFill";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const HIDES_AFTER_MS = 5000;
 
@@ -123,9 +128,9 @@ const A_TURN_SCRUBS = 60;
 
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
 
-const FIND_SUBTITLES = 'findSubtitles';
+const FIND_SUBTITLES = "findSubtitles";
 
-const REFUSED_SIGN_IN = '-1013';
+const REFUSED_SIGN_IN = "-1013";
 
 const SAID_FOR_MS = 4000;
 
@@ -149,7 +154,7 @@ const BACK_RESTARTS_AFTER = 5;
  * @returns Its name.
  */
 const speedLabelOf = (speed: number): string =>
-  speed === 1 ? say('common.normal') : `${speed.toString()}×`;
+  speed === 1 ? t("common.normal") : `${speed.toString()}×`;
 
 /**
  * The quality a television asks for first: the one somebody chose, or the whole film where they
@@ -160,7 +165,7 @@ const speedLabelOf = (speed: number): string =>
 const qualityToBeginWith = (): QualityPreference => {
   const preferred = readQualityPreference();
 
-  return preferred === 'auto' ? 'original' : preferred;
+  return preferred === "auto" ? "original" : preferred;
 };
 
 /**
@@ -170,8 +175,8 @@ const qualityToBeginWith = (): QualityPreference => {
  * @returns Its name.
  */
 const qualityLabelOf = (quality: QualityPreference): string =>
-  quality === 'original'
-    ? say('common.original')
+  quality === "original"
+    ? t("common.original")
     : (QUALITY_STEPS.find((step) => step.id === quality)?.label ?? quality);
 
 /**
@@ -209,10 +214,14 @@ const qualityLabelOf = (quality: QualityPreference): string =>
  *   the next to be heard in too, and the episodes played in the shuffle where it is shuffling.
  *   Without it nothing is offered to follow on, for a guest in a watch party, who waits for the
  *   party to move on.
+ * @param onOpenPerson - Told whose page to open from who is on screen, and where the film had got to,
+ *   to come back to; who is on screen is not offered without it.
+ * @param onOpenAlbum - Told which album to open from the song playing, and where the film had got to.
  * @param watchParty - The watch party this television holds. Where it is watching this, the film is
  * kept in step with the room — Play/Pause, skipping and scrubbing go to the room rather than
  * straight to the player, and what the others did is said over the picture — and the party is
- * reached from the settings, to start one, see who is in it, or leave. A party wanting its password
+ * reached from the settings, to start one, see who is in it, or leave, by a profile the owner lets
+ * join parties. A party wanting its password
  * asks for it over the film, as a menu would: the controls stay away and the remote stays on the
  * asking, rather than a press bringing the controls up to take the remote from it.
  */
@@ -227,12 +236,17 @@ const Player = ({
   onLeave,
   onNext,
   watchParty,
+  onOpenPerson,
+  onOpenAlbum,
 }: PlayerProps) => {
   const cache = useQueryClient();
-  const mayFindSubtitles = useWhatIMayDo().may('media.override');
+  const mayFindSubtitles = useMayFindSubtitles();
   const { maxQuality: qualityLimit } = useQualityLimit();
+  const screenTimeNote = useScreenTimeNote();
   const detail = useQuery(libraryQueries.detail(mediaId));
   const watching = useQuery(profileQueries.watching());
+  const isKids = useIsWatchingKids();
+  const mayJoinParties = useWatchingMay("mayJoinParties");
   const segments = useQuery(playbackQueries.segments(mediaId));
   const chapters = useQuery(playbackQueries.chapters(mediaId));
   const tracks = useQuery(playbackQueries.subtitleTracks(mediaId));
@@ -290,6 +304,7 @@ const Player = ({
     following,
     carriedOn,
     askAfter: watching.data?.askStillWatchingAfter ?? STILL_WATCHING_OFF,
+    playsOnByItself: !isKids,
   });
 
   const about = useQuery(aboutQueries.server());
@@ -298,7 +313,7 @@ const Player = ({
       ? about.isError
         ? false
         : null
-      : about.data.features.includes('playback.audioLanguage');
+      : about.data.features.includes("playback.audioLanguage");
   const streamsOfTheTitle =
     detail.data === undefined
       ? detail.isError
@@ -328,17 +343,18 @@ const Player = ({
   const [chosenSubtitles, setChosenSubtitles] = useState<string | null>(null);
   const [cameFrom, setCameFrom] = useState<string | null>(null);
   const [menu, setMenu] = useState<
-    | 'settings'
-    | 'subtitles'
-    | 'findSubtitles'
-    | 'audio'
-    | 'quality'
-    | 'speed'
-    | 'episodes'
-    | 'timing'
-    | 'captions'
-    | 'party'
-    | `caption:${CaptionChoiceSet['id']}`
+    | "settings"
+    | "subtitles"
+    | "findSubtitles"
+    | "audio"
+    | "quality"
+    | "speed"
+    | "episodes"
+    | "onScreen"
+    | "timing"
+    | "captions"
+    | "party"
+    | `caption:${CaptionChoiceSet["id"]}`
     | null
   >(null);
   const isAskedForAPassword = watchParty !== undefined && watchParty.passwordWanted !== null;
@@ -367,7 +383,7 @@ const Player = ({
   const stopWaiting = useRef<(() => void) | null>(null);
   const stopAtRef = useRef<(problem: APlaybackProblem, cause: string | null) => void>(() => {});
   const reconnectRef = useRef<() => void>(() => {});
-  const [status, setStatus] = useState('idle');
+  const [status, setStatus] = useState("idle");
   const [heard, setHeard] = useState<string | null>(null);
 
   const player = useVideoPlayer(null, (made) => {
@@ -397,7 +413,7 @@ const Player = ({
 
   useEffect(() => {
     const listening = [
-      player.addListener('timeUpdate', ({ currentTime }) => {
+      player.addListener("timeUpdate", ({ currentTime }) => {
         at.current.position = currentTime;
         setPosition(currentTime);
         firstSeenAt.current ??= currentTime;
@@ -406,15 +422,15 @@ const Player = ({
           hasPlayed.current = true;
         }
       }),
-      player.addListener('sourceLoad', ({ duration: length }) => {
+      player.addListener("sourceLoad", ({ duration: length }) => {
         at.current.duration = length;
         setDuration(length);
       }),
-      player.addListener('playingChange', ({ isPlaying: isOn }) => {
+      player.addListener("playingChange", ({ isPlaying: isOn }) => {
         at.current.isPlaying = isOn;
         setIsPlaying(isOn);
       }),
-      player.addListener('playToEnd', () => {
+      player.addListener("playToEnd", () => {
         setHasEnded(true);
 
         if (seekedToTheEnd.current) {
@@ -422,10 +438,10 @@ const Player = ({
           setIsUpNextAway(false);
         }
       }),
-      player.addListener('statusChange', ({ status: now, error }) => {
+      player.addListener("statusChange", ({ status: now, error }) => {
         setStatus(now);
 
-        if (now === 'error' && !isSwitching.current) {
+        if (now === "error" && !isSwitching.current) {
           const { session: playing, converted: already } = tryingNext.current;
           const message = error?.message ?? null;
           const where = at.current.position;
@@ -440,13 +456,13 @@ const Player = ({
             }
 
             if (message?.includes(REFUSED_SIGN_IN) === true) {
-              stopAtRef.current('signedOut', message);
+              stopAtRef.current("signedOut", message);
 
               return;
             }
 
             const next =
-              playing.kind === 'ready'
+              playing.kind === "ready"
                 ? whatToConvertNext({ plan: playing.started.plan, converted: already, fault: null })
                 : null;
 
@@ -457,7 +473,7 @@ const Player = ({
               return;
             }
 
-            stopAtRef.current(hasPlayed.current ? 'damaged' : 'unsupported', message);
+            stopAtRef.current(hasPlayed.current ? "damaged" : "unsupported", message);
           });
         }
       }),
@@ -476,7 +492,7 @@ const Player = ({
   const inStep = useFollowTheRoom({
     party,
     playerOf,
-    isSessionPlaying: session.kind === 'ready' && status === 'readyToPlay',
+    isSessionPlaying: session.kind === "ready" && status === "readyToPlay",
     onSaid: setHeard,
     onCannotStart: NEVER_REFUSES,
   });
@@ -515,7 +531,7 @@ const Player = ({
       }
 
       if (party !== undefined) {
-        party.onCommand({ kind: 'seek', atSeconds: Math.max(0, seconds) });
+        party.onCommand({ kind: "seek", atSeconds: Math.max(0, seconds) });
 
         return;
       }
@@ -525,11 +541,11 @@ const Player = ({
     [party, player, following, isHeldAtTheEnd],
   );
 
-  const title = detail.data?.metadata.seriesTitle ?? detail.data?.title ?? '';
+  const title = detail.data?.metadata.seriesTitle ?? detail.data?.title ?? "";
   const episodeLine =
-    summary === null || typeof summary.seriesTitle !== 'string'
+    summary === null || typeof summary.seriesTitle !== "string"
       ? null
-      : say('tv.player.sValueEValue2Title', {
+      : t("tv.player.sValueEValue2Title", {
           value: (summary.seasonNumber ?? 1).toString(),
           value2: describeEpisodeNumbers(summary.episodeNumber ?? 1, summary.episodeNumberEnd),
           title: summary.title,
@@ -549,8 +565,8 @@ const Player = ({
         cause,
         title: episodeLine === null ? title : `${title} ${episodeLine}`,
         positionSeconds: at.current.position,
-        how: session.kind === 'ready' ? session.started.mode : null,
-        sessionId: session.kind === 'ready' ? session.started.sessionId : null,
+        how: session.kind === "ready" ? session.started.mode : null,
+        sessionId: session.kind === "ready" ? session.started.sessionId : null,
         mediaId,
         clientId: platformInUse().thisClientId(),
       });
@@ -576,7 +592,7 @@ const Player = ({
       },
       onGaveUp: () => {
         stopWaiting.current = null;
-        stopAtRef.current('unreachable', null);
+        stopAtRef.current("unreachable", null);
       },
     });
   }, []);
@@ -594,17 +610,17 @@ const Player = ({
   );
 
   useEffect(() => {
-    if (session.kind === 'lost') {
+    if (session.kind === "lost") {
       reconnectRef.current();
 
       return;
     }
 
-    if (session.kind !== 'failed') {
+    if (session.kind !== "failed") {
       return;
     }
 
-    if (session.problem === 'unreachable') {
+    if (session.problem === "unreachable") {
       reconnectRef.current();
 
       return;
@@ -633,14 +649,14 @@ const Player = ({
   });
 
   useEffect(() => {
-    if (session.kind === 'starting') {
+    if (session.kind === "starting") {
       isSwitching.current = true;
       player.pause();
 
       return;
     }
 
-    if (session.kind !== 'ready' || !isDescribed) {
+    if (session.kind !== "ready" || !isDescribed) {
       return;
     }
 
@@ -678,7 +694,7 @@ const Player = ({
   );
 
   useEffect(() => {
-    if (session.kind !== 'ready') {
+    if (session.kind !== "ready") {
       return;
     }
 
@@ -697,7 +713,7 @@ const Player = ({
     };
 
     const timer = setInterval(report, REPORT_EVERY_MILLISECONDS);
-    const pausing = player.addListener('playingChange', ({ isPlaying: isOn }) => {
+    const pausing = player.addListener("playingChange", ({ isPlaying: isOn }) => {
       if (!isOn) {
         report();
       }
@@ -711,10 +727,10 @@ const Player = ({
   }, [session.kind, reporter, detail.data?.durationSeconds, segments.data, player, cache]);
 
   const textTracks = useMemo(
-    () => (tracks.data ?? []).filter((track) => track.delivery === 'text'),
+    () => (tracks.data ?? []).filter((track) => track.delivery === "text"),
     [tracks.data],
   );
-  const sentAudio = session.kind === 'ready' ? session.started.plan.audio.streamIndex : null;
+  const sentAudio = session.kind === "ready" ? session.started.plan.audio.streamIndex : null;
   const chosenAudio =
     detail.data?.audioStreams.find(
       (stream) => stream.index === (audio ?? soundtrack?.audioStreamIndex ?? sentAudio),
@@ -744,7 +760,7 @@ const Player = ({
   const toggle = useCallback(() => {
     if (party !== undefined) {
       party.onCommand({
-        kind: party.isPlaying ? 'pause' : 'play',
+        kind: party.isPlaying ? "pause" : "play",
         atSeconds: at.current.position,
       });
 
@@ -845,6 +861,16 @@ const Player = ({
     skippedIntro === null ? skippableAt(segments.data ?? NO_SEGMENTS, position) : null;
   const runsFor = detail.data?.durationSeconds ?? 0;
   const length = runsFor > 0 ? runsFor : duration;
+  const foundOnScreen = useOnScreen(mediaId, onOpenPerson !== undefined);
+  const onScreenNow = foundOnScreen === null ? null : onScreenAt(foundOnScreen, position);
+  const isPausedOnAScene =
+    onScreenNow !== null &&
+    (onScreenNow.people.length > 0 || onScreenNow.song !== null) &&
+    session.kind === "ready" &&
+    status === "readyToPlay" &&
+    !isPlaying &&
+    !isReconnecting &&
+    !hasEnded;
   const nextOffer =
     following === null
       ? null
@@ -855,7 +881,7 @@ const Player = ({
         });
   const isOfferingNext =
     following !== null &&
-    decided.kind !== 'nothing' &&
+    decided.kind !== "nothing" &&
     !isUpNextAway &&
     (nextOffer !== null || hasEnded);
   const isUpNextUp = isOfferingNext && !isAnythingOpen;
@@ -877,11 +903,11 @@ const Player = ({
 
   const hearRemote = useCallback(
     (event: HWEvent) => {
-      if (isAnythingOpen || event.eventType === 'menu' || event.eventType === 'back') {
+      if (isAnythingOpen || event.eventType === "menu" || event.eventType === "back") {
         return;
       }
 
-      if (event.eventType === 'playPause') {
+      if (event.eventType === "playPause") {
         toggle();
 
         if (!isUpNextUp) {
@@ -895,27 +921,27 @@ const Player = ({
         return;
       }
 
-      if (isScrubbing && (event.eventType === 'longLeft' || event.eventType === 'longRight')) {
+      if (isScrubbing && (event.eventType === "longLeft" || event.eventType === "longRight")) {
         if (event.eventKeyAction === 1) {
           letGo();
         } else {
-          holdScrubbing(event.eventType === 'longLeft' ? -1 : 1);
+          holdScrubbing(event.eventType === "longLeft" ? -1 : 1);
         }
 
         return;
       }
 
-      if (isScrubbing && (event.eventType === 'left' || event.eventType === 'right')) {
-        scrubBy(event.eventType === 'left' ? -SCRUBS_BY : SCRUBS_BY);
+      if (isScrubbing && (event.eventType === "left" || event.eventType === "right")) {
+        scrubBy(event.eventType === "left" ? -SCRUBS_BY : SCRUBS_BY);
 
         return;
       }
 
-      if (event.eventType === 'rewind' || (!isShowing && event.eventType === 'left')) {
+      if (event.eventType === "rewind" || (!isShowing && event.eventType === "left")) {
         seekBy(-SKIPS_BY);
       }
 
-      if (event.eventType === 'fastForward' || (!isShowing && event.eventType === 'right')) {
+      if (event.eventType === "fastForward" || (!isShowing && event.eventType === "right")) {
         seekBy(SKIPS_BY);
       }
 
@@ -944,12 +970,12 @@ const Player = ({
   const { reading, history } = useStreamReadings(player, isShowingStats);
 
   const backToSettings = useCallback(() => {
-    setMenu('settings');
+    setMenu("settings");
     touch();
   }, [touch]);
 
   const backToSubtitles = useCallback(() => {
-    setMenu('subtitles');
+    setMenu("subtitles");
     touch();
   }, [touch]);
 
@@ -967,13 +993,13 @@ const Player = ({
       ? () => {
           watchParty.stopAsking();
         }
-      : menu === 'settings'
+      : menu === "settings" || menu === "onScreen"
         ? closeMenu
-        : menu?.startsWith('caption:') === true
+        : menu?.startsWith("caption:") === true
           ? () => {
-              setMenu('captions');
+              setMenu("captions");
             }
-          : menu === 'findSubtitles'
+          : menu === "findSubtitles"
             ? backToSubtitles
             : menu !== null
               ? backToSettings
@@ -997,7 +1023,7 @@ const Player = ({
   );
 
   const subtitleChoices = [
-    { id: SUBTITLES_OFF, label: say('common.off') },
+    { id: SUBTITLES_OFF, label: t("common.off") },
     ...textTracks.map((track) => ({ id: track.id, label: track.label })),
   ];
   const audioChoices = (detail.data?.audioStreams ?? []).map((stream, place) => ({
@@ -1008,14 +1034,14 @@ const Player = ({
     detail.data === undefined || detail.data === null ? null : sharpestStepOf(detail.data);
   const qualityChoices = [
     {
-      id: 'original',
+      id: "original",
       label:
         detail.data === undefined || detail.data === null
-          ? say('common.original')
+          ? t("common.original")
           : originalLabel(detail.data),
       ...(sharpest === null ? {} : { short: sharpest.label }),
       ...(sharpest !== null && isAboveQuality(sharpest.id, qualityLimit)
-        ? { detail: say('common.aboveYourLimit'), isDisabled: true }
+        ? { detail: t("common.aboveYourLimit"), isDisabled: true }
         : {}),
     },
     ...QUALITY_STEPS.filter(
@@ -1024,7 +1050,7 @@ const Player = ({
       const isNoSmaller = stepsSavingNothing.includes(step.id);
       const isAbove = isAboveQuality(step.id, qualityLimit);
       const said = isAbove
-        ? say('common.aboveYourLimit')
+        ? t("common.aboveYourLimit")
         : qualityStepDetail({ cost: stepCosts[step.id], isNoSmaller });
 
       return {
@@ -1080,22 +1106,22 @@ const Player = ({
   const chapterList = chapters.data ?? NO_CHAPTERS;
   const stepsBy =
     programme !== null && episodes.some((episode) => episode.id === mediaId)
-      ? ('episode' as const)
+      ? ("episode" as const)
       : chapterList.length > 1
-        ? ('chapter' as const)
+        ? ("chapter" as const)
         : null;
   const canStepOn =
-    stepsBy === 'episode'
+    stepsBy === "episode"
       ? following !== null
-      : stepsBy === 'chapter' && chapterList.some((chapter) => chapter.startSeconds > position + 1);
+      : stepsBy === "chapter" && chapterList.some((chapter) => chapter.startSeconds > position + 1);
   const before = episodes[episodes.findIndex((episode) => episode.id === mediaId) - 1];
-  const canStepBack = stepsBy === 'chapter' || (stepsBy === 'episode' && before !== undefined);
+  const canStepBack = stepsBy === "chapter" || (stepsBy === "episode" && before !== undefined);
 
-  const step = (toward: 'back' | 'on') => {
+  const step = (toward: "back" | "on") => {
     const now = at.current.position;
 
-    if (toward === 'on') {
-      if (stepsBy === 'episode') {
+    if (toward === "on") {
+      if (stepsBy === "episode") {
         goNext(false);
 
         return;
@@ -1103,14 +1129,14 @@ const Player = ({
 
       const ahead = chapterList.find((chapter) => chapter.startSeconds > now + 1);
 
-      if (stepsBy === 'chapter' && ahead !== undefined) {
+      if (stepsBy === "chapter" && ahead !== undefined) {
         moveTo(ahead.startSeconds);
       }
 
       return;
     }
 
-    if (stepsBy === 'chapter') {
+    if (stepsBy === "chapter") {
       const begun = chapterList.filter((chapter) => chapter.startSeconds <= now);
       const current = begun.at(-1);
 
@@ -1123,7 +1149,7 @@ const Player = ({
       return;
     }
 
-    if (stepsBy === 'episode') {
+    if (stepsBy === "episode") {
       if (before !== undefined) {
         onNext?.(before, 0, heardIn, shuffledSoFar);
       }
@@ -1145,14 +1171,14 @@ const Player = ({
     canStepOn,
     canStepBack,
     settings: [
-      { setting: 'subtitles', chosen: subtitles, choices: subtitleChoices },
+      { setting: "subtitles", chosen: subtitles, choices: subtitleChoices },
       ...(chosenAudio === undefined
         ? []
         : [
-            { setting: 'audio' as const, chosen: String(chosenAudio.index), choices: audioChoices },
+            { setting: "audio" as const, chosen: String(chosenAudio.index), choices: audioChoices },
           ]),
-      { setting: 'quality', chosen: quality, choices: qualityChoices },
-      { setting: 'speed', chosen: speed.toString(), choices: speedChoices },
+      { setting: "quality", chosen: quality, choices: qualityChoices },
+      { setting: "speed", chosen: speed.toString(), choices: speedChoices },
     ],
     skip:
       skippable === null
@@ -1163,14 +1189,14 @@ const Player = ({
       if (party === undefined) {
         player.pause();
       } else {
-        party.onCommand({ kind: 'pause', atSeconds: at.current.position });
+        party.onCommand({ kind: "pause", atSeconds: at.current.position });
       }
     },
     onResume: () => {
       if (party === undefined) {
         player.play();
       } else {
-        party.onCommand({ kind: 'play', atSeconds: at.current.position });
+        party.onCommand({ kind: "play", atSeconds: at.current.position });
       }
     },
     onSeek: moveTo,
@@ -1179,11 +1205,11 @@ const Player = ({
     },
     onStep: step,
     onChoose: (setting, choiceId) => {
-      if (setting === 'subtitles') {
+      if (setting === "subtitles") {
         chooseSubtitles(choiceId);
-      } else if (setting === 'audio') {
+      } else if (setting === "audio") {
         chooseAudio(choiceId);
-      } else if (setting === 'quality') {
+      } else if (setting === "quality") {
         chooseQuality(choiceId);
       } else {
         chooseSpeed(choiceId);
@@ -1195,9 +1221,9 @@ const Player = ({
   });
 
   const followsGapless =
-    session.kind === 'ready' &&
+    session.kind === "ready" &&
     session.started.playsEpisodesGapless === true &&
-    decided.kind === 'play' &&
+    decided.kind === "play" &&
     party === undefined;
   const nextId = following?.id ?? null;
 
@@ -1246,7 +1272,7 @@ const Player = ({
           false,
           true,
           false,
-          'next',
+          "next",
           [],
           heard.audioLanguage,
         ),
@@ -1268,11 +1294,11 @@ const Player = ({
       return;
     }
 
-    if (decided.kind === 'nothing') {
+    if (decided.kind === "nothing") {
       if (party === undefined) {
         onLeave();
       }
-    } else if (decided.kind === 'play') {
+    } else if (decided.kind === "play") {
       goNext(true);
     }
   }, [hasEnded, isHeldAtTheEnd, decided.kind, party, onLeave, goNext]);
@@ -1313,11 +1339,12 @@ const Player = ({
           position={position - subtitleOffset}
           isPlaying={isPlaying}
           isLifted={isShowing}
+          isOverCast={isShowing && isPausedOnAScene}
           captionStyle={captions.style}
         />
       )}
 
-      {session.kind === 'starting' ? (
+      {session.kind === "starting" ? (
         <View style={[StyleSheet.absoluteFill, styles.waiting]}>
           <ActivityIndicator size="large" color={tokens.colours.text} />
         </View>
@@ -1325,13 +1352,14 @@ const Player = ({
 
       {isReconnecting ? (
         <View style={styles.said} pointerEvents="none" accessibilityLiveRegion="polite">
-          <Text style={styles.saying}>{say('client.playback.playbackProblems.reconnecting')}</Text>
+          <Text style={styles.saying}>{t("client.playback.playbackProblems.reconnecting")}</Text>
         </View>
       ) : null}
 
       {isShowing && !isAnythingOpen && !isUpNextUp ? (
         <PlayerControls
           title={title}
+          screenTimeNote={screenTimeNote}
           year={detail.data?.year ?? null}
           rating={
             detail.data === undefined || detail.data === null
@@ -1359,8 +1387,19 @@ const Player = ({
             touch();
           }}
           onSettings={() => {
-            setMenu('settings');
+            setMenu("settings");
           }}
+          onScreen={
+            onScreenNow === null
+              ? null
+              : {
+                  now: onScreenNow,
+                  isPausedOnIt: isPausedOnAScene,
+                  onOpen: () => {
+                    setMenu("onScreen");
+                  },
+                }
+          }
           position={position}
           duration={length}
           isPlaying={isPlaying}
@@ -1389,9 +1428,9 @@ const Player = ({
 
       {skippedIntro === null || isAnythingOpen || isOfferingNext ? null : (
         <View style={styles.skip}>
-          <Text style={styles.skipped}>{say('common.introSkipped')}</Text>
+          <Text style={styles.skipped}>{t("common.introSkipped")}</Text>
           <Button
-            label={say('common.watchTheIntro')}
+            label={t("common.watchTheIntro")}
             icon={Undo}
             variant="secondary"
             size="md"
@@ -1423,7 +1462,7 @@ const Player = ({
       {isOfferingNext && !isAnythingOpen ? (
         <UpNext
           episode={following}
-          isAsking={decided.kind === 'ask'}
+          isAsking={decided.kind === "ask"}
           offer={hasEnded ? null : nextOffer}
           onPlay={() => {
             if (length > 0) {
@@ -1441,7 +1480,7 @@ const Player = ({
           title={title}
           mediaId={mediaId}
           detail={detail.data ?? null}
-          session={session.kind === 'ready' ? session.started : null}
+          session={session.kind === "ready" ? session.started : null}
           sessionStartSeconds={startFrom}
           quality={qualityLabelOf(quality)}
           reading={reading}
@@ -1449,16 +1488,16 @@ const Player = ({
         />
       ) : null}
 
-      {menu === 'settings' ? (
+      {menu === "settings" ? (
         <SettingsMenu
           settings={[
-            { id: 'quality', label: say('common.quality'), value: qualityLabelOf(quality) },
+            { id: "quality", label: t("common.quality"), value: qualityLabelOf(quality) },
             ...(chosenAudio === undefined
               ? []
               : [
                   {
-                    id: 'audio',
-                    label: say('common.audio'),
+                    id: "audio",
+                    label: t("common.audio"),
                     value: describeAudioTrack(
                       chosenAudio,
                       (detail.data?.audioStreams.indexOf(chosenAudio) ?? 0) + 1,
@@ -1466,60 +1505,59 @@ const Player = ({
                   },
                 ]),
             {
-              id: 'subtitles',
-              label: say('common.subtitles'),
-              value: textTracks.find((track) => track.id === subtitles)?.label ?? say('common.off'),
+              id: "subtitles",
+              label: t("common.subtitles"),
+              value: textTracks.find((track) => track.id === subtitles)?.label ?? t("common.off"),
             },
             ...(subtitles === SUBTITLES_OFF
               ? []
               : [
                   {
-                    id: 'timing',
-                    label: say('common.subtitleTiming'),
+                    id: "timing",
+                    label: t("common.subtitleTiming"),
                     value: describeSubtitleOffset(subtitleOffset),
                   },
                   {
-                    id: 'captions',
-                    label: say('common.captionSettings'),
-                    value: say('common.percent', { value: captions.style.fontScale.toString() }),
+                    id: "captions",
+                    label: t("common.captionSettings"),
+                    value: t("common.percent", { value: captions.style.fontScale.toString() }),
                   },
                 ]),
-            { id: 'speed', label: say('common.speed'), value: speedLabelOf(speed) },
+            { id: "speed", label: t("common.speed"), value: speedLabelOf(speed) },
             ...(episodes.length < 2 || summary === null
               ? []
               : [
                   {
-                    id: 'episodes',
-                    label: say('common.episodes'),
+                    id: "episodes",
+                    label: t("common.episodes"),
                     value: placeOfEpisode(summary),
                   },
                 ]),
-            ...(watchParty === undefined
+            ...(watchParty === undefined || !mayJoinParties
               ? []
               : [
                   {
-                    id: 'party',
-                    label: say('common.partyMenu.watchParty'),
+                    id: "party",
+                    label: t("common.partyMenu.watchParty"),
                     value:
-                      watchParty.party?.kind === 'watch'
-                        ? sayCount(
-                            'common.partyPanel.countInTheParty',
-                            watchParty.party.members.length,
-                          )
-                        : say('common.off'),
+                      watchParty.party?.kind === "watch"
+                        ? t("common.partyPanel.countInTheParty", {
+                            count: watchParty.party.members.length,
+                          })
+                        : t("common.off"),
                   },
                 ]),
             {
-              id: 'stats',
-              label: say('common.statsForNerds'),
-              value: isShowingStats ? say('common.on') : say('common.off'),
+              id: "stats",
+              label: t("common.statsForNerds"),
+              value: isShowingStats ? t("common.on") : t("common.off"),
             },
           ]}
           cameFrom={cameFrom}
           onOpen={(id) => {
             setCameFrom(id);
 
-            if (id === 'stats') {
+            if (id === "stats") {
               setIsShowingStats((was) => !was);
               closeMenu();
 
@@ -1527,14 +1565,14 @@ const Player = ({
             }
 
             if (
-              id === 'quality' ||
-              id === 'audio' ||
-              id === 'subtitles' ||
-              id === 'speed' ||
-              id === 'episodes' ||
-              id === 'timing' ||
-              id === 'captions' ||
-              id === 'party'
+              id === "quality" ||
+              id === "audio" ||
+              id === "subtitles" ||
+              id === "speed" ||
+              id === "episodes" ||
+              id === "timing" ||
+              id === "captions" ||
+              id === "party"
             ) {
               setMenu(id);
             }
@@ -1542,7 +1580,7 @@ const Player = ({
         />
       ) : null}
 
-      {watchParty !== undefined && (menu === 'party' || isAskedForAPassword) ? (
+      {watchParty !== undefined && (menu === "party" || isAskedForAPassword) ? (
         <PartyPanel
           kind="watch"
           watchParty={watchParty}
@@ -1550,6 +1588,19 @@ const Player = ({
           isPlaying={isPlaying}
           people={household}
           onLeave={closeMenu}
+        />
+      ) : null}
+
+      {menu === "onScreen" && onScreenNow !== null ? (
+        <OnScreenPanel
+          now={onScreenNow}
+          onOpenPerson={(personId) => {
+            onOpenPerson?.(personId, position);
+          }}
+          onOpenAlbum={(albumId) => {
+            onOpenAlbum?.(albumId, position);
+          }}
+          onClose={closeMenu}
         />
       ) : null}
 
@@ -1563,9 +1614,9 @@ const Player = ({
         </View>
       )}
 
-      {menu === 'timing' ? (
+      {menu === "timing" ? (
         <TrackMenu
-          title={say('common.subtitleTiming')}
+          title={t("common.subtitleTiming")}
           chosen={subtitleOffset.toString()}
           choices={SUBTITLE_NUDGES.map((nudge) => ({
             id: nudge.toString(),
@@ -1578,9 +1629,9 @@ const Player = ({
         />
       ) : null}
 
-      {menu === 'captions' ? (
+      {menu === "captions" ? (
         <SettingsMenu
-          title={say('common.captionSettings')}
+          title={t("common.captionSettings")}
           settings={captionChoices(captions.style).map((set) => ({
             id: set.id,
             label: set.heading,
@@ -1609,14 +1660,14 @@ const Player = ({
             choices={set.choices}
             onChoose={(id) => {
               captions.change(set.choose(id));
-              setMenu('captions');
+              setMenu("captions");
             }}
           />
         ))}
 
-      {menu === 'episodes' ? (
+      {menu === "episodes" ? (
         <TrackMenu
-          title={say('common.episodes')}
+          title={t("common.episodes")}
           chosen={mediaId}
           choices={episodes.map((episode) => ({
             id: episode.id,
@@ -1637,9 +1688,9 @@ const Player = ({
         />
       ) : null}
 
-      {menu === 'speed' ? (
+      {menu === "speed" ? (
         <TrackMenu
-          title={say('common.speed')}
+          title={t("common.speed")}
           chosen={speed.toString()}
           choices={speedChoices}
           onChoose={(id) => {
@@ -1649,9 +1700,9 @@ const Player = ({
         />
       ) : null}
 
-      {menu === 'subtitles' ? (
+      {menu === "subtitles" ? (
         <TrackMenu
-          title={say('common.subtitles')}
+          title={t("common.subtitles")}
           chosen={subtitles}
           choices={
             mayFindSubtitles
@@ -1659,14 +1710,14 @@ const Player = ({
                   ...subtitleChoices,
                   {
                     id: FIND_SUBTITLES,
-                    label: say('screens.videoPlayer.playerControls.findSubtitles'),
+                    label: t("screens.videoPlayer.playerControls.findSubtitles"),
                   },
                 ]
               : subtitleChoices
           }
           onChoose={(id) => {
             if (id === FIND_SUBTITLES) {
-              setMenu('findSubtitles');
+              setMenu("findSubtitles");
 
               return;
             }
@@ -1677,7 +1728,7 @@ const Player = ({
         />
       ) : null}
 
-      {menu === 'findSubtitles' ? (
+      {menu === "findSubtitles" ? (
         <SubtitleSearch
           mediaId={mediaId}
           tracks={tracks.data ?? null}
@@ -1696,9 +1747,9 @@ const Player = ({
         />
       ) : null}
 
-      {menu === 'quality' ? (
+      {menu === "quality" ? (
         <TrackMenu
-          title={say('common.quality')}
+          title={t("common.quality")}
           chosen={quality}
           choices={qualityChoices}
           onChoose={(id) => {
@@ -1708,10 +1759,10 @@ const Player = ({
         />
       ) : null}
 
-      {menu === 'audio' && detail.data !== undefined && detail.data !== null ? (
+      {menu === "audio" && detail.data !== undefined && detail.data !== null ? (
         <TrackMenu
-          title={say('common.audio')}
-          chosen={String(chosenAudio?.index ?? '')}
+          title={t("common.audio")}
+          chosen={String(chosenAudio?.index ?? "")}
           choices={audioChoices}
           onChoose={(id) => {
             chooseAudio(id);
@@ -1723,34 +1774,34 @@ const Player = ({
   );
 };
 
-Player.displayName = 'Player';
+Player.displayName = "Player";
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: 'black' },
-  waiting: { alignItems: 'center', justifyContent: 'center' },
-  skip: { position: 'absolute', right: tokens.space.edge, bottom: tokens.space.xl * 3 },
+  screen: { flex: 1, backgroundColor: "black" },
+  waiting: { alignItems: "center", justifyContent: "center" },
+  skip: { position: "absolute", right: tokens.space.edge, bottom: tokens.space.xl * 3 },
   skipped: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
     marginBottom: tokens.space.sm,
-    textAlign: 'right',
+    textAlign: "right",
   },
   said: {
-    position: 'absolute',
+    position: "absolute",
     top: tokens.space.xl,
-    alignSelf: 'center',
+    alignSelf: "center",
     paddingHorizontal: tokens.space.lg,
     paddingVertical: tokens.space.sm,
     borderRadius: tokens.radii.lg,
-    backgroundColor: 'rgba(12,12,12,0.88)',
+    backgroundColor: "rgba(12,12,12,0.88)",
   },
   saying: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });
 

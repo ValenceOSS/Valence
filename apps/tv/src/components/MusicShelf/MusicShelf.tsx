@@ -1,11 +1,11 @@
-import { memo } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { MusicTile } from '@ValenceTv/components/MusicTile/MusicTile';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { MusicShelfProps } from './MusicShelf.types';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { memo } from "react";
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import { MusicTile } from "@ValenceTv/components/MusicTile/MusicTile";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { MusicShelfProps } from "./MusicShelf.types";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const IN_VIEW = 8;
 
@@ -44,7 +44,7 @@ const MusicShelfRow = ({ title, items, onOpen, onFocus }: MusicShelfProps) => (
 
 const MusicShelf = memo(MusicShelfRow);
 
-MusicShelf.displayName = 'MusicShelf';
+MusicShelf.displayName = "MusicShelf";
 
 const styles = StyleSheet.create({
   shelf: { gap: tokens.space.xs },
@@ -52,10 +52,10 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },
-  row: { overflow: 'visible' },
+  row: { overflow: "visible" },
   inside: {
     paddingHorizontal: tokens.space.edge,
     paddingVertical: tokens.space.md,

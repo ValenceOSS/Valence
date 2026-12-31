@@ -5,7 +5,7 @@
  * @returns Whether the server heard.
  */
 const forgetChosenProfile = async (): Promise<boolean> => {
-  const response = await fetch('/api/profiles/chosen', { method: 'DELETE' }).catch(() => null);
+  const response = await fetch("/api/profiles/chosen", { method: "DELETE" }).catch(() => null);
 
   return response !== null && response.ok;
 };

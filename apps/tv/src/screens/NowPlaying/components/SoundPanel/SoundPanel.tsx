@@ -1,18 +1,18 @@
-import { ScrollView, StyleSheet, Text } from 'react-native';
-import { Check } from '@keyline-icons/react-native';
-import { crossfadeChoices } from '@ValenceClient/music/crossfadeChoices';
-import { describeAudioQuality } from '@ValenceClient/music/describeAudioQuality';
-import { levellingChoices } from '@ValenceClient/music/levellingChoices';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { whatTheFileHolds } from '@ValenceClient/music/whatTheFileHolds';
-import { AUDIO_QUALITIES } from '@ValenceContracts/schemas/Music';
-import { ActionRow } from '@ValenceTv/components/ActionRow/ActionRow';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { ScrollView, StyleSheet, Text } from "react-native";
+import { Check } from "@keyline-icons/react-native";
+import { crossfadeChoices } from "@ValenceClient/music/crossfadeChoices";
+import { describeAudioQuality } from "@ValenceClient/music/describeAudioQuality";
+import { levellingChoices } from "@ValenceClient/music/levellingChoices";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { whatTheFileHolds } from "@ValenceClient/music/whatTheFileHolds";
+import { AUDIO_QUALITIES } from "@ValenceContracts/schemas/Music";
+import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
+import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const WIDTH = 820;
 
@@ -32,10 +32,10 @@ const SoundPanel = () => {
   return (
     <FocusGuide style={styles.panel} trapsLeft trapsRight trapsUp trapsDown>
       <FadeIn>
-        <Text style={styles.title}>{say('common.quality')}</Text>
+        <Text style={styles.title}>{t("common.quality")}</Text>
 
         <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
-          <Text style={styles.heading}>{say('screens.nowPlayingBar.streamingQuality')}</Text>
+          <Text style={styles.heading}>{t("screens.nowPlayingBar.streamingQuality")}</Text>
 
           {AUDIO_QUALITIES.map((quality) => {
             const choice = describeAudioQuality(quality, track);
@@ -57,7 +57,7 @@ const SoundPanel = () => {
 
           {track === null ? null : <Text style={styles.file}>{whatTheFileHolds(track)}</Text>}
 
-          <Text style={styles.heading}>{say('client.music.levellingChoices.volumeLevelling')}</Text>
+          <Text style={styles.heading}>{t("client.music.levellingChoices.volumeLevelling")}</Text>
 
           {levellingChoices().map((choice) => (
             <ActionRow
@@ -71,7 +71,7 @@ const SoundPanel = () => {
             />
           ))}
 
-          <Text style={styles.heading}>{say('client.music.crossfadeChoices.crossfade')}</Text>
+          <Text style={styles.heading}>{t("client.music.crossfadeChoices.crossfade")}</Text>
 
           {crossfadeChoices().map((choice) => (
             <ActionRow
@@ -90,24 +90,24 @@ const SoundPanel = () => {
   );
 };
 
-SoundPanel.displayName = 'SoundPanel';
+SoundPanel.displayName = "SoundPanel";
 
 const styles = StyleSheet.create({
   panel: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     right: 0,
     bottom: 0,
     width: WIDTH,
     paddingTop: tokens.space.xl,
     paddingHorizontal: tokens.space.lg,
-    backgroundColor: 'rgba(12,12,12,0.92)',
+    backgroundColor: "rgba(12,12,12,0.92)",
   },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
-    fontWeight: '700',
+    fontWeight: "700",
     marginBottom: tokens.space.md,
     paddingHorizontal: tokens.space.md,
   },
@@ -115,8 +115,8 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
-    fontWeight: '600',
-    textTransform: 'uppercase',
+    fontWeight: "600",
+    textTransform: "uppercase",
     letterSpacing: 2,
     marginTop: tokens.space.lg,
     paddingHorizontal: tokens.space.md,

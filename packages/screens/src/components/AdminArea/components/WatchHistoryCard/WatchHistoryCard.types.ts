@@ -1,4 +1,4 @@
-import type { RecentViewing } from '@ValenceContracts/schemas/RecentViewing';
+import type { RecentViewing } from "@ValenceContracts/schemas/RecentViewing";
 
 type HistoryRow = {
   id: string;

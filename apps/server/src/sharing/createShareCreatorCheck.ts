@@ -1,5 +1,5 @@
-import type { GrantedPermission } from '@ValenceContracts/schemas/Permission';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type ShareCreatorCheckOptions = {
   isBanned: (accountId: string) => Promise<boolean>;
@@ -46,8 +46,8 @@ const createShareCreatorCheck = ({
 
     const [banned, held] = await Promise.all([isBanned(accountId), permissionsOf(accountId)]);
     const standing = {
-      stillShares: !banned && held.has('sharing.link'),
-      isAdministrator: held.has('administrator'),
+      stillShares: !banned && held.has("sharing.link"),
+      isAdministrator: held.has("administrator"),
     };
 
     for (const [id, entry] of remembered) {
@@ -62,7 +62,7 @@ const createShareCreatorCheck = ({
   };
 
   const viewerFor = async (accountId: string): Promise<Viewer> => ({
-    kind: 'account',
+    kind: "account",
     accountId,
     profileId: null,
     isAdministrator: (await standingOf(accountId)).isAdministrator,

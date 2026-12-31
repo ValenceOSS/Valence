@@ -1,25 +1,25 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
-import { Record } from '@keyline-icons/react-native';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { askForMedia } from '@ValenceClient/requests/fetchMediaRequests';
-import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
-import { useMayRequest } from '@ValenceClient/requests/useMayRequest';
-import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { pictureOnThisServer } from '@ValenceMobile/platform/pictureOnThisServer';
-import type { MissingAlbum } from '@ValenceContracts/schemas/ArtistStory';
-import type { AnArtistStoryProps } from './AnArtistStory.types';
-import { say } from '@ValenceI18n/say';
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { Alert, StyleSheet, View } from "react-native";
+import { Record } from "@keyline-icons/react-native";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { askForMedia } from "@ValenceClient/requests/fetchMediaRequests";
+import { RELEASE_TYPE_NAMES } from "@ValenceClient/requests/RELEASE_TYPE_NAMES";
+import { useMayRequest } from "@ValenceClient/requests/useMayRequest";
+import { AMusicTile } from "@ValenceMobile/components/AMusicTile/AMusicTile";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
+import type { MissingAlbum } from "@ValenceContracts/schemas/ArtistStory";
+import type { AnArtistStoryProps } from "./AnArtistStory.types";
+import { t } from "@ValenceI18n/t";
 
 const LINES_AT_FIRST = 6;
 
 const styles = StyleSheet.create({
-  story: { alignItems: 'flex-start', gap: 8 },
+  story: { alignItems: "flex-start", gap: 8 },
 });
 
 /**
@@ -47,29 +47,29 @@ const AnArtistStory = ({ artistId, name }: AnArtistStoryProps) => {
    */
   const offer = (album: MissingAlbum) => {
     Alert.alert(
-      say('phone.anArtist.anArtistStory.requestTitle', { title: album.title }),
-      say('phone.anArtist.anArtistStory.itIsAddedToYourLibrary'),
+      t("phone.anArtist.anArtistStory.requestTitle", { title: album.title }),
+      t("phone.anArtist.anArtistStory.itIsAddedToYourLibrary"),
       [
-        { text: say('common.cancel'), style: 'cancel' },
+        { text: t("common.cancel"), style: "cancel" },
         {
-          text: say('common.request'),
+          text: t("common.request"),
           onPress: () => {
             void askForMedia({
-              kind: 'album',
+              kind: "album",
               musicBrainzId: album.releaseGroupId,
               seasons: null,
               isPickedByHand: false,
             }).then(({ value, refusal }) => {
               if (value === null) {
-                Alert.alert(refusal?.message ?? say('common.thatCouldNotBeRequested'));
+                Alert.alert(refusal?.message ?? t("common.thatCouldNotBeRequested"));
 
                 return;
               }
 
               void cache.invalidateQueries({ queryKey: requestsQueries.key });
               Alert.alert(
-                say('common.titleIsRequested', { title: album.title }),
-                say('common.youCanFollowItUnderSearch'),
+                t("common.titleIsRequested", { title: album.title }),
+                t("common.youCanFollowItUnderSearch"),
               );
             });
           },
@@ -81,7 +81,7 @@ const AnArtistStory = ({ artistId, name }: AnArtistStoryProps) => {
   return (
     <>
       {missing.length === 0 ? null : (
-        <AShelf title={say('common.moreFromName', { name })}>
+        <AShelf title={t("common.moreFromName", { name })}>
           {missing.map((album) => (
             <AMusicTile
               key={album.releaseGroupId}
@@ -91,7 +91,7 @@ const AnArtistStory = ({ artistId, name }: AnArtistStoryProps) => {
                 album.type === null ? undefined : RELEASE_TYPE_NAMES[album.type].one,
               ]
                 .filter((part) => part !== undefined)
-                .join(' · ')}
+                .join(" · ")}
               artwork={pictureOnThisServer(album.coverUrl)}
               standIn={Record}
               onPress={() => {
@@ -104,7 +104,7 @@ const AnArtistStory = ({ artistId, name }: AnArtistStoryProps) => {
 
       {bio === null ? null : (
         <View style={styles.story}>
-          <Words size="heading">{say('common.about')}</Words>
+          <Words size="heading">{t("common.about")}</Words>
           <Words tone="muted" isProse {...(isWhole ? {} : { lines: LINES_AT_FIRST })}>
             {bio}
           </Words>
@@ -114,10 +114,10 @@ const AnArtistStory = ({ artistId, name }: AnArtistStoryProps) => {
               setIsWhole((was) => !was);
             }}
           >
-            {isWhole ? say('common.readLess') : say('common.readMore')}
+            {isWhole ? t("common.readLess") : t("common.readMore")}
           </Button>
           <Words size="small" tone="muted">
-            {say('common.fromWikipedia')}
+            {t("common.fromWikipedia")}
           </Words>
         </View>
       )}
@@ -125,6 +125,6 @@ const AnArtistStory = ({ artistId, name }: AnArtistStoryProps) => {
   );
 };
 
-AnArtistStory.displayName = 'AnArtistStory';
+AnArtistStory.displayName = "AnArtistStory";
 
 export { AnArtistStory };

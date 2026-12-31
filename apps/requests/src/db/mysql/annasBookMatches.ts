@@ -1,6 +1,6 @@
-import { and, asc, like, sql } from 'drizzle-orm';
-import { annasBook } from '@ValenceRequests/db/mysql/Schema';
-import type { SQL } from 'drizzle-orm';
+import { and, asc, like, sql } from "drizzle-orm";
+import { annasBook } from "@ValenceRequests/db/mysql/Schema";
+import type { SQL } from "drizzle-orm";
 
 /**
  * Which of Anna's Archive's books a search finds, by every word in turn, the shortest first since

@@ -1,7 +1,7 @@
-import { and, eq, ne, notExists, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { library, linkedServer, mediaItem } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { and, eq, ne, notExists, notInArray, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { library, linkedServer, mediaItem } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 /**
  * Leaves out what comes from a server this one is no longer linked with — unlinked by either side,
@@ -12,22 +12,23 @@ import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
  * @param of - Whether the rows being narrowed are libraries or titles.
  * @returns The condition.
  */
-const fromLinkedServersOnly = (db: AnyValenceDatabase, of: 'library' | 'item'): SQL =>
-  of === 'library'
+const fromLinkedServersOnly = (db: AnyValenceDatabase, of: "library" | "item"): SQL =>
+  of === "library"
     ? notExists(
         db
           .select({ one: sql`1` })
           .from(linkedServer)
           .where(
-            and(eq(linkedServer.id, library.linkedServerId), ne(linkedServer.state, 'linked')),
+            and(eq(linkedServer.id, library.linkedServerId), ne(linkedServer.state, "linked")),
           ),
       )
-    : notExists(
+    : notInArray(
+        mediaItem.libraryId,
         db
-          .select({ one: sql`1` })
+          .select({ id: library.id })
           .from(library)
           .innerJoin(linkedServer, eq(linkedServer.id, library.linkedServerId))
-          .where(and(eq(library.id, mediaItem.libraryId), ne(linkedServer.state, 'linked'))),
+          .where(ne(linkedServer.state, "linked")),
       );
 
 export { fromLinkedServersOnly };

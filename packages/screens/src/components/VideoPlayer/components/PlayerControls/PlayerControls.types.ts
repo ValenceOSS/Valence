@@ -1,13 +1,13 @@
-import type { CastState } from '@ValenceScreens/playback/castPlayback.types';
-import type { ReactNode } from 'react';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { CaptionStyle } from '@ValenceClient/playback/captionStyle';
-import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
-import type { AutoRung } from '@ValenceClient/playback/decideAutoQuality';
-import type { QualityPreference } from '@ValenceClient/playback/qualityPreference';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
+import type { CastState } from "@ValenceScreens/playback/castPlayback.types";
+import type { ReactNode } from "react";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { CaptionStyle } from "@ValenceClient/playback/captionStyle";
+import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
+import type { AutoRung } from "@ValenceClient/playback/decideAutoQuality";
+import type { QualityPreference } from "@ValenceClient/playback/qualityPreference";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
 
 type AudioTrack = {
   index: number;
@@ -24,7 +24,7 @@ type PlayerControlsProps = {
   position: number;
   duration: number;
   volume: number;
-  boost: number;
+  boost?: number;
   hdrBrightness?: number;
   isMuted: boolean;
   isFullscreen: boolean;
@@ -67,7 +67,7 @@ type PlayerControlsProps = {
   onCaptionStyleChange: (style: CaptionStyle) => void;
   onCaptionStyleReset: () => void;
   onVolumeChange: (volume: number) => void;
-  onBoostChange: (boost: number) => void;
+  onBoostChange?: (boost: number) => void;
   onHdrBrightnessChange?: (brightness: number) => void;
   onToggleMute: () => void;
   onToggleFullscreen: () => void;
@@ -86,6 +86,7 @@ type PlayerControlsProps = {
   segments?: readonly MediaSegment[];
   chapters?: readonly VideoChapter[];
   partyMenu?: ReactNode;
+  onScreenMenu?: ReactNode;
 };
 
 export type { PlayerControlsProps };

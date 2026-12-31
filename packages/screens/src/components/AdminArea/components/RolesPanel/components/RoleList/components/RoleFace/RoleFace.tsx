@@ -1,8 +1,8 @@
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { RoleTile } from '@ValenceScreens/components/RoleTile/RoleTile';
-import type { RoleFaceProps } from './RoleFace.types';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { Button } from "@ValenceUI/Button";
+import { cn } from "@ValenceUI/cn";
+import { RoleTile } from "@ValenceScreens/components/RoleTile/RoleTile";
+import type { RoleFaceProps } from "./RoleFace.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The face of one role in the list: its colour, its name and how many hold it, chosen by pressing it.
@@ -28,14 +28,14 @@ const RoleFace = ({
 }: RoleFaceProps) => (
   <div
     className={cn(
-      'group/role flex h-14 items-center gap-1 rounded-lg pe-1.5 transition-colors duration-[var(--duration-fast)]',
-      isChosen ? 'bg-[var(--surface-active)]' : 'hover:bg-[var(--surface-hover)]',
+      "group/role flex h-14 items-center gap-1 rounded-lg pe-1.5 transition-colors duration-[var(--duration-fast)]",
+      isChosen ? "bg-[var(--surface-active)]" : "hover:bg-[var(--surface-hover)]",
     )}
   >
     <Button
       variant="bare"
       size="none"
-      aria-current={isChosen ? 'true' : undefined}
+      aria-current={isChosen ? "true" : undefined}
       onClick={onChoose}
       className="flex h-full min-w-0 flex-1 items-center gap-2.5 ps-1.5 text-start"
     >
@@ -47,7 +47,7 @@ const RoleFace = ({
         <span className="truncate text-sm font-medium text-text">{name}</span>
         {memberCount === null ? null : (
           <span className="truncate text-xs text-text-muted">
-            {sayCount('screens.adminArea.rolesPanel.memberCount', memberCount)}
+            {t("screens.adminArea.rolesPanel.memberCount", { count: memberCount })}
           </span>
         )}
       </span>
@@ -57,6 +57,6 @@ const RoleFace = ({
   </div>
 );
 
-RoleFace.displayName = 'RoleFace';
+RoleFace.displayName = "RoleFace";
 
 export { RoleFace };

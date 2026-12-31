@@ -1,19 +1,19 @@
-import { z } from 'zod';
-import { TitleFieldSchema, TitleValueSchema } from './TitleEdit';
+import { z } from "zod";
+import { TitleFieldSchema, TitleValueSchema } from "./TitleEdit";
 
 const BULK_TITLES_AT_ONCE = 500;
 
-const LIST_FIELDS = ['genres', 'tags', 'studios', 'networks'] as const;
+const LIST_FIELDS = ["genres", "tags", "studios", "networks"] as const;
 
 const ListFieldSchema = z.enum(LIST_FIELDS);
 
 const REPLACEABLE_FIELDS = [
-  'title',
-  'sortTitle',
-  'originalTitle',
-  'tagline',
-  'overview',
-  'note',
+  "title",
+  "sortTitle",
+  "originalTitle",
+  "tagline",
+  "overview",
+  "note",
   ...LIST_FIELDS,
 ] as const;
 
@@ -26,7 +26,7 @@ const BulkReplaceSchema = z.object({
 
 const BulkTargetSchema = z.object({
   mediaId: z.string().uuid(),
-  scope: z.enum(['title', 'season', 'episode']),
+  scope: z.enum(["title", "season", "episode"]),
 });
 
 const BulkTitleChangeSchema = z.object({
@@ -50,7 +50,7 @@ const BulkTitleChangeSchema = z.object({
 
 const BulkTitleEditRequestSchema = z.object({
   targets: z.array(BulkTargetSchema).min(1).max(BULK_TITLES_AT_ONCE),
-  appliesTo: z.enum(['titles', 'episodes']).default('titles'),
+  appliesTo: z.enum(["titles", "episodes"]).default("titles"),
   change: BulkTitleChangeSchema,
   changeSetId: z.string().uuid().optional(),
 });
@@ -64,7 +64,7 @@ const BulkTitleEditOutcomeSchema = z.object({
 
 const BulkTitleReadRequestSchema = z.object({
   targets: z.array(BulkTargetSchema).min(1).max(BULK_TITLES_AT_ONCE),
-  appliesTo: z.enum(['titles', 'episodes']).default('titles'),
+  appliesTo: z.enum(["titles", "episodes"]).default("titles"),
 });
 
 const BulkFieldStateSchema = z.object({

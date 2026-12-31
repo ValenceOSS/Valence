@@ -142,6 +142,12 @@ class Dialog:
         _kodi().asked.append(("input", heading, defaultt))
         return _kodi().inputs.pop(0) if _kodi().inputs else ""
 
+    def numeric(
+        self, type: int, heading: str, defaultt: str = "", bHiddenInput: bool = False
+    ) -> str:
+        _kodi().asked.append(("numeric", type, heading, bHiddenInput))
+        return _kodi().inputs.pop(0) if _kodi().inputs else defaultt
+
     def select(self, heading: str, labels: list[str]) -> int:
         _kodi().asked.append(("select", heading, list(labels)))
         return _kodi().selects.pop(0) if _kodi().selects else -1

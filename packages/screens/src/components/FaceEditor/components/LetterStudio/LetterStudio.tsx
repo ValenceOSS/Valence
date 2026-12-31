@@ -1,24 +1,23 @@
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { ScrollRail } from '@ValenceUI/ScrollRail';
-import { LETTER_FONTS } from '@ValenceContracts/schemas/LetterFont';
-import { profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
-import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoice';
-import { swatchRing } from '@ValenceScreens/components/ColourChoice/swatchRing';
-import { FaceChoice } from '@ValenceScreens/components/FaceEditor/components/FaceChoice/FaceChoice';
-import { facePaint } from '@ValenceClient/profiles/facePaint';
-import { PROFILE_GRADIENTS } from '@ValenceClient/profiles/PROFILE_GRADIENTS';
-import { LETTER_FONT_LOOKS } from '@ValenceScreens/library/LETTER_FONT_LOOKS';
-import { FaceLetter } from '@ValenceScreens/components/FaceLetter/FaceLetter';
-import type { LetterStudioProps } from './LetterStudio.types';
-import { say } from '@ValenceI18n/say';
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { LETTER_FONTS } from "@ValenceContracts/schemas/LetterFont";
+import { profileInitial } from "@ValenceContracts/schemas/ViewerProfile";
+import { ColourChoice } from "@ValenceScreens/components/ColourChoice/ColourChoice";
+import { facePaint } from "@ValenceClient/profiles/facePaint";
+import { PROFILE_GRADIENTS } from "@ValenceClient/profiles/PROFILE_GRADIENTS";
+import { LETTER_FONT_LOOKS } from "@ValenceScreens/library/LETTER_FONT_LOOKS";
+import { FaceLetter } from "@ValenceScreens/components/FaceLetter/FaceLetter";
+import type { LetterStudioProps } from "./LetterStudio.types";
+import { t } from "@ValenceI18n/t";
 
 /**
- * The plainest face: the first letter of the name, the font it is set in, and what is behind it. A
- * row that scrolls sideways shows each font setting that very letter, so the choice is made by eye
- * rather than by name; beneath it, one row holds the colours and then the gradients, each ending in
- * a swatch that opens a picker for any colour at all.
+ * The plainest face: the first letter of the name. On the picture step, the fonts it can be set in,
+ * each card setting that very letter, so the choice is made by eye; on the frame step, the colour
+ * behind it, or a gradient, each ending in a swatch that opens a picker for any colour at all.
  *
+ * @param step - Which step of the editor it is drawn for.
  * @param name - Whose letter it is.
  * @param colour - The colour now, or where its gradient starts.
  * @param colourTo - Where the gradient ends, if the face has one.
@@ -28,6 +27,7 @@ import { say } from '@ValenceI18n/say';
  * @param onFont - Told a different font was chosen.
  */
 const LetterStudio = ({
+  step,
   name,
   colour,
   colourTo,
@@ -41,83 +41,103 @@ const LetterStudio = ({
     ({ from, to }) => from === colour && to === colourTo,
   );
 
-  return (
-    <div className="flex flex-col gap-4">
-      <ScrollRail className="flex pb-1 pt-1.5">
+  return step === "picture" ? (
+    <Section title={t("common.font")}>
+      <RadioGroup
+        look="cards"
+        label={t("common.font")}
+        hideLabel
+        value={font}
+        onValueChange={(next) => {
+          const option = LETTER_FONTS.find((one) => one === next);
+
+          if (option !== undefined) {
+            onFont(option);
+          }
+        }}
+      >
         {LETTER_FONTS.map((option) => {
           const look = LETTER_FONT_LOOKS[option];
 
           return (
-            <FaceChoice
+            <Radio
               key={option}
-              label={say('screens.faceEditor.letterStudio.setItInName', { name: look.name })}
-              name={look.shortName ?? look.name}
-              isChosen={option === font}
-              onChoose={() => {
-                onFont(option);
-              }}
-            >
-              <span
-                style={{ ...paint.style, fontFamily: look.family, fontWeight: look.weight }}
-                className={cn(
-                  'flex size-full items-center justify-center text-xl',
-                  paint.ink === 'dark' ? 'text-letter-dark' : 'text-letter-light',
-                )}
-              >
-                <FaceLetter
-                  letter={profileInitial(name)}
-                  family={look.family}
-                  weight={look.weight}
-                />
-              </span>
-            </FaceChoice>
-          );
-        })}
-      </ScrollRail>
-
-      <ScrollRail className="flex items-center gap-2.5 px-1.5 py-1.5">
-        <ColourChoice
-          label={say('common.colour')}
-          value={colourTo === null ? colour : ''}
-          onChange={onColour}
-          className="shrink-0 flex-nowrap [&>*]:shrink-0"
-        />
-
-        <span aria-hidden className="mx-1.5 h-6 w-0.5 shrink-0 rounded-full bg-text/35" />
-
-        {PROFILE_GRADIENTS.map(({ from, to, name: gradient }) => {
-          const isChosen = colourTo !== null && from === colour && to === colourTo;
-
-          return (
-            <Button
-              key={`${from}${to}`}
-              variant="bare"
-              size="none"
-              label={say(gradient)}
-              isActive={isChosen}
-              style={facePaint(from, to).style}
-              className={cn('size-8 shrink-0 rounded-full ring-1 ring-line', swatchRing(isChosen))}
-              onClick={() => {
-                onGradient(from, to);
-              }}
+              value={option}
+              label={look.name}
+              picture={
+                <span
+                  style={{ ...paint.style, fontFamily: look.family, fontWeight: look.weight }}
+                  className={cn(
+                    "flex items-center justify-center text-2xl",
+                    paint.ink === "dark" ? "text-void" : "text-mist",
+                  )}
+                >
+                  <FaceLetter
+                    letter={profileInitial(name)}
+                    family={look.family}
+                    weight={look.weight}
+                  />
+                </span>
+              }
             />
           );
         })}
-
+      </RadioGroup>
+    </Section>
+  ) : (
+    <>
+      <Section title={t("common.colour")}>
         <ColourChoice
-          label={say('screens.faceEditor.letterStudio.whereTheGradientEnds')}
-          value={colourTo === null || isReadyGradient ? '' : colourTo}
-          isCompact
-          className="shrink-0"
-          onChange={(to) => {
-            onGradient(colour, to);
-          }}
+          label={t("common.colour")}
+          value={colourTo === null ? colour : ""}
+          onChange={onColour}
         />
-      </ScrollRail>
-    </div>
+      </Section>
+
+      <Section title={t("screens.faceEditor.letterStudio.gradient")}>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <RadioGroup
+            look="swatches"
+            label={t("screens.faceEditor.letterStudio.gradient")}
+            hideLabel
+            value={
+              colourTo === null
+                ? null
+                : (PROFILE_GRADIENTS.find((one) => one.from === colour && one.to === colourTo)
+                    ?.name ?? null)
+            }
+            onValueChange={(next) => {
+              const picked = PROFILE_GRADIENTS.find((one) => one.name === next);
+
+              if (picked !== undefined) {
+                onGradient(picked.from, picked.to);
+              }
+            }}
+          >
+            {PROFILE_GRADIENTS.map(({ from, to, name: gradient }) => (
+              <Radio
+                key={gradient}
+                value={gradient}
+                label={t(gradient)}
+                picture={<span style={facePaint(from, to).style} />}
+              />
+            ))}
+          </RadioGroup>
+
+          <ColourChoice
+            label={t("screens.faceEditor.letterStudio.whereTheGradientEnds")}
+            value={colourTo === null || isReadyGradient ? "" : colourTo}
+            isCompact
+            onChange={(to) => {
+              onGradient(colour, to);
+            }}
+          />
+        </div>
+      </Section>
+    </>
   );
 };
 
-LetterStudio.displayName = 'LetterStudio';
+LetterStudio.displayName = "LetterStudio";
 
 export { LetterStudio };

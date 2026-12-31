@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
-import { answerAboutTheScreen } from './answerAboutTheScreen';
-import { KEEP_THE_SCREEN_ON } from './screenChannels';
+import { describe, expect, it, vi } from "vitest";
+import { answerAboutTheScreen } from "./answerAboutTheScreen";
+import { KEEP_THE_SCREEN_ON } from "./screenChannels";
 
 const aWindow = () => {
   const asked = new Map<string, (event: object, isOn: boolean | string) => void>();
@@ -37,18 +37,18 @@ const aWindow = () => {
   };
 };
 
-describe('answerAboutTheScreen', () => {
-  it('keeps the screen on while the page says something plays, and once only', () => {
+describe("answerAboutTheScreen", () => {
+  it("keeps the screen on while the page says something plays, and once only", () => {
     const { blocker, say } = aWindow();
 
     say(true);
     say(true);
 
     expect(blocker.start).toHaveBeenCalledOnce();
-    expect(blocker.start).toHaveBeenCalledWith('prevent-display-sleep');
+    expect(blocker.start).toHaveBeenCalledWith("prevent-display-sleep");
   });
 
-  it('lets it sleep again once the page says it has stopped', () => {
+  it("lets it sleep again once the page says it has stopped", () => {
     const { blocker, say } = aWindow();
 
     say(true);
@@ -57,31 +57,31 @@ describe('answerAboutTheScreen', () => {
     expect(blocker.stop).toHaveBeenCalledWith(7);
   });
 
-  it('takes anything else the page says as stopped', () => {
+  it("takes anything else the page says as stopped", () => {
     const { blocker, say } = aWindow();
 
     say(true);
-    say('yes');
+    say("yes");
 
     expect(blocker.stop).toHaveBeenCalledWith(7);
   });
 
-  it('lets it sleep when the page goes elsewhere or the window closes', () => {
+  it("lets it sleep when the page goes elsewhere or the window closes", () => {
     const { blocker, say, happen } = aWindow();
 
     say(true);
-    happen('did-start-navigation');
+    happen("did-start-navigation");
     say(true);
-    happen('closed');
+    happen("closed");
 
     expect(blocker.stop).toHaveBeenCalledTimes(2);
   });
 
-  it('lets go of nothing it was not holding', () => {
+  it("lets go of nothing it was not holding", () => {
     const { blocker, say, happen } = aWindow();
 
     say(false);
-    happen('closed');
+    happen("closed");
 
     expect(blocker.stop).not.toHaveBeenCalled();
   });

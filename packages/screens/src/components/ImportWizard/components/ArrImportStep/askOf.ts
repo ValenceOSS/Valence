@@ -1,11 +1,11 @@
-import { ARR_IMPORT_SOURCE_NAMES } from '@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES';
+import { ARR_IMPORT_SOURCE_NAMES } from "@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES";
 import type {
   ArrImportAsk,
   ArrLibraryChoice,
   ArrPathMapping,
-} from '@ValenceContracts/schemas/ArrImport';
-import type { ArrSourceRow } from './ArrImportStep.types';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceContracts/schemas/ArrImport";
+import type { ArrSourceRow } from "./ArrImportStep.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What to ask the server for, from the import step's form: each app given both an address and a
@@ -24,23 +24,23 @@ const askOf = (
   secrets: Readonly<Record<string, string>>,
   choices: Readonly<Record<string, ArrLibraryChoice>>,
 ): { ask: ArrImportAsk; problem: null } | { ask: null; problem: string } => {
-  const halfDone = rows.find((row) => (row.url.trim() === '') !== (row.apiKey.trim() === ''));
+  const halfDone = rows.find((row) => (row.url.trim() === "") !== (row.apiKey.trim() === ""));
 
   if (halfDone !== undefined) {
     return {
       ask: null,
-      problem: say('screens.importWizard.arrImportStep.giveNameAnAddressAndAKey', {
+      problem: t("screens.importWizard.arrImportStep.giveNameAnAddressAndAKey", {
         name: ARR_IMPORT_SOURCE_NAMES[halfDone.kind],
       }),
     };
   }
 
   const sources = rows
-    .filter((row) => row.url.trim() !== '')
+    .filter((row) => row.url.trim() !== "")
     .map((row) => ({ kind: row.kind, url: row.url.trim(), apiKey: row.apiKey.trim() }));
 
   if (sources.length === 0) {
-    return { ask: null, problem: say('screens.importWizard.arrImportStep.giveAtLeastOneApp') };
+    return { ask: null, problem: t("screens.importWizard.arrImportStep.giveAtLeastOneApp") };
   }
 
   return {
@@ -48,9 +48,9 @@ const askOf = (
       sources,
       pathMappings: mappings
         .map((mapping) => ({ from: mapping.from.trim(), to: mapping.to.trim() }))
-        .filter((mapping) => mapping.from !== '' && mapping.to !== ''),
+        .filter((mapping) => mapping.from !== "" && mapping.to !== ""),
       secrets: Object.fromEntries(
-        Object.entries(secrets).filter(([, value]) => value.trim() !== ''),
+        Object.entries(secrets).filter(([, value]) => value.trim() !== ""),
       ),
       choices: { ...choices },
     },

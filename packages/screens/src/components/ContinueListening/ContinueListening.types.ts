@@ -1,4 +1,4 @@
-import type { Book } from '@ValenceContracts/schemas/Book';
+import type { Book } from "@ValenceContracts/schemas/Book";
 
 type ContinueListeningProps = {
   onOpen: (book: Book) => void;

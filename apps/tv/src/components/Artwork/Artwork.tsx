@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { Image } from 'expo-image';
-import { onTheServer } from '@ValenceTv/platform/theServersOrigin';
-import { signedHeadersFor } from '@ValenceTv/platform/theSessionToken';
-import { pictureSource } from '@ValenceTv/platform/pictureSource';
-import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { isPictureHeld } from '@ValenceTv/platform/isPictureHeld';
-import type { ArtworkProps } from './Artwork.types';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { Image } from "expo-image";
+import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
+import { signedHeadersFor } from "@ValenceTv/platform/theSessionToken";
+import { pictureSource } from "@ValenceTv/platform/pictureSource";
+import { useLookedUpPicture } from "@ValenceClient/music/useLookedUpPicture";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { isPictureHeld } from "@ValenceTv/platform/isPictureHeld";
+import type { ArtworkProps } from "./Artwork.types";
 
 /**
  * A picture the server keeps — a poster, a backdrop, a logo — asked for as whoever is signed in.
@@ -38,9 +38,9 @@ import type { ArtworkProps } from './Artwork.types';
 const Artwork = ({
   path,
   style,
-  fit = 'cover',
+  fit = "cover",
   onMissing,
-  anchor = 'center',
+  anchor = "center",
   isUrgent = false,
   crossfadeMs,
 }: ArtworkProps) => {
@@ -60,12 +60,12 @@ const Artwork = ({
           source={pictureSource(onTheServer(path), signedHeadersFor(path))}
           style={StyleSheet.absoluteFill}
           contentFit={fit}
-          contentPosition={anchor === 'bottomLeft' ? { left: 0, bottom: 0 } : anchor}
-          priority={isUrgent ? 'high' : 'normal'}
+          contentPosition={anchor === "bottomLeft" ? { left: 0, bottom: 0 } : anchor}
+          priority={isUrgent ? "high" : "normal"}
           cachePolicy="memory-disk"
           {...(crossfadeMs === undefined
             ? { recyclingKey: path }
-            : { transition: { duration: crossfadeMs, effect: 'cross-dissolve' } })}
+            : { transition: { duration: crossfadeMs, effect: "cross-dissolve" } })}
           onError={() => {
             setMissing(path);
             onMissing?.();
@@ -76,10 +76,10 @@ const Artwork = ({
   );
 };
 
-Artwork.displayName = 'Artwork';
+Artwork.displayName = "Artwork";
 
 const styles = StyleSheet.create({
-  frame: { overflow: 'hidden', backgroundColor: tokens.colours.raised },
+  frame: { overflow: "hidden", backgroundColor: tokens.colours.raised },
 });
 
 export { Artwork };

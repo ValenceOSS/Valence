@@ -10,11 +10,11 @@ const xtreamServerOf = (address: string): string | null => {
   try {
     const url = new URL(address.trim());
 
-    if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+    if (url.protocol !== "http:" && url.protocol !== "https:") {
       return null;
     }
 
-    const path = url.pathname.replace(/\/[^/]*\.php$/u, '').replace(/\/+$/u, '');
+    const path = url.pathname.replace(/\/[^/]*\.php$/u, "").replace(/\/+$/u, "");
 
     return `${url.origin}${path}`;
   } catch {

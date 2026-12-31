@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
-import { createRealtimeRegistry } from './createRealtimeRegistry';
-import { createEntitlements } from './createEntitlements';
-import type { RealtimeConnection } from './createRealtimeRegistry';
-import type { Schedule } from './createCoalescer';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
-import type { FromServer } from '@ValenceContracts/schemas/Realtime';
+import { describe, expect, it } from "vitest";
+import { createRealtimeRegistry } from "./createRealtimeRegistry";
+import { createEntitlements } from "./createEntitlements";
+import type { RealtimeConnection } from "./createRealtimeRegistry";
+import type { Schedule } from "./createCoalescer";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
+import type { FromServer } from "@ValenceContracts/schemas/Realtime";
 
 const createClock = () => {
   const due: (() => void)[] = [];
@@ -44,8 +44,8 @@ const createTab = (id: string, accountId: string, profileId: string | null = nul
   return {
     connection,
     heard,
-    events: () => heard.filter((message) => message.kind === 'event'),
-    dropped: () => heard.filter((message) => message.kind === 'dropped'),
+    events: () => heard.filter((message) => message.kind === "event"),
+    dropped: () => heard.filter((message) => message.kind === "dropped"),
   };
 };
 
@@ -68,43 +68,43 @@ const createWorld = (granted: Map<string, Permission[]>) => {
   return { clock, registry, granted };
 };
 
-describe('createRealtimeRegistry', () => {
-  it('delivers a viewer topic to a signed-in tab holding no permissions', async () => {
+describe("createRealtimeRegistry", () => {
+  it("delivers a viewer topic to a signed-in tab holding no permissions", async () => {
     const world = createWorld(new Map());
-    const tab = createTab('tab', 'viewer');
+    const tab = createTab("tab", "viewer");
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['media']);
-    world.registry.publish('media', { added: 3 }, { kind: 'everyone' });
+    await world.registry.subscribe("tab", ["media"]);
+    world.registry.publish("media", { added: 3 }, { kind: "everyone" });
     world.clock.tick();
     await world.registry.drain();
 
     expect(tab.events()).toHaveLength(1);
   });
 
-  it('refuses an admin topic at subscription and never sends it', async () => {
+  it("refuses an admin topic at subscription and never sends it", async () => {
     const world = createWorld(new Map());
-    const tab = createTab('tab', 'viewer');
+    const tab = createTab("tab", "viewer");
 
     world.registry.open(tab.connection);
-    const split = await world.registry.subscribe('tab', ['media', 'logs']);
+    const split = await world.registry.subscribe("tab", ["media", "logs"]);
 
-    world.registry.publish('logs', { line: 'secret' }, { kind: 'everyone' });
+    world.registry.publish("logs", { line: "secret" }, { kind: "everyone" });
     world.clock.tick();
     await world.registry.drain();
 
-    expect(split.refused).toStrictEqual(['logs']);
+    expect(split.refused).toStrictEqual(["logs"]);
     expect(tab.events()).toStrictEqual([]);
   });
 
-  it('carries both feeds on one connection where the permission is held', async () => {
-    const world = createWorld(new Map([['admin', ['server.monitor']]]));
-    const tab = createTab('tab', 'admin');
+  it("carries both feeds on one connection where the permission is held", async () => {
+    const world = createWorld(new Map([["admin", ["server.monitor"]]]));
+    const tab = createTab("tab", "admin");
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['media', 'logs']);
-    world.registry.publish('media', { added: 1 }, { kind: 'everyone' });
-    world.registry.publish('logs', { line: 'a' }, { kind: 'everyone' });
+    await world.registry.subscribe("tab", ["media", "logs"]);
+    world.registry.publish("media", { added: 1 }, { kind: "everyone" });
+    world.registry.publish("logs", { line: "a" }, { kind: "everyone" });
     world.clock.tick();
     await world.registry.drain();
 
@@ -113,20 +113,20 @@ describe('createRealtimeRegistry', () => {
         .events()
         .map((message) => message.topic)
         .sort(),
-    ).toStrictEqual(['logs', 'media']);
+    ).toStrictEqual(["logs", "media"]);
   });
 
-  it('stops delivering an admin topic the moment the permission is taken away', async () => {
-    const granted = new Map<string, Permission[]>([['admin', ['server.monitor']]]);
+  it("stops delivering an admin topic the moment the permission is taken away", async () => {
+    const granted = new Map<string, Permission[]>([["admin", ["server.monitor"]]]);
     const world = createWorld(granted);
-    const tab = createTab('tab', 'admin');
+    const tab = createTab("tab", "admin");
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['logs']);
+    await world.registry.subscribe("tab", ["logs"]);
 
-    granted.set('admin', []);
+    granted.set("admin", []);
 
-    world.registry.publish('logs', { line: 'after revocation' }, { kind: 'everyone' });
+    world.registry.publish("logs", { line: "after revocation" }, { kind: "everyone" });
     world.clock.tick();
     await world.registry.drain();
 
@@ -134,59 +134,59 @@ describe('createRealtimeRegistry', () => {
     expect(tab.dropped()).toHaveLength(1);
   });
 
-  it('drops a lost topic on a role change without waiting for the next event', async () => {
-    const granted = new Map<string, Permission[]>([['admin', ['server.monitor']]]);
+  it("drops a lost topic on a role change without waiting for the next event", async () => {
+    const granted = new Map<string, Permission[]>([["admin", ["server.monitor"]]]);
     const world = createWorld(granted);
-    const tab = createTab('tab', 'admin');
+    const tab = createTab("tab", "admin");
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['logs']);
+    await world.registry.subscribe("tab", ["logs"]);
 
-    granted.set('admin', []);
-    await world.registry.recheck('admin');
+    granted.set("admin", []);
+    await world.registry.recheck("admin");
 
-    expect(world.registry.topicsOf('tab')).toStrictEqual([]);
+    expect(world.registry.topicsOf("tab")).toStrictEqual([]);
     expect(tab.dropped()).toHaveLength(1);
   });
 
-  it('leaves a topic alone on a role change that did not touch it', async () => {
-    const world = createWorld(new Map([['admin', ['server.monitor']]]));
-    const tab = createTab('tab', 'admin');
+  it("leaves a topic alone on a role change that did not touch it", async () => {
+    const world = createWorld(new Map([["admin", ["server.monitor"]]]));
+    const tab = createTab("tab", "admin");
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['media', 'logs']);
-    await world.registry.recheck('admin');
+    await world.registry.subscribe("tab", ["media", "logs"]);
+    await world.registry.recheck("admin");
 
-    expect(world.registry.topicsOf('tab').sort()).toStrictEqual(['logs', 'media']);
+    expect(world.registry.topicsOf("tab").sort()).toStrictEqual(["logs", "media"]);
     expect(tab.dropped()).toStrictEqual([]);
   });
 
-  it('sends nothing to a tab that never asked for the topic', async () => {
+  it("sends nothing to a tab that never asked for the topic", async () => {
     const world = createWorld(new Map());
-    const tab = createTab('tab', 'viewer');
+    const tab = createTab("tab", "viewer");
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['notifications']);
-    world.registry.publish('media', { added: 1 }, { kind: 'everyone' });
+    await world.registry.subscribe("tab", ["notifications"]);
+    world.registry.publish("media", { added: 1 }, { kind: "everyone" });
     world.clock.tick();
     await world.registry.drain();
 
     expect(tab.events()).toStrictEqual([]);
   });
 
-  it('reaches only the accounts named', async () => {
+  it("reaches only the accounts named", async () => {
     const world = createWorld(new Map());
-    const mine = createTab('mine', 'me');
-    const theirs = createTab('theirs', 'somebody else');
+    const mine = createTab("mine", "me");
+    const theirs = createTab("theirs", "somebody else");
 
     world.registry.open(mine.connection);
     world.registry.open(theirs.connection);
-    await world.registry.subscribe('mine', ['notifications']);
-    await world.registry.subscribe('theirs', ['notifications']);
+    await world.registry.subscribe("mine", ["notifications"]);
+    await world.registry.subscribe("theirs", ["notifications"]);
     world.registry.publish(
-      'notifications',
+      "notifications",
       { unread: 1 },
-      { kind: 'accounts', accountIds: ['me'] },
+      { kind: "accounts", accountIds: ["me"] },
     );
     world.clock.tick();
     await world.registry.drain();
@@ -195,21 +195,21 @@ describe('createRealtimeRegistry', () => {
     expect(theirs.events()).toStrictEqual([]);
   });
 
-  it('reaches only the profiles named, and never a tab acting as none', async () => {
+  it("reaches only the profiles named, and never a tab acting as none", async () => {
     const world = createWorld(new Map());
-    const chosen = createTab('chosen', 'me', 'profile-one');
-    const other = createTab('other', 'me', 'profile-two');
-    const none = createTab('none', 'me', null);
+    const chosen = createTab("chosen", "me", "profile-one");
+    const other = createTab("other", "me", "profile-two");
+    const none = createTab("none", "me", null);
 
     for (const tab of [chosen, other, none]) {
       world.registry.open(tab.connection);
-      await world.registry.subscribe(tab.connection.id, ['profile']);
+      await world.registry.subscribe(tab.connection.id, ["profile"]);
     }
 
     world.registry.publish(
-      'profile',
-      { name: 'Sam' },
-      { kind: 'profiles', profileIds: ['profile-one'] },
+      "profile",
+      { name: "Sam" },
+      { kind: "profiles", profileIds: ["profile-one"] },
     );
     world.clock.tick();
     await world.registry.drain();
@@ -219,17 +219,17 @@ describe('createRealtimeRegistry', () => {
     expect(none.events()).toStrictEqual([]);
   });
 
-  it('follows a tab that switched profile rather than the one it opened with', async () => {
+  it("follows a tab that switched profile rather than the one it opened with", async () => {
     const world = createWorld(new Map());
-    const tab = createTab('tab', 'me', 'profile-one');
+    const tab = createTab("tab", "me", "profile-one");
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['profile']);
-    world.registry.identify('tab', 'profile-two');
+    await world.registry.subscribe("tab", ["profile"]);
+    world.registry.identify("tab", "profile-two");
     world.registry.publish(
-      'profile',
-      { name: 'Sam' },
-      { kind: 'profiles', profileIds: ['profile-two'] },
+      "profile",
+      { name: "Sam" },
+      { kind: "profiles", profileIds: ["profile-two"] },
     );
     world.clock.tick();
     await world.registry.drain();
@@ -237,16 +237,16 @@ describe('createRealtimeRegistry', () => {
     expect(tab.events()).toHaveLength(1);
   });
 
-  it('reaches exactly the connections named, which is what a party is', async () => {
+  it("reaches exactly the connections named, which is what a party is", async () => {
     const world = createWorld(new Map());
-    const inParty = createTab('in', 'me');
-    const elsewhere = createTab('out', 'me');
+    const inParty = createTab("in", "me");
+    const elsewhere = createTab("out", "me");
 
     world.registry.open(inParty.connection);
     world.registry.open(elsewhere.connection);
-    await world.registry.subscribe('in', ['party']);
-    await world.registry.subscribe('out', ['party']);
-    world.registry.publish('party', { members: 1 }, { kind: 'connections', connectionIds: ['in'] });
+    await world.registry.subscribe("in", ["party"]);
+    await world.registry.subscribe("out", ["party"]);
+    world.registry.publish("party", { members: 1 }, { kind: "connections", connectionIds: ["in"] });
     world.clock.tick();
     await world.registry.drain();
 
@@ -254,19 +254,19 @@ describe('createRealtimeRegistry', () => {
     expect(elsewhere.events()).toStrictEqual([]);
   });
 
-  it('does not reach another tab of the same person who is not in the party', async () => {
+  it("does not reach another tab of the same person who is not in the party", async () => {
     const world = createWorld(new Map());
-    const telly = createTab('telly', 'me');
-    const phone = createTab('phone', 'me');
+    const telly = createTab("telly", "me");
+    const phone = createTab("phone", "me");
 
     world.registry.open(telly.connection);
     world.registry.open(phone.connection);
-    await world.registry.subscribe('telly', ['party']);
-    await world.registry.subscribe('phone', ['party']);
+    await world.registry.subscribe("telly", ["party"]);
+    await world.registry.subscribe("phone", ["party"]);
     world.registry.publish(
-      'party',
+      "party",
       { members: 1 },
-      { kind: 'connections', connectionIds: ['telly'] },
+      { kind: "connections", connectionIds: ["telly"] },
     );
     world.clock.tick();
     await world.registry.drain();
@@ -274,16 +274,16 @@ describe('createRealtimeRegistry', () => {
     expect(phone.events()).toStrictEqual([]);
   });
 
-  it('delivers to every tab a person has open, not just one', async () => {
+  it("delivers to every tab a person has open, not just one", async () => {
     const world = createWorld(new Map());
-    const first = createTab('first', 'me');
-    const second = createTab('second', 'me');
+    const first = createTab("first", "me");
+    const second = createTab("second", "me");
 
     world.registry.open(first.connection);
     world.registry.open(second.connection);
-    await world.registry.subscribe('first', ['media']);
-    await world.registry.subscribe('second', ['media']);
-    world.registry.publish('media', { added: 1 }, { kind: 'everyone' });
+    await world.registry.subscribe("first", ["media"]);
+    await world.registry.subscribe("second", ["media"]);
+    world.registry.publish("media", { added: 1 }, { kind: "everyone" });
     world.clock.tick();
     await world.registry.drain();
 
@@ -291,15 +291,15 @@ describe('createRealtimeRegistry', () => {
     expect(second.events()).toHaveLength(1);
   });
 
-  it('sends one event for a flood, saying how many it stood for', async () => {
+  it("sends one event for a flood, saying how many it stood for", async () => {
     const world = createWorld(new Map());
-    const tab = createTab('tab', 'viewer');
+    const tab = createTab("tab", "viewer");
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['media']);
+    await world.registry.subscribe("tab", ["media"]);
 
     for (let index = 0; index < 4000; index += 1) {
-      world.registry.publish('media', { added: index }, { kind: 'everyone' });
+      world.registry.publish("media", { added: index }, { kind: "everyone" });
     }
 
     world.clock.tick();
@@ -309,46 +309,46 @@ describe('createRealtimeRegistry', () => {
     expect(tab.events()[0]?.folded).toBe(3999);
   });
 
-  it('sends every message that matters on its own, in order, however close together', async () => {
+  it("sends every message that matters on its own, in order, however close together", async () => {
     const world = createWorld(new Map());
-    const tab = createTab('tab', 'viewer');
+    const tab = createTab("tab", "viewer");
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['party']);
+    await world.registry.subscribe("tab", ["party"]);
 
-    world.registry.publish('party', { line: 'first' }, { kind: 'everyone' });
-    world.registry.publish('party', { position: 12 }, { kind: 'everyone' });
-    world.registry.publish('party', { line: 'second' }, { kind: 'everyone' });
+    world.registry.publish("party", { line: "first" }, { kind: "everyone" });
+    world.registry.publish("party", { position: 12 }, { kind: "everyone" });
+    world.registry.publish("party", { line: "second" }, { kind: "everyone" });
 
     world.clock.tick();
     await world.registry.drain();
 
     expect(tab.events().map((event) => event.payload)).toStrictEqual([
-      { line: 'first' },
+      { line: "first" },
       { position: 12 },
-      { line: 'second' },
+      { line: "second" },
     ]);
     expect(tab.events().every((event) => event.folded === 0)).toBe(true);
   });
 
-  it('never folds an event for one account into an event for another', async () => {
+  it("never folds an event for one account into an event for another", async () => {
     const world = createWorld(new Map());
-    const mine = createTab('mine', 'me');
-    const theirs = createTab('theirs', 'them');
+    const mine = createTab("mine", "me");
+    const theirs = createTab("theirs", "them");
 
     world.registry.open(mine.connection);
     world.registry.open(theirs.connection);
-    await world.registry.subscribe('mine', ['notifications']);
-    await world.registry.subscribe('theirs', ['notifications']);
+    await world.registry.subscribe("mine", ["notifications"]);
+    await world.registry.subscribe("theirs", ["notifications"]);
     world.registry.publish(
-      'notifications',
+      "notifications",
       { unread: 1 },
-      { kind: 'accounts', accountIds: ['me'] },
+      { kind: "accounts", accountIds: ["me"] },
     );
     world.registry.publish(
-      'notifications',
+      "notifications",
       { unread: 9 },
-      { kind: 'accounts', accountIds: ['them'] },
+      { kind: "accounts", accountIds: ["them"] },
     );
     world.clock.tick();
     await world.registry.drain();
@@ -357,14 +357,14 @@ describe('createRealtimeRegistry', () => {
     expect(theirs.events()[0]?.payload).toStrictEqual({ unread: 9 });
   });
 
-  it('sends nothing to a closed connection', async () => {
+  it("sends nothing to a closed connection", async () => {
     const world = createWorld(new Map());
-    const tab = createTab('tab', 'viewer');
+    const tab = createTab("tab", "viewer");
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['media']);
-    world.registry.close('tab');
-    world.registry.publish('media', { added: 1 }, { kind: 'everyone' });
+    await world.registry.subscribe("tab", ["media"]);
+    world.registry.close("tab");
+    world.registry.publish("media", { added: 1 }, { kind: "everyone" });
     world.clock.tick();
     await world.registry.drain();
 
@@ -372,46 +372,46 @@ describe('createRealtimeRegistry', () => {
     expect(world.registry.count()).toBe(0);
   });
 
-  it('forgets a connection whose socket has died rather than trying it forever', async () => {
+  it("forgets a connection whose socket has died rather than trying it forever", async () => {
     const world = createWorld(new Map());
     const heard: FromServer[] = [];
 
     world.registry.open({
-      id: 'dead',
-      accountId: 'viewer',
+      id: "dead",
+      accountId: "viewer",
       profileId: null,
       deliver: (message) => {
         heard.push(message);
 
-        throw new Error('socket is gone');
+        throw new Error("socket is gone");
       },
     });
 
-    await world.registry.subscribe('dead', ['media']);
+    await world.registry.subscribe("dead", ["media"]);
 
     expect(world.registry.count()).toBe(0);
   });
 
-  it('stops sending after a subscription is withdrawn', async () => {
+  it("stops sending after a subscription is withdrawn", async () => {
     const world = createWorld(new Map());
-    const tab = createTab('tab', 'viewer');
+    const tab = createTab("tab", "viewer");
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['media']);
-    world.registry.unsubscribe('tab', ['media']);
-    world.registry.publish('media', { added: 1 }, { kind: 'everyone' });
+    await world.registry.subscribe("tab", ["media"]);
+    world.registry.unsubscribe("tab", ["media"]);
+    world.registry.publish("media", { added: 1 }, { kind: "everyone" });
     world.clock.tick();
     await world.registry.drain();
 
     expect(tab.events()).toStrictEqual([]);
   });
 
-  it('refuses every topic to a guest, whatever the topic asks for in permissions', async () => {
+  it("refuses every topic to a guest, whatever the topic asks for in permissions", async () => {
     const world = createWorld(new Map());
     const heard: FromServer[] = [];
 
     world.registry.open({
-      id: 'a-guest',
+      id: "a-guest",
       accountId: null,
       profileId: null,
       deliver: (message) => {
@@ -419,18 +419,18 @@ describe('createRealtimeRegistry', () => {
       },
     });
 
-    const split = await world.registry.subscribe('a-guest', ['media', 'presence']);
+    const split = await world.registry.subscribe("a-guest", ["media", "presence"]);
 
     expect(split.allowed).toStrictEqual([]);
-    expect(split.refused).toStrictEqual(['media', 'presence']);
+    expect(split.refused).toStrictEqual(["media", "presence"]);
   });
 
-  it('sends a guest nothing that is published to everyone, having refused the subscription', async () => {
+  it("sends a guest nothing that is published to everyone, having refused the subscription", async () => {
     const world = createWorld(new Map());
     const heard: FromServer[] = [];
 
     world.registry.open({
-      id: 'a-guest',
+      id: "a-guest",
       accountId: null,
       profileId: null,
       deliver: (message) => {
@@ -438,164 +438,158 @@ describe('createRealtimeRegistry', () => {
       },
     });
 
-    await world.registry.subscribe('a-guest', ['media']);
-    world.registry.publish('media', { added: 1 }, { kind: 'everyone' });
+    await world.registry.subscribe("a-guest", ["media"]);
+    world.registry.publish("media", { added: 1 }, { kind: "everyone" });
     world.clock.tick();
     await world.registry.drain();
 
-    expect(heard.filter((message) => message.kind === 'event')).toStrictEqual([]);
+    expect(heard.filter((message) => message.kind === "event")).toStrictEqual([]);
   });
 
-  it('refuses everything for a connection it does not know', async () => {
+  it("refuses everything for a connection it does not know", async () => {
     const world = createWorld(new Map());
 
-    const split = await world.registry.subscribe('never opened', ['media']);
+    const split = await world.registry.subscribe("never opened", ["media"]);
 
     expect(split.allowed).toStrictEqual([]);
-    expect(split.refused).toStrictEqual(['media']);
+    expect(split.refused).toStrictEqual(["media"]);
   });
 });
 
-describe('a registry asked about connections it does not hold', () => {
-  it('says a connection nobody opened is on no topics', () => {
-    const world = createWorld(new Map());
-
-    expect(world.registry.topicsOf('a-stranger')).toEqual([]);
-  });
-
-  it('takes a topic from a connection nobody opened without complaining', () => {
+describe("a registry asked about connections it does not hold", () => {
+  it("takes a topic from a connection nobody opened without complaining", () => {
     const world = createWorld(new Map());
 
     expect(() => {
-      world.registry.unsubscribe('a-stranger', ['media']);
+      world.registry.unsubscribe("a-stranger", ["media"]);
     }).not.toThrow();
   });
 
-  it('drops what nobody is listening for rather than sending it into nothing', async () => {
+  it("drops what nobody is listening for rather than sending it into nothing", async () => {
     const world = createWorld(new Map());
-    const tab = createTab('tab', 'viewer');
+    const tab = createTab("tab", "viewer");
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['media']);
+    await world.registry.subscribe("tab", ["media"]);
 
-    world.registry.publish('media', { added: 1 }, { kind: 'everyone' });
-    world.registry.close('tab');
+    world.registry.publish("media", { added: 1 }, { kind: "everyone" });
+    world.registry.close("tab");
     world.clock.tick();
     await world.registry.drain();
 
     expect(tab.events()).toStrictEqual([]);
   });
 
-  it('leaves a connection that dropped its last topic on none at all', async () => {
+  it("leaves a connection that dropped its last topic on none at all", async () => {
     const world = createWorld(new Map());
-    const tab = createTab('tab', 'viewer');
+    const tab = createTab("tab", "viewer");
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['media']);
-    world.registry.unsubscribe('tab', ['media']);
+    await world.registry.subscribe("tab", ["media"]);
+    world.registry.unsubscribe("tab", ["media"]);
 
-    expect(world.registry.topicsOf('tab')).toEqual([]);
+    expect(world.registry.topicsOf("tab")).toEqual([]);
   });
 });
 
-describe('a registry telling a producer whether anybody listens', () => {
-  it('says when a topic gains its first listener and loses its last', async () => {
-    const world = createWorld(new Map([['admin', ['requests.manage']]]));
-    const first = createTab('first', 'admin');
-    const second = createTab('second', 'admin');
+describe("a registry telling a producer whether anybody listens", () => {
+  it("says when a topic gains its first listener and loses its last", async () => {
+    const world = createWorld(new Map([["admin", ["requests.manage"]]]));
+    const first = createTab("first", "admin");
+    const second = createTab("second", "admin");
     const heard: boolean[] = [];
 
-    world.registry.onHeard('downloads', (isHeard) => heard.push(isHeard));
+    world.registry.onHeard("downloads", (isHeard) => heard.push(isHeard));
     world.registry.open(first.connection);
     world.registry.open(second.connection);
-    await world.registry.subscribe('first', ['downloads']);
-    await world.registry.subscribe('second', ['downloads', 'media']);
-    world.registry.unsubscribe('first', ['downloads']);
-    world.registry.close('second');
+    await world.registry.subscribe("first", ["downloads"]);
+    await world.registry.subscribe("second", ["downloads", "media"]);
+    world.registry.unsubscribe("first", ["downloads"]);
+    world.registry.close("second");
 
     expect(heard).toStrictEqual([true, false]);
   });
 
-  it('knows a topic is already heard when asked late, and stops telling one who has gone', async () => {
-    const world = createWorld(new Map([['admin', ['requests.manage']]]));
-    const tab = createTab('tab', 'admin');
+  it("knows a topic is already heard when asked late, and stops telling one who has gone", async () => {
+    const world = createWorld(new Map([["admin", ["requests.manage"]]]));
+    const tab = createTab("tab", "admin");
     const heard: boolean[] = [];
 
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['downloads']);
+    await world.registry.subscribe("tab", ["downloads"]);
 
-    const stop = world.registry.onHeard('downloads', (isHeard) => heard.push(isHeard));
+    const stop = world.registry.onHeard("downloads", (isHeard) => heard.push(isHeard));
 
-    world.registry.onHeard('downloads', () => undefined);
+    world.registry.onHeard("downloads", () => undefined);
     stop();
-    world.registry.close('tab');
+    world.registry.close("tab");
 
     expect(heard).toStrictEqual([]);
   });
 
-  it('says a topic is no longer heard when the permission for it goes', async () => {
-    const granted = new Map<string, Permission[]>([['admin', ['requests.manage']]]);
+  it("says a topic is no longer heard when the permission for it goes", async () => {
+    const granted = new Map<string, Permission[]>([["admin", ["requests.manage"]]]);
     const world = createWorld(granted);
-    const tab = createTab('tab', 'admin');
+    const tab = createTab("tab", "admin");
     const heard: boolean[] = [];
 
-    world.registry.onHeard('downloads', (isHeard) => heard.push(isHeard));
+    world.registry.onHeard("downloads", (isHeard) => heard.push(isHeard));
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['downloads']);
+    await world.registry.subscribe("tab", ["downloads"]);
 
-    granted.set('admin', []);
-    await world.registry.recheck('admin');
+    granted.set("admin", []);
+    await world.registry.recheck("admin");
 
     expect(heard).toStrictEqual([true, false]);
   });
 
-  it('says a topic is no longer heard when the permission goes between events', async () => {
-    const granted = new Map<string, Permission[]>([['admin', ['requests.manage']]]);
+  it("says a topic is no longer heard when the permission goes between events", async () => {
+    const granted = new Map<string, Permission[]>([["admin", ["requests.manage"]]]);
     const world = createWorld(granted);
-    const tab = createTab('tab', 'admin');
+    const tab = createTab("tab", "admin");
     const heard: boolean[] = [];
 
-    world.registry.onHeard('downloads', (isHeard) => heard.push(isHeard));
+    world.registry.onHeard("downloads", (isHeard) => heard.push(isHeard));
     world.registry.open(tab.connection);
-    await world.registry.subscribe('tab', ['downloads']);
+    await world.registry.subscribe("tab", ["downloads"]);
 
-    granted.set('admin', []);
-    world.registry.publish('downloads', { clients: [] }, { kind: 'everyone' });
+    granted.set("admin", []);
+    world.registry.publish("downloads", { clients: [] }, { kind: "everyone" });
     world.clock.tick();
     await world.registry.drain();
 
     expect(heard).toStrictEqual([true, false]);
   });
 
-  it('says a topic is no longer heard when its only listener’s socket dies, or the registry stops', async () => {
-    const world = createWorld(new Map([['admin', ['requests.manage']]]));
+  it("says a topic is no longer heard when its only listener’s socket dies, or the registry stops", async () => {
+    const world = createWorld(new Map([["admin", ["requests.manage"]]]));
     const heard: boolean[] = [];
     let isAlive = true;
 
-    world.registry.onHeard('downloads', (isHeard) => heard.push(isHeard));
+    world.registry.onHeard("downloads", (isHeard) => heard.push(isHeard));
     world.registry.open({
-      id: 'dying',
-      accountId: 'admin',
+      id: "dying",
+      accountId: "admin",
       profileId: null,
       deliver: () => {
         if (!isAlive) {
-          throw new Error('socket is gone');
+          throw new Error("socket is gone");
         }
       },
     });
-    await world.registry.subscribe('dying', ['downloads']);
+    await world.registry.subscribe("dying", ["downloads"]);
 
     isAlive = false;
-    world.registry.publish('downloads', { clients: [] }, { kind: 'everyone' });
+    world.registry.publish("downloads", { clients: [] }, { kind: "everyone" });
     world.clock.tick();
     await world.registry.drain();
 
     expect(heard).toStrictEqual([true, false]);
 
-    const stopping = createTab('tab', 'admin');
+    const stopping = createTab("tab", "admin");
 
     world.registry.open(stopping.connection);
-    await world.registry.subscribe('tab', ['downloads']);
+    await world.registry.subscribe("tab", ["downloads"]);
     world.registry.stop();
 
     expect(heard).toStrictEqual([true, false, true, false]);

@@ -6,54 +6,56 @@ import {
   Laptop,
   Smartphone,
   Tv,
-} from '@keyline-icons/react-native';
-import { useState, useSyncExternalStore } from 'react';
-import { CastState, useCastState } from 'react-native-google-cast';
-import { useQuery } from '@tanstack/react-query';
-import { Linking, Platform, StyleSheet, View } from 'react-native';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { AirPlayButton } from '@ValenceMobile/components/AirPlayButton/AirPlayButton';
-import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomSheet';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
-import { theCastableMusic } from '@ValenceMobile/music/theCastableMusic';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
-import type { ADevicesSheetProps } from './ADevicesSheet.types';
-import { say } from '@ValenceI18n/say';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+} from "@keyline-icons/react-native";
+import { useState, useSyncExternalStore } from "react";
+import { CastState, useCastState } from "react-native-google-cast";
+import { useQuery } from "@tanstack/react-query";
+import { Linking, Platform, StyleSheet, View } from "react-native";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { useWhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { AirPlayButton } from "@ValenceMobile/components/AirPlayButton/AirPlayButton";
+import { ABottomSheet } from "@ValenceMobile/components/ABottomSheet/ABottomSheet";
+import { playersReplaced } from "@ValenceClient/players/playersReplaced";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
+import { theCastableMusic } from "@ValenceMobile/music/theCastableMusic";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
+import type { ADevicesSheetProps } from "./ADevicesSheet.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const TILE_HIGH = 76;
 
 const styles = StyleSheet.create({
-  current: { alignItems: 'center', borderRadius: 22, flexDirection: 'row', gap: 16, padding: 20 },
+  current: { alignItems: "center", borderRadius: 22, flexDirection: "row", gap: 16, padding: 20 },
   currentSaid: { flex: 1, gap: 6 },
-  currentHeading: { alignItems: 'center', flexDirection: 'row', gap: 10 },
+  currentHeading: { alignItems: "center", flexDirection: "row", gap: 10 },
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 16,
     paddingHorizontal: 4,
     paddingVertical: 12,
   },
   said: { flex: 1, gap: 2 },
   half: { flex: 1 },
-  tiles: { flexDirection: 'row', gap: 12 },
+  tiles: { flexDirection: "row", gap: 12 },
   tile: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 18,
     gap: 6,
     height: TILE_HIGH,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
   },
-  tileWords: { alignItems: 'center', gap: 6, justifyContent: 'center' },
+  tileWords: { alignItems: "center", gap: 6, justifyContent: "center" },
   whole: { gap: 18 },
 });
 
@@ -64,7 +66,7 @@ const styles = StyleSheet.create({
  * @returns How it is drawn.
  */
 const glyphOf = (kind: ClientKind | null): AGlyph =>
-  kind === 'phone' ? Smartphone : kind === 'tv' ? Tv : Laptop;
+  kind === "phone" ? Smartphone : kind === "tv" ? Tv : Laptop;
 
 /**
  * Where the music plays, as the web's devices panel offers it, laid out as a music app's connect
@@ -88,7 +90,11 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
   const { player, state } = useTheMusic();
   const shown = useWhatIsPlaying(state);
   const devices = useQuery({ ...musicQueries.devices(), enabled: isOpen });
-  const castable = theCastableMusic();
+  const castable = useSyncExternalStore(
+    playersReplaced.subscribe,
+    theCastableMusic,
+    theCastableMusic,
+  );
   const castingTo = useSyncExternalStore(castable.subscribe, castable.castingTo);
   const castState = useCastState();
   const isACastAround =
@@ -99,14 +105,18 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
   const remote = everyOther.find((device) => device.clientId === playingOn) ?? null;
   const others = everyOther.filter((device) => device.clientId !== playingOn);
   const thisPhone =
-    Platform.OS === 'ios'
-      ? say('phone.aDevicesSheet.thisIPhone')
-      : say('phone.aDevicesSheet.thisPhone');
+    Platform.OS === "ios"
+      ? Platform.isPad
+        ? t("phone.aDevicesSheet.thisIPad")
+        : t("phone.aDevicesSheet.thisIPhone")
+      : DRAWN_LARGER > 1
+        ? t("phone.aDevicesSheet.thisTablet")
+        : t("phone.aDevicesSheet.thisPhone");
   const track = state.current;
   const nowPlaying =
     track === null
       ? null
-      : `${track.title} — ${track.artists.map((artist) => artist.name).join(', ')}`;
+      : `${track.title} — ${track.artists.map((artist) => artist.name).join(", ")}`;
 
   const bringItHere = () => {
     if (playingOn !== null) {
@@ -115,7 +125,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
   };
 
   return (
-    <ABottomSheet isOpen={isOpen} label={say('common.playOn')} onClose={onClose}>
+    <ABottomSheet isOpen={isOpen} label={t("common.playOn")} onClose={onClose}>
       <View style={styles.whole}>
         <View style={[styles.current, { backgroundColor: withAlpha(colours.text, 0.08) }]}>
           <View style={styles.currentSaid}>
@@ -147,7 +157,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
         {playingOn === null && castingTo === null ? null : (
           <Button
             tone="bare"
-            label={say('common.playOnLabel', { label: thisPhone })}
+            label={t("common.playOnLabel", { label: thisPhone })}
             onPress={() => {
               if (castingTo === null) {
                 bringItHere();
@@ -171,7 +181,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
           <Button
             key={device.clientId}
             tone="bare"
-            label={say('common.playOnLabel', { label: device.label })}
+            label={t("common.playOnLabel", { label: device.label })}
             onPress={() => {
               player.playOn({ clientId: device.clientId, label: device.label });
               onClose();
@@ -183,8 +193,8 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
                 <Words lines={1}>{device.label}</Words>
                 <Words size="small" tone="muted" lines={1}>
                   {device.nowPlaying === null
-                    ? say('common.notPlaying')
-                    : `${device.nowPlaying.isPlaying ? say('common.playing') : say('common.pausedOn')} ${device.nowPlaying.title}`}
+                    ? t("common.notPlaying")
+                    : `${device.nowPlaying.isPlaying ? t("common.playing") : t("common.pausedOn")} ${device.nowPlaying.title}`}
                 </Words>
               </View>
             </View>
@@ -194,11 +204,11 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
         {devices.isPending ? <ASpinner colour={colours.textMuted} /> : null}
 
         {!devices.isPending && everyOther.length === 0 ? (
-          <Words tone="muted">{say('phone.aDevicesSheet.noOtherValenceIsOpenOn')}</Words>
+          <Words tone="muted">{t("phone.aDevicesSheet.noOtherValenceIsOpenOn")}</Words>
         ) : null}
 
         <View style={styles.tiles}>
-          {Platform.OS === 'ios' ? (
+          {Platform.OS === "ios" ? (
             <View
               style={[styles.tile, styles.half, { backgroundColor: withAlpha(colours.text, 0.08) }]}
               onLayout={({ nativeEvent }) => {
@@ -207,7 +217,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
             >
               <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.tileWords]}>
                 <Icon of={Airplay} size={22} colour={colours.text} />
-                <Words size="small">{say('phone.aDevicesSheet.airPlayAndBluetooth')}</Words>
+                <Words size="small">{t("phone.aDevicesSheet.airPlayAndBluetooth")}</Words>
               </View>
               <View style={[StyleSheet.absoluteFill, { opacity: 0.02 }]}>
                 {tileWidth > 0 ? (
@@ -219,16 +229,16 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
             <View style={styles.half}>
               <Button
                 tone="bare"
-                label={say('phone.aDevicesSheet.bluetooth')}
+                label={t("phone.aDevicesSheet.bluetooth")}
                 onPress={() => {
-                  void Linking.sendIntent('android.settings.BLUETOOTH_SETTINGS').catch(
+                  void Linking.sendIntent("android.settings.BLUETOOTH_SETTINGS").catch(
                     () => undefined,
                   );
                 }}
               >
                 <View style={[styles.tile, { backgroundColor: withAlpha(colours.text, 0.08) }]}>
                   <Icon of={Bluetooth} size={22} colour={colours.text} />
-                  <Words size="small">{say('phone.aDevicesSheet.bluetooth')}</Words>
+                  <Words size="small">{t("phone.aDevicesSheet.bluetooth")}</Words>
                 </View>
               </Button>
             </View>
@@ -238,7 +248,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
             <View style={styles.half}>
               <Button
                 tone="bare"
-                label={say('phone.aDevicesSheet.chromecast')}
+                label={t("phone.aDevicesSheet.chromecast")}
                 onPress={() => {
                   castable.castTheMusic();
                   onClose();
@@ -246,7 +256,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
               >
                 <View style={[styles.tile, { backgroundColor: withAlpha(colours.text, 0.08) }]}>
                   <Icon of={Cast} size={22} colour={colours.text} />
-                  <Words size="small">{say('phone.aDevicesSheet.chromecast')}</Words>
+                  <Words size="small">{t("phone.aDevicesSheet.chromecast")}</Words>
                 </View>
               </Button>
             </View>
@@ -257,6 +267,6 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
   );
 };
 
-ADevicesSheet.displayName = 'ADevicesSheet';
+ADevicesSheet.displayName = "ADevicesSheet";
 
 export { ADevicesSheet };

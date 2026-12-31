@@ -1,5 +1,4 @@
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from "@ValenceI18n/t";
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
@@ -15,30 +14,30 @@ const DAY = 24 * HOUR;
  */
 const describeSince = (at: string | null, now: number): string => {
   if (at === null) {
-    return say('screens.adminArea.describeSince.never');
+    return t("screens.adminArea.describeSince.never");
   }
 
   const then = Date.parse(at);
 
   if (Number.isNaN(then)) {
-    return say('screens.adminArea.describeSince.never');
+    return t("screens.adminArea.describeSince.never");
   }
 
   const elapsed = now - then;
 
   if (elapsed < MINUTE) {
-    return say('screens.adminArea.describeSince.justNow');
+    return t("screens.adminArea.describeSince.justNow");
   }
 
   if (elapsed < HOUR) {
-    return sayCount('screens.adminArea.describeSince.minutesAgo', Math.floor(elapsed / MINUTE));
+    return t("screens.adminArea.describeSince.minutesAgo", { count: Math.floor(elapsed / MINUTE) });
   }
 
   if (elapsed < DAY) {
-    return sayCount('screens.adminArea.describeSince.hoursAgo', Math.floor(elapsed / HOUR));
+    return t("screens.adminArea.describeSince.hoursAgo", { count: Math.floor(elapsed / HOUR) });
   }
 
-  return sayCount('screens.adminArea.describeSince.daysAgo', Math.floor(elapsed / DAY));
+  return t("screens.adminArea.describeSince.daysAgo", { count: Math.floor(elapsed / DAY) });
 };
 
 export { describeSince };

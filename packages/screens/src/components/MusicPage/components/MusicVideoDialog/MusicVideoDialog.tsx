@@ -1,9 +1,9 @@
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { EmbeddedVideo } from '@ValenceUI/EmbeddedVideo';
-import { catalogueTrailerUrl } from '@ValenceScreens/library/catalogueTrailerUrl';
-import { setMusicVideo, useMusicVideo } from '@ValenceScreens/music/musicVideo';
-import { say } from '@ValenceI18n/say';
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { EmbeddedVideo } from "@ValenceLabs/core/components/EmbeddedVideo/EmbeddedVideo";
+import { catalogueTrailerUrl } from "@ValenceScreens/library/catalogueTrailerUrl";
+import { setMusicVideo, useMusicVideo } from "@ValenceScreens/music/musicVideo";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The music video a menu in the music section asked for, played the way a film's trailer is: in a
@@ -16,19 +16,21 @@ const MusicVideoDialog = () => {
     <Dialog
       label={
         video === null
-          ? say('screens.musicPage.musicVideoDialog.musicVideo')
-          : say('screens.musicPage.musicVideoDialog.titleTheVideo', { title: video.title })
+          ? t("screens.musicPage.musicVideoDialog.musicVideo")
+          : t("screens.musicPage.musicVideoDialog.titleTheVideo", { title: video.title })
       }
-      isOpen={video !== null}
+      open={video !== null}
       className="sm:w-[min(64rem,94vw)]"
-      onClose={() => {
-        setMusicVideo(null);
+      onOpenChange={(open) => {
+        if (!open) {
+          setMusicVideo(null);
+        }
       }}
     >
-      <DialogContent className="p-0">
+      <DialogContent>
         {video === null ? null : (
           <EmbeddedVideo
-            label={say('screens.musicPage.musicVideoDialog.titleTheVideo', { title: video.title })}
+            label={t("screens.musicPage.musicVideoDialog.titleTheVideo", { title: video.title })}
             src={catalogueTrailerUrl(video.videoKey)}
           />
         )}
@@ -37,6 +39,6 @@ const MusicVideoDialog = () => {
   );
 };
 
-MusicVideoDialog.displayName = 'MusicVideoDialog';
+MusicVideoDialog.displayName = "MusicVideoDialog";
 
 export { MusicVideoDialog };

@@ -34,9 +34,9 @@ const fuzzyScore = (query: string, text: string): number | null => {
   const words = query
     .toLowerCase()
     .split(/\s+/)
-    .filter((word) => word !== '');
+    .filter((word) => word !== "");
   const haystack = text.toLowerCase();
-  const names = haystack.split(/[^\p{L}\p{N}]+/u).filter((name) => name !== '');
+  const names = haystack.split(/[^\p{L}\p{N}]+/u).filter((name) => name !== "");
 
   let score = 0;
 

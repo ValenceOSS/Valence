@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { opaqueBounds } from './opaqueBounds';
+import { describe, expect, it } from "vitest";
+import { opaqueBounds } from "./opaqueBounds";
 
 const picture = (width: number, height: number, solid: [number, number, number][]) => {
   const rgba = new Uint8Array(width * height * 4);
@@ -11,8 +11,8 @@ const picture = (width: number, height: number, solid: [number, number, number][
   return rgba;
 };
 
-describe('opaqueBounds', () => {
-  it('finds the solid pixels inside the region, ignoring faint ones and those outside it', () => {
+describe("opaqueBounds", () => {
+  it("finds the solid pixels inside the region, ignoring faint ones and those outside it", () => {
     const rgba = picture(6, 6, [
       [2, 1, 255],
       [4, 3, 200],
@@ -28,7 +28,7 @@ describe('opaqueBounds', () => {
     });
   });
 
-  it('says so when nothing there is solid', () => {
+  it("says so when nothing there is solid", () => {
     expect(
       opaqueBounds(picture(4, 4, [[1, 1, 60]]), 4, { left: 0, top: 0, width: 4, height: 4 }, 128),
     ).toBeNull();

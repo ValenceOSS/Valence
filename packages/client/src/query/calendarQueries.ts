@@ -1,9 +1,9 @@
-import { keepPreviousData, queryOptions } from '@tanstack/react-query';
-import { fetchReleaseCalendar } from '@ValenceClient/calendar/fetchReleaseCalendar';
-import { fetchCalendarFeed } from '@ValenceClient/calendar/fetchCalendarFeed';
-import type { CalendarAudience } from '@ValenceContracts/schemas/ReleaseCalendar';
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
+import { fetchReleaseCalendar } from "@ValenceClient/calendar/fetchReleaseCalendar";
+import { fetchCalendarFeed } from "@ValenceClient/calendar/fetchCalendarFeed";
+import type { CalendarAudience } from "@ValenceContracts/schemas/ReleaseCalendar";
 
-const CALENDAR = ['calendar'] as const;
+const CALENDAR = ["calendar"] as const;
 
 const TEN_MINUTES_MS = 10 * 60 * 1000;
 
@@ -34,7 +34,7 @@ const releases = (from: string, to: string, who: CalendarAudience) =>
  */
 const feed = () =>
   queryOptions({
-    queryKey: [...CALENDAR, 'feed'],
+    queryKey: [...CALENDAR, "feed"],
     queryFn: fetchCalendarFeed,
   });
 

@@ -1,4 +1,4 @@
-const SYNC = 'Run pnpm ffmpeg:sync to fetch the build Valence ships.';
+const SYNC = "Run pnpm ffmpeg:sync to fetch the build Valence ships.";
 
 type PlanFfmpegNoticeOptions = {
   ffmpeg: string | undefined;
@@ -25,18 +25,18 @@ const planFfmpegNotice = ({
   exists,
 }: PlanFfmpegNoticeOptions): string | undefined => {
   const named = [
-    { variable: 'VALENCE_FFMPEG', path: ffmpeg },
-    { variable: 'VALENCE_FFPROBE', path: ffprobe },
+    { variable: "VALENCE_FFMPEG", path: ffmpeg },
+    { variable: "VALENCE_FFPROBE", path: ffprobe },
   ];
 
   const set = named.filter((entry) => entry.path !== undefined && entry.path.length > 0);
 
   if (set.length === 0) {
     return [
-      'The media service will use whatever ffmpeg is on PATH, which is not the build Valence ships.',
-      'Subtitles and HDR will leave the hardware, and nothing else will say so.',
+      "The media service will use whatever ffmpeg is on PATH, which is not the build Valence ships.",
+      "Subtitles and HDR will leave the hardware, and nothing else will say so.",
       SYNC,
-    ].join('\n');
+    ].join("\n");
   }
 
   const missing = set.filter((entry) => entry.path !== undefined && !exists(entry.path));
@@ -44,21 +44,21 @@ const planFfmpegNotice = ({
   if (missing.length > 0) {
     return [
       ...missing.map(
-        (entry) => `${entry.variable} points at ${entry.path ?? ''}, which is not there.`,
+        (entry) => `${entry.variable} points at ${entry.path ?? ""}, which is not there.`,
       ),
-      'The media service will fall back to PATH.',
+      "The media service will fall back to PATH.",
       SYNC,
-    ].join('\n');
+    ].join("\n");
   }
 
   if (set.length === 1) {
     const absent = named.find((entry) => entry.path === undefined || entry.path.length === 0);
 
     return [
-      `${absent?.variable ?? ''} is not set, and it is read separately from the other.`,
-      'The media service will transcode with one build and probe with another.',
+      `${absent?.variable ?? ""} is not set, and it is read separately from the other.`,
+      "The media service will transcode with one build and probe with another.",
       SYNC,
-    ].join('\n');
+    ].join("\n");
   }
 
   return undefined;

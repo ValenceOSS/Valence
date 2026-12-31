@@ -1,4 +1,4 @@
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 
 /**
  * Where a picture a catalogue answer points at can be read from on this phone: a picture the
@@ -9,6 +9,6 @@ import { onThisServer } from '@ValenceMobile/platform/onThisServer';
  * @returns An address this phone can read.
  */
 const pictureOnThisServer = (address: string): string =>
-  address.startsWith('/') ? onThisServer(address) : address;
+  address.startsWith("/") ? onThisServer(address) : address;
 
 export { pictureOnThisServer };

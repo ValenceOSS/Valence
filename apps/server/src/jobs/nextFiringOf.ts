@@ -1,4 +1,4 @@
-import { CronExpressionParser } from 'cron-parser';
+import { CronExpressionParser } from "cron-parser";
 
 /**
  * Works out when a schedule next fires after a moment, reading its cron in the zone it was set in so

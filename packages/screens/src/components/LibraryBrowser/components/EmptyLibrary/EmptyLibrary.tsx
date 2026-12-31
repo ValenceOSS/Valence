@@ -1,8 +1,7 @@
-import { FolderOpen as FolderOpenIcon, Search as SearchIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import type { EmptyLibraryProps } from './EmptyLibrary.types';
-import { say } from '@ValenceI18n/say';
+import { FolderOpen as FolderOpenIcon, Search as SearchIcon } from "@keyline-icons/react";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import type { EmptyLibraryProps } from "./EmptyLibrary.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says why there is nothing on screen, which is three different situations and three different
@@ -22,40 +21,36 @@ const EmptyLibrary = ({
   canManage = false,
   onManage,
 }: EmptyLibraryProps) => {
-  if (search !== '') {
+  if (search !== "") {
     return (
-      <NothingHere
-        of={SearchIcon}
-        title={say('screens.libraryBrowser.emptyLibrary.nothingMatchesSearch', { search })}
-        detail={say('screens.libraryBrowser.emptyLibrary.tryFewerWordsOrADifferent')}
+      <EmptyState
+        icon={SearchIcon}
+        title={t("screens.libraryBrowser.emptyLibrary.nothingMatchesSearch", { search })}
+        detail={t("screens.libraryBrowser.emptyLibrary.tryFewerWordsOrADifferent")}
       />
     );
   }
 
   return (
-    <NothingHere
-      of={FolderOpenIcon}
+    <EmptyState
+      icon={FolderOpenIcon}
       title={
         !hasContentElsewhere
-          ? say('screens.libraryBrowser.emptyLibrary.nothingHasBeenScannedYet')
+          ? t("screens.libraryBrowser.emptyLibrary.nothingHasBeenScannedYet")
           : libraryName === null
-            ? say('screens.libraryBrowser.emptyLibrary.nothingInThisLibraryYet')
-            : say('screens.libraryBrowser.emptyLibrary.nothingInNameYet', { name: libraryName })
+            ? t("screens.libraryBrowser.emptyLibrary.nothingInThisLibraryYet")
+            : t("screens.libraryBrowser.emptyLibrary.nothingInNameYet", { name: libraryName })
       }
-      detail={canManage ? say('common.scanItOrAddFilesTo') : say('common.askTheServerAdminToScan')}
+      detail={canManage ? t("common.scanItOrAddFilesTo") : t("common.askTheServerAdminToScan")}
       {...(onManage === undefined
         ? {}
         : {
-            action: (
-              <Button variant="glossy" onClick={onManage}>
-                {say('common.scanIt')}
-              </Button>
-            ),
+            action: { label: t("common.scanIt"), onPress: onManage },
           })}
     />
   );
 };
 
-EmptyLibrary.displayName = 'EmptyLibrary';
+EmptyLibrary.displayName = "EmptyLibrary";
 
 export { EmptyLibrary };

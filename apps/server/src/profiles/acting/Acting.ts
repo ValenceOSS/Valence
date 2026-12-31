@@ -3,6 +3,10 @@ type ActingProfile = {
   name: string;
   isOwner: boolean;
   mayRequest: boolean;
+  isScreenTimed?: boolean;
+  isKids?: boolean;
+  mayJoinParties?: boolean;
+  mayChangeSettings?: boolean;
 };
 
 type Acting = {

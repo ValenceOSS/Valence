@@ -1,16 +1,16 @@
-import { useCallback, useMemo } from 'react';
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { useCallback, useMemo } from "react";
+import { useInfiniteQuery } from "@tanstack/react-query";
 
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { ACatalogueCard } from '@ValenceMobile/components/ACatalogueCard/ACatalogueCard';
-import { APosterGrid } from '@ValenceMobile/components/APosterGrid/APosterGrid';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { whatAPhoneAsksFor } from '@ValenceMobile/components/TheSearch/whatAPhoneAsksFor';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { ACatalogueListProps } from './ACatalogueList.types';
-import { say } from '@ValenceI18n/say';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { ACatalogueCard } from "@ValenceMobile/components/ACatalogueCard/ACatalogueCard";
+import { APosterGrid } from "@ValenceMobile/components/APosterGrid/APosterGrid";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { whatAPhoneAsksFor } from "@ValenceMobile/components/TheSearch/whatAPhoneAsksFor";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { ACatalogueListProps } from "./ACatalogueList.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 /**
  * What a card is known by in the grid, since a film and a series can share a number.
@@ -60,7 +60,7 @@ const ACatalogueList = ({ browsing, title, onAsk, onBack }: ACatalogueListProps)
         <>
           <Words size="title">{title}</Words>
           {pages.isPending ? <ASpinner colour={colours.textMuted} /> : null}
-          {pages.isError ? <Words tone="danger">{say('common.thatCouldNotBeRead')}</Words> : null}
+          {pages.isError ? <Words tone="danger">{t("common.thatCouldNotBeRead")}</Words> : null}
         </>
       }
       items={titles}
@@ -73,6 +73,6 @@ const ACatalogueList = ({ browsing, title, onAsk, onBack }: ACatalogueListProps)
   );
 };
 
-ACatalogueList.displayName = 'ACatalogueList';
+ACatalogueList.displayName = "ACatalogueList";
 
 export { ACatalogueList };

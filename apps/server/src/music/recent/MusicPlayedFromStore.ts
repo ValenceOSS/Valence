@@ -1,4 +1,4 @@
-import type { MusicPlayedFrom } from '@ValenceContracts/schemas/MusicPlayedFrom';
+import type { MusicPlayedFrom } from "@ValenceContracts/schemas/MusicPlayedFrom";
 
 type MusicPlayedFromStore = {
   record: (profileId: string, from: MusicPlayedFrom, playedAtMs?: number) => Promise<void>;

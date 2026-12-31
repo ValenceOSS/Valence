@@ -1,13 +1,13 @@
-import { useContext, useEffect, useRef, useState } from 'react';
-import type { ComponentRef } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { AMissingEpisode } from '@ValenceMobile/components/AShow/components/AMissingEpisode/AMissingEpisode';
-import { AnEpisode } from '@ValenceMobile/components/AShow/components/AnEpisode/AnEpisode';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { BRINGS_INTO_VIEW } from '@ValenceMobile/components/Screen/BRINGS_INTO_VIEW';
-import { episodeOnTheWayOf } from '@ValenceClient/requests/episodeOnTheWayOf';
-import type { AnEpisodeListProps } from './AnEpisodeList.types';
+import { useContext, useEffect, useRef, useState } from "react";
+import type { ComponentRef } from "react";
+import { StyleSheet, View } from "react-native";
+import { AMissingEpisode } from "@ValenceMobile/components/AShow/components/AMissingEpisode/AMissingEpisode";
+import { AnEpisode } from "@ValenceMobile/components/AShow/components/AnEpisode/AnEpisode";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { BRINGS_INTO_VIEW } from "@ValenceMobile/components/Screen/BRINGS_INTO_VIEW";
+import { episodeOnTheWayOf } from "@ValenceClient/requests/episodeOnTheWayOf";
+import type { AnEpisodeListProps } from "./AnEpisodeList.types";
 
 const AT_FIRST = 20;
 
@@ -112,6 +112,6 @@ const AnEpisodeList = ({
   );
 };
 
-AnEpisodeList.displayName = 'AnEpisodeList';
+AnEpisodeList.displayName = "AnEpisodeList";
 
 export { AnEpisodeList };

@@ -1,13 +1,13 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { CopyableAddress } from './CopyableAddress';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { CopyableAddress } from "./CopyableAddress";
 
-describe('CopyableAddress', () => {
-  it('shows an address and copies it exactly', async () => {
+describe("CopyableAddress", () => {
+  it("shows an address and copies it exactly", async () => {
     const writeText = vi.fn(() => Promise.resolve());
 
-    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
 
     render(
       <CopyableAddress
@@ -17,10 +17,10 @@ describe('CopyableAddress', () => {
       />,
     );
 
-    await userEvent.click(screen.getByRole('button', { name: 'Copy' }));
+    await userEvent.click(screen.getByRole("button", { name: "Copy" }));
 
-    expect(writeText).toHaveBeenCalledWith('https://valence.test/hook');
-    expect(await screen.findByRole('button', { name: 'Copied' })).toBeInTheDocument();
+    expect(writeText).toHaveBeenCalledWith("https://valence.test/hook");
+    expect(await screen.findByRole("button", { name: "Copied" })).toBeInTheDocument();
 
     vi.unstubAllGlobals();
   });

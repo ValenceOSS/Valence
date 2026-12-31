@@ -1,20 +1,19 @@
-import { useMemo } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
-import { seriesIn } from '@ValenceClient/books/seriesIn';
-import { seriesKeyOf } from '@ValenceClient/books/seriesKeyOf';
-import { useAudiobooks } from '@ValenceTv/books/useAudiobooks';
-import { BookTile } from '@ValenceTv/components/BookTile/BookTile';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
-import { joinFacts } from '@ValenceTv/library/joinFacts';
-import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { BookSeriesPageProps } from './BookSeriesPage.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useMemo } from "react";
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
+import { seriesAuthors } from "@ValenceClient/books/seriesAuthors";
+import { seriesIn } from "@ValenceClient/books/seriesIn";
+import { seriesKeyOf } from "@ValenceClient/books/seriesKeyOf";
+import { useAudiobooks } from "@ValenceTv/books/useAudiobooks";
+import { BookTile } from "@ValenceTv/components/BookTile/BookTile";
+import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
+import { joinFacts } from "@ValenceTv/library/joinFacts";
+import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { BookSeriesPageProps } from "./BookSeriesPage.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const ACROSS = 6;
 
@@ -46,7 +45,7 @@ const BookSeriesPage = ({ libraryIds, name, onOpen }: BookSeriesPageProps) => {
         {isPending ? (
           <ActivityIndicator size="large" color={tokens.colours.text} />
         ) : (
-          <Text style={styles.problem}>{say('tv.bookSeriesPage.thisSeriesCouldNotBeFound')}</Text>
+          <Text style={styles.problem}>{t("tv.bookSeriesPage.thisSeriesCouldNotBeFound")}</Text>
         )}
       </View>
     );
@@ -67,8 +66,8 @@ const BookSeriesPage = ({ libraryIds, name, onOpen }: BookSeriesPageProps) => {
               </Text>
               <Text numberOfLines={1} style={styles.detail}>
                 {joinFacts([
-                  seriesAuthors(series).join(', '),
-                  sayCount('common.count.books', series.books.length),
+                  seriesAuthors(series).join(", "),
+                  t("common.count.books", { count: series.books.length }),
                 ])}
               </Text>
             </View>
@@ -92,11 +91,11 @@ const BookSeriesPage = ({ libraryIds, name, onOpen }: BookSeriesPageProps) => {
   );
 };
 
-BookSeriesPage.displayName = 'BookSeriesPage';
+BookSeriesPage.displayName = "BookSeriesPage";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  waiting: { flex: 1, alignItems: "center", justifyContent: "center" },
   problem: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
@@ -108,7 +107,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
-    fontWeight: '800',
+    fontWeight: "800",
     maxWidth: 1300,
   },
   detail: {
@@ -117,8 +116,8 @@ const styles = StyleSheet.create({
     fontSize: tokens.type.body,
   },
   grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: tokens.space.lg,
     paddingHorizontal: tokens.space.edge,
     paddingTop: tokens.space.md,

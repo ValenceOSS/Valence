@@ -1,4 +1,4 @@
-const WINDOW_BAR = '--valence-window-bar';
+const WINDOW_BAR = "--valence-window-bar";
 
 /**
  * How many pixels a desktop window's own bar takes from the top of the page.
@@ -10,7 +10,7 @@ const WINDOW_BAR = '--valence-window-bar';
  * @returns The height in pixels, or nothing where there is no bar or no page, as on a server.
  */
 const windowBarHeight = (root?: HTMLElement): number => {
-  if (root === undefined && typeof document === 'undefined') {
+  if (root === undefined && typeof document === "undefined") {
     return 0;
   }
 
@@ -22,7 +22,7 @@ const windowBarHeight = (root?: HTMLElement): number => {
     return 0;
   }
 
-  return said.endsWith('rem') ? amount * Number.parseFloat(styles.fontSize) : amount;
+  return said.endsWith("rem") ? amount * Number.parseFloat(styles.fontSize) : amount;
 };
 
 export { windowBarHeight };

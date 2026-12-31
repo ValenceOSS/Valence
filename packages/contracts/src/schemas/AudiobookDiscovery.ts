@@ -1,13 +1,13 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const AUDIOBOOK_SHELF_KINDS = [
-  'nextInSeries',
-  'upcoming',
-  'becauseYouFinished',
-  'narrator',
-  'author',
-  'similarSeries',
-  'trending',
+  "nextInSeries",
+  "upcoming",
+  "becauseYouFinished",
+  "narrator",
+  "author",
+  "similarSeries",
+  "trending",
 ] as const;
 
 const DiscoveredAudiobookSchema = z.object({
@@ -40,7 +40,7 @@ type DiscoveredAudiobook = z.infer<typeof DiscoveredAudiobookSchema>;
 
 type AudiobookShelf = z.infer<typeof AudiobookShelfSchema>;
 
-type AudiobookShelfKind = AudiobookShelf['kind'];
+type AudiobookShelfKind = AudiobookShelf["kind"];
 
 type AudiobookDiscovery = z.infer<typeof AudiobookDiscoverySchema>;
 

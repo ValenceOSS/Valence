@@ -1,33 +1,33 @@
-import { defineRule } from '@oxlint/plugins';
-import type { Comment, ESTree, FixFn, Visitor } from '@oxlint/plugins';
+import { defineRule } from "@oxlint/plugins";
+import type { Comment, ESTree, FixFn, Visitor } from "@oxlint/plugins";
 
 const DIRECTIVES = [
-  'eslint-disable',
-  'eslint-enable',
-  'eslint-env',
-  'oxlint-disable',
-  'oxlint-enable',
-  'global ',
-  'globals ',
-  'ts-expect-error',
-  'ts-ignore',
-  'ts-nocheck',
-  'ts-check',
-  'prettier-ignore',
-  'v8 ignore',
-  'c8 ignore',
-  'istanbul ignore',
-  '@vitest-environment',
-  '@jsxImportSource',
-  '@vite-ignore',
-  'webpackChunkName',
+  "eslint-disable",
+  "eslint-enable",
+  "eslint-env",
+  "oxlint-disable",
+  "oxlint-enable",
+  "global ",
+  "globals ",
+  "ts-expect-error",
+  "ts-ignore",
+  "ts-nocheck",
+  "ts-check",
+  "prettier-ignore",
+  "v8 ignore",
+  "c8 ignore",
+  "istanbul ignore",
+  "@vitest-environment",
+  "@jsxImportSource",
+  "@vite-ignore",
+  "webpackChunkName",
 ] as const;
 
 const DOCUMENTABLE = [
-  'FunctionDeclaration',
-  'TSDeclareFunction',
-  'MethodDefinition',
-  'TSMethodSignature',
+  "FunctionDeclaration",
+  "TSDeclareFunction",
+  "MethodDefinition",
+  "TSMethodSignature",
 ] as const;
 
 const TRIPLE_SLASH = /^\/\s*<(reference|amd-module|amd-dependency)\b/;
@@ -56,7 +56,7 @@ const isDirective = (text: string): boolean => {
  * @returns Whether it is documentation rather than a plain block comment.
  */
 const isTsDoc = (comment: Comment): boolean =>
-  comment.type === 'Block' && comment.value.startsWith('*');
+  comment.type === "Block" && comment.value.startsWith("*");
 
 /**
  * Decides whether a directive that silences a rule explains itself, which is required of anything
@@ -68,25 +68,25 @@ const isTsDoc = (comment: Comment): boolean =>
  */
 const hasReason = (text: string): boolean => {
   const trimmed = text.trim();
-  const isSilencing = trimmed.startsWith('eslint-disable') || trimmed.startsWith('oxlint-disable');
+  const isSilencing = trimmed.startsWith("eslint-disable") || trimmed.startsWith("oxlint-disable");
 
-  return !isSilencing || trimmed.includes(' -- ');
+  return !isSilencing || trimmed.includes(" -- ");
 };
 
 const noComments = defineRule({
   meta: {
-    type: 'suggestion',
+    type: "suggestion",
     docs: {
-      description: 'Ban prose comments, allowing TSDoc on declarations and tool directives',
+      description: "Ban prose comments, allowing TSDoc on declarations and tool directives",
     },
-    fixable: 'whitespace',
+    fixable: "whitespace",
     schema: [],
     messages: {
       prose:
-        'Comments are banned. Say it in a name, or in TSDoc on the declaration. See code standards section 6.',
+        "Comments are banned. Say it in a name, or in TSDoc on the declaration. See code standards section 6.",
       floatingDoc:
-        'TSDoc belongs on a function, and nowhere else. A type, a constant or a property says what it is in its name and its type. See code standards section 6.',
-      noReason: 'A lint directive must say why, after ` -- `. See code standards section 6.',
+        "TSDoc belongs on a function, and nowhere else. A type, a constant or a property says what it is in its name and its type. See code standards section 6.",
+      noReason: "A lint directive must say why, after ` -- `. See code standards section 6.",
     },
   },
   create(context) {
@@ -104,16 +104,16 @@ const noComments = defineRule({
     const remove = (comment: Comment): FixFn => {
       return (fixer) => {
         const held = sourceCode.getNodeByRangeIndex(comment.range[0]);
-        const container = held?.type === 'JSXEmptyExpression' ? held.parent : held;
-        const target = container?.type === 'JSXExpressionContainer' ? container : comment;
+        const container = held?.type === "JSXEmptyExpression" ? held.parent : held;
+        const target = container?.type === "JSXExpressionContainer" ? container : comment;
 
         const [start, end] = target.range;
         const before = sourceCode.getText().slice(0, start);
-        const lineStart = before.lastIndexOf('\n') + 1;
-        const isAlone = before.slice(lineStart).trim() === '';
+        const lineStart = before.lastIndexOf("\n") + 1;
+        const isAlone = before.slice(lineStart).trim() === "";
         const after = sourceCode.getText().slice(end);
-        const lineEnd = after.indexOf('\n');
-        const endsLine = lineEnd === -1 || after.slice(0, lineEnd).trim() === '';
+        const lineEnd = after.indexOf("\n");
+        const endsLine = lineEnd === -1 || after.slice(0, lineEnd).trim() === "";
 
         return fixer.removeRange(
           isAlone && endsLine
@@ -137,11 +137,11 @@ const noComments = defineRule({
       const [first] = node.declarations;
       const held = first?.init?.type;
 
-      if (held !== 'ArrowFunctionExpression' && held !== 'FunctionExpression') {
+      if (held !== "ArrowFunctionExpression" && held !== "FunctionExpression") {
         return;
       }
 
-      const owner = node.parent.type === 'ExportNamedDeclaration' ? node.parent : node;
+      const owner = node.parent.type === "ExportNamedDeclaration" ? node.parent : node;
 
       for (const comment of sourceCode.getCommentsBefore(owner)) {
         documented.add(comment);
@@ -150,11 +150,11 @@ const noComments = defineRule({
 
     return {
       ...visitor,
-      'Program:exit'() {
+      "Program:exit"() {
         for (const comment of sourceCode.getAllComments()) {
           if (isDirective(comment.value)) {
             if (!hasReason(comment.value)) {
-              context.report({ node: comment, messageId: 'noReason' });
+              context.report({ node: comment, messageId: "noReason" });
             }
 
             continue;
@@ -162,13 +162,13 @@ const noComments = defineRule({
 
           if (isTsDoc(comment)) {
             if (!documented.has(comment)) {
-              context.report({ node: comment, messageId: 'floatingDoc', fix: remove(comment) });
+              context.report({ node: comment, messageId: "floatingDoc", fix: remove(comment) });
             }
 
             continue;
           }
 
-          context.report({ node: comment, messageId: 'prose', fix: remove(comment) });
+          context.report({ node: comment, messageId: "prose", fix: remove(comment) });
         }
       },
     };

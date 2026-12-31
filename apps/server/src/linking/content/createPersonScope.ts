@@ -1,5 +1,5 @@
-import { AsyncLocalStorage } from 'node:async_hooks';
-import type { LinkPerson } from '@ValenceServer/linking/LinkPerson';
+import { AsyncLocalStorage } from "node:async_hooks";
+import type { LinkPerson } from "@ValenceServer/linking/LinkPerson";
 
 type Finding = () => Promise<LinkPerson | null>;
 

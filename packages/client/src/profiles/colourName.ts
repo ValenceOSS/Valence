@@ -1,5 +1,5 @@
-import { say } from '@ValenceI18n/say';
-import { PROFILE_COLOUR_NAMES } from '@ValenceClient/profiles/PROFILE_COLOUR_NAMES';
+import { t } from "@ValenceI18n/t";
+import { PROFILE_COLOUR_NAMES } from "@ValenceClient/profiles/PROFILE_COLOUR_NAMES";
 
 /**
  * What a colour is called: its name where it is one of the ready colours, and its hex code where it
@@ -13,7 +13,7 @@ const colourName = (colour: string): string => {
     ([ready]) => ready === colour.toLowerCase(),
   );
 
-  return found === undefined ? colour : say(found[1]);
+  return found === undefined ? colour : t(found[1]);
 };
 
 export { colourName };

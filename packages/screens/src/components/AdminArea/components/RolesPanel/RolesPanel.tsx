@@ -1,24 +1,24 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plus as PlusFilledIcon } from '@keyline-icons/react/fill';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Spinner } from '@ValenceUI/Spinner';
-import { useRoomBelow } from '@ValenceUI/useRoomBelow';
-import { deleteRole, orderRoles } from '@ValenceClient/admin/fetchRoles';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import type { Permission, Role } from '@ValenceContracts/schemas/Permission';
-import { RoleEditor } from './components/RoleEditor/RoleEditor';
-import { RoleList } from './components/RoleList/RoleList';
-import { say } from '@ValenceI18n/say';
+import { useCallback, useMemo, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Plus as PlusFilledIcon } from "@keyline-icons/react/fill";
+import { ConfirmDialog } from "@ValenceUI/ConfirmDialog";
+import { CouldNotRead } from "@ValenceUI/CouldNotRead";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { Spinner } from "@ValenceUI/Spinner";
+import { useRoomBelow } from "@ValenceUI/useRoomBelow";
+import { deleteRole, orderRoles } from "@ValenceClient/admin/fetchRoles";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";
+import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
+import type { Permission, Role } from "@ValenceContracts/schemas/Permission";
+import { RoleEditor } from "./components/RoleEditor/RoleEditor";
+import { RoleList } from "./components/RoleList/RoleList";
+import { t } from "@ValenceI18n/t";
 
-const NEW_ROLE = 'new';
+const NEW_ROLE = "new";
 
 const NO_ROLES: Role[] = [];
 
@@ -34,7 +34,7 @@ const NO_PERMISSIONS: Permission[] = [];
  */
 const RolesPanel = () => {
   const [chosenId, setChosenId] = useState<string | null>(null);
-  const [draft, setDraft] = useState({ name: '', isChanged: false });
+  const [draft, setDraft] = useState({ name: "", isChanged: false });
   const [switchingTo, setSwitchingTo] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<Role | null>(null);
   const box = useRef<HTMLDivElement | null>(null);
@@ -93,7 +93,7 @@ const RolesPanel = () => {
     setChosenId(id);
   };
 
-  useAdminCommand('createRole', () => {
+  useAdminCommand("createRole", () => {
     choose(NEW_ROLE);
   });
 
@@ -112,13 +112,13 @@ const RolesPanel = () => {
 
     const refusal = await orderRoles(ids);
 
-    tellOutcome(say('screens.adminArea.rolesPanel.rolesPutInOrder'), failureOfRefusal(refusal));
+    tellOutcome(t("screens.adminArea.rolesPanel.rolesPutInOrder"), failureOfRefusal(refusal));
     await cache.invalidateQueries({ queryKey: adminQueries.roles().queryKey });
   };
 
   return (
     <PanelCard
-      title={say('common.roles')}
+      title={t("common.roles")}
       isFlush
       actions={
         <PanelCardAction
@@ -127,13 +127,13 @@ const RolesPanel = () => {
             choose(NEW_ROLE);
           }}
         >
-          {say('screens.adminArea.rolesPanel.createRole')}
+          {t("screens.adminArea.rolesPanel.createRole")}
         </PanelCardAction>
       }
     >
       {couldNotRead ? (
         <CouldNotRead
-          said={say('screens.adminArea.rolesPanel.theRolesCouldNotBeRead')}
+          said={t("screens.adminArea.rolesPanel.theRolesCouldNotBeRead")}
           isTryingAgain={askedRoles.isFetching || askedCatalogue.isFetching}
           onTryAgain={() => {
             void askedRoles.refetch();
@@ -147,12 +147,12 @@ const RolesPanel = () => {
           className="flex min-h-0 max-md:flex-col"
         >
           {askedRoles.isPending ? (
-            <Spinner isCentered size="sm" label={say('common.loading')} />
+            <Spinner isCentered size="sm" label={t("common.loading")} />
           ) : (
             <>
               <div className="flex shrink-0 flex-col overflow-y-auto border-[var(--surface-line)] max-md:max-h-56 max-md:border-b md:w-72 md:border-e">
                 <p className="px-4 pt-4 pb-1 text-xs text-text-muted">
-                  {say('screens.adminArea.rolesPanel.highestFirstDragToReorder')}
+                  {t("screens.adminArea.rolesPanel.highestFirstDragToReorder")}
                 </p>
 
                 <RoleList
@@ -162,8 +162,8 @@ const RolesPanel = () => {
                   chosenId={openId}
                   newRoleName={
                     isMaking
-                      ? draft.name.trim() === ''
-                        ? say('screens.adminArea.rolesPanel.newRole')
+                      ? draft.name.trim() === ""
+                        ? t("screens.adminArea.rolesPanel.newRole")
                         : draft.name
                       : null
                   }
@@ -196,7 +196,7 @@ const RolesPanel = () => {
                   />
                 ) : (
                   <p className="m-auto text-sm text-text-muted">
-                    {say('screens.adminArea.rolesPanel.noRolesYet')}
+                    {t("screens.adminArea.rolesPanel.noRolesYet")}
                   </p>
                 )}
               </div>
@@ -206,11 +206,11 @@ const RolesPanel = () => {
       )}
 
       <ConfirmDialog
-        title={say('screens.adminArea.rolesPanel.discardChanges')}
-        detail={say('screens.adminArea.rolesPanel.yourChangesToNameHaveNotBeenSaved', {
-          name: draft.name.trim() === '' ? say('screens.adminArea.rolesPanel.newRole') : draft.name,
+        title={t("screens.adminArea.rolesPanel.discardChanges")}
+        detail={t("screens.adminArea.rolesPanel.yourChangesToNameHaveNotBeenSaved", {
+          name: draft.name.trim() === "" ? t("screens.adminArea.rolesPanel.newRole") : draft.name,
         })}
-        confirmLabel={say('screens.adminArea.rolesPanel.discard')}
+        confirmLabel={t("screens.adminArea.rolesPanel.discard")}
         isDestructive
         isOpen={switchingTo !== null}
         onClose={() => {
@@ -223,15 +223,15 @@ const RolesPanel = () => {
       />
 
       <ConfirmDialog
-        title={say('screens.adminArea.rolesPanel.deleteThisRole')}
+        title={t("screens.adminArea.rolesPanel.deleteThisRole")}
         detail={
           deleting === null
-            ? ''
-            : say('screens.adminArea.rolesPanel.nameWillBeRemovedAndAnybody', {
+            ? ""
+            : t("screens.adminArea.rolesPanel.nameWillBeRemovedAndAnybody", {
                 name: deleting.name,
               })
         }
-        confirmLabel={say('screens.adminArea.rolesPanel.deleteRole')}
+        confirmLabel={t("screens.adminArea.rolesPanel.deleteRole")}
         isDestructive
         isOpen={deleting !== null}
         onClose={() => {
@@ -248,7 +248,7 @@ const RolesPanel = () => {
 
           void deleteRole(role.id).then(async (refusal) => {
             tellOutcome(
-              say('screens.adminArea.rolesPanel.deletedTheNameRole', { name: role.name }),
+              t("screens.adminArea.rolesPanel.deletedTheNameRole", { name: role.name }),
               failureOfRefusal(refusal),
             );
             await Promise.all([
@@ -262,6 +262,6 @@ const RolesPanel = () => {
   );
 };
 
-RolesPanel.displayName = 'RolesPanel';
+RolesPanel.displayName = "RolesPanel";
 
 export { RolesPanel };

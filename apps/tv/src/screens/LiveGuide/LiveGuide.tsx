@@ -1,28 +1,28 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, StyleSheet, Text, View } from 'react-native';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { useLiveWindow } from '@ValenceClient/live/useLiveWindow';
-import { favouritesFirst } from '@ValenceClient/live/favouritesFirst';
-import { useKeepLiveChannel } from '@ValenceClient/live/useKeepLiveChannel';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { useHandOff } from '@ValenceTv/navigation/useHandOff';
-import { useRemote } from '@ValenceTv/remote/useRemote';
-import { GuideCatchUp } from '@ValenceTv/screens/LiveGuide/components/GuideCatchUp/GuideCatchUp';
-import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
-import { tokens } from '@ValenceTv/theme/tokens';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ActivityIndicator, Alert, FlatList, StyleSheet, Text, View } from "react-native";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { liveQueries } from "@ValenceClient/query/liveQueries";
+import { useLiveWindow } from "@ValenceClient/live/useLiveWindow";
+import { favouritesFirst } from "@ValenceClient/live/favouritesFirst";
+import { useKeepLiveChannel } from "@ValenceClient/live/useKeepLiveChannel";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { useHandOff } from "@ValenceTv/navigation/useHandOff";
+import { useRemote } from "@ValenceTv/remote/useRemote";
+import { GuideCatchUp } from "@ValenceTv/screens/LiveGuide/components/GuideCatchUp/GuideCatchUp";
+import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { tokens } from "@ValenceTv/theme/tokens";
 import {
   CELL_GAP,
   CHANNEL_WIDTH,
   GuideRow,
-} from '@ValenceTv/screens/LiveGuide/components/GuideRow/GuideRow';
-import { TimeBar } from '@ValenceTv/screens/LiveGuide/components/TimeBar/TimeBar';
-import type { HWEvent } from 'react-native';
-import type { GuideCell } from '@ValenceClient/live/guideCellsOf';
-import type { LiveChannel, LiveProgramme } from '@ValenceContracts/schemas/LiveTv';
-import type { LiveGuideProps } from './LiveGuide.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+} from "@ValenceTv/screens/LiveGuide/components/GuideRow/GuideRow";
+import { TimeBar } from "@ValenceTv/screens/LiveGuide/components/TimeBar/TimeBar";
+import type { HWEvent } from "react-native";
+import type { GuideCell } from "@ValenceClient/live/guideCellsOf";
+import type { LiveChannel, LiveProgramme } from "@ValenceContracts/schemas/LiveTv";
+import type { LiveGuideProps } from "./LiveGuide.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -85,7 +85,7 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
   const width = screen.width - tokens.space.edge * 2 - CHANNEL_WIDTH - CELL_GAP;
   const [catchingUpOn, setCatchingUpOn] = useState<LiveChannel | null>(null);
   const { arrive, leave: leaveTheTop } = useHandOff(
-    'up',
+    "up",
     isCovered || catchingUpOn !== null ? null : upTo,
   );
   const landed = useRef<Landed | null>(null);
@@ -103,7 +103,7 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
   const keepChannel = useKeepLiveChannel(
     useCallback(() => {
       setKept(null);
-      Alert.alert(say('common.liveTv'), say('screens.liveTvPage.thatCouldNotBeKept'));
+      Alert.alert(t("common.liveTv"), t("screens.liveTvPage.thatCouldNotBeKept"));
     }, []),
   );
 
@@ -241,7 +241,7 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
         return;
       }
 
-      if (event.eventType === 'left' && was.startsAt <= starts && steps === 0) {
+      if (event.eventType === "left" && was.startsAt <= starts && steps === 0) {
         const channel = channels.find((one) => one.id === was.channelId);
 
         if (channel !== undefined && channel.archiveDays !== null) {
@@ -249,12 +249,12 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
         }
       }
 
-      if (event.eventType === 'right' && was.endsAt >= ends && steps < FURTHEST_STEPS) {
+      if (event.eventType === "right" && was.endsAt >= ends && steps < FURTHEST_STEPS) {
         setSteps(steps + 1);
         setAim({ channelId: was.channelId, at: ends });
       }
 
-      if (event.eventType === 'left' && was.startsAt <= starts && steps > 0) {
+      if (event.eventType === "left" && was.startsAt <= starts && steps > 0) {
         setSteps(steps - 1);
         setAim({ channelId: was.channelId, at: starts - 1 });
       }
@@ -275,7 +275,7 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
   if (channels.length === 0) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.empty}>{say('screens.liveTvPage.noLiveChannelsYet')}</Text>
+        <Text style={styles.empty}>{t("screens.liveTvPage.noLiveChannelsYet")}</Text>
       </View>
     );
   }
@@ -286,8 +286,8 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
   return (
     <View style={styles.page}>
       <View style={styles.head}>
-        <Text style={styles.title}>{say('common.liveTv')}</Text>
-        <Text style={styles.hint}>{say('tv.liveGuide.holdToKeepOrLeftForEarlier')}</Text>
+        <Text style={styles.title}>{t("common.liveTv")}</Text>
+        <Text style={styles.hint}>{t("tv.liveGuide.holdToKeepOrLeftForEarlier")}</Text>
       </View>
 
       <View style={styles.times}>
@@ -353,14 +353,14 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
 
 const LiveGuide = memo(LiveGuidePage);
 
-LiveGuide.displayName = 'LiveGuide';
+LiveGuide.displayName = "LiveGuide";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
   head: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "baseline",
+    justifyContent: "space-between",
     gap: tokens.space.lg,
     paddingHorizontal: tokens.space.edge,
     marginBottom: tokens.space.sm,
@@ -369,7 +369,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   hint: {
     fontFamily: FONT_FAMILIES.sans,
@@ -385,14 +385,14 @@ const styles = StyleSheet.create({
   inside: { paddingHorizontal: tokens.space.edge, paddingBottom: tokens.space.xl },
   rowFrame: { height: ROW_HEIGHT, marginBottom: ROW_GAP },
   nowLine: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     bottom: 0,
     width: 2,
     marginLeft: -1,
     backgroundColor: tokens.colours.accent,
   },
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  waiting: { flex: 1, alignItems: "center", justifyContent: "center" },
   empty: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,

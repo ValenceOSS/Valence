@@ -1,42 +1,42 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
-import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { arrangeForBrowsing } from '@ValenceClient/library/arrangeForBrowsing';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
+import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { arrangeForBrowsing } from "@ValenceClient/library/arrangeForBrowsing";
 import {
   readBrowseArrangement,
   saveBrowseArrangement,
-} from '@ValenceClient/library/browseArrangementPreference';
-import { unwatchedByShow } from '@ValenceClient/library/unwatchedByShow';
-import { useLibraryFilters } from '@ValenceClient/library/useLibraryFilters';
-import { librariesChosen } from '@ValenceClient/library/librariesChosen';
-import { libraryOptionsFor } from '@ValenceClient/library/libraryOptionsFor';
-import { WHERE_CHOICE } from '@ValenceClient/library/WHERE_CHOICE';
-import { linkingQueries } from '@ValenceClient/query/linkingQueries';
-import { WherePanel } from './components/WherePanel/WherePanel';
-import { CollectionShelves } from '@ValenceTv/components/CollectionShelves/CollectionShelves';
-import type { Arrangement } from '@ValenceClient/library/browseArrangementPreference';
-import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
-import { MediaCard } from '@ValenceTv/components/MediaCard/MediaCard';
-import { FocusedOnTop } from '@ValenceTv/components/FocusedOnTop/FocusedOnTop';
-import { ArrangementRow } from '@ValenceTv/screens/Catalogue/components/ArrangementRow/ArrangementRow';
-import { FilterPanel } from '@ValenceTv/screens/Catalogue/components/FilterPanel/FilterPanel';
-import { useProgress } from '@ValenceTv/library/useProgress';
-import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
-import { useHandOff } from '@ValenceTv/navigation/useHandOff';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { CatalogueProps } from './Catalogue.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+} from "@ValenceClient/library/browseArrangementPreference";
+import { unwatchedByShow } from "@ValenceClient/library/unwatchedByShow";
+import { useLibraryFilters } from "@ValenceClient/library/useLibraryFilters";
+import { librariesChosen } from "@ValenceClient/library/librariesChosen";
+import { libraryOptionsFor } from "@ValenceClient/library/libraryOptionsFor";
+import { WHERE_CHOICE } from "@ValenceClient/library/WHERE_CHOICE";
+import { linkingQueries } from "@ValenceClient/query/linkingQueries";
+import { WherePanel } from "./components/WherePanel/WherePanel";
+import { CollectionShelves } from "@ValenceTv/components/CollectionShelves/CollectionShelves";
+import type { Arrangement } from "@ValenceClient/library/browseArrangementPreference";
+import { watchedFraction } from "@ValenceContracts/schemas/WatchProgress";
+import { MediaCard } from "@ValenceTv/components/MediaCard/MediaCard";
+import { FocusedOnTop } from "@ValenceTv/components/FocusedOnTop/FocusedOnTop";
+import { ArrangementRow } from "@ValenceTv/screens/Catalogue/components/ArrangementRow/ArrangementRow";
+import { FilterPanel } from "@ValenceTv/screens/Catalogue/components/FilterPanel/FilterPanel";
+import { useProgress } from "@ValenceTv/library/useProgress";
+import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
+import { useHandOff } from "@ValenceTv/navigation/useHandOff";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { CatalogueProps } from "./Catalogue.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
-const EVERYWHERE = 'everywhere';
+const EVERYWHERE = "everywhere";
 const ACROSS = 6;
 
 const RESTS_AFTER_MS = 600;
 
-const TITLES = { films: say('common.films'), shows: say('common.shows') } as const;
+const TITLES = { films: t("common.films"), shows: t("common.shows") } as const;
 
 /**
  * Every film, or every programme, as a wall of posters in the order chosen above it, as the web's
@@ -104,7 +104,7 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
   );
   const wheres = useMemo(
     () =>
-      libraryOptionsFor(shown, faces.data ?? [], EVERYWHERE, say('common.all')).filter(
+      libraryOptionsFor(shown, faces.data ?? [], EVERYWHERE, t("common.all")).filter(
         (option) =>
           option.id === EVERYWHERE ||
           option.id === WHERE_CHOICE.here ||
@@ -131,7 +131,7 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
   const cardWidth = Math.floor(
     (screen.width - tokens.space.edge * 2 - tokens.space.md * (ACROSS - 1)) / ACROSS,
   );
-  const upToBar = useHandOff('up', isFiltering || isChoosingWhere ? null : upTo);
+  const upToBar = useHandOff("up", isFiltering || isChoosingWhere ? null : upTo);
 
   const isFinished = useCallback(
     (mediaId: string) => progress.get(mediaId)?.isFinished === true,
@@ -142,7 +142,7 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
     [everything.data, arrangement, isFinished],
   );
   const unwatched = useMemo(
-    () => (kind === 'shows' ? unwatchedByShow(everything.data ?? [], isFinished) : null),
+    () => (kind === "shows" ? unwatchedByShow(everything.data ?? [], isFinished) : null),
     [everything.data, kind, isFinished],
   );
 
@@ -168,7 +168,7 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
     return (
       <View style={styles.waiting}>
         <Text style={styles.empty}>
-          {kind === 'films' ? say('common.noFilmsYet') : say('common.noShowsYet')}
+          {kind === "films" ? t("common.noFilmsYet") : t("common.noShowsYet")}
         </Text>
       </View>
     );
@@ -202,7 +202,7 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
                   ? {}
                   : {
                       where: {
-                        label: wheres.find((option) => option.id === where)?.label ?? '',
+                        label: wheres.find((option) => option.id === where)?.label ?? "",
                         onPress: () => {
                           setIsChoosingWhere(true);
                         },
@@ -211,7 +211,7 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
               />
 
               <CollectionShelves
-                holds={kind === 'films' ? 'film' : 'series'}
+                holds={kind === "films" ? "film" : "series"}
                 progress={progress}
                 onOpen={onOpen}
                 onFocus={(media) => {
@@ -223,8 +223,8 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
               {items.length === 0 ? (
                 <Text style={styles.empty}>
                   {(everything.data ?? []).length === 0
-                    ? say('common.nothingMatchesThose')
-                    : say('common.youHaveWatchedEverythingHere')}
+                    ? t("common.nothingMatchesThose")
+                    : t("common.youHaveWatchedEverythingHere")}
                 </Text>
               ) : null}
             </>
@@ -239,7 +239,7 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
                   {...(unwatched === null
                     ? {}
                     : {
-                        unwatchedCount: unwatched.get(item.seriesId ?? item.seriesTitle ?? '') ?? 0,
+                        unwatchedCount: unwatched.get(item.seriesId ?? item.seriesTitle ?? "") ?? 0,
                       })}
                   shape="poster"
                   width={cardWidth}
@@ -248,7 +248,7 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
                     restOn(item);
                     upToBar.leave();
                   }}
-                  {...(watched === undefined || kind === 'shows'
+                  {...(watched === undefined || kind === "shows"
                     ? {}
                     : { watchedFraction: watchedFraction(watched) })}
                 />
@@ -285,7 +285,7 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
 
 const Catalogue = memo(CataloguePage);
 
-Catalogue.displayName = 'Catalogue';
+Catalogue.displayName = "Catalogue";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
@@ -299,10 +299,10 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
-    fontWeight: '700',
+    fontWeight: "700",
     marginBottom: tokens.space.sm,
   },
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  waiting: { flex: 1, alignItems: "center", justifyContent: "center" },
   empty: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,

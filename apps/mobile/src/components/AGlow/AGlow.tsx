@@ -1,17 +1,18 @@
-import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useRef } from "react";
+import { StyleSheet, View } from "react-native";
 import Animated, {
   Easing,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
-} from 'react-native-reanimated';
-import { AFadedEdge } from '@ValenceMobile/components/AFadedEdge/AFadedEdge';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AGlowProps } from './AGlow.types';
+} from "react-native-reanimated";
+import { glowOf } from "@ValenceNative/pictures/glowOf";
+import { ADotField } from "@ValenceMobile/components/ADotField/ADotField";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { AGlowProps } from "./AGlow.types";
 
 const DOTS_HIGH = 320;
 
@@ -20,15 +21,6 @@ const DOTS_FADE = 200;
 const DIM_AT_FIRST = 0.35;
 
 const COMES_UP_OVER = 1600;
-
-const styles = StyleSheet.create({
-  dots: {
-    experimental_backgroundRepeat: 'repeat',
-    experimental_backgroundSize: '6px 6px',
-    height: DOTS_HIGH,
-  },
-  dotsHolder: { left: 0, position: 'absolute', right: 0, top: 0 },
-});
 
 /**
  * The light behind the top of a profile, in the profile's own colour: a glow falling from the top
@@ -40,15 +32,15 @@ const styles = StyleSheet.create({
  * @param colour - The profile's colour.
  * @param high - How tall it is.
  * @param lit - Changed to bring it up from dim again.
+ * @param startsLit - Whether it is already up when it is first drawn, for a copy drawn afresh on
+ *   each page of a card that was lit when the card opened.
  */
-const AGlow = ({ colour, high, lit }: AGlowProps) => {
+const AGlow = ({ colour, high, lit, startsLit = false }: AGlowProps) => {
   const colours = useTheColours();
   const isDark = colours.surface === theColours.dark.surface;
   const isStill = usePrefersStillness();
-  const glow = useSharedValue(isStill ? 1 : DIM_AT_FIRST);
-  const strong = isDark ? 0.95 : 0.6;
-  const soft = isDark ? 0.5 : 0.3;
-  const dot = isDark ? 'rgba(255, 255, 255, 0.22)' : 'rgba(0, 0, 0, 0.12)';
+  const glow = useSharedValue(isStill || startsLit ? 1 : DIM_AT_FIRST);
+  const litFirst = useRef(lit);
 
   useEffect(() => {
     if (isStill) {
@@ -57,37 +49,30 @@ const AGlow = ({ colour, high, lit }: AGlowProps) => {
       return;
     }
 
+    if (startsLit && lit === litFirst.current) {
+      return;
+    }
+
     glow.set(DIM_AT_FIRST);
     glow.set(withTiming(1, { duration: COMES_UP_OVER, easing: Easing.out(Easing.cubic) }));
-  }, [glow, isStill, lit]);
+  }, [glow, isStill, lit, startsLit]);
 
   const comingUp = useAnimatedStyle(() => ({ opacity: glow.get() }));
 
   return (
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, { height: high }]}>
       <Animated.View
-        key={`${colour}-${isDark ? 'dark' : 'light'}`}
+        key={`${colour}-${isDark ? "dark" : "light"}`}
         style={[
           StyleSheet.absoluteFill,
           comingUp,
           {
-            experimental_backgroundImage: `radial-gradient(circle at 82% 0%, ${withAlpha(colour, strong)} 0%, ${withAlpha(colour, soft)} 32%, ${withAlpha(colour, 0)} 70%), radial-gradient(circle at 8% 30%, ${withAlpha(colour, soft * 0.5)} 0%, ${withAlpha(colour, 0)} 55%)`,
+            experimental_backgroundImage: glowOf(colour, isDark),
           },
         ]}
       />
 
-      <View key={isDark ? 'dark' : 'light'} style={styles.dotsHolder}>
-        <AFadedEdge leading={0} trailing={DOTS_FADE} isUpright>
-          <View
-            style={[
-              styles.dots,
-              {
-                experimental_backgroundImage: `radial-gradient(circle, ${dot} 0.8px, transparent 1.3px)`,
-              },
-            ]}
-          />
-        </AFadedEdge>
-      </View>
+      <ADotField high={DOTS_HIGH} fadesOver={DOTS_FADE} />
 
       <View
         key={colours.surface}
@@ -102,6 +87,6 @@ const AGlow = ({ colour, high, lit }: AGlowProps) => {
   );
 };
 
-AGlow.displayName = 'AGlow';
+AGlow.displayName = "AGlow";
 
 export { AGlow };

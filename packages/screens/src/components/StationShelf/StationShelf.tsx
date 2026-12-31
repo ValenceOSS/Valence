@@ -1,6 +1,6 @@
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { StationTile } from '@ValenceScreens/components/StationTile/StationTile';
-import type { StationShelfProps } from './StationShelf.types';
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import { StationTile } from "@ValenceScreens/components/StationTile/StationTile";
+import type { StationShelfProps } from "./StationShelf.types";
 
 /**
  * A row of radio stations, or a grid of them, drawn as the rest of the audio section draws its
@@ -12,7 +12,7 @@ import type { StationShelfProps } from './StationShelf.types';
  * @param layout - A row to page through, or a grid.
  * @param action - Anything to do with all of them, beside the heading.
  */
-const StationShelf = ({ heading, about, stations, layout = 'rail', action }: StationShelfProps) =>
+const StationShelf = ({ heading, about, stations, layout = "rail", action }: StationShelfProps) =>
   stations.length === 0 ? null : (
     <MusicShelf
       heading={heading}
@@ -26,6 +26,6 @@ const StationShelf = ({ heading, about, stations, layout = 'rail', action }: Sta
     />
   );
 
-StationShelf.displayName = 'StationShelf';
+StationShelf.displayName = "StationShelf";
 
 export { StationShelf };

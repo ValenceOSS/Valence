@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
-import { jellyfinUserDataOf } from './jellyfinUserDataOf';
+import { describe, expect, it } from "vitest";
+import { jellyfinUserDataOf } from "./jellyfinUserDataOf";
 
-const ID = '0f8fad5b-d9cb-469f-a165-70867728950e';
+const ID = "0f8fad5b-d9cb-469f-a165-70867728950e";
 
 const viewing = (isFinished: boolean | null, isFavourite = false) => ({
-  serverId: 's',
+  serverId: "s",
   progress: new Map(
     isFinished === null
       ? []
@@ -16,7 +16,7 @@ const viewing = (isFinished: boolean | null, isFavourite = false) => ({
               positionSeconds: 30,
               durationSeconds: 120,
               isFinished,
-              updatedAt: '2026-11-14T00:00:00.000Z',
+              updatedAt: "2026-11-14T00:00:00.000Z",
             },
           ],
         ],
@@ -24,28 +24,28 @@ const viewing = (isFinished: boolean | null, isFavourite = false) => ({
   favourites: new Set(isFavourite ? [ID] : []),
 });
 
-describe('jellyfinUserDataOf', () => {
-  it('says nothing was watched where nothing was', () => {
+describe("jellyfinUserDataOf", () => {
+  it("says nothing was watched where nothing was", () => {
     expect(jellyfinUserDataOf(ID, viewing(null, true))).toEqual({
       PlaybackPositionTicks: 0,
       PlayCount: 0,
       IsFavorite: true,
       Played: false,
-      Key: '0f8fad5bd9cb469fa16570867728950e',
-      ItemId: '0f8fad5bd9cb469fa16570867728950e',
+      Key: "0f8fad5bd9cb469fa16570867728950e",
+      ItemId: "0f8fad5bd9cb469fa16570867728950e",
     });
   });
 
-  it('says how far somebody got', () => {
+  it("says how far somebody got", () => {
     expect(jellyfinUserDataOf(ID, viewing(false))).toMatchObject({
       PlaybackPositionTicks: 300_000_000,
       PlayedPercentage: 25,
       Played: false,
-      LastPlayedDate: '2026-11-14T00:00:00.000Z',
+      LastPlayedDate: "2026-11-14T00:00:00.000Z",
     });
   });
 
-  it('says something finished was played, with no place to resume from', () => {
+  it("says something finished was played, with no place to resume from", () => {
     expect(jellyfinUserDataOf(ID, viewing(true))).toMatchObject({
       PlaybackPositionTicks: 0,
       PlayCount: 1,

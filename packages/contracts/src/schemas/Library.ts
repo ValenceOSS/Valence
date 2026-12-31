@@ -1,49 +1,49 @@
-import { ArtistSeparatorsSchema } from '@ValenceContracts/schemas/ArtistSeparators';
-import { AdvisorySchema } from './Advisory';
-import { z } from 'zod';
-import { CoverShapeSchema } from '@ValenceContracts/schemas/CoverShape';
-import { ArtworkAddressesSchema } from './ArtworkAddresses';
-import { MediaItemSchema } from './MediaItem';
-import { FulfilmentSchema } from './ArrApp';
-import { HigherProfileAsksSchema } from './HigherProfileAsks';
-import { say } from '@ValenceI18n/say';
-const LIBRARY_KINDS = ['movies', 'shows', 'anime', 'music', 'books', 'audiobooks'] as const;
+import { ArtistSeparatorsSchema } from "@ValenceContracts/schemas/ArtistSeparators";
+import { AdvisorySchema } from "./Advisory";
+import { z } from "zod";
+import { CoverShapeSchema } from "@ValenceContracts/schemas/CoverShape";
+import { ArtworkAddressesSchema } from "./ArtworkAddresses";
+import { MediaItemSchema } from "./MediaItem";
+import { FulfilmentSchema } from "./ArrApp";
+import { HigherProfileAsksSchema } from "./HigherProfileAsks";
+import { t } from "@ValenceI18n/t";
+const LIBRARY_KINDS = ["movies", "shows", "anime", "music", "books", "audiobooks"] as const;
 
 const EXTRA_KINDS = [
-  'trailer',
-  'behindTheScenes',
-  'deletedScene',
-  'featurette',
-  'interview',
-  'scene',
-  'clip',
-  'short',
-  'sample',
-  'other',
+  "trailer",
+  "behindTheScenes",
+  "deletedScene",
+  "featurette",
+  "interview",
+  "scene",
+  "clip",
+  "short",
+  "sample",
+  "other",
 ] as const;
 
 const ExtraKindSchema = z.enum(EXTRA_KINDS);
 
 const EXTRA_KIND_LABELS: Record<z.infer<typeof ExtraKindSchema>, string> = {
-  trailer: say('common.trailer'),
-  behindTheScenes: say('contracts.schemas.library.behindTheScenes'),
-  deletedScene: say('contracts.schemas.library.deletedScene'),
-  featurette: say('contracts.schemas.library.featurette'),
-  interview: say('contracts.schemas.library.interview'),
-  scene: say('contracts.schemas.library.scene'),
-  clip: say('contracts.schemas.library.clip'),
-  short: say('contracts.schemas.library.short'),
-  sample: say('contracts.schemas.library.sample'),
-  other: say('contracts.schemas.library.extra'),
+  trailer: t("common.trailer"),
+  behindTheScenes: t("contracts.schemas.library.behindTheScenes"),
+  deletedScene: t("contracts.schemas.library.deletedScene"),
+  featurette: t("contracts.schemas.library.featurette"),
+  interview: t("contracts.schemas.library.interview"),
+  scene: t("contracts.schemas.library.scene"),
+  clip: t("contracts.schemas.library.clip"),
+  short: t("contracts.schemas.library.short"),
+  sample: t("contracts.schemas.library.sample"),
+  other: t("contracts.schemas.library.extra"),
 };
 
 const SELECTABLE_LIBRARY_KINDS = [
-  'movies',
-  'shows',
-  'anime',
-  'music',
-  'books',
-  'audiobooks',
+  "movies",
+  "shows",
+  "anime",
+  "music",
+  "books",
+  "audiobooks",
 ] as const;
 
 const LibraryKindSchema = z.enum(LIBRARY_KINDS);
@@ -68,7 +68,7 @@ const LibrarySchema = z.object({
     .number()
     .nonnegative()
     .optional()
-    .describe('How much the files of its films, episodes and songs take up on the disk.'),
+    .describe("How much the files of its films, episodes and songs take up on the disk."),
   lastScannedAt: z.string().datetime().nullable(),
   lastScan: ScanResultSchema.optional(),
   defaultAudioLanguage: z.string().nullable(),
@@ -83,8 +83,8 @@ const LibrarySchema = z.object({
   looksUpArtwork: z.boolean().optional(),
   splitsArtistsOn: ArtistSeparatorsSchema.optional(),
   measuresLoudness: z.boolean().optional(),
-  coverShape: CoverShapeSchema.default('square'),
-  higherProfileAsks: HigherProfileAsksSchema.default('ask'),
+  coverShape: CoverShapeSchema.default("square"),
+  higherProfileAsks: HigherProfileAsksSchema.default("ask"),
   fulfilment: FulfilmentSchema.nullable().optional(),
   linkedServerId: z.string().uuid().nullable().optional(),
   hasLock: z.boolean().optional(),
@@ -92,7 +92,7 @@ const LibrarySchema = z.object({
 });
 
 const UpdateLibraryRequestSchema = z.object({
-  kind: z.enum(['shows', 'anime', 'books', 'audiobooks']).optional(),
+  kind: z.enum(["shows", "anime", "books", "audiobooks"]).optional(),
   defaultAudioLanguage: z.string().nullable(),
   filesAtOnce: z.number().int().positive().max(16).nullable().optional(),
   takesRequests: z.boolean().optional(),

@@ -11,7 +11,7 @@ type Drift = {
   isStalled: boolean;
 };
 
-type Correction = { kind: 'leave alone' } | { kind: 'rate'; rate: number } | { kind: 'snap' };
+type Correction = { kind: "leave alone" } | { kind: "rate"; rate: number } | { kind: "snap" };
 
 /**
  * How far out a picture has to be before it is worth touching, widened by how unsteady the
@@ -45,23 +45,23 @@ const deadBandFor = (jitterMs: number): number => DEAD_BAND_MS + Math.max(0, jit
  */
 const correctDrift = ({ behindByMs, jitterMs, isSeeking, isStalled }: Drift): Correction => {
   if (isSeeking || isStalled) {
-    return { kind: 'leave alone' };
+    return { kind: "leave alone" };
   }
 
   const off = Math.abs(behindByMs);
 
   if (off > SNAP_BEYOND_MS) {
-    return { kind: 'snap' };
+    return { kind: "snap" };
   }
 
   if (off <= deadBandFor(jitterMs)) {
-    return { kind: 'leave alone' };
+    return { kind: "leave alone" };
   }
 
   const share = Math.min(1, off / SNAP_BEYOND_MS);
   const change = MOST_RATE_CHANGE * share;
 
-  return { kind: 'rate', rate: behindByMs > 0 ? 1 + change : 1 - change };
+  return { kind: "rate", rate: behindByMs > 0 ? 1 + change : 1 - change };
 };
 
 export type { Drift, Correction };

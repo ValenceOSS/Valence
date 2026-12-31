@@ -1,12 +1,12 @@
-import { memo, useCallback } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { liveClockTime } from '@ValenceClient/live/liveClockTime';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { View as ViewElement } from 'react-native';
-import type { GuideCellProps } from './GuideCell.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { memo, useCallback } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { View as ViewElement } from "react-native";
+import type { GuideCellProps } from "./GuideCell.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const WORDS_FIT_FROM = 96;
 
@@ -40,7 +40,7 @@ const GuideCellView = ({
 }: GuideCellProps) => {
   const title =
     cell.programme?.title ??
-    (isOnNow ? say('screens.liveTvPage.liveNowNoGuide') : say('tv.liveGuide.noGuide'));
+    (isOnNow ? t("screens.liveTvPage.liveNowNoGuide") : t("tv.liveGuide.noGuide"));
   const time = liveClockTime(cell.programme?.startsAt ?? new Date(cell.startsAt).toISOString());
   const focus = useCallback(() => {
     onFocus(cell);
@@ -58,7 +58,7 @@ const GuideCellView = ({
   return (
     <Focusable
       ref={hold}
-      label={say('tv.liveGuide.channelTimeTitle', { channel: channelName, time, title })}
+      label={t("tv.liveGuide.channelTimeTitle", { channel: channelName, time, title })}
       scale={1}
       onPress={onWatch}
       onHold={onKeep}
@@ -102,28 +102,28 @@ const GuideCellView = ({
 
 const GuideCell = memo(GuideCellView);
 
-GuideCell.displayName = 'GuideCell';
+GuideCell.displayName = "GuideCell";
 
 const styles = StyleSheet.create({
-  place: { position: 'absolute', top: 0, bottom: 0 },
+  place: { position: "absolute", top: 0, bottom: 0 },
   cell: {
-    height: '100%',
-    justifyContent: 'center',
+    height: "100%",
+    justifyContent: "center",
     gap: 4,
-    overflow: 'hidden',
+    overflow: "hidden",
     borderRadius: tokens.radii.sm,
     backgroundColor: tokens.colours.raised,
   },
   roomy: { paddingHorizontal: tokens.space.sm },
   onNow: { backgroundColor: tokens.colours.hover },
-  focused: { backgroundColor: '#ffffff' },
+  focused: { backgroundColor: "#ffffff" },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
   },
-  unknown: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontWeight: '400' },
+  unknown: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontWeight: "400" },
   time: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,

@@ -30,10 +30,10 @@ const compareIdentifiers = (first: string, second: string): number => {
  * @returns Negative, nought or positive, as the first is older, the same or newer.
  */
 const compareVersions = (first: string, second: string): number => {
-  const [firstCore = '', ...firstRest] = first.split('-');
-  const [secondCore = '', ...secondRest] = second.split('-');
-  const firstNumbers = firstCore.split('.').map(Number);
-  const secondNumbers = secondCore.split('.').map(Number);
+  const [firstCore = "", ...firstRest] = first.split("-");
+  const [secondCore = "", ...secondRest] = second.split("-");
+  const firstNumbers = firstCore.split(".").map(Number);
+  const secondNumbers = secondCore.split(".").map(Number);
 
   for (let at = 0; at < 3; at += 1) {
     const difference = (firstNumbers[at] ?? 0) - (secondNumbers[at] ?? 0);
@@ -43,18 +43,18 @@ const compareVersions = (first: string, second: string): number => {
     }
   }
 
-  const firstPre = firstRest.join('-');
-  const secondPre = secondRest.join('-');
+  const firstPre = firstRest.join("-");
+  const secondPre = secondRest.join("-");
 
-  if (firstPre === '' || secondPre === '') {
-    return (firstPre === '' ? 1 : 0) - (secondPre === '' ? 1 : 0);
+  if (firstPre === "" || secondPre === "") {
+    return (firstPre === "" ? 1 : 0) - (secondPre === "" ? 1 : 0);
   }
 
-  const firstParts = firstPre.split('.');
-  const secondParts = secondPre.split('.');
+  const firstParts = firstPre.split(".");
+  const secondParts = secondPre.split(".");
 
   for (let at = 0; at < Math.min(firstParts.length, secondParts.length); at += 1) {
-    const difference = compareIdentifiers(firstParts[at] ?? '', secondParts[at] ?? '');
+    const difference = compareIdentifiers(firstParts[at] ?? "", secondParts[at] ?? "");
 
     if (difference !== 0) {
       return difference;

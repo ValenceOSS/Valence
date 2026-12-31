@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from "@ValenceI18n/t";
 
 const DOTTED_IPV4 = /^\d{1,3}(?:\.\d{1,3}){3}$/u;
 
@@ -17,15 +17,15 @@ const whyNoPasskeysAt = (address: string): string | null => {
     return null;
   }
 
-  if (where.hostname.startsWith('[') || DOTTED_IPV4.test(where.hostname)) {
-    return say('client.session.whyNoPasskeysAt.notAtAnIpAddress');
+  if (where.hostname.startsWith("[") || DOTTED_IPV4.test(where.hostname)) {
+    return t("client.session.whyNoPasskeysAt.notAtAnIpAddress");
   }
 
-  const isLocal = where.hostname === 'localhost' || where.hostname.endsWith('.localhost');
+  const isLocal = where.hostname === "localhost" || where.hostname.endsWith(".localhost");
 
-  return where.protocol === 'https:' || isLocal
+  return where.protocol === "https:" || isLocal
     ? null
-    : say('client.session.whyNoPasskeysAt.notOverHttps');
+    : t("client.session.whyNoPasskeysAt.notOverHttps");
 };
 
 export { whyNoPasskeysAt };

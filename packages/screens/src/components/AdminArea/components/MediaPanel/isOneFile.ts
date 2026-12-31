@@ -1,4 +1,4 @@
-import type { MediaTitle } from './MediaTitle.types';
+import type { MediaTitle } from "./MediaTitle.types";
 
 /**
  * Whether a row stands for a single file: a film, an episode or one version of either, with no
@@ -8,7 +8,7 @@ import type { MediaTitle } from './MediaTitle.types';
  * @returns Whether it is one file.
  */
 const isOneFile = (title: MediaTitle): boolean =>
-  (title.kind === 'film' || title.kind === 'episode' || title.kind === 'version') &&
+  (title.kind === "film" || title.kind === "episode" || title.kind === "version") &&
   title.parts.length === 0;
 
 export { isOneFile };

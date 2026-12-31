@@ -1,11 +1,11 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { BulkTitleFieldsSchema } from '@ValenceContracts/schemas/BulkTitleEdit';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { BulkTitleFieldsSchema } from "@ValenceContracts/schemas/BulkTitleEdit";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type {
   BulkTitleFields,
   BulkTitleReadRequest,
-} from '@ValenceContracts/schemas/BulkTitleEdit';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceContracts/schemas/BulkTitleEdit";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Reads how the fields of many titles stand together, each field's shared value or that they
@@ -18,9 +18,9 @@ import { say } from '@ValenceI18n/say';
 const readTitlesTogether = async (request: BulkTitleReadRequest): Promise<BulkTitleFields> =>
   BulkTitleFieldsSchema.parse(
     await changeOnServer(
-      '/api/admin/titles/bulk/read',
-      { method: 'POST', json: JsonValueSchema.parse(request) },
-      say('client.admin.readTitlesTogether.theTitlesCouldNotBeRead'),
+      "/api/admin/titles/bulk/read",
+      { method: "POST", json: JsonValueSchema.parse(request) },
+      t("client.admin.readTitlesTogether.theTitlesCouldNotBeRead"),
     ),
   );
 

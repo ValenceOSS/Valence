@@ -1,16 +1,16 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { createHash } from 'node:crypto';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
-import { access, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
-import { narrowPicture } from '@ValenceServer/images/narrowPicture';
-import { rasterOfCataloguePicture } from '@ValenceServer/images/rasterOfCataloguePicture';
-import { saying } from '@ValenceI18n/saying';
-import { ARTWORK_WIDTHS } from '@ValenceContracts/constants/ARTWORK_WIDTHS';
-import { nameOfSource } from '@ValenceServer/sources/nameOfSource';
-import { reportStatus } from '@ValenceServer/sources/reportStatus';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { createHash } from "node:crypto";
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
+import { access, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { narrowPicture } from "@ValenceServer/images/narrowPicture";
+import { rasterOfCataloguePicture } from "@ValenceServer/images/rasterOfCataloguePicture";
+import { ARTWORK_WIDTHS } from "@ValenceContracts/constants/ARTWORK_WIDTHS";
+import { nameOfSource } from "@ValenceServer/sources/nameOfSource";
+import { reportStatus } from "@ValenceServer/sources/reportStatus";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
 
 type CachedImage = {
   body: ArrayBuffer;
@@ -32,13 +32,13 @@ type Publishing = {
 type CreateImageCacheOptions = {
   directory: string;
   fetchImpl?: ImageFetcher;
-  onProblem?: (url: string, reason: Said) => void;
+  onProblem?: (url: string, reason: Message) => void;
   publish?: Publishing;
 };
 
 const MAX_BYTES = 32 * 1024 * 1024;
 
-const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif']);
+const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
 
 /**
  * Holds artwork fetched from a catalogue on this server's own disk, so a browser drawing a library
@@ -71,13 +71,13 @@ const createImageCache = ({
     try {
       return await fetchOut(rasterOfCataloguePicture(url));
     } catch (error) {
-      troubleWatch.report({ source: nameOfSource(url), reason: 'unreachable' });
+      troubleWatch.report({ source: nameOfSource(url), reason: "unreachable" });
 
       throw error;
     }
   };
 
-  const nameFor = (url: string): string => createHash('sha256').update(url).digest('hex');
+  const nameFor = (url: string): string => createHash("sha256").update(url).digest("hex");
 
   const readWhole = async (url: string): Promise<CachedImage | null> => {
     const name = nameFor(url);
@@ -85,7 +85,7 @@ const createImageCache = ({
 
     try {
       const cached = await readFile(path);
-      const type = await readFile(`${path}.type`, 'utf8').catch(() => 'image/jpeg');
+      const type = await readFile(`${path}.type`, "utf8").catch(() => "image/jpeg");
 
       return {
         body: cached.buffer.slice(cached.byteOffset, cached.byteOffset + cached.byteLength),
@@ -101,7 +101,7 @@ const createImageCache = ({
 
         onProblem?.(
           url,
-          saying('server.images.imageCache.theCatalogueAnsweredStatus', {
+          toMessage("server.images.imageCache.theCatalogueAnsweredStatus", {
             status: response.status.toString(),
           }),
         );
@@ -109,12 +109,12 @@ const createImageCache = ({
         return null;
       }
 
-      const contentType = response.headers.get('content-type') ?? 'image/jpeg';
+      const contentType = response.headers.get("content-type") ?? "image/jpeg";
 
-      if (!IMAGE_TYPES.has(contentType.split(';')[0]?.trim() ?? '')) {
+      if (!IMAGE_TYPES.has(contentType.split(";")[0]?.trim() ?? "")) {
         onProblem?.(
           url,
-          saying('server.images.imageCache.thatIsNotAnImageContentType', { contentType }),
+          toMessage("server.images.imageCache.thatIsNotAnImageContentType", { contentType }),
         );
 
         return null;
@@ -125,7 +125,7 @@ const createImageCache = ({
       if (body.byteLength > MAX_BYTES) {
         onProblem?.(
           url,
-          saying('server.images.imageTooLarge', {
+          toMessage("server.images.imageTooLarge", {
             megabytes: Math.round(body.byteLength / 1024 / 1024).toString(),
           }),
         );
@@ -142,8 +142,8 @@ const createImageCache = ({
       onProblem?.(
         url,
         error instanceof Error
-          ? sayVerbatim(describeFailure(error))
-          : saying('server.images.imageCache.unreachable'),
+          ? verbatimMessage(describeFailure(error))
+          : toMessage("server.images.imageCache.unreachable"),
       );
 
       return null;
@@ -192,7 +192,7 @@ const createImageCache = ({
 
       return {
         body: kept.buffer.slice(kept.byteOffset, kept.byteOffset + kept.byteLength),
-        contentType: 'image/webp',
+        contentType: "image/webp",
       };
     }
 
@@ -213,7 +213,7 @@ const createImageCache = ({
 
     return {
       body: narrowed.buffer.slice(narrowed.byteOffset, narrowed.byteOffset + narrowed.byteLength),
-      contentType: 'image/webp',
+      contentType: "image/webp",
     };
   };
 

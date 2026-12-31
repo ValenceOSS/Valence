@@ -1,4 +1,4 @@
-import type { DevBuildCheck } from '@ValenceContracts/schemas/DevBuildCheck';
+import type { DevBuildCheck } from "@ValenceContracts/schemas/DevBuildCheck";
 
 type DevBuildCardProps = {
   dev: DevBuildCheck;

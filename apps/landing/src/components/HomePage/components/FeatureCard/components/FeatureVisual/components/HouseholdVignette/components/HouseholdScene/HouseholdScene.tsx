@@ -1,6 +1,6 @@
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { HouseholdPicture } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/HouseholdVignette/components/HouseholdPicture/HouseholdPicture';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { HouseholdPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/HouseholdVignette/components/HouseholdPicture/HouseholdPicture";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
 
 const ACTS_AT = 72;
 
@@ -16,7 +16,7 @@ const HouseholdScene = () => {
 
   return (
     <AbsoluteFill>
-      <div className="absolute inset-x-0 top-7" {...(isActed ? { 'data-acted': '' } : {})}>
+      <div className="absolute inset-x-0 top-7" {...(isActed ? { "data-acted": "" } : {})}>
         <HouseholdPicture />
       </div>
 
@@ -34,6 +34,6 @@ const HouseholdScene = () => {
   );
 };
 
-HouseholdScene.displayName = 'HouseholdScene';
+HouseholdScene.displayName = "HouseholdScene";
 
 export { HouseholdScene };

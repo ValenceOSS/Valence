@@ -1,6 +1,5 @@
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { t } from "@ValenceI18n/t";
 
 const MINUTE = 60;
 const HOUR = 3600;
@@ -17,7 +16,7 @@ const DAY = 86_400;
  */
 const howLong = (seconds: number): string => {
   if (seconds < HOUR) {
-    return sayCount('common.count.minutesShort', Math.round(seconds / MINUTE));
+    return t("common.count.minutesShort", { count: Math.round(seconds / MINUTE) });
   }
 
   if (seconds < DAY) {
@@ -25,14 +24,14 @@ const howLong = (seconds: number): string => {
     const minutes = Math.round((seconds % HOUR) / MINUTE);
 
     return minutes === 0 || minutes === 60
-      ? sayCount('common.count.hoursShort', hours + (minutes === 60 ? 1 : 0))
-      : say('screens.requests.describeDownloadCost.hoursHMinutesMin', {
+      ? t("common.count.hoursShort", { count: hours + (minutes === 60 ? 1 : 0) })
+      : t("screens.requests.describeDownloadCost.hoursHMinutesMin", {
           hours: hours.toString(),
           minutes: minutes.toString(),
         });
   }
 
-  return sayCount('common.count.days', Math.round(seconds / DAY));
+  return t("common.count.days", { count: Math.round(seconds / DAY) });
 };
 
 /**
@@ -49,22 +48,22 @@ const describeDownloadCost = (bytes: number | null, seconds: number | null): str
   if (seconds === null) {
     return bytes === null
       ? null
-      : say('screens.requests.describeDownloadCost.sizeDownloaded', { size: formatBytes(bytes) });
+      : t("screens.requests.describeDownloadCost.sizeDownloaded", { size: formatBytes(bytes) });
   }
 
   if (seconds < MINUTE) {
     return bytes === null
-      ? say('screens.requests.describeDownloadCost.downloadedInUnderAMinute')
-      : say('screens.requests.describeDownloadCost.sizeInUnderAMinute', {
+      ? t("screens.requests.describeDownloadCost.downloadedInUnderAMinute")
+      : t("screens.requests.describeDownloadCost.sizeInUnderAMinute", {
           size: formatBytes(bytes),
         });
   }
 
   return bytes === null
-    ? say('screens.requests.describeDownloadCost.downloadedInSeconds', {
+    ? t("screens.requests.describeDownloadCost.downloadedInSeconds", {
         seconds: howLong(seconds),
       })
-    : say('screens.requests.describeDownloadCost.sizeInDuration', {
+    : t("screens.requests.describeDownloadCost.sizeInDuration", {
         size: formatBytes(bytes),
         duration: howLong(seconds),
       });

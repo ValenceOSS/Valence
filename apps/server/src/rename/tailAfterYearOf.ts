@@ -1,4 +1,4 @@
-import { idTagOf } from '@ValenceServer/rename/idTagOf';
+import { idTagOf } from "@ValenceServer/rename/idTagOf";
 
 const EDGES = /^[\s._\-–—[\]()]+|[\s._\-–—[\]()]+$/gu;
 
@@ -20,19 +20,19 @@ const tailAfterYearOf = (
   }
 
   const at = stem.search(
-    new RegExp(`[(\\[.\\s_-]${year.toString()}[)\\].\\s_-]|[(\\[.\\s_-]${year.toString()}$`, 'u'),
+    new RegExp(`[(\\[.\\s_-]${year.toString()}[)\\].\\s_-]|[(\\[.\\s_-]${year.toString()}$`, "u"),
   );
 
   if (at === -1) {
     return null;
   }
 
-  const after = stem.slice(at + year.toString().length + 1).replace(/^[)\]]/u, '');
+  const after = stem.slice(at + year.toString().length + 1).replace(/^[)\]]/u, "");
   const tag = idTagOf(after);
-  const rest = tag === null ? after : after.replace(tag, '');
-  const text = rest.replaceAll(EDGES, '').trim();
+  const rest = tag === null ? after : after.replace(tag, "");
+  const text = rest.replaceAll(EDGES, "").trim();
 
-  return text === '' ? null : { text, isDashed: /^\s*[-–—]\s/u.test(rest) };
+  return text === "" ? null : { text, isDashed: /^\s*[-–—]\s/u.test(rest) };
 };
 
 export { tailAfterYearOf };

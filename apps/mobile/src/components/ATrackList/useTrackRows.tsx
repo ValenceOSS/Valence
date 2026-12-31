@@ -1,18 +1,18 @@
-import { useCallback, useLayoutEffect, useMemo, useRef } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { useFavourites } from '@ValenceClient/library/useFavourites';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { AMissingSong } from '@ValenceMobile/components/ATrackList/components/AMissingSong/AMissingSong';
-import { ATrackListRow } from '@ValenceMobile/components/ATrackList/components/ATrackListRow/ATrackListRow';
-import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
-import { trackMenuItems } from '@ValenceMobile/music/trackMenuItems';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
-import type { ATrackListMissingSong, ATrackListProps } from './ATrackList.types';
+import { useCallback, useLayoutEffect, useMemo, useRef } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { useFavourites } from "@ValenceClient/library/useFavourites";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { AMissingSong } from "@ValenceMobile/components/ATrackList/components/AMissingSong/AMissingSong";
+import { ATrackListRow } from "@ValenceMobile/components/ATrackList/components/ATrackListRow/ATrackListRow";
+import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
+import { trackMenuItems } from "@ValenceMobile/music/trackMenuItems";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import type { ScreenRows } from "@ValenceMobile/components/Screen/Screen.types";
+import type { ATrackListMissingSong, ATrackListProps } from "./ATrackList.types";
 
-type ARow = { kind: 'track'; at: number } | { kind: 'missing'; song: ATrackListMissingSong };
+type ARow = { kind: "track"; at: number } | { kind: "missing"; song: ATrackListMissingSong };
 
 const NOTHING_MISSING: readonly ATrackListMissingSong[] = [];
 
@@ -34,7 +34,7 @@ const useTrackRows = ({
   onPlaylist,
   editing,
   missing = NOTHING_MISSING,
-}: Omit<ATrackListProps, 'drawnIn'>): ScreenRows => {
+}: Omit<ATrackListProps, "drawnIn">): ScreenRows => {
   const { player } = useTheMusic();
   const favourites = useFavourites(useWatchingProfile());
   const cache = useQueryClient();
@@ -148,10 +148,10 @@ const useTrackRows = ({
     }
 
     const missingAt = (at: number): ARow[] =>
-      (before.get(at) ?? []).map((song) => ({ kind: 'missing', song }));
+      (before.get(at) ?? []).map((song) => ({ kind: "missing", song }));
 
     return [
-      ...tracks.flatMap((_, at): ARow[] => [...missingAt(at), { kind: 'track', at }]),
+      ...tracks.flatMap((_, at): ARow[] => [...missingAt(at), { kind: "track", at }]),
       ...missingAt(tracks.length),
     ];
   }, [tracks, missing]);
@@ -162,9 +162,9 @@ const useTrackRows = ({
 
       return shown === undefined
         ? row.toString()
-        : shown.kind === 'missing'
+        : shown.kind === "missing"
           ? shown.song.key
-          : `${tracks[shown.at]?.id ?? ''}:${shown.at.toString()}`;
+          : `${tracks[shown.at]?.id ?? ""}:${shown.at.toString()}`;
     },
     [rows, tracks],
   );
@@ -172,9 +172,9 @@ const useTrackRows = ({
   const draw = useCallback(
     (row: number) => {
       const shown = rows[row];
-      const track = shown?.kind === 'track' ? tracks[shown.at] : undefined;
+      const track = shown?.kind === "track" ? tracks[shown.at] : undefined;
 
-      if (shown?.kind === 'missing') {
+      if (shown?.kind === "missing") {
         return (
           <AMissingSong
             title={shown.song.title}

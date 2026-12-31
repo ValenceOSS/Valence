@@ -1,6 +1,6 @@
-import { CHANGELOG } from './changelog/CHANGELOG';
-import { LANDING_ORIGIN } from './LANDING_ORIGIN';
-import { LANDING_PATHS } from './LANDING_PATHS';
+import { CHANGELOG } from "./changelog/CHANGELOG";
+import { LANDING_ORIGIN } from "./LANDING_ORIGIN";
+import { LANDING_PATHS } from "./LANDING_PATHS";
 
 /**
  * Writes the sitemap search engines read: every page of the site and every release on the
@@ -15,8 +15,8 @@ const landingSitemap = (): string =>
     ...[...LANDING_PATHS, ...CHANGELOG.map((entry) => `/changelog/${entry.slug}`)].map(
       (path) => `  <url><loc>${LANDING_ORIGIN}${path}</loc></url>`,
     ),
-    '</urlset>',
-    '',
-  ].join('\n');
+    "</urlset>",
+    "",
+  ].join("\n");
 
 export { landingSitemap };

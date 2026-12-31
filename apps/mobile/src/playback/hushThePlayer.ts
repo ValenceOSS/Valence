@@ -1,4 +1,4 @@
-import type { VideoPlayer } from 'expo-video';
+import type { VideoPlayer } from "expo-video";
 
 /**
  * Silences a player, or lets it be heard.

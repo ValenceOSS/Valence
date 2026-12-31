@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type CoverRect = { x: number; y: number; width: number; height: number };
 

@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
-import { setHolding } from '@ValenceClient/downloads/fetchDownloads';
-import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
-import type { DownloadQuality } from '@ValenceContracts/schemas/Download';
+import { useEffect, useRef } from "react";
+import { setHolding } from "@ValenceClient/downloads/fetchDownloads";
+import { useHeldFiles } from "@ValenceClient/downloads/useHeldFiles";
+import type { DownloadQuality } from "@ValenceContracts/schemas/Download";
 
 /**
  * Tells the server what this device is actually holding, as it changes.
@@ -27,7 +27,7 @@ const useTellTheServerWhatIsHeld = (): void => {
   const told = useRef(new Map<string, { mediaId: string; quality: DownloadQuality }>());
 
   useEffect(() => {
-    const here = held.filter((file) => file.state === 'here');
+    const here = held.filter((file) => file.state === "here");
     const nowHeld = new Set(here.map((file) => `${file.mediaId}:${file.quality}`));
 
     for (const file of here) {

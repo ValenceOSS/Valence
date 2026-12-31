@@ -1,11 +1,13 @@
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { RequestReleasesTab } from '@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestReleasesTab/RequestReleasesTab';
-import { MagnetForm } from '@ValenceScreens/components/AdminArea/components/TitlePage/components/MagnetForm/MagnetForm';
-import { nameSearchScope } from '@ValenceClient/requests/nameSearchScope';
-import type { InteractiveSearchDialogProps } from './InteractiveSearchDialog.types';
-import { say } from '@ValenceI18n/say';
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { RequestReleasesTab } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestReleasesTab/RequestReleasesTab";
+import { MagnetForm } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/MagnetForm/MagnetForm";
+import { nameSearchScope } from "@ValenceClient/requests/nameSearchScope";
+import type { InteractiveSearchDialogProps } from "./InteractiveSearchDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Interactive search for a title: every release the indexers have for it, judged and best first,
@@ -25,58 +27,65 @@ const InteractiveSearchDialog = ({
 }: InteractiveSearchDialogProps) => {
   const title =
     request === null
-      ? say('screens.adminArea.titlePage.interactiveSearch')
+      ? t("screens.adminArea.titlePage.interactiveSearch")
       : scope === null
-        ? say('screens.adminArea.titlePage.interactiveSearchDialog.interactiveSearchForTitle', {
+        ? t("screens.adminArea.titlePage.interactiveSearchDialog.interactiveSearchForTitle", {
             title: request.title,
           })
-        : say(
-            'screens.adminArea.titlePage.interactiveSearchDialog.interactiveSearchForTitleScope',
-            {
-              title: request.title,
-              scope: nameSearchScope(scope),
-            },
-          );
+        : t("screens.adminArea.titlePage.interactiveSearchDialog.interactiveSearchForTitleScope", {
+            title: request.title,
+            scope: nameSearchScope(scope),
+          });
 
   return (
-    <DialogCompanion label={title} isOpen={request !== null} onClose={onClose} size="stage">
-      <DialogTitle
-        size="compact"
-        title={title}
-        detail={
-          scope !== null && scope.episode === null
-            ? say('screens.adminArea.titlePage.interactiveSearchDialog.onlyWholeSeasonReleases')
-            : say('screens.adminArea.titlePage.interactiveSearchDialog.pickingOneReplaces')
+    <Dialog
+      label={title}
+      open={request !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
         }
-      />
+      }}
+      size="stage"
+    >
+      <DialogHeader compact close closeLabel={t("common.close")}>
+        <DialogTitle>{title}</DialogTitle>
+        <DialogSubtitle>
+          {scope !== null && scope.episode === null
+            ? t("screens.adminArea.titlePage.interactiveSearchDialog.onlyWholeSeasonReleases")
+            : t("screens.adminArea.titlePage.interactiveSearchDialog.pickingOneReplaces")}
+        </DialogSubtitle>
+      </DialogHeader>
 
-      <DialogContent className="flex min-h-0 flex-1 flex-col gap-3">
-        {request === null ? null : (
-          <>
-            <MagnetForm
-              request={request}
-              scope={scope}
-              onPicked={(picked) => {
-                onPicked(picked);
-                onClose();
-              }}
-            />
+      <DialogContent>
+        <div className="flex min-h-0 flex-1 flex-col gap-3">
+          {request === null ? null : (
+            <>
+              <MagnetForm
+                request={request}
+                scope={scope}
+                onPicked={(picked) => {
+                  onPicked(picked);
+                  onClose();
+                }}
+              />
 
-            <RequestReleasesTab
-              request={request}
-              scope={scope}
-              onPicked={(picked) => {
-                onPicked(picked);
-                onClose();
-              }}
-            />
-          </>
-        )}
+              <RequestReleasesTab
+                request={request}
+                scope={scope}
+                onPicked={(picked) => {
+                  onPicked(picked);
+                  onClose();
+                }}
+              />
+            </>
+          )}
+        </div>
       </DialogContent>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 
-InteractiveSearchDialog.displayName = 'InteractiveSearchDialog';
+InteractiveSearchDialog.displayName = "InteractiveSearchDialog";
 
 export { InteractiveSearchDialog };

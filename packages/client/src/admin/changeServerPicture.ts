@@ -1,9 +1,9 @@
-import { withFrameQuery } from '@ValenceContracts/functions/withFrameQuery';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import { LinkIdentitySchema } from '@ValenceContracts/schemas/LinkedServer';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import type { LinkIdentity } from '@ValenceContracts/schemas/LinkedServer';
-import { say } from '@ValenceI18n/say';
+import { withFrameQuery } from "@ValenceContracts/functions/withFrameQuery";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import { LinkIdentitySchema } from "@ValenceContracts/schemas/LinkedServer";
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
+import type { LinkIdentity } from "@ValenceContracts/schemas/LinkedServer";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Gives this server a picture for linked servers to show it by, or takes it away.
@@ -17,16 +17,16 @@ const changeServerPicture = async (
   frame: PhotoFrame | null = null,
 ): Promise<{ identity: LinkIdentity | null; refusal: string | null }> => {
   const response = await fetch(
-    withFrameQuery('/api/linked-servers/identity/picture', file === null ? null : frame),
+    withFrameQuery("/api/linked-servers/identity/picture", file === null ? null : frame),
     {
-      method: file === null ? 'DELETE' : 'PUT',
-      credentials: 'same-origin',
-      ...(file === null ? {} : { headers: { 'content-type': file.type }, body: file }),
+      method: file === null ? "DELETE" : "PUT",
+      credentials: "same-origin",
+      ...(file === null ? {} : { headers: { "content-type": file.type }, body: file }),
     },
   ).catch(() => null);
 
   if (response === null) {
-    return { identity: null, refusal: say('common.thatPictureCouldNotBeSent') };
+    return { identity: null, refusal: t("common.thatPictureCouldNotBeSent") };
   }
 
   const body = await response.json().catch(() => null);
@@ -36,14 +36,14 @@ const changeServerPicture = async (
 
     return read.success
       ? { identity: read.data, refusal: null }
-      : { identity: null, refusal: say('common.thatPictureCouldNotBeUsed') };
+      : { identity: null, refusal: t("common.thatPictureCouldNotBeUsed") };
   }
 
   const said = RefusalSchema.safeParse(body);
 
   return {
     identity: null,
-    refusal: said.success ? said.data.error : say('common.thatPictureCouldNotBeUsed'),
+    refusal: said.success ? said.data.error : t("common.thatPictureCouldNotBeUsed"),
   };
 };
 

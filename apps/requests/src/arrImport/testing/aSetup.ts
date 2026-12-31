@@ -1,10 +1,10 @@
-import { ARR_IMPORT_SOURCE_NAMES } from '@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES';
-import type { FulfillingArrAppKind } from '@ValenceContracts/schemas/ArrApp';
-import { createArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
-import { aFakeArr } from '@ValenceRequests/arrApps/testing/aFakeArr';
-import type { ArrSetup } from '@ValenceRequests/arrImport/ArrSetup';
-import { readArrSetup } from '@ValenceRequests/arrImport/readArrSetup';
-import { arrFixture } from '@ValenceRequests/arrImport/testing/arrFixture';
+import { ARR_IMPORT_SOURCE_NAMES } from "@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES";
+import type { FulfillingArrAppKind } from "@ValenceContracts/schemas/ArrApp";
+import { createArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import { aFakeArr } from "@ValenceRequests/arrApps/testing/aFakeArr";
+import type { ArrSetup } from "@ValenceRequests/arrImport/ArrSetup";
+import { readArrSetup } from "@ValenceRequests/arrImport/readArrSetup";
+import { arrFixture } from "@ValenceRequests/arrImport/testing/arrFixture";
 
 /**
  * A Radarr, Sonarr or Lidarr's setup as it is read from one of the recorded apps.

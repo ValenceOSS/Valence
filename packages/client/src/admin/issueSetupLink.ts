@@ -1,7 +1,7 @@
-import { IssuedSetupLinkSchema } from '@ValenceContracts/schemas/SetupLink';
-import type { IssuedSetupLink, SetupLinkLifetime } from '@ValenceContracts/schemas/SetupLink';
-import { sendToServer } from './sendToServer';
-import type { Answer } from './sendToServer';
+import { IssuedSetupLinkSchema } from "@ValenceContracts/schemas/SetupLink";
+import type { IssuedSetupLink, SetupLinkLifetime } from "@ValenceContracts/schemas/SetupLink";
+import { sendToServer } from "./sendToServer";
+import type { Answer } from "./sendToServer";
 
 /**
  * Makes a new setup link for an account, which stops any earlier one working. For an account
@@ -17,7 +17,7 @@ const issueSetupLink = (
 ): Promise<Answer<IssuedSetupLink>> =>
   sendToServer(
     `/api/admin/accounts/${encodeURIComponent(userId)}/setup-link`,
-    { method: 'POST', body: { lifetimeDays } },
+    { method: "POST", body: { lifetimeDays } },
     IssuedSetupLinkSchema,
   );
 

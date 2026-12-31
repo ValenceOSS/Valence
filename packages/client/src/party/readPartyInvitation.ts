@@ -3,8 +3,8 @@ const TO_WATCH = /^\/watch\/([^/?#]+)\?(?:[^#]*&)?party=([^&#]+)/u;
 const TO_LISTEN = /^\/(?:music|audio)\?(?:[^#]*&)?party=([^&#]+)/u;
 
 type PartyInvitation =
-  | { kind: 'watch'; partyId: string; mediaId: string }
-  | { kind: 'listen'; partyId: string };
+  | { kind: "watch"; partyId: string; mediaId: string }
+  | { kind: "listen"; partyId: string };
 
 /**
  * Which party a link names, decoding what it carries, which throws on a malformed escape.
@@ -18,7 +18,7 @@ const readEscaped = (link: string): PartyInvitation | null => {
 
   if (mediaId !== undefined && watchParty !== undefined) {
     return {
-      kind: 'watch',
+      kind: "watch",
       mediaId: decodeURIComponent(mediaId),
       partyId: decodeURIComponent(watchParty),
     };
@@ -28,7 +28,7 @@ const readEscaped = (link: string): PartyInvitation | null => {
 
   return listenParty === undefined
     ? null
-    : { kind: 'listen', partyId: decodeURIComponent(listenParty) };
+    : { kind: "listen", partyId: decodeURIComponent(listenParty) };
 };
 
 /**

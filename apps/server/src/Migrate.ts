@@ -1,11 +1,11 @@
-import { checkServerVersion } from '@ValenceDatabase/checkServerVersion';
-import { databaseConnectionOf } from '@ValenceDatabase/databaseConnectionOf';
-import { checkDialect } from '@ValenceDatabase/checkDialect';
-import { join } from 'node:path';
-import { createDatabase } from '#dialect/createDatabase';
-import { DIALECT } from '#dialect/DIALECT';
-import { migrateDatabase } from '@ValenceServer/db/migrateDatabase';
-import { readEnv } from '@ValenceServer/env/Env';
+import { checkServerVersion } from "@ValenceDatabase/checkServerVersion";
+import { databaseConnectionOf } from "@ValenceDatabase/databaseConnectionOf";
+import { checkDialect } from "@ValenceDatabase/checkDialect";
+import { join } from "node:path";
+import { createDatabase } from "#dialect/createDatabase";
+import { DIALECT } from "#dialect/DIALECT";
+import { migrateDatabase } from "@ValenceServer/db/migrateDatabase";
+import { readEnv } from "@ValenceServer/env/Env";
 
 /**
  * Runs the migrations by hand, for an operator who turned off running them at startup.
@@ -32,7 +32,7 @@ const run = async (): Promise<void> => {
       db,
       databaseUrl: env.DATABASE_URL,
       tls: connection.tls,
-      migrations: join(import.meta.dirname, '..', 'drizzle', DIALECT),
+      migrations: join(import.meta.dirname, "..", "drizzle", DIALECT),
       backups: {
         folder: env.BACKUP_DIR,
         keep: env.BACKUPS_KEPT,
@@ -52,7 +52,7 @@ try {
   await run();
 } catch (problem) {
   process.stderr.write(
-    `The migrations could not be applied: ${problem instanceof Error ? problem.message : 'no reason given'}\n`,
+    `The migrations could not be applied: ${problem instanceof Error ? problem.message : "no reason given"}\n`,
   );
   process.exitCode = 1;
 }

@@ -1,5 +1,5 @@
-import type { PlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
-import { say } from '@ValenceI18n/say';
+import type { PlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
+import { t } from "@ValenceI18n/t";
 
 type SessionDelivery = {
   label: string;
@@ -8,20 +8,20 @@ type SessionDelivery = {
 
 const PLAYBACK_DELIVERIES = {
   DirectPlay: {
-    label: say('server.webhooks.discordEmbedFor.directPlay'),
-    detail: say('screens.admin.describeSessionDelivery.directPlayTheOriginalFileHanded'),
+    label: t("server.webhooks.discordEmbedFor.directPlay"),
+    detail: t("screens.admin.describeSessionDelivery.directPlayTheOriginalFileHanded"),
   },
   Remux: {
-    label: say('common.remux'),
-    detail: say('screens.admin.describeSessionDelivery.remuxTheOriginalPictureAndSound'),
+    label: t("common.remux"),
+    detail: t("screens.admin.describeSessionDelivery.remuxTheOriginalPictureAndSound"),
   },
   DirectStream: {
-    label: say('server.webhooks.discordEmbedFor.directStream'),
-    detail: say('screens.admin.describeSessionDelivery.directStreamTheOriginalPictureWith'),
+    label: t("server.webhooks.discordEmbedFor.directStream"),
+    detail: t("screens.admin.describeSessionDelivery.directStreamTheOriginalPictureWith"),
   },
   Transcode: {
-    label: say('screens.admin.describeSessionDelivery.transcoding'),
-    detail: say('screens.admin.describeSessionDelivery.transcodingTheServerIsConvertingThe'),
+    label: t("screens.admin.describeSessionDelivery.transcoding"),
+    detail: t("screens.admin.describeSessionDelivery.transcodingTheServerIsConvertingThe"),
   },
 } as const satisfies Record<PlaybackMode, SessionDelivery>;
 

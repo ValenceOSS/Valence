@@ -1,58 +1,58 @@
-import type { MusicHomeSection } from '@ValenceContracts/schemas/MusicPreferences';
-import { say } from '@ValenceI18n/say';
+import type { MusicHomeSection } from "@ValenceContracts/schemas/MusicPreferences";
+import { t } from "@ValenceI18n/t";
 
 const NAMES: Record<MusicHomeSection, () => { name: string; about: string }> = {
   quickPicks: () => ({
-    name: say('screens.musicHome.section.quickPicks'),
-    about: say('screens.musicHome.section.quickPicksAbout'),
+    name: t("screens.musicHome.section.quickPicks"),
+    about: t("screens.musicHome.section.quickPicksAbout"),
   }),
   madeForYou: () => ({
-    name: say('common.madeForYou'),
-    about: say('screens.musicHome.section.madeForYouAbout'),
+    name: t("common.madeForYou"),
+    about: t("screens.musicHome.section.madeForYouAbout"),
   }),
   releases: () => ({
-    name: say('screens.musicHome.section.releases'),
-    about: say('screens.musicHome.section.releasesAbout'),
+    name: t("screens.musicHome.section.releases"),
+    about: t("screens.musicHome.section.releasesAbout"),
   }),
   trendingArtists: () => ({
-    name: say('screens.musicPage.musicChartView.trendingArtists'),
-    about: say('screens.musicHome.section.trendingArtistsAbout'),
+    name: t("screens.musicPage.musicChartView.trendingArtists"),
+    about: t("screens.musicHome.section.trendingArtistsAbout"),
   }),
   popularAlbums: () => ({
-    name: say('server.catalogue.discoverShelves.popularAlbums'),
-    about: say('screens.musicHome.section.popularAlbumsAbout'),
+    name: t("server.catalogue.discoverShelves.popularAlbums"),
+    about: t("screens.musicHome.section.popularAlbumsAbout"),
   }),
   topMixes: () => ({
-    name: say('screens.musicHome.section.topMixes'),
-    about: say('screens.musicHome.section.topMixesAbout'),
+    name: t("screens.musicHome.section.topMixes"),
+    about: t("screens.musicHome.section.topMixesAbout"),
   }),
   recents: () => ({
-    name: say('screens.musicPage.musicHome.recents'),
-    about: say('screens.musicHome.section.recentsAbout'),
+    name: t("screens.musicPage.musicHome.recents"),
+    about: t("screens.musicHome.section.recentsAbout"),
   }),
   stations: () => ({
-    name: say('screens.musicPage.musicHome.recommendedStations'),
-    about: say('screens.musicHome.section.stationsAbout'),
+    name: t("screens.musicPage.musicHome.recommendedStations"),
+    about: t("screens.musicHome.section.stationsAbout"),
   }),
   favouriteStations: () => ({
-    name: say('screens.radio.yourFavourites'),
-    about: say('screens.musicHome.section.favouriteStationsAbout'),
+    name: t("screens.radio.yourFavourites"),
+    about: t("screens.musicHome.section.favouriteStationsAbout"),
   }),
   recentStations: () => ({
-    name: say('screens.radio.recentlyPlayedStations'),
-    about: say('screens.musicHome.section.recentStationsAbout'),
+    name: t("screens.radio.recentlyPlayedStations"),
+    about: t("screens.musicHome.section.recentStationsAbout"),
   }),
   popularStations: () => ({
-    name: say('screens.musicHome.section.popularStations'),
-    about: say('screens.musicHome.section.popularStationsAbout'),
+    name: t("screens.musicHome.section.popularStations"),
+    about: t("screens.musicHome.section.popularStationsAbout"),
   }),
   yourPlaylists: () => ({
-    name: say('common.yourPlaylists'),
-    about: say('screens.musicHome.section.yourPlaylistsAbout'),
+    name: t("common.yourPlaylists"),
+    about: t("screens.musicHome.section.yourPlaylistsAbout"),
   }),
   editorsPlaylists: () => ({
-    name: say('screens.musicHome.section.editorsPlaylists'),
-    about: say('screens.musicHome.section.editorsPlaylistsAbout'),
+    name: t("screens.musicHome.section.editorsPlaylists"),
+    about: t("screens.musicHome.section.editorsPlaylistsAbout"),
   }),
 };
 

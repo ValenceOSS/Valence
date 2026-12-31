@@ -1,7 +1,7 @@
-import { render } from '@testing-library/react-native';
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import { NOW_PLAYING } from '@ValenceMobile/components/ATrackList/NOW_PLAYING';
-import { ATrackListRow } from './ATrackListRow';
+import { render } from "@testing-library/react-native";
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import { NOW_PLAYING } from "@ValenceMobile/components/ATrackList/NOW_PLAYING";
+import { ATrackListRow } from "./ATrackListRow";
 
 /**
  * Draws one row under whatever is said to be playing.
@@ -25,17 +25,17 @@ const drawRow = async (currentId: string | null) =>
     </NOW_PLAYING.Provider>,
   );
 
-describe('ATrackListRow', () => {
-  it('picks itself out where it is the song playing', async () => {
+describe("ATrackListRow", () => {
+  it("picks itself out where it is the song playing", async () => {
     const drawn = await drawRow(aTrack(1).id);
 
-    expect(drawn.getByLabelText('Playing')).toBeTruthy();
+    expect(drawn.getByLabelText("Playing")).toBeTruthy();
   });
 
-  it('is drawn plainly where another song is playing', async () => {
+  it("is drawn plainly where another song is playing", async () => {
     const drawn = await drawRow(aTrack(2).id);
 
-    expect(drawn.queryByLabelText('Playing')).toBeNull();
-    expect(drawn.getByRole('button', { name: 'Play Track 1' })).toBeTruthy();
+    expect(drawn.queryByLabelText("Playing")).toBeNull();
+    expect(drawn.getByRole("button", { name: "Play Track 1" })).toBeTruthy();
   });
 });

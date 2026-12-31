@@ -1,7 +1,6 @@
-import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import type { SettingChoiceProps } from './SettingChoice.types';
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import type { SettingChoiceProps } from "./SettingChoice.types";
 
 /**
  * A choice set at the end of a setting's row, as wide as a short answer rather than the whole
@@ -11,27 +10,38 @@ import type { SettingChoiceProps } from './SettingChoice.types';
  * @param options - What can be chosen.
  * @param selectedId - What is chosen now.
  * @param onSelect - Told what was chosen.
+ * @param isFull - Whether it fills the width it is given, for a choice under its own label rather
+ *   than at the end of a row.
  */
-const SettingChoice = ({ label, options, selectedId, onSelect }: SettingChoiceProps) => (
-  <div className="w-56 max-w-full">
-    <OptionMenu
-      label={label}
-      groups={[{ name: label, selectedId, onSelect, options: [...options] }]}
-      trigger={
-        <>
-          <span className="truncate">
-            {options.find((option) => option.id === selectedId)?.label ?? selectedId}
-          </span>
-          <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />
-        </>
+const SettingChoice = ({
+  label,
+  options,
+  selectedId,
+  onSelect,
+  isFull = false,
+}: SettingChoiceProps) => (
+  <Select
+    aria-label={label}
+    value={selectedId}
+    onValueChange={(next) => {
+      if (next !== null) {
+        onSelect(next);
       }
-      triggerShape="field"
-      align="end"
-      matchTriggerWidth
-    />
-  </div>
+    }}
+    className={isFull ? "w-full" : "w-56 max-w-full"}
+  >
+    {options.map((option) => (
+      <SelectItem
+        key={option.id}
+        value={option.id}
+        {...(option.detail === undefined ? {} : { detail: option.detail })}
+      >
+        {option.label}
+      </SelectItem>
+    ))}
+  </Select>
 );
 
-SettingChoice.displayName = 'SettingChoice';
+SettingChoice.displayName = "SettingChoice";
 
 export { SettingChoice };

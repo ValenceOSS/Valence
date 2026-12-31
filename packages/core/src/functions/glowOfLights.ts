@@ -1,5 +1,5 @@
-import { channelsOf } from '@ValenceCore/functions/channelsOf';
-import { hexOfHsv } from '@ValenceCore/functions/hexOfHsv';
+import { channelsOf } from "@ValenceCore/functions/channelsOf";
+import { hexOfHsv } from "@ValenceCore/functions/hexOfHsv";
 
 const TOO_GREY = 0.12;
 

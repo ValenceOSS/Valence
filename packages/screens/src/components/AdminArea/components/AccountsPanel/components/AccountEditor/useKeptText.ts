@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import { useState } from "react";
+import type { KeyboardEvent } from "react";
 
 type KeptText = {
   value: string;
@@ -63,11 +63,11 @@ const useKeptText = (
       void settle();
     },
     onKeyDown: (event) => {
-      if (event.key === 'Enter') {
+      if (event.key === "Enter") {
         event.currentTarget.blur();
       }
 
-      if (event.key === 'Escape' && typed !== null) {
+      if (event.key === "Escape" && typed !== null) {
         event.preventDefault();
         event.stopPropagation();
         setTyped(null);

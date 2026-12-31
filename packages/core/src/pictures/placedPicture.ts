@@ -1,5 +1,5 @@
-import { frameWindow } from './frameWindow';
-import type { PictureFrame } from './PictureFrame';
+import { frameWindow } from "./frameWindow";
+import type { PictureFrame } from "./PictureFrame";
 
 /**
  * Where a picture is drawn in a box of its frame's shape so the box shows the part its frame chose,

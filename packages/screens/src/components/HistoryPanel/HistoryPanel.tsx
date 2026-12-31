@@ -1,35 +1,36 @@
-import { Icon } from '@ValenceUI/Icon';
-import { Bin as BinIcon } from '@keyline-icons/react';
-import { useMemo, useState } from 'react';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
-import { Button } from '@ValenceUI/Button';
-import { Spinner } from '@ValenceUI/Spinner';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { forgetHistory } from '@ValenceClient/history/fetchHistory';
-import { forgetTitleInPlace } from '@ValenceClient/history/forgetTitleInPlace';
-import { groupHistory } from '@ValenceClient/history/groupHistory';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { bookCoverUrl, forgetReading } from '@ValenceClient/books/fetchBooks';
-import { describeWhen } from '@ValenceClient/history/describeWhen';
-import { interleaveHistory } from '@ValenceClient/history/interleaveHistory';
-import { describeReadingPlace } from '@ValenceClient/books/describeReadingPlace';
-import { readingFractionOf } from '@ValenceClient/books/readingFractionOf';
-import { nameTheNextEpisode } from '@ValenceClient/playback/nameTheNextEpisode';
-import type { BookReading } from '@ValenceContracts/schemas/Book';
-import type { Viewing } from '@ValenceContracts/schemas/Viewing';
-import type { HistoryPanelProps } from './HistoryPanel.types';
-import { say } from '@ValenceI18n/say';
-import { useShell } from '@ValenceClient/shell/useShell';
-import { useNavigate } from '@tanstack/react-router';
-import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { HistoryRow } from '@ValenceScreens/components/HistoryPanel/components/HistoryRow/HistoryRow';
-import { notify } from '@ValenceUI/notify';
+import { History as HistoryIcon, Bin as BinIcon } from "@keyline-icons/react";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { useMemo, useState } from "react";
+import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { forgetHistory } from "@ValenceClient/history/fetchHistory";
+import { forgetTitleInPlace } from "@ValenceClient/history/forgetTitleInPlace";
+import { groupHistory } from "@ValenceClient/history/groupHistory";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { bookCoverUrl, forgetReading } from "@ValenceClient/books/fetchBooks";
+import { describeWhen } from "@ValenceClient/history/describeWhen";
+import { interleaveHistory } from "@ValenceClient/history/interleaveHistory";
+import { describeReadingPlace } from "@ValenceClient/books/describeReadingPlace";
+import { readingFractionOf } from "@ValenceClient/books/readingFractionOf";
+import { nameTheNextEpisode } from "@ValenceClient/playback/nameTheNextEpisode";
+import type { BookReading } from "@ValenceContracts/schemas/Book";
+import type { Viewing } from "@ValenceContracts/schemas/Viewing";
+import type { HistoryPanelProps } from "./HistoryPanel.types";
+import { t } from "@ValenceI18n/t";
+import { useShell } from "@ValenceClient/shell/useShell";
+import { useNavigate } from "@tanstack/react-router";
+import { isAudiobookFormat } from "@ValenceContracts/schemas/Book";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { HistoryRow } from "@ValenceScreens/components/HistoryPanel/components/HistoryRow/HistoryRow";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
 
 const ONE_ACROSS = 100_000;
 const ROW_HEIGHT = 108;
@@ -41,7 +42,7 @@ const ROW_HEIGHT = 108;
  * @param viewing - The viewing as recorded.
  * @returns What to call it.
  */
-const nameOf = (viewing: Viewing): string => viewing.title ?? say('common.noLongerInTheLibrary');
+const nameOf = (viewing: Viewing): string => viewing.title ?? t("common.noLongerInTheLibrary");
 
 /**
  * What this profile has watched and read, most recent first, drawn as the phone draws it: each with
@@ -79,7 +80,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
       ),
     [hasMore, reading.data, titles],
   );
-  const canForgetTitle = useServerHas('history.forgetTitle') === true;
+  const canForgetTitle = useServerHas("history.forgetTitle") === true;
 
   const readMore = async () => {
     await asked.fetchNextPage();
@@ -92,12 +93,12 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
       .sort((one, other) => one.number - other.number)[0];
 
     if (first === undefined) {
-      notify.failed(say('common.thatBookCouldNotBeRead'));
+      failed(t("common.thatBookCouldNotBeRead"));
 
       return;
     }
 
-    void navigate({ to: '/read/$bookId', params: { bookId }, search: { chapter: first.id } });
+    void navigate({ to: "/read/$bookId", params: { bookId }, search: { chapter: first.id } });
   };
 
   const forgetABook = async (bookId: string) => {
@@ -115,8 +116,8 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
 
     const [watched, read] = await Promise.allSettled([forgetHistory(), forgetReading()]);
 
-    if (watched.status === 'rejected' || read.status === 'rejected' || !read.value) {
-      notify.failed(say('client.history.fetchHistory.yourHistoryCouldNotBeCleared'));
+    if (watched.status === "rejected" || read.status === "rejected" || !read.value) {
+      failed(t("client.history.fetchHistory.yourHistoryCouldNotBeCleared"));
     }
 
     await cache.invalidateQueries({ queryKey: viewingQueries.history().queryKey });
@@ -125,21 +126,23 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
   };
 
   if (isReading) {
-    return <Spinner isCentered label={say('screens.historyPanel.readingYourHistory')} />;
+    return <Spinner center="area" label={t("screens.historyPanel.readingYourHistory")} />;
   }
 
   if (entries.length === 0) {
     return (
-      <p className="p-4 text-sm text-text-muted">
-        {say('screens.historyPanel.nothingYetWhatYouWatchAnd')}
-      </p>
+      <EmptyState
+        icon={HistoryIcon}
+        title={t("screens.historyPanel.nothingYetWhatYouWatchAnd")}
+        size="compact"
+      />
     );
   }
 
   return (
     <div className="flex flex-col">
       <VirtualGrid
-        label={say('common.watchHistory')}
+        label={t("common.watchHistory")}
         count={entries.length}
         leastCardWidth={ONE_ACROSS}
         rowHeight={ROW_HEIGHT}
@@ -154,7 +157,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
 
           const when = describeWhen(entry.at, now ?? new Date());
 
-          if (entry.kind === 'reading') {
+          if (entry.kind === "reading") {
             const { book } = entry.reading;
 
             return (
@@ -167,20 +170,18 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
                 said={
                   entry.reading.isFinished
                     ? when
-                    : [when, describeReadingPlace(entry.reading)].join(' · ')
+                    : [when, describeReadingPlace(entry.reading)].join(" · ")
                 }
                 isFinished={entry.reading.isFinished}
                 artwork={book.hasCover ? bookCoverUrl(book.id) : null}
                 carryOn={{
-                  label: entry.reading.isFinished
-                    ? say('common.read')
-                    : say('common.continueReading'),
+                  label: entry.reading.isFinished ? t("common.read") : t("common.continueReading"),
                   fraction: entry.reading.isFinished ? null : readingFractionOf(entry.reading),
                   onPlay: () => {
                     if (entry.reading.isFinished) {
                       void readFromTheStart(book.id);
                     } else {
-                      void navigate({ to: '/read/$bookId', params: { bookId: book.id } });
+                      void navigate({ to: "/read/$bookId", params: { bookId: book.id } });
                     }
                   },
                   ...(entry.reading.isFinished
@@ -220,26 +221,26 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
                 when,
                 viewing.secondsWatched < 1
                   ? null
-                  : say('common.durationWatched', {
+                  : t("common.durationWatched", {
                       duration: formatDuration(viewing.secondsWatched),
                     }),
               ]
                 .filter((part) => part !== null)
-                .join(' · ')}
+                .join(" · ")}
               isFinished={viewing.isFinished}
               artwork={
                 viewing.title === null
                   ? null
-                  : artworkUrl(viewing.mediaItemId, 'poster', {
+                  : artworkUrl(viewing.mediaItemId, "poster", {
                       isOfTitle: viewing.seriesTitle !== null,
-                      size: 'small',
+                      size: "small",
                     })
               }
               carryOn={{
                 label:
                   resumeAt === null
-                    ? say('common.play')
-                    : say('common.resumeFromResume', { resume: formatDuration(resumeAt) }),
+                    ? t("common.play")
+                    : t("common.resumeFromResume", { resume: formatDuration(resumeAt) }),
                 fraction:
                   resumeAt === null || kept === undefined
                     ? null
@@ -272,7 +273,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
         }}
       </VirtualGrid>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--surface-line)] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
         {hasMore ? (
           <Button
             variant="ghost"
@@ -281,11 +282,11 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
               void readMore();
             }}
           >
-            {say('common.showMore')}
+            {t("common.showMore")}
           </Button>
         ) : (
-          <p className="text-xs text-text-muted">
-            {say('screens.historyPanel.viewingsAreForgottenAutomaticallyAfterA')}
+          <p className="text-xs text-muted">
+            {t("screens.historyPanel.viewingsAreForgottenAutomaticallyAfterA")}
           </p>
         )}
 
@@ -298,7 +299,7 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
             void forgetTheLot();
           }}
         >
-          {say('common.forgetEverything')}
+          {t("common.forgetEverything")}
           <Icon of={BinIcon} size={16} />
         </Button>
       </div>
@@ -306,6 +307,6 @@ const HistoryPanel = ({ now }: HistoryPanelProps) => {
   );
 };
 
-HistoryPanel.displayName = 'HistoryPanel';
+HistoryPanel.displayName = "HistoryPanel";
 
 export { HistoryPanel };

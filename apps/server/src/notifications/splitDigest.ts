@@ -1,4 +1,4 @@
-import type { AddedItem } from '@ValenceServer/notifications/summariseNewMedia';
+import type { AddedItem } from "@ValenceServer/notifications/summariseNewMedia";
 
 type DigestPart = {
   items: AddedItem[];

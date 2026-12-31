@@ -1,14 +1,15 @@
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
-import type { DeviceIdentity } from '@ValenceContracts/schemas/DeviceIdentity';
-import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
-import { describePlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
-import type { PlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
-import type { TranscodeReuse } from '@ValenceContracts/schemas/TranscodeReuse';
-import type { PlaybackHardware } from '@ValenceContracts/schemas/PlaybackHardware';
-import type { MusicCommand } from '@ValenceContracts/schemas/MusicRemote';
-import type { VideoCommand } from '@ValenceContracts/schemas/VideoRemote';
-import type { BookCommand } from '@ValenceContracts/schemas/BookRemote';
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
+import type { DeviceIdentity } from "@ValenceContracts/schemas/DeviceIdentity";
+import { nameTheDevice } from "@ValenceCore/functions/nameTheDevice";
+import { describePlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
+import type { PlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
+import type { TranscodeReuse } from "@ValenceContracts/schemas/TranscodeReuse";
+import type { PlaybackHardware } from "@ValenceContracts/schemas/PlaybackHardware";
+import type { MusicCommand } from "@ValenceContracts/schemas/MusicRemote";
+import type { VideoCommand } from "@ValenceContracts/schemas/VideoRemote";
+import type { BookCommand } from "@ValenceContracts/schemas/BookRemote";
+import { settleBuffer } from "./settleBuffer";
 
 type PresencePlayback = {
   mediaId: string;
@@ -18,7 +19,7 @@ type PresencePlayback = {
   episodeNumber: number | null;
   hasPoster: boolean;
   hasBackdrop: boolean;
-  mode: 'direct' | 'transcode';
+  mode: "direct" | "transcode";
   plan: PlaybackPlan;
   reuse: TranscodeReuse | null;
   transcoderSessionId: string | null;
@@ -76,17 +77,17 @@ type PresenceViewing = {
 };
 
 type PresenceControlEvent =
-  | { kind: 'stopped'; reason: string }
-  | { kind: 'paused'; reason: string }
-  | { kind: 'resumed' }
-  | { kind: 'message'; text: string }
-  | { kind: 'music'; command: MusicCommand; fromClientId: string; fromLabel: string }
-  | { kind: 'video'; command: VideoCommand; fromClientId: string; fromLabel: string }
-  | { kind: 'book'; command: BookCommand };
+  | { kind: "stopped"; reason: string }
+  | { kind: "paused"; reason: string }
+  | { kind: "resumed" }
+  | { kind: "message"; text: string }
+  | { kind: "music"; command: MusicCommand; fromClientId: string; fromLabel: string }
+  | { kind: "video"; command: VideoCommand; fromClientId: string; fromLabel: string }
+  | { kind: "book"; command: BookCommand };
 
 type PresenceStartPlaybackInput = Omit<
   PresencePlayback,
-  'isPlaying' | 'pausedByAdmin' | 'startedAt' | 'health' | 'hardware'
+  "isPlaying" | "pausedByAdmin" | "startedAt" | "health" | "hardware"
 > & { hardware?: PlaybackHardware | null };
 
 type PresenceWatchers = {
@@ -172,6 +173,7 @@ const createPresenceService = (
   const listeners = new Set<() => void>();
   const progressedAt = new Map<string, number>();
   const healthHeardAt = new Map<string, number>();
+  const startedAfresh = new Set<string>();
 
   const announce = () => {
     for (const listener of listeners) {
@@ -193,7 +195,7 @@ const createPresenceService = (
     fromServer: entry.fromServer,
     deviceLabel: entry.deviceLabel,
     clientLabel: entry.clientLabel,
-    clientKind: entry.clientKind ?? 'browser',
+    clientKind: entry.clientKind ?? "browser",
     mediaId: playback.mediaId,
     mode: describePlaybackMode(playback.plan),
     positionSeconds: playback.health?.positionSeconds ?? null,
@@ -219,6 +221,7 @@ const createPresenceService = (
     connection.entry.playback = null;
     progressedAt.delete(connection.entry.clientId);
     healthHeardAt.delete(connection.entry.clientId);
+    startedAfresh.delete(connection.entry.clientId);
     watchers.onPlaybackStopped?.(viewing(connection.entry, playback));
   };
 
@@ -332,6 +335,7 @@ const createPresenceService = (
       };
 
       connection.entry.playback = started;
+      startedAfresh.add(clientId);
 
       if (!isTheSameViewing) {
         progressedAt.set(clientId, now());
@@ -361,16 +365,33 @@ const createPresenceService = (
         return;
       }
 
-      const wasSaying = `${String(playback.isPlaying)}:${String(playback.health?.positionSeconds)}`;
+      const saying = () =>
+        [
+          playback.isPlaying,
+          playback.health?.positionSeconds,
+          playback.health?.bufferedAheadSeconds,
+        ].join(":");
+      const wasSaying = saying();
       const wasPlaying = playback.isPlaying;
       const at = now();
       const isDue = isPlaying && at - (progressedAt.get(clientId) ?? at) >= PROGRESS_EVERY_MS;
 
       playback.isPlaying = isPlaying;
 
+      if (wasPlaying !== isPlaying) {
+        startedAfresh.add(clientId);
+      }
+
       if (health !== undefined) {
-        playback.health = health;
+        const isPlayingOn = isPlaying && !startedAfresh.has(clientId);
+
+        playback.health = settleBuffer(
+          isPlayingOn ? playback.health : null,
+          health,
+          at - (healthHeardAt.get(clientId) ?? at),
+        );
         healthHeardAt.set(clientId, at);
+        startedAfresh.delete(clientId);
       }
 
       if (isDue || wasPlaying !== isPlaying) {
@@ -385,7 +406,7 @@ const createPresenceService = (
         watchers.onPlaybackProgress?.(viewing(connection.entry, playback));
       }
 
-      if (wasSaying !== `${String(isPlaying)}:${String(playback.health?.positionSeconds)}`) {
+      if (wasSaying !== saying()) {
         announce();
       }
     },
@@ -452,7 +473,7 @@ const createPresenceService = (
         return false;
       }
 
-      connection.send({ kind: 'message', text });
+      connection.send({ kind: "message", text });
 
       return true;
     },
@@ -469,13 +490,14 @@ const createPresenceService = (
 
       playback.isPlaying = false;
       playback.pausedByAdmin = true;
+      startedAfresh.add(clientId);
 
       if (wasPlaying) {
         progressedAt.set(clientId, now());
         watchers.onPlaybackPaused?.(viewing(connection.entry, playback));
       }
 
-      connection.send({ kind: 'paused', reason });
+      connection.send({ kind: "paused", reason });
       announce();
 
       return true;
@@ -495,6 +517,7 @@ const createPresenceService = (
 
         playback.pausedByAdmin = false;
         playback.isPlaying = true;
+        startedAfresh.add(clientId);
 
         if (!wasPlaying) {
           progressedAt.set(clientId, now());
@@ -502,7 +525,7 @@ const createPresenceService = (
         }
       }
 
-      connection.send({ kind: 'resumed' });
+      connection.send({ kind: "resumed" });
       announce();
 
       return true;
@@ -516,7 +539,7 @@ const createPresenceService = (
       }
 
       endPlayback(connection);
-      connection.send({ kind: 'stopped', reason });
+      connection.send({ kind: "stopped", reason });
       announce();
 
       return true;

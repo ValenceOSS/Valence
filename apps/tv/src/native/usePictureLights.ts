@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { requireOptionalNativeModule } from 'expo';
-import { z } from 'zod';
-import type { PictureLight } from '@ValenceTv/native/PictureLight';
+import { useEffect, useRef, useState } from "react";
+import { requireOptionalNativeModule } from "expo";
+import { z } from "zod";
+import type { PictureLight } from "@ValenceTv/native/PictureLight";
 
 type Lights = {
   readLights: (url: string, headers: Record<string, string>) => Promise<object[]>;
@@ -26,7 +26,7 @@ const lightsOf = (url: string, headers: Record<string, string>): Promise<Picture
     return known;
   }
 
-  const reader = requireOptionalNativeModule<Lights>('ValenceLights');
+  const reader = requireOptionalNativeModule<Lights>("ValenceLights");
   const reading =
     reader === null
       ? Promise.resolve([])

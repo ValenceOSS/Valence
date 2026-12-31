@@ -1,3 +1,3 @@
-const CUSTOM_PRESET = 'custom';
+const CUSTOM_PRESET = "custom";
 
 export { CUSTOM_PRESET };

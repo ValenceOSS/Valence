@@ -1,5 +1,5 @@
-import type { BookFormat } from '@ValenceContracts/schemas/MediaRequest';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
+import type { BookFormat } from "@ValenceContracts/schemas/MediaRequest";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
 
 const AUDIO_CATEGORIES = { from: 3000, to: 3999 };
 
@@ -24,17 +24,17 @@ const READ = /\b(?:epub|azw3?|mobi|kfx|pdf|cbz|cbr|ebooks?|kindle)\b/i;
  * @returns Its format.
  */
 const readBookFormat = (
-  release: Pick<Release, 'title' | 'categories'> & Partial<Pick<Release, 'sizeBytes'>>,
+  release: Pick<Release, "title" | "categories"> & Partial<Pick<Release, "sizeBytes">>,
 ): BookFormat => {
   const isIn = (range: { from: number; to: number }) =>
     release.categories.some((category) => category >= range.from && category <= range.to);
 
   if (isIn(AUDIO_CATEGORIES)) {
-    return 'audiobook';
+    return "audiobook";
   }
 
   if (release.categories.includes(EBOOK_CATEGORY)) {
-    return 'ebook';
+    return "ebook";
   }
 
   const isHeard = HEARD.test(release.title);
@@ -42,11 +42,11 @@ const readBookFormat = (
 
   return isHeard !== isRead
     ? isHeard
-      ? 'audiobook'
-      : 'ebook'
+      ? "audiobook"
+      : "ebook"
     : !isRead && (release.sizeBytes ?? 0) >= HEARD_FROM_BYTES
-      ? 'audiobook'
-      : 'ebook';
+      ? "audiobook"
+      : "ebook";
 };
 
 export { readBookFormat };

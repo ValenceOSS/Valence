@@ -1,7 +1,7 @@
-import { answerInTime } from '@ValenceServer/api/answerInTime';
-import { healthRoute } from '@ValenceServer/routes/HealthRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
+import { answerInTime } from "@ValenceServer/api/answerInTime";
+import { healthRoute } from "@ValenceServer/routes/HealthRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
 
 const ANSWERS_WITHIN_MS = 1000;
 
@@ -32,7 +32,7 @@ const serveHealth = (app: OpenAPIHono, context: AppContext): void => {
 
     return asked.json(
       {
-        status: transcoderReachable ? ('ok' as const) : ('degraded' as const),
+        status: transcoderReachable ? ("ok" as const) : ("degraded" as const),
         ...(account === null ? {} : { version: SERVER_VERSION }),
         transcoderReachable,
       },

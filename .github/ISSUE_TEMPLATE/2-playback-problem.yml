@@ -1,7 +1,7 @@
 name: Playback problem
 description: A film, episode, song or stream won't play, stutters, or looks or sounds wrong.
-title: '[Playback]: '
-labels: ['bug']
+title: "[Playback]: "
+labels: ["bug"]
 body:
   - type: markdown
     attributes:

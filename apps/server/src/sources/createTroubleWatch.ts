@@ -1,5 +1,5 @@
-import { AsyncLocalStorage } from 'node:async_hooks';
-import type { SourceTrouble } from './SourceTrouble';
+import { AsyncLocalStorage } from "node:async_hooks";
+import type { SourceTrouble } from "./SourceTrouble";
 
 type Watcher = { trouble: SourceTrouble | null; outer: Watcher | undefined };
 

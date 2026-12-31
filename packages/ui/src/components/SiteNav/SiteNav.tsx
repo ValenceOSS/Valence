@@ -1,54 +1,55 @@
-import { useEffect, useRef, useState } from 'react';
-import type { FocusEvent } from 'react';
-import type { Variants } from 'motion/react';
+import { useEffect, useRef, useState } from "react";
+import { ThemeToggle } from "./components/ThemeToggle/ThemeToggle";
+import type { FocusEvent } from "react";
+import type { Variants } from "motion/react";
 import {
   AnimatePresence,
   motion,
   useMotionValueEvent,
   useTransform,
   useReducedMotionConfig,
-} from 'motion/react';
-import { ChevronDown as ChevronDownIcon, Menu as MenuIcon } from '@keyline-icons/react/fill';
-import { DISCORD_URL } from '@ValenceCore/project/DISCORD_URL';
-import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
-import { say } from '@ValenceI18n/say';
-import { BrandGlyph } from '@ValenceUI/BrandGlyph';
-import { Button } from '@ValenceUI/Button';
-import { buttonStyles } from '@ValenceUI/Button/buttonStyles';
-import { cn } from '@ValenceUI/cn';
-import { DitherGradient } from '@ValenceUI/DitherGradient';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { Icon } from '@ValenceUI/Icon';
-import { NAV_GROUPS } from '@ValenceUI/SiteNav/NAV_GROUPS';
-import { NAV_HUES } from '@ValenceUI/SiteNav/NAV_HUES';
-import { INKED_GROUPS } from '@ValenceUI/SiteNav/INKED_GROUPS';
-import { NavEntry } from '@ValenceUI/SiteNav/NavEntry';
-import { NavLink } from '@ValenceUI/SiteNav/NavLink';
-import { useFitHeight } from '@ValenceUI/SiteNav/useFitHeight';
-import { whereTo } from '@ValenceUI/SiteNav/whereTo';
-import { StackingMark } from '@ValenceUI/StackingMark';
-import { usePageScroll } from '@ValenceUI/usePageScroll';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
-import type { NavTarget, SiteNavProps } from './SiteNav.types';
+} from "motion/react";
+import { ChevronDown as ChevronDownIcon, Menu as MenuIcon } from "@keyline-icons/react/fill";
+import { DISCORD_URL } from "@ValenceCore/project/DISCORD_URL";
+import { VALENCE_REPOSITORY_URL } from "@ValenceCore/project/VALENCE_REPOSITORY_URL";
+import { t } from "@ValenceI18n/t";
+import { BrandGlyph } from "@ValenceUI/BrandGlyph";
+import { Button } from "@ValenceUI/Button";
+import { buttonStyles } from "@ValenceUI/Button/buttonStyles";
+import { cn } from "@ValenceUI/cn";
+import { DitherGradient } from "@ValenceUI/DitherGradient";
+import { HoverHighlight } from "@ValenceUI/HoverHighlight";
+import { Icon } from "@ValenceUI/Icon";
+import { NAV_GROUPS } from "@ValenceUI/SiteNav/NAV_GROUPS";
+import { NAV_HUES } from "@ValenceUI/SiteNav/NAV_HUES";
+import { INKED_GROUPS } from "@ValenceUI/SiteNav/INKED_GROUPS";
+import { NavEntry } from "@ValenceUI/SiteNav/NavEntry";
+import { NavLink } from "@ValenceUI/SiteNav/NavLink";
+import { useFitHeight } from "@ValenceUI/SiteNav/useFitHeight";
+import { whereTo } from "@ValenceUI/SiteNav/whereTo";
+import { StackingMark } from "@ValenceUI/StackingMark";
+import { usePageScroll } from "@ValenceUI/usePageScroll";
+import { useSlidingHighlight } from "@ValenceUI/useSlidingHighlight";
+import type { NavTarget, SiteNavProps } from "./SiteNav.types";
 
-const HOME = { site: 'landing', path: '/' } as const satisfies NavTarget;
+const HOME = { site: "landing", path: "/" } as const satisfies NavTarget;
 
-const GET_STARTED = { site: 'docs', path: '/start/introduction' } as const satisfies NavTarget;
+const GET_STARTED = { site: "docs", path: "/start/introduction" } as const satisfies NavTarget;
 
 const SOCIAL_LINKS = [
-  { href: VALENCE_REPOSITORY_URL, mark: 'github', label: 'ui.siteFooter.viewTheSourceOnGitHub' },
-  { href: DISCORD_URL, mark: 'discord', label: 'ui.siteFooter.joinTheDiscord' },
+  { href: VALENCE_REPOSITORY_URL, mark: "github", label: "ui.siteFooter.viewTheSourceOnGitHub" },
+  { href: DISCORD_URL, mark: "discord", label: "ui.siteFooter.joinTheDiscord" },
 ] as const;
 
-const STAR_COUNT_FORMAT = new Intl.NumberFormat('en', {
-  notation: 'compact',
+const STAR_COUNT_FORMAT = new Intl.NumberFormat("en", {
+  notation: "compact",
   maximumFractionDigits: 1,
 });
 
 const FILLED_AT_PX = 80;
 
 const ON_HERO =
-  '[--color-text:var(--color-on-scrim)] [--color-text-muted:color-mix(in_oklab,var(--color-on-scrim)_74%,transparent)] [--surface-hover:color-mix(in_oklab,white_14%,transparent)] [--surface-active:color-mix(in_oklab,white_22%,transparent)]';
+  "[--color-text:var(--color-on-scrim)] [--color-text-muted:color-mix(in_oklab,var(--color-on-scrim)_74%,transparent)] [--surface-hover:color-mix(in_oklab,white_14%,transparent)] [--surface-active:color-mix(in_oklab,white_22%,transparent)] [--color-confirm:white] [--color-confirm-hover:var(--color-white-hover)] [--color-on-confirm:var(--color-on-white)]";
 
 const OPEN_INTENT_MS = 70;
 
@@ -84,7 +85,7 @@ const STILL: Variants = {
   gone: { opacity: 0, transition: { duration: 0.08 } },
 };
 
-const LINK = 'relative z-10 text-[0.9375rem] font-medium';
+const LINK = "relative z-10 text-[0.9375rem] font-medium";
 
 /**
  * The bar held across the top of every page of Valence's sites, full width, clear over the page's
@@ -105,6 +106,7 @@ const LINK = 'relative z-10 text-[0.9375rem] font-medium';
  * @param tools - What the site sets at the far end of the bar before the source and the Discord.
  * @param isShown - Whether it has faded in.
  * @param hasSpacer - Whether it holds its own height in the page beneath it.
+ * @param isOverHero - Whether the page opens on the blues, which the bar is set light against until it fills in.
  */
 const SiteNav = ({
   here,
@@ -115,6 +117,7 @@ const SiteNav = ({
   tools,
   isShown = true,
   hasSpacer = false,
+  isOverHero = true,
 }: SiteNavProps) => {
   const isStill = useReducedMotionConfig() === true;
   const [openId, setOpenIdNow] = useState<string | null>(null);
@@ -138,7 +141,7 @@ const SiteNav = ({
   const [isScrolled, setIsScrolled] = useState(false);
   const fill = useTransform(scrollY, [0, FILLED_AT_PX], [0, 1]);
 
-  useMotionValueEvent(scrollY, 'change', (at) => {
+  useMotionValueEvent(scrollY, "change", (at) => {
     setIsScrolled(at > FILLED_AT_PX / 2);
   });
 
@@ -149,8 +152,8 @@ const SiteNav = ({
       return false;
     }
 
-    return destination.to === '/'
-      ? pathname === '/'
+    return destination.to === "/"
+      ? pathname === "/"
       : pathname === destination.to || pathname.startsWith(`${destination.to}/`);
   };
 
@@ -199,7 +202,7 @@ const SiteNav = ({
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         if (timer.current !== null) {
           window.clearTimeout(timer.current);
           timer.current = null;
@@ -210,10 +213,10 @@ const SiteNav = ({
       }
     };
 
-    window.addEventListener('keydown', closeOnEscape);
+    window.addEventListener("keydown", closeOnEscape);
 
     return () => {
-      window.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener("keydown", closeOnEscape);
       if (timer.current !== null) {
         window.clearTimeout(timer.current);
       }
@@ -226,20 +229,17 @@ const SiteNav = ({
         <div
           aria-hidden
           className="shrink-0"
-          style={{ height: barHeight === null ? '4rem' : `${barHeight.toString()}px` }}
+          style={{ height: barHeight === null ? "4rem" : `${barHeight.toString()}px` }}
         />
       ) : null}
       <header
         className={cn(
-          'pointer-events-none fixed inset-x-0 top-0 z-40 motion-safe:transition-opacity motion-safe:delay-[300ms] motion-safe:duration-[700ms] motion-safe:ease-out',
-          isShown ? 'opacity-100' : 'opacity-0 motion-reduce:opacity-100',
+          "pointer-events-none fixed inset-x-0 top-0 z-40 motion-safe:transition-opacity motion-safe:delay-[300ms] motion-safe:duration-[700ms] motion-safe:ease-out",
+          isShown ? "opacity-100" : "opacity-0 motion-reduce:opacity-100",
         )}
       >
         <div
-          className={cn(
-            'pointer-events-auto relative isolate w-full',
-            isScrolled || isMenuOpen ? undefined : ON_HERO,
-          )}
+          className="pointer-events-auto relative isolate w-full"
           onMouseEnter={cancel}
           onMouseLeave={closeSoon}
           onBlur={closeOnBlur}
@@ -251,7 +251,12 @@ const SiteNav = ({
           />
           <div ref={barRef}>
             {banner}
-            <div className="flex h-16 items-center gap-4 px-5">
+            <div
+              className={cn(
+                "flex h-16 items-center gap-4 px-5",
+                isOverHero && !isScrolled && !isMenuOpen ? ON_HERO : undefined,
+              )}
+            >
               <NavLink
                 target={HOME}
                 here={here}
@@ -260,10 +265,10 @@ const SiteNav = ({
                 className="flex items-center gap-2 rounded-lg ps-2 pe-2 text-[1.0625rem] font-semibold tracking-[-0.01em] text-text no-underline focus-visible:focus-ring"
               >
                 <StackingMark className="h-[1.375rem] text-text" />
-                {say('common.valence')}
+                {t("common.valence")}
               </NavLink>
 
-              <nav aria-label={say('common.valence')} className="ms-4 hidden md:block">
+              <nav aria-label={t("common.valence")} className="ms-4 hidden md:block">
                 <ul className="flex items-center [--surface-active:transparent] [--surface-hover:transparent]">
                   <li>
                     <NavLink
@@ -272,12 +277,12 @@ const SiteNav = ({
                       InSiteLink={InSiteLink}
                       onPointerEnter={closeSoon}
                       className={cn(
-                        buttonStyles({ variant: 'subtle', size: 'md' }),
+                        buttonStyles({ variant: "subtle", size: "md" }),
                         LINK,
-                        'text-text no-underline',
+                        "text-text no-underline",
                       )}
                     >
-                      {say('common.home')}
+                      {t("common.home")}
                     </NavLink>
                   </li>
                   {NAV_GROUPS.map((section) => {
@@ -292,10 +297,10 @@ const SiteNav = ({
                           aria-controls="site-nav-panel"
                           className={cn(
                             LINK,
-                            'gap-1',
+                            "gap-1",
                             isOpen || section.items.some(isOn)
-                              ? 'text-text'
-                              : 'text-text-muted hover-hover:hover:text-text',
+                              ? "text-text"
+                              : "text-text-muted hover-hover:hover:text-text",
                           )}
                           onMouseEnter={() => {
                             openSoon(section.id);
@@ -307,7 +312,7 @@ const SiteNav = ({
                             setOpenId(isOpen && !isKept ? null : section.id);
                           }}
                         >
-                          {say(section.label)}
+                          {t(section.label)}
                           <motion.span
                             aria-hidden
                             className="flex opacity-60"
@@ -327,13 +332,14 @@ const SiteNav = ({
 
               <div className="ms-auto flex min-w-0 items-center gap-1.5">
                 {tools}
+                <ThemeToggle className="text-text" />
                 <Button
                   variant="ghost"
                   size="lg"
-                  label={say('ui.siteFooter.viewTheSourceOnGitHub')}
+                  label={t("ui.siteFooter.viewTheSourceOnGitHub")}
                   className="hidden gap-2 text-[0.9375rem] font-medium text-text sm:inline-flex"
                   onClick={() => {
-                    window.open(VALENCE_REPOSITORY_URL, '_blank', 'noopener,noreferrer');
+                    window.open(VALENCE_REPOSITORY_URL, "_blank", "noopener,noreferrer");
                   }}
                 >
                   <BrandGlyph of="github" size={18} />
@@ -343,10 +349,10 @@ const SiteNav = ({
                   variant="ghost"
                   size="lg"
                   isIconOnly
-                  label={say('ui.siteFooter.joinTheDiscord')}
+                  label={t("ui.siteFooter.joinTheDiscord")}
                   className="hidden text-text sm:inline-flex"
                   onClick={() => {
-                    window.open(DISCORD_URL, '_blank', 'noopener,noreferrer');
+                    window.open(DISCORD_URL, "_blank", "noopener,noreferrer");
                   }}
                 >
                   <BrandGlyph of="discord" size={18} />
@@ -357,18 +363,18 @@ const SiteNav = ({
                   InSiteLink={InSiteLink}
                   onClick={close}
                   className={cn(
-                    buttonStyles({ variant: 'confirm', size: 'md' }),
+                    buttonStyles({ variant: "confirm", size: "md" }),
                     LINK,
-                    'ms-1.5 hidden no-underline sm:inline-flex',
+                    "ms-1.5 hidden no-underline sm:inline-flex",
                   )}
                 >
-                  {say('ui.siteFooter.getStarted')}
+                  {t("ui.siteFooter.getStarted")}
                 </NavLink>
                 <Button
                   variant="ghost"
                   size="lg"
                   isIconOnly
-                  label={say('ui.siteNav.navigation')}
+                  label={t("ui.siteNav.navigation")}
                   className="text-text md:hidden"
                   aria-expanded={isMenuOpen}
                   aria-controls="site-mobile-nav"
@@ -389,7 +395,7 @@ const SiteNav = ({
               <motion.nav
                 key="site-mobile-nav"
                 id="site-mobile-nav"
-                aria-label={say('ui.siteNav.mobileNavigation')}
+                aria-label={t("ui.siteNav.mobileNavigation")}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -403,16 +409,16 @@ const SiteNav = ({
                   onClick={close}
                   className="rounded-xl p-3 text-base font-semibold text-text no-underline hover-hover:hover:bg-[var(--surface-hover)] focus-visible:focus-ring"
                 >
-                  {say('common.home')}
+                  {t("common.home")}
                 </NavLink>
                 {NAV_GROUPS.map((section) => (
                   <section
                     key={section.id}
-                    aria-label={say(section.label)}
+                    aria-label={t(section.label)}
                     className="mt-2 border-t border-border/60 pt-3"
                   >
                     <p className="px-3 pb-1 text-sm font-semibold text-text-muted">
-                      {say(section.label)}
+                      {t(section.label)}
                     </p>
                     <div className="flex flex-col gap-1">
                       {section.items.map((item) => (
@@ -437,11 +443,11 @@ const SiteNav = ({
                       className="justify-start gap-3 text-text"
                       onClick={() => {
                         close();
-                        window.open(social.href, '_blank', 'noopener,noreferrer');
+                        window.open(social.href, "_blank", "noopener,noreferrer");
                       }}
                     >
                       <BrandGlyph of={social.mark} size={18} />
-                      {say(social.label)}
+                      {t(social.label)}
                     </Button>
                   ))}
                 </div>
@@ -462,7 +468,7 @@ const SiteNav = ({
               >
                 <motion.div
                   initial={false}
-                  animate={{ height: height ?? 'auto' }}
+                  animate={{ height: height ?? "auto" }}
                   transition={isStill ? { duration: 0 } : { duration: 0.3, ease: EASE_OUT }}
                   className="grid overflow-hidden rounded-[1.25rem] border border-border bg-surface-raised shadow-[var(--shadow-lifted)]"
                 >
@@ -470,7 +476,7 @@ const SiteNav = ({
                     <motion.section
                       key={group.id}
                       ref={measureRef}
-                      aria-label={say(group.label)}
+                      aria-label={t(group.label)}
                       custom={direction}
                       variants={isStill ? STILL : SECTION}
                       initial="hidden"
@@ -509,10 +515,10 @@ const SiteNav = ({
                       <motion.div
                         variants={isStill ? STILL : ENTRY}
                         className={cn(
-                          'relative isolate flex min-h-[13rem] flex-col justify-end gap-2 overflow-hidden rounded-[0.875rem] p-5',
+                          "relative isolate flex min-h-[13rem] flex-col justify-end gap-2 overflow-hidden rounded-[0.875rem] p-5",
                           INKED_GROUPS.has(group.id)
-                            ? '[--color-text:var(--home-ink)]'
-                            : '[--color-text:var(--color-on-scrim)]',
+                            ? "[--color-text:var(--home-ink)]"
+                            : "[--color-text:var(--color-on-scrim)]",
                         )}
                       >
                         <DitherGradient
@@ -521,9 +527,9 @@ const SiteNav = ({
                           stops={NAV_HUES[group.id]}
                           className="absolute inset-0 -z-10"
                         />
-                        <p className="text-sm font-semibold text-text/80">{say(group.eyebrow)}</p>
+                        <p className="text-sm font-semibold text-text/80">{t(group.eyebrow)}</p>
                         <p className="text-pretty text-lg font-medium leading-snug tracking-[-0.01em] text-text">
-                          {say(group.blurb)}
+                          {t(group.blurb)}
                         </p>
                       </motion.div>
                     </motion.section>
@@ -538,6 +544,6 @@ const SiteNav = ({
   );
 };
 
-SiteNav.displayName = 'SiteNav';
+SiteNav.displayName = "SiteNav";
 
 export { SiteNav };

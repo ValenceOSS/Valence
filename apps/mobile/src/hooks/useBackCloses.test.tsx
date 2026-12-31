@@ -1,12 +1,12 @@
-import { renderHook } from '@testing-library/react-native';
-import { BackHandler } from 'react-native';
-import { useBackCloses } from './useBackCloses';
+import { renderHook } from "@testing-library/react-native";
+import { BackHandler } from "react-native";
+import { useBackCloses } from "./useBackCloses";
 
 type Answer = Parameters<typeof BackHandler.addEventListener>[1];
 
 const answering: Answer[] = [];
 
-const PRESSED = { type: 'hardwareBackPress', timeStamp: 0 };
+const PRESSED = { type: "hardwareBackPress", timeStamp: 0 };
 
 /**
  * Presses Android's back button, as the system does: newest answer first, until one takes it.
@@ -18,7 +18,7 @@ const pressBack = (): boolean =>
 
 beforeEach(() => {
   answering.length = 0;
-  jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_event, answer) => {
+  jest.spyOn(BackHandler, "addEventListener").mockImplementation((_event, answer) => {
     answering.push(answer);
 
     return {
@@ -33,8 +33,8 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe('useBackCloses', () => {
-  it('closes what is open when back is pressed, and takes the press', async () => {
+describe("useBackCloses", () => {
+  it("closes what is open when back is pressed, and takes the press", async () => {
     const close = jest.fn();
 
     await renderHook(() => {
@@ -45,7 +45,7 @@ describe('useBackCloses', () => {
     expect(close).toHaveBeenCalledTimes(1);
   });
 
-  it('leaves the press alone while nothing is open', async () => {
+  it("leaves the press alone while nothing is open", async () => {
     const close = jest.fn();
 
     await renderHook(() => {
@@ -56,7 +56,7 @@ describe('useBackCloses', () => {
     expect(close).not.toHaveBeenCalled();
   });
 
-  it('stops answering once it is closed', async () => {
+  it("stops answering once it is closed", async () => {
     const close = jest.fn();
     const { rerender } = await renderHook(
       ({ isOpen }: { isOpen: boolean }) => {

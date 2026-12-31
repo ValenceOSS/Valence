@@ -1,13 +1,13 @@
-import { useCallback, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Spinner } from '@ValenceUI/Spinner';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { PageReader } from '@ValenceScreens/components/PageReader/PageReader';
-import { TextReader } from '@ValenceScreens/components/TextReader/TextReader';
-import { readGuestPlace, writeGuestPlace } from '@ValenceScreens/reading/guestPlace';
-import type { GuestReaderProps } from './GuestReader.types';
-import { say } from '@ValenceI18n/say';
+import { useCallback, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { PageReader } from "@ValenceScreens/components/PageReader/PageReader";
+import { TextReader } from "@ValenceScreens/components/TextReader/TextReader";
+import { readGuestPlace, writeGuestPlace } from "@ValenceScreens/reading/guestPlace";
+import type { GuestReaderProps } from "./GuestReader.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A shared book, read by somebody holding the link rather than signed in.
@@ -24,7 +24,7 @@ const GuestReader = ({ book, onClose }: GuestReaderProps) => {
   const [opened] = useState(() => readGuestPlace(book.id));
   const [chosen, setChosen] = useState<string | null>(null);
   const chapters = asked.data?.chapters ?? [];
-  const chapterId = chosen ?? opened?.chapterId ?? chapters[0]?.id ?? '';
+  const chapterId = chosen ?? opened?.chapterId ?? chapters[0]?.id ?? "";
 
   const rememberFraction = useCallback(
     (fraction: number) => {
@@ -42,9 +42,10 @@ const GuestReader = ({ book, onClose }: GuestReaderProps) => {
 
   if (asked.isError) {
     return (
-      <CouldNotRead
-        said={say('common.thatBookCouldNotBeRead')}
-        isTryingAgain={asked.isFetching}
+      <ErrorState
+        size="page"
+        title={t("common.thatBookCouldNotBeRead")}
+        tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
         }}
@@ -52,17 +53,17 @@ const GuestReader = ({ book, onClose }: GuestReaderProps) => {
     );
   }
 
-  if (asked.data === undefined || asked.data === null || chapterId === '') {
+  if (asked.data === undefined || asked.data === null || chapterId === "") {
     return (
-      <div className="flex h-dvh items-center justify-center bg-shade">
-        <Spinner label={say('common.openingTheBook')} />
+      <div className="flex h-dvh items-center justify-center bg-void">
+        <Spinner label={t("common.openingTheBook")} />
       </div>
     );
   }
 
   const isWhereTheyLeft = chosen === null && opened?.chapterId === chapterId;
 
-  return book.layout === 'reflow' ? (
+  return book.layout === "reflow" ? (
     <TextReader
       key={chapterId}
       book={asked.data.book}
@@ -85,6 +86,6 @@ const GuestReader = ({ book, onClose }: GuestReaderProps) => {
   );
 };
 
-GuestReader.displayName = 'GuestReader';
+GuestReader.displayName = "GuestReader";
 
 export { GuestReader };

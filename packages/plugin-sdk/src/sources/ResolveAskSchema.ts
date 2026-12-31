@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { StreamSchema } from './StreamSchema';
-import { StreamTitleSchema } from './StreamTitleSchema';
+import { z } from "zod";
+import { StreamSchema } from "./StreamSchema";
+import { StreamTitleSchema } from "./StreamTitleSchema";
 
 const ResolveAskSchema = z.object({
   title: StreamTitleSchema,

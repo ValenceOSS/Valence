@@ -1,5 +1,5 @@
-import { HoverCard } from '@ValenceUI/HoverCard';
-import type { AccelerationNoteProps } from './AccelerationNote.types';
+import { PreviewCard } from "@ValenceLabs/core/components/PreviewCard/PreviewCard";
+import type { AccelerationNoteProps } from "./AccelerationNote.types";
 
 /**
  * How the server converts video, in a word, with the longer explanation and the FFmpeg it runs on
@@ -14,14 +14,14 @@ import type { AccelerationNoteProps } from './AccelerationNote.types';
 const AccelerationNote = ({
   acceleration,
   ffmpeg,
-  side = 'bottom',
-  align = 'end',
+  side = "bottom",
+  align = "end",
   isBlock = false,
 }: AccelerationNoteProps) => (
-  <HoverCard
+  <PreviewCard
     side={side}
     align={align}
-    isBlock={isBlock}
+    block={isBlock}
     detail={
       <div className="flex max-w-xs flex-col gap-2 text-xs leading-relaxed">
         <p>{acceleration.detail}</p>
@@ -30,10 +30,10 @@ const AccelerationNote = ({
       </div>
     }
   >
-    <span className={isBlock ? 'block truncate' : undefined}>{acceleration.label}</span>
-  </HoverCard>
+    <span className={isBlock ? "block truncate" : undefined}>{acceleration.label}</span>
+  </PreviewCard>
 );
 
-AccelerationNote.displayName = 'AccelerationNote';
+AccelerationNote.displayName = "AccelerationNote";
 
 export { AccelerationNote };

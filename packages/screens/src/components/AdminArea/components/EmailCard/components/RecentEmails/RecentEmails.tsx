@@ -1,15 +1,15 @@
-import { Mail as EmptyMailIcon } from '@keyline-icons/react/fill';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import type { EmailKind } from '@ValenceContracts/schemas/EmailSend';
-import type { RecentEmailsProps } from './RecentEmails.types';
-import { say } from '@ValenceI18n/say';
+import { Mail as EmptyMailIcon } from "@keyline-icons/react/fill";
+import { NothingHere } from "@ValenceUI/NothingHere";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import type { EmailKind } from "@ValenceContracts/schemas/EmailSend";
+import type { RecentEmailsProps } from "./RecentEmails.types";
 
 const KIND_WORDS: Record<EmailKind, string> = {
-  setupLink: say('screens.adminArea.emailCard.recentEmails.setupLink'),
-  passwordReset: say('screens.adminArea.emailCard.recentEmails.passwordReset'),
-  test: say('screens.adminArea.emailCard.recentEmails.testEmail'),
+  setupLink: t("screens.adminArea.emailCard.recentEmails.setupLink"),
+  passwordReset: t("screens.adminArea.emailCard.recentEmails.passwordReset"),
+  test: t("screens.adminArea.emailCard.recentEmails.testEmail"),
 };
 
 /**
@@ -24,7 +24,7 @@ const RecentEmails = ({ sends, now }: RecentEmailsProps) => (
     {sends.length === 0 ? (
       <NothingHere
         of={EmptyMailIcon}
-        title={say('screens.adminArea.emailCard.recentEmails.nothingHasBeenSentYet')}
+        title={t("screens.adminArea.emailCard.recentEmails.nothingHasBeenSentYet")}
         isCompact
       />
     ) : (
@@ -39,13 +39,13 @@ const RecentEmails = ({ sends, now }: RecentEmailsProps) => (
               </span>
             </span>
 
-            {send.state === 'sent' ? null : (
+            {send.state === "sent" ? null : (
               <span className="font-body text-xs text-danger">
-                {say('screens.adminArea.emailCard.recentEmails.failedBecause', {
+                {t("screens.adminArea.emailCard.recentEmails.failedBecause", {
                   reason:
                     send.failure === null
-                      ? say('screens.adminArea.emailCard.recentEmails.noReasonGiven')
-                      : sayAgain(send.failure),
+                      ? t("screens.adminArea.emailCard.recentEmails.noReasonGiven")
+                      : translateMessage(send.failure),
                 })}
               </span>
             )}
@@ -56,6 +56,6 @@ const RecentEmails = ({ sends, now }: RecentEmailsProps) => (
   </div>
 );
 
-RecentEmails.displayName = 'RecentEmails';
+RecentEmails.displayName = "RecentEmails";
 
 export { RecentEmails };

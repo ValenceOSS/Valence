@@ -1,12 +1,12 @@
-import { randomUUID } from 'node:crypto';
-import { HOME_ROW_SIZE } from '@ValenceContracts/constants/HOME_ROW_SIZE';
-import { collapseToShows } from '@ValenceCore/functions/collapseToShows';
-import { titleKeyOf } from '@ValenceCore/functions/titleKeyOf';
-import { roundOrder } from '@ValenceCore/functions/roundOrder';
-import type { HomeShelf, HomeShelves } from '@ValenceContracts/schemas/HomeShelves';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ListItemsOptions } from '@ValenceServer/library/LibraryService';
-import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
+import { randomUUID } from "node:crypto";
+import { HOME_ROW_SIZE } from "@ValenceContracts/constants/HOME_ROW_SIZE";
+import { collapseToShows } from "@ValenceCore/functions/collapseToShows";
+import { titleKeyOf } from "@ValenceCore/functions/titleKeyOf";
+import { roundOrder } from "@ValenceCore/functions/roundOrder";
+import type { HomeShelf, HomeShelves } from "@ValenceContracts/schemas/HomeShelves";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ListItemsOptions } from "@ValenceServer/library/LibraryService";
+import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
 
 const READ = HOME_ROW_SIZE.most * 2;
 
@@ -18,7 +18,7 @@ const KEPT_FOR_MS = 30 * 60 * 1000;
 
 const MOST_KEPT = 500;
 
-const ORDERS = ['newest', 'title'] as const;
+const ORDERS = ["newest", "title"] as const;
 
 type Viewed<Viewer> = {
   listItems: (
@@ -30,7 +30,7 @@ type Viewed<Viewer> = {
   now?: () => number;
 };
 
-type Spec = Omit<HomeShelf, 'items' | 'id'>;
+type Spec = Omit<HomeShelf, "items" | "id">;
 
 type Walk = {
   specs: Spec[];
@@ -52,11 +52,11 @@ type Walk = {
  * @returns Its name.
  */
 const idOf = ({ kind, genre, order, decade, page }: Spec): string =>
-  kind === 'genre'
-    ? `genre:${genre ?? ''}`
-    : kind === 'decade'
+  kind === "genre"
+    ? `genre:${genre ?? ""}`
+    : kind === "decade"
       ? `decade:${(decade ?? 0).toString()}`
-      : ['more', genre ?? '', order ?? '', (decade ?? '').toString(), page.toString()].join(':');
+      : ["more", genre ?? "", order ?? "", (decade ?? "").toString(), page.toString()].join(":");
 
 /**
  * What to ask the libraries for to fill a shelf: the best-rated of a genre or a decade, a genre in
@@ -73,12 +73,12 @@ const askedFor = ({
   page,
 }: Spec): ListItemsOptions & { counted?: boolean } => ({
   limit: READ,
-  order: order ?? 'rated',
+  order: order ?? "rated",
   ...(genre === null ? {} : { genre }),
   ...(decade === null ? {} : { yearFrom: decade, yearTo: decade + DECADE_SPAN }),
   offset: page * READ,
   showsOnce: true,
-  counted: kind === 'genre',
+  counted: kind === "genre",
 });
 
 /**
@@ -91,17 +91,17 @@ const askedFor = ({
  */
 const anglesOf = (walk: Walk): Spec[] => {
   const orders = ORDERS.flatMap((order) =>
-    walk.shownGenres.map((genre): Spec => ({ kind: 'more', genre, order, decade: null, page: 0 })),
+    walk.shownGenres.map((genre): Spec => ({ kind: "more", genre, order, decade: null, page: 0 })),
   );
   const eras = walk.decades.flatMap((decade) =>
-    walk.shownGenres.map((genre): Spec => ({ kind: 'more', genre, order: null, decade, page: 0 })),
+    walk.shownGenres.map((genre): Spec => ({ kind: "more", genre, order: null, decade, page: 0 })),
   );
   const deepest = Math.max(0, ...walk.pagesOf.values());
   const deeper = Array.from({ length: Math.max(0, deepest - 1) }, (_, at) => at + 1).flatMap(
     (page) =>
       walk.shownGenres
         .filter((genre) => page < (walk.pagesOf.get(genre) ?? 0))
-        .map((genre): Spec => ({ kind: 'more', genre, order: null, decade: null, page })),
+        .map((genre): Spec => ({ kind: "more", genre, order: null, decade: null, page })),
   );
   const longest = Math.max(orders.length, eras.length, deeper.length);
 
@@ -166,14 +166,14 @@ const createHomeShelves = <Viewer>({ listItems, listFacets, now = Date.now }: Vi
     return {
       specs: [
         ...genres.map((genre): Spec => ({
-          kind: 'genre',
+          kind: "genre",
           genre,
           order: null,
           decade: null,
           page: 0,
         })),
         ...decades.map((decade): Spec => ({
-          kind: 'decade',
+          kind: "decade",
           genre: null,
           order: null,
           decade,
@@ -239,7 +239,7 @@ const createHomeShelves = <Viewer>({ listItems, listFacets, now = Date.now }: Vi
           .filter((media) => !walk.placed.has(titleKeyOf(media)))
           .slice(0, HOME_ROW_SIZE.most);
 
-        if (spec.kind === 'genre' && spec.genre !== null) {
+        if (spec.kind === "genre" && spec.genre !== null) {
           walk.pagesOf.set(spec.genre, Math.ceil(answer.total / READ));
         }
 
@@ -253,7 +253,7 @@ const createHomeShelves = <Viewer>({ listItems, listFacets, now = Date.now }: Vi
           walk.placed.add(titleKeyOf(media));
         }
 
-        if (spec.kind === 'genre' && spec.genre !== null) {
+        if (spec.kind === "genre" && spec.genre !== null) {
           walk.shownGenres.push(spec.genre);
         }
 
@@ -272,8 +272,8 @@ const createHomeShelves = <Viewer>({ listItems, listFacets, now = Date.now }: Vi
       if (shelf !== undefined) {
         shelves.push({
           ...shelf,
-          kind: 'again',
-          id: ['again', round.toString(), place.toString()].join(':'),
+          kind: "again",
+          id: ["again", round.toString(), place.toString()].join(":"),
         });
       }
     }

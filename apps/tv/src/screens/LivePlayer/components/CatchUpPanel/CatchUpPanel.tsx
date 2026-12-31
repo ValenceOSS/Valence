@@ -1,15 +1,15 @@
-import { useQuery } from '@tanstack/react-query';
-import { ActivityIndicator, StyleSheet, Text } from 'react-native';
-import { History, Play } from '@keyline-icons/react-native/fill';
-import { ActionRow } from '@ValenceTv/components/ActionRow/ActionRow';
-import { SidePanel } from '@ValenceTv/components/SidePanel/SidePanel';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { groupRecordingsByDay } from '@ValenceClient/live/groupRecordingsByDay';
-import { liveClockTime } from '@ValenceClient/live/liveClockTime';
-import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { say } from '@ValenceI18n/say';
-import type { CatchUpPanelProps } from './CatchUpPanel.types';
+import { useQuery } from "@tanstack/react-query";
+import { ActivityIndicator, StyleSheet, Text } from "react-native";
+import { History, Play } from "@keyline-icons/react-native/fill";
+import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
+import { SidePanel } from "@ValenceTv/components/SidePanel/SidePanel";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { groupRecordingsByDay } from "@ValenceClient/live/groupRecordingsByDay";
+import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import { liveQueries } from "@ValenceClient/query/liveQueries";
+import { t } from "@ValenceI18n/t";
+import type { CatchUpPanelProps } from "./CatchUpPanel.types";
 
 /**
  * The channel's earlier programmes that can still be caught up on, down the right of the picture:
@@ -30,7 +30,7 @@ const CatchUpPanel = ({
   playing,
   onPlay,
   onBackToLive,
-  title = say('screens.liveTvPage.catchUp'),
+  title = t("screens.liveTvPage.catchUp"),
   isOverAPage = false,
 }: CatchUpPanelProps) => {
   const recordings = useQuery(liveQueries.recordings(channelId));
@@ -40,7 +40,7 @@ const CatchUpPanel = ({
     <SidePanel title={title} isOverAPage={isOverAPage}>
       {playing === null ? null : (
         <ActionRow
-          label={say('screens.liveTvPage.backToLive')}
+          label={t("screens.liveTvPage.backToLive")}
           icon={Play}
           onPress={onBackToLive}
           hasPreferredFocus
@@ -50,16 +50,16 @@ const CatchUpPanel = ({
       {recordings.isPending ? (
         <ActivityIndicator size="large" color={tokens.colours.text} />
       ) : recordings.isError ? (
-        <Text style={styles.said}>{say('common.thatCouldNotBeRead')}</Text>
+        <Text style={styles.said}>{t("common.thatCouldNotBeRead")}</Text>
       ) : held.length === 0 ? (
-        <Text style={styles.said}>{say('screens.liveTvPage.nothingToCatchUpOnYet')}</Text>
+        <Text style={styles.said}>{t("screens.liveTvPage.nothingToCatchUpOnYet")}</Text>
       ) : (
         groupRecordingsByDay(held, now).flatMap((group, inGroup) =>
           group.recordings.map((recording, at) => (
             <ActionRow
               key={recording.startsAt}
               label={recording.title}
-              detail={say('screens.liveTvPage.dayStartToEnd', {
+              detail={t("screens.liveTvPage.dayStartToEnd", {
                 day: group.day,
                 start: liveClockTime(recording.startsAt),
                 end: liveClockTime(recording.endsAt),
@@ -78,7 +78,7 @@ const CatchUpPanel = ({
   );
 };
 
-CatchUpPanel.displayName = 'CatchUpPanel';
+CatchUpPanel.displayName = "CatchUpPanel";
 
 const styles = StyleSheet.create({
   said: {

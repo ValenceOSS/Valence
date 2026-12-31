@@ -1,7 +1,7 @@
-import type { UpTarget } from '@ValenceTv/components/SystemSearch/SystemSearch.types';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { MusicItem } from '@ValenceTv/music/MusicItem';
+import type { UpTarget } from "@ValenceTv/components/SystemSearch/SystemSearch.types";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { MusicItem } from "@ValenceTv/music/MusicItem";
 
 type SearchProps = {
   watchable: readonly string[];

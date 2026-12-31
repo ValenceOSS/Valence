@@ -1,14 +1,14 @@
-import { signOut } from '@ValenceClient/session/auth';
-import type { DiscordLook } from '@ValenceContracts/schemas/DiscordPresence';
+import { signOut } from "@ValenceClient/session/auth";
+import type { DiscordLook } from "@ValenceContracts/schemas/DiscordPresence";
 
-const MARK = 'valenceDesktop';
+const MARK = "valenceDesktop";
 
-const CHANGE_SERVER = 'valence:change-server';
+const CHANGE_SERVER = "valence:change-server";
 
-const NOW_WATCHING = 'valence:now-watching';
+const NOW_WATCHING = "valence:now-watching";
 
 type WhatIsBeingWatched = {
-  kind: 'watching';
+  kind: "watching";
   title: string;
   series: string | null;
   season: number | null;
@@ -24,7 +24,7 @@ type WhatIsBeingWatched = {
 };
 
 type WhatIsBeingListened = {
-  kind: 'listening';
+  kind: "listening";
   title: string;
   artists: string[];
   startedAt: number;
@@ -39,7 +39,7 @@ type WhatIsBeingListened = {
 type WhatIsBeingDone =
   | WhatIsBeingWatched
   | WhatIsBeingListened
-  | { kind: 'browsing'; look: DiscordLook };
+  | { kind: "browsing"; look: DiscordLook };
 
 /**
  * Whether these pages are being shown inside Valence's own window rather than a browser.
@@ -53,7 +53,7 @@ type WhatIsBeingDone =
  *
  * @returns Whether there is a window listening.
  */
-const isTheDesktopClient = (): boolean => document.documentElement.dataset[MARK] === 'true';
+const isTheDesktopClient = (): boolean => document.documentElement.dataset[MARK] === "true";
 
 /**
  * Ends whatever this device was signed into there, and asks the window to point itself at a

@@ -1,4 +1,4 @@
-import type { CatalogueShelf, CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { CatalogueShelf, CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const HERO_PAIRS = 3;
 
@@ -10,8 +10,8 @@ const HERO_PAIRS = 3;
  * @returns The titles to feature, in the order they take the screen.
  */
 const discoverHeroTitles = (shelves: readonly CatalogueShelf[]): CatalogueTitle[] => {
-  const films = shelves.find((shelf) => shelf.id === 'trending-films')?.titles ?? [];
-  const series = shelves.find((shelf) => shelf.id === 'trending-series')?.titles ?? [];
+  const films = shelves.find((shelf) => shelf.id === "trending-films")?.titles ?? [];
+  const series = shelves.find((shelf) => shelf.id === "trending-series")?.titles ?? [];
 
   return Array.from({ length: HERO_PAIRS }, (_, at) => [films[at], series[at]])
     .flat()

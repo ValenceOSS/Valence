@@ -1,5 +1,5 @@
-import { titleKeyOfViewing } from '@ValenceClient/history/titleKeyOfViewing';
-import type { Viewing } from '@ValenceContracts/schemas/Viewing';
+import { titleKeyOfViewing } from "@ValenceClient/history/titleKeyOfViewing";
+import type { Viewing } from "@ValenceContracts/schemas/Viewing";
 
 type WatchedTitle = {
   key: string;

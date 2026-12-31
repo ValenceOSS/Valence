@@ -1,20 +1,21 @@
-import { describe, expect, it } from 'vitest';
-import { faceOfAccount } from './faceOfAccount';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { StoredHousehold } from './StoredHousehold';
+import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
+import { describe, expect, it } from "vitest";
+import { faceOfAccount } from "./faceOfAccount";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { StoredHousehold } from "./StoredHousehold";
 
 const NOTHING_OF_ITS_OWN: StoredHousehold = {
   name: null,
   colour: null,
   avatar: null,
-  updatedAt: '2026-10-01T00:00:00.000Z',
+  updatedAt: "2026-10-01T00:00:00.000Z",
 };
 
 const CHOSEN: StoredHousehold = {
-  name: 'The Morgans',
-  colour: '#3ac47d',
-  avatar: { kind: 'drawn', style: 'bottts', seed: 'house' },
-  updatedAt: '2026-10-02T00:00:00.000Z',
+  name: "The Morgans",
+  colour: "#3ac47d",
+  avatar: { kind: "drawn", style: "bottts", seed: "house" },
+  updatedAt: "2026-10-02T00:00:00.000Z",
 };
 
 /**
@@ -24,20 +25,20 @@ const CHOSEN: StoredHousehold = {
  * @returns The profile.
  */
 const aProfile = (change: Partial<ViewerProfile> = {}): ViewerProfile => ({
-  id: 'p-dan',
-  name: 'Dan',
-  colour: '#8b5ce8',
-  avatar: { kind: 'photo', isVideo: false, frame: null, hasFramedPicture: true },
+  id: "p-dan",
+  name: "Dan",
+  colour: "#8b5ce8",
+  avatar: { kind: "photo", isVideo: false, frame: null, hasFramedPicture: true },
   askStillWatchingAfter: 4,
   showsWhatIamWatching: false,
   discordPresence: {
-    statusShows: 'valence',
-    logo: 'light',
+    statusShows: "valence",
+    logo: "light",
     showsDevLogo: true,
     showsArtwork: true,
     showsWhilePaused: true,
     showsBrowsing: true,
-    time: 'remaining',
+    time: "remaining",
     showsTmdbLink: true,
     showsPartySize: true,
     sharesFilms: true,
@@ -49,82 +50,64 @@ const aProfile = (change: Partial<ViewerProfile> = {}): ViewerProfile => ({
   prefersBestCopy: false,
   showsSeasonalRows: true,
   skipsIntros: false,
+  showsOnScreen: true,
   language: null,
   isOwner: true,
   hasPin: false,
+  ...NO_PROFILE_CONTROLS,
   mayRequest: true,
-  createdAt: '2026-09-01T00:00:00.000Z',
-  updatedAt: '2026-10-20T00:00:00.000Z',
+  createdAt: "2026-09-01T00:00:00.000Z",
+  updatedAt: "2026-10-20T00:00:00.000Z",
   ...change,
 });
 
-const DAD = aProfile({ id: 'p-dad', name: 'Dad', isOwner: false, colour: '#e8503a' });
+const DAD = aProfile({ id: "p-dad", name: "Dad", isOwner: false, colour: "#e8503a" });
 
-describe('faceOfAccount', () => {
-  it('is its one profile where one person watches, whatever the account chose before', () => {
-    expect(faceOfAccount({ name: 'dcm', stored: CHOSEN, profiles: [aProfile()] })).toEqual({
-      name: 'Dan',
-      colour: '#8b5ce8',
-      avatar: { kind: 'photo', isVideo: false, frame: null, hasFramedPicture: true },
-      updatedAt: '2026-10-20T00:00:00.000Z',
+describe("faceOfAccount", () => {
+  it("is its one profile where one person watches, whatever the account chose before", () => {
+    expect(faceOfAccount({ name: "dcm", stored: CHOSEN, profiles: [aProfile()] })).toEqual({
+      name: "Dan",
+      colour: "#8b5ce8",
+      avatar: { kind: "photo", isVideo: false, frame: null, hasFramedPicture: true },
+      updatedAt: "2026-10-20T00:00:00.000Z",
       hasOwnName: false,
       hasOwnPicture: false,
     });
   });
 
-  it('follows the owner profile where several watch and the account chose nothing', () => {
+  it("follows the owner profile where several watch and the account chose nothing", () => {
     expect(
-      faceOfAccount({ name: 'dcm', stored: NOTHING_OF_ITS_OWN, profiles: [DAD, aProfile()] }),
+      faceOfAccount({ name: "dcm", stored: NOTHING_OF_ITS_OWN, profiles: [DAD, aProfile()] }),
     ).toMatchObject({
-      name: 'Dan',
-      colour: '#8b5ce8',
-      avatar: { kind: 'photo' },
+      name: "Dan",
+      colour: "#8b5ce8",
+      avatar: { kind: "photo" },
       hasOwnName: false,
       hasOwnPicture: false,
     });
   });
 
-  it('wears what the account chose for itself where several watch', () => {
-    expect(
-      faceOfAccount({ name: 'dcm', stored: CHOSEN, profiles: [aProfile(), DAD] }),
-    ).toMatchObject({
-      name: 'The Morgans',
-      colour: '#3ac47d',
-      avatar: { kind: 'drawn', seed: 'house' },
-      hasOwnName: true,
-      hasOwnPicture: true,
-    });
-  });
-
-  it('takes a picture of its own and the owner’s name, each on its own', () => {
+  it("wears its owner profile where several watch, whatever the account once chose", () => {
     expect(
       faceOfAccount({
-        name: 'dcm',
-        stored: { ...NOTHING_OF_ITS_OWN, avatar: CHOSEN.avatar },
+        name: "dcm",
+        stored: { ...CHOSEN, updatedAt: "2026-10-21T00:00:00.000Z" },
         profiles: [aProfile(), DAD],
       }),
-    ).toMatchObject({ name: 'Dan', avatar: { kind: 'drawn' }, hasOwnPicture: true });
+    ).toEqual({
+      name: "Dan",
+      colour: "#8b5ce8",
+      avatar: { kind: "photo", isVideo: false, frame: null, hasFramedPicture: true },
+      updatedAt: "2026-10-20T00:00:00.000Z",
+      hasOwnName: false,
+      hasOwnPicture: false,
+    });
   });
 
-  it('changes when either the account or its owner last changed, so no cache keeps the old one', () => {
-    const later = '2026-10-21T00:00:00.000Z';
-
-    expect(
-      faceOfAccount({
-        name: 'dcm',
-        stored: { ...CHOSEN, updatedAt: later },
-        profiles: [aProfile(), DAD],
-      }).updatedAt,
-    ).toBe(later);
-    expect(
-      faceOfAccount({ name: 'dcm', stored: CHOSEN, profiles: [aProfile(), DAD] }).updatedAt,
-    ).toBe('2026-10-20T00:00:00.000Z');
-  });
-
-  it('is what the account chose, or its name, before it has any profile', () => {
-    expect(faceOfAccount({ name: 'dcm', stored: NOTHING_OF_ITS_OWN, profiles: [] })).toMatchObject({
-      name: 'dcm',
-      avatar: { kind: 'initial' },
+  it("is what the account chose, or its name, before it has any profile", () => {
+    expect(faceOfAccount({ name: "dcm", stored: NOTHING_OF_ITS_OWN, profiles: [] })).toMatchObject({
+      name: "dcm",
+      avatar: { kind: "initial" },
       hasOwnPicture: false,
     });
   });

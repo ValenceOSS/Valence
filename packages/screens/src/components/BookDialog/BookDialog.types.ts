@@ -1,4 +1,4 @@
-import type { Book, BookDetail } from '@ValenceContracts/schemas/Book';
+import type { Book, BookDetail } from "@ValenceContracts/schemas/Book";
 
 type BookDialogProps = {
   bookId: string | null;

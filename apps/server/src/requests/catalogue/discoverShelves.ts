@@ -1,19 +1,19 @@
-import { chartedTitles } from '@ValenceServer/requests/catalogue/chartedTitles';
-import type { UnstoodTitle } from '@ValenceServer/requests/catalogue/UnstoodTitle';
+import { chartedTitles } from "@ValenceServer/requests/catalogue/chartedTitles";
+import type { UnstoodTitle } from "@ValenceServer/requests/catalogue/UnstoodTitle";
 import type {
   CatalogueBrowsing,
   CatalogueMatch,
   CataloguePaged,
-} from '@ValenceServer/library/MetadataProvider';
-import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
-import type { OpenLibraryShelf } from '@ValenceServer/requests/openLibrary/readOpenLibraryShelves';
-import type { MusicCharts } from '@ValenceServer/requests/catalogue/MusicCharts';
+} from "@ValenceServer/library/MetadataProvider";
+import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
+import type { OpenLibraryShelf } from "@ValenceServer/requests/openLibrary/readOpenLibraryShelves";
+import type { MusicCharts } from "@ValenceServer/requests/catalogue/MusicCharts";
 import type {
   CatalogueBrowse,
   CatalogueList,
   CatalogueStudio,
-} from '@ValenceContracts/schemas/CatalogueTitle';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceContracts/schemas/CatalogueTitle";
+import { t } from "@ValenceI18n/t";
 
 type UnstoodShelf = {
   id: string;
@@ -35,43 +35,43 @@ const VIDEO_SHELVES: readonly {
   id: string;
   title: string;
   list: CatalogueList;
-  kind: 'tv' | 'movie';
+  kind: "tv" | "movie";
 }[] = [
   {
-    id: 'trending-films',
-    title: say('server.catalogue.discoverShelves.trendingFilms'),
-    list: 'trending',
-    kind: 'movie',
+    id: "trending-films",
+    title: t("server.catalogue.discoverShelves.trendingFilms"),
+    list: "trending",
+    kind: "movie",
   },
   {
-    id: 'trending-series',
-    title: say('server.catalogue.discoverShelves.trendingSeries'),
-    list: 'trending',
-    kind: 'tv',
+    id: "trending-series",
+    title: t("server.catalogue.discoverShelves.trendingSeries"),
+    list: "trending",
+    kind: "tv",
   },
   {
-    id: 'popular-films',
-    title: say('server.catalogue.discoverShelves.popularFilms'),
-    list: 'popular',
-    kind: 'movie',
+    id: "popular-films",
+    title: t("server.catalogue.discoverShelves.popularFilms"),
+    list: "popular",
+    kind: "movie",
   },
   {
-    id: 'popular-series',
-    title: say('server.catalogue.discoverShelves.popularSeries'),
-    list: 'popular',
-    kind: 'tv',
+    id: "popular-series",
+    title: t("server.catalogue.discoverShelves.popularSeries"),
+    list: "popular",
+    kind: "tv",
   },
   {
-    id: 'coming-films',
-    title: say('server.catalogue.discoverShelves.comingSoon'),
-    list: 'upcoming',
-    kind: 'movie',
+    id: "coming-films",
+    title: t("server.catalogue.discoverShelves.comingSoon"),
+    list: "upcoming",
+    kind: "movie",
   },
   {
-    id: 'airing-series',
-    title: say('server.catalogue.discoverShelves.onTheAir'),
-    list: 'upcoming',
-    kind: 'tv',
+    id: "airing-series",
+    title: t("server.catalogue.discoverShelves.onTheAir"),
+    list: "upcoming",
+    kind: "tv",
   },
 ];
 
@@ -83,7 +83,7 @@ const VIDEO_SHELVES: readonly {
  * @returns It as a title.
  */
 const bookAsTitle = (book: OpenLibraryBook): UnstoodTitle => ({
-  kind: 'book',
+  kind: "book",
   id: book.openLibraryId.toString(),
   title: book.title,
   subtitle: book.author,
@@ -99,7 +99,7 @@ const bookAsTitle = (book: OpenLibraryBook): UnstoodTitle => ({
  * @returns It as a title.
  */
 const titleOf = (match: CatalogueMatch): UnstoodTitle => ({
-  kind: match.kind === 'movie' ? 'film' : 'series',
+  kind: match.kind === "movie" ? "film" : "series",
   id: match.externalId,
   title: match.title,
   subtitle: null,
@@ -132,7 +132,7 @@ const discoverShelves = async (
               await sources.browse({ list: shelf.list, kind: shelf.kind, page: 1, studio: null })
             ).matches.map(titleOf),
             browse: {
-              kind: shelf.kind === 'movie' ? ('film' as const) : ('series' as const),
+              kind: shelf.kind === "movie" ? ("film" as const) : ("series" as const),
               list: shelf.list,
               studio: null,
             },
@@ -147,16 +147,16 @@ const discoverShelves = async (
   const shelves = [
     ...video,
     {
-      id: 'popular-albums',
-      title: say('server.catalogue.discoverShelves.popularAlbums'),
+      id: "popular-albums",
+      title: t("server.catalogue.discoverShelves.popularAlbums"),
       browse: null,
-      titles: chartedTitles(charts, 'album').slice(0, ON_A_SHELF),
+      titles: chartedTitles(charts, "album").slice(0, ON_A_SHELF),
     },
     {
-      id: 'popular-artists',
-      title: say('server.catalogue.discoverShelves.popularArtists'),
+      id: "popular-artists",
+      title: t("server.catalogue.discoverShelves.popularArtists"),
       browse: null,
-      titles: chartedTitles(charts, 'artist').slice(0, ON_A_SHELF),
+      titles: chartedTitles(charts, "artist").slice(0, ON_A_SHELF),
     },
     ...bookShelves.map((shelf) => ({
       id: shelf.id,

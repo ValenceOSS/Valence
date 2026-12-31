@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { parseTrickplayIndex } from '@ValenceClient/playback/fetchTrickplay';
+import { z } from "zod";
+import { parseTrickplayIndex } from "@ValenceClient/playback/fetchTrickplay";
 
 const IndexSchema = z.object({ url: z.string() });
 
@@ -27,7 +27,7 @@ const trickplayToKeep = async (
   mediaId: string,
 ): Promise<TrickplayToKeep | null> => {
   try {
-    const asked = await ask(`/api/playback/${mediaId}/trickplay`, { method: 'POST' });
+    const asked = await ask(`/api/playback/${mediaId}/trickplay`, { method: "POST" });
 
     if (!asked.ok) {
       return null;
@@ -41,7 +41,7 @@ const trickplayToKeep = async (
     }
 
     const vtt = await index.text();
-    const named = parseTrickplayIndex(vtt, '');
+    const named = parseTrickplayIndex(vtt, "");
     const served = parseTrickplayIndex(vtt, url);
     const sheets = new Map<string, string>();
 

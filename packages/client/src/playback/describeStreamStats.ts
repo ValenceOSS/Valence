@@ -1,15 +1,14 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
 import {
   describeAudioAxis,
   describeAxis,
   describeVideoAxis,
-} from '@ValenceCore/functions/describePlaybackAxis';
-import { describeTranscodeReuse } from '@ValenceCore/functions/describeTranscodeReuse';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import type { StartedSession } from '@ValenceClient/playback/startPlaybackSession';
-import type { MediaDetail } from '@ValenceContracts/schemas/Library';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+} from "@ValenceCore/functions/describePlaybackAxis";
+import { describeTranscodeReuse } from "@ValenceCore/functions/describeTranscodeReuse";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import type { StartedSession } from "@ValenceClient/playback/startPlaybackSession";
+import type { MediaDetail } from "@ValenceContracts/schemas/Library";
 
 type StreamReading = {
   positionSeconds: number;
@@ -46,7 +45,7 @@ type StreamStatsInput = {
  */
 const sizeOf = (width: number | null, height: number | null): string =>
   width === null || height === null || width === 0
-    ? say('tv.player.streamStats.notReported')
+    ? t("tv.player.streamStats.notReported")
     : `${width.toString()}x${height.toString()}`;
 
 /**
@@ -72,108 +71,95 @@ const describeStreamStats = ({
 
   return [
     {
-      name: say('common.session'),
+      name: t("common.session"),
       rows: [
-        [say('common.title'), title],
-        [say('tv.player.streamStats.mediaId'), mediaId],
-        [say('common.session'), session?.sessionId ?? say('tv.player.streamStats.notStarted')],
-        [say('common.mode'), session?.mode ?? say('common.deciding')],
+        [t("common.title"), title],
+        [t("tv.player.streamStats.mediaId"), mediaId],
+        [t("common.session"), session?.sessionId ?? t("tv.player.streamStats.notStarted")],
+        [t("common.mode"), session?.mode ?? t("common.deciding")],
         [
-          say('tv.player.streamStats.reused'),
-          session === null ? say('common.deciding') : describeTranscodeReuse(session.reuse),
+          t("tv.player.streamStats.reused"),
+          session === null ? t("common.deciding") : describeTranscodeReuse(session.reuse),
         ],
-        [say('tv.player.streamStats.startsAt'), formatDuration(sessionStartSeconds)],
-        [say('tv.player.streamStats.qualityAsked'), quality],
+        [t("tv.player.streamStats.startsAt"), formatDuration(sessionStartSeconds)],
+        [t("tv.player.streamStats.qualityAsked"), quality],
         [
-          say('tv.player.streamStats.delivery'),
-          session === null
-            ? 'none'
-            : session.delivery.kind === 'hls'
-              ? 'HLS'
-              : say('common.direct'),
+          t("tv.player.streamStats.delivery"),
+          session === null ? "none" : session.delivery.kind === "hls" ? "HLS" : t("common.direct"),
         ],
       ],
     },
     {
-      name: say('common.source'),
+      name: t("common.source"),
       rows: [
         [
-          say('common.video'),
+          t("common.video"),
           detail === null
-            ? 'unknown'
+            ? "unknown"
             : `${detail.videoCodec} ${sizeOf(detail.width, detail.height)} ${detail.videoRange}`,
         ],
         [
-          say('common.audio'),
+          t("common.audio"),
           audio === null
-            ? 'none'
-            : `${audio.codec} ${audio.channels.toString()}ch ${audio.language ?? ''}`.trim(),
+            ? "none"
+            : `${audio.codec} ${audio.channels.toString()}ch ${audio.language ?? ""}`.trim(),
         ],
         [
-          say('common.subtitles'),
+          t("common.subtitles"),
           detail === null || detail.subtitleStreams.length === 0
-            ? 'none'
-            : sayCount('common.count.tracks', detail.subtitleStreams.length),
+            ? "none"
+            : t("common.count.tracks", { count: detail.subtitleStreams.length }),
         ],
       ],
     },
     {
-      name: say('tv.player.streamStats.output'),
+      name: t("tv.player.streamStats.output"),
       rows: [
-        [say('common.size'), sizeOf(reading.width, reading.height)],
+        [t("common.size"), sizeOf(reading.width, reading.height)],
+        [t("tv.player.streamStats.range"), reading.range ?? t("tv.player.streamStats.notReported")],
         [
-          say('tv.player.streamStats.range'),
-          reading.range ?? say('tv.player.streamStats.notReported'),
+          t("tv.player.streamStats.container"),
+          reading.mimeType ?? t("tv.player.streamStats.notReported"),
         ],
         [
-          say('tv.player.streamStats.container'),
-          reading.mimeType ?? say('tv.player.streamStats.notReported'),
-        ],
-        [
-          say('common.bitrate'),
+          t("common.bitrate"),
           reading.bitrate === null
-            ? say('tv.player.streamStats.notReported')
+            ? t("tv.player.streamStats.notReported")
             : `${Math.round(reading.bitrate / 1000).toString()}kbps`,
         ],
         [
-          say('tv.player.streamStats.frameRate'),
+          t("tv.player.streamStats.frameRate"),
           reading.frameRate === null
-            ? say('tv.player.streamStats.notReported')
+            ? t("tv.player.streamStats.notReported")
             : `${reading.frameRate.toFixed(3)}fps`,
         ],
       ],
     },
     {
-      name: say('tv.player.streamStats.plan'),
+      name: t("tv.player.streamStats.plan"),
       rows: [
         [
-          say('tv.player.streamStats.container'),
+          t("tv.player.streamStats.container"),
           plan === null
-            ? say('common.deciding')
-            : describeAxis(plan.container.kind, sayAgain(plan.container.reason.detail)),
+            ? t("common.deciding")
+            : describeAxis(plan.container.kind, translateMessage(plan.container.reason.detail)),
         ],
+        [t("common.video"), plan === null ? t("common.deciding") : describeVideoAxis(plan.video)],
+        [t("common.audio"), plan === null ? t("common.deciding") : describeAudioAxis(plan.audio)],
         [
-          say('common.video'),
-          plan === null ? say('common.deciding') : describeVideoAxis(plan.video),
-        ],
-        [
-          say('common.audio'),
-          plan === null ? say('common.deciding') : describeAudioAxis(plan.audio),
-        ],
-        [
-          say('common.subtitles'),
+          t("common.subtitles"),
           plan === null
-            ? say('common.deciding')
-            : describeAxis(plan.subtitles.kind, sayAgain(plan.subtitles.reason.detail)),
+            ? t("common.deciding")
+            : describeAxis(plan.subtitles.kind, translateMessage(plan.subtitles.reason.detail)),
         ],
       ],
     },
     {
-      name: say('common.playback'),
+      name: t("common.playback"),
       rows: [
-        [say('common.position'), formatDuration(reading.positionSeconds)],
+        [t("common.position"), formatDuration(reading.positionSeconds)],
         [
-          say('tv.player.streamStats.bufferedAhead'),
+          t("tv.player.streamStats.bufferedAhead"),
           `${Math.max(0, reading.bufferedSeconds - reading.positionSeconds).toFixed(1)}s`,
         ],
       ],
@@ -182,11 +168,11 @@ const describeStreamStats = ({
       ? []
       : [
           {
-            name: say('common.warnings'),
+            name: t("common.warnings"),
             rows: [
               [
-                say('tv.player.streamStats.fromTheServer'),
-                session.warnings.map(sayAgain).join(' · '),
+                t("tv.player.streamStats.fromTheServer"),
+                session.warnings.map(translateMessage).join(" · "),
               ],
             ] satisfies [string, string][],
           },

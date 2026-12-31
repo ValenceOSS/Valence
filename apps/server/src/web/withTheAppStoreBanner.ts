@@ -1,8 +1,8 @@
 const ATTRIBUTE_ESCAPES: Readonly<Record<string, string>> = {
-  '&': '&amp;',
-  '"': '&quot;',
-  '<': '&lt;',
-  '>': '&gt;',
+  "&": "&amp;",
+  '"': "&quot;",
+  "<": "&lt;",
+  ">": "&gt;",
 };
 
 /**
@@ -21,7 +21,7 @@ const withTheAppStoreBanner = (page: string, appStoreId: string, link: string): 
     (character) => ATTRIBUTE_ESCAPES[character] ?? character,
   );
 
-  return page.replace('</head>', `<meta name="apple-itunes-app" content="${content}"></head>`);
+  return page.replace("</head>", `<meta name="apple-itunes-app" content="${content}"></head>`);
 };
 
 export { withTheAppStoreBanner };

@@ -1,28 +1,28 @@
-'use client';
+"use client";
 
-import { ChartBar as ChartBarIcon } from '@keyline-icons/react';
-import { Link } from '@ValenceUI/Link';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { TrendChart } from '@ValenceUI/TrendChart';
-import { MetricFigure } from '@ValenceMetrics/components/MetricFigure/MetricFigure';
-import { MetricsHero } from '@ValenceMetrics/components/MetricsHero/MetricsHero';
-import { MetricsSection } from '@ValenceMetrics/components/MetricsSection/MetricsSection';
-import { ShareCard } from '@ValenceMetrics/components/ShareCard/ShareCard';
-import { TELEMETRY_DOCS_URL } from '@ValenceMetrics/constants/TELEMETRY_DOCS_URL';
-import { formatCount } from '@ValenceMetrics/format/formatCount';
-import { releaseShares } from '@ValenceMetrics/downloads/releaseShares';
-import { formatDay } from '@ValenceMetrics/format/formatDay';
-import type { StatsDashboardProps } from './StatsDashboard.types';
+import { ChartBar as ChartBarIcon } from "@keyline-icons/react";
+import { Link } from "@ValenceUI/Link";
+import { NothingHere } from "@ValenceUI/NothingHere";
+import { TrendChart } from "@ValenceUI/TrendChart";
+import { MetricFigure } from "@ValenceMetrics/components/MetricFigure/MetricFigure";
+import { MetricsHero } from "@ValenceMetrics/components/MetricsHero/MetricsHero";
+import { MetricsSection } from "@ValenceMetrics/components/MetricsSection/MetricsSection";
+import { ShareCard } from "@ValenceMetrics/components/ShareCard/ShareCard";
+import { TELEMETRY_DOCS_URL } from "@ValenceMetrics/constants/TELEMETRY_DOCS_URL";
+import { formatCount } from "@ValenceMetrics/format/formatCount";
+import { releaseShares } from "@ValenceMetrics/downloads/releaseShares";
+import { formatDay } from "@ValenceMetrics/format/formatDay";
+import type { StatsDashboardProps } from "./StatsDashboard.types";
 
 const RECENT_RELEASES = 8;
 
-const MORE_THAN_ONE = 'A server can have more than one, so these can add up to more than 100%.';
+const MORE_THAN_ONE = "A server can have more than one, so these can add up to more than 100%.";
 
-const GRID = 'grid gap-3 md:grid-cols-2 xl:grid-cols-4';
+const GRID = "grid gap-3 md:grid-cols-2 xl:grid-cols-4";
 
-const SURFACE = 'flex flex-col gap-4 rounded-xl bg-[var(--home-card)] p-4 sm:p-5';
+const SURFACE = "flex flex-col gap-4 rounded-xl bg-[var(--home-card)] p-4 sm:p-5";
 
-const SURFACE_TITLE = 'text-[0.9375rem] font-semibold tracking-[-0.01em] text-text';
+const SURFACE_TITLE = "text-[0.9375rem] font-semibold tracking-[-0.01em] text-text";
 
 /**
  * The public statistics, set like getvalence.app's home page: a dithered blue card saying what
@@ -79,16 +79,16 @@ const StatsDashboard = ({ stats, downloads }: StatsDashboardProps) => {
             />
             <MetricFigure
               label="Downloads"
-              value={downloads.isKnown ? formatCount(downloads.total) : '–'}
+              value={downloads.isKnown ? formatCount(downloads.total) : "–"}
               detail="All releases, GitHub"
             />
             <MetricFigure
               label="Latest release"
-              value={latest === undefined ? '–' : latest.tag}
+              value={latest === undefined ? "–" : latest.tag}
               detail={
                 latest === undefined
-                  ? 'Not known yet'
-                  : `${formatCount(latest.downloads)} ${latest.downloads === 1 ? 'download' : 'downloads'}`
+                  ? "Not known yet"
+                  : `${formatCount(latest.downloads)} ${latest.downloads === 1 ? "download" : "downloads"}`
               }
             />
           </div>
@@ -196,6 +196,6 @@ const StatsDashboard = ({ stats, downloads }: StatsDashboardProps) => {
   );
 };
 
-StatsDashboard.displayName = 'StatsDashboard';
+StatsDashboard.displayName = "StatsDashboard";
 
 export { StatsDashboard };

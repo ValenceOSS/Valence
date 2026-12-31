@@ -1,7 +1,7 @@
-import { AudiobookDiscoverRows } from '@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows';
-import { BookSection } from '@ValenceScreens/components/BookSection/BookSection';
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
+import { AudiobookDiscoverRows } from "@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows";
+import { BookSection } from "@ValenceScreens/components/BookSection/BookSection";
+import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
 
 /**
  * The audiobooks page of the audio section: what somebody is partway through, then what to listen
@@ -28,6 +28,6 @@ const AudiobooksView = () => {
   );
 };
 
-AudiobooksView.displayName = 'AudiobooksView';
+AudiobooksView.displayName = "AudiobooksView";
 
 export { AudiobooksView };

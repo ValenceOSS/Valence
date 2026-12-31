@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import { useDialogOrder } from '@ValenceClient/dialogs/useDialogOrder';
-import type { DialogKind } from '@ValenceClient/dialogs/DialogKind';
+import { useEffect, useRef } from "react";
+import { useDialogOrder } from "@ValenceClient/dialogs/useDialogOrder";
+import type { DialogKind } from "@ValenceClient/dialogs/DialogKind";
 
 const SCROLLER = '[data-slot="dialog-scroller"]';
 
@@ -18,7 +18,7 @@ const useDialogStack = (open: Readonly<Record<DialogKind, boolean>>): DialogKind
   const orderKey = order.join();
 
   useEffect(() => {
-    const open = new Set(orderKey.split(','));
+    const open = new Set(orderKey.split(","));
 
     for (const kind of scrolled.current.keys()) {
       if (!open.has(kind)) {
@@ -47,11 +47,11 @@ const useDialogStack = (open: Readonly<Record<DialogKind, boolean>>): DialogKind
       }
     });
 
-    document.addEventListener('scroll', listen, { capture: true, passive: true });
+    document.addEventListener("scroll", listen, { capture: true, passive: true });
 
     return () => {
       cancelAnimationFrame(asked);
-      document.removeEventListener('scroll', listen, { capture: true });
+      document.removeEventListener("scroll", listen, { capture: true });
     };
   }, [top]);
 

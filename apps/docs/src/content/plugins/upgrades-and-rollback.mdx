@@ -13,15 +13,15 @@ A plugin never changes Valence's database. What it keeps lives in its own storag
 While it runs, nothing else reaches your plugin. Its pages and panels show that it is being updated, and its events, schedules and webhooks wait until the conversion finishes, so nothing reads half converted data. The Plugins panel shows it as **Updating**.
 
 ```ts
-import { definePlugin } from '@ValenceSDK/host/definePlugin';
+import { definePlugin } from "@ValenceSDK/host/definePlugin";
 
 definePlugin({
   onUpgraded: async ({ valence }, { from }) => {
-    if (from.startsWith('1.')) {
-      for (const key of await valence.storage.keys('watched:')) {
+    if (from.startsWith("1.")) {
+      for (const key of await valence.storage.keys("watched:")) {
         const kept = await valence.storage.get(key);
 
-        if (typeof kept === 'number') {
+        if (typeof kept === "number") {
           await valence.storage.set(key, { episodes: kept, syncedAt: null });
         }
       }

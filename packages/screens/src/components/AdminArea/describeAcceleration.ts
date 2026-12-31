@@ -1,9 +1,9 @@
-import { accelerationOptions } from '@ValenceScreens/components/AdminArea/accelerationOptions';
-import { say } from '@ValenceI18n/say';
+import { accelerationOptions } from "@ValenceScreens/components/AdminArea/accelerationOptions";
+import { t } from "@ValenceI18n/t";
 
 type Acceleration = {
   label: string;
-  tone: 'quiet' | 'warning' | 'danger';
+  tone: "quiet" | "warning" | "danger";
   detail: string;
 };
 
@@ -27,44 +27,44 @@ const nameOf = (id: string): string =>
  * @returns What to call it, how alarming it is, and what it means in practice.
  */
 const describeAcceleration = (forced: string, probed: string[]): Acceleration => {
-  if (forced === 'none') {
+  if (forced === "none") {
     return {
-      label: say('screens.adminArea.describeAcceleration.softwareOnlyForced'),
-      tone: 'warning',
-      detail: say('screens.adminArea.describeAcceleration.hardwareEncodingIsTurnedOffSo'),
+      label: t("screens.adminArea.describeAcceleration.softwareOnlyForced"),
+      tone: "warning",
+      detail: t("screens.adminArea.describeAcceleration.hardwareEncodingIsTurnedOffSo"),
     };
   }
 
-  if (forced !== '') {
+  if (forced !== "") {
     const name = nameOf(forced);
     const isUnverified = !probed.includes(forced);
 
     return {
-      label: say('screens.adminArea.describeAcceleration.nameForced', { name }),
-      tone: isUnverified ? 'danger' : 'quiet',
+      label: t("screens.adminArea.describeAcceleration.nameForced", { name }),
+      tone: isUnverified ? "danger" : "quiet",
       detail: isUnverified
-        ? say('screens.adminArea.describeAcceleration.thisMachineNeverProvedItCan', { name })
-        : say('screens.adminArea.describeAcceleration.nameWasChosenRatherThanLeft', { name }),
+        ? t("screens.adminArea.describeAcceleration.thisMachineNeverProvedItCan", { name })
+        : t("screens.adminArea.describeAcceleration.nameWasChosenRatherThanLeft", { name }),
     };
   }
 
   if (probed.length === 0) {
     return {
-      label: say('common.softwareOnly'),
-      tone: 'quiet',
-      detail: say('screens.adminArea.describeAcceleration.thisMachineProvedNoHardwareEncoder'),
+      label: t("common.softwareOnly"),
+      tone: "quiet",
+      detail: t("screens.adminArea.describeAcceleration.thisMachineProvedNoHardwareEncoder"),
     };
   }
 
   const names = probed.map((id) => nameOf(id));
 
   return {
-    label: say('screens.adminArea.describeAcceleration.valueAutomatic', {
-      value: names.join(', '),
+    label: t("screens.adminArea.describeAcceleration.valueAutomatic", {
+      value: names.join(", "),
     }),
-    tone: 'quiet',
-    detail: say('screens.adminArea.describeAcceleration.valenceUsesWhicheverBackendTheMachine', {
-      value: names.join(' and '),
+    tone: "quiet",
+    detail: t("screens.adminArea.describeAcceleration.valenceUsesWhicheverBackendTheMachine", {
+      value: names.join(" and "),
     }),
   };
 };

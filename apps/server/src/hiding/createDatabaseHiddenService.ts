@@ -1,13 +1,13 @@
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { randomUUID } from 'node:crypto';
-import { and, desc, eq, isNotNull } from 'drizzle-orm';
-import { coverEpisodesOf } from '@ValenceServer/library/coverEpisodesOf';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { hidden, library, mediaItem, series } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { Hidden, HiddenKind } from '@ValenceContracts/schemas/Hidden';
-import type { HiddenService, HiddenSubject } from '@ValenceServer/hiding/HiddenService';
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { randomUUID } from "node:crypto";
+import { and, desc, eq, isNotNull, sql } from "drizzle-orm";
+import { coverEpisodesOf } from "@ValenceServer/library/coverEpisodesOf";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { hidden, library, mediaItem, series } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { Hidden, HiddenKind } from "@ValenceContracts/schemas/Hidden";
+import type { HiddenService, HiddenSubject } from "@ValenceServer/hiding/HiddenService";
 
 const LIMIT = 500;
 
@@ -18,7 +18,7 @@ const LIMIT = 500;
  * @returns The column that carries it.
  */
 const columnFor = (kind: HiddenKind) =>
-  kind === 'item' ? hidden.mediaItemId : kind === 'series' ? hidden.seriesId : hidden.libraryId;
+  kind === "item" ? hidden.mediaItemId : kind === "series" ? hidden.seriesId : hidden.libraryId;
 
 /**
  * What somebody has hidden, and the two gestures that change it.
@@ -39,13 +39,13 @@ const createDatabaseHiddenService = (db: AnyValenceDatabase): HiddenService => {
    */
   const exists = async (subject: HiddenSubject): Promise<boolean> => {
     const rows =
-      subject.kind === 'item'
+      subject.kind === "item"
         ? await db
             .select({ id: mediaItem.id })
             .from(mediaItem)
             .where(eq(mediaItem.id, subject.subjectId))
             .limit(1)
-        : subject.kind === 'series'
+        : subject.kind === "series"
           ? await db
               .select({ id: series.id })
               .from(series)
@@ -77,7 +77,13 @@ const createDatabaseHiddenService = (db: AnyValenceDatabase): HiddenService => {
         .from(hidden)
         .leftJoin(mediaItem, and(eq(mediaItem.id, hidden.mediaItemId), isStillThere()))
         .leftJoin(series, eq(series.id, hidden.seriesId))
-        .leftJoin(library, eq(library.id, hidden.libraryId))
+        .leftJoin(
+          library,
+          eq(
+            library.id,
+            sql`coalesce(${hidden.libraryId}, ${mediaItem.libraryId}, ${series.libraryId})`,
+          ),
+        )
         .where(eq(hidden.profileId, profileId))
         .orderBy(desc(hidden.hiddenAt))
         .limit(LIMIT);
@@ -90,11 +96,11 @@ const createDatabaseHiddenService = (db: AnyValenceDatabase): HiddenService => {
       return rows.flatMap((row): Hidden[] => {
         const found =
           row.mediaItemId !== null
-            ? { kind: 'item' as const, subjectId: row.mediaItemId, title: row.itemTitle }
+            ? { kind: "item" as const, subjectId: row.mediaItemId, title: row.itemTitle }
             : row.seriesId !== null
-              ? { kind: 'series' as const, subjectId: row.seriesId, title: row.seriesTitle }
+              ? { kind: "series" as const, subjectId: row.seriesId, title: row.seriesTitle }
               : row.libraryId !== null
-                ? { kind: 'library' as const, subjectId: row.libraryId, title: row.libraryName }
+                ? { kind: "library" as const, subjectId: row.libraryId, title: row.libraryName }
                 : null;
 
         if (found === null || found.title === null) {
@@ -108,13 +114,13 @@ const createDatabaseHiddenService = (db: AnyValenceDatabase): HiddenService => {
             title: found.title,
             hiddenAt: row.hiddenAt.toISOString(),
             artworkMediaId:
-              found.kind === 'item'
+              found.kind === "item"
                 ? found.subjectId
-                : found.kind === 'series'
+                : found.kind === "series"
                   ? (covers.get(found.subjectId) ?? null)
                   : null,
-            libraryKind: found.kind === 'library' ? row.libraryKind : null,
-            libraryFlavour: found.kind === 'library' ? row.libraryFlavour : null,
+            libraryKind: row.libraryKind,
+            libraryFlavour: row.libraryFlavour,
           },
         ];
       });
@@ -132,9 +138,9 @@ const createDatabaseHiddenService = (db: AnyValenceDatabase): HiddenService => {
           {
             id: randomUUID(),
             profileId,
-            mediaItemId: subject.kind === 'item' ? subject.subjectId : null,
-            seriesId: subject.kind === 'series' ? subject.subjectId : null,
-            libraryId: subject.kind === 'library' ? subject.subjectId : null,
+            mediaItemId: subject.kind === "item" ? subject.subjectId : null,
+            seriesId: subject.kind === "series" ? subject.subjectId : null,
+            libraryId: subject.kind === "library" ? subject.subjectId : null,
             hiddenAt: new Date(),
           },
         ],

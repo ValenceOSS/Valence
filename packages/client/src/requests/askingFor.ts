@@ -1,12 +1,12 @@
-import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import type { CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
-import { askedBookIdOf } from '@ValenceClient/requests/askedBookIdOf';
+import { isBookRequest } from "@ValenceContracts/functions/isBookRequest";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import type { CatalogueTitleDetail } from "@ValenceContracts/schemas/CatalogueTitle";
+import { askedBookIdOf } from "@ValenceClient/requests/askedBookIdOf";
 import type {
   BookFormat,
   MediaRequestAsk,
   ReleaseType,
-} from '@ValenceContracts/schemas/MediaRequest';
+} from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * What to ask for a title as it stands: a film as it is, a series with the seasons chosen and
@@ -27,13 +27,13 @@ const askingFor = (
   seasons: number[] | null,
   releaseTypes: ReleaseType[],
   followsNewSeasons = true,
-  bookFormats: readonly BookFormat[] = ['ebook'],
+  bookFormats: readonly BookFormat[] = ["ebook"],
   isWholeSeries = false,
 ): MediaRequestAsk =>
   isBookRequest(title.kind) && isWholeSeries && (title.series ?? null) !== null
     ? {
-        kind: 'bookSeries',
-        seriesAsin: title.series?.asin ?? '',
+        kind: "bookSeries",
+        seriesAsin: title.series?.asin ?? "",
         bookFormats: [...bookFormats],
       }
     : isBookRequest(title.kind)
@@ -46,12 +46,12 @@ const askingFor = (
         ? {
             kind: title.kind,
             musicBrainzId: title.musicBrainzId ?? title.id,
-            ...(title.kind === 'artist' ? { releaseTypes } : {}),
+            ...(title.kind === "artist" ? { releaseTypes } : {}),
           }
         : {
             kind: title.kind,
             tmdbId: Number(title.id),
-            ...(title.kind === 'series' ? { seasons, followsNewSeasons } : {}),
+            ...(title.kind === "series" ? { seasons, followsNewSeasons } : {}),
           };
 
 export { askingFor };

@@ -3,7 +3,7 @@ type TwoFactorSetupProps = {
   onChanged: () => void;
 };
 
-type SetupStage = 'idle' | 'confirmPassword' | 'showSecret' | 'disable';
+type SetupStage = "idle" | "confirmPassword" | "showSecret" | "disable";
 
 type Enrollment = {
   totpURI: string;

@@ -1,7 +1,7 @@
 type AgeRatingProps = {
   certification: string;
   region: string;
-  size?: 'sm' | 'md';
+  size?: "sm" | "md";
   className?: string;
 };
 

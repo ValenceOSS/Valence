@@ -1,13 +1,13 @@
-import { Pause, Play } from '@keyline-icons/react-native/fill';
-import { useEffect, useState } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
-import { usePreview } from '@ValenceClient/music/usePreview';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { APreviewButtonProps } from './APreviewButton.types';
-import { say } from '@ValenceI18n/say';
+import { Pause, Play } from "@keyline-icons/react-native/fill";
+import { useEffect, useState } from "react";
+import { Animated, Easing, StyleSheet, View } from "react-native";
+import { usePreview } from "@ValenceClient/music/usePreview";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { APreviewButtonProps } from "./APreviewButton.types";
+import { t } from "@ValenceI18n/t";
 
 const NUMBER_EDGE = 30;
 
@@ -23,32 +23,32 @@ const AT_A_STEADY_PACE = Easing.bezier(0, 0, 1, 1);
 
 const styles = StyleSheet.create({
   cover: {
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    alignItems: "center",
+    backgroundColor: "rgba(0, 0, 0, 0.45)",
     bottom: 0,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
-  mark: { position: 'absolute' },
+  mark: { position: "absolute" },
   number: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: NUMBER_EDGE / 2,
     borderWidth: 1,
     height: NUMBER_EDGE,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
     width: NUMBER_EDGE,
   },
   played: {
     bottom: 0,
     height: 3,
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
-    transformOrigin: 'left',
+    transformOrigin: "left",
   },
 });
 
@@ -102,8 +102,8 @@ const APreviewButton = ({ src, title, over, otherwise = null }: APreviewButtonPr
     return otherwise;
   }
 
-  const isOnCover = over === 'cover';
-  const ink = isOnCover ? '#ffffff' : colours.text;
+  const isOnCover = over === "cover";
+  const ink = isOnCover ? "#ffffff" : colours.text;
   const size = isOnCover ? 16 : 12;
   const markOf = (isShownWhilePlaying: boolean) => {
     const range = isShownWhilePlaying ? [0, 1] : [1, 0];
@@ -129,8 +129,8 @@ const APreviewButton = ({ src, title, over, otherwise = null }: APreviewButtonPr
       fills={isOnCover}
       label={
         preview.isPlaying
-          ? say('screens.previewButton.stopThePreviewOf', { title })
-          : say('screens.previewButton.playAPreviewOf', { title })
+          ? t("screens.previewButton.stopThePreviewOf", { title })
+          : t("screens.previewButton.playAPreviewOf", { title })
       }
       isChosen={preview.isPlaying}
       onPress={preview.toggle}
@@ -164,6 +164,6 @@ const APreviewButton = ({ src, title, over, otherwise = null }: APreviewButtonPr
   );
 };
 
-APreviewButton.displayName = 'APreviewButton';
+APreviewButton.displayName = "APreviewButton";
 
 export { APreviewButton };

@@ -1,8 +1,8 @@
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Heart as HeartIcon } from '@keyline-icons/react';
-import { Heart as HeartFilledIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import type { KeepHeartProps } from './KeepHeart.types';
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Heart as HeartIcon } from "@keyline-icons/react";
+import { Heart as HeartFilledIcon } from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import type { KeepHeartProps } from "./KeepHeart.types";
 
 /**
  * The heart on a keep button. Keeping something makes it jump and throw off a ring, so the press
@@ -20,14 +20,14 @@ const KeepHeart = ({ isKept, size }: KeepHeartProps) => {
     <span className="relative inline-flex">
       <AnimatePresence initial={false} mode="popLayout">
         <motion.span
-          key={isKept ? 'kept' : 'loose'}
+          key={isKept ? "kept" : "loose"}
           className="inline-flex"
           initial={isStill ? false : isKept ? { scale: 0.4 } : { scale: 0.8 }}
           animate={isStill ? { scale: 1 } : isKept ? { scale: [0.4, 1.35, 0.92, 1] } : { scale: 1 }}
           transition={
             isKept
-              ? { duration: 0.45, times: [0, 0.45, 0.75, 1], ease: 'easeOut' }
-              : { type: 'spring', stiffness: 500, damping: 30 }
+              ? { duration: 0.45, times: [0, 0.45, 0.75, 1], ease: "easeOut" }
+              : { type: "spring", stiffness: 500, damping: 30 }
           }
         >
           <Icon of={HeartIcon} whenActive={HeartFilledIcon} isActive={isKept} size={size} />
@@ -43,7 +43,7 @@ const KeepHeart = ({ isKept, size }: KeepHeartProps) => {
             initial={{ scale: 0.6, opacity: 0.7 }}
             animate={{ scale: 2.2, opacity: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
           />
         ) : null}
       </AnimatePresence>
@@ -51,6 +51,6 @@ const KeepHeart = ({ isKept, size }: KeepHeartProps) => {
   );
 };
 
-KeepHeart.displayName = 'KeepHeart';
+KeepHeart.displayName = "KeepHeart";
 
 export { KeepHeart };

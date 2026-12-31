@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { Dialog } from "@ValenceUI/Dialog";
+import { DialogContent } from "@ValenceUI/DialogContent";
+import { DialogFooter } from "@ValenceUI/DialogFooter";
+import { DialogTitle } from "@ValenceUI/DialogTitle";
 
 /**
  * A button that opens a real dialog, with a title, some content and a footer that closes it, so the
@@ -36,13 +36,13 @@ const DialogDemo = () => {
         </DialogContent>
         <DialogFooter
           dismiss={{ onChoose: close }}
-          confirm={{ label: 'Add library', onChoose: close }}
+          confirm={{ label: "Add library", onChoose: close }}
         />
       </Dialog>
     </>
   );
 };
 
-DialogDemo.displayName = 'DialogDemo';
+DialogDemo.displayName = "DialogDemo";
 
 export { DialogDemo };

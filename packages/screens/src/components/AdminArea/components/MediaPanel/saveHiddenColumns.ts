@@ -5,7 +5,7 @@
  */
 const saveHiddenColumns = (hidden: readonly string[]): void => {
   try {
-    window.localStorage.setItem('valence.mediaHiddenColumns', JSON.stringify(hidden));
+    window.localStorage.setItem("valence.mediaHiddenColumns", JSON.stringify(hidden));
   } catch {}
 };
 

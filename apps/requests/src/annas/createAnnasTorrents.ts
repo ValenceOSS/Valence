@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { torrentKeyOf } from '@ValenceRequests/annas/torrentKeyOf';
-import type { AnnasTorrent } from '@ValenceRequests/annas/AnnasTorrent';
+import { z } from "zod";
+import { torrentKeyOf } from "@ValenceRequests/annas/torrentKeyOf";
+import type { AnnasTorrent } from "@ValenceRequests/annas/AnnasTorrent";
 
 type TorrentListFetch = (
   url: string,
@@ -38,7 +38,7 @@ const createAnnasTorrents = (fetch: TorrentListFetch, now: () => number = Date.n
     }
 
     const answer = await fetch(`${origin}/dyn/torrents.json`, {
-      headers: { accept: 'application/json' },
+      headers: { accept: "application/json" },
       signal: AbortSignal.timeout(WAIT_MS),
     });
     const read = TorrentListSchema.safeParse(await answer.json().catch(() => null));

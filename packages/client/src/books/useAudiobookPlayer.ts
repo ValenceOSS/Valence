@@ -1,9 +1,9 @@
-import { useCallback, useRef, useSyncExternalStore } from 'react';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
+import { useCallback, useRef, useSyncExternalStore } from "react";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
 import type {
   AudiobookPlayer,
   AudiobookPlayerState,
-} from '@ValenceClient/books/createAudiobookPlayer';
+} from "@ValenceClient/books/createAudiobookPlayer";
 
 type Following = {
   followsPosition?: boolean;

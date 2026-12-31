@@ -1,6 +1,6 @@
-import { AppState } from 'react-native';
-import { addNetworkStateListener } from 'expo-network';
-import { focusManager, onlineManager } from '@tanstack/react-query';
+import { AppState } from "react-native";
+import { addNetworkStateListener } from "expo-network";
+import { focusManager, onlineManager } from "@tanstack/react-query";
 
 /**
  * Tells the query cache when the app comes back from the background and when the phone comes back
@@ -9,8 +9,8 @@ import { focusManager, onlineManager } from '@tanstack/react-query';
  */
 const refetchWhenThePhoneWakes = (): void => {
   focusManager.setEventListener((isFocused) => {
-    const watching = AppState.addEventListener('change', (state) => {
-      isFocused(state !== 'background');
+    const watching = AppState.addEventListener("change", (state) => {
+      isFocused(state !== "background");
     });
 
     return () => {

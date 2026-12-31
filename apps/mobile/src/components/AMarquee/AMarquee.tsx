@@ -1,6 +1,6 @@
-import { Animated, ScrollView, StyleSheet } from 'react-native';
-import { useMarquee } from '@ValenceNative/motion/useMarquee';
-import type { AMarqueeProps } from './AMarquee.types';
+import { Animated, ScrollView, StyleSheet } from "react-native";
+import { useMarquee } from "@ValenceNative/motion/useMarquee";
+import type { AMarqueeProps } from "./AMarquee.types";
 
 const styles = StyleSheet.create({
   whole: { flexGrow: 0 },
@@ -36,6 +36,6 @@ const AMarquee = ({ children }: AMarqueeProps) => {
   );
 };
 
-AMarquee.displayName = 'AMarquee';
+AMarquee.displayName = "AMarquee";
 
 export { AMarquee };

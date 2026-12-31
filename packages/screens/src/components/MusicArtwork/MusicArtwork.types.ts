@@ -1,12 +1,12 @@
-import type { MediaCardOrigin } from '@ValenceUI/MediaCard.types';
+import type { CardOrigin } from "@ValenceScreens/linking/CardOrigin";
 
 type MusicArtworkProps = {
   src: string | null;
   label: string;
-  shape?: 'square' | 'round' | 'row';
+  shape?: "square" | "round" | "row";
   isLifted?: boolean;
   travelsAs?: string;
-  origin?: MediaCardOrigin;
+  origin?: CardOrigin;
   className?: string;
 };
 

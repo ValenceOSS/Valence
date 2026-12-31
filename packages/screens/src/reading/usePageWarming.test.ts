@@ -1,11 +1,11 @@
-import { renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { usePageWarming } from './usePageWarming';
+import { renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { usePageWarming } from "./usePageWarming";
 
 const asked: string[] = [];
 
 class FakeImage {
-  decoding = '';
+  decoding = "";
 
   onload: (() => void) | null = null;
 
@@ -21,7 +21,7 @@ class FakeImage {
 
 beforeEach(() => {
   asked.length = 0;
-  vi.stubGlobal('Image', FakeImage);
+  vi.stubGlobal("Image", FakeImage);
 });
 
 afterEach(() => {
@@ -30,8 +30,8 @@ afterEach(() => {
 
 const urlFor = (page: number): string => `/page/${page.toString()}`;
 
-describe('usePageWarming', () => {
-  it('fetches the page somebody is on and the ones just after it first', async () => {
+describe("usePageWarming", () => {
+  it("fetches the page somebody is on and the ones just after it first", async () => {
     renderHook(() => {
       usePageWarming(2, 10, urlFor);
     });
@@ -43,10 +43,10 @@ describe('usePageWarming', () => {
       { timeout: 5_000 },
     );
 
-    expect(asked.slice(0, 4)).toEqual(['/page/2', '/page/3', '/page/4', '/page/1']);
+    expect(asked.slice(0, 4)).toEqual(["/page/2", "/page/3", "/page/4", "/page/1"]);
   });
 
-  it('fetches every page of a short chapter, and each only once', async () => {
+  it("fetches every page of a short chapter, and each only once", async () => {
     const { rerender } = renderHook(
       ({ centre }) => {
         usePageWarming(centre, 6, urlFor);
@@ -66,7 +66,7 @@ describe('usePageWarming', () => {
     expect(asked).toHaveLength(6);
   });
 
-  it('keeps to a window of a long chapter rather than all of it', async () => {
+  it("keeps to a window of a long chapter rather than all of it", async () => {
     renderHook(() => {
       usePageWarming(500, 1000, urlFor);
     });
@@ -78,6 +78,6 @@ describe('usePageWarming', () => {
       { timeout: 5_000 },
     );
 
-    expect(asked).not.toContain('/page/999');
+    expect(asked).not.toContain("/page/999");
   });
 });

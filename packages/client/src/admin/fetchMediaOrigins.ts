@@ -1,7 +1,7 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { MediaOriginsSchema } from '@ValenceContracts/schemas/MediaOrigin';
-import type { MediaOrigin } from '@ValenceContracts/schemas/MediaOrigin';
-import { say } from '@ValenceI18n/say';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { MediaOriginsSchema } from "@ValenceContracts/schemas/MediaOrigin";
+import type { MediaOrigin } from "@ValenceContracts/schemas/MediaOrigin";
+import { t } from "@ValenceI18n/t";
 
 const MOST_AT_ONCE = 500;
 
@@ -21,12 +21,12 @@ const fetchMediaOrigins = async (
       async (_, at) =>
         MediaOriginsSchema.parse(
           await changeOnServer(
-            '/api/admin/files/origins',
+            "/api/admin/files/origins",
             {
-              method: 'POST',
+              method: "POST",
               json: { paths: paths.slice(at * MOST_AT_ONCE, (at + 1) * MOST_AT_ONCE) },
             },
-            say('client.admin.fetchMediaOrigins.whereTheFilesCameFromCouldNot'),
+            t("client.admin.fetchMediaOrigins.whereTheFilesCameFromCouldNot"),
           ),
         ).origins,
     ),

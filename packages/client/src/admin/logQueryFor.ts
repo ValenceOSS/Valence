@@ -1,6 +1,6 @@
-import { logRangeStart } from './logRanges';
-import type { LogView } from './logView.types';
-import type { LogFacetsQuery, LogHistogramQuery, LogQuery } from '@ValenceContracts/schemas/Log';
+import { logRangeStart } from "./logRanges";
+import type { LogView } from "./logView.types";
+import type { LogFacetsQuery, LogHistogramQuery, LogQuery } from "@ValenceContracts/schemas/Log";
 
 const BARS = 48;
 

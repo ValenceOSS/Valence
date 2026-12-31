@@ -1,3 +1,3 @@
-const SHARED_ELSEWHERE = 'shared';
+const SHARED_ELSEWHERE = "shared";
 
 export { SHARED_ELSEWHERE };

@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 
-const HEALTH_PROBLEMS = ['unmatched', 'noArtwork', 'duplicate', 'unreadable'] as const;
+const HEALTH_PROBLEMS = ["unmatched", "noArtwork", "duplicate", "unreadable"] as const;
 
 const HealthProblemSchema = z.enum(HEALTH_PROBLEMS);
 
@@ -24,7 +24,7 @@ const UnreadableFileSchema = z.object({
   path: z.string(),
   libraryId: z.string(),
   libraryName: z.string(),
-  reason: SaidSchema,
+  reason: MessageSchema,
   atMs: z.number().int().nonnegative(),
   isFolder: z.boolean().default(false),
   sizeBytes: z.number().int().nonnegative().nullable().default(null),

@@ -1,0 +1,23 @@
+@keyframes v-dialog-step {
+  from {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+@keyframes v-dialog-step-back {
+  from {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+@keyframes v-dialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes v-cover-settle {
+  from {
+    scale: 1.08;
+    filter: blur(6px);
+  }
+}

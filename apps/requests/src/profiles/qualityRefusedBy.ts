@@ -1,12 +1,12 @@
-import { partsOfVideoQuality } from '@ValenceContracts/functions/partsOfVideoQuality';
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
+import { partsOfVideoQuality } from "@ValenceContracts/functions/partsOfVideoQuality";
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 import type {
   ParsedRelease,
   ReleaseSource,
   Resolution,
-} from '@ValenceContracts/schemas/ParsedRelease';
+} from "@ValenceContracts/schemas/ParsedRelease";
 
-const CINEMA: ReadonlySet<ReleaseSource> = new Set(['telesync', 'cam']);
+const CINEMA: ReadonlySet<ReleaseSource> = new Set(["telesync", "cam"]);
 
 /**
  * What about a video plainly makes it something a profile does not take: a recording made in a
@@ -22,10 +22,10 @@ const CINEMA: ReadonlySet<ReleaseSource> = new Set(['telesync', 'cam']);
  * @returns The quality it is refused for, or null where nothing known rules it out.
  */
 const qualityRefusedBy = (
-  quality: Partial<Pick<ParsedRelease, 'resolution' | 'source'>>,
+  quality: Partial<Pick<ParsedRelease, "resolution" | "source">>,
   profile: QualityProfile,
 ): Resolution | ReleaseSource | null => {
-  if (profile.kind !== 'video') {
+  if (profile.kind !== "video") {
     return null;
   }
 

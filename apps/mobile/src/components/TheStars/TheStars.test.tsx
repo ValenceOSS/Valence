@@ -1,20 +1,55 @@
-import { render } from '@testing-library/react-native';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { TheStars } from './TheStars';
+import { fireEvent, render } from "@testing-library/react-native";
+import { fetchHouseholdRating } from "@ValenceClient/library/fetchRatings";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { t } from "@ValenceI18n/t";
+import { TheStars } from "./TheStars";
+
+jest.mock("@ValenceClient/library/fetchRatings", () => ({
+  ...jest.requireActual<object>("@ValenceClient/library/fetchRatings"),
+  fetchHouseholdRating: jest.fn(),
+}));
+
+const mockRate = jest.fn();
+
+jest.mock("@ValenceClient/library/useRate", () => ({
+  useRate: () => mockRate,
+}));
 
 beforeEach(() => {
+  mockRate.mockReset();
   installPlatform(aFakePlatform());
+  jest.mocked(fetchHouseholdRating).mockResolvedValue({ average: 4.2, count: 3 });
 });
 
-describe('TheStars', () => {
-  it('offers one to five stars', async () => {
-    const drawn = await render(<TheStars subject={{ mediaId: 'arrival' }} />, {
+describe("TheStars", () => {
+  it("draws no headings in a line beside another rating, still saying which stars are yours", async () => {
+    const drawn = await render(<TheStars subject={{ mediaId: "arrival" }} isInline />, {
       wrapper: CacheScope,
     });
 
-    expect(drawn.getByRole('button', { name: '1 star' })).toBeTruthy();
-    expect(drawn.getByRole('button', { name: '5 stars' })).toBeTruthy();
+    expect(await drawn.findByText("4.2")).toBeTruthy();
+    expect(drawn.queryByText(t("screens.ratingPanel.household"))).toBeNull();
+    expect(drawn.queryByText(t("phone.theStars.personalRating"))).toBeNull();
+    expect(drawn.getByLabelText(t("phone.theStars.personalRating"))).toBeTruthy();
+    expect(drawn.getByRole("button", { name: t("common.count.stars", { count: 5 }) })).toBeTruthy();
+  });
+
+  it("is one control a screen reader turns up and down, saying the stars given", async () => {
+    const drawn = await render(<TheStars subject={{ mediaId: "arrival" }} isInline />, {
+      wrapper: CacheScope,
+    });
+    const control = drawn.getByRole("adjustable", { name: t("phone.theStars.personalRating") });
+
+    expect(control).toHaveAccessibilityValue({ text: t("phone.theStars.notRated") });
+
+    await fireEvent(control, "accessibilityAction", { nativeEvent: { actionName: "increment" } });
+
+    expect(mockRate).toHaveBeenLastCalledWith({ mediaId: "arrival" }, 1);
+
+    await fireEvent(control, "accessibilityAction", { nativeEvent: { actionName: "decrement" } });
+
+    expect(mockRate).toHaveBeenLastCalledWith({ mediaId: "arrival" }, null);
   });
 });

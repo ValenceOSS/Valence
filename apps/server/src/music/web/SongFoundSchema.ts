@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const SongFoundSchema = z.object({
   trackId: z.number().int().positive().nullable(),

@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { HttpsUrlSchema } from '@ValenceSDK/manifest/HttpsUrlSchema';
+import { z } from "zod";
+import { HttpsUrlSchema } from "@ValenceSDK/manifest/HttpsUrlSchema";
 
 const RemoteFileSchema = z.object({
   name: z
@@ -8,10 +8,10 @@ const RemoteFileSchema = z.object({
     .max(500)
     .refine(
       (name) =>
-        !name.startsWith('/') &&
-        !name.includes('\\') &&
-        name.split('/').every((part) => part !== '' && part !== '.' && part !== '..'),
-      'A file name is a path inside the download, with no leading slash and no . or .. parts',
+        !name.startsWith("/") &&
+        !name.includes("\\") &&
+        name.split("/").every((part) => part !== "" && part !== "." && part !== ".."),
+      "A file name is a path inside the download, with no leading slash and no . or .. parts",
     ),
   sizeBytes: z.number().int().nonnegative(),
   url: HttpsUrlSchema,

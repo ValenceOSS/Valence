@@ -1,6 +1,6 @@
-import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
-import type { PictureLimits } from '@ValenceServer/profiles/whatIsWrongWithThePicture';
-import type { Picture, PictureStore } from '@ValenceServer/pictures/PictureStore';
+import { PICTURE_LIMITS } from "@ValenceContracts/constants/PICTURE_LIMITS";
+import type { PictureLimits } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
+import type { Picture, PictureStore } from "@ValenceServer/pictures/PictureStore";
 
 type Splashscreen = Picture;
 

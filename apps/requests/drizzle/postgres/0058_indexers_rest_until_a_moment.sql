@@ -1,0 +1,1 @@
+ALTER TABLE "valence_requests"."indexer" ADD COLUMN "rests_until" timestamp with time zone;

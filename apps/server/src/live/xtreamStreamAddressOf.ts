@@ -1,4 +1,4 @@
-import type { XtreamLogin, XtreamStreamFormat } from '@ValenceContracts/schemas/LiveTv';
+import type { XtreamLogin, XtreamStreamFormat } from "@ValenceContracts/schemas/LiveTv";
 
 /**
  * Where an Xtream provider sends one live channel, as MPEG-TS or as HLS, which the media service
@@ -12,8 +12,8 @@ import type { XtreamLogin, XtreamStreamFormat } from '@ValenceContracts/schemas/
 const xtreamStreamAddressOf = (
   login: XtreamLogin,
   streamId: string,
-  format: XtreamStreamFormat = 'ts',
+  format: XtreamStreamFormat = "ts",
 ): string =>
-  `${login.address}/live/${encodeURIComponent(login.username)}/${encodeURIComponent(login.password)}/${encodeURIComponent(streamId)}.${format === 'hls' ? 'm3u8' : 'ts'}`;
+  `${login.address}/live/${encodeURIComponent(login.username)}/${encodeURIComponent(login.password)}/${encodeURIComponent(streamId)}.${format === "hls" ? "m3u8" : "ts"}`;
 
 export { xtreamStreamAddressOf };

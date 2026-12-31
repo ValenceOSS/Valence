@@ -1,8 +1,8 @@
-import { ENGINE_CONTAINERS } from './ENGINE_CONTAINERS';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { EngineSupport } from './EngineSupport';
+import { ENGINE_CONTAINERS } from "./ENGINE_CONTAINERS";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { EngineSupport } from "./EngineSupport";
 
-const TONE_MAPPED_RANGES = ['HDR10', 'HDR10Plus', 'HLG'] as const;
+const TONE_MAPPED_RANGES = ["HDR10", "HDR10Plus", "HLG"] as const;
 
 const TALLEST_MPEG2 = 576;
 
@@ -45,7 +45,7 @@ const withTheEngine = (
     film.isHdr
       ? unionOf(support.remuxVideoCodecs, toneMapped)
       : unionOf(support.videoCodecs, support.remuxVideoCodecs)
-  ).filter((codec) => codec !== 'mpeg2' || !isTooTallForMpeg2);
+  ).filter((codec) => codec !== "mpeg2" || !isTooTallForMpeg2);
   const tenBit = film.isHdr
     ? unionOf(support.remuxTenBitVideoCodecs, toneMapped)
     : unionOf(support.tenBitVideoCodecs, support.remuxTenBitVideoCodecs);

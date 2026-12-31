@@ -1,7 +1,8 @@
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import type { PodcastShowShelfProps } from './PodcastShowShelf.types';
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import type { PodcastShowShelfProps } from "./PodcastShowShelf.types";
 
 /**
  * A row of podcasts, or a grid of them, each its artwork with its name and who makes it, opening
@@ -17,7 +18,7 @@ const PodcastShowShelf = ({
   heading,
   about,
   shows,
-  layout = 'rail',
+  layout = "rail",
   action,
 }: PodcastShowShelfProps) => {
   const { open } = useMusicNavigation();
@@ -31,15 +32,13 @@ const PodcastShowShelf = ({
       tiles={shows.map((show) => ({
         key: show.key,
         tile: (
-          <MediaCard
+          <MusicTile
             title={show.title}
-            subtitle={show.author ?? show.genre ?? ''}
-            shape="square"
-            {...(show.artworkUrl === null ? {} : { imageUrl: show.artworkUrl })}
-            onSelect={() => {
-              open({ kind: 'podcast', id: show.key });
+            detail={show.author ?? show.genre ?? ""}
+            artwork={<MusicArtwork src={show.artworkUrl} label={show.title} />}
+            onOpen={() => {
+              open({ kind: "podcast", id: show.key });
             }}
-            className="w-full"
           />
         ),
       }))}
@@ -47,6 +46,6 @@ const PodcastShowShelf = ({
   );
 };
 
-PodcastShowShelf.displayName = 'PodcastShowShelf';
+PodcastShowShelf.displayName = "PodcastShowShelf";
 
 export { PodcastShowShelf };

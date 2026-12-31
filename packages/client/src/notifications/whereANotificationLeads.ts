@@ -1,4 +1,4 @@
-import { readMusicView } from '@ValenceClient/music/musicView';
+import { readMusicView } from "@ValenceClient/music/musicView";
 
 const A_TITLE = /[?&]item=([^&#]+)/u;
 
@@ -20,11 +20,11 @@ const A_MUSIC_VIEW = /[?&]listen=([^&#]+)/u;
 const readLead = (
   link: string | null,
 ):
-  | { kind: 'title'; mediaId: string }
-  | { kind: 'album'; albumId: string }
-  | { kind: 'playlist'; playlistId: string; isRequestingMissing?: boolean }
-  | { kind: 'series'; seriesId: string }
-  | { kind: 'book'; bookId: string }
+  | { kind: "title"; mediaId: string }
+  | { kind: "album"; albumId: string }
+  | { kind: "playlist"; playlistId: string; isRequestingMissing?: boolean }
+  | { kind: "series"; seriesId: string }
+  | { kind: "book"; bookId: string }
   | null => {
   const listening =
     link !== null && /^\/(?:music|audio)\?/u.test(link) ? A_MUSIC_VIEW.exec(link)?.[1] : undefined;
@@ -32,38 +32,38 @@ const readLead = (
   if (listening !== undefined) {
     const view = readMusicView(decodeURIComponent(listening));
 
-    return view.kind === 'album'
-      ? { kind: 'album', albumId: view.id }
-      : view.kind === 'playlist'
+    return view.kind === "album"
+      ? { kind: "album", albumId: view.id }
+      : view.kind === "playlist"
         ? {
-            kind: 'playlist',
+            kind: "playlist",
             playlistId: view.id,
             ...(view.isRequestingMissing === true ? { isRequestingMissing: true } : {}),
           }
         : null;
   }
 
-  if (link === null || !link.startsWith('/?')) {
+  if (link === null || !link.startsWith("/?")) {
     return null;
   }
 
   const title = A_TITLE.exec(link)?.[1];
 
   if (title !== undefined) {
-    return { kind: 'title', mediaId: decodeURIComponent(title) };
+    return { kind: "title", mediaId: decodeURIComponent(title) };
   }
 
   const book = A_BOOK.exec(link)?.[1];
 
   if (book !== undefined) {
-    return { kind: 'book', bookId: decodeURIComponent(book) };
+    return { kind: "book", bookId: decodeURIComponent(book) };
   }
 
   const programme = A_PROGRAMME.exec(link)?.[1];
 
   return programme === undefined
     ? null
-    : { kind: 'series', seriesId: decodeURIComponent(programme) };
+    : { kind: "series", seriesId: decodeURIComponent(programme) };
 };
 
 /**

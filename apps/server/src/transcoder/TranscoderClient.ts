@@ -1,22 +1,22 @@
-import { HardwareSchema } from '@ValenceContracts/schemas/Hardware';
-import { HardwareTestReportSchema } from '@ValenceContracts/schemas/HardwareTestReport';
-import type { HardwareTestReport } from '@ValenceContracts/schemas/HardwareTestReport';
-import type { Hardware } from '@ValenceContracts/schemas/Hardware';
-import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
-import { Agent, fetch as undiciFetch, WebSocket as UndiciWebSocket } from 'undici';
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { TranscodeReuseSchema } from '@ValenceContracts/schemas/TranscodeReuse';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { SubtitleSettings } from '@ValenceContracts/schemas/SubtitleSettings';
-import { ToneMappingSchema } from '@ValenceContracts/schemas/ToneMapping';
+import { HardwareSchema } from "@ValenceContracts/schemas/Hardware";
+import { HardwareTestReportSchema } from "@ValenceContracts/schemas/HardwareTestReport";
+import type { HardwareTestReport } from "@ValenceContracts/schemas/HardwareTestReport";
+import type { Hardware } from "@ValenceContracts/schemas/Hardware";
+import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";
+import { Agent, fetch as undiciFetch, WebSocket as UndiciWebSocket } from "undici";
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { TranscodeReuseSchema } from "@ValenceContracts/schemas/TranscodeReuse";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { SubtitleSettings } from "@ValenceContracts/schemas/SubtitleSettings";
+import { ToneMappingSchema } from "@ValenceContracts/schemas/ToneMapping";
 import {
   TranscodeDeviceSchema,
   TranscodeDeviceVendorSchema,
-} from '@ValenceContracts/schemas/TranscodeDevice';
-import type { TranscodeDevice } from '@ValenceContracts/schemas/TranscodeDevice';
-import { PlaybackHardwareSchema } from '@ValenceContracts/schemas/PlaybackHardware';
-import type { WhenDevicesFull } from '@ValenceContracts/schemas/DevicePlacement';
+} from "@ValenceContracts/schemas/TranscodeDevice";
+import type { TranscodeDevice } from "@ValenceContracts/schemas/TranscodeDevice";
+import { PlaybackHardwareSchema } from "@ValenceContracts/schemas/PlaybackHardware";
+import type { WhenDevicesFull } from "@ValenceContracts/schemas/DevicePlacement";
 
 type HttpResponse = {
   ok: boolean;
@@ -111,14 +111,14 @@ const SessionResponseSchema = z.object({
   encodesVideo: z.boolean().default(false),
   encodedForKeyframes: z.boolean().default(false),
   toneMaps: z.boolean().optional(),
-  reuse: TranscodeReuseSchema.default('none'),
+  reuse: TranscodeReuseSchema.default("none"),
   dashManifest: z.string().min(1).optional(),
   hardware: PlaybackHardwareSchema.optional(),
 });
 
 const DevicesSchema = z.object({
   devices: z.array(
-    TranscodeDeviceSchema.extend({ vendor: TranscodeDeviceVendorSchema.catch('other') }),
+    TranscodeDeviceSchema.extend({ vendor: TranscodeDeviceVendorSchema.catch("other") }),
   ),
 });
 
@@ -147,14 +147,14 @@ const CapabilitiesSchema = z.object({
   rejected: z
     .array(
       z.object({
-        codec: z.string().default(''),
+        codec: z.string().default(""),
         encoder: z.string(),
         accel: z.string(),
         reason: z.string(),
       }),
     )
     .default([]),
-  toneMapping: ToneMappingSchema.default('unavailable'),
+  toneMapping: ToneMappingSchema.default("unavailable"),
   canBurnTextSubtitles: z.boolean().default(false),
   canBurnImageSubtitles: z.boolean().default(false),
   canWriteSubtitles: z.boolean().default(false),
@@ -163,7 +163,7 @@ const CapabilitiesSchema = z.object({
     .array(
       z.object({
         accel: z.string(),
-        shape: z.enum(['preview', 'sheet', 'transcode']),
+        shape: z.enum(["preview", "sheet", "transcode"]),
         bitDepth: z.number().int(),
         works: z.boolean(),
         reason: z.string().nullable().default(null),
@@ -173,10 +173,10 @@ const CapabilitiesSchema = z.object({
 });
 
 const KeyframesAheadSchema = z.object({
-  state: z.enum(['kept', 'read', 'later', 'skipped']),
+  state: z.enum(["kept", "read", "later", "skipped"]),
 });
 
-type KeyframesAhead = z.infer<typeof KeyframesAheadSchema>['state'] | 'unreadable';
+type KeyframesAhead = z.infer<typeof KeyframesAheadSchema>["state"] | "unreadable";
 
 const MeasuredLoudnessSchema = z.object({
   integratedLufs: z.number(),
@@ -209,18 +209,41 @@ const CreditFramesSchema = z.object({
   ),
 });
 
+const FaceSightingsSchema = z.object({
+  sightings: z.array(
+    z.object({
+      personId: z.string(),
+      seconds: z.number().nonnegative(),
+      likeness: z.number(),
+    }),
+  ),
+});
+
+const HeardSongsSchema = z.object({
+  heard: z.array(
+    z.object({
+      songId: z.string(),
+      startSeconds: z.number().nonnegative(),
+      endSeconds: z.number().nonnegative(),
+      landmarks: z.number().int().nonnegative(),
+    }),
+  ),
+});
+
 const SubtitleTrackSchema = z.object({ content: z.string() });
 
-const PictureSubtitleSchema = z.discriminatedUnion('state', [
-  z.object({ state: z.literal('ready'), content: z.string() }),
-  z.object({ state: z.literal('working') }),
-  z.object({ state: z.literal('unavailable') }),
+const SpokenSchema = z.object({ text: z.string() });
+
+const PictureSubtitleSchema = z.discriminatedUnion("state", [
+  z.object({ state: z.literal("ready"), content: z.string() }),
+  z.object({ state: z.literal("working") }),
+  z.object({ state: z.literal("unavailable") }),
 ]);
 
-const GeneratedSubtitleSchema = z.discriminatedUnion('state', [
-  z.object({ state: z.literal('ready'), content: z.string(), language: z.string().nullable() }),
-  z.object({ state: z.literal('working') }),
-  z.object({ state: z.literal('unavailable') }),
+const GeneratedSubtitleSchema = z.discriminatedUnion("state", [
+  z.object({ state: z.literal("ready"), content: z.string(), language: z.string().nullable() }),
+  z.object({ state: z.literal("working") }),
+  z.object({ state: z.literal("unavailable") }),
 ]);
 
 const FontListSchema = z.object({ names: z.array(z.string()) });
@@ -332,7 +355,27 @@ type CreditFramesRequest = {
   everyFrame?: boolean;
   correlationId?: string;
 };
-type CreditFrame = z.infer<typeof CreditFramesSchema>['frames'][number];
+type CreditFrame = z.infer<typeof CreditFramesSchema>["frames"][number];
+
+type FindFacesRequest = {
+  inputPath: MediaInput;
+  everySeconds: number;
+  people: readonly { id: string; photo: string }[];
+  correlationId?: string;
+};
+
+type FaceSighting = z.infer<typeof FaceSightingsSchema>["sightings"][number];
+
+type SoughtSong = { id: string } & ({ path: string } | { clip: string });
+
+type FindSongsRequest = {
+  inputPath: MediaInput;
+  audioStreamIndex?: number;
+  songs: readonly SoughtSong[];
+  correlationId?: string;
+};
+
+type HeardSong = z.infer<typeof HeardSongsSchema>["heard"][number];
 type TrickplayIndex = z.infer<typeof TrickplayIndexSchema>;
 
 type TrickplayRequest = {
@@ -361,9 +404,9 @@ type DownloadRequest = {
 type DownloadFile = z.infer<typeof DownloadFileSchema>;
 
 type RenditionAudioCarry =
-  | { kind: 'copy'; streamIndex: number }
+  | { kind: "copy"; streamIndex: number }
   | {
-      kind: 'encode';
+      kind: "encode";
       streamIndex: number;
       encoder: string;
       channels: number;
@@ -392,22 +435,22 @@ type SessionSpec = {
   segmentSeconds: number;
   hardwareAccel: string;
   video:
-    | { kind: 'copy' }
+    | { kind: "copy" }
     | {
-        kind: 'encode';
+        kind: "encode";
         encoder: string;
         maxBitrateKbps: number;
         maxWidth: number;
         maxHeight: number;
       };
   audio:
-    | { kind: 'copy' }
-    | { kind: 'encode'; encoder: string; channels: number; maxBitrateKbps: number };
+    | { kind: "copy" }
+    | { kind: "encode"; encoder: string; channels: number; maxBitrateKbps: number };
   sourceSize?: [number, number];
   sourceVideoCodec?: string;
   sourceRange?: string;
   sourceRangeBase?: string;
-  container?: 'fmp4' | 'mpegts';
+  container?: "fmp4" | "mpegts";
   needsIdrKeyframes?: boolean;
 };
 
@@ -478,20 +521,29 @@ type Transcoder = {
     signal?: AbortSignal,
   ) => Promise<KeyframesAhead>;
   creditFrames?: (request: CreditFramesRequest) => Promise<CreditFrame[]>;
+  findFaces?: (request: FindFacesRequest) => Promise<FaceSighting[]>;
+  findSongs?: (request: FindSongsRequest) => Promise<HeardSong[]>;
   readSubtitle: (request: {
     inputPath: MediaInput;
     streamIndex: number;
-    format?: 'webvtt' | 'ass';
+    format?: "webvtt" | "ass";
   }) => Promise<string>;
   readPictureSubtitle?: (request: {
     inputPath: MediaInput;
     streamIndex: number;
     language: string | null;
   }) => Promise<z.infer<typeof PictureSubtitleSchema>>;
+  hearMoment?: (request: {
+    inputPath: string;
+    startSeconds: number;
+    durationSeconds: number;
+    model: SubtitleSettings["whisperModel"];
+    language: string | null;
+  }) => Promise<string>;
   generateSubtitle?: (request: {
     inputPath: MediaInput;
     audioStreamIndex: number | null;
-    model: SubtitleSettings['whisperModel'];
+    model: SubtitleSettings["whisperModel"];
     language: string | null;
     translate: boolean;
   }) => Promise<z.infer<typeof GeneratedSubtitleSchema>>;
@@ -576,9 +628,9 @@ const LocatedFilesSchema = z.object({
 });
 
 type LocatedSessionFile =
-  | { kind: 'located'; files: string[]; contentType: string }
-  | { kind: 'bytes'; file: TranscoderStreamedFile }
-  | { kind: 'unlocatable' };
+  | { kind: "located"; files: string[]; contentType: string }
+  | { kind: "bytes"; file: TranscoderStreamedFile }
+  | { kind: "unlocatable" };
 
 type StreamFetchLike = (url: string, init?: HttpRequestInit) => Promise<StreamedResponse>;
 
@@ -590,7 +642,7 @@ type CreateTranscoderClientOptions = {
   beforeEachCall?: () => Promise<void>;
 };
 
-const UNIX_PREFIX = 'unix:';
+const UNIX_PREFIX = "unix:";
 
 /**
  * Splits a socket address into the socket to connect to and the URL to ask for over it, since a
@@ -680,7 +732,7 @@ class TranscoderError extends Error {
     readonly answer: string | null = null,
   ) {
     super(message);
-    this.name = 'TranscoderError';
+    this.name = "TranscoderError";
   }
 }
 
@@ -711,17 +763,17 @@ const refusalOf = async (path: string, response: HttpResponse): Promise<Transcod
  */
 const createTranscoderClient = ({
   baseUrl,
-  secret = '',
+  secret = "",
   fetchImpl,
   streamFetchImpl,
   beforeEachCall,
 }: CreateTranscoderClientOptions): TranscoderWithQueueControl => {
   const socketPath = readSocketPath(baseUrl);
-  const origin = socketPath === null ? baseUrl : 'http://transcoder.local';
-  const wsOrigin = origin.replace(/^http/, 'ws');
+  const origin = socketPath === null ? baseUrl : "http://transcoder.local";
+  const wsOrigin = origin.replace(/^http/, "ws");
   const wsDispatcher = socketPath === null ? undefined : new Agent({ connect: { socketPath } });
   const presenting: Record<string, string> =
-    secret === '' ? {} : { authorization: `Bearer ${secret}` };
+    secret === "" ? {} : { authorization: `Bearer ${secret}` };
 
   /**
    * Sends the shared secret with every request a fetcher makes, so no call can leave it off, and
@@ -730,7 +782,7 @@ const createTranscoderClient = ({
   const presentingTheSecret = <TResponse>(
     fetcher: (url: string, init?: HttpRequestInit) => Promise<TResponse>,
   ): ((url: string, init?: HttpRequestInit) => Promise<TResponse>) =>
-    secret === ''
+    secret === ""
       ? fetcher
       : (url, init) => fetcher(url, { ...init, headers: { ...init?.headers, ...presenting } });
 
@@ -778,14 +830,14 @@ const createTranscoderClient = ({
    */
   const wrapSocket = (socket: UndiciWebSocket): TranscoderSocket => ({
     onMessage: (handler) => {
-      socket.addEventListener('message', (event) => {
-        if (typeof event.data === 'string') {
+      socket.addEventListener("message", (event) => {
+        if (typeof event.data === "string") {
           handler(event.data);
         }
       });
     },
     onClose: (handler) => {
-      socket.addEventListener('close', () => {
+      socket.addEventListener("close", () => {
         handler();
       });
     },
@@ -814,19 +866,19 @@ const createTranscoderClient = ({
       }
 
       const onOpen = () => {
-        socket.removeEventListener('open', onOpen);
-        socket.removeEventListener('error', onError);
+        socket.removeEventListener("open", onOpen);
+        socket.removeEventListener("error", onError);
         resolve(wrapSocket(socket));
       };
 
       const onError = () => {
-        socket.removeEventListener('open', onOpen);
-        socket.removeEventListener('error', onError);
+        socket.removeEventListener("open", onOpen);
+        socket.removeEventListener("error", onError);
         resolve(null);
       };
 
-      socket.addEventListener('open', onOpen);
-      socket.addEventListener('error', onError);
+      socket.addEventListener("open", onOpen);
+      socket.addEventListener("error", onError);
     });
 
   /**
@@ -847,17 +899,17 @@ const createTranscoderClient = ({
 
     return {
       body: response.body,
-      contentType: response.headers.get('content-type') ?? fallbackContentType,
+      contentType: response.headers.get("content-type") ?? fallbackContentType,
       status: response.status,
-      contentRange: response.headers.get('content-range'),
-      contentLength: response.headers.get('content-length'),
+      contentRange: response.headers.get("content-range"),
+      contentLength: response.headers.get("content-length"),
     };
   };
 
   const postJson = (path: string, body: object): Promise<HttpResponse> =>
     call(path, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      method: "POST",
+      headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
     });
 
@@ -877,8 +929,8 @@ const createTranscoderClient = ({
 
   const postJsonAtOnce = (path: string, body: object): Promise<HttpResponse> =>
     askAtOnce(path, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      method: "POST",
+      headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
     });
 
@@ -902,8 +954,8 @@ const createTranscoderClient = ({
    */
   const postRender = async (path: string, body: object): Promise<HttpResponse> => {
     const response = await callSlowly(`${origin}${path}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      method: "POST",
+      headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
     });
 
@@ -916,24 +968,24 @@ const createTranscoderClient = ({
 
   const controlQueue: QueueControl = {
     setConcurrency: async (concurrency) => {
-      await postJsonAtOnce('/queue/concurrency', { concurrency });
+      await postJsonAtOnce("/queue/concurrency", { concurrency });
     },
     pause: async () => {
-      await postJsonAtOnce('/queue/pause', {});
+      await postJsonAtOnce("/queue/pause", {});
     },
     resume: async () => {
-      await postJsonAtOnce('/queue/resume', {});
+      await postJsonAtOnce("/queue/resume", {});
     },
     runNow: async (jobId) => {
       const response = await call2(`${origin}/queue/jobs/${jobId.toString()}/run-now`, {
-        method: 'POST',
+        method: "POST",
       });
 
       return response.ok;
     },
     stopJob: async (correlationId) =>
       RendersStoppedSchema.parse(
-        await (await postJsonAtOnce('/renders/stop', { correlationId })).json(),
+        await (await postJsonAtOnce("/renders/stop", { correlationId })).json(),
       ).stopped,
   };
 
@@ -953,15 +1005,15 @@ const createTranscoderClient = ({
     },
 
     probe: async (path) =>
-      MediaProbeSchema.parse(await (await postJson('/probe', { path })).json()),
+      MediaProbeSchema.parse(await (await postJson("/probe", { path })).json()),
 
     probeRemote: async (key) =>
-      MediaProbeSchema.parse(await (await postJson('/probe', { path: { remote: key } })).json()),
+      MediaProbeSchema.parse(await (await postJson("/probe", { path: { remote: key } })).json()),
 
     registerRemote: async (key, remote) => {
       await call(`/remote/${encodeURIComponent(key)}`, {
-        method: 'PUT',
-        headers: { 'content-type': 'application/json' },
+        method: "PUT",
+        headers: { "content-type": "application/json" },
         body: JSON.stringify(remote),
       });
     },
@@ -970,12 +1022,12 @@ const createTranscoderClient = ({
       RemoteStateSchema.parse(await (await call(`/remote/${encodeURIComponent(key)}`)).json()),
 
     reachFolders: async (folders) =>
-      z.array(FolderReachSchema).parse(await (await postJson('/reach', { folders })).json()),
+      z.array(FolderReachSchema).parse(await (await postJson("/reach", { folders })).json()),
 
     startSession: async (spec, deviceId, variants = [], placement = null, deferredVariants = []) =>
       SessionResponseSchema.parse(
         await (
-          await postJson('/sessions', {
+          await postJson("/sessions", {
             ...spec,
             ...(deviceId === undefined ? {} : { deviceId }),
             ...(variants.length === 0 ? {} : { variants }),
@@ -993,7 +1045,7 @@ const createTranscoderClient = ({
       }
 
       if (!response.ok) {
-        throw await refusalOf('/devices', response);
+        throw await refusalOf("/devices", response);
       }
 
       return DevicesSchema.parse(await response.json()).devices;
@@ -1001,20 +1053,20 @@ const createTranscoderClient = ({
 
     setPlacement: async (placement) => {
       const response = await call2(`${origin}/placement`, {
-        method: 'PUT',
-        headers: { 'content-type': 'application/json' },
+        method: "PUT",
+        headers: { "content-type": "application/json" },
         body: JSON.stringify(placement),
       });
 
       if (!response.ok && response.status !== NOT_FOUND) {
-        throw await refusalOf('/placement', response);
+        throw await refusalOf("/placement", response);
       }
     },
 
     startLive: async (address, asking) => {
       const response = await callSlowly(`${origin}/live`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        method: "POST",
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({ address, ...asking }),
       }).catch(() => null);
       const read = LiveStartedSchema.safeParse(
@@ -1026,8 +1078,8 @@ const createTranscoderClient = ({
 
     joinLive: async (address, roomFor = null, leaving = null, viewer = null) => {
       const response = await call2(`${origin}/live/join`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        method: "POST",
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({
           address,
           ...(roomFor === null ? {} : { roomFor }),
@@ -1044,15 +1096,15 @@ const createTranscoderClient = ({
       openStream(
         `${origin}/live/${encodeURIComponent(liveId)}/${encodeURIComponent(name)}`,
         null,
-        'application/octet-stream',
-        viewer === null ? {} : { 'x-valence-viewer': viewer },
+        "application/octet-stream",
+        viewer === null ? {} : { "x-valence-viewer": viewer },
       ),
 
     readSessionFile: async (sessionId, name) =>
       openStream(
         `${origin}/sessions/${encodeURIComponent(sessionId)}/${encodeURIComponent(name)}`,
         null,
-        'application/octet-stream',
+        "application/octet-stream",
       ),
 
     locateSessionFile: async (sessionId, name) => {
@@ -1065,51 +1117,51 @@ const createTranscoderClient = ({
       }
 
       if (!response.ok || response.body === null) {
-        return { kind: 'unlocatable' };
+        return { kind: "unlocatable" };
       }
 
-      const contentType = response.headers.get('content-type') ?? 'application/octet-stream';
+      const contentType = response.headers.get("content-type") ?? "application/octet-stream";
 
-      if (!contentType.startsWith('application/json')) {
+      if (!contentType.startsWith("application/json")) {
         return {
-          kind: 'bytes',
+          kind: "bytes",
           file: {
             body: response.body,
             contentType,
             status: response.status,
-            contentRange: response.headers.get('content-range'),
-            contentLength: response.headers.get('content-length'),
+            contentRange: response.headers.get("content-range"),
+            contentLength: response.headers.get("content-length"),
           },
         };
       }
 
       const located = LocatedFilesSchema.safeParse(await new Response(response.body).json());
 
-      return located.success ? { kind: 'located', ...located.data } : { kind: 'unlocatable' };
+      return located.success ? { kind: "located", ...located.data } : { kind: "unlocatable" };
     },
 
     readFile: async (path, range) =>
       openStream(
         `${origin}/file?path=${encodeURIComponent(path)}`,
         range,
-        'application/octet-stream',
+        "application/octet-stream",
       ),
 
     readAudioRendition: async (path, kbps, range = null) =>
       openStream(
         `${origin}/audio?path=${encodeURIComponent(path)}&kbps=${kbps}`,
         range,
-        'audio/mp4',
+        "audio/mp4",
       ),
 
     fingerprint: async (request) =>
-      FingerprintSchema.parse(await (await postRender('/fingerprint', request)).json()),
+      FingerprintSchema.parse(await (await postRender("/fingerprint", request)).json()),
 
     readKeyframesAhead: async (inputPath, correlationId, signal) => {
       const response = await callSlowly(`${origin}/keyframes`, {
-        method: 'POST',
+        method: "POST",
         ...(signal === undefined ? {} : { signal }),
-        headers: { 'content-type': 'application/json' },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({
           inputPath,
           ...(correlationId === undefined ? {} : { correlationId }),
@@ -1117,12 +1169,12 @@ const createTranscoderClient = ({
       });
 
       if (response.status === UNREADABLE) {
-        return 'unreadable';
+        return "unreadable";
       }
 
       if (!response.ok) {
         throw new TranscoderError(
-          'The media service could not read where a film can be cut.',
+          "The media service could not read where a film can be cut.",
           response.status,
         );
       }
@@ -1138,35 +1190,41 @@ const createTranscoderClient = ({
       }
 
       if (!response.ok) {
-        throw new TranscoderError('The media service could not measure a track.', response.status);
+        throw new TranscoderError("The media service could not measure a track.", response.status);
       }
 
       return MeasuredLoudnessSchema.parse(await response.json());
     },
 
     creditFrames: async (request) =>
-      CreditFramesSchema.parse(await (await postRender('/credit-frames', request)).json()).frames,
+      CreditFramesSchema.parse(await (await postRender("/credit-frames", request)).json()).frames,
 
-    readFrame: async (request) => (await postJson('/frame', request)).arrayBuffer(),
+    findFaces: async (request) =>
+      FaceSightingsSchema.parse(await (await postRender("/faces", request)).json()).sightings,
+
+    findSongs: async (request) =>
+      HeardSongsSchema.parse(await (await postRender("/songs", request)).json()).heard,
+
+    readFrame: async (request) => (await postJson("/frame", request)).arrayBuffer(),
 
     requestPreview: async (request) =>
-      PreviewClipSchema.parse(await (await postRender('/previews', request)).json()),
+      PreviewClipSchema.parse(await (await postRender("/previews", request)).json()),
 
     readPreviewFile: async (id, name, range) =>
       openStream(
         `${origin}/previews/${encodeURIComponent(id)}/${encodeURIComponent(name)}`,
         range,
-        'video/mp4',
+        "video/mp4",
       ),
 
     sweepPreviews: async (keep) =>
-      SweepReportSchema.parse(await (await postJson('/previews/sweep', { keep })).json()),
+      SweepReportSchema.parse(await (await postJson("/previews/sweep", { keep })).json()),
 
     sweepTrickplay: async (keep) =>
-      SweepReportSchema.parse(await (await postJson('/trickplay/sweep', { keep })).json()),
+      SweepReportSchema.parse(await (await postJson("/trickplay/sweep", { keep })).json()),
 
     measureCache: async () => {
-      const answered = await postJson('/cache/measure', {}).catch(() => null);
+      const answered = await postJson("/cache/measure", {}).catch(() => null);
 
       if (answered === null) {
         return null;
@@ -1178,65 +1236,68 @@ const createTranscoderClient = ({
     },
 
     forgetPreview: async (request) =>
-      ForgetReportSchema.parse(await (await postJson('/previews/forget', request)).json())
+      ForgetReportSchema.parse(await (await postJson("/previews/forget", request)).json())
         .forgotten,
 
     forgetTrickplay: async (request) =>
-      ForgetReportSchema.parse(await (await postJson('/trickplay/forget', request)).json())
+      ForgetReportSchema.parse(await (await postJson("/trickplay/forget", request)).json())
         .forgotten,
 
     listFonts: async (request) =>
-      FontListSchema.parse(await (await postRender('/fonts', request)).json()).names,
+      FontListSchema.parse(await (await postRender("/fonts", request)).json()).names,
 
-    readFont: async (request) => (await postRender('/fonts/read', request)).arrayBuffer(),
+    readFont: async (request) => (await postRender("/fonts/read", request)).arrayBuffer(),
 
-    readMonitor: async () => (await askAtOnce('/monitor')).json(),
+    readMonitor: async () => (await askAtOnce("/monitor")).json(),
 
     openMonitorSocket: () => openSocket(),
 
     readSubtitle: async (request) =>
-      SubtitleTrackSchema.parse(await (await postRender('/subtitles', request)).json()).content,
+      SubtitleTrackSchema.parse(await (await postRender("/subtitles", request)).json()).content,
 
     readPictureSubtitle: async (request) =>
-      PictureSubtitleSchema.parse(await (await postRender('/subtitles/pictures', request)).json()),
+      PictureSubtitleSchema.parse(await (await postRender("/subtitles/pictures", request)).json()),
 
     generateSubtitle: async (request) =>
       GeneratedSubtitleSchema.parse(
-        await (await postRender('/subtitles/generated', request)).json(),
+        await (await postRender("/subtitles/generated", request)).json(),
       ),
 
+    hearMoment: async (request) =>
+      SpokenSchema.parse(await (await postRender("/speech/heard", request)).json()).text,
+
     requestDownload: async (request) =>
-      DownloadFileSchema.parse(await (await postJson('/downloads', request)).json()),
+      DownloadFileSchema.parse(await (await postJson("/downloads", request)).json()),
 
     requestRendition: async (request) =>
-      RenditionFileSchema.parse(await (await postRender('/renditions', request)).json()),
+      RenditionFileSchema.parse(await (await postRender("/renditions", request)).json()),
 
     stopRendition: async (outputPath) =>
       RenditionStoppedSchema.parse(
-        await (await postJson('/renditions/stop', { outputPath })).json(),
+        await (await postJson("/renditions/stop", { outputPath })).json(),
       ).stopped,
 
     forgetRendition: async (outputPath) =>
       RenditionRemovedSchema.parse(
-        await (await postJson('/renditions/forget', { outputPath })).json(),
+        await (await postJson("/renditions/forget", { outputPath })).json(),
       ).removed,
 
     readDownloadFile: async (id, name, range) =>
       openStream(
         `${origin}/downloads/${encodeURIComponent(id)}/${encodeURIComponent(name)}`,
         range,
-        'video/mp4',
+        "video/mp4",
       ),
 
     forgetDownload: async (id) =>
-      ForgetReportSchema.parse(await (await postJson('/downloads/forget', { id })).json())
+      ForgetReportSchema.parse(await (await postJson("/downloads/forget", { id })).json())
         .forgotten,
 
     stopDownload: async (id) =>
-      StopReportSchema.parse(await (await postJson('/downloads/stop', { id })).json()).stopped,
+      StopReportSchema.parse(await (await postJson("/downloads/stop", { id })).json()).stopped,
 
     requestTrickplay: async (request) =>
-      TrickplayIndexSchema.parse(await (await postRender('/trickplay', request)).json()),
+      TrickplayIndexSchema.parse(await (await postRender("/trickplay", request)).json()),
 
     readTrickplayFile: async (id, name) => {
       const response = await call2(
@@ -1249,33 +1310,33 @@ const createTranscoderClient = ({
 
       return {
         body: await response.arrayBuffer(),
-        contentType: response.headers.get('content-type') ?? 'application/octet-stream',
+        contentType: response.headers.get("content-type") ?? "application/octet-stream",
       };
     },
 
     stopSession: async (id, deviceId) => {
-      const asked = deviceId === undefined ? '' : `?deviceId=${encodeURIComponent(deviceId)}`;
-      const response = await call2(`${origin}/sessions/${id}${asked}`, { method: 'DELETE' });
+      const asked = deviceId === undefined ? "" : `?deviceId=${encodeURIComponent(deviceId)}`;
+      const response = await call2(`${origin}/sessions/${id}${asked}`, { method: "DELETE" });
 
       return response.ok;
     },
 
     heartbeatSession: async (id, isPlaying) => {
       const response = await call2(`${origin}/sessions/${encodeURIComponent(id)}/heartbeat`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        method: "POST",
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({ isPlaying }),
       });
 
       return response.ok;
     },
 
-    capabilities: async () => CapabilitiesSchema.parse(await (await call('/capabilities')).json()),
+    capabilities: async () => CapabilitiesSchema.parse(await (await call("/capabilities")).json()),
 
-    hardware: async () => HardwareSchema.parse(await (await call('/hardware')).json()),
+    hardware: async () => HardwareSchema.parse(await (await call("/hardware")).json()),
 
     testHardware: async (request) =>
-      HardwareTestReportSchema.parse(await (await postRender('/hardware/test', request)).json()),
+      HardwareTestReportSchema.parse(await (await postRender("/hardware/test", request)).json()),
   };
 };
 
@@ -1313,6 +1374,11 @@ export type {
   FingerprintRequest,
   CreditFrame,
   CreditFramesRequest,
+  FaceSighting,
+  FindFacesRequest,
+  FindSongsRequest,
+  HeardSong,
+  SoughtSong,
   TranscoderFile,
   TranscoderStreamedFile,
   PreviewSweepSubject,

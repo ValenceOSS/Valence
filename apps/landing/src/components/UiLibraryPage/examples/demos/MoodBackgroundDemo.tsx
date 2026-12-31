@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { MoodBackground } from '@ValenceUI/MoodBackground';
-import { HOUSE_LIGHTS } from '@ValenceCore/tokens/houseLights';
+import { useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { MoodBackground } from "@ValenceUI/MoodBackground";
+import { HOUSE_LIGHTS } from "@ValenceCore/tokens/houseLights";
 
 const PRESETS = [
-  { name: 'House', lights: HOUSE_LIGHTS },
-  { name: 'Warm', lights: ['var(--color-busy)', 'var(--color-danger)', 'var(--color-highlight)'] },
-  { name: 'Cool', lights: ['var(--color-accent)', 'var(--color-success)', 'var(--color-accent)'] },
+  { name: "House", lights: HOUSE_LIGHTS },
+  { name: "Warm", lights: ["var(--color-busy)", "var(--color-danger)", "var(--color-highlight)"] },
+  { name: "Cool", lights: ["var(--color-accent)", "var(--color-success)", "var(--color-accent)"] },
 ] as const;
 
 /**
@@ -14,7 +14,7 @@ const PRESETS = [
  * between: changing them warms the frame from one to the next rather than switching.
  */
 const MoodBackgroundDemo = () => {
-  const [preset, setPreset] = useState<string>('House');
+  const [preset, setPreset] = useState<string>("House");
   const lights = PRESETS.find((one) => one.name === preset)?.lights ?? PRESETS[0].lights;
 
   return (
@@ -42,6 +42,6 @@ const MoodBackgroundDemo = () => {
   );
 };
 
-MoodBackgroundDemo.displayName = 'MoodBackgroundDemo';
+MoodBackgroundDemo.displayName = "MoodBackgroundDemo";
 
 export { MoodBackgroundDemo };

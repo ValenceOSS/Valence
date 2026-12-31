@@ -1,1 +1,1 @@
-export { upsert } from '#dialect/upsert';
+export { upsert } from "#dialect/upsert";

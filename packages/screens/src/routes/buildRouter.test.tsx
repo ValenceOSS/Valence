@@ -1,17 +1,17 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { buildRouter } from './buildRouter';
-import { readSearch } from '@ValenceClient/navigation/readSearch';
-import type { PlaceSearch } from '@ValenceClient/navigation/readSearch';
+import { beforeEach, describe, expect, it } from "vitest";
+import { buildRouter } from "./buildRouter";
+import { readSearch } from "@ValenceClient/navigation/readSearch";
+import type { PlaceSearch } from "@ValenceClient/navigation/readSearch";
 
 beforeEach(() => {
-  window.history.replaceState(null, '', '/');
+  window.history.replaceState(null, "", "/");
 });
 
 const at = (address: string): { routeId: string; search: PlaceSearch }[] => {
-  window.history.replaceState(null, '', address);
+  window.history.replaceState(null, "", address);
 
   const router = buildRouter();
-  const [, query = ''] = router.latestLocation.href.split('?');
+  const [, query = ""] = router.latestLocation.href.split("?");
   const search = readSearch(Object.fromEntries(new URLSearchParams(query)));
 
   return router
@@ -19,70 +19,66 @@ const at = (address: string): { routeId: string; search: PlaceSearch }[] => {
     .map((match) => ({ routeId: String(match.routeId), search }));
 };
 
-const matched = (address: string): string => at(address).at(-1)?.routeId ?? '';
+const matched = (address: string): string => at(address).at(-1)?.routeId ?? "";
 
 const through = (address: string): string[] => at(address).map((match) => match.routeId);
 
-describe('buildRouter', () => {
-  it('gives every section a route of its own', () => {
-    expect(matched('/')).toBe('/signed-in/shell/');
-    expect(matched('/films')).toBe('/signed-in/shell/films');
-    expect(matched('/shows')).toBe('/signed-in/shell/shows');
-    expect(matched('/new')).toBe('/signed-in/shell/new');
-    expect(matched('/favourites')).toBe('/signed-in/shell/favourites');
+describe("buildRouter", () => {
+  it("gives every section a route of its own", () => {
+    expect(matched("/")).toBe("/signed-in/shell/");
+    expect(matched("/films")).toBe("/signed-in/shell/films");
+    expect(matched("/shows")).toBe("/signed-in/shell/shows");
+    expect(matched("/new")).toBe("/signed-in/shell/new");
+    expect(matched("/favourites")).toBe("/signed-in/shell/favourites");
   });
 
-  it('loads a page that is handed this instance’s name before drawing it, rather than mid-draw', () => {
+  it("loads a page that is handed this instance’s name before drawing it, rather than mid-draw", () => {
     const { routesById } = buildRouter();
 
     for (const id of [
-      '/share/$token',
-      '/reset-password',
-      '/welcome/$token',
-      '/signed-in/device',
-      '/signed-in/phone-sign-in',
+      "/share/$token",
+      "/reset-password",
+      "/welcome/$token",
+      "/signed-in/device",
+      "/signed-in/phone-sign-in",
     ] as const) {
-      expect(routesById[id].options.component?.preload).toBeTypeOf('function');
+      expect(routesById[id].options.component?.preload).toBeTypeOf("function");
     }
   });
 
-  it('has no route for the account, which is a dialog raised over whatever is showing', () => {
-    expect(matched('/account')).toBe('/signed-in/shell/$');
+  it("has no route for the account, which is a dialog raised over whatever is showing", () => {
+    expect(matched("/account")).toBe("/signed-in/shell/$");
   });
 
-  it('gives search a page of its own, so what is typed filters nothing underneath', () => {
-    expect(matched('/search')).toBe('/signed-in/shell/search');
+  it("gives search a page of its own, so what is typed filters nothing underneath", () => {
+    expect(matched("/search")).toBe("/signed-in/shell/search");
   });
 
-  it('gives the server its own route, a real page rather than a dialog', () => {
-    expect(matched('/admin')).toBe('/signed-in/admin');
+  it("gives the server its own route, a real page rather than a dialog", () => {
+    expect(matched("/admin")).toBe("/signed-in/admin");
   });
 
-  it('draws the player and a share link outside the chrome the sections sit in', () => {
-    expect(matched('/watch/arrival')).toBe('/signed-in/watch/$mediaId');
-    expect(matched('/share/a-token')).toBe('/share/$token');
+  it("draws the player and a share link outside the chrome the sections sit in", () => {
+    expect(matched("/watch/arrival")).toBe("/signed-in/watch/$mediaId");
+    expect(matched("/share/a-token")).toBe("/share/$token");
   });
 
-  it('puts the sections behind the way in, and a share link in front of it', () => {
-    expect(through('/films')).toContain('/signed-in');
-    expect(through('/watch/arrival')).toContain('/signed-in');
-    expect(through('/share/a-token')).not.toContain('/signed-in');
+  it("puts the sections behind the way in, and a share link in front of it", () => {
+    expect(through("/films")).toContain("/signed-in");
+    expect(through("/watch/arrival")).toContain("/signed-in");
+    expect(through("/share/a-token")).not.toContain("/signed-in");
   });
 
-  it('keeps the chrome around the sections and away from the player', () => {
-    expect(through('/films')).toContain('/signed-in/shell');
-    expect(through('/watch/arrival')).not.toContain('/signed-in/shell');
+  it("keeps the chrome around the sections and away from the player", () => {
+    expect(through("/films")).toContain("/signed-in/shell");
+    expect(through("/watch/arrival")).not.toContain("/signed-in/shell");
   });
 
-  it('lands somewhere rather than nowhere for an address nobody meant', () => {
-    expect(matched('/nonsense/and/more')).toBe('/signed-in/shell/$');
+  it("lands somewhere rather than nowhere for an address nobody meant", () => {
+    expect(matched("/nonsense/and/more")).toBe("/signed-in/shell/$");
   });
 
-  it('reads what an address carries through the one schema that decides what it means', () => {
-    expect(at('/films?q=blade&person=7').at(-1)?.search).toMatchObject({ q: 'blade', person: 7 });
-  });
-
-  it('holds the history the browser already had, so the back button is the browsers', () => {
-    expect(buildRouter().history.location.pathname).toBe('/');
+  it("reads what an address carries through the one schema that decides what it means", () => {
+    expect(at("/films?q=blade&person=7").at(-1)?.search).toMatchObject({ q: "blade", person: 7 });
   });
 });

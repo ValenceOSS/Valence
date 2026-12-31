@@ -1,5 +1,5 @@
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import type { StatsSecondsProps } from './StatsSeconds.types';
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import type { StatsSecondsProps } from "./StatsSeconds.types";
 
 /**
  * A number of seconds for the statistics panel, to one decimal place — buffer and encode figures
@@ -15,6 +15,6 @@ const StatsSeconds = ({ value }: StatsSecondsProps) => (
   />
 );
 
-StatsSeconds.displayName = 'StatsSeconds';
+StatsSeconds.displayName = "StatsSeconds";
 
 export { StatsSeconds };

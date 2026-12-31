@@ -1,13 +1,13 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const PatternRenameStateSchema = z.enum(['ready', 'same', 'taken', 'unmatched', 'parts', 'extra']);
+const PatternRenameStateSchema = z.enum(["ready", "same", "taken", "unmatched", "parts", "extra"]);
 
 const PatternRenamePlanRequestSchema = z.object({
   mediaIds: z.array(z.string().min(1).max(64)).min(1).max(5000),
 });
 
 const PatternRenameRequestSchema = PatternRenamePlanRequestSchema.extend({
-  whenTaken: z.enum(['skip', 'number']),
+  whenTaken: z.enum(["skip", "number"]),
 });
 
 const PatternRenamePlanSchema = z.object({

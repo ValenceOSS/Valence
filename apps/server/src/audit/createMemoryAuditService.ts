@@ -1,11 +1,11 @@
-import { randomUUID } from 'node:crypto';
-import type { AuditEntry } from '@ValenceContracts/schemas/Audit';
-import { auditEntryMatches } from './auditEntryMatches';
-import { readAuditCursor, writeAuditCursor } from './auditCursor';
-import { auditExpiry } from './auditExpiry';
-import { mergeAuditDetail } from './mergeAuditDetail';
-import { SIGN_IN_AUDIT_ACTIONS } from './SIGN_IN_AUDIT_ACTIONS';
-import type { AuditService } from './AuditService';
+import { randomUUID } from "node:crypto";
+import type { AuditEntry } from "@ValenceContracts/schemas/Audit";
+import { auditEntryMatches } from "./auditEntryMatches";
+import { readAuditCursor, writeAuditCursor } from "./auditCursor";
+import { auditExpiry } from "./auditExpiry";
+import { mergeAuditDetail } from "./mergeAuditDetail";
+import { SIGN_IN_AUDIT_ACTIONS } from "./SIGN_IN_AUDIT_ACTIONS";
+import type { AuditService } from "./AuditService";
 
 /**
  * Orders two entries newest first, the later-written first where two share a moment.
@@ -73,7 +73,7 @@ const createMemoryAuditService = (now: () => Date = () => new Date()): AuditServ
     },
     list: (query) => {
       const after = query.cursor === undefined ? null : readAuditCursor(query.cursor);
-      const isOldestFirst = query.order === 'oldest';
+      const isOldestFirst = query.order === "oldest";
       const matching = entries
         .filter((entry) => auditEntryMatches(entry, query))
         .sort((left, right) => (isOldestFirst ? -1 : 1) * newestFirst(left, right));

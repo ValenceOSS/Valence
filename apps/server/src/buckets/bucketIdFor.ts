@@ -11,10 +11,10 @@ const bucketIdFor = (name: string, taken: ReadonlySet<string>): string => {
   const base =
     name
       .toLowerCase()
-      .normalize('NFKD')
-      .replace(/[^a-z0-9]+/gu, '-')
-      .replace(/^-+|-+$/gu, '')
-      .slice(0, 40) || 'bucket';
+      .normalize("NFKD")
+      .replace(/[^a-z0-9]+/gu, "-")
+      .replace(/^-+|-+$/gu, "")
+      .slice(0, 40) || "bucket";
   let id = base;
   let number = 2;
 

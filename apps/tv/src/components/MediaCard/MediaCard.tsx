@@ -1,22 +1,22 @@
-import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { whereItFalls } from '@ValenceClient/library/whereItFalls';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { CornerPill } from '@ValenceTv/components/CornerPill/CornerPill';
-import { cardSizes } from './cardSizes';
-import { inkFor } from '@ValenceClient/library/inkFor';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { LETTER_INKS } from '@ValenceNative/library/LETTER_INKS';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { MediaCardProps, MediaCardShape } from './MediaCard.types';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { Shade } from '@ValenceTv/components/Shade/Shade';
-import { GrowsWhenLeftAlone } from '@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/GrowsWhenLeftAlone';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useMemo, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { whereItFalls } from "@ValenceClient/library/whereItFalls";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { CornerPill } from "@ValenceTv/components/CornerPill/CornerPill";
+import { cardSizes } from "./cardSizes";
+import { inkFor } from "@ValenceClient/library/inkFor";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { LETTER_INKS } from "@ValenceNative/library/LETTER_INKS";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { MediaCardProps, MediaCardShape } from "./MediaCard.types";
+import { t } from "@ValenceI18n/t";
+import { Shade } from "@ValenceTv/components/Shade/Shade";
+import { GrowsWhenLeftAlone } from "@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/GrowsWhenLeftAlone";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * Which of a title's pictures suits a card of this shape, falling back to the other where it has
@@ -24,19 +24,25 @@ import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
  *
  * @param media - The title.
  * @param shape - The card's shape.
+ * @param isOfTitle - Whether the picture chosen for its programme as a whole is wanted rather than
+ *   an episode's own.
  * @returns Where the picture is served, or nothing where it has neither.
  */
-const pictureFor = (media: MediaSummary, shape: MediaCardShape): string | null => {
+const pictureFor = (
+  media: MediaSummary,
+  shape: MediaCardShape,
+  isOfTitle: boolean,
+): string | null => {
   const [first, second] =
-    shape === 'wide' ? (['backdrop', 'poster'] as const) : (['poster', 'backdrop'] as const);
+    shape === "wide" ? (["backdrop", "poster"] as const) : (["poster", "backdrop"] as const);
   const has = { backdrop: media.hasBackdrop, poster: media.hasPoster };
-  const size = shape === 'wide' ? 'medium' : 'small';
+  const options = { isOfTitle, size: shape === "wide" ? ("medium" as const) : ("small" as const) };
 
   if (has[first]) {
-    return artworkUrl(media.id, first, { size });
+    return artworkUrl(media.id, first, options);
   }
 
-  return has[second] ? artworkUrl(media.id, second, { size }) : null;
+  return has[second] ? artworkUrl(media.id, second, options) : null;
 };
 
 /**
@@ -45,7 +51,8 @@ const pictureFor = (media: MediaSummary, shape: MediaCardShape): string | null =
  * far through it this viewer is. A title with no logo is named beneath while the remote is on it.
  *
  * A card standing for a programme is named for the programme rather than the episode it happens to
- * be, and an episode somebody is part-way through says which one it is.
+ * be, and an episode somebody is part-way through says which one it is. One standing for its
+ * programme can be drawn with the programme's own picture rather than a still from the episode.
  *
  * Only the name beneath changes as the remote lands on it and leaves, so the picture is built once
  * and handed back unchanged each time, and landing on a card never draws its pictures again. A card
@@ -59,6 +66,8 @@ const pictureFor = (media: MediaSummary, shape: MediaCardShape): string | null =
  * @param watchedFraction - How far through it this viewer is, where they have started it.
  * @param unwatchedCount - For a programme, how many of its episodes are left to watch.
  * @param isEpisode - Whether it stands for the episode itself rather than its programme.
+ * @param isOfProgramme - Whether it is drawn with its programme's own picture rather than the
+ *   episode's.
  * @param hasPreferredFocus - Whether the remote starts here.
  * @param isUrgent - Whether its pictures are fetched ahead of others, as the first shelf's are.
  * @param width - How wide it is, where it is sized to fill a grid rather than drawn at its shape's own
@@ -70,10 +79,11 @@ const MediaCard = ({
   media,
   onPress,
   onHold,
-  shape = 'wide',
+  shape = "wide",
   watchedFraction,
   unwatchedCount,
   isEpisode = false,
+  isOfProgramme = false,
   hasPreferredFocus = false,
   isUrgent = false,
   width,
@@ -89,14 +99,14 @@ const MediaCard = ({
   }, [shape, width]);
   const name = media.seriesTitle ?? media.title;
   const [hasNoLogo, setHasNoLogo] = useState(false);
-  const isLettered = shape === 'wide' && media.hasLogo && !hasNoLogo;
+  const isLettered = shape === "wide" && media.hasLogo && !hasNoLogo;
   const origin = useOriginOf()(media.libraryId);
 
   const picture = useMemo(
     () => (
       <View style={[styles.picture, size]}>
         <Artwork
-          path={pictureFor(media, shape)}
+          path={pictureFor(media, shape, isOfProgramme)}
           isUrgent={isUrgent}
           style={StyleSheet.absoluteFill}
         />
@@ -104,14 +114,14 @@ const MediaCard = ({
         {isLettered ? (
           <>
             <Shade
-              colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.55)']}
+              colors={["rgba(0,0,0,0)", "rgba(0,0,0,0.55)"]}
               start={{ x: 0.5, y: 0.45 }}
               end={{ x: 0.5, y: 1 }}
               flat="rgba(0,0,0,0.25)"
               style={StyleSheet.absoluteFill}
             />
             <Artwork
-              path={artworkUrl(media.id, 'logo', { size: 'medium' })}
+              path={artworkUrl(media.id, "logo", { size: "medium" })}
               fit="contain"
               anchor="left"
               isUrgent={isUrgent}
@@ -137,13 +147,13 @@ const MediaCard = ({
 
         {unwatchedCount === undefined || unwatchedCount <= 0 ? null : (
           <CornerPill
-            word={unwatchedCount > 99 ? '99+' : unwatchedCount.toString()}
-            label={sayCount('common.countEpisodesLeft', unwatchedCount)}
+            word={unwatchedCount > 99 ? "99+" : unwatchedCount.toString()}
+            label={t("common.countEpisodesLeft", { count: unwatchedCount })}
           />
         )}
       </View>
     ),
-    [media, shape, size, isLettered, isUrgent, unwatchedCount, origin],
+    [media, shape, size, isLettered, isUrgent, unwatchedCount, origin, isOfProgramme],
   );
 
   return (
@@ -185,7 +195,7 @@ const MediaCard = ({
               </Text>
             )}
 
-            {isEpisode && !isLettered && typeof media.seriesTitle === 'string' ? (
+            {isEpisode && !isLettered && typeof media.seriesTitle === "string" ? (
               <Text numberOfLines={1} style={styles.detail}>
                 {whereItFalls(media)}
               </Text>
@@ -197,12 +207,12 @@ const MediaCard = ({
   );
 };
 
-MediaCard.displayName = 'MediaCard';
+MediaCard.displayName = "MediaCard";
 
 const styles = StyleSheet.create({
   picture: {
     borderRadius: tokens.radii.xl,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
   },
   name: {
@@ -210,31 +220,31 @@ const styles = StyleSheet.create({
     marginTop: tokens.space.xs,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   logo: {
-    position: 'absolute',
+    position: "absolute",
     left: tokens.space.md,
     bottom: tokens.space.md,
-    width: '55%',
-    height: '34%',
-    backgroundColor: 'transparent',
+    width: "55%",
+    height: "34%",
+    backgroundColor: "transparent",
   },
   hidden: { opacity: 0 },
   origin: {
-    position: 'absolute',
+    position: "absolute",
     top: tokens.space.sm,
     left: tokens.space.sm,
     width: 32,
     height: 32,
     borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   originWords: {
     fontFamily: FONT_FAMILIES.sans,
     fontSize: tokens.type.small - 2,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   detail: {
     fontFamily: FONT_FAMILIES.sans,

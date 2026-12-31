@@ -1,9 +1,9 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { StartedSession } from '@ValenceClient/playback/startPlaybackSession';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { StartedSession } from "@ValenceClient/playback/startPlaybackSession";
 
 const AS_IT_IS = {
-  code: 'ClientSupportsSource',
-  detail: sayVerbatim('Kept on this device.'),
+  code: "ClientSupportsSource",
+  detail: verbatimMessage("Kept on this device."),
 } as const;
 
 /**
@@ -16,14 +16,14 @@ const AS_IT_IS = {
  */
 const aKeptSession = (mediaId: string, url: string): StartedSession => ({
   sessionId: `kept-${mediaId}`,
-  delivery: { kind: 'direct', url },
-  mode: 'direct',
+  delivery: { kind: "direct", url },
+  mode: "direct",
   plan: {
     mediaId,
-    container: { kind: 'passthrough', reason: AS_IT_IS },
-    video: { kind: 'passthrough', reason: AS_IT_IS },
-    audio: { kind: 'passthrough', streamIndex: null, reason: AS_IT_IS },
-    subtitles: { kind: 'none', reason: AS_IT_IS },
+    container: { kind: "passthrough", reason: AS_IT_IS },
+    video: { kind: "passthrough", reason: AS_IT_IS },
+    audio: { kind: "passthrough", streamIndex: null, reason: AS_IT_IS },
+    subtitles: { kind: "none", reason: AS_IT_IS },
   },
   warnings: [],
   reuse: null,

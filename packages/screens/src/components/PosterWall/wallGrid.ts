@@ -1,4 +1,4 @@
-import type { WallGrid } from './PosterWall.types';
+import type { WallGrid } from "./PosterWall.types";
 
 const TILE_SHARE_OF_HEIGHT = 0.34;
 

@@ -1,18 +1,18 @@
-import { applyFilters } from '@ValenceRequests/cardigann/applyFilters';
-import { encodeForm } from '@ValenceRequests/cardigann/encodeForm';
-import { encodeUrlText } from '@ValenceRequests/cardigann/encodeUrlText';
-import { renderTemplate } from '@ValenceRequests/cardigann/renderTemplate';
+import { applyFilters } from "@ValenceRequests/cardigann/applyFilters";
+import { encodeForm } from "@ValenceRequests/cardigann/encodeForm";
+import { encodeUrlText } from "@ValenceRequests/cardigann/encodeUrlText";
+import { renderTemplate } from "@ValenceRequests/cardigann/renderTemplate";
 import type {
   CardigannDefinition,
   CardigannSearchPath,
-} from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
-import type { CategoryMap } from '@ValenceRequests/cardigann/createCategoryMap';
-import type { FormPair } from '@ValenceRequests/cardigann/encodeForm';
-import type { SiteRequest } from '@ValenceRequests/cardigann/SiteRequest';
+} from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
+import type { CategoryMap } from "@ValenceRequests/cardigann/createCategoryMap";
+import type { FormPair } from "@ValenceRequests/cardigann/encodeForm";
+import type { SiteRequest } from "@ValenceRequests/cardigann/SiteRequest";
 import type {
   TemplateValue,
   TemplateVariables,
-} from '@ValenceRequests/cardigann/TemplateVariables';
+} from "@ValenceRequests/cardigann/TemplateVariables";
 
 type SearchRequest = SiteRequest & { path: CardigannSearchPath; variables: TemplateVariables };
 
@@ -41,7 +41,7 @@ const categoriesFor = (path: CardigannSearchPath, mapped: readonly string[]): st
     return [...mapped];
   }
 
-  const isNegated = path.categories[0] === '!';
+  const isNegated = path.categories[0] === "!";
   const listed = new Set(isNegated ? path.categories.slice(1) : path.categories);
   const inside = mapped.filter((category) => listed.has(category));
   const outside = mapped.filter((category) => !listed.has(category));
@@ -81,7 +81,7 @@ const buildSearchRequests = ({
   const { search, encoding } = definition;
   const mapped = categories.toTracker(asked);
   const chosen = mapped.length > 0 ? mapped : categories.defaults;
-  const words = String(variables['.Query.Keywords'] ?? '');
+  const words = String(variables[".Query.Keywords"] ?? "");
   const keywords = applyFilters(words, search.keywordsfilters, {
     variables,
     encoding,
@@ -100,14 +100,14 @@ const buildSearchRequests = ({
           {
             path: search.path,
             inputs: {},
-            queryseparator: '&',
+            queryseparator: "&",
             inheritinputs: true,
             followredirect: false,
           },
         ]);
   const seen = new Set<string>();
   const requests: SearchRequest[] = [];
-  const inPath = (text: string) => encodeUrlText(text, encoding).replaceAll('+', '%20');
+  const inPath = (text: string) => encodeUrlText(text, encoding).replaceAll("+", "%20");
   const inQuery = (text: string) => encodeUrlText(text, encoding);
 
   for (const path of paths) {
@@ -119,26 +119,26 @@ const buildSearchRequests = ({
 
     const scope: Record<string, TemplateValue> = {
       ...variables,
-      '.Keywords': keywords,
-      '.Categories': forPath,
+      ".Keywords": keywords,
+      ".Categories": forPath,
     };
     const url = new URL(renderTemplate(path.path, scope, inPath), siteLink);
     const pairs: FormPair[] = [];
 
     for (const inputs of [path.inheritinputs ? search.inputs : {}, path.inputs]) {
       for (const [key, template] of Object.entries(inputs)) {
-        if (key === '$raw') {
-          for (const part of renderTemplate(template, scope, inQuery).split('&')) {
-            const [name = '', ...rest] = part.split('=');
+        if (key === "$raw") {
+          for (const part of renderTemplate(template, scope, inQuery).split("&")) {
+            const [name = "", ...rest] = part.split("=");
 
-            if (name !== '') {
-              pairs.push({ key: name, value: rest.join('='), isEncoded: true });
+            if (name !== "") {
+              pairs.push({ key: name, value: rest.join("="), isEncoded: true });
             }
           }
         } else {
           const value = renderTemplate(template, scope);
 
-          if (value.trim() !== '' || search.allowEmptyInputs) {
+          if (value.trim() !== "" || search.allowEmptyInputs) {
             pairs.push({ key, value, isEncoded: false });
           }
         }
@@ -146,14 +146,14 @@ const buildSearchRequests = ({
     }
 
     const isPost =
-      renderTemplate(path.method ?? 'get', scope)
+      renderTemplate(path.method ?? "get", scope)
         .trim()
-        .toLowerCase() === 'post';
+        .toLowerCase() === "post";
     const form = encodeForm(pairs, encoding);
     const address =
-      isPost || form === ''
+      isPost || form === ""
         ? url.toString()
-        : `${url.toString()}${url.search === '' ? '?' : '&'}${form}`;
+        : `${url.toString()}${url.search === "" ? "?" : "&"}${form}`;
 
     if (!isPost && seen.has(address)) {
       continue;
@@ -162,7 +162,7 @@ const buildSearchRequests = ({
     seen.add(address);
     requests.push({
       url: address,
-      method: isPost ? 'POST' : 'GET',
+      method: isPost ? "POST" : "GET",
       body: isPost ? form : null,
       headers: Object.fromEntries(
         Object.entries(search.headers).map(([name, value]) => [name, renderTemplate(value, scope)]),

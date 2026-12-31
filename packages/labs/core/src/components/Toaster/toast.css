@@ -1,0 +1,6 @@
+@keyframes v-toast-mark {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}

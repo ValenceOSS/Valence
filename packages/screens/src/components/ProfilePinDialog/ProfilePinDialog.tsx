@@ -1,96 +1,101 @@
-import { useEffect, useState } from 'react';
-import { Dialog } from '@ValenceUI/Dialog';
-import { Form } from '@ValenceUI/Form';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { PinField } from '@ValenceUI/PinField';
-import type { ProfilePinDialogProps } from './ProfilePinDialog.types';
-import { say } from '@ValenceI18n/say';
-import { isAPin } from '@ValenceContracts/functions/isAPin';
+import { useState } from "react";
+import { useChoosingAPin } from "@ValenceClient/profiles/useChoosingAPin";
+import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { PinField } from "@ValenceLabs/core/components/PinField/PinField";
+import type { ProfilePinDialogProps } from "./ProfilePinDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
- * Asks for a new PIN for a profile, twice, so a slip of the finger does not lock somebody out.
+ * Asks for a new PIN for a profile, twice, so a slip of the finger does not lock somebody out, and
+ * keeps it the moment the second matches the first.
  *
  * @param name - Whose PIN it is.
+ * @param why - Why the PIN is asked for, where it is asked for before something else.
  * @param isOpen - Whether it is shown.
  * @param onClose - Told to put it away.
  * @param onSave - Told the new PIN, answering whether it was kept.
  */
-const ProfilePinDialog = ({ name, isOpen, onClose, onSave }: ProfilePinDialogProps) => {
-  const [pin, setPin] = useState('');
-  const [again, setAgain] = useState('');
+const ProfilePinDialog = ({ name, why, isOpen, onClose, onSave }: ProfilePinDialogProps) => {
+  const choosing = useChoosingAPin();
   const [isSaving, setIsSaving] = useState(false);
+  const [refusals, setRefusals] = useState(0);
 
-  useEffect(() => {
-    if (isOpen) {
-      setPin('');
-      setAgain('');
-    }
-  }, [isOpen]);
+  const close = () => {
+    choosing.startAfresh();
+    setRefusals(0);
+    onClose();
+  };
 
-  const isReady = isAPin(pin) && pin === again;
-  const title = say('screens.householdProfiles.pinForName', { name });
+  const title = t("screens.householdProfiles.pinForName", { name });
 
   return (
-    <Dialog label={title} isOpen={isOpen} onClose={onClose}>
-      <DialogTitle size="compact" title={title} />
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
+    >
+      <DialogHeader compact>
+        <DialogTitle>{title}</DialogTitle>
+        {why === undefined ? null : <DialogSubtitle>{why}</DialogSubtitle>}
+      </DialogHeader>
 
-      <Form
-        label={title}
-        isDialog
-        onSubmit={(event) => {
-          event.preventDefault();
-
-          if (!isReady) {
-            return;
+      <DialogContent>
+        <PinField
+          label={
+            choosing.isAgain
+              ? t("screens.whoIsWatching.typeThePinAgain")
+              : t("screens.whoIsWatching.newPin")
           }
+          length={PIN_DIGITS}
+          choosing
+          value={choosing.typed}
+          onValueChange={choosing.type}
+          onComplete={(typed) => {
+            const pin = choosing.full(typed);
 
-          setIsSaving(true);
-          void onSave(pin).then((isKept) => {
-            setIsSaving(false);
-
-            if (isKept) {
-              onClose();
+            if (pin === null) {
+              return;
             }
-          });
-        }}
-      >
-        <DialogContent className="flex flex-col gap-4">
-          <PinField
-            label={say('screens.whoIsWatching.newPin')}
-            description={say('screens.whoIsWatching.fourToEightDigits')}
-            isNew
-            value={pin}
-            onValueChange={setPin}
-            hasFocusOnMount
-          />
 
-          <PinField
-            label={say('screens.whoIsWatching.typeThePinAgain')}
-            isNew
-            value={again}
-            onValueChange={setAgain}
-            {...(again !== '' && again !== pin
-              ? { error: say('screens.whoIsWatching.thosePinsDoNotMatch') }
-              : {})}
-          />
-        </DialogContent>
+            setIsSaving(true);
+            void onSave(pin).then((isKept) => {
+              setIsSaving(false);
 
-        <DialogFooter
-          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
-          confirm={{
-            label: say('common.save'),
-            isSubmit: true,
-            isLoading: isSaving,
-            isDisabled: !isReady,
+              if (isKept) {
+                close();
+
+                return;
+              }
+
+              choosing.reset();
+              setRefusals((made) => made + 1);
+            });
           }}
+          {...(choosing.isMismatched
+            ? { error: t("screens.whoIsWatching.thosePinsDoNotMatch") }
+            : {})}
+          wrongs={refusals + choosing.misses}
+          disabled={isSaving}
+          autoFocus
+          deleteLabel={t("common.delete")}
         />
-      </Form>
+      </DialogContent>
+
+      <DialogFooter dismiss={{ label: t("common.cancel"), onChoose: close }} />
     </Dialog>
   );
 };
 
-ProfilePinDialog.displayName = 'ProfilePinDialog';
+ProfilePinDialog.displayName = "ProfilePinDialog";
 
 export { ProfilePinDialog };

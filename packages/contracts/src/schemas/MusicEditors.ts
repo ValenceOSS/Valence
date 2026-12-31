@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const EditorsPlaylistSchema = z.object({
   id: z.string(),
@@ -6,7 +6,7 @@ const EditorsPlaylistSchema = z.object({
   title: z.string(),
   curator: z.string().nullable(),
   coverUrl: z.string().nullable(),
-  source: z.enum(['apple', 'deezer']),
+  source: z.enum(["apple", "deezer"]),
   leadArtist: z.string().nullable().default(null),
   chart: z
     .object({

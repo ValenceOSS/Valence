@@ -1,6 +1,6 @@
-import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
-import { timelineRowKeyOf } from '@ValenceClient/calendar/timelineRowKeyOf';
-import type { CalendarTimelineRow } from '@ValenceClient/calendar/CalendarTimelineRow';
+import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
+import { timelineRowKeyOf } from "@ValenceClient/calendar/timelineRowKeyOf";
+import type { CalendarTimelineRow } from "@ValenceClient/calendar/CalendarTimelineRow";
 
 /**
  * The rows of the calendar's timeline: one for each show or film, running from its first release
@@ -29,10 +29,10 @@ const timelineRowsOf = (entries: readonly CalendarEntry[]): CalendarTimelineRow[
 
       return {
         key,
-        title: first?.title ?? '',
+        title: first?.title ?? "",
         entries: sorted,
-        first: first?.date ?? '',
-        last: last?.date ?? '',
+        first: first?.date ?? "",
+        last: last?.date ?? "",
       };
     })
     .sort((a, b) => a.first.localeCompare(b.first) || a.title.localeCompare(b.title));

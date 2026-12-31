@@ -10,9 +10,9 @@ const TRAILING_REMASTER = /\s+-\s+[^-]*\bremaster(?:ed)?\b[^-]*$/iu;
  * @returns It without them.
  */
 const withoutEditions = (title: string): string => {
-  const shorter = title.replace(TRAILING_EDITION, '').replace(TRAILING_REMASTER, '');
+  const shorter = title.replace(TRAILING_EDITION, "").replace(TRAILING_REMASTER, "");
 
-  return shorter === title || shorter === '' ? title : withoutEditions(shorter);
+  return shorter === title || shorter === "" ? title : withoutEditions(shorter);
 };
 
 export { withoutEditions };

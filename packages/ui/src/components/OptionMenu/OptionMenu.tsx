@@ -1,30 +1,30 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
-import { Icon } from '@ValenceUI/Icon';
+import { Fragment, useEffect, useRef, useState } from "react";
+import { Icon } from "@ValenceUI/Icon";
 import {
   Check as CheckIcon,
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
-} from '@keyline-icons/react';
-import * as RadixMenu from '@radix-ui/react-dropdown-menu';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { MENU } from '@ValenceUI/tokens/menu';
-import { FIELD_TRIGGER } from '@ValenceUI/tokens/fieldTrigger';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
-import { POPUP_MOTION, PRESS_MOTION } from '@ValenceUI/animations/motion';
-import { usePortalContainer } from '@ValenceUI/usePortalContainer';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { MenuPages } from '@ValenceUI/MenuPages';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
-import type { MenuGroup, MenuOption, OptionMenuProps } from './OptionMenu.types';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react";
+import * as RadixMenu from "@radix-ui/react-dropdown-menu";
+import { Button } from "@ValenceUI/Button";
+import { cn } from "@ValenceUI/cn";
+import { MENU } from "@ValenceUI/tokens/menu";
+import { FIELD_TRIGGER } from "@ValenceUI/tokens/fieldTrigger";
+import { JOINED_LOOKS } from "@ValenceUI/tokens/joinedLooks";
+import { POPUP_MOTION, PRESS_MOTION } from "@ValenceUI/animations/motion";
+import { usePortalContainer } from "@ValenceUI/usePortalContainer";
+import { HoverHighlight } from "@ValenceUI/HoverHighlight";
+import { MenuPages } from "@ValenceUI/MenuPages";
+import { useSlidingHighlight } from "@ValenceUI/useSlidingHighlight";
+import type { MenuGroup, MenuOption, OptionMenuProps } from "./OptionMenu.types";
+import { t } from "@ValenceI18n/t";
 
 const HOVER_OPENS_MS = 120;
 
 const OPTION_ROW = cn(
   MENU.item,
-  'relative z-10 text-text transition-colors duration-[var(--duration-fast)]',
-  'group/option',
+  "relative z-10 text-text transition-colors duration-[var(--duration-fast)]",
+  "group/option",
 );
 
 const HOVER_CLOSES_MS = 220;
@@ -37,7 +37,7 @@ const HOVER_CLOSES_MS = 220;
  * @returns What it has chosen, or nothing where it has chosen nothing worth saying.
  */
 const chosenIn = (group: MenuGroup): string | null => {
-  if ('selectedIds' in group) {
+  if ("selectedIds" in group) {
     return group.selectedIds.length === 0 ? null : String(group.selectedIds.length);
   }
 
@@ -55,12 +55,12 @@ const chosenIn = (group: MenuGroup): string | null => {
  * @param option - The choice.
  * @param mark - Whether being chosen is shown with a tick, for one of many, or a dot, for the one.
  */
-const OptionText = ({ option, mark }: { option: MenuOption; mark: 'tick' | 'dot' }) => (
+const OptionText = ({ option, mark }: { option: MenuOption; mark: "tick" | "dot" }) => (
   <>
     {option.icon === undefined ? (
       <span className={MENU.marker}>
         <RadixMenu.ItemIndicator className="flex items-center justify-center">
-          {mark === 'tick' ? <Icon of={CheckIcon} size={14} /> : <span className={MENU.dot} />}
+          {mark === "tick" ? <Icon of={CheckIcon} size={14} /> : <span className={MENU.dot} />}
         </RadixMenu.ItemIndicator>
       </span>
     ) : (
@@ -70,7 +70,7 @@ const OptionText = ({ option, mark }: { option: MenuOption; mark: 'tick' | 'dot'
     <span
       className={cn(
         MENU.itemLabel,
-        option.icon === undefined ? '' : 'group-data-[state=checked]/option:font-semibold',
+        option.icon === undefined ? "" : "group-data-[state=checked]/option:font-semibold",
       )}
     >
       {option.label}
@@ -96,7 +96,8 @@ const OptionText = ({ option, mark }: { option: MenuOption; mark: 'tick' | 'dot'
  * @param columns - The choices, in one or more named columns.
  * @param className - Extra classes for the caller's own layout.
  * @param size - How tall its field is, to sit level with the fields and buttons beside it.
- * @param triggerShape - How its own control is drawn: a glyph, a field, a choice that runs on
+ * @param triggerShape - How its own control is drawn: a glyph, a whole row of a list that the trigger
+ *   lays out itself, a field, a choice that runs on
  *   from the text field before it, one segment of a row of joined choices, a button, a quiet button for the heading of a card, or an arrow
  *   that runs on from the button before it and is painted as that button.
  */
@@ -108,11 +109,11 @@ const OptionMenu = ({
   footer,
   isDisabled = false,
   className,
-  align = 'end',
+  align = "end",
   matchTriggerWidth = true,
   drillsIn = false,
-  size = 'md',
-  triggerShape = 'icon',
+  size = "md",
+  triggerShape = "icon",
 }: OptionMenuProps) => {
   const portalContainer = usePortalContainer();
   const isAnchored = anchor !== undefined;
@@ -120,7 +121,7 @@ const OptionMenu = ({
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const hasMoved = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const openedBy = useRef<'pointer' | 'keyboard'>('pointer');
+  const openedBy = useRef<"pointer" | "keyboard">("pointer");
   const { containerRef, rect, follow, clear } = useSlidingHighlight();
 
   useEffect(
@@ -154,7 +155,7 @@ const OptionMenu = ({
   const openSoon = () => {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
-      openedBy.current = 'pointer';
+      openedBy.current = "pointer";
       setIsOpen(true);
     }, HOVER_OPENS_MS);
   };
@@ -167,10 +168,10 @@ const OptionMenu = ({
   };
 
   const control =
-    triggerShape === 'button' || triggerShape === 'quiet' ? (
+    triggerShape === "button" || triggerShape === "quiet" ? (
       <RadixMenu.Trigger asChild disabled={isDisabled}>
         <Button
-          variant={triggerShape === 'quiet' ? 'ghost' : 'secondary'}
+          variant={triggerShape === "quiet" ? "ghost" : "secondary"}
           size="xs"
           label={label}
           hasTooltip={false}
@@ -182,34 +183,36 @@ const OptionMenu = ({
     ) : (
       <RadixMenu.Trigger
         aria-label={label}
-        {...(triggerShape === 'fieldJoined' ? {} : { title: label })}
+        {...(triggerShape === "fieldJoined" ? {} : { title: label })}
         disabled={isDisabled}
         className={cn(
-          'inline-flex shrink-0 items-center text-current',
+          "inline-flex shrink-0 items-center text-current",
           PRESS_MOTION,
-          'disabled:cursor-not-allowed disabled:opacity-50',
-          triggerShape === 'confirmJoined'
+          "disabled:cursor-not-allowed disabled:opacity-50",
+          triggerShape === "confirmJoined"
             ? JOINED_LOOKS.confirm
-            : triggerShape === 'secondaryJoined'
+            : triggerShape === "secondaryJoined"
               ? JOINED_LOOKS.secondary
-              : triggerShape === 'raisedJoined'
+              : triggerShape === "raisedJoined"
                 ? JOINED_LOOKS.raised
-                : triggerShape === 'confirmParted'
+                : triggerShape === "confirmParted"
                   ? JOINED_LOOKS.confirmParted
-                  : triggerShape === 'secondaryParted'
+                  : triggerShape === "secondaryParted"
                     ? JOINED_LOOKS.secondaryParted
-                    : triggerShape === 'raisedParted'
+                    : triggerShape === "raisedParted"
                       ? JOINED_LOOKS.raisedParted
-                      : triggerShape === 'field'
+                      : triggerShape === "field"
                         ? cn(FIELD_TRIGGER.base, FIELD_TRIGGER[size])
-                        : triggerShape === 'fieldJoined'
+                        : triggerShape === "fieldJoined"
                           ? JOINED_LOOKS.field
-                          : triggerShape === 'segment'
+                          : triggerShape === "segment"
                             ? JOINED_LOOKS.segment
-                            : cn(
-                                'size-8 justify-center rounded-lg',
-                                'hover:bg-[var(--surface-hover)] data-[state=open]:bg-[var(--surface-active)]',
-                              ),
+                            : triggerShape === "row"
+                              ? "group w-full text-start"
+                              : cn(
+                                  "size-8 justify-center rounded-lg",
+                                  "hover:bg-[var(--surface-hover)] data-[state=open]:bg-[var(--surface-active)]",
+                                ),
           className,
         )}
       >
@@ -219,13 +222,13 @@ const OptionMenu = ({
 
   const anchored = (
     <span
-      className={cn('relative inline-flex', className)}
+      className={cn("relative inline-flex", className)}
       onPointerEnter={openSoon}
       onPointerLeave={closeSoon}
       onKeyDown={(event) => {
-        if (event.key === 'ArrowDown') {
+        if (event.key === "ArrowDown") {
           event.preventDefault();
-          openedBy.current = 'keyboard';
+          openedBy.current = "keyboard";
           setIsOpen(true);
         }
       }}
@@ -241,13 +244,13 @@ const OptionMenu = ({
   const drawGroup = (group: MenuGroup, isLabelled: boolean) => (
     <RadixMenu.Group
       key={group.name}
-      className={cn(MENU.group, 'min-w-44 [&:not(:first-child)]:mt-2')}
+      className={cn(MENU.group, "min-w-44 [&:not(:first-child)]:mt-2")}
     >
       {isLabelled ? (
         <RadixMenu.Label className={MENU.stickyLabel}>{group.name}</RadixMenu.Label>
       ) : null}
 
-      {'selectedIds' in group ? (
+      {"selectedIds" in group ? (
         <div className="flex flex-col">
           {group.options.map((option) => (
             <RadixMenu.CheckboxItem
@@ -261,7 +264,7 @@ const OptionMenu = ({
               onCheckedChange={(isChosen) => {
                 group.onToggle(option.id, isChosen === true);
               }}
-              className={cn(OPTION_ROW, option.isNested === true ? MENU.nested : '')}
+              className={cn(OPTION_ROW, option.isNested === true ? MENU.nested : "")}
             >
               <OptionText option={option} mark="tick" />
             </RadixMenu.CheckboxItem>
@@ -286,7 +289,7 @@ const OptionMenu = ({
               <RadixMenu.RadioItem
                 value={option.id}
                 data-highlight={`${group.name}:${option.id}`}
-                className={cn(OPTION_ROW, option.isNested === true ? MENU.nested : '')}
+                className={cn(OPTION_ROW, option.isNested === true ? MENU.nested : "")}
               >
                 <OptionText option={option} mark="dot" />
               </RadixMenu.RadioItem>
@@ -322,9 +325,9 @@ const OptionMenu = ({
           aria-label={label}
           onKeyDown={(event) => {
             const back =
-              getComputedStyle(event.currentTarget).direction === 'rtl'
-                ? 'ArrowRight'
-                : 'ArrowLeft';
+              getComputedStyle(event.currentTarget).direction === "rtl"
+                ? "ArrowRight"
+                : "ArrowLeft";
 
             if (drillsIn && openGroup !== null && event.key === back) {
               event.preventDefault();
@@ -336,7 +339,7 @@ const OptionMenu = ({
                 onPointerEnter: stayOpen,
                 onPointerLeave: closeSoon,
                 onOpenAutoFocus: (event: Event) => {
-                  if (openedBy.current === 'pointer') {
+                  if (openedBy.current === "pointer") {
                     event.preventDefault();
                   }
                 },
@@ -346,11 +349,11 @@ const OptionMenu = ({
               }
             : {})}
           {...(matchTriggerWidth
-            ? { style: { minWidth: 'var(--radix-dropdown-menu-trigger-width)' } }
+            ? { style: { minWidth: "var(--radix-dropdown-menu-trigger-width)" } }
             : {})}
           className={cn(
             MENU.content,
-            'flex max-h-[min(70vh,34rem,var(--radix-dropdown-menu-content-available-height))] flex-col',
+            "flex max-h-[min(70vh,34rem,var(--radix-dropdown-menu-content-available-height))] flex-col",
             POPUP_MOTION,
           )}
         >
@@ -366,12 +369,12 @@ const OptionMenu = ({
               groups.map((group) => drawGroup(group, true))
             ) : (
               <MenuPages
-                page={opened === undefined ? 'groups' : `group:${opened.name}`}
+                page={opened === undefined ? "groups" : `group:${opened.name}`}
                 direction={opened === undefined ? -1 : 1}
                 fitsWidth
               >
                 {opened === undefined ? (
-                  <RadixMenu.Group className={cn(MENU.group, 'min-w-44')}>
+                  <RadixMenu.Group className={cn(MENU.group, "min-w-44")}>
                     {groups.map((group) => {
                       const chosen = chosenIn(group);
 
@@ -400,13 +403,13 @@ const OptionMenu = ({
                 ) : (
                   <>
                     <RadixMenu.Item
-                      aria-label={[say('common.back'), opened.name].join(' ')}
+                      aria-label={[t("common.back"), opened.name].join(" ")}
                       data-highlight="back"
                       onSelect={(event) => {
                         event.preventDefault();
                         moveTo(null);
                       }}
-                      className={cn(OPTION_ROW, 'gap-2 font-medium')}
+                      className={cn(OPTION_ROW, "gap-2 font-medium")}
                     >
                       <Icon
                         of={ChevronLeftIcon}
@@ -435,6 +438,6 @@ const OptionMenu = ({
   );
 };
 
-OptionMenu.displayName = 'OptionMenu';
+OptionMenu.displayName = "OptionMenu";
 
 export { OptionMenu };

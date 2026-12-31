@@ -1,16 +1,16 @@
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { ToneMark } from '@ValenceUI/ToneMark';
-import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
-import { TITLE_STATUSES } from '@ValenceContracts/schemas/AdminCatalogue';
-import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES';
-import type { TitleStatus } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { CatalogueTilesProps } from './CatalogueTiles.types';
-import { say } from '@ValenceI18n/say';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { TITLE_STATUS_NAMES } from "@ValenceClient/requests/TITLE_STATUS_NAMES";
+import { TITLE_STATUSES } from "@ValenceContracts/schemas/AdminCatalogue";
+import { TITLE_STATUS_TONES } from "@ValenceScreens/requests/TITLE_STATUS_TONES";
+import type { TitleStatus } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { CatalogueTilesProps } from "./CatalogueTiles.types";
+import { t } from "@ValenceI18n/t";
 
 /**
- * The Catalogue's statuses as a row of pills to filter by, each with its mark, its name and how
+ * The Catalogue's statuses as a row of choices to filter by, each with its mark, its name and how
  * many titles stand there, the same mark each poster wears. A status nothing stands at is left out,
  * unless it is the one chosen.
  *
@@ -21,11 +21,11 @@ import { say } from '@ValenceI18n/say';
  */
 const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps) => {
   const pills: {
-    id: TitleStatus | 'all';
+    id: TitleStatus | "all";
     label: string;
     count: number;
   }[] = [
-    { id: 'all', label: say('common.everything'), count: total },
+    { id: "all", label: t("common.everything"), count: total },
     ...TITLE_STATUSES.filter((status) => counts[status] > 0 || status === value).map((status) => ({
       id: status,
       label: TITLE_STATUS_NAMES[status],
@@ -34,47 +34,38 @@ const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps)
   ];
 
   return (
-    <div
-      role="radiogroup"
-      aria-label={say('common.status')}
-      className="valence-rail -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1"
+    <Tabs
+      value={value}
+      onValueChange={(next) => {
+        const chosen = pills.find((pill) => pill.id === next);
+
+        if (chosen !== undefined) {
+          onChange(chosen.id);
+        }
+      }}
     >
-      {pills.map((pill) => (
-        <Button
-          key={pill.id}
-          variant="bare"
-          size="none"
-          role="radio"
-          aria-checked={pill.id === value}
-          onClick={() => {
-            onChange(pill.id);
-          }}
-          className={cn(
-            'flex h-8 shrink-0 items-center gap-2 rounded-full border ps-3 pe-1.5 text-[0.8125rem] font-medium transition-colors',
-            pill.id === value
-              ? 'border-[var(--surface-line)] bg-[var(--surface-active)] text-text'
-              : 'border-transparent text-text-muted hover:bg-[var(--surface-hover)] hover:text-text',
-          )}
-        >
-          {pill.id === 'all' ? null : (
-            <ToneMark
-              tone={TITLE_STATUS_TONES[pill.id].badge}
-              icon={TITLE_STATUS_TONES[pill.id].icon}
-            />
-          )}
-          {pill.label}
-          <Badge
-            size="count"
-            className={cn('min-w-6', pill.id === value && 'bg-text/15 text-text')}
-          >
-            {pill.count.toLocaleString()}
-          </Badge>
-        </Button>
-      ))}
-    </div>
+      <TabList label={t("common.status")} look="underline" size="sm" className="w-max">
+        {pills.map((pill) => (
+          <Tab key={pill.id} value={pill.id}>
+            <span className="flex items-center gap-2">
+              {pill.id === "all" ? null : (
+                <Badge
+                  size="xs"
+                  tone={TITLE_STATUS_TONES[pill.id].badge}
+                  icon={TITLE_STATUS_TONES[pill.id].icon ?? null}
+                  aria-hidden="true"
+                />
+              )}
+              {pill.label}
+              <span className="text-xs tabular-nums text-muted">{pill.count.toLocaleString()}</span>
+            </span>
+          </Tab>
+        ))}
+      </TabList>
+    </Tabs>
   );
 };
 
-CatalogueTiles.displayName = 'CatalogueTiles';
+CatalogueTiles.displayName = "CatalogueTiles";
 
 export { CatalogueTiles };

@@ -1,13 +1,13 @@
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SessionCard } from '@ValenceScreens/components/AdminArea/components/SessionCard/SessionCard';
-import { SessionLane } from '@ValenceScreens/components/AdminArea/components/SessionCards/components/SessionLane/SessionLane';
-import { ShowcaseFace } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseFace/ShowcaseFace';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
-import { ShowcaseScope } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope';
-import { aShowcaseSession } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/DevicesVignette/aShowcaseSession';
-import { nothing } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing';
-import { say } from '@ValenceI18n/say';
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { SessionCard } from "@ValenceScreens/components/AdminArea/components/SessionCard/SessionCard";
+import { SessionLane } from "@ValenceScreens/components/AdminArea/components/SessionCards/components/SessionLane/SessionLane";
+import { ShowcaseFace } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseFace/ShowcaseFace";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
+import { ShowcaseScope } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope";
+import { aShowcaseSession } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/DevicesVignette/aShowcaseSession";
+import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
+import { t } from "@ValenceI18n/t";
 
 const FINDS_IT_DIRECT = 116;
 
@@ -31,31 +31,31 @@ const EPISODE_STARTS_ON = (NEXT_EPISODE_FROM + NEXT_EPISODE_TO) / 2;
  */
 const sessionsAt = (isDirect: boolean, at: number) => [
   aShowcaseSession({
-    id: 'mayas-phone',
-    who: 'Maya',
-    title: 'Ember',
-    episode: { season: 1, number: 3, title: 'Second Light' },
-    device: 'Maya’s phone',
-    kind: 'phone',
+    id: "mayas-phone",
+    who: "Maya",
+    title: "Ember",
+    episode: { season: 1, number: 3, title: "Second Light" },
+    device: "Maya’s phone",
+    kind: "phone",
     isConverting: !isDirect,
     at,
   }),
   aShowcaseSession({
-    id: 'living-room',
-    who: 'Maya',
-    title: 'Harbour Lights',
-    episode: { season: 2, number: 4, title: 'Low Tide' },
-    device: 'Living room TV',
-    kind: 'tv',
+    id: "living-room",
+    who: "Maya",
+    title: "Harbour Lights",
+    episode: { season: 2, number: 4, title: "Low Tide" },
+    device: "Living room TV",
+    kind: "tv",
     isConverting: false,
     at: 0.62,
   }),
   aShowcaseSession({
-    id: 'study',
-    who: 'Maya',
-    title: 'Northbound',
-    device: 'Study laptop',
-    kind: 'desktop',
+    id: "study",
+    who: "Maya",
+    title: "Northbound",
+    device: "Study laptop",
+    kind: "desktop",
     isConverting: false,
     at: 0.18,
   }),
@@ -71,7 +71,7 @@ const sessionsAt = (isDirect: boolean, at: number) => [
 const DevicesScene = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+  const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
   const isDirect = frame >= FINDS_IT_DIRECT && frame < NEXT_EPISODE_FROM;
   const pop = spring({
     frame: frame - FINDS_IT_DIRECT,
@@ -92,7 +92,7 @@ const DevicesScene = () => {
     <AbsoluteFill>
       <ShowcaseScope>
         <PanelCard
-          title={say('common.sessions')}
+          title={t("common.sessions")}
           hasFace={false}
           className="absolute left-2 top-6 w-[37.5rem] text-left"
         >
@@ -107,7 +107,7 @@ const DevicesScene = () => {
                 key={session.clientId}
                 className="grid w-[15rem] shrink-0"
                 style={
-                  session.clientId === 'mayas-phone'
+                  session.clientId === "mayas-phone"
                     ? {
                         opacity: restarting,
                         transform: `scale(${(isDirect ? 0.98 + 0.02 * pop : 1).toString()})`,
@@ -143,6 +143,6 @@ const DevicesScene = () => {
   );
 };
 
-DevicesScene.displayName = 'DevicesScene';
+DevicesScene.displayName = "DevicesScene";
 
 export { DevicesScene };

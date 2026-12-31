@@ -1,4 +1,4 @@
-import type { QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
+import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
 
 type RemoveDownloadDialogProps = {
   downloads: readonly QueuedDownload[];

@@ -1,12 +1,12 @@
-import { BOOK_CATEGORIES } from '@ValenceCore/releases/BOOK_CATEGORIES';
-import { queryTitleOf } from '@ValenceRequests/mediaRequests/queryTitleOf';
-import { searchTitleOf } from '@ValenceRequests/mediaRequests/searchTitleOf';
-import { planAnimeSearches } from '@ValenceRequests/mediaRequests/planAnimeSearches';
-import { MUSIC_SOURCES_DEFAULTS } from '@ValenceContracts/schemas/MusicSources';
-import type { ReleaseProtocol, ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
-import type { MusicSourceOrder, MusicSources } from '@ValenceContracts/schemas/MusicSources';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { BOOK_CATEGORIES } from "@ValenceCore/releases/BOOK_CATEGORIES";
+import { queryTitleOf } from "@ValenceRequests/mediaRequests/queryTitleOf";
+import { searchTitleOf } from "@ValenceRequests/mediaRequests/searchTitleOf";
+import { planAnimeSearches } from "@ValenceRequests/mediaRequests/planAnimeSearches";
+import { MUSIC_SOURCES_DEFAULTS } from "@ValenceContracts/schemas/MusicSources";
+import type { ReleaseProtocol, ReleaseSearch } from "@ValenceContracts/schemas/Indexer";
+import type { MusicSourceOrder, MusicSources } from "@ValenceContracts/schemas/MusicSources";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
 type PlannedSearch = {
   search: ReleaseSearch;
@@ -38,7 +38,7 @@ const inOrder = (
 
 type Plannable = Pick<
   RequestItemRecord,
-  'id' | 'season' | 'episode' | 'format' | 'airDate' | 'title'
+  "id" | "season" | "episode" | "format" | "airDate" | "title"
 >;
 
 /**
@@ -76,9 +76,9 @@ type Plannable = Pick<
 const planSearches = (
   request: Pick<
     MediaRequestRecord,
-    'kind' | 'title' | 'tmdbId' | 'tvdbId' | 'imdbId' | 'artistName' | 'anime'
+    "kind" | "title" | "tmdbId" | "tvdbId" | "imdbId" | "artistName" | "anime"
   > &
-    Partial<Pick<MediaRequestRecord, 'aliases' | 'year' | 'song'>>,
+    Partial<Pick<MediaRequestRecord, "aliases" | "year" | "song">>,
   items: readonly Plannable[],
   wanted: readonly Plannable[],
   today: string,
@@ -90,7 +90,7 @@ const planSearches = (
 
   const anime = request.anime ?? null;
 
-  if (request.kind === 'series' && anime !== null) {
+  if (request.kind === "series" && anime !== null) {
     return planAnimeSearches(
       { ...request, aliases: request.aliases ?? [] },
       anime,
@@ -104,15 +104,15 @@ const planSearches = (
   const ids = {
     ...(request.tmdbId === null ? {} : { tmdbId: request.tmdbId }),
     ...(request.imdbId === null ? {} : { imdbId: request.imdbId }),
-    ...(request.kind === 'series' && request.tvdbId !== null ? { tvdbId: request.tvdbId } : {}),
+    ...(request.kind === "series" && request.tvdbId !== null ? { tvdbId: request.tvdbId } : {}),
   };
 
-  if (request.kind === 'film') {
+  if (request.kind === "film") {
     return [
       {
         search: {
           query: searchTitleOf({ ...request, year: request.year ?? null }),
-          mode: 'movie',
+          mode: "movie",
           ...ids,
         },
         itemIds: wanted.map((item) => item.id),
@@ -120,17 +120,17 @@ const planSearches = (
     ];
   }
 
-  if (request.kind === 'book') {
+  if (request.kind === "book") {
     return wanted.map((item) => ({
       search:
-        item.format === 'audiobook'
-          ? { query, mode: 'search', categories: [...BOOK_CATEGORIES.audiobook] }
-          : { query, mode: 'book', categories: [...BOOK_CATEGORIES.ebook] },
+        item.format === "audiobook"
+          ? { query, mode: "search", categories: [...BOOK_CATEGORIES.audiobook] }
+          : { query, mode: "book", categories: [...BOOK_CATEGORIES.ebook] },
       itemIds: [item.id],
     }));
   }
 
-  if (request.kind === 'song') {
+  if (request.kind === "song") {
     const artist = queryTitleOf(request.artistName ?? request.title);
     const track = queryTitleOf(request.title);
     const album = queryTitleOf(request.song?.album ?? request.title);
@@ -138,24 +138,24 @@ const planSearches = (
     return inOrder(
       sources.songs,
       (protocol): ReleaseSearch[] =>
-        protocol === 'soulseek'
-          ? [{ query: `${artist} ${track}`, mode: 'music', artist, album, track }]
+        protocol === "soulseek"
+          ? [{ query: `${artist} ${track}`, mode: "music", artist, album, track }]
           : [
-              { query: `${artist} ${track}`, mode: 'music', artist, album: track },
+              { query: `${artist} ${track}`, mode: "music", artist, album: track },
               ...(album === track
                 ? []
-                : [{ query: `${artist} ${album}`, mode: 'music' as const, artist, album }]),
+                : [{ query: `${artist} ${album}`, mode: "music" as const, artist, album }]),
             ],
       wanted.map((item) => item.id),
     );
   }
 
-  if (request.kind === 'artist' || request.kind === 'album') {
+  if (request.kind === "artist" || request.kind === "album") {
     const artist = queryTitleOf(request.artistName ?? request.title);
 
     return wanted.flatMap((item): PlannedSearch[] => {
       const album = queryTitleOf(item.title);
-      const search: ReleaseSearch = { query: `${artist} ${album}`, mode: 'music', artist, album };
+      const search: ReleaseSearch = { query: `${artist} ${album}`, mode: "music", artist, album };
 
       return sources.albums === null
         ? [{ search, itemIds: [item.id] }]
@@ -169,7 +169,7 @@ const planSearches = (
 
   const wholeRun: PlannedSearch[] =
     seasons.length > 1
-      ? [{ search: { query, mode: 'tv', ...ids }, itemIds: wanted.map((item) => item.id) }]
+      ? [{ search: { query, mode: "tv", ...ids }, itemIds: wanted.map((item) => item.id) }]
       : [];
 
   const bySeason = seasons
@@ -183,7 +183,7 @@ const planSearches = (
       if (hasAired && inSeason.length > 1) {
         return [
           {
-            search: { query, mode: 'tv', season, ...ids },
+            search: { query, mode: "tv", season, ...ids },
             itemIds: inSeason.map((item) => item.id),
           },
         ];
@@ -194,12 +194,12 @@ const planSearches = (
           ? []
           : [
               {
-                search: { query, mode: 'tv', season, episode: item.episode, ...ids },
+                search: { query, mode: "tv", season, episode: item.episode, ...ids },
                 itemIds: [item.id],
                 ...(hasAired
                   ? {
                       fallback: [
-                        { search: { query, mode: 'tv', season, ...ids }, itemIds: [item.id] },
+                        { search: { query, mode: "tv", season, ...ids }, itemIds: [item.id] },
                       ],
                     }
                   : {}),

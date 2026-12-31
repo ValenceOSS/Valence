@@ -1,13 +1,13 @@
-import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 
 const LIVE_SOURCE_KINDS = [
-  'stream',
-  'playlistUrl',
-  'playlistFile',
-  'tuner',
-  'embed',
-  'xtream',
+  "stream",
+  "playlistUrl",
+  "playlistFile",
+  "tuner",
+  "embed",
+  "xtream",
 ] as const;
 
 const LiveSourceKindSchema = z.enum(LIVE_SOURCE_KINDS);
@@ -15,13 +15,13 @@ const LiveSourceKindSchema = z.enum(LIVE_SOURCE_KINDS);
 const MOST_PLAYLIST_BYTES = 20 * 1024 * 1024;
 
 const LIVE_HEALTHS = [
-  'onAir',
-  'offAir',
-  'refused',
-  'gone',
-  'unreachable',
-  'notAStream',
-  'unsure',
+  "onAir",
+  "offAir",
+  "refused",
+  "gone",
+  "unreachable",
+  "notAStream",
+  "unsure",
 ] as const;
 
 const LiveHealthSchema = z.enum(LIVE_HEALTHS);
@@ -47,16 +47,16 @@ const GuideAddressesSchema = z
   .refine((addresses) =>
     addresses
       .split(/[\s,]+/u)
-      .filter((address) => address !== '')
+      .filter((address) => address !== "")
       .every((address) => LiveAddressSchema.safeParse(address).success),
   )
   .transform((addresses) => {
-    const listed = addresses.split(/[\s,]+/u).filter((address) => address !== '');
+    const listed = addresses.split(/[\s,]+/u).filter((address) => address !== "");
 
-    return listed.length === 0 ? null : listed.join(' ');
+    return listed.length === 0 ? null : listed.join(" ");
   });
 
-const XTREAM_STATUSES = ['active', 'expired', 'disabled', 'unknown'] as const;
+const XTREAM_STATUSES = ["active", "expired", "disabled", "unknown"] as const;
 
 const XtreamAccountSchema = z.object({
   status: z.enum(XTREAM_STATUSES),
@@ -81,7 +81,7 @@ const XtreamLoginSchema = z.object({
 
 const XtreamCategoryIdsSchema = z.array(z.string().min(1).max(64)).max(20_000);
 
-const XTREAM_STREAM_FORMATS = ['ts', 'hls'] as const;
+const XTREAM_STREAM_FORMATS = ["ts", "hls"] as const;
 
 const XtreamStreamFormatSchema = z.enum(XTREAM_STREAM_FORMATS);
 
@@ -108,7 +108,7 @@ const LiveSourceSchema = z.object({
   hasPicture: z.boolean().default(false),
   channelCount: z.number().int().nonnegative(),
   refreshedAt: z.string().datetime().nullable(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   username: z.string().nullable().default(null),
   categoryIds: z.array(z.string()).nullable().default(null),
   account: XtreamAccountSchema.nullable().default(null),
@@ -116,41 +116,41 @@ const LiveSourceSchema = z.object({
   streamFormat: XtreamStreamFormatSchema.nullable().default(null),
 });
 
-const NewLiveSourceSchema = z.discriminatedUnion('kind', [
+const NewLiveSourceSchema = z.discriminatedUnion("kind", [
   z.object({
-    kind: z.literal('stream'),
+    kind: z.literal("stream"),
     name: z.string().trim().min(1).max(100),
     address: LiveAddressSchema,
     logoUrl: LiveAddressSchema.nullable().default(null),
     guideUrl: GuideAddressesSchema.nullable().default(null),
   }),
   z.object({
-    kind: z.literal('playlistUrl'),
+    kind: z.literal("playlistUrl"),
     name: z.string().trim().min(1).max(100),
     address: LiveAddressSchema,
     guideUrl: GuideAddressesSchema.nullable().default(null),
   }),
   z.object({
-    kind: z.literal('playlistFile'),
+    kind: z.literal("playlistFile"),
     name: z.string().trim().min(1).max(100),
     playlist: z.string().min(1).max(MOST_PLAYLIST_BYTES),
     guideUrl: GuideAddressesSchema.nullable().default(null),
   }),
   z.object({
-    kind: z.literal('tuner'),
+    kind: z.literal("tuner"),
     name: z.string().trim().min(1).max(100),
     address: LiveAddressSchema,
     guideUrl: GuideAddressesSchema.nullable().default(null),
   }),
   z.object({
-    kind: z.literal('embed'),
+    kind: z.literal("embed"),
     name: z.string().trim().min(1).max(100),
     address: PageAddressSchema,
     logoUrl: PageAddressSchema.nullable().default(null),
     guideUrl: GuideAddressesSchema.nullable().default(null),
   }),
   XtreamLoginSchema.extend({
-    kind: z.literal('xtream'),
+    kind: z.literal("xtream"),
     name: z.string().trim().min(1).max(100),
     categoryIds: XtreamCategoryIdsSchema.nullable().default(null),
     guideUrl: GuideAddressesSchema.nullable().default(null),

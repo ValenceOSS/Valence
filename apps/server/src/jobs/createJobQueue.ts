@@ -1,23 +1,23 @@
-import { AsyncLocalStorage } from 'node:async_hooks';
-import type { JobPauseStore } from '@ValenceServer/jobs/JobPauseStore';
-import { randomUUID } from 'node:crypto';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
-import { and, asc, eq, gt, inArray, lt, lte, notInArray, sql } from 'drizzle-orm';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { upsert } from '@ValenceDatabase/upsert';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { jobSchedule, queuedJob } from '#dialect/Schema';
-import { nextFiringOf } from './nextFiringOf';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { saying } from '@ValenceI18n/saying';
-import { SaidError } from '@ValenceI18n/SaidError';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { readJobPayload } from './readJobPayload';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { JobProgress, JobQueue, JobState } from './JobQueue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
+import { AsyncLocalStorage } from "node:async_hooks";
+import type { JobPauseStore } from "@ValenceServer/jobs/JobPauseStore";
+import { randomUUID } from "node:crypto";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import { and, asc, eq, gt, inArray, lt, lte, notInArray, sql } from "drizzle-orm";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { upsert } from "@ValenceDatabase/upsert";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { jobSchedule, queuedJob } from "#dialect/Schema";
+import { nextFiringOf } from "./nextFiringOf";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { MessageError } from "@ValenceI18n/MessageError";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { readJobPayload } from "./readJobPayload";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { JobProgress, JobQueue, JobState } from "./JobQueue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
 
 type JobHandler = (
   jobId: string,
@@ -29,7 +29,7 @@ type FinishedJob = {
   kind: string;
   jobId: string;
   subject: string | null;
-  reason: Said | null;
+  reason: Message | null;
   wasStopped: boolean;
 };
 
@@ -41,7 +41,7 @@ type KindOptions = {
 
 type JobProgressEntry = {
   jobId: string;
-  phase: Said;
+  phase: Message;
   processed: number;
   total: number;
   item: string | null;
@@ -71,14 +71,14 @@ const LONGEST_BACKOFF_SECONDS = 300;
 
 const STOPPING_WAITS_MS = 30_000;
 
-const SETTLED_STATES = ['completed', 'failed', 'cancelled'];
+const SETTLED_STATES = ["completed", "failed", "cancelled"];
 
 const STATES: Record<string, JobState> = {
-  queued: 'queued',
-  running: 'running',
-  completed: 'completed',
-  failed: 'failed',
-  cancelled: 'failed',
+  queued: "queued",
+  running: "running",
+  completed: "completed",
+  failed: "failed",
+  cancelled: "failed",
 };
 
 /**
@@ -90,10 +90,10 @@ const STATES: Record<string, JobState> = {
  * @returns What the job is about, or null where its payload names nothing.
  */
 const subjectOf = (payload: { [key: string]: JsonValue }): string | null =>
-  typeof payload['libraryId'] === 'string'
-    ? payload['libraryId']
-    : typeof payload['subject'] === 'string'
-      ? payload['subject']
+  typeof payload["libraryId"] === "string"
+    ? payload["libraryId"]
+    : typeof payload["subject"] === "string"
+      ? payload["subject"]
       : null;
 
 /**
@@ -202,14 +202,14 @@ const createJobQueue = ({
         .where(
           and(
             eq(queuedJob.kind, kind),
-            eq(queuedJob.state, 'queued'),
+            eq(queuedJob.state, "queued"),
             lte(queuedJob.runAfter, new Date()),
             busy.length === 0 ? undefined : notInArray(queuedJob.subject, busy),
           ),
         )
         .orderBy(asc(queuedJob.runAfter), asc(queuedJob.createdAt))
         .limit(1)
-        .for('update', { skipLocked: true });
+        .for("update", { skipLocked: true });
 
       if (next === undefined) {
         return undefined;
@@ -217,7 +217,7 @@ const createJobQueue = ({
 
       await tx
         .update(queuedJob)
-        .set({ state: 'running', waitingKey: null, attempts: sql`${queuedJob.attempts} + 1` })
+        .set({ state: "running", waitingKey: null, attempts: sql`${queuedJob.attempts} + 1` })
         .where(eq(queuedJob.id, next.id));
 
       const [taken] = await tx.select().from(queuedJob).where(eq(queuedJob.id, next.id)).limit(1);
@@ -234,7 +234,7 @@ const createJobQueue = ({
    */
   const settle = async (
     jobId: string,
-    state: 'completed' | 'failed' | 'cancelled',
+    state: "completed" | "failed" | "cancelled",
     reason: string | null,
   ): Promise<void> => {
     await db
@@ -252,7 +252,7 @@ const createJobQueue = ({
    */
   const retryOrFail = async (job: QueuedJobRow, reason: string): Promise<void> => {
     if (job.attempts > job.retryLimit) {
-      await settle(job.id, 'failed', reason);
+      await settle(job.id, "failed", reason);
 
       return;
     }
@@ -260,7 +260,7 @@ const createJobQueue = ({
     await db
       .update(queuedJob)
       .set({
-        state: 'queued',
+        state: "queued",
         lastError: reason,
         runAfter: new Date(Date.now() + backoffSeconds(job.attempts) * 1000),
       })
@@ -299,15 +299,15 @@ const createJobQueue = ({
         wasStopped: cancelled.has(job.id),
       });
 
-      await settle(job.id, 'completed', null);
+      await settle(job.id, "completed", null);
     } catch (error) {
       const wasStopped = cancelled.has(job.id);
       const reason =
-        error instanceof SaidError
-          ? error.said
+        error instanceof MessageError
+          ? error.translatable
           : error instanceof Error
-            ? sayVerbatim(describeFailure(error))
-            : saying('server.jobs.jobQueue.theJobFailed');
+            ? verbatimMessage(describeFailure(error))
+            : toMessage("server.jobs.jobQueue.theJobFailed");
 
       onFinished?.({
         kind,
@@ -317,7 +317,7 @@ const createJobQueue = ({
         wasStopped,
       });
 
-      await (wasStopped ? settle(job.id, 'cancelled', null) : retryOrFail(job, reason.message));
+      await (wasStopped ? settle(job.id, "cancelled", null) : retryOrFail(job, reason.message));
     } finally {
       running.delete(job.id);
       progressByJobId.delete(job.id);
@@ -464,7 +464,7 @@ const createJobQueue = ({
       kind,
       payload,
       subject: subjectOf(payload),
-      state: 'queued',
+      state: "queued",
       waitingKey: singletonKey ?? null,
       retryLimit: perKind[kind]?.retries ?? 2,
       runAfter: new Date(Date.now() + (startAfter ?? 0) * 1000),
@@ -525,14 +525,14 @@ const createJobQueue = ({
       await db
         .update(queuedJob)
         .set({
-          state: 'failed',
+          state: "failed",
           finishedAt: new Date(),
           // oxlint-disable-next-line valence/no-hard-coded-strings -- kept in the queue's own table for whoever reads it, never shown
-          lastError: 'The server stopped.',
+          lastError: "The server stopped.",
         })
-        .where(and(eq(queuedJob.state, 'running'), gt(queuedJob.attempts, queuedJob.retryLimit)));
+        .where(and(eq(queuedJob.state, "running"), gt(queuedJob.attempts, queuedJob.retryLimit)));
 
-      await db.update(queuedJob).set({ state: 'queued' }).where(eq(queuedJob.state, 'running'));
+      await db.update(queuedJob).set({ state: "queued" }).where(eq(queuedJob.state, "running"));
 
       isWorking = true;
 
@@ -561,7 +561,7 @@ const createJobQueue = ({
     readState: async (jobId) => {
       const state = await stateOf(jobId);
 
-      return state === null ? 'unknown' : (STATES[state] ?? 'unknown');
+      return state === null ? "unknown" : (STATES[state] ?? "unknown");
     },
 
     readProgress: (jobId) => progressByJobId.get(jobId) ?? null,
@@ -588,7 +588,7 @@ const createJobQueue = ({
         .where(
           and(
             eq(queuedJob.kind, kind),
-            eq(queuedJob.state, 'queued'),
+            eq(queuedJob.state, "queued"),
             subject === undefined ? undefined : eq(queuedJob.subject, subject),
           ),
         )
@@ -608,14 +608,14 @@ const createJobQueue = ({
 
       const dropped = await db
         .update(queuedJob)
-        .set({ state: 'cancelled', finishedAt: new Date() })
-        .where(and(eq(queuedJob.id, jobId), eq(queuedJob.state, 'queued')));
+        .set({ state: "cancelled", finishedAt: new Date() })
+        .where(and(eq(queuedJob.id, jobId), eq(queuedJob.state, "queued")));
 
       if (countAffected(dropped) > 0) {
         return true;
       }
 
-      if ((await stateOf(jobId)) === 'running') {
+      if ((await stateOf(jobId)) === "running") {
         cancelled.add(jobId);
 
         return true;
@@ -632,7 +632,7 @@ const createJobQueue = ({
           and(
             eq(queuedJob.kind, kind),
             eq(queuedJob.subject, subject),
-            inArray(queuedJob.state, ['queued', 'running']),
+            inArray(queuedJob.state, ["queued", "running"]),
           ),
         );
 
@@ -653,8 +653,8 @@ const createJobQueue = ({
 
       const dropped = await db
         .update(queuedJob)
-        .set({ state: 'cancelled', finishedAt: new Date() })
-        .where(and(eq(queuedJob.subject, subject), eq(queuedJob.state, 'queued')));
+        .set({ state: "cancelled", finishedAt: new Date() })
+        .where(and(eq(queuedJob.subject, subject), eq(queuedJob.state, "queued")));
 
       return stopped + countAffected(dropped);
     },

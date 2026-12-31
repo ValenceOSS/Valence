@@ -1,14 +1,14 @@
-import { cornerOf } from '@ValenceClient/playback/cornerOf';
-import type { CSSProperties } from 'react';
-import type { SubtitleCue } from '@ValenceClient/playback/fetchSubtitleCues';
+import { cornerOf } from "@ValenceClient/playback/cornerOf";
+import type { CSSProperties } from "react";
+import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
 
-type CuePoint = NonNullable<SubtitleCue['position']>;
+type CuePoint = NonNullable<SubtitleCue["position"]>;
 
-const ANCHOR_ACROSS = { left: '0', centre: '-50%', right: '-100%' } as const;
+const ANCHOR_ACROSS = { left: "0", centre: "-50%", right: "-100%" } as const;
 
-const ANCHOR_DOWN = { bottom: '-100%', middle: '-50%', top: '0' } as const;
+const ANCHOR_DOWN = { bottom: "-100%", middle: "-50%", top: "0" } as const;
 
-const WIDEST = '90%';
+const WIDEST = "90%";
 
 /**
  * Works out where on the picture a line goes that the script put at a point of its own.
@@ -32,7 +32,7 @@ const toCuePlacement = (position: CuePoint, alignment: number): CSSProperties =>
   return {
     left: `${(position.x * 100).toString()}%`,
     top: `${(position.y * 100).toString()}%`,
-    width: 'max-content',
+    width: "max-content",
     maxWidth: WIDEST,
     transform: `translate(${ANCHOR_ACROSS[across]}, ${ANCHOR_DOWN[down]})`,
   };

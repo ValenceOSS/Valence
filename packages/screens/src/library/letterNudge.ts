@@ -1,4 +1,4 @@
-import type { LetterShape } from '@ValenceScreens/library/LetterShape';
+import type { LetterShape } from "@ValenceScreens/library/LetterShape";
 
 /**
  * How far to move a letter from where a browser sets it so it looks centred in its circle, as a

@@ -1,4 +1,4 @@
-import type { CatalogueEpisode } from '@ValenceContracts/schemas/MediaRequest';
+import type { CatalogueEpisode } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * The seasons a series is asked for, said so that following new seasons is its own choice: every
@@ -14,7 +14,7 @@ import type { CatalogueEpisode } from '@ValenceContracts/schemas/MediaRequest';
 const seasonsChosen = (
   seasons: number[] | null,
   followsNewSeasons: boolean,
-  episodes: readonly Pick<CatalogueEpisode, 'season'>[],
+  episodes: readonly Pick<CatalogueEpisode, "season">[],
 ): number[] | null =>
   seasons !== null || followsNewSeasons || episodes.length === 0
     ? seasons

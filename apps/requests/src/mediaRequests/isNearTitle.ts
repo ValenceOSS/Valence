@@ -1,4 +1,4 @@
-import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
+import { reduceTitle } from "@ValenceCore/releases/reduceTitle";
 
 /**
  * Whether a release's title is near enough to what was asked for to trust an indexer that found it
@@ -14,8 +14,8 @@ const isNearTitle = (released: string, wanted: string): boolean => {
   const asked = reduceTitle(wanted);
 
   return (
-    reduced !== '' &&
-    asked !== '' &&
+    reduced !== "" &&
+    asked !== "" &&
     (reduced === asked || reduced.startsWith(`${asked} `) || asked.startsWith(`${reduced} `))
   );
 };

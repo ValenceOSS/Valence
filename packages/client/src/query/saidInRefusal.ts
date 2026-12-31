@@ -1,6 +1,6 @@
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 /**
  * Reads what a server said when it refused, in this app's own words where it knows them.
@@ -12,7 +12,7 @@ const saidInRefusal = (body: JsonValue | undefined): string | null => {
   const refused = RefusalSchema.safeParse(body);
 
   return refused.success
-    ? sayAgain({
+    ? translateMessage({
         code: refused.data.code,
         message: refused.data.error,
         values: refused.data.values,

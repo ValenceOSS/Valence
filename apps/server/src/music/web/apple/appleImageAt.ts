@@ -7,6 +7,6 @@
  * @returns The address of a square picture that size.
  */
 const appleImageAt = (pattern: string, size: number): string =>
-  pattern.replace('{w}', size.toString()).replace('{h}', size.toString()).replace('{f}', 'jpg');
+  pattern.replace("{w}", size.toString()).replace("{h}", size.toString()).replace("{f}", "jpg");
 
 export { appleImageAt };

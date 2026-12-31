@@ -1,5 +1,5 @@
-import { ARTWORK_WIDTHS } from '@ValenceContracts/constants/ARTWORK_WIDTHS';
-import { narrowPicture } from '@ValenceServer/images/narrowPicture';
+import { ARTWORK_WIDTHS } from "@ValenceContracts/constants/ARTWORK_WIDTHS";
+import { narrowPicture } from "@ValenceServer/images/narrowPicture";
 
 /**
  * Narrows a picture to one of the widths a client may ask for, where it asked for one.

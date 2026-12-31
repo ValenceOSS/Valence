@@ -1,21 +1,21 @@
-import { accountHandleOf } from '@ValenceClient/accounts/accountHandleOf';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { clearException, setException } from '@ValenceClient/admin/fetchLibraryAccess';
-import { hidingSubjectOf } from '@ValenceClient/library/hidingSubjectOf';
-import { useShell } from '@ValenceClient/shell/useShell';
-import { HouseholdFace } from '@ValenceScreens/components/HouseholdFace/HouseholdFace';
-import type { DecideForSomebodyProps } from './DecideForSomebody.types';
-import { say } from '@ValenceI18n/say';
+import { accountHandleOf } from "@ValenceClient/accounts/accountHandleOf";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { DialogCompanion } from "@ValenceUI/DialogCompanion";
+import { DialogContent } from "@ValenceUI/DialogContent";
+import { DialogTitle } from "@ValenceUI/DialogTitle";
+import { SegmentedRow } from "@ValenceUI/SegmentedRow";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { clearException, setException } from "@ValenceClient/admin/fetchLibraryAccess";
+import { hidingSubjectOf } from "@ValenceClient/library/hidingSubjectOf";
+import { useShell } from "@ValenceClient/shell/useShell";
+import { HouseholdFace } from "@ValenceScreens/components/HouseholdFace/HouseholdFace";
+import type { DecideForSomebodyProps } from "./DecideForSomebody.types";
+import { t } from "@ValenceI18n/t";
 
 const CHOICES = [
-  { id: 'allow', label: say('screens.decideForSomebody.allow') },
-  { id: 'none', label: say('screens.decideForSomebody.theirLimit') },
-  { id: 'deny', label: say('screens.decideForSomebody.deny') },
+  { id: "allow", label: t("screens.decideForSomebody.allow") },
+  { id: "none", label: t("screens.decideForSomebody.theirLimit") },
+  { id: "deny", label: t("screens.decideForSomebody.deny") },
 ] as const;
 
 /**
@@ -50,7 +50,7 @@ const DecideForSomebody = ({ about, onClose }: DecideForSomebodyProps) => {
 
   const asked = about === null ? null : hidingSubjectOf(about);
   const subject = asked === null ? null : { kind: asked.kind, subjectId: asked.subjectId };
-  const title = asked?.title ?? '';
+  const title = asked?.title ?? "";
   const standing = useQuery(adminQueries.exceptionsOn(subject)).data ?? [];
 
   const decide = (accountId: string, chosen: string) => {
@@ -59,28 +59,24 @@ const DecideForSomebody = ({ about, onClose }: DecideForSomebodyProps) => {
     }
 
     const done =
-      chosen === 'none'
+      chosen === "none"
         ? clearException(accountId, subject)
-        : setException(accountId, subject, chosen === 'deny' ? 'deny' : 'allow');
+        : setException(accountId, subject, chosen === "deny" ? "deny" : "allow");
 
     void done.then(async () => cache.invalidateQueries({ queryKey: adminQueries.key }));
   };
 
   return (
-    <DialogCompanion
-      label={say('common.whoMayWatchThis')}
-      isOpen={about !== null}
-      onClose={onClose}
-    >
+    <DialogCompanion label={t("common.whoMayWatchThis")} isOpen={about !== null} onClose={onClose}>
       <DialogTitle
-        title={say('screens.decideForSomebody.whoMayWatchTitle', { title })}
-        detail={say('screens.decideForSomebody.whateverAgeLimitEachAccountHas')}
+        title={t("screens.decideForSomebody.whoMayWatchTitle", { title })}
+        detail={t("screens.decideForSomebody.whateverAgeLimitEachAccountHas")}
       />
 
       <DialogContent className="flex flex-col gap-1">
         {accounts.length === 0 ? (
           <p className="py-2 text-sm text-text-muted">
-            {say('screens.decideForSomebody.thereIsNobodyToDecideAbout')}
+            {t("screens.decideForSomebody.thereIsNobodyToDecideAbout")}
           </p>
         ) : (
           accounts.map((account) => (
@@ -90,7 +86,7 @@ const DecideForSomebody = ({ about, onClose }: DecideForSomebodyProps) => {
             >
               {account.face === null ? (
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-subtle text-sm font-semibold text-text">
-                  {(account.name.trim()[0] ?? '?').toUpperCase()}
+                  {(account.name.trim()[0] ?? "?").toUpperCase()}
                 </span>
               ) : (
                 <HouseholdFace
@@ -106,14 +102,14 @@ const DecideForSomebody = ({ about, onClose }: DecideForSomebodyProps) => {
               </span>
 
               <SegmentedRow
-                label={say('screens.decideForSomebody.whoMayWatchTitleName', {
+                label={t("screens.decideForSomebody.whoMayWatchTitleName", {
                   title,
                   name: account.name,
                 })}
                 size="sm"
                 tone="accent"
                 items={CHOICES}
-                value={standing.find((one) => one.accountId === account.id)?.effect ?? 'none'}
+                value={standing.find((one) => one.accountId === account.id)?.effect ?? "none"}
                 onSelect={(chosen) => {
                   decide(account.id, chosen);
                 }}
@@ -126,6 +122,6 @@ const DecideForSomebody = ({ about, onClose }: DecideForSomebodyProps) => {
   );
 };
 
-DecideForSomebody.displayName = 'DecideForSomebody';
+DecideForSomebody.displayName = "DecideForSomebody";
 
 export { DecideForSomebody };

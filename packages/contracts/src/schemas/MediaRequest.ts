@@ -1,47 +1,47 @@
-import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import { ProblemCodeFieldSchema } from './ProblemCode';
-import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { ReleaseSchema } from './Indexer';
-import { FulfilmentSchema } from './ArrApp';
-import { HigherProfileAsksSchema } from './HigherProfileAsks';
-import { MusicQualitySchema } from './ParsedRelease';
-import { AnimeAudioPolicySchema } from './AnimeAudioPolicy';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { t } from "@ValenceI18n/t";
+import { ProblemCodeFieldSchema } from "./ProblemCode";
+import { isBookRequest } from "@ValenceContracts/functions/isBookRequest";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { ReleaseSchema } from "./Indexer";
+import { FulfilmentSchema } from "./ArrApp";
+import { HigherProfileAsksSchema } from "./HigherProfileAsks";
+import { MusicQualitySchema } from "./ParsedRelease";
+import { AnimeAudioPolicySchema } from "./AnimeAudioPolicy";
 import {
   AnimeFactsSchema,
   AnimeNumberingSchema,
   AnimeQuestionSchema,
   CourOrderSchema,
-} from './Anime';
-import { PlaylistMissingSongSchema } from './Playlist';
-import { say } from '@ValenceI18n/say';
+} from "./Anime";
+import { PlaylistMissingSongSchema } from "./Playlist";
 
 const MEDIA_REQUEST_KINDS = [
-  'film',
-  'series',
-  'artist',
-  'album',
-  'song',
-  'book',
-  'bookSeries',
+  "film",
+  "series",
+  "artist",
+  "album",
+  "song",
+  "book",
+  "bookSeries",
 ] as const;
 
 const MediaRequestKindSchema = z.enum(MEDIA_REQUEST_KINDS);
 
-const MUSIC_REQUEST_KINDS = ['artist', 'album', 'song'] as const;
+const MUSIC_REQUEST_KINDS = ["artist", "album", "song"] as const;
 
-const MUSIC_CATALOGUE_KINDS = ['artist', 'album'] as const;
+const MUSIC_CATALOGUE_KINDS = ["artist", "album"] as const;
 
-const BOOK_REQUEST_KINDS = ['book'] as const;
+const BOOK_REQUEST_KINDS = ["book"] as const;
 
 const OpenLibraryIdSchema = z.number().int().positive();
 
 const AudibleAsinSchema = z.string().regex(/^[A-Z0-9]{10}$/);
 
-const RELEASE_TYPES = ['album', 'mixtape', 'ep', 'single', 'live', 'compilation'] as const;
+const RELEASE_TYPES = ["album", "mixtape", "ep", "single", "live", "compilation"] as const;
 
-const DEFAULT_RELEASE_TYPES: readonly ReleaseType[] = ['album', 'mixtape', 'ep'];
+const DEFAULT_RELEASE_TYPES: readonly ReleaseType[] = ["album", "mixtape", "ep"];
 
 const ReleaseTypeSchema = z.enum(RELEASE_TYPES);
 
@@ -49,7 +49,7 @@ const ReleaseTypesSchema = z.array(ReleaseTypeSchema).min(1).max(RELEASE_TYPES.l
 
 const MusicBrainzIdSchema = z.string().uuid();
 
-const BOOK_FORMATS = ['ebook', 'audiobook'] as const;
+const BOOK_FORMATS = ["ebook", "audiobook"] as const;
 
 const BookFormatSchema = z.enum(BOOK_FORMATS);
 
@@ -60,28 +60,28 @@ const BookFormatsSchema = z
   .refine((formats) => new Set(formats).size === formats.length);
 
 const REQUEST_ITEM_STATES = [
-  'waiting',
-  'wanted',
-  'searching',
-  'chosen',
-  'downloading',
-  'filing',
-  'filed',
-  'available',
-  'failed',
+  "waiting",
+  "wanted",
+  "searching",
+  "chosen",
+  "downloading",
+  "filing",
+  "filed",
+  "available",
+  "failed",
 ] as const;
 
 const RequestItemStateSchema = z.enum(REQUEST_ITEM_STATES);
 
-const MEDIA_REQUEST_STATES = ['awaitingApproval', 'refused', ...REQUEST_ITEM_STATES] as const;
+const MEDIA_REQUEST_STATES = ["awaitingApproval", "refused", ...REQUEST_ITEM_STATES] as const;
 
 const MediaRequestStateSchema = z.enum(MEDIA_REQUEST_STATES);
 
-const REQUEST_APPROVALS = ['awaiting', 'approved', 'refused'] as const;
+const REQUEST_APPROVALS = ["awaiting", "approved", "refused"] as const;
 
 const RequestApprovalSchema = z.enum(REQUEST_APPROVALS);
 
-const REQUEST_ORIGINS = ['asked', 'monitored'] as const;
+const REQUEST_ORIGINS = ["asked", "monitored"] as const;
 
 const RequestOriginSchema = z.enum(REQUEST_ORIGINS);
 
@@ -202,7 +202,7 @@ const ProfileAskSchema = z.object({
   profileName: z.string().nullable().default(null),
 });
 
-const ProfileAskDecisionSchema = z.object({ choice: z.enum(['switch', 'keep', 'both']) });
+const ProfileAskDecisionSchema = z.object({ choice: z.enum(["switch", "keep", "both"]) });
 
 const HeldEpisodeSchema = z.object({
   season: z.number().int().nonnegative(),
@@ -246,16 +246,16 @@ const needsItsId = (
   },
   context: z.RefinementCtx,
 ): void => {
-  if (asked.kind === 'song' && asked.named !== undefined && asked.named !== null) {
+  if (asked.kind === "song" && asked.named !== undefined && asked.named !== null) {
     return;
   }
 
-  if (asked.kind === 'bookSeries') {
+  if (asked.kind === "bookSeries") {
     if (asked.seriesAsin === undefined || asked.seriesAsin === null) {
       context.addIssue({
-        code: 'custom',
-        path: ['seriesAsin'],
-        message: say('contracts.schemas.mediaRequest.aBookSeriesIsAskedForBy'),
+        code: "custom",
+        path: ["seriesAsin"],
+        message: t("contracts.schemas.mediaRequest.aBookSeriesIsAskedForBy"),
       });
     }
 
@@ -272,13 +272,13 @@ const needsItsId = (
 
   if (id === undefined || id === null) {
     context.addIssue({
-      code: 'custom',
-      path: [isBook ? 'openLibraryId' : isMusic ? 'musicBrainzId' : 'tmdbId'],
+      code: "custom",
+      path: [isBook ? "openLibraryId" : isMusic ? "musicBrainzId" : "tmdbId"],
       message: isBook
-        ? say('contracts.schemas.mediaRequest.aBookIsAskedForBy')
+        ? t("contracts.schemas.mediaRequest.aBookIsAskedForBy")
         : isMusic
-          ? say('contracts.schemas.mediaRequest.musicIsAskedForByIts')
-          : say('contracts.schemas.mediaRequest.aFilmOrSeriesIsAsked'),
+          ? t("contracts.schemas.mediaRequest.musicIsAskedForByIts")
+          : t("contracts.schemas.mediaRequest.aFilmOrSeriesIsAsked"),
     });
   }
 };
@@ -303,7 +303,7 @@ const MediaRequestAskSchema = z
     profileId: z.string().uuid().optional(),
     isPickedByHand: z.boolean().default(false),
     release: ReleaseSchema.optional(),
-    origin: RequestOriginSchema.default('asked'),
+    origin: RequestOriginSchema.default("asked"),
   })
   .superRefine(needsItsId);
 
@@ -327,15 +327,15 @@ const MediaRequestDraftSchema = z
     followsNewSeasons: z.boolean().default(true),
     releaseTypes: ReleaseTypesSchema.nullable().default(null),
     upgradesToLossless: z.boolean().default(false),
-    bookFormats: BookFormatsSchema.default(['ebook']),
+    bookFormats: BookFormatsSchema.default(["ebook"]),
     narrationsWanted: z.array(z.string().min(1).max(20)).max(20).nullable().optional(),
     requestedBy: RequesterSchema,
-    higherProfileAsks: HigherProfileAsksSchema.default('ask'),
+    higherProfileAsks: HigherProfileAsksSchema.default("ask"),
     isApproved: z.boolean(),
     catalogue: RequestCatalogueSchema,
     handOff: FulfilmentSchema.nullable().default(null),
     held: HeldInLibrarySchema.nullable().default(null),
-    origin: RequestOriginSchema.default('asked'),
+    origin: RequestOriginSchema.default("asked"),
   })
   .superRefine(needsItsId);
 
@@ -349,7 +349,7 @@ const RequestItemSchema = z.object({
   title: z.string(),
   airDate: CalendarDateSchema.nullable(),
   state: RequestItemStateSchema,
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
   releaseTitle: z.string().nullable(),
   downloadId: z.string().uuid().nullable(),
@@ -389,13 +389,13 @@ const MediaRequestSchema = z.object({
   profileName: z.string().nullish(),
   isPickedByHand: z.boolean(),
   state: MediaRequestStateSchema,
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
   approval: RequestApprovalSchema,
-  refusedBecause: SaidSchema.nullable(),
+  refusedBecause: MessageSchema.nullable(),
   requestedBy: RequesterSchema,
   alsoAskedBy: z.array(RequesterSchema).default([]),
-  origin: RequestOriginSchema.default('asked'),
+  origin: RequestOriginSchema.default("asked"),
   isFollowed: z.boolean().default(false),
   profileAsk: ProfileAskSchema.nullable().default(null),
   isHandedOff: z.boolean().optional(),
@@ -448,17 +448,17 @@ const NarrationDecisionSchema = z.object({
   asins: z.array(z.string().min(1).max(20)).min(1).max(5),
 });
 
-const MEDIA_REQUEST_DECISIONS = ['approve', 'refuse'] as const;
+const MEDIA_REQUEST_DECISIONS = ["approve", "refuse"] as const;
 
 const MediaRequestDecisionSchema = z.object({
   ids: z.array(z.string().uuid()).min(1).max(100),
   decision: z.enum(MEDIA_REQUEST_DECISIONS),
-  reason: z.string().trim().max(500).default(''),
+  reason: z.string().trim().max(500).default(""),
 });
 
 const MediaRequestDecidedSchema = z.object({
   decided: z.array(MediaRequestSchema),
-  refused: z.array(z.object({ id: z.string().uuid(), problem: SaidSchema })),
+  refused: z.array(z.object({ id: z.string().uuid(), problem: MessageSchema })),
 });
 
 const BlockedReleaseSchema = z.object({
@@ -466,7 +466,7 @@ const BlockedReleaseSchema = z.object({
   requestId: z.string().uuid(),
   title: z.string(),
   indexerId: z.string().nullable(),
-  reason: SaidSchema,
+  reason: MessageSchema,
   at: z.string().datetime(),
 });
 
@@ -479,7 +479,7 @@ const MediaRequestRevisionSchema = z.object({
 const MediaRequestAddedSchema = z.object({ request: MediaRequestSchema, isNew: z.boolean() });
 
 const MediaRequestRefusalSchema = z.object({
-  reason: z.string().trim().max(500).default(''),
+  reason: z.string().trim().max(500).default(""),
 });
 
 const MediaRequestPickSchema = z.object({
@@ -487,7 +487,7 @@ const MediaRequestPickSchema = z.object({
   keepsBoth: z.boolean().optional(),
 });
 
-const DOWNLOAD_STOP_NEXT = ['another', 'byHand', 'nothing'] as const;
+const DOWNLOAD_STOP_NEXT = ["another", "byHand", "nothing"] as const;
 
 const DownloadStopSchema = z.object({
   next: z.enum(DOWNLOAD_STOP_NEXT),
@@ -538,7 +538,7 @@ const FollowedRequestSchema = z.object({
   song: SongFactsSchema.nullish(),
 });
 
-const SEASON_STANDINGS = ['askable', 'requested', 'partly', 'library'] as const;
+const SEASON_STANDINGS = ["askable", "requested", "partly", "library"] as const;
 
 const SeasonStandingSchema = z.enum(SEASON_STANDINGS);
 
@@ -547,8 +547,9 @@ const CatalogueSeasonSchema = z.object({
   name: z.string().nullish(),
   episodeCount: z.number().int().nonnegative(),
   firstAired: CalendarDateSchema.nullable(),
-  standing: SeasonStandingSchema.default('askable'),
+  standing: SeasonStandingSchema.default("askable"),
   posterUrl: z.string().nullish(),
+  matchedTo: z.object({ title: z.string(), year: z.number().int().nullable() }).nullish(),
 });
 
 const MusicCatalogueHitSchema = z.object({
@@ -565,7 +566,7 @@ const MusicCatalogueHitSchema = z.object({
 const RequestLogEntrySchema = z.object({
   id: z.number().int().positive(),
   at: z.string().datetime(),
-  message: SaidSchema,
+  message: MessageSchema,
   problemCode: ProblemCodeFieldSchema,
 });
 
@@ -585,7 +586,7 @@ type MusicCatalogueKind = (typeof MUSIC_CATALOGUE_KINDS)[number];
 type BookRequestKind = (typeof BOOK_REQUEST_KINDS)[number];
 type VideoRequestKind = Exclude<
   MediaRequestKind,
-  MusicRequestKind | BookRequestKind | 'bookSeries'
+  MusicRequestKind | BookRequestKind | "bookSeries"
 >;
 type ReleaseType = (typeof RELEASE_TYPES)[number];
 type BookFormat = (typeof BOOK_FORMATS)[number];

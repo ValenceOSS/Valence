@@ -1,23 +1,23 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowRight as ArrowRightIcon,
   CircleCheck as CircleCheckIcon,
-} from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { Icon } from '@ValenceUI/Icon';
-import { Link } from '@ValenceUI/Link';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
-import { saveCatalogueKey } from '@ValenceClient/admin/fetchAdmin';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { say } from '@ValenceI18n/say';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
-import { SetupStepFrame } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame';
-import type { CatalogueStepProps } from './CatalogueStep.types';
+} from "@keyline-icons/react/fill";
+import { Button } from "@ValenceUI/Button";
+import { Callout } from "@ValenceUI/Callout";
+import { Icon } from "@ValenceUI/Icon";
+import { Link } from "@ValenceUI/Link";
+import { Spinner } from "@ValenceUI/Spinner";
+import { TextField } from "@ValenceUI/TextField";
+import { saveCatalogueKey } from "@ValenceClient/admin/fetchAdmin";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { t } from "@ValenceI18n/t";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
+import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
+import type { CatalogueStepProps } from "./CatalogueStep.types";
 
-const CATALOGUE_KEY_PAGE = 'https://www.themoviedb.org/settings/api';
+const CATALOGUE_KEY_PAGE = "https://www.themoviedb.org/settings/api";
 
 /**
  * The key titles, artwork, years and ratings are looked up with. Without one a library is a list of
@@ -31,7 +31,7 @@ const CATALOGUE_KEY_PAGE = 'https://www.themoviedb.org/settings/api';
 const CatalogueStep = ({ onBack, onSaved, onSkip }: CatalogueStepProps) => {
   const cache = useQueryClient();
   const overview = useQuery(adminQueries.overview());
-  const [key, setKey] = useState('');
+  const [key, setKey] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const hasKey = overview.data?.settings.hasCatalogueKey === true;
@@ -45,7 +45,7 @@ const CatalogueStep = ({ onBack, onSaved, onSkip }: CatalogueStepProps) => {
     setIsSaving(false);
 
     if (!saved) {
-      setProblem(say('screens.adminArea.settingsPanel.theCatalogueKeyCouldNotBe'));
+      setProblem(t("screens.adminArea.settingsPanel.theCatalogueKeyCouldNotBe"));
 
       return;
     }
@@ -56,35 +56,35 @@ const CatalogueStep = ({ onBack, onSaved, onSkip }: CatalogueStepProps) => {
 
   return (
     <SetupStepFrame
-      title={say('screens.setupWizard.catalogueStep.titlesAndArtwork')}
-      lead={say('screens.setupWizard.catalogueStep.valenceLooksTitlesUpInTmdb')}
+      title={t("screens.setupWizard.catalogueStep.titlesAndArtwork")}
+      lead={t("screens.setupWizard.catalogueStep.valenceLooksTitlesUpInTmdb")}
       back={
         <Button variant="ghost" onClick={onBack}>
-          {say('common.back')}
+          {t("common.back")}
         </Button>
       }
       actions={
         hasKey ? (
           <Button variant="confirm" size="lg" onClick={onSaved}>
-            {say('common.continue')}
+            {t("common.continue")}
             <Icon of={ArrowRightIcon} size={16} />
           </Button>
         ) : (
           <>
             <Button variant="ghost" disabled={isSaving} onClick={onSkip}>
-              {say('screens.setupWizard.skipForNow')}
+              {t("screens.setupWizard.skipForNow")}
             </Button>
 
             <Button
               variant="confirm"
               size="lg"
               isLoading={isSaving}
-              disabled={key.trim() === ''}
+              disabled={key.trim() === ""}
               onClick={() => {
                 void save();
               }}
             >
-              {say('screens.setupWizard.catalogueStep.saveAndContinue')}
+              {t("screens.setupWizard.catalogueStep.saveAndContinue")}
               <Icon of={ArrowRightIcon} size={16} />
             </Button>
           </>
@@ -92,13 +92,13 @@ const CatalogueStep = ({ onBack, onSaved, onSkip }: CatalogueStepProps) => {
       }
     >
       {overview.isPending ? (
-        <Spinner size="sm" label={say('screens.setupWizard.catalogueStep.checkingForAKey')} />
+        <Spinner size="sm" label={t("screens.setupWizard.catalogueStep.checkingForAKey")} />
       ) : hasKey ? (
         <Callout
           icon={CircleCheckIcon}
-          title={say('screens.setupWizard.catalogueStep.aKeyIsAlreadySet')}
+          title={t("screens.setupWizard.catalogueStep.aKeyIsAlreadySet")}
         >
-          {say('screens.setupWizard.catalogueStep.itCanBeChangedInSettings')}
+          {t("screens.setupWizard.catalogueStep.itCanBeChangedInSettings")}
         </Callout>
       ) : (
         <form
@@ -107,17 +107,17 @@ const CatalogueStep = ({ onBack, onSaved, onSkip }: CatalogueStepProps) => {
           onSubmit={(event) => {
             event.preventDefault();
 
-            if (key.trim() !== '') {
+            if (key.trim() !== "") {
               void save();
             }
           }}
         >
           <TextField
-            label={say('screens.adminArea.settingsPanel.catalogueKey')}
+            label={t("screens.adminArea.settingsPanel.catalogueKey")}
             type="password"
             value={key}
             onValueChange={setKey}
-            placeholder={say('screens.adminArea.settingsPanel.pasteAKey')}
+            placeholder={t("screens.adminArea.settingsPanel.pasteAKey")}
             autoComplete="off"
             descriptionPlacement="below"
             {...(problem === null ? {} : { error: problem })}
@@ -127,7 +127,7 @@ const CatalogueStep = ({ onBack, onSaved, onSkip }: CatalogueStepProps) => {
             <Sentence
               words="screens.setupWizard.catalogueStep.getAFreeKeyFromTmdb"
               fillings={{
-                link: <Link href={CATALOGUE_KEY_PAGE}>{say('common.getAFreeKey')}</Link>,
+                link: <Link href={CATALOGUE_KEY_PAGE}>{t("common.getAFreeKey")}</Link>,
               }}
             />
           </p>
@@ -137,6 +137,6 @@ const CatalogueStep = ({ onBack, onSaved, onSkip }: CatalogueStepProps) => {
   );
 };
 
-CatalogueStep.displayName = 'CatalogueStep';
+CatalogueStep.displayName = "CatalogueStep";
 
 export { CatalogueStep };

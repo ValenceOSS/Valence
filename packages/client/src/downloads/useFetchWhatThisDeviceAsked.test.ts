@@ -1,55 +1,55 @@
-import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
-import { createElement } from 'react';
-import type { ReactNode } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { aFakeHeldFiles } from '@ValenceClient/testing/aFakeHeldFiles';
-import { chooseDeviceNotices } from '@ValenceClient/notifications/deviceNotices';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
-import { renderHookInACache } from '@ValenceClient/testing/renderHookInACache';
-import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
-import type { Download } from '@ValenceContracts/schemas/Download';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import type { LocalNotice } from '@ValenceClient/platform/Platform.types';
-import { useFetchWhatThisDeviceAsked } from './useFetchWhatThisDeviceAsked';
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
+import { createElement } from "react";
+import type { ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { aFakeHeldFiles } from "@ValenceClient/testing/aFakeHeldFiles";
+import { chooseDeviceNotices } from "@ValenceClient/notifications/deviceNotices";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
+import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
+import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
+import type { Download } from "@ValenceContracts/schemas/Download";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
+import type { LocalNotice } from "@ValenceClient/platform/Platform.types";
+import { useFetchWhatThisDeviceAsked } from "./useFetchWhatThisDeviceAsked";
 
 const fetchDownloads = vi.fn<() => Promise<Download[]>>();
 const fetchProfileList = vi.fn(() =>
   Promise.resolve({ profiles: [aViewerProfile({ id: DAN })], chosenProfileId: DAN }),
 );
 
-vi.mock('@ValenceClient/downloads/fetchDownloads', () => ({
+vi.mock("@ValenceClient/downloads/fetchDownloads", () => ({
   fetchDownloads: () => fetchDownloads(),
 }));
 
-vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({
+vi.mock("@ValenceClient/profiles/fetchProfileList", () => ({
   fetchProfileList: () => fetchProfileList(),
 }));
 
-const DAN = '00000000-0000-4000-8000-0000000000d1';
+const DAN = "00000000-0000-4000-8000-0000000000d1";
 
-const KID = '00000000-0000-4000-8000-0000000000c1';
+const KID = "00000000-0000-4000-8000-0000000000c1";
 
-const THIS_LAPTOP = 'a-laptop';
+const THIS_LAPTOP = "a-laptop";
 
 const aDownload = (over: Partial<Download> = {}): Download => ({
-  id: '00000000-0000-4000-8000-000000000001',
-  mediaId: '00000000-0000-4000-8000-000000000002',
+  id: "00000000-0000-4000-8000-000000000001",
+  mediaId: "00000000-0000-4000-8000-000000000002",
   seriesId: null,
   seriesTitle: null,
-  title: 'Arrival',
-  quality: 'original',
+  title: "Arrival",
+  quality: "original",
   audioLanguages: [],
-  state: 'ready',
+  state: "ready",
   progress: 1,
   bytesPerSecond: null,
   sizeBytes: 100,
   failure: null,
   secondsLeft: null,
   askedFrom: THIS_LAPTOP,
-  askedAt: '2026-09-25T00:00:00.000Z',
-  readyAt: '2026-09-25T00:10:00.000Z',
+  askedAt: "2026-09-25T00:00:00.000Z",
+  readyAt: "2026-09-25T00:10:00.000Z",
   ...over,
 });
 
@@ -62,12 +62,13 @@ const aFile = (download: Download, over: Partial<HeldFile> = {}): HeldFile => ({
   quality: download.quality,
   durationSeconds: null,
   ofBytes: 100,
-  state: 'fetching',
+  state: "fetching",
   bytes: 0,
   bytesPerSecond: null,
   failure: null,
-  keptAt: '2026-09-25T00:10:00.000Z',
+  keptAt: "2026-09-25T00:10:00.000Z",
   hasPoster: false,
+  hasStill: false,
   hasTrickplay: false,
   ...over,
 });
@@ -108,14 +109,14 @@ afterEach(() => {
   forgetPlatform();
 });
 
-describe('useFetchWhatThisDeviceAsked', () => {
-  it('fetches what this device asked for as soon as it is ready, and nothing else', async () => {
+describe("useFetchWhatThisDeviceAsked", () => {
+  it("fetches what this device asked for as soon as it is ready, and nothing else", async () => {
     const mine = aDownload();
 
     fetchDownloads.mockResolvedValue([
       mine,
-      aDownload({ id: '00000000-0000-4000-8000-000000000003', askedFrom: 'a-phone' }),
-      aDownload({ id: '00000000-0000-4000-8000-000000000004', state: 'preparing' }),
+      aDownload({ id: "00000000-0000-4000-8000-000000000003", askedFrom: "a-phone" }),
+      aDownload({ id: "00000000-0000-4000-8000-000000000004", state: "preparing" }),
     ]);
 
     const { files } = aLaptop();
@@ -129,7 +130,7 @@ describe('useFetchWhatThisDeviceAsked', () => {
     });
   });
 
-  it('never fetches one again once it has started, even after it is let go of', async () => {
+  it("never fetches one again once it has started, even after it is let go of", async () => {
     const mine = aDownload();
 
     fetchDownloads.mockResolvedValue([mine]);
@@ -154,7 +155,7 @@ describe('useFetchWhatThisDeviceAsked', () => {
     expect(files.asked).toHaveLength(1);
   });
 
-  it('does not fetch again what one profile let go of after another watched here', async () => {
+  it("does not fetch again what one profile let go of after another watched here", async () => {
     const mine = aDownload();
 
     fetchDownloads.mockResolvedValue([mine]);
@@ -197,7 +198,7 @@ describe('useFetchWhatThisDeviceAsked', () => {
     expect(files.asked).toHaveLength(1);
   });
 
-  it('does not check the downloads of the profile before against the list of the next', async () => {
+  it("does not check the downloads of the profile before against the list of the next", async () => {
     const mine = aDownload();
 
     fetchDownloads.mockResolvedValue([mine]);
@@ -229,7 +230,7 @@ describe('useFetchWhatThisDeviceAsked', () => {
     });
 
     await act(async () => {
-      await cache.invalidateQueries({ queryKey: ['profiles'] });
+      await cache.invalidateQueries({ queryKey: ["profiles"] });
     });
     await act(async () => {
       await new Promise((resolve) => {
@@ -237,19 +238,19 @@ describe('useFetchWhatThisDeviceAsked', () => {
       });
     });
 
-    expect(cache.getQueryData(['profiles', 'watching'])).toMatchObject({ id: KID });
+    expect(cache.getQueryData(["profiles", "watching"])).toMatchObject({ id: KID });
     expect(fetchDownloads).toHaveBeenCalledTimes(1);
     expect(files.asked).toHaveLength(1);
   });
 
-  it('remembers what was fetched before each profile kept its own list', async () => {
+  it("remembers what was fetched before each profile kept its own list", async () => {
     const mine = aDownload();
 
     fetchDownloads.mockResolvedValue([mine]);
 
     const { files, platform } = aLaptop();
 
-    platform.store.write('valence.downloads.startedHere', JSON.stringify([mine.id]));
+    platform.store.write("valence.downloads.startedHere", JSON.stringify([mine.id]));
     renderHookInACache(() => {
       useFetchWhatThisDeviceAsked();
     });
@@ -263,7 +264,7 @@ describe('useFetchWhatThisDeviceAsked', () => {
     expect(files.asked).toEqual([]);
   });
 
-  it('asks nothing of a browser, which keeps nothing', async () => {
+  it("asks nothing of a browser, which keeps nothing", async () => {
     fetchDownloads.mockResolvedValue([aDownload()]);
 
     const { files } = aLaptop(false);
@@ -278,7 +279,7 @@ describe('useFetchWhatThisDeviceAsked', () => {
     expect(files.asked).toEqual([]);
   });
 
-  it('says so once a file it was fetching has landed, where notices are on', async () => {
+  it("says so once a file it was fetching has landed, where notices are on", async () => {
     const mine = aDownload();
 
     fetchDownloads.mockResolvedValue([mine]);
@@ -299,15 +300,15 @@ describe('useFetchWhatThisDeviceAsked', () => {
       files.put([aFile(mine)]);
     });
     act(() => {
-      files.put([aFile(mine, { state: 'here', bytes: 100 })]);
+      files.put([aFile(mine, { state: "here", bytes: 100 })]);
     });
 
     expect(notices).toEqual([
-      { title: 'Arrival has finished downloading', body: 'It’s ready to watch offline.' },
+      { title: "Arrival has finished downloading", body: "It’s ready to watch offline." },
     ]);
   });
 
-  it('says nothing when a file lands where notices are off', async () => {
+  it("says nothing when a file lands where notices are off", async () => {
     const mine = aDownload();
 
     fetchDownloads.mockResolvedValue([mine]);
@@ -326,7 +327,7 @@ describe('useFetchWhatThisDeviceAsked', () => {
       files.put([aFile(mine)]);
     });
     act(() => {
-      files.put([aFile(mine, { state: 'here', bytes: 100 })]);
+      files.put([aFile(mine, { state: "here", bytes: 100 })]);
     });
 
     expect(notices).toEqual([]);

@@ -1,38 +1,39 @@
-import { aFakeVideoPlayer as mockAFakeVideoPlayer } from '@ValenceTv/testing/aFakeVideoPlayer';
-import { createElement as mockCreateElement } from 'react';
-import { View as mockView } from 'react-native';
-import type { ReactNode } from 'react';
+import { aFakeVideoPlayer as mockAFakeVideoPlayer } from "@ValenceTv/testing/aFakeVideoPlayer";
+import { createElement as mockCreateElement } from "react";
+import { View as mockView } from "react-native";
+import type { ReactNode } from "react";
 
 const mockPalette = {
-  'color-surface': '#0d0d0d',
-  'color-surface-raised': '#1a1a1a',
-  'color-border': '#2a2a2a',
-  'color-text': '#fafafa',
-  'color-text-muted': '#a0a0a0',
-  'color-accent': '#3a8ee8',
-  'color-accent-hover': '#5aa0ee',
-  'color-accent-contrast': '#ffffff',
-  'color-on-white': '#000000',
-  'color-danger': '#e8503a',
-  'color-destructive-foreground': '#fcfcfc',
-  'color-success': '#3ac47d',
-  'color-scrim': '#000000',
-  'color-on-scrim': '#ffffff',
-  'surface-line': '#333333',
-  'surface-hover': '#222222',
-  'surface-active': '#2c2c2c',
+  "color-surface": "#0d0d0d",
+  "color-surface-raised": "#1a1a1a",
+  "color-border": "#2a2a2a",
+  "color-text": "#fafafa",
+  "color-text-muted": "#a0a0a0",
+  "color-accent": "#3a8ee8",
+  "color-accent-hover": "#5aa0ee",
+  "color-accent-contrast": "#ffffff",
+  "color-on-white": "#000000",
+  "color-danger": "#e8503a",
+  "color-destructive-foreground": "#fcfcfc",
+  "color-success": "#3ac47d",
+  "color-warning": "#f5d04c",
+  "color-scrim": "#000000",
+  "color-on-scrim": "#ffffff",
+  "surface-line": "#333333",
+  "surface-hover": "#222222",
+  "surface-active": "#2c2c2c",
 };
 
-if (typeof mockView.prototype === 'object') {
+if (typeof mockView.prototype === "object") {
   Object.assign(mockView.prototype, { requestTVFocus: () => undefined });
 }
 
-jest.mock('expo-constants', () => ({
+jest.mock("expo-constants", () => ({
   __esModule: true,
-  default: { expoConfig: { extra: { palette: mockPalette } }, deviceName: 'Living Room' },
+  default: { expoConfig: { extra: { palette: mockPalette } }, deviceName: "Living Room" },
 }));
 
-jest.mock('expo-secure-store', () => {
+jest.mock("expo-secure-store", () => {
   const kept = new Map<string, string>();
 
   return {
@@ -48,7 +49,7 @@ jest.mock('expo-secure-store', () => {
   };
 });
 
-jest.mock('@react-native-community/netinfo', () => ({
+jest.mock("@react-native-community/netinfo", () => ({
   __esModule: true,
   default: {
     addEventListener: () => () => undefined,
@@ -56,12 +57,12 @@ jest.mock('@react-native-community/netinfo', () => ({
   },
 }));
 
-jest.mock('expo-video', () => ({
+jest.mock("expo-video", () => ({
   useVideoPlayer: () => mockAFakeVideoPlayer(),
   VideoView: () => null,
 }));
 
-jest.mock('expo-audio', () => ({
+jest.mock("expo-audio", () => ({
   createAudioPlayer: () => ({
     currentTime: 0,
     duration: 0,
@@ -83,8 +84,8 @@ jest.mock('expo-audio', () => ({
   setAudioModeAsync: jest.fn(() => Promise.resolve()),
 }));
 
-jest.mock('expo', () => ({
-  ...jest.requireActual<object>('expo'),
+jest.mock("expo", () => ({
+  ...jest.requireActual<object>("expo"),
   requireOptionalNativeModule: () => null,
   requireNativeView:
     () =>

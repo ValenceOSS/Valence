@@ -1,29 +1,31 @@
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, StyleSheet, Text, View } from 'react-native';
-import { Bin } from '@keyline-icons/react-native';
-import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
-import { forgetHistory } from '@ValenceClient/history/fetchHistory';
-import { forgetTitleInPlace } from '@ValenceClient/history/forgetTitleInPlace';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { groupHistory } from '@ValenceClient/history/groupHistory';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { HistoryCard } from '@ValenceTv/components/HistoryCard/HistoryCard';
-import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
-import { useProgress } from '@ValenceTv/library/useProgress';
-import { useHandOff } from '@ValenceTv/navigation/useHandOff';
-import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
-import { HistoryChoices } from '@ValenceTv/screens/WatchHistory/components/HistoryChoices/HistoryChoices';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { WatchedTitle } from '@ValenceClient/history/groupHistory';
-import type { WatchHistoryProps } from './WatchHistory.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { ActivityIndicator, Alert, FlatList, StyleSheet, Text, View } from "react-native";
+import { Bin } from "@keyline-icons/react-native";
+import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
+import { forgetHistory } from "@ValenceClient/history/fetchHistory";
+import { forgetTitleInPlace } from "@ValenceClient/history/forgetTitleInPlace";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { groupHistory } from "@ValenceClient/history/groupHistory";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { watchedFraction } from "@ValenceContracts/schemas/WatchProgress";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { HistoryCard } from "@ValenceTv/components/HistoryCard/HistoryCard";
+import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
+import { useProgress } from "@ValenceTv/library/useProgress";
+import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { HistoryChoices } from "@ValenceTv/screens/WatchHistory/components/HistoryChoices/HistoryChoices";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { WatchedTitle } from "@ValenceClient/history/groupHistory";
+import type { WatchHistoryProps } from "./WatchHistory.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const ACROSS = 3;
+
+const BETWEEN_CARDS = tokens.space.lg;
 
 /**
  * The picture a title in the history lights the page with: the programme's own for an episode.
@@ -32,7 +34,7 @@ const ACROSS = 3;
  * @returns Where its backdrop is served.
  */
 const moodOf = (watched: WatchedTitle): string =>
-  artworkUrl(watched.latest.mediaItemId, 'backdrop', { isOfTitle: true, size: 'medium' });
+  artworkUrl(watched.latest.mediaItemId, "backdrop", { isOfTitle: true, size: "medium" });
 
 /**
  * Everything this viewer has watched, newest first, as a wall of wide cards three across, one to
@@ -46,19 +48,17 @@ const moodOf = (watched: WatchedTitle): string =>
  * @param onOpen - Told which film or programme's page to open.
  * @param onPlay - Told what to play, and from where.
  * @param onMood - Told the picture to light the page with, or nothing for the plain ground.
- * @param upTo - The tab this page belongs under, which pressing up from the top goes to.
  */
-const WatchHistoryPage = ({ onOpen, onPlay, onMood, upTo }: WatchHistoryProps) => {
+const WatchHistoryPage = ({ onOpen, onPlay, onMood }: WatchHistoryProps) => {
   const cache = useQueryClient();
   const history = useInfiniteQuery(viewingQueries.history());
   const { progress } = useProgress();
   const [chosen, setChosen] = useState<WatchedTitle | null>(null);
-  const canForgetTitle = useServerHas('history.forgetTitle') === true;
-  const upToBar = useHandOff('up', chosen === null ? upTo : null);
+  const canForgetTitle = useServerHas("history.forgetTitle") === true;
   const room = useRoomToFill();
   const screen = useTheScreen();
   const cardWidth = Math.floor(
-    (screen.width - tokens.space.edge * 2 - tokens.space.md * (ACROSS - 1)) / ACROSS,
+    (screen.width - tokens.space.edge * 2 - BETWEEN_CARDS * (ACROSS - 1)) / ACROSS,
   );
   const watched = useMemo(() => groupHistory(history.data?.pages.flat() ?? []), [history.data]);
   const first = watched[0];
@@ -84,17 +84,17 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood, upTo }: WatchHistoryProps) =
 
   const clearEverything = useCallback(() => {
     Alert.alert(
-      say('tv.watchHistory.clearYourWatchHistory'),
-      say('tv.watchHistory.everythingYouHaveWatchedIsRemoved'),
+      t("tv.watchHistory.clearYourWatchHistory"),
+      t("tv.watchHistory.everythingYouHaveWatchedIsRemoved"),
       [
-        { text: say('common.keepIt'), style: 'cancel' },
+        { text: t("common.keepIt"), style: "cancel" },
         {
-          text: say('common.forgetEverything'),
-          style: 'destructive',
+          text: t("common.forgetEverything"),
+          style: "destructive",
           onPress: () => {
             void forgetHistory()
               .catch(() => {
-                Alert.alert(say('client.history.fetchHistory.yourHistoryCouldNotBeCleared'));
+                Alert.alert(t("client.history.fetchHistory.yourHistoryCouldNotBeCleared"));
               })
               .finally(() => {
                 void cache.invalidateQueries({ queryKey: viewingQueries.history().queryKey });
@@ -120,7 +120,7 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood, upTo }: WatchHistoryProps) =
   if (history.isError && watched.length === 0) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.empty}>{say('common.whatItHasDoneCouldNotBeRead')}</Text>
+        <Text style={styles.empty}>{t("common.whatItHasDoneCouldNotBeRead")}</Text>
       </View>
     );
   }
@@ -128,7 +128,7 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood, upTo }: WatchHistoryProps) =
   if (watched.length === 0) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.empty}>{say('tv.watchHistory.whatYouWatchShowsUpHere')}</Text>
+        <Text style={styles.empty}>{t("tv.watchHistory.whatYouWatchShowsUpHere")}</Text>
       </View>
     );
   }
@@ -148,13 +148,13 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood, upTo }: WatchHistoryProps) =
           onEndReachedThreshold={1}
           ListHeaderComponent={
             <View style={styles.head}>
-              <Text style={styles.title}>{say('common.watchHistory')}</Text>
+              <Text style={styles.title}>{t("common.watchHistory")}</Text>
 
               <Button
-                label={say('common.forgetEverything')}
+                label={t("common.forgetEverything")}
                 icon={Bin}
-                variant="ghost"
-                onFocus={upToBar.arrive}
+                isIconAfter
+                variant="soft"
                 onPress={clearEverything}
               />
             </View>
@@ -164,7 +164,7 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood, upTo }: WatchHistoryProps) =
               <ActivityIndicator color={tokens.colours.muted} />
             ) : hasNextPage ? null : (
               <Text style={styles.note}>
-                {say('phone.theAccount.theHistory.viewingsAreForgottenAutomaticallyAfterA')}
+                {t("phone.theAccount.theHistory.viewingsAreForgottenAutomaticallyAfterA")}
               </Text>
             )
           }
@@ -179,7 +179,6 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood, upTo }: WatchHistoryProps) =
                   ? {}
                   : { watchedFraction: watchedFraction(known) })}
                 onFocus={(title) => {
-                  upToBar.leave();
                   onMood(moodOf(title));
                 }}
                 onPress={setChosen}
@@ -205,39 +204,44 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood, upTo }: WatchHistoryProps) =
 
 const WatchHistory = memo(WatchHistoryPage);
 
-WatchHistory.displayName = 'WatchHistory';
+WatchHistory.displayName = "WatchHistory";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
   inside: {
     paddingHorizontal: tokens.space.edge,
+    paddingTop: tokens.space.xl,
     paddingBottom: tokens.space.xl,
-    gap: tokens.space.lg,
+    gap: tokens.space.xl,
   },
-  row: { gap: tokens.space.md },
+  row: { gap: BETWEEN_CARDS },
   head: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: tokens.space.sm,
   },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
-    fontWeight: '700',
+    lineHeight: lineFor(tokens.type.title),
+    fontWeight: "700",
   },
   note: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    lineHeight: lineFor(tokens.type.small),
     marginTop: tokens.space.md,
-    textAlign: 'center',
+    textAlign: "center",
   },
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  waiting: { flex: 1, alignItems: "center", justifyContent: "center" },
   empty: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    lineHeight: lineFor(tokens.type.body),
   },
 });
 

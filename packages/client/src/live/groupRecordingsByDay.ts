@@ -1,5 +1,5 @@
-import { say } from '@ValenceI18n/say';
-import type { LiveRecording } from '@ValenceContracts/schemas/LiveTv';
+import { t } from "@ValenceI18n/t";
+import type { LiveRecording } from "@ValenceContracts/schemas/LiveTv";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -48,15 +48,15 @@ const groupRecordingsByDay = (
     return {
       day:
         daysAgo === 0
-          ? say('common.today')
+          ? t("common.today")
           : daysAgo === 1
-            ? say('client.history.describeWhen.yesterday')
+            ? t("client.history.describeWhen.yesterday")
             : daysAgo <= WEEKDAY_ALONE_WITHIN_DAYS
-              ? new Date(day).toLocaleDateString(undefined, { weekday: 'long' })
+              ? new Date(day).toLocaleDateString(undefined, { weekday: "long" })
               : new Date(day).toLocaleDateString(undefined, {
-                  weekday: 'short',
-                  day: 'numeric',
-                  month: 'short',
+                  weekday: "short",
+                  day: "numeric",
+                  month: "short",
                 }),
       recordings: held,
     };

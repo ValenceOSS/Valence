@@ -1,10 +1,10 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { NextEpisodeOffer } from '@ValenceClient/playback/nextEpisodeOfferAt';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { NextEpisodeOffer } from "@ValenceClient/playback/nextEpisodeOfferAt";
 
 type NextEpisodeCardProps = {
-  episode: Pick<MediaSummary, 'id' | 'title'> &
+  episode: Pick<MediaSummary, "id" | "title"> &
     Partial<
-      Pick<MediaSummary, 'seasonNumber' | 'episodeNumber' | 'episodeNumberEnd' | 'hasBackdrop'>
+      Pick<MediaSummary, "seasonNumber" | "episodeNumber" | "episodeNumberEnd" | "hasBackdrop">
     >;
   offer: NextEpisodeOffer;
   isCounting: boolean;

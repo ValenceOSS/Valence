@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { changeLanguage } from '@ValenceClient/language/changeLanguage';
-import { chosenLanguageHere } from '@ValenceClient/language/chosenLanguageHere';
-import { languageChoices } from '@ValenceClient/language/languageChoices';
-import { SAME_AS_THE_DEVICE } from '@ValenceClient/language/SAME_AS_THE_DEVICE';
-import { layOutFor } from '@ValenceNative/language/layOutFor';
-import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomSheet';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ASheetChoice } from '@ValenceMobile/components/AQualitySheet/components/ASheetChoice/ASheetChoice';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { changeLanguage } from "@ValenceClient/language/changeLanguage";
+import { chosenLanguageHere } from "@ValenceClient/language/chosenLanguageHere";
+import { languageChoices } from "@ValenceClient/language/languageChoices";
+import { SAME_AS_THE_DEVICE } from "@ValenceClient/language/SAME_AS_THE_DEVICE";
+import { layOutFor } from "@ValenceNative/language/layOutFor";
+import { ABottomSheet } from "@ValenceMobile/components/ABottomSheet/ABottomSheet";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { ASheetChoice } from "@ValenceMobile/components/ASheetChoice/ASheetChoice";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   choices: { gap: 4, paddingBottom: 12 },
@@ -30,16 +30,16 @@ const ALanguageChoice = () => {
   const choices = languageChoices();
 
   return (
-    <AGroup title={say('common.language')}>
+    <AGroup title={t("common.language")}>
       <View style={styles.row}>
         <Words size="small" tone="muted">
-          {say('common.whatValenceSpeaksHere')}
+          {t("common.whatValenceSpeaksHere")}
         </Words>
 
         <Button
           tone="ghost"
           isWide
-          label={say('common.language')}
+          label={t("common.language")}
           onPress={() => {
             setIsChoosing(true);
           }}
@@ -49,15 +49,15 @@ const ALanguageChoice = () => {
 
         {isTurningNextTime ? (
           <Words size="small" tone="muted">
-            {say('common.layoutTurnsNextTime')}
+            {t("common.layoutTurnsNextTime")}
           </Words>
         ) : null}
       </View>
 
       <ABottomSheet
         isOpen={isChoosing}
-        label={say('common.language')}
-        title={say('common.language')}
+        label={t("common.language")}
+        title={t("common.language")}
         onClose={() => {
           setIsChoosing(false);
         }}
@@ -84,6 +84,6 @@ const ALanguageChoice = () => {
   );
 };
 
-ALanguageChoice.displayName = 'ALanguageChoice';
+ALanguageChoice.displayName = "ALanguageChoice";
 
 export { ALanguageChoice };

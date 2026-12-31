@@ -1,9 +1,26 @@
-import '@testing-library/jest-dom/vitest';
-import { configure } from '@testing-library/react';
-import { afterEach, beforeEach } from 'vitest';
-import { failOnConsole } from '@valence/core/src/testing/failOnConsole';
-import { tidyAfterATest } from './src/testing/tidyAfterATest';
-import '@valence/ui/src/testing/stubCanvas';
+import "@testing-library/jest-dom/vitest";
+import { configure } from "@testing-library/react";
+import { afterEach, beforeEach } from "vitest";
+import { failOnConsole } from "@valence/core/src/testing/failOnConsole";
+import { tidyAfterATest } from "./src/testing/tidyAfterATest";
+import "@valence/ui/src/testing/stubCanvas";
+
+if (typeof Element !== "undefined" && !("animate" in Element.prototype)) {
+  Object.defineProperty(Element.prototype, "animate", {
+    configurable: true,
+    writable: true,
+    value: () => ({
+      finished: Promise.resolve(),
+      cancel: () => undefined,
+      commitStyles: () => undefined,
+    }),
+  });
+  Object.defineProperty(Element.prototype, "getAnimations", {
+    configurable: true,
+    writable: true,
+    value: () => [],
+  });
+}
 
 afterEach(tidyAfterATest);
 

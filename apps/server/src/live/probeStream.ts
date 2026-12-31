@@ -1,8 +1,8 @@
-import { headersFor } from './headersFor';
+import { headersFor } from "./headersFor";
 
 const PROBES_FOR_MS = 10_000;
 
-type StreamHealth = 'hls' | 'dash' | 'other' | 'refused' | 'gone' | 'unreachable' | 'notAStream';
+type StreamHealth = "hls" | "dash" | "other" | "refused" | "gone" | "unreachable" | "notAStream";
 
 /**
  * Asks a channel's stream whether it will play, before anybody waits on it, and says why not where
@@ -21,7 +21,7 @@ const probeStream = async (
   fetcher: typeof fetch = fetch,
 ): Promise<StreamHealth> => {
   if (!/^https?:\/\//iu.test(address)) {
-    return 'other';
+    return "other";
   }
 
   const response = await fetcher(address, {
@@ -30,28 +30,28 @@ const probeStream = async (
   }).catch(() => null);
 
   if (response === null) {
-    return 'unreachable';
+    return "unreachable";
   }
 
   if (response.status === 401 || response.status === 403 || response.status === 451) {
     void response.body?.cancel();
 
-    return 'refused';
+    return "refused";
   }
 
   if (response.status === 404 || response.status === 410) {
     void response.body?.cancel();
 
-    return 'gone';
+    return "gone";
   }
 
   if (!response.ok) {
     void response.body?.cancel();
 
-    return 'unreachable';
+    return "unreachable";
   }
 
-  const type = response.headers.get('content-type') ?? '';
+  const type = response.headers.get("content-type") ?? "";
   const reader = response.body?.getReader();
   const first = reader === undefined ? undefined : await reader.read().catch(() => undefined);
   const bytes: Uint8Array = first?.value instanceof Uint8Array ? first.value : new Uint8Array();
@@ -60,15 +60,15 @@ const probeStream = async (
 
   const start = new TextDecoder().decode(bytes.slice(0, 512)).trimStart();
 
-  if (/mpegurl/iu.test(type) || start.startsWith('#EXTM3U')) {
-    return 'hls';
+  if (/mpegurl/iu.test(type) || start.startsWith("#EXTM3U")) {
+    return "hls";
   }
 
   if (/dash\+xml/iu.test(type) || /<MPD\b/u.test(start)) {
-    return 'dash';
+    return "dash";
   }
 
-  return /text\/html/iu.test(type) || start.startsWith('<') ? 'notAStream' : 'other';
+  return /text\/html/iu.test(type) || start.startsWith("<") ? "notAStream" : "other";
 };
 
 export type { StreamHealth };

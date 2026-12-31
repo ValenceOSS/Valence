@@ -1,10 +1,10 @@
-import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
-import { fetchSongs } from '@ValenceClient/music/fetchSongs';
-import { fetchArtistDiscography } from '@ValenceClient/music/fetchArtistDiscography';
-import { fetchArtistTopSongs } from '@ValenceClient/music/fetchArtistTopSongs';
-import { fetchMusicPreferences } from '@ValenceClient/music/fetchMusicPreferences';
-import type { SongsWanted } from '@ValenceClient/music/SongsWanted';
-import { SUGGESTED_MIX_KINDS } from '@ValenceClient/music/SUGGESTED_MIX_KINDS';
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
+import { fetchSongs } from "@ValenceClient/music/fetchSongs";
+import { fetchArtistDiscography } from "@ValenceClient/music/fetchArtistDiscography";
+import { fetchArtistTopSongs } from "@ValenceClient/music/fetchArtistTopSongs";
+import { fetchMusicPreferences } from "@ValenceClient/music/fetchMusicPreferences";
+import type { SongsWanted } from "@ValenceClient/music/SongsWanted";
+import { SUGGESTED_MIX_KINDS } from "@ValenceClient/music/SUGGESTED_MIX_KINDS";
 import {
   fetchAlbum,
   fetchAlbums,
@@ -15,16 +15,16 @@ import {
   fetchLyrics,
   fetchTracks,
   searchMusic,
-} from '@ValenceClient/music/fetchMusic';
-import { fetchPlaylist, fetchPlaylists } from '@ValenceClient/music/fetchPlaylists';
-import { fetchMusicDevices } from '@ValenceClient/music/musicDevices';
-import { fetchMix, fetchMixes } from '@ValenceClient/music/fetchMixes';
-import { fetchRecentlyPlayed } from '@ValenceClient/music/fetchRecentlyPlayed';
-import { fetchPlaylistFolders } from '@ValenceClient/music/fetchPlaylistFolders';
-import { fetchEditorsShelves } from '@ValenceClient/music/fetchEditorsShelves';
-import { fetchMusicGenres } from '@ValenceClient/music/fetchMusicGenres';
-import type { AlbumOrder, ArtistOrder } from '@ValenceClient/music/fetchMusic';
-import { readEveryPage } from '@ValenceClient/query/readEveryPage';
+} from "@ValenceClient/music/fetchMusic";
+import { fetchPlaylist, fetchPlaylists } from "@ValenceClient/music/fetchPlaylists";
+import { fetchMusicDevices } from "@ValenceClient/music/musicDevices";
+import { fetchMix, fetchMixes } from "@ValenceClient/music/fetchMixes";
+import { fetchRecentlyPlayed } from "@ValenceClient/music/fetchRecentlyPlayed";
+import { fetchPlaylistFolders } from "@ValenceClient/music/fetchPlaylistFolders";
+import { fetchEditorsShelves } from "@ValenceClient/music/fetchEditorsShelves";
+import { fetchMusicGenres } from "@ValenceClient/music/fetchMusicGenres";
+import type { AlbumOrder, ArtistOrder } from "@ValenceClient/music/fetchMusic";
+import { readEveryPage } from "@ValenceClient/query/readEveryPage";
 
 const MIXES_ASKED_EVERY_MS = 15_000;
 
@@ -43,9 +43,9 @@ const ARTIST_FRESH_MS = 15 * 60_000;
 const ARTIST_KEPT_MS = 60 * 60_000;
 
 const STORY_KEPT_MS = 60 * 60 * 1000;
-const MUSIC = ['music'] as const;
+const MUSIC = ["music"] as const;
 
-const PLAYLISTS = [...MUSIC, 'playlists'] as const;
+const PLAYLISTS = [...MUSIC, "playlists"] as const;
 
 /**
  * The albums in every music library this profile can see.
@@ -55,9 +55,9 @@ const PLAYLISTS = [...MUSIC, 'playlists'] as const;
  * @param onlyCompilations - Whether only compilations are wanted, the albums of many artists.
  * @returns The query, for every album, however many pages that takes.
  */
-const albums = (order: AlbumOrder = 'recent', onlyCompilations = false) =>
+const albums = (order: AlbumOrder = "recent", onlyCompilations = false) =>
   queryOptions({
-    queryKey: [...MUSIC, 'albums', order, ...(onlyCompilations ? ['compilations'] : [])],
+    queryKey: [...MUSIC, "albums", order, ...(onlyCompilations ? ["compilations"] : [])],
     queryFn: () =>
       readEveryPage(
         async (offset, limit) => fetchAlbums(order, limit, offset, onlyCompilations),
@@ -72,13 +72,13 @@ const albums = (order: AlbumOrder = 'recent', onlyCompilations = false) =>
  * @param order - Alphabetically, or those whose music was added latest first.
  * @returns The query, for every artist, however many pages that takes.
  */
-const artists = (onlyFavourites = false, order: ArtistOrder = 'title') =>
+const artists = (onlyFavourites = false, order: ArtistOrder = "title") =>
   queryOptions({
     queryKey: [
       ...MUSIC,
-      'artists',
-      onlyFavourites ? 'followed' : 'all',
-      ...(order === 'title' ? [] : [order]),
+      "artists",
+      onlyFavourites ? "followed" : "all",
+      ...(order === "title" ? [] : [order]),
     ],
     queryFn: () =>
       readEveryPage(
@@ -94,7 +94,7 @@ const artists = (onlyFavourites = false, order: ArtistOrder = 'title') =>
  * @returns The query.
  */
 const album = (albumId: string) =>
-  queryOptions({ queryKey: [...MUSIC, 'album', albumId], queryFn: () => fetchAlbum(albumId) });
+  queryOptions({ queryKey: [...MUSIC, "album", albumId], queryFn: () => fetchAlbum(albumId) });
 
 /**
  * One artist and everything of theirs, which changes only when the library does, so it is kept far
@@ -105,7 +105,7 @@ const album = (albumId: string) =>
  */
 const artist = (artistId: string) =>
   queryOptions({
-    queryKey: [...MUSIC, 'artist', artistId],
+    queryKey: [...MUSIC, "artist", artistId],
     queryFn: () => fetchArtist(artistId),
     staleTime: ARTIST_FRESH_MS,
     gcTime: ARTIST_KEPT_MS,
@@ -120,7 +120,7 @@ const artist = (artistId: string) =>
  */
 const artistStory = (artistId: string) =>
   queryOptions({
-    queryKey: [...MUSIC, 'artist', artistId, 'story'],
+    queryKey: [...MUSIC, "artist", artistId, "story"],
     queryFn: () => fetchArtistStory(artistId),
     staleTime: STORY_KEPT_MS,
   });
@@ -132,14 +132,14 @@ const artistStory = (artistId: string) =>
  * @returns The query.
  */
 const tracks = (ids: readonly string[]) =>
-  queryOptions({ queryKey: [...MUSIC, 'tracks', ...ids], queryFn: () => fetchTracks(ids) });
+  queryOptions({ queryKey: [...MUSIC, "tracks", ...ids], queryFn: () => fetchTracks(ids) });
 
 /**
  * The songs this profile has liked.
  *
  * @returns The query.
  */
-const liked = () => queryOptions({ queryKey: [...MUSIC, 'liked'], queryFn: fetchLiked });
+const liked = () => queryOptions({ queryKey: [...MUSIC, "liked"], queryFn: fetchLiked });
 
 /**
  * Everything an artist has put out, and which of it is in the library. Not retried: an artist
@@ -150,7 +150,7 @@ const liked = () => queryOptions({ queryKey: [...MUSIC, 'liked'], queryFn: fetch
  */
 const discography = (artistId: string) =>
   queryOptions({
-    queryKey: [...MUSIC, 'discography', artistId],
+    queryKey: [...MUSIC, "discography", artistId],
     queryFn: ({ signal }) => fetchArtistDiscography(artistId, signal),
     retry: false,
     staleTime: 60 * 60_000,
@@ -165,7 +165,7 @@ const discography = (artistId: string) =>
  */
 const topSongs = (artist: string) =>
   queryOptions({
-    queryKey: [...MUSIC, 'top-songs', artist],
+    queryKey: [...MUSIC, "top-songs", artist],
     queryFn: ({ signal }) => fetchArtistTopSongs(artist, signal),
     retry: false,
     staleTime: (query) => (query.state.data?.songs.length === 0 ? 0 : 60 * 60_000),
@@ -181,7 +181,7 @@ const SONGS_A_PAGE = 100;
  */
 const songs = (wanted: SongsWanted) =>
   infiniteQueryOptions({
-    queryKey: [...MUSIC, 'songs', wanted],
+    queryKey: [...MUSIC, "songs", wanted],
     queryFn: ({ pageParam }) => fetchSongs(wanted, pageParam, SONGS_A_PAGE),
     initialPageParam: 0,
     getNextPageParam: (last, all) => {
@@ -199,9 +199,9 @@ const songs = (wanted: SongsWanted) =>
  */
 const search = (query: string) =>
   queryOptions({
-    queryKey: [...MUSIC, 'search', query],
+    queryKey: [...MUSIC, "search", query],
     queryFn: () => searchMusic(query),
-    enabled: query.trim() !== '',
+    enabled: query.trim() !== "",
   });
 
 /**
@@ -212,7 +212,7 @@ const search = (query: string) =>
  */
 const lyrics = (trackId: string) =>
   queryOptions({
-    queryKey: [...MUSIC, 'lyrics', trackId],
+    queryKey: [...MUSIC, "lyrics", trackId],
     queryFn: () => fetchLyrics(trackId),
     staleTime: 10 * 60 * 1000,
   });
@@ -222,7 +222,7 @@ const lyrics = (trackId: string) =>
  *
  * @returns The query.
  */
-const playlists = () => queryOptions({ queryKey: [...PLAYLISTS, 'all'], queryFn: fetchPlaylists });
+const playlists = () => queryOptions({ queryKey: [...PLAYLISTS, "all"], queryFn: fetchPlaylists });
 
 /**
  * The folders this profile keeps its playlists in, and which folder each is filed in, kept under
@@ -231,7 +231,7 @@ const playlists = () => queryOptions({ queryKey: [...PLAYLISTS, 'all'], queryFn:
  * @returns The query.
  */
 const playlistFolders = () =>
-  queryOptions({ queryKey: [...PLAYLISTS, 'folders'], queryFn: fetchPlaylistFolders });
+  queryOptions({ queryKey: [...PLAYLISTS, "folders"], queryFn: fetchPlaylistFolders });
 
 /**
  * One playlist and its entries. What is read of the playlist itself — its cover, its name, how
@@ -243,7 +243,7 @@ const playlistFolders = () =>
  */
 const playlist = (playlistId: string) =>
   queryOptions({
-    queryKey: [...PLAYLISTS, 'one', playlistId],
+    queryKey: [...PLAYLISTS, "one", playlistId],
     queryFn: async ({ client }) => {
       const read = await fetchPlaylist(playlistId);
 
@@ -261,7 +261,7 @@ const playlist = (playlistId: string) =>
  * @returns The query.
  */
 const devices = () =>
-  queryOptions({ queryKey: [...MUSIC, 'devices'], queryFn: () => fetchMusicDevices() });
+  queryOptions({ queryKey: [...MUSIC, "devices"], queryFn: () => fetchMusicDevices() });
 
 /**
  * The mixes Valence has made for this profile today, which change once a day. The ones reaching
@@ -273,7 +273,7 @@ const devices = () =>
  */
 const mixes = () =>
   queryOptions({
-    queryKey: [...MUSIC, 'mixes'],
+    queryKey: [...MUSIC, "mixes"],
     queryFn: fetchMixes,
     staleTime: 15 * 60_000,
     refetchInterval: ({ state }) =>
@@ -292,7 +292,7 @@ const mixes = () =>
  */
 const mix = (mixId: string) =>
   queryOptions({
-    queryKey: [...MUSIC, 'mixes', mixId],
+    queryKey: [...MUSIC, "mixes", mixId],
     queryFn: () => fetchMix(mixId),
     staleTime: 15 * 60_000,
     retry: false,
@@ -305,7 +305,7 @@ const mix = (mixId: string) =>
  */
 const genres = () =>
   queryOptions({
-    queryKey: [...MUSIC, 'genres'],
+    queryKey: [...MUSIC, "genres"],
     queryFn: fetchMusicGenres,
     staleTime: 15 * 60_000,
   });
@@ -324,7 +324,7 @@ const genres = () =>
  */
 const editors = () =>
   queryOptions({
-    queryKey: [...MUSIC, 'editors'],
+    queryKey: [...MUSIC, "editors"],
     queryFn: fetchEditorsShelves,
     staleTime: 60 * 60_000,
     refetchInterval: ({ state }) =>
@@ -344,14 +344,14 @@ const editors = () =>
  */
 const recentlyPlayed = () =>
   queryOptions({
-    queryKey: [...MUSIC, 'recentlyPlayed'],
+    queryKey: [...MUSIC, "recentlyPlayed"],
     queryFn: fetchRecentlyPlayed,
     staleTime: 0,
   });
 
 const preferences = () =>
   queryOptions({
-    queryKey: [...MUSIC, 'preferences'],
+    queryKey: [...MUSIC, "preferences"],
     queryFn: fetchMusicPreferences,
     staleTime: Infinity,
   });
@@ -378,8 +378,8 @@ const musicQueries = {
   playlists,
   playlistFolders,
   playlistsKey: PLAYLISTS,
-  mixesKey: [...MUSIC, 'mixes'] as const,
-  topSongsKey: [...MUSIC, 'top-songs'] as const,
+  mixesKey: [...MUSIC, "mixes"] as const,
+  topSongsKey: [...MUSIC, "top-songs"] as const,
   recentlyPlayed,
   search,
   tracks,

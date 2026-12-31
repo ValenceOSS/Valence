@@ -1,23 +1,23 @@
-import { boundedAnswer } from '@ValenceServer/linking/boundedAnswer';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
+import { boundedAnswer } from "@ValenceServer/linking/boundedAnswer";
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
 import {
   FetchedSubtitleSchema,
   FoundSubtitlesSchema,
   SubtitleFindingSchema,
-} from '@ValenceContracts/schemas/SubtitleFinding';
+} from "@ValenceContracts/schemas/SubtitleFinding";
 import type {
   SubtitleFetch,
   SubtitleFinder,
-} from '@ValenceServer/subtitles/finding/SubtitleFinder';
-import type { SubtitleFinding } from '@ValenceContracts/schemas/SubtitleFinding';
-import type { LinkedAsker } from './createLinkedAsker';
-import type { LinkedTitle } from './createLinkedPlayback';
+} from "@ValenceServer/subtitles/finding/SubtitleFinder";
+import type { SubtitleFinding } from "@ValenceContracts/schemas/SubtitleFinding";
+import type { LinkedAsker } from "./createLinkedAsker";
+import type { LinkedTitle } from "./createLinkedPlayback";
 
-const NOT_ALLOWED = 'error.linking.yourServerMayNotFindSubtitlesHere';
+const NOT_ALLOWED = "error.linking.yourServerMayNotFindSubtitlesHere";
 
-const ANOTHER_EPISODE = 'error.subtitles.thatDownloadIsForAnotherEpisode';
+const ANOTHER_EPISODE = "error.subtitles.thatDownloadIsForAnotherEpisode";
 
-const NOT_KEPT = 'error.subtitles.theSubtitleCouldNotBeKept';
+const NOT_KEPT = "error.subtitles.theSubtitleCouldNotBeKept";
 
 const OUT_OF_REACH_FROM = 500;
 
@@ -69,7 +69,7 @@ const createLinkedSubtitleFinder = (
     }
 
     const server = await serverNameOf(linked.serverId);
-    const cannot = (state: SubtitleFinding['state']): SubtitleFinding => ({
+    const cannot = (state: SubtitleFinding["state"]): SubtitleFinding => ({
       state,
       sites: [],
       languages: [],
@@ -81,15 +81,15 @@ const createLinkedSubtitleFinder = (
     );
 
     if (answered?.status === 403) {
-      return cannot('notAllowed');
+      return cannot("notAllowed");
     }
 
     if (answered?.status === 404) {
-      return cannot('notSupported');
+      return cannot("notSupported");
     }
 
     if (answered?.ok !== true) {
-      return cannot('unreachable');
+      return cannot("unreachable");
     }
 
     const read = SubtitleFindingSchema.safeParse(
@@ -98,7 +98,7 @@ const createLinkedSubtitleFinder = (
         .catch(() => null),
     );
 
-    return read.success ? { ...read.data, server } : cannot('notSupported');
+    return read.success ? { ...read.data, server } : cannot("notSupported");
   },
 
   search: async (mediaId, language) => {
@@ -138,24 +138,24 @@ const createLinkedSubtitleFinder = (
       linked.serverId,
       `/api/media/${linked.remoteId}/subtitles/found`,
       {
-        method: 'POST',
-        headers: new Headers({ 'content-type': 'application/json' }),
+        method: "POST",
+        headers: new Headers({ "content-type": "application/json" }),
         body: new TextEncoder().encode(JSON.stringify(choice)).buffer,
       },
     );
 
     if (answered === null) {
-      return { kind: 'unavailable' };
+      return { kind: "unavailable" };
     }
 
     if (answered.status >= OUT_OF_REACH_FROM) {
       const code = await codeOf(answered);
 
       return code === ANOTHER_EPISODE
-        ? { kind: 'otherEpisode' }
+        ? { kind: "otherEpisode" }
         : code === NOT_KEPT
-          ? { kind: 'failed' }
-          : { kind: 'unavailable' };
+          ? { kind: "failed" }
+          : { kind: "unavailable" };
     }
 
     if (answered.ok) {
@@ -165,20 +165,20 @@ const createLinkedSubtitleFinder = (
           .catch(() => null),
       );
 
-      return read.success ? { kind: 'fetched', name: read.data.name } : { kind: 'failed' };
+      return read.success ? { kind: "fetched", name: read.data.name } : { kind: "failed" };
     }
 
     switch (answered.status) {
       case 400:
-        return { kind: 'notSetUp' };
+        return { kind: "notSetUp" };
       case 403:
         return (await codeOf(answered)) === NOT_ALLOWED
-          ? { kind: 'notAllowed' }
-          : { kind: 'denied' };
+          ? { kind: "notAllowed" }
+          : { kind: "denied" };
       case 404:
-        return { kind: 'absent' };
+        return { kind: "absent" };
       default:
-        return { kind: 'failed' };
+        return { kind: "failed" };
     }
   },
 });

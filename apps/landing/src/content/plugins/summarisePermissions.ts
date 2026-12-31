@@ -1,5 +1,5 @@
-import type { Permission } from '@ValenceSDK/manifest/PermissionSchema';
-import type { PermissionSummary } from './PermissionSummary';
+import type { Permission } from "@ValenceSDK/manifest/PermissionSchema";
+import type { PermissionSummary } from "./PermissionSummary";
 
 /**
  * Condenses a plugin's permissions into the few things a visitor cares about — whose accounts it
@@ -14,46 +14,46 @@ import type { PermissionSummary } from './PermissionSummary';
 const summarisePermissions = (permissions: readonly Permission[]): PermissionSummary[] => {
   const summaries = permissions.flatMap((permission): PermissionSummary[] => {
     switch (permission.kind) {
-      case 'accounts':
+      case "accounts":
         return permission.providers.map((provider) => ({
           id: `account-${provider.id}`,
-          kind: 'account',
+          kind: "account",
           label: `Your ${provider.name} account`,
         }));
-      case 'library':
+      case "library":
         return [
           {
-            id: 'library',
-            kind: 'library',
-            label: permission.access === 'everything' ? 'Every library' : 'Your library',
+            id: "library",
+            kind: "library",
+            label: permission.access === "everything" ? "Every library" : "Your library",
           },
         ];
-      case 'viewing':
+      case "viewing":
         return [
           {
-            id: 'viewing',
-            kind: 'viewing',
-            label: permission.access === 'write' ? 'Updates what you watched' : 'What you watched',
+            id: "viewing",
+            kind: "viewing",
+            label: permission.access === "write" ? "Updates what you watched" : "What you watched",
           },
         ];
-      case 'playlists':
+      case "playlists":
         return [
           {
-            id: 'playlists',
-            kind: 'playlists',
-            label: permission.access === 'write' ? 'Makes playlists' : 'Your playlists',
+            id: "playlists",
+            kind: "playlists",
+            label: permission.access === "write" ? "Makes playlists" : "Your playlists",
           },
         ];
-      case 'requests':
-        return [{ id: 'requests', kind: 'requests', label: 'Requests titles' }];
-      case 'notifications':
-      case 'network':
-      case 'local':
-      case 'links':
-      case 'storage':
-      case 'webhooks':
-      case 'emits':
-      case 'routes':
+      case "requests":
+        return [{ id: "requests", kind: "requests", label: "Requests titles" }];
+      case "notifications":
+      case "network":
+      case "local":
+      case "links":
+      case "storage":
+      case "webhooks":
+      case "emits":
+      case "routes":
         return [];
     }
   });

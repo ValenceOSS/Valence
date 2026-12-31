@@ -1,31 +1,31 @@
-import { Airplay } from '@keyline-icons/react-native/fill';
-import { StyleSheet, View } from 'react-native';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { requireNativeView } from 'expo';
-import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
-import { AGlass } from '@ValenceMobile/components/AGlass/AGlass';
-import { hasLiquidGlass } from '@ValenceMobile/platform/hasLiquidGlass';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AirPlayButtonProps, NativeAirPlayProps } from './AirPlayButton.types';
-import { say } from '@ValenceI18n/say';
+import { Airplay } from "@keyline-icons/react-native/fill";
+import { StyleSheet, View } from "react-native";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { requireNativeView } from "expo";
+import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
+import { AGlass } from "@ValenceMobile/components/AGlass/AGlass";
+import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AirPlayButtonProps, NativeAirPlayProps } from "./AirPlayButton.types";
+import { t } from "@ValenceI18n/t";
 
-const ThePicker = requireNativeView<NativeAirPlayProps>('ValenceAirPlay');
+const ThePicker = requireNativeView<NativeAirPlayProps>("ValenceAirPlay");
 
 const ROUND = 40;
 
-const UNSEEN = 'transparent';
+const UNSEEN = "transparent";
 
 const styles = StyleSheet.create({
   mark: {
-    alignItems: 'center',
+    alignItems: "center",
     bottom: 0,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
-  whole: { alignItems: 'center', height: ROUND, justifyContent: 'center', width: ROUND },
+  whole: { alignItems: "center", height: ROUND, justifyContent: "center", width: ROUND },
 });
 
 /**
@@ -56,7 +56,7 @@ const AirPlayButton = ({ isOverPicture = false, isBare = false, fills }: AirPlay
         colour={colours.text}
         activeColour={colours.accentContrast}
         style={fills}
-        accessibilityLabel={say('common.playOnAnotherDevice')}
+        accessibilityLabel={t("common.playOnAnotherDevice")}
       />
     );
   }
@@ -65,18 +65,18 @@ const AirPlayButton = ({ isOverPicture = false, isBare = false, fills }: AirPlay
     <View style={styles.whole}>
       {hasLiquidGlass() && !isOverPicture && !isBare ? <AGlass roundness={ROUND / 2} /> : null}
       <View style={styles.mark} pointerEvents="none">
-        <Icon of={Airplay} size={24} colour={isOverPicture ? '#ffffff' : colours.text} />
+        <Icon of={Airplay} size={24} colour={isOverPicture ? "#ffffff" : colours.text} />
       </View>
       <ThePicker
         colour={UNSEEN}
         activeColour={UNSEEN}
         style={{ height: ROUND, width: ROUND }}
-        accessibilityLabel={say('common.playOnAnotherDevice')}
+        accessibilityLabel={t("common.playOnAnotherDevice")}
       />
     </View>
   );
 };
 
-AirPlayButton.displayName = 'AirPlayButton';
+AirPlayButton.displayName = "AirPlayButton";
 
 export { AirPlayButton };

@@ -1,4 +1,4 @@
-import type { CaptionFieldProps } from './CaptionField.types';
+import type { CaptionFieldProps } from "./CaptionField.types";
 
 /**
  * One setting in the caption panel: its name on the left, what it is set to on the right, and the
@@ -9,11 +9,11 @@ import type { CaptionFieldProps } from './CaptionField.types';
  * @param children - The control.
  */
 const CaptionField = ({ label, value, children }: CaptionFieldProps) => (
-  <div className="flex flex-col gap-2.5">
+  <div className="flex flex-col gap-2">
     <span className="flex items-center justify-between gap-3">
       <span className="font-semibold">{label}</span>
       {value === undefined ? null : (
-        <span className="truncate tabular-nums text-text-muted">{value}</span>
+        <span className="truncate tabular-nums text-muted">{value}</span>
       )}
     </span>
 
@@ -21,6 +21,6 @@ const CaptionField = ({ label, value, children }: CaptionFieldProps) => (
   </div>
 );
 
-CaptionField.displayName = 'CaptionField';
+CaptionField.displayName = "CaptionField";
 
 export { CaptionField };

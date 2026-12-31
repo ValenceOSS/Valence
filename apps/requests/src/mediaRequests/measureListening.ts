@@ -1,6 +1,6 @@
-import { parseFile } from 'music-metadata';
-import { AUDIOBOOK_FILE_EXTENSIONS } from '@ValenceContracts/constants/AUDIOBOOK_FILE_EXTENSIONS';
-import { findDownloadedFiles } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
+import { parseFile } from "music-metadata";
+import { AUDIOBOOK_FILE_EXTENSIONS } from "@ValenceContracts/constants/AUDIOBOOK_FILE_EXTENSIONS";
+import { findDownloadedFiles } from "@ValenceRequests/mediaRequests/findDownloadedFiles";
 
 /**
  * How many minutes an audiobook download lasts, every one of its audio files together, read from
@@ -11,7 +11,7 @@ import { findDownloadedFiles } from '@ValenceRequests/mediaRequests/findDownload
  */
 const measureListening = async (contentPath: string): Promise<number | null> => {
   const files = (await findDownloadedFiles(contentPath)).filter((file) =>
-    AUDIOBOOK_FILE_EXTENSIONS.has(file.name.slice(file.name.lastIndexOf('.') + 1).toLowerCase()),
+    AUDIOBOOK_FILE_EXTENSIONS.has(file.name.slice(file.name.lastIndexOf(".") + 1).toLowerCase()),
   );
   const seconds = await Promise.all(
     files.map(async (file) =>

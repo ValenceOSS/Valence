@@ -14,11 +14,11 @@ type FromAServer = {
 const inNameOrder = <Person extends FromAServer>(people: readonly Person[]): Person[] =>
   [...people].sort(
     (one, other) =>
-      (one.server?.name ?? '').localeCompare(other.server?.name ?? '', 'en', {
-        sensitivity: 'base',
+      (one.server?.name ?? "").localeCompare(other.server?.name ?? "", "en", {
+        sensitivity: "base",
       }) ||
-      (one.ownName ?? one.name).localeCompare(other.ownName ?? other.name, 'en', {
-        sensitivity: 'base',
+      (one.ownName ?? one.name).localeCompare(other.ownName ?? other.name, "en", {
+        sensitivity: "base",
         numeric: true,
       }),
   );

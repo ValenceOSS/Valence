@@ -1,6 +1,6 @@
-import { isIP } from 'node:net';
-import { isPublicAddress } from '@ValenceCore/network/isPublicAddress';
-import { resolveAll } from '@ValenceServer/web/resolveAll';
+import { isIP } from "node:net";
+import { isPublicAddress } from "@ValenceCore/network/isPublicAddress";
+import { resolveAll } from "@ValenceServer/web/resolveAll";
 
 type Resolve = (host: string) => Promise<readonly string[]>;
 
@@ -18,11 +18,11 @@ const isPublicWebAddress = async (
 ): Promise<boolean> => {
   const url = URL.parse(address);
 
-  if (url === null || (url.protocol !== 'http:' && url.protocol !== 'https:')) {
+  if (url === null || (url.protocol !== "http:" && url.protocol !== "https:")) {
     return false;
   }
 
-  const host = url.hostname.replace(/^\[(.*)\]$/u, '$1');
+  const host = url.hostname.replace(/^\[(.*)\]$/u, "$1");
 
   if (isIP(host) !== 0) {
     return isPublicAddress(host);

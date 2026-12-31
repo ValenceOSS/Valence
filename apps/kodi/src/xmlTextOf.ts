@@ -5,6 +5,6 @@
  * @returns It escaped.
  */
 const xmlTextOf = (text: string): string =>
-  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 export { xmlTextOf };

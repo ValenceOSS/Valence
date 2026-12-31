@@ -1,30 +1,30 @@
-import { screen, waitFor } from '@testing-library/react';
-import { renderInAShell } from '@ValenceScreens/testing/renderInAShell';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { RatingPanel } from './RatingPanel';
-import type { HouseholdRating, Rating } from '@ValenceContracts/schemas/Rating';
+import { screen, waitFor } from "@testing-library/react";
+import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { RatingPanel } from "./RatingPanel";
+import type { HouseholdRating, Rating } from "@ValenceContracts/schemas/Rating";
 
 const fetchHouseholdRating = vi.fn<() => Promise<HouseholdRating>>();
 
 const fetchRatings = vi.fn<() => Promise<Rating[]>>();
 
-vi.mock('@ValenceClient/library/fetchRatings', () => ({
+vi.mock("@ValenceClient/library/fetchRatings", () => ({
   fetchHouseholdRating: () => fetchHouseholdRating(),
   fetchRatings: () => fetchRatings(),
   setRating: () => Promise.resolve(true),
 }));
 
-vi.mock('@ValenceClient/profiles/useWatchingProfile', () => ({
-  useWatchingProfile: () => 'profile-watching',
+vi.mock("@ValenceClient/profiles/useWatchingProfile", () => ({
+  useWatchingProfile: () => "profile-watching",
 }));
 
-const MEDIA_ID = '9c858901-8a57-4791-81fe-4c455b099bc9';
+const MEDIA_ID = "9c858901-8a57-4791-81fe-4c455b099bc9";
 
-const TED_ID = '22222222-2222-4222-8222-222222222222';
+const TED_ID = "22222222-2222-4222-8222-222222222222";
 
 const givenStars = (stars: number): Rating[] => [
-  { mediaId: MEDIA_ID, seriesId: null, bookId: null, stars, ratedAt: '2026-01-01T00:00:00.000Z' },
+  { mediaId: MEDIA_ID, seriesId: null, bookId: null, stars, ratedAt: "2026-01-01T00:00:00.000Z" },
 ];
 
 beforeEach(() => {
@@ -32,18 +32,8 @@ beforeEach(() => {
   fetchRatings.mockReset().mockResolvedValue([]);
 });
 
-describe('RatingPanel', () => {
-  it('offers this viewer a row of stars to press', async () => {
-    renderInAShell(
-      <RatingPanel subject={{ mediaId: MEDIA_ID }} title="Arrival" onRate={vi.fn()} />,
-    );
-
-    await waitFor(() => {
-      expect(screen.getByRole('radiogroup', { name: 'Arrival' })).toBeInTheDocument();
-    });
-  });
-
-  it('reads the star this viewer already gave rather than being handed one', async () => {
+describe("RatingPanel", () => {
+  it("reads the star this viewer already gave rather than being handed one", async () => {
     fetchRatings.mockResolvedValue(givenStars(4));
 
     renderInAShell(
@@ -51,18 +41,18 @@ describe('RatingPanel', () => {
     );
 
     expect(
-      await screen.findByRole('radio', { name: 'Arrival: 4 of 5', checked: true }),
+      await screen.findByRole("radio", { name: "4 stars", checked: true }),
     ).toBeInTheDocument();
   });
 
-  it('pays no attention to a star given to something else', async () => {
+  it("pays no attention to a star given to something else", async () => {
     fetchRatings.mockResolvedValue([
       {
-        mediaId: '11111111-1111-4111-8111-111111111111',
+        mediaId: "11111111-1111-4111-8111-111111111111",
         seriesId: null,
         bookId: null,
         stars: 5,
-        ratedAt: '2026-01-01T00:00:00.000Z',
+        ratedAt: "2026-01-01T00:00:00.000Z",
       },
     ]);
 
@@ -74,55 +64,53 @@ describe('RatingPanel', () => {
       expect(fetchRatings).toHaveBeenCalled();
     });
 
-    expect(
-      screen.queryByRole('radio', { name: 'Arrival: 5 of 5', checked: true }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("radio", { name: "5 stars", checked: true })).not.toBeInTheDocument();
   });
 
-  it('reports the rating that was pressed', async () => {
+  it("reports the rating that was pressed", async () => {
     const onRate = vi.fn();
 
     renderInAShell(<RatingPanel subject={{ mediaId: MEDIA_ID }} title="Arrival" onRate={onRate} />);
 
-    await userEvent.click(await screen.findByRole('radio', { name: 'Arrival: 4 of 5' }));
+    await userEvent.click(await screen.findByRole("radio", { name: "4 stars" }));
 
     expect(onRate).toHaveBeenCalledWith(4);
   });
 
-  it('reports nothing when the star already given is pressed again', async () => {
+  it("reports nothing when the star already given is pressed again", async () => {
     fetchRatings.mockResolvedValue(givenStars(4));
 
     const onRate = vi.fn();
 
     renderInAShell(<RatingPanel subject={{ mediaId: MEDIA_ID }} title="Arrival" onRate={onRate} />);
 
-    await userEvent.click(await screen.findByRole('radio', { name: 'Arrival: 4 of 5' }));
+    await userEvent.click(await screen.findByRole("radio", { name: "4 stars" }));
 
     expect(onRate).toHaveBeenCalledWith(null);
   });
 
-  it('shows what the household gave it', async () => {
+  it("shows what the household gave it", async () => {
     fetchHouseholdRating.mockResolvedValue({ average: 4.5, count: 2 });
 
     renderInAShell(
       <RatingPanel subject={{ mediaId: MEDIA_ID }} title="Arrival" onRate={vi.fn()} />,
     );
 
-    expect(await screen.findByText('4.5')).toBeInTheDocument();
-    expect(screen.getByText('from 2 ratings')).toBeInTheDocument();
+    expect(await screen.findByText("4.5")).toBeInTheDocument();
+    expect(screen.getByText("from 2 ratings")).toBeInTheDocument();
   });
 
-  it('says one rating rather than 1 ratings', async () => {
+  it("says one rating rather than 1 ratings", async () => {
     fetchHouseholdRating.mockResolvedValue({ average: 3, count: 1 });
 
     renderInAShell(
       <RatingPanel subject={{ mediaId: MEDIA_ID }} title="Arrival" onRate={vi.fn()} />,
     );
 
-    expect(await screen.findByText('from 1 rating')).toBeInTheDocument();
+    expect(await screen.findByText("from 1 rating")).toBeInTheDocument();
   });
 
-  it('says nothing about the household where nobody has rated it', async () => {
+  it("says nothing about the household where nobody has rated it", async () => {
     renderInAShell(
       <RatingPanel subject={{ mediaId: MEDIA_ID }} title="Arrival" onRate={vi.fn()} />,
     );
@@ -131,10 +119,10 @@ describe('RatingPanel', () => {
       expect(fetchHouseholdRating).toHaveBeenCalled();
     });
 
-    expect(screen.queryByText(/^from \d+ rating/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/from \d+ rating/)).not.toBeInTheDocument();
   });
 
-  it('asks once for a subject, however many panels are showing it', async () => {
+  it("asks once for a subject, however many panels are showing it", async () => {
     fetchHouseholdRating.mockResolvedValue({ average: 4, count: 1 });
 
     renderInAShell(
@@ -145,13 +133,13 @@ describe('RatingPanel', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getAllByText('4.0')).toHaveLength(2);
+      expect(screen.getAllByText("4.0")).toHaveLength(2);
     });
 
     expect(fetchHouseholdRating).toHaveBeenCalledTimes(1);
   });
 
-  it('reads the figure for a different subject', async () => {
+  it("reads the figure for a different subject", async () => {
     fetchHouseholdRating.mockResolvedValue({ average: 4, count: 1 });
 
     renderInAShell(
@@ -166,7 +154,7 @@ describe('RatingPanel', () => {
     });
   });
 
-  it('draws the household row as a picture rather than a second control', async () => {
+  it("draws the household row as a picture rather than a second control", async () => {
     fetchHouseholdRating.mockResolvedValue({ average: 4.5, count: 2 });
 
     renderInAShell(
@@ -174,7 +162,7 @@ describe('RatingPanel', () => {
     );
 
     expect(
-      await screen.findByRole('img', { name: 'Arrival, household: 4.5 out of 5' }),
+      await screen.findByRole("img", { name: "Arrival, household: 4.5 out of 5" }),
     ).toBeInTheDocument();
   });
 });

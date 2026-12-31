@@ -1,32 +1,34 @@
-import { useState } from 'react';
-import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Switch } from '@ValenceUI/Switch';
-import { cn } from '@ValenceUI/cn';
-import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { describeCourSpan } from '@ValenceClient/requests/describeCourSpan';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { TITLE_PART_LOOKS } from '@ValenceScreens/requests/TITLE_PART_LOOKS';
-import { SearchButtons } from '@ValenceScreens/components/AdminArea/components/TitlePage/components/SearchButtons/SearchButtons';
-import { EpisodeTable } from '@ValenceScreens/components/AdminArea/components/EpisodeTable/EpisodeTable';
-import type { TitleEpisode, TitleSeason } from '@ValenceClient/requests/seasonsOfTitle';
-import type { TitlePart } from '@ValenceClient/requests/TitlePart.types';
-import type { SeasonListProps } from './SeasonList.types';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { ChevronRight as ChevronRightIcon } from "@keyline-icons/react";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { nameSeason } from "@ValenceClient/library/nameSeason";
+import { describeCourSpan } from "@ValenceClient/requests/describeCourSpan";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { TITLE_PART_LOOKS } from "@ValenceScreens/requests/TITLE_PART_LOOKS";
+import { SearchButtons } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/SearchButtons/SearchButtons";
+import { EpisodeTable } from "@ValenceScreens/components/AdminArea/components/EpisodeTable/EpisodeTable";
+import type { TitleEpisode, TitleSeason } from "@ValenceClient/requests/seasonsOfTitle";
+import type { TitlePart } from "@ValenceClient/requests/TitlePart.types";
+import type { SeasonListProps } from "./SeasonList.types";
+import { t } from "@ValenceI18n/t";
 
 const EPISODES_SPACED_OUT = 60;
 
-const WORST_FIRST: readonly (TitlePart | 'notAsked')[] = [
-  'failed',
-  'downloading',
-  'searching',
-  'queued',
-  'missing',
-  'toApprove',
-  'waiting',
+const WORST_FIRST: readonly (TitlePart | "notAsked")[] = [
+  "failed",
+  "gone",
+  "downloading",
+  "searching",
+  "queued",
+  "missing",
+  "absent",
+  "toApprove",
+  "waiting",
 ];
 
 /**
@@ -35,7 +37,7 @@ const WORST_FIRST: readonly (TitlePart | 'notAsked')[] = [
  * @param season - The season.
  * @returns The part to badge it as, or nothing.
  */
-const badgeOf = (season: TitleSeason): TitlePart | 'notAsked' | null => {
+const badgeOf = (season: TitleSeason): TitlePart | "notAsked" | null => {
   const parts = new Set(season.episodes.map((episode) => episode.part));
 
   return WORST_FIRST.find((part) => parts.has(part)) ?? null;
@@ -81,31 +83,32 @@ const SeasonList = ({
   const isCoursed = seasons.some((season) => season.span !== undefined);
   const isNamed = seasons.some(
     (season) =>
-      season.name !== null &&
-      season.name !== undefined &&
-      season.name !== nameSeason(season.season),
+      (season.matchedTo !== null && season.matchedTo !== undefined) ||
+      (season.name !== null &&
+        season.name !== undefined &&
+        season.name !== nameSeason(season.season)),
   );
 
   return (
-    <PanelCard
+    <Card
       title={
         isCoursed
-          ? say('screens.adminArea.titlePage.seasonList.cours')
-          : say('screens.seasonChooser.seasons')
+          ? t("screens.adminArea.titlePage.seasonList.cours")
+          : t("screens.seasonChooser.seasons")
       }
-      isFlush
+      padding="none"
       actions={
         followsNew === null ? null : (
           <span className="flex items-center gap-2.5">
-            <span aria-hidden className="text-sm text-text-muted">
-              {say('common.getNewSeasonsAsTheyCome')}
+            <span aria-hidden className="text-sm text-muted">
+              {t("common.getNewSeasonsAsTheyCome")}
             </span>
             <Switch
-              label={say('common.getNewSeasonsAsTheyCome')}
-              isLabelHidden
-              isOn={followsNew}
+              label={t("common.getNewSeasonsAsTheyCome")}
+              hideLabel
+              checked={followsNew}
               disabled={isFollowing}
-              onToggle={() => {
+              onCheckedChange={() => {
                 onFollowsNew?.(!followsNew);
               }}
             />
@@ -113,15 +116,16 @@ const SeasonList = ({
         )
       }
     >
-      <ul className="flex flex-col divide-y divide-[var(--surface-line)]">
+      <ul className="flex flex-col divide-y divide-line">
         {seasons.map((season) => {
           const name = season.name ?? nameSeason(season.season);
           const span =
             season.span === undefined || season.span === null
               ? null
               : describeCourSpan(season.span);
+          const matchedTo = season.matchedTo ?? null;
           const isOpen = open === season.season;
-          const held = season.episodes.filter((episode) => episode.part === 'library').length;
+          const held = season.episodes.filter((episode) => episode.part === "library").length;
           const badge = badgeOf(season);
           const actions = actionsOf?.(season) ?? [];
 
@@ -129,35 +133,47 @@ const SeasonList = ({
             <li key={season.season} className="flex flex-col">
               <span className="flex flex-wrap items-center gap-4 py-3 ps-5 pe-3">
                 <Button
-                  variant="bare"
-                  size="none"
+                  variant="plain"
+                  size="xs"
                   aria-expanded={isOpen}
-                  label={say(
+                  tooltip={false}
+                  morph={false}
+                  aria-label={t(
                     isOpen
-                      ? 'screens.adminArea.mediaPanel.hideTheEpisodesInName'
-                      : 'screens.adminArea.mediaPanel.showTheEpisodesInName',
+                      ? "screens.adminArea.mediaPanel.hideTheEpisodesInName"
+                      : "screens.adminArea.mediaPanel.showTheEpisodesInName",
                     { name },
                   )}
                   onClick={() => {
                     setOpen(isOpen ? null : season.season);
                   }}
                   className={cn(
-                    'flex shrink-0 items-center gap-2 text-start',
-                    isCoursed || isNamed ? 'w-56' : 'w-28',
+                    "flex h-auto shrink-0 items-center justify-start gap-2 text-start whitespace-normal [&>.v-btn-text]:contents",
+                    isCoursed || isNamed ? "w-56" : "w-28",
                   )}
                 >
                   <Icon
                     of={ChevronRightIcon}
                     size={14}
                     className={cn(
-                      'transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none',
-                      isOpen ? 'rotate-90' : '',
+                      "transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none",
+                      isOpen ? "rotate-90" : "",
                     )}
                   />
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate text-sm font-medium text-text">{name}</span>
                     {span === null ? null : (
-                      <span className="truncate text-xs tabular-nums text-text-muted">{span}</span>
+                      <span className="truncate text-xs tabular-nums text-muted">{span}</span>
+                    )}
+                    {matchedTo === null ? null : (
+                      <span className="text-xs text-warning">
+                        {t("screens.adminArea.titlePage.seasonList.filesAreFromName", {
+                          name:
+                            matchedTo.year === null
+                              ? matchedTo.title
+                              : `${matchedTo.title} (${matchedTo.year.toString()})`,
+                        })}
+                      </span>
                     )}
                   </span>
                 </Button>
@@ -165,20 +181,20 @@ const SeasonList = ({
                 <span
                   aria-hidden
                   className={cn(
-                    'flex min-w-24 flex-1 overflow-hidden rounded-full',
-                    season.episodes.length > EPISODES_SPACED_OUT ? '' : 'gap-[3px]',
+                    "flex min-w-24 flex-1 overflow-hidden rounded-full",
+                    season.episodes.length > EPISODES_SPACED_OUT ? "" : "gap-[3px]",
                   )}
                 >
                   {season.episodes.map((episode) => (
                     <span
                       key={episode.episode}
-                      className={cn('h-2 min-w-0 flex-1', TITLE_PART_LOOKS[episode.part].cell)}
+                      className={cn("h-2 min-w-0 flex-1", TITLE_PART_LOOKS[episode.part].cell)}
                     />
                   ))}
                 </span>
 
-                <span className="w-16 shrink-0 text-end text-sm tabular-nums text-text-muted">
-                  {say('screens.adminArea.titlePage.seasonList.heldOfTotal', {
+                <span className="w-16 shrink-0 text-end text-sm tabular-nums text-muted">
+                  {t("screens.adminArea.titlePage.seasonList.heldOfTotal", {
                     held: held.toString(),
                     total: season.episodes.length.toString(),
                   })}
@@ -200,26 +216,26 @@ const SeasonList = ({
 
                 {onFollow === undefined ? null : (
                   <Switch
-                    label={say('screens.adminArea.titlePage.seasonList.followName', { name })}
-                    isLabelHidden
-                    isOn={season.isFollowed}
+                    label={t("screens.adminArea.titlePage.seasonList.followName", { name })}
+                    hideLabel
+                    checked={season.isFollowed}
                     disabled={isFollowing}
-                    onToggle={() => {
+                    onCheckedChange={() => {
                       onFollow(season, !season.isFollowed);
                     }}
                   />
                 )}
 
                 {actions.length === 0 ? null : (
-                  <ActionMenu
-                    label={say('common.actionsForName', { name })}
+                  <GroupedMenu
+                    label={t("common.actionsForName", { name })}
                     groups={[{ items: actions }]}
                   />
                 )}
               </span>
 
               {isOpen && season.episodes.length > 0 ? (
-                <div className="border-t border-[var(--surface-line)]">
+                <div className="border-t border-line">
                   <EpisodeTable
                     label={name}
                     season={season.season}
@@ -241,10 +257,10 @@ const SeasonList = ({
           );
         })}
       </ul>
-    </PanelCard>
+    </Card>
   );
 };
 
-SeasonList.displayName = 'SeasonList';
+SeasonList.displayName = "SeasonList";
 
 export { SeasonList };

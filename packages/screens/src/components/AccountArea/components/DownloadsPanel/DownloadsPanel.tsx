@@ -1,13 +1,13 @@
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
-import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
-import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
-import { DownloadList } from '@ValenceScreens/components/DownloadList/DownloadList';
-import { KeptListeningList } from '@ValenceScreens/components/KeptListeningList/KeptListeningList';
-import { say } from '@ValenceI18n/say';
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { canKeepFiles } from "@ValenceClient/downloads/canKeepFiles";
+import { useKeptListening } from "@ValenceClient/downloads/useKeptListening";
+import { useOfflineMode } from "@ValenceClient/offline/useOfflineMode";
+import { DownloadList } from "@ValenceScreens/components/DownloadList/DownloadList";
+import { KeptListeningList } from "@ValenceScreens/components/KeptListeningList/KeptListeningList";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Everything somebody has asked the server to prepare, as a page of their account: the switch for
@@ -26,38 +26,33 @@ const DownloadsPanel = () => {
   return (
     <>
       {isKeepable ? (
-        <PanelCard isFlush>
-          <SettingList isInset>
-            <SettingRow
-              title={say('screens.downloadsDialog.goOffline')}
-              description={say('screens.downloadsDialog.showOnlyWhatIsOnThis')}
+        <Card padding="sm">
+          <List inset>
+            <ListRow
+              inline
+              title={t("screens.downloadsDialog.goOffline")}
+              description={t("screens.downloadsDialog.showOnlyWhatIsOnThis")}
             >
               <Switch
-                isOn={isByChoice}
-                label={say('screens.downloadsDialog.goOffline')}
-                isLabelHidden
-                onToggle={() => {
-                  goOffline(!isByChoice);
+                checked={isByChoice}
+                label={t("screens.downloadsDialog.goOffline")}
+                hideLabel
+                onCheckedChange={(isOn) => {
+                  goOffline(isOn);
                 }}
               />
-            </SettingRow>
-          </SettingList>
-        </PanelCard>
+            </ListRow>
+          </List>
+        </Card>
       ) : null}
 
-      <PanelCard isFlush>
-        <DownloadList />
-      </PanelCard>
+      <DownloadList />
 
-      {isKeepable && listening.here.length > 0 ? (
-        <PanelCard isFlush>
-          <KeptListeningList />
-        </PanelCard>
-      ) : null}
+      {isKeepable && listening.here.length > 0 ? <KeptListeningList /> : null}
     </>
   );
 };
 
-DownloadsPanel.displayName = 'DownloadsPanel';
+DownloadsPanel.displayName = "DownloadsPanel";
 
 export { DownloadsPanel };

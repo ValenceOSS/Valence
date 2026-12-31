@@ -1,5 +1,5 @@
-import type { BrowserPlayerGap } from './BrowserPlayerGap';
-import type { BrowserPlayerNeeds } from './BrowserPlayerNeeds';
+import type { BrowserPlayerGap } from "./BrowserPlayerGap";
+import type { BrowserPlayerNeeds } from "./BrowserPlayerNeeds";
 
 /**
  * What stands in the way of a browser playing video with Valence's own player, taking the first
@@ -11,20 +11,20 @@ import type { BrowserPlayerNeeds } from './BrowserPlayerNeeds';
  */
 const whyNoBrowserPlayer = async (browser: BrowserPlayerNeeds): Promise<BrowserPlayerGap> => {
   if (!browser.isSecureContext) {
-    return 'address';
+    return "address";
   }
 
   if (!browser.hasVideoDecoder) {
-    return 'decoder';
+    return "decoder";
   }
 
   if (!browser.hasMediaSource) {
-    return 'streaming';
+    return "streaming";
   }
 
   const hasGpu = await browser.hasGpu().catch(() => false);
 
-  return hasGpu ? 'codecs' : 'gpu';
+  return hasGpu ? "codecs" : "gpu";
 };
 
 export { whyNoBrowserPlayer };

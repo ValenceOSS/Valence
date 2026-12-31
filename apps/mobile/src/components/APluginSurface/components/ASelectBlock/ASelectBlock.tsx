@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { Check, ChevronDown } from '@keyline-icons/react-native';
-import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import type { ASelectBlockProps } from './ASelectBlock.types';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { Check, ChevronDown } from "@keyline-icons/react-native";
+import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import type { ASelectBlockProps } from "./ASelectBlock.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   choices: { gap: 8 },
@@ -35,12 +35,12 @@ const ASelectBlock = ({ label, value, options, onChoose }: ASelectBlockProps) =>
         tone="ghost"
         icon={ChevronDown}
         isWide
-        label={`${label}: ${chosen?.label ?? say('common.nothingChosen')}`}
+        label={`${label}: ${chosen?.label ?? t("common.nothingChosen")}`}
         onPress={() => {
           setIsOpen(true);
         }}
       >
-        {chosen?.label ?? say('common.choose')}
+        {chosen?.label ?? t("common.choose")}
       </Button>
 
       <ASheet
@@ -54,7 +54,7 @@ const ASelectBlock = ({ label, value, options, onChoose }: ASelectBlockProps) =>
           {options.map((option) => (
             <Button
               key={option.value}
-              tone={option.value === value ? 'bold' : 'ghost'}
+              tone={option.value === value ? "bold" : "ghost"}
               isWide
               isChosen={option.value === value}
               {...(option.value === value ? { icon: Check } : {})}
@@ -72,6 +72,6 @@ const ASelectBlock = ({ label, value, options, onChoose }: ASelectBlockProps) =>
   );
 };
 
-ASelectBlock.displayName = 'ASelectBlock';
+ASelectBlock.displayName = "ASelectBlock";
 
 export { ASelectBlock };

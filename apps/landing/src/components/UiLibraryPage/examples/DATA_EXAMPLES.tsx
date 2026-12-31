@@ -1,23 +1,22 @@
-import { SpacedTime } from '@ValenceUI/SpacedTime';
-import { SelectionBar } from '@ValenceUI/SelectionBar';
-import { Button } from '@ValenceUI/Button';
-import { BarList } from '@ValenceUI/BarList';
-import { DataTable } from '@ValenceUI/DataTable';
-import { DotBar } from '@ValenceUI/DotBar';
-import { ShareChart } from '@ValenceUI/ShareChart';
-import { SharedTimeline } from '@ValenceUI/SharedTimeline';
-import { SpanPicker } from '@ValenceUI/SpanPicker';
-import { StatStrip } from '@ValenceUI/StatStrip';
-import { StatTile } from '@ValenceUI/StatTile';
-import { TickMeter } from '@ValenceUI/TickMeter';
-import { MeterTile } from '@ValenceUI/MeterTile';
-import { TimeBars } from '@ValenceUI/TimeBars';
-import { TrendChart } from '@ValenceUI/TrendChart';
-import { DataTableDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/DataTableDemo';
-import { VirtualGridDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/VirtualGridDemo';
-import { VirtualStackDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/VirtualStackDemo';
-import { VirtualStripDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/VirtualStripDemo';
-import type { UiExample } from './UiExample.types';
+import { SpacedTime } from "@ValenceUI/SpacedTime";
+import { SelectionBar } from "@ValenceUI/SelectionBar";
+import { Button } from "@ValenceUI/Button";
+import { BarList } from "@ValenceUI/BarList";
+import { DataTable } from "@ValenceUI/DataTable";
+import { DotBar } from "@ValenceUI/DotBar";
+import { ShareChart } from "@ValenceUI/ShareChart";
+import { SharedTimeline } from "@ValenceUI/SharedTimeline";
+import { SpanPicker } from "@ValenceUI/SpanPicker";
+import { StatStrip } from "@ValenceUI/StatStrip";
+import { StatTile } from "@ValenceUI/StatTile";
+import { TickMeter } from "@ValenceUI/TickMeter";
+import { MeterTile } from "@ValenceUI/MeterTile";
+import { TimeBars } from "@ValenceUI/TimeBars";
+import { TrendChart } from "@ValenceUI/TrendChart";
+import { DataTableDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/DataTableDemo";
+import { VirtualGridDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/VirtualGridDemo";
+import { VirtualStripDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/VirtualStripDemo";
+import type { UiExample } from "./UiExample.types";
 
 const HOUR_MS = 3_600_000;
 
@@ -43,7 +42,7 @@ const START_MS = Date.UTC(2026, 8, 30);
 const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   SpacedTime: [
     {
-      title: 'A long total, its colons set apart',
+      title: "A long total, its colons set apart",
       render: () => (
         <span className="text-2xl font-semibold text-text">
           <SpacedTime time="3:54:52" />
@@ -53,7 +52,7 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   SpanPicker: [
     {
-      title: 'A stretch of a week',
+      title: "A stretch of a week",
       render: () => (
         <SpanPicker
           label="Server load"
@@ -67,14 +66,14 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   StatTile: [
     {
-      title: 'With a fraction and a trend',
+      title: "With a fraction and a trend",
       render: () => (
         <div className="grid max-w-md gap-3 sm:grid-cols-2">
           <StatTile label="Storage" value="1.2 TB" detail="of 4 TB" fraction={0.3} />
           <StatTile
             label="Plays this week"
             value="148"
-            trend={{ direction: 'up', label: '12% up on last week' }}
+            trend={{ direction: "up", label: "12% up on last week" }}
           />
         </div>
       ),
@@ -82,7 +81,7 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   TickMeter: [
     {
-      title: 'Quiet, busy, nearly full and full',
+      title: "Quiet, busy, nearly full and full",
       render: () => (
         <div className="flex max-w-xs flex-col gap-3">
           <TickMeter fraction={0.08} ticks={20} className="h-5" />
@@ -95,7 +94,7 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   MeterTile: [
     {
-      title: 'A figure with how full it is',
+      title: "A figure with how full it is",
       render: () => (
         <div className="grid max-w-xl gap-3 sm:grid-cols-2">
           <MeterTile label="CPU" value="12%" fraction={0.12} />
@@ -106,14 +105,14 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   StatStrip: [
     {
-      title: 'A row of numbers',
+      title: "A row of numbers",
       render: () => (
         <StatStrip
           label="Jobs"
           items={[
-            { id: 'running', label: 'Running', value: '2' },
-            { id: 'done', label: 'Completed', value: '1,020' },
-            { id: 'failed', label: 'Failed', value: '3', isAlarming: true },
+            { id: "running", label: "Running", value: "2" },
+            { id: "done", label: "Completed", value: "1,020" },
+            { id: "failed", label: "Failed", value: "3", isAlarming: true },
           ]}
         />
       ),
@@ -121,7 +120,7 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   BarList: [
     {
-      title: 'Ranked values',
+      title: "Ranked values",
       render: () => (
         <BarList
           label="Most watched"
@@ -129,9 +128,9 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
           valueHeading="Plays"
           emptyMessage="Nothing watched yet"
           items={[
-            { id: 'a', label: 'A Sign of Affection', value: 42 },
-            { id: 'b', label: 'Minions & Monsters', value: 28 },
-            { id: 'c', label: 'Oppenheimer', value: 11 },
+            { id: "a", label: "A Sign of Affection", value: 42 },
+            { id: "b", label: "Minions & Monsters", value: 28 },
+            { id: "c", label: "Oppenheimer", value: 11 },
           ]}
         />
       ),
@@ -139,7 +138,7 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   TrendChart: [
     {
-      title: 'A line over time',
+      title: "A line over time",
       render: () => (
         <TrendChart
           label="Streams"
@@ -153,14 +152,14 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   TimeBars: [
     {
-      title: 'Stacked by hour',
+      title: "Stacked by hour",
       render: () => (
         <TimeBars
           label="Requests"
           bucketMs={HOUR_MS}
           series={[
-            { key: 'ok', label: 'Succeeded', colour: 'var(--color-success)' },
-            { key: 'bad', label: 'Failed', colour: 'var(--color-danger)' },
+            { key: "ok", label: "Succeeded", colour: "var(--color-success)" },
+            { key: "bad", label: "Failed", colour: "var(--color-danger)" },
           ]}
           bars={Array.from({ length: 12 }, (_, at) => ({
             atMs: START_MS + at * HOUR_MS,
@@ -175,16 +174,16 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   DataTable: [
     {
-      title: 'Sortable films',
+      title: "Sortable films",
       render: () => <DataTableDemo />,
     },
     {
-      title: 'More to read, and no total yet',
+      title: "More to read, and no total yet",
       render: () => (
         <div className="w-full">
           <DataTable
             label="Sign-ins"
-            columns={[{ id: 'what', header: 'What happened', accessorFn: (entry) => entry.what }]}
+            columns={[{ id: "what", header: "What happened", accessorFn: (entry) => entry.what }]}
             rows={ENTRIES}
             getRowId={(entry) => entry.id}
             pageSize={10}
@@ -196,7 +195,7 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   SelectionBar: [
     {
-      title: 'What can be done to the rows ticked',
+      title: "What can be done to the rows ticked",
       render: () => (
         <SelectionBar
           count={3}
@@ -216,17 +215,17 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   DotBar: [
     {
-      title: 'How a disk is shared',
+      title: "How a disk is shared",
       render: () => (
         <DotBar
           label="How the disk is used"
           className="w-full max-w-md"
           litId="films"
           segments={[
-            { id: 'films', share: 0.42, colour: 'var(--color-accent)' },
-            { id: 'shows', share: 0.31, colour: 'var(--color-success)' },
-            { id: 'music', share: 0.02, colour: 'var(--color-highlight)' },
-            { id: 'free', share: 0.25, colour: 'var(--color-border)' },
+            { id: "films", share: 0.42, colour: "var(--color-accent)" },
+            { id: "shows", share: 0.31, colour: "var(--color-success)" },
+            { id: "music", share: 0.02, colour: "var(--color-highlight)" },
+            { id: "free", share: 0.25, colour: "var(--color-border)" },
           ]}
         />
       ),
@@ -234,7 +233,7 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   ShareChart: [
     {
-      title: 'How something splits',
+      title: "How something splits",
       render: () => (
         <ShareChart
           label="How titles were played"
@@ -242,9 +241,9 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
           total="412"
           emptyMessage="Nothing has been played yet."
           slices={[
-            { id: 'direct', label: 'Played as-is', value: 280, shown: '280' },
-            { id: 'stream', label: 'Remuxed', value: 92, shown: '92' },
-            { id: 'transcode', label: 'Transcoded', value: 40, shown: '40' },
+            { id: "direct", label: "Played as-is", value: 280, shown: "280" },
+            { id: "stream", label: "Remuxed", value: 92, shown: "92" },
+            { id: "transcode", label: "Transcoded", value: 40, shown: "40" },
           ]}
         />
       ),
@@ -252,7 +251,7 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   SharedTimeline: [
     {
-      title: 'Three people watching together',
+      title: "Three people watching together",
       render: () => (
         <SharedTimeline
           label="Watch party"
@@ -263,9 +262,9 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
           elapsed="50:00"
           total="1:50:00"
           people={[
-            { id: 'a', atSeconds: 3000, name: 'Sam', label: 'Sam', face: faceOf('S') },
-            { id: 'b', atSeconds: 2980, name: 'Alex', label: 'Alex', face: faceOf('A') },
-            { id: 'c', atSeconds: 2400, name: 'Jo', label: 'Jo', face: faceOf('J') },
+            { id: "a", atSeconds: 3000, name: "Sam", label: "Sam", face: faceOf("S") },
+            { id: "b", atSeconds: 2980, name: "Alex", label: "Alex", face: faceOf("A") },
+            { id: "c", atSeconds: 2400, name: "Jo", label: "Jo", face: faceOf("J") },
           ]}
         />
       ),
@@ -273,19 +272,13 @@ const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   VirtualGrid: [
     {
-      title: 'A hundred cards, drawn as scrolled',
+      title: "A hundred cards, drawn as scrolled",
       render: () => <VirtualGridDemo />,
-    },
-  ],
-  VirtualStack: [
-    {
-      title: 'Sixty blocks of differing heights, drawn as scrolled',
-      render: () => <VirtualStackDemo />,
     },
   ],
   VirtualStrip: [
     {
-      title: 'A thousand lines, drawn as scrolled',
+      title: "A thousand lines, drawn as scrolled",
       render: () => <VirtualStripDemo />,
     },
   ],

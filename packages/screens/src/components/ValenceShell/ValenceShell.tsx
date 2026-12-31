@@ -1,87 +1,89 @@
-import { showSlug } from '@ValenceCore/functions/showSlug';
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import { accountsHere } from '@ValenceClient/session/accountsHere';
-import { switchAccount } from '@ValenceClient/session/switchAccount';
-import { setAddingAnotherAccount } from '@ValenceClient/session/addingAnotherAccount';
-import { Outlet, useNavigate, useRouter } from '@tanstack/react-router';
-import { motion } from 'motion/react';
-import { groupVariants } from '@ValenceUI/animations/reveal';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { switchToProfile } from '@ValenceClient/profiles/switchToProfile';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { AppShell } from '@ValenceScreens/components/AppShell/AppShell';
-import { ShowDialog } from '@ValenceScreens/components/ShowDialog/ShowDialog';
-import { MediaDetailDialog } from '@ValenceScreens/components/MediaDetailDialog/MediaDetailDialog';
-import { PersonDialog } from '@ValenceScreens/components/PersonDialog/PersonDialog';
-import { CollectionDialog } from '@ValenceScreens/components/CollectionDialog/CollectionDialog';
-import { SearchSheet } from '@ValenceScreens/components/SearchSheet/SearchSheet';
-import { AccountDialog } from '@ValenceScreens/components/AccountDialog/AccountDialog';
-import { ShareDialog } from '@ValenceScreens/components/ShareDialog/ShareDialog';
-import { useMayRequest } from '@ValenceClient/requests/useMayRequest';
-import { useSeasonMates } from '@ValenceScreens/library/useSeasonMates';
-import { linkingQueries } from '@ValenceClient/query/linkingQueries';
-import type { ShareSubject } from '@ValenceClient/sharing/newShareFor.types';
-import { NotificationBell } from '@ValenceScreens/components/NotificationBell/NotificationBell';
-import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
-import { useDeviceNotifications } from '@ValenceScreens/notifications/useDeviceNotifications';
-import { useTheInbox } from '@ValenceScreens/notifications/useTheInbox';
-import { isTheDesktopClient } from '@ValenceScreens/desktop/theDesktopShell';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { failureOfThrown } from '@ValenceScreens/admin/failureOf';
-import { notify } from '@ValenceUI/notify';
-import { markWatchedInPlace } from '@ValenceClient/playback/markWatchedInPlace';
-import { useFavourites } from '@ValenceClient/library/useFavourites';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { useHidden } from '@ValenceClient/library/useHidden';
-import { ConfirmHiding } from '@ValenceScreens/components/ConfirmHiding/ConfirmHiding';
-import { DecideForSomebody } from '@ValenceScreens/components/DecideForSomebody/DecideForSomebody';
-import { useRate } from '@ValenceClient/library/useRate';
-import { pickAnything } from '@ValenceClient/library/pickAnything';
-import { showIdOf } from '@ValenceClient/library/showIdOf';
-import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { ACCOUNT_OPENS_ON } from '@ValenceClient/navigation/readLocation';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { useDialogTrail } from '@ValenceClient/dialogs/useDialogTrail';
-import { dialogStepAt } from '@ValenceScreens/library/dialogStepAt';
-import { useDialogStack } from '@ValenceScreens/library/useDialogStack';
-import { HrefOf } from '@ValenceScreens/navigation/HrefOf';
-import { useSignOut } from '@ValenceScreens/session/useSignOut';
-import { useShell } from '@ValenceClient/shell/useShell';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import type { ShowSummary } from '@ValenceContracts/schemas/Show';
-import { ImmersiveMusic } from '@ValenceScreens/components/ImmersiveMusic/ImmersiveMusic';
-import { NowPlayingBar } from '@ValenceScreens/components/NowPlayingBar/NowPlayingBar';
-import { ShellMood } from './components/ShellMood/ShellMood';
-import { AskableDialog } from '@ValenceScreens/components/AskableDialog/AskableDialog';
-import { placeOfArrival } from '@ValenceScreens/requests/placeOfArrival';
-import { isAskedInMusic } from '@ValenceScreens/music/isAskedInMusic';
-import type { ShellSection } from '@ValenceScreens/components/AppShell/AppShell.types';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { AudiobookBar } from '@ValenceScreens/components/AudiobookBar/AudiobookBar';
-import { BookDialog } from '@ValenceScreens/components/BookDialog/BookDialog';
-import { PlayOnDialog } from '@ValenceScreens/components/PlayOnDialog/PlayOnDialog';
-import { VideoRemote } from '@ValenceScreens/components/VideoRemote/VideoRemote';
-import { VideoRemoteBar } from '@ValenceScreens/components/VideoRemoteBar/VideoRemoteBar';
-import { useVideoDevices } from '@ValenceClient/video/useVideoDevices';
-import { onControlledDevice, readControlledDevice } from '@ValenceClient/video/controlledDevice';
-import { startListening } from '@ValenceClient/books/startListening';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import { useSurprise } from '@ValenceScreens/library/useSurprise';
-import { PosterWall } from '@ValenceScreens/components/PosterWall/PosterWall';
-import { writeMusicView } from '@ValenceClient/music/musicView';
-import { libraryChoicesFor } from '@ValenceScreens/library/libraryChoicesFor';
-import { useHasLiveChannels } from '@ValenceClient/live/useHasLiveChannels';
-import { requestsChoicesFor } from '@ValenceScreens/requests/requestsChoicesFor';
-import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
-import { GetTheDesktopApp } from '@ValenceScreens/components/GetTheDesktopApp/GetTheDesktopApp';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-import { FITTED_SECTIONS } from '@ValenceScreens/components/ValenceShell/FITTED_SECTIONS';
+import { showSlug } from "@ValenceCore/functions/showSlug";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { setAddingAProfile } from "@ValenceClient/profiles/addingAProfile";
+import { Outlet, useNavigate, useRouter } from "@tanstack/react-router";
+import { motion } from "motion/react";
+import { groupVariants } from "@ValenceScreens/motion/groupVariants";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { switchToProfile } from "@ValenceClient/profiles/switchToProfile";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { SwitchProfileDialog } from "@ValenceScreens/components/SwitchProfileDialog/SwitchProfileDialog";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { AppShell } from "@ValenceScreens/components/AppShell/AppShell";
+import { ShowDialog } from "@ValenceScreens/components/ShowDialog/ShowDialog";
+import { MediaDetailDialog } from "@ValenceScreens/components/MediaDetailDialog/MediaDetailDialog";
+import { PersonDialog } from "@ValenceScreens/components/PersonDialog/PersonDialog";
+import { CollectionDialog } from "@ValenceScreens/components/CollectionDialog/CollectionDialog";
+import { SearchSheet } from "@ValenceScreens/components/SearchSheet/SearchSheet";
+import { AccountDialog } from "@ValenceScreens/components/AccountDialog/AccountDialog";
+import { ShareDialog } from "@ValenceScreens/components/ShareDialog/ShareDialog";
+import { useMayRequest } from "@ValenceClient/requests/useMayRequest";
+import { useSeasonMates } from "@ValenceScreens/library/useSeasonMates";
+import { linkingQueries } from "@ValenceClient/query/linkingQueries";
+import type { ShareSubject } from "@ValenceClient/sharing/newShareFor.types";
+import { NotificationBell } from "@ValenceScreens/components/NotificationBell/NotificationBell";
+import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace";
+import { useDeviceNotifications } from "@ValenceScreens/notifications/useDeviceNotifications";
+import { useTheInbox } from "@ValenceScreens/notifications/useTheInbox";
+import { isTheDesktopClient } from "@ValenceScreens/desktop/theDesktopShell";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { failureOfThrown } from "@ValenceScreens/admin/failureOf";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { markWatchedInPlace } from "@ValenceClient/playback/markWatchedInPlace";
+import { useFavourites } from "@ValenceClient/library/useFavourites";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
+import { useHidden } from "@ValenceClient/library/useHidden";
+import { ConfirmHiding } from "@ValenceScreens/components/ConfirmHiding/ConfirmHiding";
+import { DecideForSomebody } from "@ValenceScreens/components/DecideForSomebody/DecideForSomebody";
+import { useRate } from "@ValenceClient/library/useRate";
+import { pickAnything } from "@ValenceClient/library/pickAnything";
+import { showIdOf } from "@ValenceClient/library/showIdOf";
+import { watchedFraction } from "@ValenceContracts/schemas/WatchProgress";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { ACCOUNT_OPENS_ON } from "@ValenceClient/navigation/readLocation";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { useDialogTrail } from "@ValenceClient/dialogs/useDialogTrail";
+import { dialogStepAt } from "@ValenceScreens/library/dialogStepAt";
+import { useDialogStack } from "@ValenceScreens/library/useDialogStack";
+import { HrefOf } from "@ValenceScreens/navigation/HrefOf";
+import { useSignOut } from "@ValenceScreens/session/useSignOut";
+import { useShell } from "@ValenceClient/shell/useShell";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import type { ShowSummary } from "@ValenceContracts/schemas/Show";
+import { ImmersiveMusic } from "@ValenceScreens/components/ImmersiveMusic/ImmersiveMusic";
+import { NowPlayingBar } from "@ValenceScreens/components/NowPlayingBar/NowPlayingBar";
+import { ShellMood } from "./components/ShellMood/ShellMood";
+import { AskableDialog } from "@ValenceScreens/components/AskableDialog/AskableDialog";
+import { placeOfArrival } from "@ValenceScreens/requests/placeOfArrival";
+import { isAskedInMusic } from "@ValenceScreens/music/isAskedInMusic";
+import type { ShellSection } from "@ValenceScreens/components/AppShell/AppShell.types";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { AudiobookBar } from "@ValenceScreens/components/AudiobookBar/AudiobookBar";
+import { BookDialog } from "@ValenceScreens/components/BookDialog/BookDialog";
+import { PlayOnDialog } from "@ValenceScreens/components/PlayOnDialog/PlayOnDialog";
+import { VideoRemote } from "@ValenceScreens/components/VideoRemote/VideoRemote";
+import { VideoRemoteBar } from "@ValenceScreens/components/VideoRemoteBar/VideoRemoteBar";
+import { useVideoDevices } from "@ValenceClient/video/useVideoDevices";
+import { onControlledDevice, readControlledDevice } from "@ValenceClient/video/controlledDevice";
+import { startListening } from "@ValenceClient/books/startListening";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import { useSurprise } from "@ValenceScreens/library/useSurprise";
+import { PosterWall } from "@ValenceScreens/components/PosterWall/PosterWall";
+import { writeMusicView } from "@ValenceClient/music/musicView";
+import { libraryChoicesFor } from "@ValenceScreens/library/libraryChoicesFor";
+import { useHasLiveChannels } from "@ValenceClient/live/useHasLiveChannels";
+import { requestsChoicesFor } from "@ValenceScreens/requests/requestsChoicesFor";
+import { useStockedKinds } from "@ValenceClient/library/useStockedKinds";
+import { GetTheDesktopApp } from "@ValenceScreens/components/GetTheDesktopApp/GetTheDesktopApp";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
+import { FITTED_SECTIONS } from "@ValenceScreens/components/ValenceShell/FITTED_SECTIONS";
 
 /**
  * The chrome every section sits inside: the dock, the bell, the mood behind it, and the dialogs that
  * sit over whichever section is showing. The dialogs live here rather than in the pages because they
- * are opened from the address and outlive the page that opened them.
+ * are opened from the address and outlive the page that opened them. A child's profile gets a
+ * quieter bar: search and its account, without downloads, the randomiser, the wall or the bell.
  */
 
 const ValenceShell = () => {
@@ -95,7 +97,8 @@ const ValenceShell = () => {
   );
   const [isRemoteOpen, setIsRemoteOpen] = useState(false);
   const [isWallOpen, setIsWallOpen] = useState(false);
-  const hasTelevision = useVideoDevices().some((device) => device.kind === 'tv');
+  const [switchingTo, setSwitchingTo] = useState<ViewerProfile | null>(null);
+  const hasTelevision = useVideoDevices().some((device) => device.kind === "tv");
   const controlled = useSyncExternalStore(
     onControlledDevice,
     readControlledDevice,
@@ -115,27 +118,22 @@ const ValenceShell = () => {
     setStartOverride,
     watchParty,
     isHoldingTheScreen,
-    user,
   } = useShell();
-  const accountsOnThisBrowser = useQuery({
-    queryKey: ['session', 'accountsHere'],
-    queryFn: accountsHere,
-    staleTime: 60_000,
-  });
+  const isForAChild = watcher?.isKids === true;
 
   const surprise = useSurprise(pickAnything, (found) => {
     const move = place.inspecting !== null || place.show !== null ? replace : go;
 
-    if (found.kind === 'show') {
+    if (found.kind === "show") {
       move({ show: found.showId, inspecting: null });
 
       return;
     }
 
-    if (found.kind === 'album') {
+    if (found.kind === "album") {
       go({
-        section: 'music',
-        listen: writeMusicView({ kind: 'album', id: found.albumId }),
+        section: "music",
+        listen: writeMusicView({ kind: "album", id: found.albumId }),
         inspecting: null,
         show: null,
       });
@@ -148,8 +146,9 @@ const ValenceShell = () => {
   });
 
   const watching = useWatchingProfile();
+  const mayJoinParties = useWatchingMay("mayJoinParties");
   const favourites = useFavourites(watching);
-  const keptBooks = useFavourites(watching, 'books');
+  const keptBooks = useFavourites(watching, "books");
   const rate = useRate(watching);
 
   const markThemWatched = (items: readonly MediaSummary[], isWatched: boolean): void => {
@@ -157,13 +156,13 @@ const ValenceShell = () => {
 
     void failureOfThrown(() => markWatchedInPlace(cache, items, isWatched)).then((failure) => {
       if (failure !== null) {
-        notify.failed(failure);
+        failed(failure);
       }
     });
   };
   const hiding = useHidden(watching);
   const { may, mayAdminister } = useWhatIMayDo();
-  const mayShare = may('sharing.link');
+  const mayShare = may("sharing.link");
   const mayRequest = useMayRequest();
   const leave = useSignOut();
 
@@ -212,7 +211,7 @@ const ValenceShell = () => {
       requestsChoicesFor(
         place.requestsView,
         (requestsView) => {
-          go({ section: 'requests', requestsView });
+          go({ section: "requests", requestsView });
         },
         requestableKinds,
       ),
@@ -226,11 +225,11 @@ const ValenceShell = () => {
     stock === null
       ? []
       : [
-          ...(stock.films ? (['films'] as const) : []),
-          ...(stock.shows ? (['shows'] as const) : []),
-          ...(hasLive ? (['live'] as const) : []),
-          ...(stock.books ? (['read'] as const) : []),
-          ...(stock.music || stock.audiobooks ? (['music'] as const) : []),
+          ...(stock.films ? (["films"] as const) : []),
+          ...(stock.shows ? (["shows"] as const) : []),
+          ...(hasLive ? (["live"] as const) : []),
+          ...(stock.books ? (["read"] as const) : []),
+          ...(stock.music || stock.audiobooks ? (["music"] as const) : []),
         ];
 
   const inspecting = place.inspecting === null ? null : (known.get(place.inspecting) ?? null);
@@ -331,7 +330,7 @@ const ValenceShell = () => {
         isFitted={FITTED_SECTIONS.has(place.section)}
         onSectionChange={(next) => {
           go(
-            next === 'music'
+            next === "music"
               ? { section: next, listen: null, library: null }
               : { section: next, library: null },
           );
@@ -341,15 +340,19 @@ const ValenceShell = () => {
           go({ account: ACCOUNT_OPENS_ON });
         }}
         onOpenAdmin={() => {
-          void navigate({ to: '/admin' });
+          void navigate({ to: "/admin" });
         }}
-        isDownloadsOpen={place.account === 'downloads'}
-        onOpenDownloads={() => {
-          go({ account: 'downloads' });
-        }}
+        isDownloadsOpen={place.account === "downloads"}
+        {...(isForAChild
+          ? {}
+          : {
+              onOpenDownloads: () => {
+                go({ account: "downloads" });
+              },
+            })}
         isSearchOpen={place.finding !== null}
         onOpenSearch={() => {
-          go({ finding: '' });
+          go({ finding: "" });
         }}
         background={<ShellMood section={place.section} />}
         isAdministrator={mayAdminister}
@@ -360,62 +363,66 @@ const ValenceShell = () => {
         {...(stock === null ? {} : { stocked })}
         mayRequest={mayRequest}
         onOpenFavourites={() => {
-          go({ section: 'favourites' });
+          go({ section: "favourites" });
         }}
         onOpenMyRequests={() => {
-          go({ section: 'requests', requestsView: 'mine' });
+          go({ section: "requests", requestsView: "mine" });
         }}
-        notifications={isTheDesktopClient() ? undefined : <NotificationBell {...bell} />}
-        onSurprise={surprise}
+        {...(isForAChild
+          ? {}
+          : {
+              ...(isTheDesktopClient() ? {} : { notifications: <NotificationBell {...bell} /> }),
+              onSurprise: surprise,
+              onOpenWall: () => {
+                setIsWallOpen(true);
+              },
+            })}
         isWallOpen={isWallOpen}
-        onOpenWall={() => {
-          setIsWallOpen(true);
-        }}
         onSignOut={() => {
           void leave();
-        }}
-        otherAccounts={(accountsOnThisBrowser.data ?? []).filter(
-          (other) => other.accountId !== user.id,
-        )}
-        onSwitchAccount={(token) => {
-          void switchAccount(token).then((moved) => {
-            if (moved) {
-              window.location.assign('/');
-            }
-          });
-        }}
-        onAddAccount={() => {
-          setAddingAnotherAccount(true);
         }}
         profiles={(profileList.data?.profiles ?? []).map((profile) => ({
           id: profile.id,
           name: profile.name,
-          face: <ProfileFace profile={profile} className="size-5 shrink-0 text-[0.5rem]" />,
+          face: <ProfileFace profile={profile} showsPin className="size-full text-sm" />,
           isCurrent: profile.id === watcher?.id,
         }))}
         onChooseProfile={(profileId) => {
           const profile = profileList.data?.profiles.find((each) => each.id === profileId);
 
-          if (profile !== undefined) {
-            void switchToProfile(cache, profile);
+          if (profile === undefined) {
+            return;
           }
+
+          if (profile.hasPin || profile.needsAPin === true) {
+            setSwitchingTo(profile);
+
+            return;
+          }
+
+          void switchToProfile(cache, profile);
         }}
+        isOwnersProfile={watcher?.isOwner !== false}
         {...(watcher?.isOwner === true
           ? {
               onManageProfiles: () => {
-                go({ account: 'profiles' });
+                go({ account: "profiles" });
+              },
+              onAddProfile: () => {
+                setAddingAProfile(true);
+                go({ account: "profiles" });
               },
             }
           : {})}
         {...(watcher === null
           ? {}
           : {
-              avatar: <ProfileFace profile={watcher} className="size-7 text-xs" />,
+              avatar: <ProfileFace profile={watcher} isUnmarked className="size-7 text-xs" />,
               accountName: watcher.name,
             })}
       >
         <ShowDialog
-          show={topDialog === 'show' ? openShow : null}
+          show={topDialog === "show" ? openShow : null}
           {...backToCameFrom}
           onSwitchCopy={(copy) => {
             setOpenShow(copy);
@@ -432,11 +439,11 @@ const ValenceShell = () => {
                 },
               }
             : {})}
-          {...(may('requests.ask') && requestableKinds.has('series')
+          {...(may("requests.ask") && requestableKinds.has("series")
             ? {
                 onRequestMore: (tmdbId: number, season?: number) => {
                   go({
-                    asking: `series:${tmdbId.toString()}:more${season === undefined ? '' : `:${season.toString()}`}`,
+                    asking: `series:${tmdbId.toString()}:more${season === undefined ? "" : `:${season.toString()}`}`,
                   });
                 },
               }
@@ -444,7 +451,7 @@ const ValenceShell = () => {
           {...(mayShare
             ? {
                 onShare: (show) => {
-                  setSharing({ kind: 'series', seriesId: show.seriesId ?? '', title: show.title });
+                  setSharing({ kind: "series", seriesId: show.seriesId ?? "", title: show.title });
                 },
               }
             : {})}
@@ -478,7 +485,7 @@ const ValenceShell = () => {
           isFinished={(mediaId) => progress.get(mediaId)?.isFinished === true}
           onRate={(show, stars) => {
             if ((show.seriesId ?? null) !== null) {
-              rate({ seriesId: show.seriesId ?? '' }, stars);
+              rate({ seriesId: show.seriesId ?? "" }, stars);
             }
           }}
           onMarkWatched={markThemWatched}
@@ -499,7 +506,7 @@ const ValenceShell = () => {
         />
 
         <MediaDetailDialog
-          media={topDialog === 'film' ? inspecting : null}
+          media={topDialog === "film" ? inspecting : null}
           {...(mayRequest
             ? {
                 onAsk: (asking: string) => {
@@ -569,7 +576,7 @@ const ValenceShell = () => {
           {...(mayShare
             ? {
                 onShare: (media) => {
-                  setSharing({ kind: 'item', media });
+                  setSharing({ kind: "item", media });
                 },
               }
             : {})}
@@ -580,10 +587,14 @@ const ValenceShell = () => {
                 },
               }
             : {})}
-          onStartParty={(media) => {
-            watchParty.open(media.id);
-            go({ inspecting: null, playing: media.id });
-          }}
+          {...(mayJoinParties
+            ? {
+                onStartParty: (media: MediaSummary) => {
+                  watchParty.open(media.id);
+                  go({ inspecting: null, playing: media.id });
+                },
+              }
+            : {})}
           onClose={() => {
             go({ inspecting: null });
           }}
@@ -623,11 +634,11 @@ const ValenceShell = () => {
             go({ book: null });
           }}
           onRead={(book) => {
-            void navigate({ to: '/read/$bookId', params: { bookId: book.id } });
+            void navigate({ to: "/read/$bookId", params: { bookId: book.id } });
           }}
           onReadChapter={(book, chapterId) => {
             void navigate({
-              to: '/read/$bookId',
+              to: "/read/$bookId",
               params: { bookId: book.id },
               search: { chapter: chapterId },
             });
@@ -645,7 +656,7 @@ const ValenceShell = () => {
           onOpenBook={(bookId) => {
             go({ book: bookId });
           }}
-          {...(mayRequest && requestableKinds.has('book')
+          {...(mayRequest && requestableKinds.has("book")
             ? {
                 onAsk: (asking: string) => {
                   go({ book: null, asking });
@@ -655,13 +666,20 @@ const ValenceShell = () => {
           {...(mayShare
             ? {
                 onShare: (book) => {
-                  setSharing({ kind: 'book', book });
+                  setSharing({ kind: "book", book });
                 },
               }
             : {})}
         />
 
         <SearchSheet />
+
+        <SwitchProfileDialog
+          profile={switchingTo}
+          onClose={() => {
+            setSwitchingTo(null);
+          }}
+        />
 
         <AccountDialog
           panel={place.account}
@@ -689,7 +707,7 @@ const ValenceShell = () => {
         {mayRequest ? (
           <AskableDialog
             asking={
-              topDialog === 'asking' && !isAskedInMusic(place.section, place.asking)
+              topDialog === "asking" && !isAskedInMusic(place.section, place.asking)
                 ? place.asking
                 : null
             }
@@ -730,7 +748,7 @@ const ValenceShell = () => {
         />
 
         <PersonDialog
-          personId={topDialog === 'person' ? place.person : null}
+          personId={topDialog === "person" ? place.person : null}
           role={openRole}
           {...(mayRequest
             ? {
@@ -748,7 +766,7 @@ const ValenceShell = () => {
                   },
                   ...(inspecting === null && openShow === null
                     ? {}
-                    : { backLabel: inspecting?.title ?? openShow?.title ?? '' }),
+                    : { backLabel: inspecting?.title ?? openShow?.title ?? "" }),
                 }))}
           onClose={() => {
             go({ person: null });
@@ -771,7 +789,7 @@ const ValenceShell = () => {
         />
 
         <CollectionDialog
-          collectionId={topDialog === 'collection' ? place.collection : null}
+          collectionId={topDialog === "collection" ? place.collection : null}
           onClose={() => {
             go({ collection: null });
           }}
@@ -797,7 +815,7 @@ const ValenceShell = () => {
           variants={groupVariants}
           initial="hidden"
           animate="shown"
-          style={{ display: 'contents' }}
+          style={{ display: "contents" }}
         >
           <Outlet />
         </motion.div>
@@ -808,6 +826,6 @@ const ValenceShell = () => {
   );
 };
 
-ValenceShell.displayName = 'ValenceShell';
+ValenceShell.displayName = "ValenceShell";
 
 export { ValenceShell };

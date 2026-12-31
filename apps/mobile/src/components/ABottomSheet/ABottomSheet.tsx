@@ -1,7 +1,8 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { SHEETS_UP } from '@ValenceMobile/components/ABottomSheet/SHEETS_UP';
-import { SHEETS_LEAVING } from '@ValenceMobile/components/ABottomSheet/SHEETS_LEAVING';
-import { X } from '@keyline-icons/react-native';
+import { useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { IS_SHUT_AWAY } from "@ValenceMobile/components/SignedIn/IS_SHUT_AWAY";
+import { SHEETS_UP } from "@ValenceMobile/components/ABottomSheet/SHEETS_UP";
+import { SHEETS_LEAVING } from "@ValenceMobile/components/ABottomSheet/SHEETS_LEAVING";
+import { X } from "@keyline-icons/react-native";
 import {
   Animated,
   KeyboardAvoidingView,
@@ -11,23 +12,23 @@ import {
   StyleSheet,
   View,
   useWindowDimensions,
-} from 'react-native';
-import * as Haptics from 'expo-haptics';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import type { GestureResponderEvent, ViewProps } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { ABlur } from '@ValenceMobile/components/ABlur/ABlur';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ABottomSheetProps } from './ABottomSheet.types';
-import { say } from '@ValenceI18n/say';
+} from "react-native";
+import * as Haptics from "expo-haptics";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import type { GestureResponderEvent, ViewProps } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { ABlur } from "@ValenceMobile/components/ABlur/ABlur";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ABottomSheetProps } from "./ABottomSheet.types";
+import { t } from "@ValenceI18n/t";
 
 const ROUND = 28;
 
@@ -37,24 +38,27 @@ const LETS_GO_FASTER_THAN = 1.1;
 
 const TALLEST = 0.85;
 
+const WIDEST = 600;
+
 const styles = StyleSheet.create({
-  dim: { backgroundColor: 'rgba(0, 0, 0, 0.4)' },
-  grip: { alignItems: 'center', paddingBottom: 6, paddingTop: 10 },
+  dim: { backgroundColor: "rgba(0, 0, 0, 0.4)" },
+  floats: { alignSelf: "center", borderRadius: ROUND },
+  grip: { alignItems: "center", paddingBottom: 6, paddingTop: 10 },
   handle: { borderRadius: 3, height: 5, width: 38 },
   head: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 12,
     paddingBottom: 12,
     paddingTop: 2,
   },
-  rises: { flex: 1, justifyContent: 'flex-end' },
+  rises: { flex: 1, justifyContent: "flex-end" },
   sheet: {
     borderTopLeftRadius: ROUND,
     borderTopRightRadius: ROUND,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
-  tint: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  tint: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
   title: { flex: 1 },
 });
 
@@ -64,12 +68,17 @@ const styles = StyleSheet.create({
  * It is frosted glass, as the player's panels are, so the page shows through it blurred, with what
  * it is for across its top beside a way to put it away. It rises above the keyboard when something
  * in it is being typed into. The same on both phones, since it is drawn here rather than by
- * either system.
+ * either system. On a screen as wide as a tablet's it keeps to a card in the middle, clear of the
+ * foot of the screen and round at every corner, rather than stretching from edge to edge.
  *
  * A press on the dimmed page puts it away, and so does dragging it down by its top past a little
  * way or flicking it; let go short of that and it springs back. While it is up the page beneath is
  * told so, since the sheet is drawn in a window of its own but its touches still pass through the
  * page, which would otherwise take a swipe on the sheet for one on itself and slide away under it.
+ *
+ * Where what it is drawn over is shut away, as everything is once screen time is up, it goes at
+ * once and its owner is told to put it away, since a sheet is a window above the app that no cover
+ * drawn in the app can lie over.
  *
  * @param isOpen - Whether it is out.
  * @param label - What it is for, for anybody who cannot see it.
@@ -79,16 +88,16 @@ const styles = StyleSheet.create({
  * @param isTall - Whether it rises as far as it may whatever it holds, for something that scrolls.
  * @param tallest - How much of the screen it may rise to, as a share, where it should stop short of
  *   the usual.
- * @param isDraggedAnywhere - Whether a drag down anywhere on it puts it away, rather than only one by
- *   its top, for a sheet whose contents do not scroll: a touch nothing in it takes is the sheet's
- *   from the start, and one a button took is handed over once it turns into a drag down.
+ * @param isDraggedAnywhere - Whether a drag down anywhere on it puts it away, rather than only one
+ *   by its top, for a sheet whose contents do not scroll: a touch nothing in it takes is the
+ *   sheet's from the start, and one a button took is handed over once it turns into a drag down.
  * @param children - What it holds.
  */
 const ABottomSheet = ({
   isOpen,
   label,
   title,
-  closeLabel = say('common.close'),
+  closeLabel = t("common.close"),
   onClose,
   isTall = false,
   children,
@@ -99,8 +108,11 @@ const ABottomSheet = ({
   const isDark = colours.surface === theColours.dark.surface;
   const room = useSafeAreaInsets();
   const isStill = usePrefersStillness();
-  const { height } = useWindowDimensions();
-  const [isShowing, setIsShowing] = useState(isOpen);
+  const { height, width } = useWindowDimensions();
+  const isFloating = width >= WIDEST + SCREEN_EDGE_DRAWN * 2;
+  const isShutAway = useContext(IS_SHUT_AWAY);
+  const isUp = isOpen && !isShutAway;
+  const [isShowing, setIsShowing] = useState(isUp);
   const sheet = useId();
 
   useEffect(() => {
@@ -115,20 +127,20 @@ const ABottomSheet = ({
     };
   }, [isShowing, sheet]);
 
-  const wasOpen = useRef(isOpen);
+  const wasOpen = useRef(isUp);
 
   useLayoutEffect(() => {
-    if (isOpen) {
+    if (isUp) {
       SHEETS_LEAVING.delete(sheet);
     } else if (wasOpen.current) {
       SHEETS_LEAVING.add(sheet);
     }
 
-    wasOpen.current = isOpen;
-  }, [isOpen, sheet]);
+    wasOpen.current = isUp;
+  }, [isUp, sheet]);
 
   useEffect(() => {
-    if (!isShowing && Platform.OS !== 'ios') {
+    if (!isShowing && Platform.OS !== "ios") {
       SHEETS_LEAVING.delete(sheet);
     }
   }, [isShowing, sheet]);
@@ -141,14 +153,20 @@ const ABottomSheet = ({
   );
   const [lowered] = useState(() => new Animated.Value(height));
   const [dimmed] = useState(() => new Animated.Value(0));
-  const [latest] = useState(() => new Map([['onClose', onClose]]));
+  const [latest] = useState(() => new Map([["onClose", onClose]]));
 
   useEffect(() => {
-    latest.set('onClose', onClose);
+    latest.set("onClose", onClose);
   });
 
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && isShutAway) {
+      latest.get("onClose")?.();
+    }
+  }, [isOpen, isShutAway, latest]);
+
+  useEffect(() => {
+    if (isUp) {
       setIsShowing(true);
       lowered.setValue(height);
 
@@ -185,14 +203,14 @@ const ABottomSheet = ({
         setIsShowing(false);
       }
     });
-  }, [isOpen, isStill, height, lowered, dimmed]);
+  }, [isUp, isStill, height, lowered, dimmed]);
 
   const grab = useRef({ fromX: 0, fromY: 0, at: 0, when: 0, speed: 0 });
-  const isOpenNow = useRef(isOpen);
+  const isOpenNow = useRef(isUp);
 
   useEffect(() => {
-    isOpenNow.current = isOpen;
-  }, [isOpen]);
+    isOpenNow.current = isUp;
+  }, [isUp]);
 
   /**
    * Whether this sheet takes a drag now: only while it is open rather than sinking away, and only
@@ -251,7 +269,7 @@ const ABottomSheet = ({
 
       if (at - fromY > LETS_GO_PAST || speed > LETS_GO_FASTER_THAN) {
         void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-        latest.get('onClose')?.();
+        latest.get("onClose")?.();
 
         return;
       }
@@ -265,7 +283,7 @@ const ABottomSheet = ({
 
   return (
     <Modal
-      visible={isShowing}
+      visible={isShowing && !isShutAway}
       transparent
       animationType="none"
       statusBarTranslucent
@@ -278,13 +296,13 @@ const ABottomSheet = ({
         <Pressable
           style={StyleSheet.absoluteFill}
           accessibilityRole="button"
-          accessibilityLabel={say('common.close')}
+          accessibilityLabel={t("common.close")}
           onPress={onClose}
         />
       </Animated.View>
       <KeyboardAvoidingView
         style={styles.rises}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
         pointerEvents="box-none"
       >
         <Animated.View
@@ -293,12 +311,18 @@ const ABottomSheet = ({
           {...(isDraggedAnywhere ? drag : {})}
           style={[
             styles.sheet,
+            isFloating && styles.floats,
             {
               maxHeight: height * tallest,
               height: isTall ? height * tallest : undefined,
-              paddingBottom: Math.max(room.bottom, SCREEN_EDGE),
-              paddingLeft: Math.max(SCREEN_EDGE, room.left),
-              paddingRight: Math.max(SCREEN_EDGE, room.right),
+              ...(isFloating
+                ? { marginBottom: Math.max(room.bottom, SCREEN_EDGE_DRAWN), width: WIDEST }
+                : {}),
+              paddingBottom: isFloating
+                ? SCREEN_EDGE_DRAWN
+                : Math.max(room.bottom, SCREEN_EDGE_DRAWN),
+              paddingLeft: Math.max(SCREEN_EDGE_DRAWN, room.left),
+              paddingRight: Math.max(SCREEN_EDGE_DRAWN, room.right),
               transform: [{ translateY: lowered }],
             },
           ]}
@@ -335,6 +359,6 @@ const ABottomSheet = ({
   );
 };
 
-ABottomSheet.displayName = 'ABottomSheet';
+ABottomSheet.displayName = "ABottomSheet";
 
 export { ABottomSheet };

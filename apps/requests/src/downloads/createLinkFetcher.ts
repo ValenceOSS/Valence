@@ -1,17 +1,17 @@
-import { createWriteStream } from 'node:fs';
-import { mkdir, rename, stat, statfs, truncate } from 'node:fs/promises';
-import { dirname, join, resolve, sep } from 'node:path';
-import { pipeline } from 'node:stream/promises';
-import { Transform } from 'node:stream';
-import { judgeFreeSpace } from '@ValenceCore/functions/judgeFreeSpace';
-import { openPinnedRequest } from '@ValenceCore/network/openPinnedRequest';
-import type { PinnedAnswer, PinnedRequestInit } from '@ValenceCore/network/openPinnedRequest';
-import { PinnedRequestRefusal } from '@ValenceCore/network/PinnedRequestRefusal';
-import type { DevHost } from '@ValenceCore/network/readDevHosts';
-import { saying } from '@ValenceI18n/saying';
-import { SaidError } from '@ValenceI18n/SaidError';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import type { RemoteFile } from '@ValenceSDK/remoteFiles/RemoteFileSchema';
+import { createWriteStream } from "node:fs";
+import { mkdir, rename, stat, statfs, truncate } from "node:fs/promises";
+import { dirname, join, resolve, sep } from "node:path";
+import { pipeline } from "node:stream/promises";
+import { Transform } from "node:stream";
+import { judgeFreeSpace } from "@ValenceCore/functions/judgeFreeSpace";
+import { openPinnedRequest } from "@ValenceCore/network/openPinnedRequest";
+import type { PinnedAnswer, PinnedRequestInit } from "@ValenceCore/network/openPinnedRequest";
+import { PinnedRequestRefusal } from "@ValenceCore/network/PinnedRequestRefusal";
+import type { DevHost } from "@ValenceCore/network/readDevHosts";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { MessageError } from "@ValenceI18n/MessageError";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { RemoteFile } from "@ValenceSDK/remoteFiles/RemoteFileSchema";
 
 type LinkedFiles = { files: RemoteFile[]; linkHosts: readonly string[] };
 
@@ -21,15 +21,15 @@ type FetchJob = {
 };
 
 type FetchState =
-  | { phase: 'waiting'; doneBytes: number; totalBytes: number | null }
+  | { phase: "waiting"; doneBytes: number; totalBytes: number | null }
   | {
-      phase: 'fetching';
+      phase: "fetching";
       doneBytes: number;
       totalBytes: number;
       bytesPerSecond: number | null;
     }
-  | { phase: 'done'; path: string; totalBytes: number }
-  | { phase: 'failed'; problem: Said };
+  | { phase: "done"; path: string; totalBytes: number }
+  | { phase: "failed"; problem: Message };
 
 type Open = (
   address: string,
@@ -106,7 +106,7 @@ const createLinkFetcher = ({
   open = (address, init, hosts, signal) =>
     openPinnedRequest(address, init, {
       hosts,
-      userAgent: 'Valence-Requests',
+      userAgent: "Valence-Requests",
       devHosts,
       idleMilliseconds: 60_000,
       signal,
@@ -120,8 +120,8 @@ const createLinkFetcher = ({
   const waiting: { key: string; job: FetchJob }[] = [];
   let running = 0;
 
-  const fail = (key: string, problem: Said): void => {
-    states.set(key, { phase: 'failed', problem });
+  const fail = (key: string, problem: Message): void => {
+    states.set(key, { phase: "failed", problem });
   };
 
   const fetchFile = async (
@@ -177,14 +177,14 @@ const createLinkFetcher = ({
 
         const startsAt =
           answer.status === 206
-            ? Number(/^bytes (\d+)-/.exec(answer.headers['content-range'] ?? '')?.[1] ?? -1)
+            ? Number(/^bytes (\d+)-/.exec(answer.headers["content-range"] ?? "")?.[1] ?? -1)
             : 0;
 
         if ((answer.status !== 200 && answer.status !== 206) || startsAt !== from) {
           answer.body.resume();
 
-          throw new SaidError(
-            saying('requests.downloads.linkFetcher.nameCouldNotBeDownloadedStatus', {
+          throw new MessageError(
+            toMessage("requests.downloads.linkFetcher.nameCouldNotBeDownloadedStatus", {
               name: file.name,
               status: answer.status,
             }),
@@ -201,8 +201,8 @@ const createLinkFetcher = ({
 
               if (written > file.sizeBytes) {
                 next(
-                  new SaidError(
-                    saying('requests.downloads.linkFetcher.nameWasNotTheSizeThe', {
+                  new MessageError(
+                    toMessage("requests.downloads.linkFetcher.nameWasNotTheSizeThe", {
                       name: file.name,
                     }),
                   ),
@@ -215,7 +215,7 @@ const createLinkFetcher = ({
               next(null, chunk);
             },
           }),
-          createWriteStream(`${target}.part`, { flags: 'a' }),
+          createWriteStream(`${target}.part`, { flags: "a" }),
         );
 
         if (written === file.sizeBytes) {
@@ -226,16 +226,16 @@ const createLinkFetcher = ({
       } catch (error) {
         if (
           signal.aborted ||
-          error instanceof SaidError ||
-          (error instanceof PinnedRequestRefusal && error.reason !== 'slow')
+          error instanceof MessageError ||
+          (error instanceof PinnedRequestRefusal && error.reason !== "slow")
         ) {
           throw error;
         }
       }
     }
 
-    throw new SaidError(
-      saying('requests.downloads.linkFetcher.nameKeptStoppingPartWay', { name: file.name }),
+    throw new MessageError(
+      toMessage("requests.downloads.linkFetcher.nameKeptStoppingPartWay", { name: file.name }),
     );
   };
 
@@ -252,8 +252,8 @@ const createLinkFetcher = ({
       const target = resolve(folder, file.name);
 
       if (!target.startsWith(`${folder}${sep}`)) {
-        throw new SaidError(
-          saying('requests.downloads.linkFetcher.nameWouldLeaveTheDownloadFolder', {
+        throw new MessageError(
+          toMessage("requests.downloads.linkFetcher.nameWouldLeaveTheDownloadFolder", {
             name: file.name,
           }),
         );
@@ -275,9 +275,9 @@ const createLinkFetcher = ({
       freeBytes: await freeBytesOf(folder),
     });
 
-    if (verdict === 'willNotFit') {
-      throw new SaidError(
-        saying('requests.downloads.linkFetcher.thereIsNotRoomInFolder', { folder }),
+    if (verdict === "willNotFit") {
+      throw new MessageError(
+        toMessage("requests.downloads.linkFetcher.thereIsNotRoomInFolder", { folder }),
       );
     }
 
@@ -298,7 +298,7 @@ const createLinkFetcher = ({
       const span = Math.max(1, now() - (heard[0]?.at ?? now()));
 
       states.set(key, {
-        phase: 'fetching',
+        phase: "fetching",
         doneBytes,
         totalBytes,
         bytesPerSecond:
@@ -308,7 +308,7 @@ const createLinkFetcher = ({
       });
     };
 
-    states.set(key, { phase: 'fetching', doneBytes, totalBytes, bytesPerSecond: null });
+    states.set(key, { phase: "fetching", doneBytes, totalBytes, bytesPerSecond: null });
 
     for (const { file, target } of targets) {
       if ((await bytesOnDisk(target)).done === file.sizeBytes) {
@@ -320,14 +320,14 @@ const createLinkFetcher = ({
     }
 
     signal.throwIfAborted();
-    states.set(key, { phase: 'done', path: folder, totalBytes });
+    states.set(key, { phase: "done", path: folder, totalBytes });
   };
 
   const next = (): void => {
     while (running < atOnce && waiting.length > 0) {
       const taken = waiting.shift();
 
-      if (taken === undefined || states.get(taken.key)?.phase !== 'waiting') {
+      if (taken === undefined || states.get(taken.key)?.phase !== "waiting") {
         continue;
       }
 
@@ -342,13 +342,13 @@ const createLinkFetcher = ({
           if (!stop.signal.aborted) {
             fail(
               taken.key,
-              error instanceof SaidError
-                ? error.said
+              error instanceof MessageError
+                ? error.translatable
                 : error instanceof PinnedRequestRefusal
-                  ? saying('requests.downloads.linkFetcher.aLinkWentToHostWhich', {
+                  ? toMessage("requests.downloads.linkFetcher.aLinkWentToHostWhich", {
                       host: error.hostname,
                     })
-                  : saying('requests.downloads.linkFetcher.theFilesCouldNotBeDownloaded'),
+                  : toMessage("requests.downloads.linkFetcher.theFilesCouldNotBeDownloaded"),
             );
           }
         })
@@ -369,7 +369,7 @@ const createLinkFetcher = ({
         return;
       }
 
-      states.set(key, { phase: 'waiting', doneBytes: 0, totalBytes: null });
+      states.set(key, { phase: "waiting", doneBytes: 0, totalBytes: null });
       waiting.push({ key, job: { ...job, folder: join(job.folder) } });
       next();
     },

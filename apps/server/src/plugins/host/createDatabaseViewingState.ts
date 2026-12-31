@@ -1,8 +1,8 @@
-import { and, count, eq, inArray, max, or } from 'drizzle-orm';
-import { favourite, favouriteArtist, musicPlay, rating, watchHistory } from '#dialect/Schema';
-import type { ViewingState } from '@ValenceSDK/host/ValenceHost';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { PluginHost } from '@ValenceServer/plugins/broker/PluginHost';
+import { and, count, eq, inArray, max, or } from "drizzle-orm";
+import { favourite, favouriteArtist, musicPlay, rating, watchHistory } from "#dialect/Schema";
+import type { ViewingState } from "@ValenceSDK/host/ValenceHost";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { PluginHost } from "@ValenceServer/plugins/broker/PluginHost";
 
 /**
  * Where a person stands with things in the library, for a plugin acting for them: what they kept as
@@ -13,7 +13,7 @@ import type { PluginHost } from '@ValenceServer/plugins/broker/PluginHost';
  * @returns How a plugin reads it, for one person and up to a page of things at once.
  */
 const createDatabaseViewingState =
-  (db: AnyValenceDatabase): PluginHost['viewing']['state'] =>
+  (db: AnyValenceDatabase): PluginHost["viewing"]["state"] =>
   async (profileId, mediaIds) => {
     const ids = [...new Set(mediaIds)];
 

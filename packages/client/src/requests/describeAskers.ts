@@ -1,10 +1,10 @@
-import { isMyAsk } from '@ValenceContracts/functions/isMyAsk';
-import type { Me } from '@ValenceContracts/functions/isMyAsk';
-import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayingAll } from '@ValenceI18n/sayingAll';
-import type { Requester } from '@ValenceContracts/schemas/MediaRequest';
+import { isMyAsk } from "@ValenceContracts/functions/isMyAsk";
+import type { Me } from "@ValenceContracts/functions/isMyAsk";
+import { nameOfAskerFor } from "@ValenceClient/requests/nameOfAskerFor";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
+import type { Requester } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Who asked for something, said for whoever is looking: by you, by you and others, or by others,
@@ -21,14 +21,14 @@ const describeAskers = (askers: readonly Requester[], me: Me | null): string => 
   const isMine = askers.some((asker) => isMyAsk(asker, me));
 
   if (first === undefined) {
-    return isMine ? say('common.askedByYou') : '';
+    return isMine ? t("common.askedByYou") : "";
   }
 
-  const names = sayAgain(sayingAll([first, ...rest]));
+  const names = translateMessage(toListMessage([first, ...rest]));
 
   return isMine
-    ? say('common.askedByYouAndNames', { names })
-    : say('common.askedByName', { name: names });
+    ? t("common.askedByYouAndNames", { names })
+    : t("common.askedByName", { name: names });
 };
 
 export { describeAskers };

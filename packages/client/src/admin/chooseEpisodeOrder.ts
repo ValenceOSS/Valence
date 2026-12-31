@@ -1,5 +1,5 @@
-import { sendTitleWork } from '@ValenceClient/admin/sendTitleWork';
-import type { TitleWorkAnswer } from '@ValenceClient/admin/sendTitleWork';
+import { sendTitleWork } from "@ValenceClient/admin/sendTitleWork";
+import type { TitleWorkAnswer } from "@ValenceClient/admin/sendTitleWork";
 
 /**
  * Chooses which of the catalogue's orders a programme's episodes are numbered in, such as its DVD
@@ -10,6 +10,6 @@ import type { TitleWorkAnswer } from '@ValenceClient/admin/sendTitleWork';
  * @returns The job reading them again, or why it was refused.
  */
 const chooseEpisodeOrder = (mediaId: string, order: string | null): Promise<TitleWorkAnswer> =>
-  sendTitleWork(`/api/media/${mediaId}/episode-order`, { order }, 'PUT');
+  sendTitleWork(`/api/media/${mediaId}/episode-order`, { order }, "PUT");
 
 export { chooseEpisodeOrder };

@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { DeezerTrackSchema } from '@ValenceServer/music/web/deezer/DeezerTrackSchema';
-import { songOfDeezerTrack } from '@ValenceServer/music/web/deezer/songOfDeezerTrack';
-import type { DeezerSong } from '@ValenceServer/music/web/deezer/DeezerSong';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { DeezerTrackSchema } from "@ValenceServer/music/web/deezer/DeezerTrackSchema";
+import { songOfDeezerTrack } from "@ValenceServer/music/web/deezer/songOfDeezerTrack";
+import type { DeezerSong } from "@ValenceServer/music/web/deezer/DeezerSong";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const TopSchema = z.object({ data: z.array(DeezerTrackSchema.nullable().catch(null)).catch([]) });
 

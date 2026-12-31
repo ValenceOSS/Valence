@@ -1,4 +1,4 @@
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
 
 type TextFieldAction = {
   icon: AGlyph;
@@ -6,7 +6,7 @@ type TextFieldAction = {
   onPress: () => void;
 };
 
-type TextFieldFills = 'username' | 'password' | 'newPassword' | 'url' | 'oneTimeCode' | 'none';
+type TextFieldFills = "username" | "password" | "newPassword" | "url" | "oneTimeCode" | "none";
 
 type TextFieldProps = {
   label: string;
@@ -14,7 +14,7 @@ type TextFieldProps = {
   onValueChange: (value: string) => void;
   placeholder?: string;
   isSecret?: boolean;
-  keyboard?: 'default' | 'url' | 'search' | 'code';
+  keyboard?: "default" | "url" | "search" | "code";
   onSubmit?: () => void;
   onLeave?: () => void;
   action?: TextFieldAction;

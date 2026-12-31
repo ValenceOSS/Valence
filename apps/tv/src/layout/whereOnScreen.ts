@@ -1,5 +1,5 @@
-import type { View } from 'react-native';
-import type { Spot } from '@ValenceTv/components/Flight/Flight.types';
+import type { View } from "react-native";
+import type { Spot } from "@ValenceTv/components/Flight/Flight.types";
 
 /**
  * Where a view is drawn on the screen, as its corner and its size.

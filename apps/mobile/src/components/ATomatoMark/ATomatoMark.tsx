@@ -1,6 +1,6 @@
-import { Image, StyleSheet } from 'react-native';
-import { tomatoMarkOf } from '@ValenceNative/library/tomatoMarkOf';
-import type { ATomatoMarkProps } from './ATomatoMark.types';
+import { Image, StyleSheet } from "react-native";
+import { tomatoMarkOf } from "@ValenceNative/library/tomatoMarkOf";
+import type { ATomatoMarkProps } from "./ATomatoMark.types";
 
 const SIZE = 16;
 
@@ -30,6 +30,6 @@ const ATomatoMark = ({ score }: ATomatoMarkProps) => {
   );
 };
 
-ATomatoMark.displayName = 'ATomatoMark';
+ATomatoMark.displayName = "ATomatoMark";
 
 export { ATomatoMark };

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { detectArm } from './detectArm';
+import { useEffect, useState } from "react";
+import { detectArm } from "./detectArm";
 
 /**
  * Whether the visitor's computer has an ARM processor, false until the browser has answered.

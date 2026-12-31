@@ -1,12 +1,12 @@
-import { KBPS_IN_A_MBPS } from '@ValenceCore/tokens/KBPS_IN_A_MBPS';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Spinner } from '@ValenceUI/Spinner';
-import { accountStreamLimit } from '@ValenceClient/admin/accountStreamLimit';
-import { saveAccountStreamLimit } from '@ValenceClient/admin/saveAccountStreamLimit';
-import { StreamLimitEditor } from '@ValenceScreens/components/AdminArea/components/StreamLimitEditor/StreamLimitEditor';
-import type { AccountStreamLimitsProps } from './AccountStreamLimits.types';
-import { say } from '@ValenceI18n/say';
+import { KBPS_IN_A_MBPS } from "@ValenceCore/tokens/KBPS_IN_A_MBPS";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { CouldNotRead } from "@ValenceUI/CouldNotRead";
+import { Spinner } from "@ValenceUI/Spinner";
+import { accountStreamLimit } from "@ValenceClient/admin/accountStreamLimit";
+import { saveAccountStreamLimit } from "@ValenceClient/admin/saveAccountStreamLimit";
+import { StreamLimitEditor } from "@ValenceScreens/components/AdminArea/components/StreamLimitEditor/StreamLimitEditor";
+import type { AccountStreamLimitsProps } from "./AccountStreamLimits.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The highest bitrate an account may stream at and how many streams it may have at once, as setting
@@ -17,13 +17,13 @@ import { say } from '@ValenceI18n/say';
  */
 const AccountStreamLimits = ({ accountId }: AccountStreamLimitsProps) => {
   const cache = useQueryClient();
-  const key = ['admin', 'streamLimit', accountId];
+  const key = ["admin", "streamLimit", accountId];
   const held = useQuery({ queryKey: key, queryFn: () => accountStreamLimit(accountId) });
 
   if (held.isError) {
     return (
       <CouldNotRead
-        said={say('screens.adminArea.accountStreamLimits.couldNotRead')}
+        said={t("screens.adminArea.accountStreamLimits.couldNotRead")}
         isTryingAgain={held.isFetching}
         onTryAgain={() => {
           void held.refetch();
@@ -33,7 +33,7 @@ const AccountStreamLimits = ({ accountId }: AccountStreamLimitsProps) => {
   }
 
   if (held.data === undefined) {
-    return <Spinner isCentered label={say('common.loading')} size="sm" />;
+    return <Spinner isCentered label={t("common.loading")} size="sm" />;
   }
 
   const { own, effective } = held.data;
@@ -41,12 +41,12 @@ const AccountStreamLimits = ({ accountId }: AccountStreamLimitsProps) => {
   const heldTo = [
     effective.maxBitrateKbps === null || effective.maxBitrateKbps === own.maxBitrateKbps
       ? null
-      : say('screens.adminArea.accountStreamLimits.rolesHoldTheBitrate', {
+      : t("screens.adminArea.accountStreamLimits.rolesHoldTheBitrate", {
           mbps: (effective.maxBitrateKbps / KBPS_IN_A_MBPS).toString(),
         }),
     effective.maxStreams === null || effective.maxStreams === own.maxStreams
       ? null
-      : say('screens.adminArea.accountStreamLimits.rolesHoldTheStreams', {
+      : t("screens.adminArea.accountStreamLimits.rolesHoldTheStreams", {
           count: effective.maxStreams.toString(),
         }),
   ].filter((note) => note !== null);
@@ -75,6 +75,6 @@ const AccountStreamLimits = ({ accountId }: AccountStreamLimitsProps) => {
   );
 };
 
-AccountStreamLimits.displayName = 'AccountStreamLimits';
+AccountStreamLimits.displayName = "AccountStreamLimits";
 
 export { AccountStreamLimits };

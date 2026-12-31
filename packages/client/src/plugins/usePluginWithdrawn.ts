@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { getRealtimeClient } from '@ValenceClient/realtime/getRealtimeClient';
-import { PluginChangeSchema } from '@ValenceContracts/schemas/Plugin';
-import type { PluginChange } from '@ValenceContracts/schemas/Plugin';
-import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
+import { useEffect, useRef } from "react";
+import { getRealtimeClient } from "@ValenceClient/realtime/getRealtimeClient";
+import { PluginChangeSchema } from "@ValenceContracts/schemas/Plugin";
+import type { PluginChange } from "@ValenceContracts/schemas/Plugin";
+import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
 
 /**
  * Says when an administrator turns off or removes the plugin a screen is showing, so the screen can
@@ -15,7 +15,7 @@ import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClien
 const usePluginWithdrawn = (
   pluginId: string | null,
   onWithdrawn: (change: PluginChange) => void,
-  client: Pick<RealtimeClient, 'subscribe'> | null = getRealtimeClient(),
+  client: Pick<RealtimeClient, "subscribe"> | null = getRealtimeClient(),
 ): void => {
   const told = useRef(onWithdrawn);
 
@@ -28,13 +28,13 @@ const usePluginWithdrawn = (
       return;
     }
 
-    return client.subscribe('plugins', (event) => {
+    return client.subscribe("plugins", (event) => {
       const read = PluginChangeSchema.safeParse(event.payload);
 
       if (
         read.success &&
         read.data.pluginId === pluginId &&
-        (read.data.change === 'disabled' || read.data.change === 'removed')
+        (read.data.change === "disabled" || read.data.change === "removed")
       ) {
         told.current(read.data);
       }

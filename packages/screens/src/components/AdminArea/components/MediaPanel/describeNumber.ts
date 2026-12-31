@@ -1,5 +1,5 @@
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Says where an episode falls in its season, as its row is numbered.
@@ -9,7 +9,7 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  */
 const describeNumber = (episode: MediaSummary): string =>
   episode.episodeNumber === null || episode.episodeNumber === undefined
-    ? '—'
+    ? "—"
     : `E${describeEpisodeNumbers(episode.episodeNumber, episode.episodeNumberEnd)}`;
 
 export { describeNumber };

@@ -1,14 +1,14 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { ChevronDown as ChevronDownIcon, ListFilter as ListFilterIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceUI/Badge';
-import { FilterSplit } from '@ValenceUI/FilterSplit';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { cn } from '@ValenceUI/cn';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
-import { filterMenuGroupOf } from '@ValenceUI/filterMenuGroupOf';
-import type { FilterBarMenu, FilterBarProps } from './FilterBar.types';
-import { say } from '@ValenceI18n/say';
+import { useLayoutEffect, useRef, useState } from "react";
+import { ChevronDown as ChevronDownIcon, ListFilter as ListFilterIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceUI/Badge";
+import { FilterSplit } from "@ValenceUI/FilterSplit";
+import { Icon } from "@ValenceUI/Icon";
+import { OptionMenu } from "@ValenceUI/OptionMenu";
+import { cn } from "@ValenceUI/cn";
+import { JOINED_LOOKS } from "@ValenceUI/tokens/joinedLooks";
+import { filterMenuGroupOf } from "@ValenceUI/filterMenuGroupOf";
+import type { FilterBarMenu, FilterBarProps } from "./FilterBar.types";
+import { t } from "@ValenceI18n/t";
 
 const ROOM_TO_SPARE_PX = 48;
 
@@ -20,7 +20,7 @@ const ROOM_TO_SPARE_PX = 48;
  */
 const drawMenus = (menus: readonly FilterBarMenu[]) =>
   menus.map((menu) => (
-    <div key={menu.label} className={cn(JOINED_LOOKS.track, 'shrink-0')}>
+    <div key={menu.label} className={cn(JOINED_LOOKS.track, "shrink-0")}>
       <OptionMenu
         label={menu.label}
         align="end"
@@ -61,7 +61,7 @@ const FilterBar = ({
     const roomFor = room.current;
     const row = whole.current;
 
-    if (roomFor === null || row === null || typeof ResizeObserver === 'undefined') {
+    if (roomFor === null || row === null || typeof ResizeObserver === "undefined") {
       return undefined;
     }
 
@@ -91,7 +91,7 @@ const FilterBar = ({
   return (
     <div
       ref={room}
-      className={cn('relative flex min-w-0 items-center gap-3', className, fits ? '' : 'min-w-fit')}
+      className={cn("relative flex min-w-0 items-center gap-3", className, fits ? "" : "min-w-fit")}
     >
       <div aria-hidden inert className="pointer-events-none absolute inset-0 overflow-hidden">
         <div ref={whole} className="invisible flex w-max items-center gap-3">
@@ -122,7 +122,7 @@ const FilterBar = ({
               <>
                 <Icon of={ListFilterIcon} size={16} />
                 <span className="whitespace-nowrap">
-                  {menus.length === 0 ? say('common.filters') : say('ui.filterBar.filterAndSort')}
+                  {menus.length === 0 ? t("common.filters") : t("ui.filterBar.filterAndSort")}
                 </span>
                 {selected.size === 0 ? null : (
                   <Badge tone="bright" size="tally">
@@ -139,6 +139,6 @@ const FilterBar = ({
   );
 };
 
-FilterBar.displayName = 'FilterBar';
+FilterBar.displayName = "FilterBar";
 
 export { FilterBar };

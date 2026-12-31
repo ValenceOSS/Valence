@@ -1,22 +1,23 @@
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { BrowserPlayerStatus } from '@ValenceScreens/components/AccountArea/components/DevicePlaybackRows/components/BrowserPlayerStatus/BrowserPlayerStatus';
-import { useBrowserPlayer } from '@ValenceScreens/playback/useBrowserPlayer';
-import { useDeviceChoices } from '@ValenceScreens/profiles/useDeviceChoices';
-import { say } from '@ValenceI18n/say';
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
+import { BrowserPlayerStatus } from "@ValenceScreens/components/AccountArea/components/DevicePlaybackRows/components/BrowserPlayerStatus/BrowserPlayerStatus";
+import { useBrowserPlayer } from "@ValenceScreens/playback/useBrowserPlayer";
+import { useDeviceChoices } from "@ValenceScreens/profiles/useDeviceChoices";
+import { t } from "@ValenceI18n/t";
 
 const FORMAT_CHOICES = [
-  { id: 'hls', label: say('screens.accountArea.profileSettings.hls') },
-  { id: 'dash', label: say('screens.accountArea.profileSettings.dash') },
+  { id: "hls", label: t("screens.accountArea.profileSettings.hls") },
+  { id: "dash", label: t("screens.accountArea.profileSettings.dash") },
 ] as const;
 
 const CONNECTION_CHOICES = [
-  { id: '1', label: '1' },
-  { id: '2', label: '2' },
-  { id: '3', label: '3' },
-  { id: '4', label: '4' },
+  { id: "1", label: "1" },
+  { id: "2", label: "2" },
+  { id: "3", label: "3" },
+  { id: "4", label: "4" },
 ] as const;
 
 /**
@@ -29,87 +30,95 @@ const CONNECTION_CHOICES = [
 const DevicePlaybackRows = () => {
   const { choices, change } = useDeviceChoices();
   const player = useBrowserPlayer();
-  const canDirectPlayMore = player.state === 'ready' || player.state === 'partial';
+  const canDirectPlayMore = player.state === "ready" || player.state === "partial";
 
   return (
     <>
-      <SettingRow
-        title={say('screens.accountArea.profileSettings.directPlayMoreVideoCodecs')}
+      <ListRow
+        title={t("screens.accountArea.profileSettings.directPlayMoreVideoCodecs")}
         info={
           <SettingInfo
-            name={say('screens.accountArea.profileSettings.directPlayMoreVideoCodecs')}
-            detail={say('screens.accountArea.profileSettings.decodesVideoWithWebGpu')}
+            name={t("screens.accountArea.profileSettings.directPlayMoreVideoCodecs")}
+            detail={t("screens.accountArea.profileSettings.decodesVideoWithWebGpu")}
           />
         }
         description={
           <span className="flex flex-col items-start gap-1.5">
-            {say('screens.accountArea.short.browserPlayer')}
+            {t("screens.accountArea.short.browserPlayer")}
             <BrowserPlayerStatus player={player} />
           </span>
         }
       >
         <Switch
-          label={say('screens.accountArea.profileSettings.directPlayMoreVideoCodecs')}
-          isLabelHidden
-          isOn={canDirectPlayMore && choices.directPlaysMore}
+          label={t("screens.accountArea.profileSettings.directPlayMoreVideoCodecs")}
+          hideLabel
+          checked={canDirectPlayMore && choices.directPlaysMore}
           disabled={!canDirectPlayMore}
-          onToggle={() => {
+          onCheckedChange={() => {
             change({ directPlaysMore: !choices.directPlaysMore });
           }}
         />
-      </SettingRow>
+      </ListRow>
 
-      <SettingRow
-        title={say('screens.accountArea.profileSettings.connectionsPerStream')}
-        description={say('screens.accountArea.short.connections')}
+      <ListRow
+        title={t("screens.accountArea.profileSettings.connectionsPerStream")}
+        description={t("screens.accountArea.short.connections")}
         info={
           <SettingInfo
-            name={say('screens.accountArea.profileSettings.connectionsPerStream')}
-            detail={say('screens.accountArea.profileSettings.videoStreamsInShortPieces')}
+            name={t("screens.accountArea.profileSettings.connectionsPerStream")}
+            detail={t("screens.accountArea.profileSettings.videoStreamsInShortPieces")}
           />
         }
       >
-        <SegmentedRow
+        <ToggleGroup
           size="sm"
-          fills
+          fill
           className="w-64 max-w-full"
-          tone="accent"
-          label={say('screens.accountArea.profileSettings.connectionsPerStream')}
+          label={t("screens.accountArea.profileSettings.connectionsPerStream")}
           value={choices.connections.toString()}
-          items={CONNECTION_CHOICES}
-          onSelect={(chosen) => {
+          onValueChange={(chosen) => {
             change({ connections: Number(chosen) });
           }}
-        />
-      </SettingRow>
+        >
+          {CONNECTION_CHOICES.map((one) => (
+            <Toggle key={one.id} value={one.id}>
+              {one.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+      </ListRow>
 
-      <SettingRow
-        title={say('screens.accountArea.profileSettings.streamingFormat')}
-        description={say('screens.accountArea.short.streamingFormat')}
+      <ListRow
+        title={t("screens.accountArea.profileSettings.streamingFormat")}
+        description={t("screens.accountArea.short.streamingFormat")}
         info={
           <SettingInfo
-            name={say('screens.accountArea.profileSettings.streamingFormat')}
-            detail={say('screens.accountArea.profileSettings.convertedVideoComesInPieces')}
+            name={t("screens.accountArea.profileSettings.streamingFormat")}
+            detail={t("screens.accountArea.profileSettings.convertedVideoComesInPieces")}
           />
         }
       >
-        <SegmentedRow
+        <ToggleGroup
           size="sm"
-          fills
+          fill
           className="w-64 max-w-full"
-          tone="accent"
-          label={say('screens.accountArea.profileSettings.streamingFormat')}
+          label={t("screens.accountArea.profileSettings.streamingFormat")}
           value={choices.streamingFormat}
-          items={FORMAT_CHOICES}
-          onSelect={(chosen) => {
-            change({ streamingFormat: chosen === 'dash' ? 'dash' : 'hls' });
+          onValueChange={(chosen) => {
+            change({ streamingFormat: chosen === "dash" ? "dash" : "hls" });
           }}
-        />
-      </SettingRow>
+        >
+          {FORMAT_CHOICES.map((one) => (
+            <Toggle key={one.id} value={one.id}>
+              {one.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+      </ListRow>
     </>
   );
 };
 
-DevicePlaybackRows.displayName = 'DevicePlaybackRows';
+DevicePlaybackRows.displayName = "DevicePlaybackRows";
 
 export { DevicePlaybackRows };

@@ -1,4 +1,5 @@
-import type { RecordStore } from '@ValenceRequests/stores/RecordStore';
+import type { BulkRecordStore } from "@ValenceRequests/stores/BulkRecordStore";
+import type { RecordStore } from "@ValenceRequests/stores/RecordStore";
 
 /**
  * Records held in memory, for tests of everything that keeps them without a database.
@@ -8,7 +9,7 @@ import type { RecordStore } from '@ValenceRequests/stores/RecordStore';
  */
 const createMemoryRecordStore = <Kept extends { id: string }>(
   given: readonly Kept[] = [],
-): RecordStore<Kept> => {
+): RecordStore<Kept> & BulkRecordStore<Kept> => {
   const held = new Map(given.map((record) => [record.id, record]));
 
   return {
@@ -33,6 +34,31 @@ const createMemoryRecordStore = <Kept extends { id: string }>(
       return Promise.resolve(next);
     },
     remove: (id) => Promise.resolve(held.delete(id)),
+    insertAll: (records) => {
+      for (const record of records) {
+        held.set(record.id, record);
+      }
+
+      return Promise.resolve();
+    },
+    updateAll: (updates) => {
+      for (const { id, changes } of updates) {
+        const current = held.get(id);
+
+        if (current !== undefined) {
+          held.set(id, { ...current, ...changes });
+        }
+      }
+
+      return Promise.resolve();
+    },
+    removeAll: (ids) => {
+      for (const id of ids) {
+        held.delete(id);
+      }
+
+      return Promise.resolve();
+    },
   };
 };
 

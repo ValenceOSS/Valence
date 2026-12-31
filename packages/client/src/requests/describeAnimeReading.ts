@@ -1,11 +1,11 @@
-import { say } from '@ValenceI18n/say';
-import { describeEpisodeRun } from '@ValenceClient/requests/describeEpisodeRun';
-import type { AnimeNumbering, AnimeQuestionReading } from '@ValenceContracts/schemas/Anime';
+import { t } from "@ValenceI18n/t";
+import { describeEpisodeRun } from "@ValenceClient/requests/describeEpisodeRun";
+import type { AnimeNumbering, AnimeQuestionReading } from "@ValenceContracts/schemas/Anime";
 
 const NUMBERING_NAMES: Readonly<Record<AnimeNumbering, string>> = {
-  aired: say('client.requests.describeAnimeReading.theCataloguesNumbering'),
-  perCour: say('client.requests.describeAnimeReading.numberedWithinEachCour'),
-  absolute: say('client.requests.describeAnimeReading.numberedFromTheFirst'),
+  aired: t("client.requests.describeAnimeReading.theCataloguesNumbering"),
+  perCour: t("client.requests.describeAnimeReading.numberedWithinEachCour"),
+  absolute: t("client.requests.describeAnimeReading.numberedFromTheFirst"),
 };
 
 /**
@@ -16,7 +16,7 @@ const NUMBERING_NAMES: Readonly<Record<AnimeNumbering, string>> = {
  * @returns It in words.
  */
 const describeAnimeReading = (reading: AnimeQuestionReading): string =>
-  say('client.requests.describeAnimeReading.episodesNumbered', {
+  t("client.requests.describeAnimeReading.episodesNumbered", {
     episodes: describeEpisodeRun(reading.episodes),
     numbering: NUMBERING_NAMES[reading.numbering],
   });

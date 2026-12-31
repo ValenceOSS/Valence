@@ -1,11 +1,11 @@
-import { renderHook } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { usePartyPlayback } from './usePartyPlayback';
-import { aWatchParty } from '@ValenceClient/testing/aWatchParty';
-import { aWatchPartyState } from '@ValenceClient/testing/aWatchPartyState';
-import { aPartyMember } from '@ValenceClient/testing/aPartyMember';
-import type { WatchPartyState } from './useWatchParty';
-import type { WatchParty } from '@ValenceContracts/schemas/WatchParty';
+import { renderHook } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { usePartyPlayback } from "./usePartyPlayback";
+import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
+import { aWatchPartyState } from "@ValenceClient/testing/aWatchPartyState";
+import { aPartyMember } from "@ValenceClient/testing/aPartyMember";
+import type { WatchPartyState } from "./useWatchParty";
+import type { WatchParty } from "@ValenceContracts/schemas/WatchParty";
 
 /**
  * What a client holds of a party, or of none.
@@ -22,14 +22,14 @@ const aState = (party: WatchParty | null): WatchPartyState =>
  * @param kind - Watching or listening.
  * @returns The party.
  */
-const aParty = (kind: 'watch' | 'listen'): WatchParty => aWatchParty({ kind });
+const aParty = (kind: "watch" | "listen"): WatchParty => aWatchParty({ kind });
 
-describe('usePartyPlayback', () => {
-  it('hands a player what it follows of a party watching something', () => {
-    const { result } = renderHook(() => usePartyPlayback(aState(aParty('watch')), 'film-1'));
+describe("usePartyPlayback", () => {
+  it("hands a player what it follows of a party watching something", () => {
+    const { result } = renderHook(() => usePartyPlayback(aState(aParty("watch")), "film-1"));
 
     expect(result.current).toMatchObject({
-      id: 'p-1',
+      id: "p-1",
       referenceSeconds: 12,
       jitterMs: 3,
       isPlaying: true,
@@ -39,68 +39,68 @@ describe('usePartyPlayback', () => {
 
   it("says whether this client keeps the party's time", () => {
     const keeping = aWatchPartyState({
-      party: aWatchParty({ kind: 'watch', timekeeperId: 'me' }),
-      meConnectionId: 'me',
+      party: aWatchParty({ kind: "watch", timekeeperId: "me" }),
+      meConnectionId: "me",
     });
     const following = aWatchPartyState({
-      party: aWatchParty({ kind: 'watch', timekeeperId: 'someone-else' }),
-      meConnectionId: 'me',
+      party: aWatchParty({ kind: "watch", timekeeperId: "someone-else" }),
+      meConnectionId: "me",
     });
 
-    expect(renderHook(() => usePartyPlayback(keeping, 'film-1')).result.current?.isTimekeeper).toBe(
+    expect(renderHook(() => usePartyPlayback(keeping, "film-1")).result.current?.isTimekeeper).toBe(
       true,
     );
     expect(
-      renderHook(() => usePartyPlayback(following, 'film-1')).result.current?.isTimekeeper,
+      renderHook(() => usePartyPlayback(following, "film-1")).result.current?.isTimekeeper,
     ).toBe(false);
   });
 
-  it('says whether this client is the host of the party', () => {
+  it("says whether this client is the host of the party", () => {
     const hosting = aWatchPartyState({
-      party: aWatchParty({ members: [aPartyMember({ connectionId: 'me', role: 'host' })] }),
-      meConnectionId: 'me',
+      party: aWatchParty({ members: [aPartyMember({ connectionId: "me", role: "host" })] }),
+      meConnectionId: "me",
     });
     const guesting = aWatchPartyState({
       party: aWatchParty({
         members: [
-          aPartyMember({ connectionId: 'someone-else', role: 'host' }),
-          aPartyMember({ connectionId: 'me', role: 'coHost' }),
+          aPartyMember({ connectionId: "someone-else", role: "host" }),
+          aPartyMember({ connectionId: "me", role: "coHost" }),
         ],
       }),
-      meConnectionId: 'me',
+      meConnectionId: "me",
     });
     const unnamed = aWatchPartyState({
-      party: aWatchParty({ members: [aPartyMember({ connectionId: 'me', role: 'host' })] }),
+      party: aWatchParty({ members: [aPartyMember({ connectionId: "me", role: "host" })] }),
       meConnectionId: null,
     });
 
-    expect(renderHook(() => usePartyPlayback(hosting, 'film-1')).result.current?.isHost).toBe(true);
-    expect(renderHook(() => usePartyPlayback(guesting, 'film-1')).result.current?.isHost).toBe(
+    expect(renderHook(() => usePartyPlayback(hosting, "film-1")).result.current?.isHost).toBe(true);
+    expect(renderHook(() => usePartyPlayback(guesting, "film-1")).result.current?.isHost).toBe(
       false,
     );
-    expect(renderHook(() => usePartyPlayback(unnamed, 'film-1')).result.current?.isHost).toBe(
+    expect(renderHook(() => usePartyPlayback(unnamed, "film-1")).result.current?.isHost).toBe(
       false,
     );
   });
 
-  it('hands nothing for a party listening to music, or none', () => {
+  it("hands nothing for a party listening to music, or none", () => {
     expect(
-      renderHook(() => usePartyPlayback(aState(aParty('listen')), 'film-1')).result.current,
+      renderHook(() => usePartyPlayback(aState(aParty("listen")), "film-1")).result.current,
     ).toBeNull();
-    expect(renderHook(() => usePartyPlayback(aState(null), 'film-1')).result.current).toBeNull();
-    expect(renderHook(() => usePartyPlayback(undefined, 'film-1')).result.current).toBeNull();
+    expect(renderHook(() => usePartyPlayback(aState(null), "film-1")).result.current).toBeNull();
+    expect(renderHook(() => usePartyPlayback(undefined, "film-1")).result.current).toBeNull();
   });
 
-  it('hands nothing for a party watching another title than the one playing', () => {
+  it("hands nothing for a party watching another title than the one playing", () => {
     expect(
-      renderHook(() => usePartyPlayback(aState(aParty('watch')), 'another-episode')).result.current,
+      renderHook(() => usePartyPlayback(aState(aParty("watch")), "another-episode")).result.current,
     ).toBeNull();
   });
 
-  it('is the same object for as long as nothing in it changes', () => {
-    const state = aState(aParty('watch'));
+  it("is the same object for as long as nothing in it changes", () => {
+    const state = aState(aParty("watch"));
     const { result, rerender } = renderHook(
-      (held: WatchPartyState) => usePartyPlayback(held, 'film-1'),
+      (held: WatchPartyState) => usePartyPlayback(held, "film-1"),
       {
         initialProps: state,
       },

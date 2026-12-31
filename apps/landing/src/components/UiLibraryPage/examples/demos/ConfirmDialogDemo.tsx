@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
+import { useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { ConfirmDialog } from "@ValenceUI/ConfirmDialog";
 
 /**
  * A destructive action that asks before it acts, so the confirming dialog can be opened, answered
@@ -37,6 +37,6 @@ const ConfirmDialogDemo = () => {
   );
 };
 
-ConfirmDialogDemo.displayName = 'ConfirmDialogDemo';
+ConfirmDialogDemo.displayName = "ConfirmDialogDemo";
 
 export { ConfirmDialogDemo };

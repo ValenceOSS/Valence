@@ -1,26 +1,26 @@
-import { fetchMusicSources } from '@ValenceClient/requests/fetchMusicSources';
-import { fetchMusicReleases } from '@ValenceClient/requests/fetchMusicReleases';
-import { fetchMusicChart } from '@ValenceClient/requests/fetchMusicChart';
-import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
+import { fetchMusicSources } from "@ValenceClient/requests/fetchMusicSources";
+import { fetchMusicReleases } from "@ValenceClient/requests/fetchMusicReleases";
+import { fetchMusicChart } from "@ValenceClient/requests/fetchMusicChart";
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import {
   fetchRequestsAvailability,
   fetchRequestsOverview,
-} from '@ValenceClient/requests/fetchRequests';
-import { fetchIndexers, searchReleases } from '@ValenceClient/requests/fetchIndexers';
-import { fetchCatalogue, fetchDefinition } from '@ValenceClient/requests/fetchDefinitions';
-import { fetchDownloadClients } from '@ValenceClient/requests/fetchDownloadClients';
+} from "@ValenceClient/requests/fetchRequests";
+import { fetchIndexers, searchReleases } from "@ValenceClient/requests/fetchIndexers";
+import { fetchCatalogue, fetchDefinition } from "@ValenceClient/requests/fetchDefinitions";
+import { fetchDownloadClients } from "@ValenceClient/requests/fetchDownloadClients";
 import {
   fetchArrAppChoices,
   fetchArrApps,
   fetchArrQueue,
-} from '@ValenceClient/requests/fetchArrApps';
-import { fetchDownloadQueue } from '@ValenceClient/requests/fetchDownloadQueue';
-import { fetchGiveUpRules } from '@ValenceClient/requests/fetchGiveUpRules';
-import { fetchSeerrLink } from '@ValenceClient/requests/fetchSeerrLink';
-import { fetchMediaRequestNow } from '@ValenceClient/requests/fetchMediaRequestNow';
-import { askAgainWhileMatching } from '@ValenceClient/requests/askAgainWhileMatching';
-import { fetchProfiles, fetchProfilesOnOffer } from '@ValenceClient/requests/fetchProfiles';
-import { fetchTitleCatalogue, fetchTitleFiles } from '@ValenceClient/requests/fetchTitleCatalogue';
+} from "@ValenceClient/requests/fetchArrApps";
+import { fetchDownloadQueue } from "@ValenceClient/requests/fetchDownloadQueue";
+import { fetchGiveUpRules } from "@ValenceClient/requests/fetchGiveUpRules";
+import { fetchSeerrLink } from "@ValenceClient/requests/fetchSeerrLink";
+import { fetchMediaRequestNow } from "@ValenceClient/requests/fetchMediaRequestNow";
+import { askAgainWhileMatching } from "@ValenceClient/requests/askAgainWhileMatching";
+import { fetchProfiles, fetchProfilesOnOffer } from "@ValenceClient/requests/fetchProfiles";
+import { fetchTitleCatalogue, fetchTitleFiles } from "@ValenceClient/requests/fetchTitleCatalogue";
 import {
   fetchRequestBlocklist,
   fetchHandedTo,
@@ -30,7 +30,7 @@ import {
   fetchMediaRequests,
   fetchSeriesSeasons,
   searchMusicCatalogue,
-} from '@ValenceClient/requests/fetchMediaRequests';
+} from "@ValenceClient/requests/fetchMediaRequests";
 import {
   fetchAskable,
   fetchCatalogueBrowse,
@@ -43,20 +43,20 @@ import {
   fetchRequestProgress,
   findMissingAlbums,
   searchAskable,
-} from '@ValenceClient/requests/fetchAskable';
+} from "@ValenceClient/requests/fetchAskable";
 import type {
   CatalogueBrowse,
   CatalogueFilters,
   CatalogueSearch,
-} from '@ValenceContracts/schemas/CatalogueTitle';
-import type { ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
+} from "@ValenceContracts/schemas/CatalogueTitle";
+import type { ReleaseSearch } from "@ValenceContracts/schemas/Indexer";
 import type {
   MediaRequestKind,
   MediaRequestState,
   SearchScope,
-} from '@ValenceContracts/schemas/MediaRequest';
+} from "@ValenceContracts/schemas/MediaRequest";
 
-const REQUESTS = ['requests'] as const;
+const REQUESTS = ["requests"] as const;
 
 const OVERVIEW_EVERY_MS = 30_000;
 
@@ -67,10 +67,10 @@ const PROGRESS_EVERY_MS = 5000;
 const LIVE_EVERY_MS = 1500;
 
 const STILL_MOVING: ReadonlySet<MediaRequestState> = new Set([
-  'searching',
-  'chosen',
-  'downloading',
-  'filing',
+  "searching",
+  "chosen",
+  "downloading",
+  "filing",
 ]);
 
 const DISCOVER_KEPT_MS = 10 * 60 * 1000;
@@ -87,7 +87,7 @@ const AVAILABILITY_KEPT_MS = 5 * 60 * 1000;
  */
 const availability = () =>
   queryOptions({
-    queryKey: [...REQUESTS, 'availability'],
+    queryKey: [...REQUESTS, "availability"],
     queryFn: () => fetchRequestsAvailability(),
     staleTime: AVAILABILITY_KEPT_MS,
   });
@@ -101,7 +101,7 @@ const availability = () =>
  */
 const overview = (isEnabled = true) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'overview'],
+    queryKey: [...REQUESTS, "overview"],
     queryFn: () => fetchRequestsOverview(),
     refetchInterval: OVERVIEW_EVERY_MS,
     enabled: isEnabled,
@@ -114,7 +114,7 @@ const overview = (isEnabled = true) =>
  */
 const indexers = () =>
   queryOptions({
-    queryKey: [...REQUESTS, 'indexers'],
+    queryKey: [...REQUESTS, "indexers"],
     queryFn: () => fetchIndexers(),
   });
 
@@ -127,7 +127,7 @@ const indexers = () =>
  */
 const search = (asked: ReleaseSearch | null) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'search', asked],
+    queryKey: [...REQUESTS, "search", asked],
     queryFn: () => searchReleases(asked ?? {}),
     enabled: asked !== null,
     staleTime: Infinity,
@@ -141,7 +141,7 @@ const search = (asked: ReleaseSearch | null) =>
  */
 const catalogue = () =>
   queryOptions({
-    queryKey: [...REQUESTS, 'siteCatalogue'],
+    queryKey: [...REQUESTS, "siteCatalogue"],
     queryFn: () => fetchCatalogue(),
     staleTime: 60_000,
   });
@@ -154,8 +154,8 @@ const catalogue = () =>
  */
 const definition = (id: string | null) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'definition', id],
-    queryFn: () => fetchDefinition(id ?? ''),
+    queryKey: [...REQUESTS, "definition", id],
+    queryFn: () => fetchDefinition(id ?? ""),
     enabled: id !== null,
     staleTime: Infinity,
   });
@@ -167,7 +167,7 @@ const definition = (id: string | null) =>
  */
 const downloadClients = () =>
   queryOptions({
-    queryKey: [...REQUESTS, 'clients'],
+    queryKey: [...REQUESTS, "clients"],
     queryFn: () => fetchDownloadClients(),
   });
 
@@ -179,7 +179,7 @@ const downloadClients = () =>
  */
 const downloadQueue = () =>
   queryOptions({
-    queryKey: [...REQUESTS, 'downloads'],
+    queryKey: [...REQUESTS, "downloads"],
     queryFn: () => fetchDownloadQueue(),
   });
 
@@ -188,7 +188,7 @@ const downloadQueue = () =>
  */
 const giveUpRules = () =>
   queryOptions({
-    queryKey: [...REQUESTS, 'give-up-rules'],
+    queryKey: [...REQUESTS, "give-up-rules"],
     queryFn: () => fetchGiveUpRules(),
   });
 
@@ -197,7 +197,7 @@ const giveUpRules = () =>
  */
 const musicSources = () =>
   queryOptions({
-    queryKey: [...REQUESTS, 'music-sources'],
+    queryKey: [...REQUESTS, "music-sources"],
     queryFn: () => fetchMusicSources(),
   });
 
@@ -208,7 +208,7 @@ const musicSources = () =>
  */
 const profiles = () =>
   queryOptions({
-    queryKey: [...REQUESTS, 'profiles'],
+    queryKey: [...REQUESTS, "profiles"],
     queryFn: () => fetchProfiles(),
   });
 
@@ -222,7 +222,7 @@ const profiles = () =>
  */
 const profilesOnOffer = (kind: MediaRequestKind, isEnabled = true, tmdbId?: number) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'profiles', 'onOffer', kind, tmdbId ?? null],
+    queryKey: [...REQUESTS, "profiles", "onOffer", kind, tmdbId ?? null],
     queryFn: () => fetchProfilesOnOffer(kind, tmdbId),
     enabled: isEnabled,
   });
@@ -235,7 +235,7 @@ const profilesOnOffer = (kind: MediaRequestKind, isEnabled = true, tmdbId?: numb
  */
 const mediaRequests = () =>
   queryOptions({
-    queryKey: [...REQUESTS, 'media'],
+    queryKey: [...REQUESTS, "media"],
     queryFn: () => fetchMediaRequests(),
     refetchInterval: (query) =>
       (query.state.data ?? []).some((request) => STILL_MOVING.has(request.state))
@@ -251,10 +251,10 @@ const mediaRequests = () =>
  */
 const titleCatalogue = () =>
   queryOptions({
-    queryKey: [...REQUESTS, 'catalogue'],
+    queryKey: [...REQUESTS, "catalogue"],
     queryFn: () => fetchTitleCatalogue(),
     refetchInterval: (query) =>
-      (query.state.data ?? []).some((entry) => entry.status === 'downloading')
+      (query.state.data ?? []).some((entry) => entry.status === "downloading")
         ? MEDIA_REQUESTS_EVERY_MS
         : false,
   });
@@ -268,8 +268,8 @@ const titleCatalogue = () =>
  */
 const titleFiles = (kind: MediaRequestKind, catalogueId: string | null) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'catalogue', kind, catalogueId, 'files'],
-    queryFn: () => fetchTitleFiles(kind, catalogueId ?? ''),
+    queryKey: [...REQUESTS, "catalogue", kind, catalogueId, "files"],
+    queryFn: () => fetchTitleFiles(kind, catalogueId ?? ""),
     enabled: catalogueId !== null,
   });
 
@@ -291,15 +291,15 @@ const mediaRequestReleases = (
   queryOptions({
     queryKey: [
       ...REQUESTS,
-      'media',
+      "media",
       id,
-      'releases',
+      "releases",
       scope?.season ?? null,
       scope?.episode ?? null,
-      indexers?.join(',') ?? null,
+      indexers?.join(",") ?? null,
       typed,
     ],
-    queryFn: () => fetchMediaRequestReleases(id ?? '', scope, indexers, typed),
+    queryFn: () => fetchMediaRequestReleases(id ?? "", scope, indexers, typed),
     enabled: id !== null,
     staleTime: Infinity,
     retry: false,
@@ -314,8 +314,8 @@ const mediaRequestReleases = (
  */
 const mediaRequestLog = (id: string | null) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'media', id, 'log'],
-    queryFn: () => fetchMediaRequestLog(id ?? ''),
+    queryKey: [...REQUESTS, "media", id, "log"],
+    queryFn: () => fetchMediaRequestLog(id ?? ""),
     enabled: id !== null,
     refetchInterval: MEDIA_REQUESTS_EVERY_MS,
   });
@@ -330,8 +330,8 @@ const mediaRequestLog = (id: string | null) =>
  */
 const mediaRequestNow = (id: string | null, isLive: boolean) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'media', id, 'now'],
-    queryFn: () => fetchMediaRequestNow(id ?? ''),
+    queryKey: [...REQUESTS, "media", id, "now"],
+    queryFn: () => fetchMediaRequestNow(id ?? ""),
     enabled: id !== null,
     refetchInterval: isLive ? LIVE_EVERY_MS : MEDIA_REQUESTS_EVERY_MS,
   });
@@ -344,8 +344,8 @@ const mediaRequestNow = (id: string | null, isLive: boolean) =>
  */
 const requestBlocklist = (id: string | null) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'media', id, 'blocklist'],
-    queryFn: () => fetchRequestBlocklist(id ?? ''),
+    queryKey: [...REQUESTS, "media", id, "blocklist"],
+    queryFn: () => fetchRequestBlocklist(id ?? ""),
     enabled: id !== null,
   });
 
@@ -358,8 +358,8 @@ const requestBlocklist = (id: string | null) =>
  */
 const handedTo = (id: string | null) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'media', id, 'handed-to'],
-    queryFn: () => fetchHandedTo(id ?? ''),
+    queryKey: [...REQUESTS, "media", id, "handed-to"],
+    queryFn: () => fetchHandedTo(id ?? ""),
     enabled: id !== null,
   });
 
@@ -372,8 +372,8 @@ const handedTo = (id: string | null) =>
  */
 const handOffDownloads = (id: string | null) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'media', id, 'hand-off', 'downloads'],
-    queryFn: () => fetchHandOffDownloads(id ?? ''),
+    queryKey: [...REQUESTS, "media", id, "hand-off", "downloads"],
+    queryFn: () => fetchHandOffDownloads(id ?? ""),
     enabled: id !== null,
   });
 
@@ -386,7 +386,7 @@ const handOffDownloads = (id: string | null) =>
  */
 const seriesSeasons = (tmdbId: number | null) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'seasons', tmdbId],
+    queryKey: [...REQUESTS, "seasons", tmdbId],
     queryFn: () => fetchSeriesSeasons(tmdbId ?? 0),
     enabled: tmdbId !== null,
     staleTime: 3_600_000,
@@ -408,9 +408,9 @@ const seriesSeasons = (tmdbId: number | null) =>
  * @param country - The country whose chart, as two letters, or nothing for the server's own.
  * @returns The query.
  */
-const musicChart = (kind: 'album' | 'artist', genre: number, country: string | null = null) =>
+const musicChart = (kind: "album" | "artist", genre: number, country: string | null = null) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'musicChart', kind, genre, country],
+    queryKey: [...REQUESTS, "musicChart", kind, genre, country],
     queryFn: () => fetchMusicChart(kind, genre, country),
     staleTime: DISCOVER_KEPT_MS,
   });
@@ -423,7 +423,7 @@ const musicChart = (kind: 'album' | 'artist', genre: number, country: string | n
  */
 const musicReleases = () =>
   queryOptions({
-    queryKey: [...REQUESTS, 'musicReleases'],
+    queryKey: [...REQUESTS, "musicReleases"],
     queryFn: () => fetchMusicReleases(),
     staleTime: DISCOVER_KEPT_MS,
   });
@@ -436,17 +436,17 @@ const musicReleases = () =>
  * @param kind - Whether artists or albums are looked for.
  * @returns The query.
  */
-const musicCatalogue = (query: string, kind: 'artist' | 'album') =>
+const musicCatalogue = (query: string, kind: "artist" | "album") =>
   queryOptions({
-    queryKey: [...REQUESTS, 'musicCatalogue', kind, query],
+    queryKey: [...REQUESTS, "musicCatalogue", kind, query],
     queryFn: () => searchMusicCatalogue(query, kind),
     staleTime: DISCOVER_KEPT_MS,
-    enabled: query.trim() !== '',
+    enabled: query.trim() !== "",
   });
 
 const discover = (isEnabled = true) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'discover'],
+    queryKey: [...REQUESTS, "discover"],
     queryFn: () => fetchDiscover(),
     staleTime: DISCOVER_KEPT_MS,
     enabled: isEnabled,
@@ -470,11 +470,11 @@ const catalogueBrowse = (
 ) =>
   infiniteQueryOptions({
     queryKey:
-      'query' in browsing
-        ? [...REQUESTS, 'browse', browsing.kind, 'search', browsing.query]
+      "query" in browsing
+        ? [...REQUESTS, "browse", browsing.kind, "search", browsing.query]
         : [
             ...REQUESTS,
-            'browse',
+            "browse",
             browsing.kind,
             browsing.list,
             browsing.studio,
@@ -484,7 +484,7 @@ const catalogueBrowse = (
             filters.minRating ?? null,
           ],
     queryFn: ({ pageParam }) =>
-      'query' in browsing
+      "query" in browsing
         ? fetchCatalogueSearch(browsing, pageParam)
         : fetchCatalogueBrowse(browsing, pageParam, filters),
     initialPageParam: 1,
@@ -501,9 +501,9 @@ const catalogueBrowse = (
  * @param isEnabled - Whether to ask at all.
  * @returns The query.
  */
-const catalogueGenres = (kind: CatalogueBrowse['kind'], isEnabled = true) =>
+const catalogueGenres = (kind: CatalogueBrowse["kind"], isEnabled = true) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'genres', kind],
+    queryKey: [...REQUESTS, "genres", kind],
     queryFn: () => fetchCatalogueGenres(kind),
     staleTime: DISCOVER_KEPT_MS,
     enabled: isEnabled,
@@ -519,10 +519,10 @@ const catalogueGenres = (kind: CatalogueBrowse['kind'], isEnabled = true) =>
  */
 const askableSearch = (query: string, kind: MediaRequestKind, isEnabled = true) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'askable', 'search', kind, query],
+    queryKey: [...REQUESTS, "askable", "search", kind, query],
     queryFn: () => searchAskable(query, kind),
     staleTime: DISCOVER_KEPT_MS,
-    enabled: isEnabled && query.trim() !== '',
+    enabled: isEnabled && query.trim() !== "",
   });
 
 /**
@@ -536,7 +536,7 @@ const askableSearch = (query: string, kind: MediaRequestKind, isEnabled = true) 
  */
 const missingAlbums = (playlistId: string, isEnabled = true) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'missingAlbums', playlistId],
+    queryKey: [...REQUESTS, "missingAlbums", playlistId],
     queryFn: () => findMissingAlbums(playlistId),
     enabled: isEnabled,
     refetchInterval: ({ state }) => askAgainWhileMatching(state.data),
@@ -550,10 +550,10 @@ const missingAlbums = (playlistId: string, isEnabled = true) =>
  * @param isEnabled - Whether whoever is asking may request anything.
  * @returns The query.
  */
-const similarTitles = (kind: 'film' | 'series', id: string | null, isEnabled: boolean) =>
+const similarTitles = (kind: "film" | "series", id: string | null, isEnabled: boolean) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'similarTitles', kind, id],
-    queryFn: () => fetchSimilarTitles(kind, id ?? ''),
+    queryKey: [...REQUESTS, "similarTitles", kind, id],
+    queryFn: () => fetchSimilarTitles(kind, id ?? ""),
     enabled: id !== null && isEnabled,
   });
 
@@ -567,8 +567,8 @@ const similarTitles = (kind: 'film' | 'series', id: string | null, isEnabled: bo
  */
 const bookAbout = (title: string | null, author: string | null, isEnabled: boolean) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'bookAbout', title, author],
-    queryFn: () => fetchBookAbout(title ?? '', author),
+    queryKey: [...REQUESTS, "bookAbout", title, author],
+    queryFn: () => fetchBookAbout(title ?? "", author),
     enabled: title !== null && isEnabled,
     staleTime: 3_600_000,
   });
@@ -582,7 +582,7 @@ const bookAbout = (title: string | null, author: string | null, isEnabled: boole
  */
 const personWork = (personId: number | null, isEnabled: boolean) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'personWork', personId],
+    queryKey: [...REQUESTS, "personWork", personId],
     queryFn: () => fetchPersonWork(personId ?? 0),
     enabled: personId !== null && isEnabled,
   });
@@ -599,8 +599,8 @@ const ASKABLE_STAYS_FRESH_MS = 10 * 60_000;
  */
 const askable = (kind: MediaRequestKind, id: string | null) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'askable', kind, id],
-    queryFn: ({ signal }) => fetchAskable(kind, id ?? '', signal),
+    queryKey: [...REQUESTS, "askable", kind, id],
+    queryFn: ({ signal }) => fetchAskable(kind, id ?? "", signal),
     enabled: id !== null,
     staleTime: ASKABLE_STAYS_FRESH_MS,
   });
@@ -613,7 +613,7 @@ const askable = (kind: MediaRequestKind, id: string | null) =>
  */
 const requestProgress = (isEnabled = true) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'progress'],
+    queryKey: [...REQUESTS, "progress"],
     queryFn: () => fetchRequestProgress(),
     refetchInterval: PROGRESS_EVERY_MS,
     enabled: isEnabled,
@@ -626,7 +626,7 @@ const requestProgress = (isEnabled = true) =>
  */
 const seerrLink = () =>
   queryOptions({
-    queryKey: [...REQUESTS, 'seerrLink'],
+    queryKey: [...REQUESTS, "seerrLink"],
     queryFn: () => fetchSeerrLink(),
   });
 
@@ -640,7 +640,7 @@ const ARR_QUEUE_EVERY_MS = 5000;
  */
 const arrApps = (isEnabled = true) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'arr-apps'],
+    queryKey: [...REQUESTS, "arr-apps"],
     queryFn: () => fetchArrApps(),
     enabled: isEnabled,
   });
@@ -653,8 +653,8 @@ const arrApps = (isEnabled = true) =>
  */
 const arrAppChoices = (id: string | null) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'arr-apps', id, 'choices'],
-    queryFn: () => fetchArrAppChoices(id ?? ''),
+    queryKey: [...REQUESTS, "arr-apps", id, "choices"],
+    queryFn: () => fetchArrAppChoices(id ?? ""),
     enabled: id !== null,
   });
 
@@ -667,7 +667,7 @@ const arrAppChoices = (id: string | null) =>
  */
 const arrQueue = (isEnabled = true) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'arr-apps', 'queue'],
+    queryKey: [...REQUESTS, "arr-apps", "queue"],
     queryFn: () => fetchArrQueue(),
     refetchInterval: ARR_QUEUE_EVERY_MS,
     enabled: isEnabled,

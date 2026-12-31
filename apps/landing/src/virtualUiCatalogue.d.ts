@@ -1,4 +1,4 @@
-declare module 'virtual:ui-catalogue' {
+declare module "virtual:ui-catalogue" {
   type UiPropDoc = {
     name: string;
     type: string;

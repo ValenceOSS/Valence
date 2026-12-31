@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
-import { IndexerCategorySchema } from './Indexer';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { IndexerCategorySchema } from "./Indexer";
 
-const IndexerPrivacySchema = z.enum(['public', 'semi-private', 'private']);
+const IndexerPrivacySchema = z.enum(["public", "semi-private", "private"]);
 
 const IndexerDefinitionSummarySchema = z.object({
   id: z.string(),
@@ -10,13 +10,13 @@ const IndexerDefinitionSummarySchema = z.object({
   description: z.string(),
   language: z.string(),
   privacy: IndexerPrivacySchema,
-  protocol: z.enum(['torrent', 'usenet']),
+  protocol: z.enum(["torrent", "usenet"]),
   categories: z.array(z.string()),
 });
 
 const IndexerDefinitionSettingSchema = z.object({
   name: z.string(),
-  kind: z.enum(['text', 'password', 'checkbox', 'select', 'info']),
+  kind: z.enum(["text", "password", "checkbox", "select", "info"]),
   label: z.string(),
   detail: z.string().nullable(),
   default: z.union([z.string(), z.boolean()]).nullable(),
@@ -36,7 +36,7 @@ const IndexerCatalogueSchema = z.object({
   definitions: z.array(IndexerDefinitionSummarySchema),
   updatedAt: z.string().datetime().nullable(),
   source: z.string(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
 });
 
 type IndexerPrivacy = z.infer<typeof IndexerPrivacySchema>;

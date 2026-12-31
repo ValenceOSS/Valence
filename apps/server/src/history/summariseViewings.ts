@@ -1,5 +1,5 @@
-import type { WatchingSummary } from '@ValenceContracts/schemas/HistorySummary';
-import type { SummedViewing } from './SummedViewing';
+import type { WatchingSummary } from "@ValenceContracts/schemas/HistorySummary";
+import type { SummedViewing } from "./SummedViewing";
 
 /**
  * Sums up a profile's viewings: the time it spent watching, the films and episodes it finished,

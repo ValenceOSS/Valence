@@ -1,8 +1,8 @@
-import { showIdOf } from '@ValenceClient/library/showIdOf';
-import type { DialogKind } from '@ValenceClient/dialogs/DialogKind';
-import type { DialogStep } from '@ValenceClient/dialogs/DialogStep';
-import type { Place } from '@ValenceClient/navigation/readLocation';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { showIdOf } from "@ValenceClient/library/showIdOf";
+import type { DialogKind } from "@ValenceClient/dialogs/DialogKind";
+import type { DialogStep } from "@ValenceClient/dialogs/DialogStep";
+import type { Place } from "@ValenceClient/navigation/readLocation";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Describes the dialog showing as a step that can be gone back to. The episodes of a show are one
@@ -34,7 +34,7 @@ const dialogStepAt = (
   });
 
   switch (top) {
-    case 'film': {
+    case "film": {
       if (inspecting === null) {
         return undefined;
       }
@@ -46,14 +46,14 @@ const dialogStepAt = (
         inspecting.title,
       );
     }
-    case 'show':
-      return steps(`show:${show ?? ''}`, showTitle);
-    case 'person':
+    case "show":
+      return steps(`show:${show ?? ""}`, showTitle);
+    case "person":
       return steps(`person:${String(person)}`, personName);
-    case 'asking':
-      return steps(`asking:${asking ?? ''}`, null);
-    case 'collection':
-      return steps(`collection:${collection ?? ''}`, null);
+    case "asking":
+      return steps(`asking:${asking ?? ""}`, null);
+    case "collection":
+      return steps(`collection:${collection ?? ""}`, null);
   }
 };
 

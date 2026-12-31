@@ -1,53 +1,54 @@
-import { Plus as PlusIcon, X as XIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SelectField } from '@ValenceUI/SelectField';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { TextField } from '@ValenceUI/TextField';
+import { Plus as PlusIcon, X as XIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
 import {
   HDR_FORMATS,
   RELEASE_SOURCES,
   RESOLUTIONS,
   VIDEO_CODECS,
-} from '@ValenceContracts/schemas/ParsedRelease';
-import { FORMAT_CONDITION_KINDS } from '@ValenceContracts/schemas/QualityProfile';
-import { QUALITY_NAMES } from '@ValenceScreens/components/AdminArea/QUALITY_NAMES';
+} from "@ValenceContracts/schemas/ParsedRelease";
+import { FORMAT_CONDITION_KINDS } from "@ValenceContracts/schemas/QualityProfile";
+import { QUALITY_NAMES } from "@ValenceScreens/components/AdminArea/QUALITY_NAMES";
 import type {
   FormatCondition,
   FormatConditionKind,
-} from '@ValenceContracts/schemas/QualityProfile';
-import type { HdrFormat, VideoCodec } from '@ValenceContracts/schemas/ParsedRelease';
-import type { CustomFormatsProps, FormatDraft } from './CustomFormats.types';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceContracts/schemas/QualityProfile";
+import type { HdrFormat, VideoCodec } from "@ValenceContracts/schemas/ParsedRelease";
+import type { CustomFormatsProps, FormatDraft } from "./CustomFormats.types";
+import { t } from "@ValenceI18n/t";
 
 const KIND_NAMES: Readonly<Record<FormatConditionKind, string>> = {
-  words: say('common.words'),
-  group: say('screens.profileEditor.customFormats.releaseGroup'),
-  codec: say('screens.profileEditor.customFormats.videoCodec'),
-  hdr: say('screens.profileEditor.customFormats.hdr'),
-  source: say('common.source'),
-  resolution: say('common.resolution'),
-  language: say('common.language'),
-  size: say('screens.profileEditor.customFormats.sizeInGb'),
+  words: t("common.words"),
+  group: t("screens.profileEditor.customFormats.releaseGroup"),
+  codec: t("screens.profileEditor.customFormats.videoCodec"),
+  hdr: t("screens.profileEditor.customFormats.hdr"),
+  source: t("common.source"),
+  resolution: t("common.resolution"),
+  language: t("common.language"),
+  size: t("screens.profileEditor.customFormats.sizeInGb"),
 };
 
 const KIND_OPTIONS = FORMAT_CONDITION_KINDS.map((id) => ({ id, label: KIND_NAMES[id] }));
 
 const CODEC_NAMES: Readonly<Record<VideoCodec, string>> = {
-  h266: 'H.266',
-  av1: 'AV1',
-  h265: 'H.265 (HEVC)',
-  h264: 'H.264',
-  xvid: 'XviD',
-  mpeg2: 'MPEG-2',
+  h266: "H.266",
+  av1: "AV1",
+  h265: "H.265 (HEVC)",
+  h264: "H.264",
+  xvid: "XviD",
+  mpeg2: "MPEG-2",
 };
 
 const HDR_NAMES: Readonly<Record<HdrFormat, string>> = {
-  dolbyVision: say('client.library.describeRange.dolbyVision'),
-  hdr10plus: 'HDR10+',
-  hdr10: 'HDR10',
-  hlg: 'HLG',
+  dolbyVision: t("client.library.describeRange.dolbyVision"),
+  hdr10plus: "HDR10+",
+  hdr10: "HDR10",
+  hlg: "HLG",
 };
 
 const CHOICES: Partial<Record<FormatConditionKind, readonly { id: string; label: string }[]>> = {
@@ -58,15 +59,15 @@ const CHOICES: Partial<Record<FormatConditionKind, readonly { id: string; label:
 };
 
 const HINTS: Partial<Record<FormatConditionKind, string>> = {
-  words: say('screens.profileEditor.customFormats.wordsHint'),
-  group: 'FLUX',
-  language: 'en',
-  size: say('screens.profileEditor.customFormats.sizeHint'),
+  words: t("screens.profileEditor.customFormats.wordsHint"),
+  group: "FLUX",
+  language: "en",
+  size: t("screens.profileEditor.customFormats.sizeHint"),
 };
 
 const A_CONDITION: FormatCondition = {
-  kind: 'words',
-  value: '',
+  kind: "words",
+  value: "",
   isNegated: false,
   isRequired: false,
 };
@@ -93,88 +94,95 @@ const ConditionRow = ({
 
   return (
     <li className="flex flex-wrap items-center gap-2 py-2.5">
-      <SelectField
-        label={say('screens.profileEditor.customFormats.checks')}
-        isLabelHidden
-        size="sm"
-        options={KIND_OPTIONS}
-        value={condition.kind}
-        onSelect={(next) => {
-          const kind = FORMAT_CONDITION_KINDS.find((one) => one === next);
+      <div className="w-40">
+        <Select
+          size="sm"
+          aria-label={t("screens.profileEditor.customFormats.checks")}
+          value={condition.kind}
+          onValueChange={(next) => {
+            const kind = FORMAT_CONDITION_KINDS.find((one) => one === next);
 
-          if (kind !== undefined) {
-            onChange({ ...condition, kind, value: CHOICES[kind]?.[0]?.id ?? '' });
-          }
-        }}
-        className="w-40"
-      />
+            if (kind !== undefined) {
+              onChange({ ...condition, kind, value: CHOICES[kind]?.[0]?.id ?? "" });
+            }
+          }}
+        >
+          {KIND_OPTIONS.map((option) => (
+            <SelectItem key={option.id} value={option.id}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </Select>
+      </div>
 
       {choices === undefined ? (
-        <TextField
-          label={say('screens.profileEditor.customFormats.value')}
-          isLabelHidden
+        <Input
           size="sm"
+          aria-label={t("screens.profileEditor.customFormats.value")}
           value={condition.value}
           onValueChange={(value) => {
             onChange({ ...condition, value });
           }}
-          placeholder={HINTS[condition.kind] ?? ''}
+          placeholder={HINTS[condition.kind] ?? ""}
           className="min-w-36 flex-1"
         />
       ) : (
-        <SelectField
-          label={say('screens.profileEditor.customFormats.value')}
-          isLabelHidden
-          size="sm"
-          options={[...choices]}
-          value={condition.value}
-          onSelect={(value) => {
-            onChange({ ...condition, value });
-          }}
-          className="min-w-36 flex-1"
-        />
+        <div className="min-w-36 flex-1">
+          <Select
+            size="sm"
+            aria-label={t("screens.profileEditor.customFormats.value")}
+            value={condition.value}
+            onValueChange={(value) => {
+              if (value !== null) {
+                onChange({ ...condition, value });
+              }
+            }}
+          >
+            {choices.map((option) => (
+              <SelectItem key={option.id} value={option.id}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </div>
       )}
 
       <span className="flex items-center gap-1">
-        <Button
-          variant={condition.isNegated ? 'secondary' : 'ghost'}
-          size="xs"
-          aria-pressed={condition.isNegated}
-          hasTooltip={false}
-          onClick={() => {
-            onChange({ ...condition, isNegated: !condition.isNegated });
-          }}
-        >
-          {say('screens.profileEditor.customFormats.doesNotMatch')}
-        </Button>
-
-        <Button
-          variant={condition.isRequired ? 'secondary' : 'ghost'}
-          size="xs"
-          aria-pressed={condition.isRequired}
-          hasTooltip={false}
-          onClick={() => {
-            onChange({ ...condition, isRequired: !condition.isRequired });
-          }}
-        >
-          {say('screens.profileEditor.customFormats.required')}
-        </Button>
-
-        <Button
-          isIconOnly
+        <Toggle
           variant="ghost"
           size="xs"
-          label={say('screens.profileEditor.customFormats.removeThisCondition')}
-          onClick={onRemove}
+          pressed={condition.isNegated}
+          onPressedChange={(isNegated) => {
+            onChange({ ...condition, isNegated });
+          }}
         >
-          <Icon of={XIcon} size={14} />
-        </Button>
+          {t("screens.profileEditor.customFormats.doesNotMatch")}
+        </Toggle>
+
+        <Toggle
+          variant="ghost"
+          size="xs"
+          pressed={condition.isRequired}
+          onPressedChange={(isRequired) => {
+            onChange({ ...condition, isRequired });
+          }}
+        >
+          {t("screens.profileEditor.customFormats.required")}
+        </Toggle>
+
+        <Button
+          variant="ghost"
+          size="xs"
+          icon={XIcon}
+          label={t("screens.profileEditor.customFormats.removeThisCondition")}
+          onClick={onRemove}
+        />
       </span>
     </li>
   );
 };
 
-ConditionRow.displayName = 'ConditionRow';
+ConditionRow.displayName = "ConditionRow";
 
 /**
  * A quality profile's custom formats, the way Sonarr's are, as one row of its settings with the
@@ -194,55 +202,53 @@ const CustomFormats = ({ label, detail, formats, onChange }: CustomFormatsProps)
 
   return (
     <div className="flex flex-col">
-      <SettingRow
+      <ListRow
         title={label}
         info={<SettingInfo name={label} detail={detail} />}
         {...(formats.length === 0
-          ? { description: say('screens.profileEditor.customFormats.noFormatsYet') }
+          ? { description: t("screens.profileEditor.customFormats.noFormatsYet") }
           : {})}
       >
         <Button
           variant="secondary"
           size="sm"
+          icon={PlusIcon}
           onClick={() => {
-            onChange([...formats, { name: '', score: '0', conditions: [A_CONDITION] }]);
+            onChange([...formats, { name: "", score: "0", conditions: [A_CONDITION] }]);
           }}
         >
-          {say('screens.profileEditor.customFormats.addAFormat')}
-          <Icon of={PlusIcon} size={14} />
+          {t("screens.profileEditor.customFormats.addAFormat")}
         </Button>
-      </SettingRow>
+      </ListRow>
 
       {formats.length === 0 ? null : (
         <ul className="flex flex-col gap-3 pb-4">
           {formats.map((format, at) => {
             const named =
-              format.name.trim() === ''
-                ? say('screens.profileEditor.customFormats.thisFormat')
+              format.name.trim() === ""
+                ? t("screens.profileEditor.customFormats.thisFormat")
                 : format.name.trim();
 
             return (
               <li key={at} className="valence-well flex flex-col rounded-xl px-3.5 pt-3 pb-2">
                 <div className="flex items-center gap-2">
-                  <TextField
-                    label={say('screens.profileEditor.customFormats.formatName')}
-                    isLabelHidden
+                  <Input
                     size="sm"
+                    aria-label={t("screens.profileEditor.customFormats.formatName")}
                     value={format.name}
-                    placeholder={say('screens.profileEditor.customFormats.formatName')}
+                    placeholder={t("screens.profileEditor.customFormats.formatName")}
                     onValueChange={(name) => {
                       changeAt(at, { ...format, name });
                     }}
                     className="min-w-0 flex-1"
                   />
 
-                  <span aria-hidden className="ps-1 text-xs text-text-muted">
-                    {say('screens.profileEditor.customFormats.score')}
+                  <span aria-hidden className="ps-1 text-xs text-muted">
+                    {t("screens.profileEditor.customFormats.score")}
                   </span>
-                  <TextField
-                    label={say('screens.profileEditor.customFormats.score')}
-                    isLabelHidden
+                  <Input
                     size="sm"
+                    aria-label={t("screens.profileEditor.customFormats.score")}
                     type="number"
                     value={format.score}
                     onValueChange={(score) => {
@@ -252,16 +258,14 @@ const CustomFormats = ({ label, detail, formats, onChange }: CustomFormatsProps)
                   />
 
                   <Button
-                    isIconOnly
                     variant="ghost"
                     size="xs"
-                    label={say('common.forgetName', { name: named })}
+                    icon={XIcon}
+                    label={t("common.forgetName", { name: named })}
                     onClick={() => {
                       onChange(formats.filter((_one, index) => index !== at));
                     }}
-                  >
-                    <Icon of={XIcon} size={14} />
-                  </Button>
+                  />
                 </div>
 
                 <ul className="mt-1 flex flex-col divide-y divide-[var(--surface-line)]">
@@ -291,12 +295,12 @@ const CustomFormats = ({ label, detail, formats, onChange }: CustomFormatsProps)
                   <Button
                     variant="ghost"
                     size="xs"
+                    icon={PlusIcon}
                     onClick={() => {
                       changeAt(at, { ...format, conditions: [...format.conditions, A_CONDITION] });
                     }}
                   >
-                    {say('screens.profileEditor.customFormats.addACondition')}
-                    <Icon of={PlusIcon} size={13} />
+                    {t("screens.profileEditor.customFormats.addACondition")}
                   </Button>
                 </span>
               </li>
@@ -308,6 +312,6 @@ const CustomFormats = ({ label, detail, formats, onChange }: CustomFormatsProps)
   );
 };
 
-CustomFormats.displayName = 'CustomFormats';
+CustomFormats.displayName = "CustomFormats";
 
 export { CustomFormats };

@@ -1,4 +1,4 @@
-import type { TitleValue } from '@ValenceContracts/schemas/TitleEdit';
+import type { TitleValue } from "@ValenceContracts/schemas/TitleEdit";
 
 /**
  * Says whether a value holds nothing: no value, an empty list or no content ratings.
@@ -10,7 +10,7 @@ const isEmpty = (value: TitleValue): boolean =>
   value === null ||
   (Array.isArray(value)
     ? value.length === 0
-    : typeof value === 'object' && Object.keys(value).length === 0);
+    : typeof value === "object" && Object.keys(value).length === 0);
 
 /**
  * Says whether two values of a title's field say the same: lists word for word in order, a cast
@@ -26,7 +26,7 @@ const isSameTitleValue = (one: TitleValue, other: TitleValue): boolean => {
     return true;
   }
 
-  if (one === null || other === null || typeof one !== 'object' || typeof other !== 'object') {
+  if (one === null || other === null || typeof one !== "object" || typeof other !== "object") {
     return one === other;
   }
 
@@ -38,7 +38,7 @@ const isSameTitleValue = (one: TitleValue, other: TitleValue): boolean => {
       one.every((entry, at) => {
         const twin = other[at];
 
-        return typeof entry === 'string' || typeof twin === 'string' || twin === undefined
+        return typeof entry === "string" || typeof twin === "string" || twin === undefined
           ? entry === twin
           : entry.personId === twin.personId &&
               entry.name === twin.name &&

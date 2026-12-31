@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { DownloadQualitySchema } from '@ValenceContracts/schemas/Download';
+import { z } from "zod";
+import { DownloadQualitySchema } from "@ValenceContracts/schemas/Download";
 
-const HELD_STATES = ['fetching', 'paused', 'here', 'failed'] as const;
+const HELD_STATES = ["fetching", "paused", "here", "failed"] as const;
 
 const HeldStateSchema = z.enum(HELD_STATES);
 
@@ -23,6 +23,7 @@ const HeldFileSchema = WhatToKeepSchema.extend({
   failure: z.string().nullable().default(null),
   keptAt: z.string().datetime(),
   hasPoster: z.boolean().default(false),
+  hasStill: z.boolean().default(false),
   hasTrickplay: z.boolean().default(false),
 });
 

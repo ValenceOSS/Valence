@@ -1,14 +1,14 @@
 import {
   ListMusic as ListMusicFilledIcon,
   Plus as PlusFilledIcon,
-} from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { notify } from '@ValenceUI/notify';
-import { addToPlaylist, createPlaylist } from '@ValenceClient/music/fetchPlaylists';
-import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
-import type { MusicView } from '@ValenceClient/music/musicView';
-import type { MyPlaylists } from '@ValenceClient/music/useMyPlaylists.types';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react/fill";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { addToPlaylist, createPlaylist } from "@ValenceClient/music/fetchPlaylists";
+import type { MenuGroup } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
+import type { MusicView } from "@ValenceClient/music/musicView";
+import type { MyPlaylists } from "@ValenceClient/music/useMyPlaylists.types";
+import { t } from "@ValenceI18n/t";
 
 const MOST_AT_ONCE = 500;
 
@@ -20,6 +20,7 @@ const MOST_AT_ONCE = 500;
  * @param songIds - Reads the songs to add, only once a playlist is chosen.
  * @param playlists - This profile's playlists.
  * @param open - Opens a page of the music section.
+ * @param where - The toaster to say how it went in, where that is not the page's own.
  * @returns The group.
  */
 const playlistGroupFor = (
@@ -27,11 +28,13 @@ const playlistGroupFor = (
   songIds: () => Promise<string[]>,
   playlists: MyPlaylists,
   open: (view: MusicView) => void,
-): ActionMenuGroup => {
+  where?: string,
+): MenuGroup => {
+  const told = where === undefined ? [] : [{ where }];
   const withSongs = (then: (ids: string[]) => void) => {
     void songIds().then((ids) => {
       if (ids.length === 0) {
-        notify.failed(say('common.thereIsNothingInNameTo', { name }));
+        failed(t("common.thereIsNothingInNameTo", { name }), ...told);
 
         return;
       }
@@ -41,24 +44,24 @@ const playlistGroupFor = (
   };
 
   return {
-    name: say('common.addToPlaylist'),
+    name: t("common.addToPlaylist"),
     items: [
       {
-        id: 'new',
-        label: say('common.newPlaylist'),
-        icon: <Icon of={PlusFilledIcon} size={16} />,
+        id: "new",
+        label: t("common.newPlaylist"),
+        icon: PlusFilledIcon,
         onChoose: () => {
           withSongs((mediaItemIds) => {
             void createPlaylist({ name, mediaItemIds }).then((made) => {
               playlists.changed();
 
               if (made === null) {
-                notify.failed(say('common.thatPlaylistCouldNotBeMade'));
+                failed(t("common.thatPlaylistCouldNotBeMade"), ...told);
 
                 return;
               }
 
-              open({ kind: 'playlist', id: made.id });
+              open({ kind: "playlist", id: made.id });
             });
           });
         },
@@ -66,18 +69,19 @@ const playlistGroupFor = (
       ...playlists.mine.map((playlist) => ({
         id: `playlist-${playlist.id}`,
         label: playlist.name,
-        icon: <Icon of={ListMusicFilledIcon} size={16} />,
+        icon: ListMusicFilledIcon,
         onChoose: () => {
           withSongs((ids) => {
             void addToPlaylist(playlist.id, ids).then((isAdded) => {
               playlists.changed();
 
               if (isAdded) {
-                notify.worked(
-                  say('screens.music.playlistGroupFor.addedToName', { name: playlist.name }),
+                worked(
+                  t("screens.music.playlistGroupFor.addedToName", { name: playlist.name }),
+                  ...told,
                 );
               } else {
-                notify.failed(say('common.thatCouldNotBeAddedTo', { name: playlist.name }));
+                failed(t("common.thatCouldNotBeAddedTo", { name: playlist.name }), ...told);
               }
             });
           });

@@ -1,8 +1,8 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchStreamOffers } from '@ValenceClient/streams/fetchStreamOffers';
-import { fetchStreamedLibrary } from '@ValenceClient/streams/fetchStreamedLibrary';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchStreamOffers } from "@ValenceClient/streams/fetchStreamOffers";
+import { fetchStreamedLibrary } from "@ValenceClient/streams/fetchStreamedLibrary";
 
-const STREAMS = ['streams'] as const;
+const STREAMS = ["streams"] as const;
 
 const OFFERS_KEPT_MS = 5 * 60 * 1000;
 
@@ -17,7 +17,7 @@ const OFFERS_KEPT_MS = 5 * 60 * 1000;
  */
 const offers = (tmdbId: number, isAsked: boolean) =>
   queryOptions({
-    queryKey: [...STREAMS, 'offers', tmdbId],
+    queryKey: [...STREAMS, "offers", tmdbId],
     queryFn: () => fetchStreamOffers(tmdbId),
     enabled: isAsked,
     staleTime: OFFERS_KEPT_MS,
@@ -33,7 +33,7 @@ const offers = (tmdbId: number, isAsked: boolean) =>
  */
 const library = (isEnabled: boolean) =>
   queryOptions({
-    queryKey: [...STREAMS, 'library'],
+    queryKey: [...STREAMS, "library"],
     queryFn: () => fetchStreamedLibrary(),
     enabled: isEnabled,
     staleTime: Infinity,

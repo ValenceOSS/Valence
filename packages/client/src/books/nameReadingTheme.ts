@@ -1,5 +1,5 @@
-import type { READING_THEME_IDS } from '@ValenceCore/tokens/READING_THEME_IDS';
-import { say } from '@ValenceI18n/say';
+import type { READING_THEME_IDS } from "@ValenceCore/tokens/READING_THEME_IDS";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What a reading theme is called where somebody chooses it.
@@ -9,12 +9,12 @@ import { say } from '@ValenceI18n/say';
  */
 const nameReadingTheme = (theme: (typeof READING_THEME_IDS)[number]): string =>
   ({
-    original: say('common.original'),
-    quiet: say('phone.aReader.aReadingLook.quiet'),
-    paper: say('phone.aReader.aReadingLook.paper'),
-    bold: say('client.playback.nameCaptionWeight.bold'),
-    calm: say('phone.aReader.aReadingLook.calm'),
-    focus: say('phone.aReader.aReadingLook.focus'),
+    original: t("common.original"),
+    quiet: t("phone.aReader.aReadingLook.quiet"),
+    paper: t("phone.aReader.aReadingLook.paper"),
+    bold: t("client.playback.nameCaptionWeight.bold"),
+    calm: t("phone.aReader.aReadingLook.calm"),
+    focus: t("phone.aReader.aReadingLook.focus"),
   })[theme];
 
 export { nameReadingTheme };

@@ -9,17 +9,17 @@ const TIME_SPAN =
  * @returns The seconds, or null where there is none or it cannot be read.
  */
 const readTimeSpan = (text: string | null | undefined): number | null => {
-  const groups = TIME_SPAN.exec(text ?? '')?.groups;
+  const groups = TIME_SPAN.exec(text ?? "")?.groups;
 
   if (groups === undefined) {
     return null;
   }
 
   return (
-    Number(groups.days ?? '0') * 86_400 +
-    Number(groups.hours ?? '0') * 3600 +
-    Number(groups.minutes ?? '0') * 60 +
-    Number(groups.seconds ?? '0')
+    Number(groups.days ?? "0") * 86_400 +
+    Number(groups.hours ?? "0") * 3600 +
+    Number(groups.minutes ?? "0") * 60 +
+    Number(groups.seconds ?? "0")
   );
 };
 

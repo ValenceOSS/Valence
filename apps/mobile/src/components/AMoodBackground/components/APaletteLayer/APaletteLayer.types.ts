@@ -1,4 +1,4 @@
-import type { ALight } from '@ValenceMobile/components/AMoodBackground/AMoodBackground.types';
+import type { ALight } from "@ValenceMobile/components/AMoodBackground/AMoodBackground.types";
 
 type APaletteLayerProps = {
   palette: readonly ALight[];

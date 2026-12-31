@@ -1,7 +1,7 @@
-import { folderOfSeriesKey } from '@ValenceServer/library/folderOfSeriesKey';
-import { dirname } from 'node:path';
-import type { HeldEpisode, HeldInLibrary } from '@ValenceContracts/schemas/MediaRequest';
-import type { SeriesFile } from '@ValenceServer/requests/catalogue/SeriesFile';
+import { folderOfSeriesKey } from "@ValenceServer/library/folderOfSeriesKey";
+import { dirname } from "node:path";
+import type { HeldEpisode, HeldInLibrary } from "@ValenceContracts/schemas/MediaRequest";
+import type { SeriesFile } from "@ValenceServer/requests/catalogue/SeriesFile";
 
 /**
  * Every episode the files hold, a double episode counting as each of the episodes it spans, each
@@ -69,7 +69,7 @@ const heldInLibraryOf = (
   const seriesId =
     mostCommon(here.map((file) => file.seriesId)) ?? mostCommon(files.map((file) => file.seriesId));
   const kept = here.filter((file) => file.seriesId === seriesId);
-  const key = kept[0]?.seriesKey ?? '';
+  const key = kept[0]?.seriesKey ?? "";
   const folder = keepsShowsTogether ? folderOfSeriesKey(key) : null;
   const seasons = [...new Set(kept.map((file) => file.season))].toSorted(
     (left, right) => left - right,

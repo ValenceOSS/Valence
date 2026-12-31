@@ -1,17 +1,17 @@
-import { describe, expect, it } from 'vitest';
-import { StreamsAnswerSchema } from './StreamsAnswerSchema';
+import { describe, expect, it } from "vitest";
+import { StreamsAnswerSchema } from "./StreamsAnswerSchema";
 
-describe('StreamsAnswerSchema', () => {
-  it('fills in what a source did not say about a stream', () => {
+describe("StreamsAnswerSchema", () => {
+  it("fills in what a source did not say about a stream", () => {
     expect(
       StreamsAnswerSchema.parse({
-        streams: [{ key: 'a', name: 'Film.2001.1080p', isReady: true }],
+        streams: [{ key: "a", name: "Film.2001.1080p", isReady: true }],
       }),
     ).toEqual({
       streams: [
         {
-          key: 'a',
-          name: 'Film.2001.1080p',
+          key: "a",
+          name: "Film.2001.1080p",
           infoHash: null,
           isReady: true,
           sizeBytes: null,
@@ -21,12 +21,12 @@ describe('StreamsAnswerSchema', () => {
     });
   });
 
-  it('refuses two streams under one key', () => {
+  it("refuses two streams under one key", () => {
     expect(
       StreamsAnswerSchema.safeParse({
         streams: [
-          { key: 'a', name: 'One', isReady: true },
-          { key: 'a', name: 'Two', isReady: false },
+          { key: "a", name: "One", isReady: true },
+          { key: "a", name: "Two", isReady: false },
         ],
       }).success,
     ).toBe(false);

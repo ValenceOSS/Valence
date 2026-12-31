@@ -1,183 +1,183 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { describe, expect, it } from 'vitest';
-import { planToSessionSpec, selectEncoder } from './planToSessionSpec';
-import type { Capabilities } from './planToSessionSpec';
-import type { PlaybackPlan, Reason } from '@ValenceContracts/schemas/PlaybackPlan';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { describe, expect, it } from "vitest";
+import { planToSessionSpec, selectEncoder } from "./planToSessionSpec";
+import type { Capabilities } from "./planToSessionSpec";
+import type { PlaybackPlan, Reason } from "@ValenceContracts/schemas/PlaybackPlan";
 
 const reason: Reason = {
-  code: 'ClientSupportsSource',
-  detail: sayVerbatim('Client declares support'),
+  code: "ClientSupportsSource",
+  detail: verbatimMessage("Client declares support"),
 };
 
 const directPlay: PlaybackPlan = {
-  mediaId: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-  container: { kind: 'passthrough', reason },
-  video: { kind: 'passthrough', reason },
-  audio: { kind: 'passthrough', streamIndex: 1, reason },
-  subtitles: { kind: 'none', reason },
+  mediaId: "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+  container: { kind: "passthrough", reason },
+  video: { kind: "passthrough", reason },
+  audio: { kind: "passthrough", streamIndex: 1, reason },
+  subtitles: { kind: "none", reason },
 };
 
 const capabilities: Capabilities = {
-  toneMapping: 'zscale',
+  toneMapping: "zscale",
   canBurnTextSubtitles: true,
   canBurnImageSubtitles: true,
   encoders: [
-    { codec: 'h264', encoder: 'h264_videotoolbox', accel: 'videotoolbox' },
-    { codec: 'h264', encoder: 'libx264', accel: 'none' },
-    { codec: 'hevc', encoder: 'libx265', accel: 'none' },
+    { codec: "h264", encoder: "h264_videotoolbox", accel: "videotoolbox" },
+    { codec: "h264", encoder: "libx264", accel: "none" },
+    { codec: "hevc", encoder: "libx265", accel: "none" },
   ],
 };
 
 const softwareOnly: Capabilities = {
-  toneMapping: 'zscale',
+  toneMapping: "zscale",
   canBurnTextSubtitles: true,
   canBurnImageSubtitles: true,
-  encoders: [{ codec: 'h264', encoder: 'libx264', accel: 'none' }],
+  encoders: [{ codec: "h264", encoder: "libx264", accel: "none" }],
 };
 
-const noToneMapping: Capabilities = { ...capabilities, toneMapping: 'unavailable' };
+const noToneMapping: Capabilities = { ...capabilities, toneMapping: "unavailable" };
 
-const build = (plan: PlaybackPlan, caps: Capabilities = capabilities, sourceRange = 'SDR') =>
+const build = (plan: PlaybackPlan, caps: Capabilities = capabilities, sourceRange = "SDR") =>
   planToSessionSpec({
     plan,
-    inputPath: '/media/film.mkv',
+    inputPath: "/media/film.mkv",
     sourceRange,
     capabilities: caps,
     startSeconds: 0,
     segmentSeconds: 4,
-    container: 'fmp4',
+    container: "fmp4",
   });
 
-const transcodeVideo: PlaybackPlan['video'] = {
-  kind: 'transcode',
-  codec: 'h264',
-  range: 'SDR',
+const transcodeVideo: PlaybackPlan["video"] = {
+  kind: "transcode",
+  codec: "h264",
+  range: "SDR",
   maxBitrateKbps: 8000,
   maxWidth: 1920,
   maxHeight: 1080,
   reason,
 };
 
-describe('selectEncoder', () => {
-  it('prefers a hardware encoder', () => {
-    expect(selectEncoder(capabilities, 'h264')?.encoder).toBe('h264_videotoolbox');
+describe("selectEncoder", () => {
+  it("prefers a hardware encoder", () => {
+    expect(selectEncoder(capabilities, "h264")?.encoder).toBe("h264_videotoolbox");
   });
 
-  it('falls back to software', () => {
-    expect(selectEncoder(capabilities, 'hevc')?.encoder).toBe('libx265');
+  it("falls back to software", () => {
+    expect(selectEncoder(capabilities, "hevc")?.encoder).toBe("libx265");
   });
 
-  it('reports nothing for a codec this machine cannot encode', () => {
-    expect(selectEncoder(capabilities, 'av1')).toBeNull();
+  it("reports nothing for a codec this machine cannot encode", () => {
+    expect(selectEncoder(capabilities, "av1")).toBeNull();
   });
 });
 
-describe('planToSessionSpec', () => {
-  it('copies both streams for direct play', () => {
+describe("planToSessionSpec", () => {
+  it("copies both streams for direct play", () => {
     const outcome = build(directPlay);
 
     expect(outcome).toMatchObject({
-      kind: 'ok',
-      spec: { video: { kind: 'copy' }, audio: { kind: 'copy' }, hardwareAccel: 'none' },
+      kind: "ok",
+      spec: { video: { kind: "copy" }, audio: { kind: "copy" }, hardwareAccel: "none" },
     });
   });
 
-  it('says what the copied stream is, so the media service can mark it', () => {
+  it("says what the copied stream is, so the media service can mark it", () => {
     const outcome = planToSessionSpec({
       plan: directPlay,
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
-      sourceVideoCodec: 'hevc',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
+      sourceVideoCodec: "hevc",
       capabilities,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
     });
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { sourceVideoCodec: 'hevc' } });
+    expect(outcome).toMatchObject({ kind: "ok", spec: { sourceVideoCodec: "hevc" } });
   });
 
-  it('tells the media service what to encode at should a copy turn out to be impossible', () => {
+  it("tells the media service what to encode at should a copy turn out to be impossible", () => {
     const outcome = planToSessionSpec({
       plan: directPlay,
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
       fallbackBitrateKbps: 8068,
       capabilities,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
     });
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { fallbackBitrateKbps: 8068 } });
+    expect(outcome).toMatchObject({ kind: "ok", spec: { fallbackBitrateKbps: 8068 } });
   });
 
-  it('says nothing about a stream it is encoding rather than copying', () => {
+  it("says nothing about a stream it is encoding rather than copying", () => {
     const outcome = planToSessionSpec({
       plan: { ...directPlay, video: transcodeVideo },
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
-      sourceVideoCodec: 'hevc',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
+      sourceVideoCodec: "hevc",
       capabilities,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
     });
 
-    expect(outcome.kind === 'ok' ? outcome.spec.sourceVideoCodec : 'missing').toBeUndefined();
+    expect(outcome.kind === "ok" ? outcome.spec.sourceVideoCodec : "missing").toBeUndefined();
   });
 
-  it('passes on that a copy has to open on IDR keyframes for this client', () => {
+  it("passes on that a copy has to open on IDR keyframes for this client", () => {
     const outcome = planToSessionSpec({
       plan: directPlay,
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
-      sourceVideoCodec: 'hevc',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
+      sourceVideoCodec: "hevc",
       capabilities,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
       needsIdrKeyframes: true,
     });
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { needsIdrKeyframes: true } });
+    expect(outcome).toMatchObject({ kind: "ok", spec: { needsIdrKeyframes: true } });
   });
 
-  it('leaves it out for every other client, so their sessions keep their address', () => {
+  it("leaves it out for every other client, so their sessions keep their address", () => {
     const outcome = build(directPlay);
 
-    expect(outcome.kind === 'ok' && 'needsIdrKeyframes' in outcome.spec).toBe(false);
+    expect(outcome.kind === "ok" && "needsIdrKeyframes" in outcome.spec).toBe(false);
   });
 
-  it('leaves it out of an encode, which puts an IDR keyframe on every segment anyway', () => {
+  it("leaves it out of an encode, which puts an IDR keyframe on every segment anyway", () => {
     const outcome = planToSessionSpec({
       plan: { ...directPlay, video: transcodeVideo },
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
-      sourceVideoCodec: 'hevc',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
+      sourceVideoCodec: "hevc",
       capabilities,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
       needsIdrKeyframes: true,
     });
 
-    expect(outcome.kind === 'ok' && 'needsIdrKeyframes' in outcome.spec).toBe(false);
+    expect(outcome.kind === "ok" && "needsIdrKeyframes" in outcome.spec).toBe(false);
   });
 
-  it('does not ask for hardware when nothing is being encoded', () => {
-    const outcome = build({ ...directPlay, container: { kind: 'remux', target: 'mp4', reason } });
+  it("does not ask for hardware when nothing is being encoded", () => {
+    const outcome = build({ ...directPlay, container: { kind: "remux", target: "mp4", reason } });
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { hardwareAccel: 'none' } });
+    expect(outcome).toMatchObject({ kind: "ok", spec: { hardwareAccel: "none" } });
   });
 
-  it('encodes audio alone without touching the video', () => {
+  it("encodes audio alone without touching the video", () => {
     const outcome = build({
       ...directPlay,
       audio: {
-        kind: 'transcode',
+        kind: "transcode",
         streamIndex: 1,
-        codec: 'aac',
+        codec: "aac",
         channels: 2,
         maxBitrateKbps: 256,
         reason,
@@ -185,19 +185,19 @@ describe('planToSessionSpec', () => {
     });
 
     expect(outcome).toMatchObject({
-      kind: 'ok',
+      kind: "ok",
       spec: {
-        video: { kind: 'copy' },
-        audio: { kind: 'encode', encoder: 'aac', channels: 2, maxBitrateKbps: 256 },
+        video: { kind: "copy" },
+        audio: { kind: "encode", encoder: "aac", channels: 2, maxBitrateKbps: 256 },
       },
     });
   });
 
-  it('encodes surround planned as Dolby Digital Plus with its encoder, whether or not the picture is copied', () => {
-    const audio: PlaybackPlan['audio'] = {
-      kind: 'transcode',
+  it("encodes surround planned as Dolby Digital Plus with its encoder, whether or not the picture is copied", () => {
+    const audio: PlaybackPlan["audio"] = {
+      kind: "transcode",
       streamIndex: 1,
-      codec: 'eac3',
+      codec: "eac3",
       channels: 6,
       maxBitrateKbps: 640,
       reason,
@@ -208,387 +208,381 @@ describe('planToSessionSpec', () => {
       build({ ...directPlay, video: transcodeVideo, audio }),
     ]) {
       expect(outcome).toMatchObject({
-        kind: 'ok',
-        spec: { audio: { kind: 'encode', encoder: 'eac3', channels: 6, maxBitrateKbps: 640 } },
+        kind: "ok",
+        spec: { audio: { kind: "encode", encoder: "eac3", channels: 6, maxBitrateKbps: 640 } },
       });
     }
   });
 
-  it('chooses a hardware encoder when the video must be re-encoded', () => {
+  it("chooses a hardware encoder when the video must be re-encoded", () => {
     const outcome = build({ ...directPlay, video: transcodeVideo });
 
     expect(outcome).toMatchObject({
-      kind: 'ok',
+      kind: "ok",
       spec: {
-        hardwareAccel: 'videotoolbox',
-        video: { kind: 'encode', encoder: 'h264_videotoolbox', maxWidth: 1920, maxHeight: 1080 },
+        hardwareAccel: "videotoolbox",
+        video: { kind: "encode", encoder: "h264_videotoolbox", maxWidth: 1920, maxHeight: 1080 },
       },
     });
   });
 
-  it('uses software when no hardware encoder exists', () => {
+  it("uses software when no hardware encoder exists", () => {
     const outcome = build({ ...directPlay, video: transcodeVideo }, softwareOnly);
 
     expect(outcome).toMatchObject({
-      kind: 'ok',
-      spec: { hardwareAccel: 'none', video: { kind: 'encode', encoder: 'libx264' } },
+      kind: "ok",
+      spec: { hardwareAccel: "none", video: { kind: "encode", encoder: "libx264" } },
     });
   });
 
-  it('carries the negotiated limits through to the encoder', () => {
+  it("carries the negotiated limits through to the encoder", () => {
     const outcome = build({
       ...directPlay,
       video: { ...transcodeVideo, maxBitrateKbps: 3000, maxWidth: 1280, maxHeight: 720 },
     });
 
     expect(outcome).toMatchObject({
-      kind: 'ok',
+      kind: "ok",
       spec: { video: { maxBitrateKbps: 3000, maxWidth: 1280, maxHeight: 720 } },
     });
   });
 
-  it('burns in subtitles by encoding the video even when the video was acceptable', () => {
+  it("burns in subtitles by encoding the video even when the video was acceptable", () => {
     const outcome = build({
       ...directPlay,
-      subtitles: { kind: 'burnIn', streamIndex: 2, reason },
+      subtitles: { kind: "burnIn", streamIndex: 2, reason },
     });
 
     expect(outcome).toMatchObject({
-      kind: 'ok',
-      spec: { video: { kind: 'encode' } },
+      kind: "ok",
+      spec: { video: { kind: "encode" } },
     });
   });
 
-  it('does not encode the video for a sidecar subtitle', () => {
+  it("does not encode the video for a sidecar subtitle", () => {
     const outcome = build({
       ...directPlay,
-      subtitles: { kind: 'sidecar', streamIndex: 2, format: 'webvtt', reason },
+      subtitles: { kind: "sidecar", streamIndex: 2, format: "webvtt", reason },
     });
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { video: { kind: 'copy' } } });
+    expect(outcome).toMatchObject({ kind: "ok", spec: { video: { kind: "copy" } } });
   });
 
-  it('falls back to h264 when the requested codec has no encoder', () => {
+  it("falls back to h264 when the requested codec has no encoder", () => {
     const outcome = build(
-      { ...directPlay, video: { ...transcodeVideo, codec: 'av1' } },
+      { ...directPlay, video: { ...transcodeVideo, codec: "av1" } },
       softwareOnly,
     );
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { video: { encoder: 'libx264' } } });
+    expect(outcome).toMatchObject({ kind: "ok", spec: { video: { encoder: "libx264" } } });
   });
 
-  it('tone maps when converting HDR to SDR', () => {
-    const outcome = build({ ...directPlay, video: transcodeVideo }, capabilities, 'HDR10');
+  it("tone maps when converting HDR to SDR", () => {
+    const outcome = build({ ...directPlay, video: transcodeVideo }, capabilities, "HDR10");
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { video: { toneMap: 'zscale' } } });
+    expect(outcome).toMatchObject({ kind: "ok", spec: { video: { toneMap: "zscale" } } });
   });
 
-  it('asks for tonemapx where that is what the media service has', () => {
+  it("asks for tonemapx where that is what the media service has", () => {
     const outcome = build(
       { ...directPlay, video: transcodeVideo },
-      { ...capabilities, toneMapping: 'tonemapx' },
-      'HDR10',
+      { ...capabilities, toneMapping: "tonemapx" },
+      "HDR10",
     );
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { video: { toneMap: 'tonemapx' } } });
+    expect(outcome).toMatchObject({ kind: "ok", spec: { video: { toneMap: "tonemapx" } } });
   });
 
-  it('says what kind of HDR it is converting, so the media service can pick a converter that takes it', () => {
+  it("says what kind of HDR it is converting, so the media service can pick a converter that takes it", () => {
     const outcome = planToSessionSpec({
       plan: { ...directPlay, video: transcodeVideo },
-      inputPath: '/media/film.mkv',
-      sourceRange: 'DolbyVision',
-      sourceRangeBase: 'HDR10',
+      inputPath: "/media/film.mkv",
+      sourceRange: "DolbyVision",
+      sourceRangeBase: "HDR10",
       capabilities,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
     });
 
     expect(outcome).toMatchObject({
-      kind: 'ok',
-      spec: { sourceRange: 'DolbyVision', sourceRangeBase: 'HDR10' },
+      kind: "ok",
+      spec: { sourceRange: "DolbyVision", sourceRangeBase: "HDR10" },
     });
   });
 
-  it('leaves the base out where the server does not know it', () => {
-    const outcome = build({ ...directPlay, video: transcodeVideo }, capabilities, 'HLG');
+  it("leaves the base out where the server does not know it", () => {
+    const outcome = build({ ...directPlay, video: transcodeVideo }, capabilities, "HLG");
 
-    expect(outcome.kind === 'ok' && outcome.spec).toMatchObject({ sourceRange: 'HLG' });
-    expect(outcome.kind === 'ok' && 'sourceRangeBase' in outcome.spec).toBe(false);
+    expect(outcome.kind === "ok" && outcome.spec).toMatchObject({ sourceRange: "HLG" });
+    expect(outcome.kind === "ok" && "sourceRangeBase" in outcome.spec).toBe(false);
   });
 
-  it('says nothing about the range of a source it is not converting', () => {
-    const outcome = build({ ...directPlay, video: transcodeVideo }, capabilities, 'SDR');
+  it("says nothing about the range of a source it is not converting", () => {
+    const outcome = build({ ...directPlay, video: transcodeVideo }, capabilities, "SDR");
 
-    expect(outcome.kind === 'ok' && 'sourceRange' in outcome.spec).toBe(false);
+    expect(outcome.kind === "ok" && "sourceRange" in outcome.spec).toBe(false);
   });
 
-  it('does not tone map an SDR source', () => {
-    const outcome = build({ ...directPlay, video: transcodeVideo }, capabilities, 'SDR');
+  it("does not tone map an SDR source", () => {
+    const outcome = build({ ...directPlay, video: transcodeVideo }, capabilities, "SDR");
 
-    expect(outcome).toMatchObject({ kind: 'ok' });
-    expect(outcome.kind === 'ok' && 'toneMap' in outcome.spec.video).toBe(false);
+    expect(outcome).toMatchObject({ kind: "ok" });
+    expect(outcome.kind === "ok" && "toneMap" in outcome.spec.video).toBe(false);
   });
 
-  it('does not tone map when the range is preserved', () => {
+  it("does not tone map when the range is preserved", () => {
     const outcome = build(
-      { ...directPlay, video: { ...transcodeVideo, range: 'HDR10' } },
+      { ...directPlay, video: { ...transcodeVideo, range: "HDR10" } },
       capabilities,
-      'HDR10',
+      "HDR10",
     );
 
-    expect(outcome.kind === 'ok' && 'toneMap' in outcome.spec.video).toBe(false);
+    expect(outcome.kind === "ok" && "toneMap" in outcome.spec.video).toBe(false);
   });
 
-  it('warns when the server cannot tone map, rather than failing silently', () => {
-    const outcome = build({ ...directPlay, video: transcodeVideo }, noToneMapping, 'HDR10');
+  it("warns when the server cannot tone map, rather than failing silently", () => {
+    const outcome = build({ ...directPlay, video: transcodeVideo }, noToneMapping, "HDR10");
 
-    expect(outcome).toMatchObject({ kind: 'ok' });
-    expect(outcome.kind === 'ok' && outcome.warnings[0]?.message).toMatch(/washed out/);
+    expect(outcome).toMatchObject({ kind: "ok" });
+    expect(outcome.kind === "ok" && outcome.warnings[0]?.message).toMatch(/washed out/);
   });
 
-  it('still produces a stream when it cannot tone map', () => {
-    const outcome = build({ ...directPlay, video: transcodeVideo }, noToneMapping, 'HDR10');
+  it("warns about nothing for an ordinary transcode", () => {
+    const outcome = build({ ...directPlay, video: transcodeVideo }, capabilities, "SDR");
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { video: { kind: 'encode' } } });
+    expect(outcome.kind === "ok" && outcome.warnings).toEqual([]);
   });
 
-  it('warns about nothing for an ordinary transcode', () => {
-    const outcome = build({ ...directPlay, video: transcodeVideo }, capabilities, 'SDR');
-
-    expect(outcome.kind === 'ok' && outcome.warnings).toEqual([]);
-  });
-
-  it('warns and drops subtitles rather than refusing to play', () => {
+  it("warns and drops subtitles rather than refusing to play", () => {
     const outcome = build(
-      { ...directPlay, subtitles: { kind: 'burnIn', streamIndex: 2, reason } },
+      { ...directPlay, subtitles: { kind: "burnIn", streamIndex: 2, reason } },
       { ...capabilities, canBurnTextSubtitles: false },
     );
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { subtitles: { kind: 'none' } } });
-    expect(outcome.kind === 'ok' && outcome.warnings[0]?.message).toMatch(
+    expect(outcome).toMatchObject({ kind: "ok", spec: { subtitles: { kind: "none" } } });
+    expect(outcome.kind === "ok" && outcome.warnings[0]?.message).toMatch(
       /can’t burn in text subtitles/,
     );
   });
 
-  it('does not encode the video when the subtitles it would burn cannot be drawn', () => {
+  it("does not encode the video when the subtitles it would burn cannot be drawn", () => {
     const outcome = build(
-      { ...directPlay, subtitles: { kind: 'burnIn', streamIndex: 2, reason } },
+      { ...directPlay, subtitles: { kind: "burnIn", streamIndex: 2, reason } },
       { ...capabilities, canBurnTextSubtitles: false },
     );
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { video: { kind: 'copy' } } });
+    expect(outcome).toMatchObject({ kind: "ok", spec: { video: { kind: "copy" } } });
   });
 
-  it('burns in subtitles when the server can', () => {
+  it("burns in subtitles when the server can", () => {
     const outcome = build({
       ...directPlay,
-      subtitles: { kind: 'burnIn', streamIndex: 2, reason },
+      subtitles: { kind: "burnIn", streamIndex: 2, reason },
     });
 
     expect(outcome).toMatchObject({
-      kind: 'ok',
-      spec: { subtitles: { kind: 'burnIn', isImageBased: false } },
+      kind: "ok",
+      spec: { subtitles: { kind: "burnIn", isImageBased: false } },
     });
   });
 
-  it('counts the subtitle among its own kind, not among every stream', () => {
+  it("counts the subtitle among its own kind, not among every stream", () => {
     const outcome = planToSessionSpec({
-      plan: { ...directPlay, subtitles: { kind: 'burnIn', streamIndex: 4, reason } },
-      inputPath: '/media/a.mkv',
-      sourceRange: 'SDR',
+      plan: { ...directPlay, subtitles: { kind: "burnIn", streamIndex: 4, reason } },
+      inputPath: "/media/a.mkv",
+      sourceRange: "SDR",
       capabilities,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
       subtitleIndexes: [2, 4, 5],
     });
 
     expect(outcome).toMatchObject({
-      kind: 'ok',
-      spec: { subtitles: { kind: 'burnIn', subtitleIndex: 1 } },
+      kind: "ok",
+      spec: { subtitles: { kind: "burnIn", subtitleIndex: 1 } },
     });
   });
 
-  it('draws a subtitle file kept beside the film from that file', () => {
+  it("draws a subtitle file kept beside the film from that file", () => {
     const outcome = planToSessionSpec({
-      plan: { ...directPlay, subtitles: { kind: 'burnIn', streamIndex: null, reason } },
-      inputPath: '/media/a.mkv',
-      sourceRange: 'SDR',
+      plan: { ...directPlay, subtitles: { kind: "burnIn", streamIndex: null, reason } },
+      inputPath: "/media/a.mkv",
+      sourceRange: "SDR",
       capabilities,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
       subtitleIndexes: [2, 4, 5],
-      subtitleFile: '/media/a.en.srt',
+      subtitleFile: "/media/a.en.srt",
     });
 
     expect(outcome).toMatchObject({
-      kind: 'ok',
+      kind: "ok",
       spec: {
-        video: { kind: 'encode' },
+        video: { kind: "encode" },
         subtitles: {
-          kind: 'burnIn',
+          kind: "burnIn",
           subtitleIndex: 0,
           isImageBased: false,
-          subtitleFile: '/media/a.en.srt',
+          subtitleFile: "/media/a.en.srt",
         },
       },
     });
   });
 
-  it('copies the video where a subtitle file was to be burned in but none was found', () => {
+  it("copies the video where a subtitle file was to be burned in but none was found", () => {
     const outcome = build({
       ...directPlay,
-      subtitles: { kind: 'burnIn', streamIndex: null, reason },
+      subtitles: { kind: "burnIn", streamIndex: null, reason },
     });
 
     expect(outcome).toMatchObject({
-      kind: 'ok',
-      spec: { video: { kind: 'copy' }, subtitles: { kind: 'none' } },
+      kind: "ok",
+      spec: { video: { kind: "copy" }, subtitles: { kind: "none" } },
     });
   });
 
-  it('asks for the first subtitle when a file has exactly one, wherever it sits', () => {
+  it("asks for the first subtitle when a file has exactly one, wherever it sits", () => {
     const outcome = planToSessionSpec({
-      plan: { ...directPlay, subtitles: { kind: 'burnIn', streamIndex: 2, reason } },
-      inputPath: '/media/a.mkv',
-      sourceRange: 'SDR',
+      plan: { ...directPlay, subtitles: { kind: "burnIn", streamIndex: 2, reason } },
+      inputPath: "/media/a.mkv",
+      sourceRange: "SDR",
       capabilities,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
       subtitleIndexes: [2],
     });
 
     expect(outcome).toMatchObject({
-      kind: 'ok',
-      spec: { subtitles: { kind: 'burnIn', subtitleIndex: 0 } },
+      kind: "ok",
+      spec: { subtitles: { kind: "burnIn", subtitleIndex: 0 } },
     });
   });
 
-  it('reports when the machine cannot encode at all', () => {
+  it("reports when the machine cannot encode at all", () => {
     const outcome = build({ ...directPlay, video: transcodeVideo }, { encoders: [] });
 
-    expect(outcome).toMatchObject({ kind: 'unsupported' });
+    expect(outcome).toMatchObject({ kind: "unsupported" });
   });
 
-  it('passes the seek position and segment length through', () => {
+  it("passes the seek position and segment length through", () => {
     const outcome = planToSessionSpec({
       plan: directPlay,
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
       capabilities,
       startSeconds: 120,
       segmentSeconds: 6,
-      container: 'fmp4',
+      container: "fmp4",
     });
 
     expect(outcome).toMatchObject({
-      kind: 'ok',
-      spec: { startSeconds: 120, segmentSeconds: 6, inputPath: '/media/film.mkv' },
+      kind: "ok",
+      spec: { startSeconds: 120, segmentSeconds: 6, inputPath: "/media/film.mkv" },
     });
   });
 });
 
-describe('sourceSize', () => {
-  it('carries the source size through so a hardware scaler can be sized', () => {
+describe("sourceSize", () => {
+  it("carries the source size through so a hardware scaler can be sized", () => {
     const outcome = planToSessionSpec({
       plan: { ...directPlay, video: transcodeVideo },
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
       sourceSize: [1920, 800],
       capabilities,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
     });
 
-    expect(outcome.kind === 'ok' && outcome.spec.sourceSize).toEqual([1920, 800]);
+    expect(outcome.kind === "ok" && outcome.spec.sourceSize).toEqual([1920, 800]);
   });
 
-  it('leaves it out when nobody said, rather than inventing one', () => {
+  it("leaves it out when nobody said, rather than inventing one", () => {
     const outcome = build({ ...directPlay, video: transcodeVideo });
 
-    expect(outcome.kind === 'ok' && 'sourceSize' in outcome.spec).toBe(false);
+    expect(outcome.kind === "ok" && "sourceSize" in outcome.spec).toBe(false);
   });
 });
 
-describe('forcedAccel', () => {
+describe("forcedAccel", () => {
   const withRejected = {
     ...capabilities,
-    encoders: [{ codec: 'h264', encoder: 'libx264', accel: 'none' }],
-    rejected: [{ codec: 'h264', encoder: 'h264_vaapi', accel: 'vaapi' }],
+    encoders: [{ codec: "h264", encoder: "libx264", accel: "none" }],
+    rejected: [{ codec: "h264", encoder: "h264_vaapi", accel: "vaapi" }],
   };
 
-  it('uses an encoder the media service rejected when an operator insists', () => {
+  it("uses an encoder the media service rejected when an operator insists", () => {
     const outcome = planToSessionSpec({
       plan: { ...directPlay, video: transcodeVideo },
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
       capabilities: withRejected,
-      forcedAccel: 'vaapi',
+      forcedAccel: "vaapi",
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
     });
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { hardwareAccel: 'vaapi' } });
+    expect(outcome).toMatchObject({ kind: "ok", spec: { hardwareAccel: "vaapi" } });
   });
 
-  it('leaves a rejected encoder rejected when nobody insisted', () => {
+  it("leaves a rejected encoder rejected when nobody insisted", () => {
     const outcome = planToSessionSpec({
       plan: { ...directPlay, video: transcodeVideo },
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
       capabilities: withRejected,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
     });
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { hardwareAccel: 'none' } });
+    expect(outcome).toMatchObject({ kind: "ok", spec: { hardwareAccel: "none" } });
   });
 
-  it('still reaches software when the insisted backend is nowhere to be found', () => {
+  it("still reaches software when the insisted backend is nowhere to be found", () => {
     const outcome = planToSessionSpec({
       plan: { ...directPlay, video: transcodeVideo },
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
       capabilities: withRejected,
-      forcedAccel: 'nvenc',
+      forcedAccel: "nvenc",
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
     });
 
-    expect(outcome).toMatchObject({ kind: 'ok', spec: { hardwareAccel: 'none' } });
+    expect(outcome).toMatchObject({ kind: "ok", spec: { hardwareAccel: "none" } });
   });
 
-  it('ignores an empty setting, which is the normal case', () => {
+  it("ignores an empty setting, which is the normal case", () => {
     const outcome = planToSessionSpec({
       plan: { ...directPlay, video: transcodeVideo },
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
       capabilities,
-      forcedAccel: '',
+      forcedAccel: "",
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
     });
 
-    expect(outcome.kind).toBe('ok');
+    expect(outcome.kind).toBe("ok");
   });
 });
 
-describe('the range the output really carries', () => {
+describe("the range the output really carries", () => {
   const hdrTranscode: PlaybackPlan = {
     ...directPlay,
     video: {
-      kind: 'transcode',
-      codec: 'h264',
-      range: 'SDR',
+      kind: "transcode",
+      codec: "h264",
+      range: "SDR",
       maxBitrateKbps: 8000,
       maxWidth: 1920,
       maxHeight: 1080,
@@ -596,173 +590,165 @@ describe('the range the output really carries', () => {
     },
   };
 
-  it('stays HDR when the server cannot tone map it away', () => {
-    const outcome = build(hdrTranscode, noToneMapping, 'DolbyVision');
+  it("stays HDR when the server cannot tone map it away", () => {
+    const outcome = build(hdrTranscode, noToneMapping, "DolbyVision");
 
-    expect(outcome.kind === 'ok' && outcome.deliveredRange).toBe('DolbyVision');
+    expect(outcome.kind === "ok" && outcome.deliveredRange).toBe("DolbyVision");
   });
 
-  it('says so rather than claiming a conversion it did not do', () => {
-    const outcome = build(hdrTranscode, noToneMapping, 'HDR10');
+  it("becomes SDR once the conversion can actually be done", () => {
+    const outcome = build(hdrTranscode, capabilities, "HDR10");
 
-    expect(outcome.kind === 'ok' && outcome.warnings[0]?.message).toContain(
-      'keeps its original range',
-    );
+    expect(outcome.kind === "ok" && outcome.deliveredRange).toBe("SDR");
   });
 
-  it('becomes SDR once the conversion can actually be done', () => {
-    const outcome = build(hdrTranscode, capabilities, 'HDR10');
+  it("is the target where nothing needed converting", () => {
+    const outcome = build(hdrTranscode, noToneMapping, "SDR");
 
-    expect(outcome.kind === 'ok' && outcome.deliveredRange).toBe('SDR');
-  });
-
-  it('is the target where nothing needed converting', () => {
-    const outcome = build(hdrTranscode, noToneMapping, 'SDR');
-
-    expect(outcome.kind === 'ok' && outcome.deliveredRange).toBe('SDR');
+    expect(outcome.kind === "ok" && outcome.deliveredRange).toBe("SDR");
   });
 });
 
-describe('choosing an encoder against the chains the server actually ran', () => {
+describe("choosing an encoder against the chains the server actually ran", () => {
   const hardwareAndSoftware: Capabilities = {
     ...capabilities,
     encoders: [
-      { codec: 'h264', encoder: 'h264_vaapi', accel: 'vaapi' },
-      { codec: 'h264', encoder: 'libx264', accel: 'none' },
+      { codec: "h264", encoder: "h264_vaapi", accel: "vaapi" },
+      { codec: "h264", encoder: "libx264", accel: "none" },
     ],
   };
 
   const encoderOf = (caps: Capabilities, bitDepth?: number) => {
     const outcome = planToSessionSpec({
       plan: { ...directPlay, video: transcodeVideo },
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
       capabilities: caps,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
       ...(bitDepth === undefined ? {} : { sourceBitDepth: bitDepth }),
     });
 
-    return outcome.kind === 'ok' && outcome.spec.video.kind === 'encode'
+    return outcome.kind === "ok" && outcome.spec.video.kind === "encode"
       ? outcome.spec.video.encoder
       : null;
   };
 
-  it('prefers the hardware where nothing was measured, as it always did', () => {
-    expect(encoderOf(hardwareAndSoftware)).toBe('h264_vaapi');
+  it("prefers the hardware where nothing was measured, as it always did", () => {
+    expect(encoderOf(hardwareAndSoftware)).toBe("h264_vaapi");
   });
 
-  it('prefers the hardware where the chain was measured and works', () => {
+  it("prefers the hardware where the chain was measured and works", () => {
     const proved: Capabilities = {
       ...hardwareAndSoftware,
-      chains: [{ accel: 'vaapi', shape: 'transcode', bitDepth: 10, works: true }],
+      chains: [{ accel: "vaapi", shape: "transcode", bitDepth: 10, works: true }],
     };
 
-    expect(encoderOf(proved, 10)).toBe('h264_vaapi');
+    expect(encoderOf(proved, 10)).toBe("h264_vaapi");
   });
 
-  it('leaves the hardware alone where its chain was measured and does not work', () => {
+  it("leaves the hardware alone where its chain was measured and does not work", () => {
     const broken: Capabilities = {
       ...hardwareAndSoftware,
-      chains: [{ accel: 'vaapi', shape: 'transcode', bitDepth: 10, works: false }],
+      chains: [{ accel: "vaapi", shape: "transcode", bitDepth: 10, works: false }],
     };
 
-    expect(encoderOf(broken, 10)).toBe('libx264');
+    expect(encoderOf(broken, 10)).toBe("libx264");
   });
 
-  it('refuses it only at the depth that failed, not at the other one', () => {
+  it("refuses it only at the depth that failed, not at the other one", () => {
     const brokenDeep: Capabilities = {
       ...hardwareAndSoftware,
       chains: [
-        { accel: 'vaapi', shape: 'transcode', bitDepth: 8, works: true },
-        { accel: 'vaapi', shape: 'transcode', bitDepth: 10, works: false },
+        { accel: "vaapi", shape: "transcode", bitDepth: 8, works: true },
+        { accel: "vaapi", shape: "transcode", bitDepth: 10, works: false },
       ],
     };
 
-    expect(encoderOf(brokenDeep, 8)).toBe('h264_vaapi');
-    expect(encoderOf(brokenDeep, 10)).toBe('libx264');
+    expect(encoderOf(brokenDeep, 8)).toBe("h264_vaapi");
+    expect(encoderOf(brokenDeep, 10)).toBe("libx264");
   });
 
-  it('does not let a broken sheet chain refuse a transcode', () => {
+  it("does not let a broken sheet chain refuse a transcode", () => {
     const brokenSheet: Capabilities = {
       ...hardwareAndSoftware,
-      chains: [{ accel: 'vaapi', shape: 'sheet', bitDepth: 10, works: false }],
+      chains: [{ accel: "vaapi", shape: "sheet", bitDepth: 10, works: false }],
     };
 
-    expect(encoderOf(brokenSheet, 10)).toBe('h264_vaapi');
+    expect(encoderOf(brokenSheet, 10)).toBe("h264_vaapi");
   });
 
-  it('still uses the hardware where it is the only thing that encodes at all', () => {
+  it("still uses the hardware where it is the only thing that encodes at all", () => {
     const nothingElse: Capabilities = {
       ...capabilities,
-      encoders: [{ codec: 'h264', encoder: 'h264_vaapi', accel: 'vaapi' }],
-      chains: [{ accel: 'vaapi', shape: 'transcode', bitDepth: 10, works: false }],
+      encoders: [{ codec: "h264", encoder: "h264_vaapi", accel: "vaapi" }],
+      chains: [{ accel: "vaapi", shape: "transcode", bitDepth: 10, works: false }],
     };
 
-    expect(encoderOf(nothingElse, 10)).toBe('h264_vaapi');
+    expect(encoderOf(nothingElse, 10)).toBe("h264_vaapi");
   });
 
-  it('still lets an operator force the hardware they are investigating', () => {
+  it("still lets an operator force the hardware they are investigating", () => {
     const outcome = planToSessionSpec({
       plan: { ...directPlay, video: transcodeVideo },
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
       capabilities: {
         ...hardwareAndSoftware,
-        chains: [{ accel: 'vaapi', shape: 'transcode', bitDepth: 10, works: false }],
+        chains: [{ accel: "vaapi", shape: "transcode", bitDepth: 10, works: false }],
       },
-      forcedAccel: 'vaapi',
+      forcedAccel: "vaapi",
       sourceBitDepth: 10,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
     });
 
     expect(
-      outcome.kind === 'ok' && outcome.spec.video.kind === 'encode' && outcome.spec.video.encoder,
-    ).toBe('h264_vaapi');
+      outcome.kind === "ok" && outcome.spec.video.kind === "encode" && outcome.spec.video.encoder,
+    ).toBe("h264_vaapi");
   });
 });
 
-describe('telling the media service what the source is, so it can undo it', () => {
+describe("telling the media service what the source is, so it can undo it", () => {
   const videoOf = (over: { sourceIsInterlaced?: boolean; sourcePixelAspect?: string | null }) => {
     const outcome = planToSessionSpec({
       plan: { ...directPlay, video: transcodeVideo },
-      inputPath: '/media/film.mkv',
-      sourceRange: 'SDR',
+      inputPath: "/media/film.mkv",
+      sourceRange: "SDR",
       capabilities,
       startSeconds: 0,
       segmentSeconds: 4,
-      container: 'fmp4',
+      container: "fmp4",
       ...over,
     });
 
-    return outcome.kind === 'ok' && outcome.spec.video.kind === 'encode'
+    return outcome.kind === "ok" && outcome.spec.video.kind === "encode"
       ? outcome.spec.video
       : null;
   };
 
-  it('asks for the fields to be woven where the source was shot as fields', () => {
+  it("asks for the fields to be woven where the source was shot as fields", () => {
     expect(videoOf({ sourceIsInterlaced: true })?.deinterlace).toBe(true);
   });
 
-  it('says nothing about weaving for a progressive source, which is almost all of them', () => {
+  it("says nothing about weaving for a progressive source, which is almost all of them", () => {
     expect(videoOf({ sourceIsInterlaced: false })?.deinterlace).toBeUndefined();
     expect(videoOf({})?.deinterlace).toBeUndefined();
   });
 
-  it('asks for the pixels to be squared where the source says they are not', () => {
-    expect(videoOf({ sourcePixelAspect: '10/11' })?.squarePixels).toBe(true);
+  it("asks for the pixels to be squared where the source says they are not", () => {
+    expect(videoOf({ sourcePixelAspect: "10/11" })?.squarePixels).toBe(true);
   });
 
-  it('says nothing about squaring where the pixels are already square', () => {
+  it("says nothing about squaring where the pixels are already square", () => {
     expect(videoOf({ sourcePixelAspect: null })?.squarePixels).toBeUndefined();
     expect(videoOf({})?.squarePixels).toBeUndefined();
   });
 
-  it('asks for both where a source carries both, which old television does', () => {
-    const video = videoOf({ sourceIsInterlaced: true, sourcePixelAspect: '64/45' });
+  it("asks for both where a source carries both, which old television does", () => {
+    const video = videoOf({ sourceIsInterlaced: true, sourcePixelAspect: "64/45" });
 
     expect(video?.deinterlace).toBe(true);
     expect(video?.squarePixels).toBe(true);

@@ -1,4 +1,4 @@
-import type { ToneMappingCheck } from './ToneMappingCheck';
+import type { ToneMappingCheck } from "./ToneMappingCheck";
 
 type ConfigProbe<Config> = (config: Config) => Promise<boolean>;
 

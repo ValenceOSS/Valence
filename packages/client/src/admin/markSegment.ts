@@ -1,8 +1,8 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { SegmentMarkerListSchema } from '@ValenceContracts/schemas/SegmentMarker';
-import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
-import type { SegmentMarkerList, SegmentSpan } from '@ValenceContracts/schemas/SegmentMarker';
-import { say } from '@ValenceI18n/say';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { SegmentMarkerListSchema } from "@ValenceContracts/schemas/SegmentMarker";
+import type { SegmentKind } from "@ValenceContracts/schemas/MediaSegment";
+import type { SegmentMarkerList, SegmentSpan } from "@ValenceContracts/schemas/SegmentMarker";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Sets by hand where a file's intro, recap, credits or preview runs, or that it has none, on the
@@ -25,14 +25,14 @@ const markSegment = async (
     await changeOnServer(
       `/api/media/${mediaId}/segments/markers/${kind}`,
       {
-        method: 'PUT',
+        method: "PUT",
         json: {
           span:
             span === null ? null : { startSeconds: span.startSeconds, endSeconds: span.endSeconds },
           isWholeSeason,
         },
       },
-      say('client.admin.markSegment.theMarkerCouldNotBeSaved'),
+      t("client.admin.markSegment.theMarkerCouldNotBeSaved"),
     ),
   );
 

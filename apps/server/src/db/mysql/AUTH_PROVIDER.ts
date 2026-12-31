@@ -1,3 +1,3 @@
-const AUTH_PROVIDER = 'mysql';
+const AUTH_PROVIDER = "mysql";
 
 export { AUTH_PROVIDER };

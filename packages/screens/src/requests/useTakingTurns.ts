@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 /**
  * Counts up on a steady beat while there is more than one thing to take turns between, so a caller

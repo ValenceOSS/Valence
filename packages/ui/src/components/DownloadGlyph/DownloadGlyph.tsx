@@ -1,7 +1,7 @@
-import { Download as DownloadIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
+import { Download as DownloadIcon } from "@keyline-icons/react";
+import { Icon } from "@ValenceUI/Icon";
 
-const ARROW = 'absolute inset-x-0 h-4 [clip-path:inset(0_0_33.333%_0)] [&>svg]:block';
+const ARROW = "absolute inset-x-0 h-4 [clip-path:inset(0_0_33.333%_0)] [&>svg]:block";
 
 /**
  * The download mark split along the line between its arrow and its tray, so that pointing at the
@@ -27,6 +27,6 @@ const DownloadGlyph = () => (
   </span>
 );
 
-DownloadGlyph.displayName = 'DownloadGlyph';
+DownloadGlyph.displayName = "DownloadGlyph";
 
 export { DownloadGlyph };

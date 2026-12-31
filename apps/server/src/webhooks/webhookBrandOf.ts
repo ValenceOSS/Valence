@@ -1,5 +1,5 @@
-import { say } from '@ValenceI18n/say';
-import type { WebhookBrand } from './WebhookBrand';
+import { t } from "@ValenceI18n/t";
+import type { WebhookBrand } from "./WebhookBrand";
 
 /**
  * How the server signs its webhook messages: by the name and accent its administrator gave it under
@@ -23,13 +23,13 @@ const webhookBrandOf = (
   const parsed = URL.parse(address);
 
   return {
-    name: brand.name ?? say('common.valence'),
+    name: brand.name ?? t("common.valence"),
     url:
-      parsed === null || (parsed.protocol !== 'https:' && parsed.protocol !== 'http:')
+      parsed === null || (parsed.protocol !== "https:" && parsed.protocol !== "http:")
         ? null
         : parsed.origin,
     iconUrl:
-      parsed === null || parsed.protocol !== 'https:'
+      parsed === null || parsed.protocol !== "https:"
         ? null
         : new URL(logo ?? `/icon.png?v=${encodeURIComponent(version)}`, parsed).toString(),
     accent: brand.accent === null ? null : Number.parseInt(brand.accent.slice(1), 16),

@@ -1,9 +1,9 @@
-import { upsert } from '@ValenceDatabase/upsert';
-import { randomUUID } from 'node:crypto';
-import { and, desc, eq } from 'drizzle-orm';
-import { continueWatchingDismissal, watchProgress } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { WatchProgressService } from './WatchProgressService';
+import { upsert } from "@ValenceDatabase/upsert";
+import { randomUUID } from "node:crypto";
+import { and, desc, eq } from "drizzle-orm";
+import { continueWatchingDismissal, watchProgress } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { WatchProgressService } from "./WatchProgressService";
 
 /**
  * Where each profile has got to in each item, and what they took off continue watching since, held

@@ -1,7 +1,7 @@
-import { boundedAnswer } from '@ValenceServer/linking/boundedAnswer';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { say } from '@ValenceI18n/say';
+import { boundedAnswer } from "@ValenceServer/linking/boundedAnswer";
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Why a linked server refused something, in the words it gave, or that it could not be done where
@@ -10,7 +10,7 @@ import { say } from '@ValenceI18n/say';
  * @param answered - The refusal, as it came back.
  * @returns Why.
  */
-const saidOfRefusal = async (answered: Response | null): Promise<Said> => {
+const saidOfRefusal = async (answered: Response | null): Promise<Message> => {
   const body =
     answered === null
       ? null
@@ -22,8 +22,8 @@ const saidOfRefusal = async (answered: Response | null): Promise<Said> => {
   return refusal.success
     ? { code: refusal.data.code, message: refusal.data.error, values: refusal.data.values }
     : {
-        code: 'error.linking.thatServerCouldNotBeReached',
-        message: say('error.linking.thatServerCouldNotBeReached'),
+        code: "error.linking.thatServerCouldNotBeReached",
+        message: t("error.linking.thatServerCouldNotBeReached"),
         values: {},
       };
 };

@@ -1,14 +1,15 @@
-import { useQuery } from '@tanstack/react-query';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { useHasLinkedServers } from '@ValenceClient/linking/useHasLinkedServers';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { useProfileSetting } from '@ValenceScreens/profiles/useProfileSetting';
-import { STILL_WATCHING_CHOICES } from '@ValenceClient/profiles/STILL_WATCHING_CHOICES';
-import { STILL_WATCHING_OFF } from '@ValenceContracts/schemas/StillWatching';
-import { say } from '@ValenceI18n/say';
+import { useQuery } from "@tanstack/react-query";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { useHasLinkedServers } from "@ValenceClient/linking/useHasLinkedServers";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useProfileSetting } from "@ValenceScreens/profiles/useProfileSetting";
+import { STILL_WATCHING_CHOICES } from "@ValenceClient/profiles/STILL_WATCHING_CHOICES";
+import { STILL_WATCHING_OFF } from "@ValenceContracts/schemas/StillWatching";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What happens while the profile watching watches, wherever it does: how patient Valence is about
@@ -18,70 +19,92 @@ import { say } from '@ValenceI18n/say';
 const WhileWatchingRows = () => {
   const profile = useQuery(profileQueries.watching()).data ?? null;
   const keep = useProfileSetting();
-  const canSkipIntros = useServerHas('playback.skipsIntros') === true;
+  const canShowOnScreen = useServerHas("playback.onScreen") === true;
+  const canSkipIntros = useServerHas("playback.skipsIntros") === true;
   const hasLinkedServers = useHasLinkedServers();
 
   return (
     <>
-      <SettingRow
-        title={say('common.askIfYouAreStillWatching')}
-        description={say('screens.accountArea.short.stillWatching')}
+      <ListRow
+        title={t("common.askIfYouAreStillWatching")}
+        description={t("screens.accountArea.short.stillWatching")}
       >
-        <SegmentedRow
+        <ToggleGroup
           size="sm"
-          fills
+          fill
           className="w-64 max-w-full"
-          tone="accent"
-          label={say('common.askIfYouAreStillWatching')}
-          items={STILL_WATCHING_CHOICES}
+          label={t("common.askIfYouAreStillWatching")}
           value={
             profile === null || profile.askStillWatchingAfter === STILL_WATCHING_OFF
-              ? 'off'
+              ? "off"
               : profile.askStillWatchingAfter.toString()
           }
-          onSelect={(chosen) => {
-            keep({ askStillWatchingAfter: chosen === 'off' ? STILL_WATCHING_OFF : Number(chosen) });
+          onValueChange={(chosen) => {
+            keep({ askStillWatchingAfter: chosen === "off" ? STILL_WATCHING_OFF : Number(chosen) });
           }}
-        />
-      </SettingRow>
+        >
+          {STILL_WATCHING_CHOICES.map((one) => (
+            <Toggle key={one.id} value={one.id}>
+              {one.label}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+      </ListRow>
 
       {hasLinkedServers ? (
-        <SettingRow
-          title={say('screens.accountArea.profileSettings.preferTheBestCopy')}
-          description={say('screens.accountArea.short.bestVersion')}
+        <ListRow
+          title={t("screens.accountArea.profileSettings.preferTheBestCopy")}
+          description={t("screens.accountArea.short.bestVersion")}
         >
           <Switch
-            label={say('screens.accountArea.profileSettings.preferTheBestCopy')}
-            isLabelHidden
-            isOn={profile?.prefersBestCopy ?? false}
+            label={t("screens.accountArea.profileSettings.preferTheBestCopy")}
+            hideLabel
+            checked={profile?.prefersBestCopy ?? false}
             disabled={profile === null}
-            onToggle={() => {
+            onCheckedChange={() => {
               keep({ prefersBestCopy: !(profile?.prefersBestCopy ?? false) });
             }}
           />
-        </SettingRow>
+        </ListRow>
       ) : null}
 
       {canSkipIntros ? (
-        <SettingRow
-          title={say('screens.accountArea.profileSettings.skipIntrosAutomatically')}
-          description={say('screens.accountArea.short.skipIntros')}
+        <ListRow
+          title={t("screens.accountArea.profileSettings.skipIntrosAutomatically")}
+          description={t("screens.accountArea.short.skipIntros")}
         >
           <Switch
-            label={say('screens.accountArea.profileSettings.skipIntrosAutomatically')}
-            isLabelHidden
-            isOn={profile?.skipsIntros ?? false}
+            label={t("screens.accountArea.profileSettings.skipIntrosAutomatically")}
+            hideLabel
+            checked={profile?.skipsIntros ?? false}
             disabled={profile === null}
-            onToggle={() => {
+            onCheckedChange={() => {
               keep({ skipsIntros: !(profile?.skipsIntros ?? false) });
             }}
           />
-        </SettingRow>
+        </ListRow>
+      ) : null}
+
+      {canShowOnScreen ? (
+        <ListRow
+          title={t("common.whosOnScreen")}
+          description={t("common.whosOnScreen.showWhenPaused")}
+        >
+          <Switch
+            label={t("common.whosOnScreen")}
+            hideLabel
+            checked={profile?.showsOnScreen ?? true}
+            disabled={profile === null}
+            onCheckedChange={() => {
+              keep({ showsOnScreen: !(profile?.showsOnScreen ?? true) });
+            }}
+          />
+        </ListRow>
       ) : null}
     </>
   );
 };
 
-WhileWatchingRows.displayName = 'WhileWatchingRows';
+WhileWatchingRows.displayName = "WhileWatchingRows";
 
 export { WhileWatchingRows };

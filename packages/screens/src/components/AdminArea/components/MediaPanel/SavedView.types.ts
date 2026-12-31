@@ -1,4 +1,4 @@
-import type { ListPlace } from './MediaPanel.types';
+import type { ListPlace } from "./MediaPanel.types";
 
 type SavedView = { name: string; place: ListPlace };
 

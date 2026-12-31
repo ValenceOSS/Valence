@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import type { Notification } from '@ValenceContracts/schemas/Notification';
-import { NotificationList } from '@ValenceScreens/components/NotificationBell/components/NotificationList/NotificationList';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { nothing } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing';
-import type { NotificationsPictureProps } from './NotificationsPicture.types';
+import { useState } from "react";
+import type { Notification } from "@ValenceContracts/schemas/Notification";
+import { NotificationList } from "@ValenceScreens/components/NotificationBell/components/NotificationList/NotificationList";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
+import type { NotificationsPictureProps } from "./NotificationsPicture.types";
 
 const MINUTE = 60_000;
 
@@ -18,11 +18,11 @@ const notificationsAt = (now: number, hasArrived: boolean): Notification[] => [
   ...(hasArrived
     ? [
         {
-          id: '00000000-0000-4000-8000-0000000000e1',
-          event: 'party.invited' as const,
-          title: sayVerbatim('Ruth started a party'),
-          body: sayVerbatim('Paper Moons, starting now for everyone'),
-          link: '/party',
+          id: "00000000-0000-4000-8000-0000000000e1",
+          event: "party.invited" as const,
+          title: verbatimMessage("Ruth started a party"),
+          body: verbatimMessage("Paper Moons, starting now for everyone"),
+          link: "/party",
           picture: null,
           createdAt: new Date(now).toISOString(),
           readAt: null,
@@ -30,21 +30,21 @@ const notificationsAt = (now: number, hasArrived: boolean): Notification[] => [
       ]
     : []),
   {
-    id: '00000000-0000-4000-8000-0000000000e2',
-    event: 'media.added',
-    title: sayVerbatim('New episode'),
-    body: sayVerbatim('The Lantern Keepers S2 E5 is ready'),
-    link: '/shows',
+    id: "00000000-0000-4000-8000-0000000000e2",
+    event: "media.added",
+    title: verbatimMessage("New episode"),
+    body: verbatimMessage("The Lantern Keepers S2 E5 is ready"),
+    link: "/shows",
     picture: null,
     createdAt: new Date(now - 4 * MINUTE).toISOString(),
     readAt: null,
   },
   {
-    id: '00000000-0000-4000-8000-0000000000e3',
-    event: 'requests.available',
-    title: sayVerbatim('Your request arrived'),
-    body: sayVerbatim('Harbour Lights (2024) was added'),
-    link: '/films',
+    id: "00000000-0000-4000-8000-0000000000e3",
+    event: "requests.available",
+    title: verbatimMessage("Your request arrived"),
+    body: verbatimMessage("Harbour Lights (2024) was added"),
+    link: "/films",
     picture: null,
     createdAt: new Date(now - 120 * MINUTE).toISOString(),
     readAt: new Date(now - 60 * MINUTE).toISOString(),
@@ -74,6 +74,6 @@ const NotificationsPicture = ({ isActed = false }: NotificationsPictureProps) =>
   );
 };
 
-NotificationsPicture.displayName = 'NotificationsPicture';
+NotificationsPicture.displayName = "NotificationsPicture";
 
 export { NotificationsPicture };

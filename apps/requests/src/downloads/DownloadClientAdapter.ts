@@ -1,16 +1,16 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import type { QueuedDownloadState } from '@ValenceContracts/schemas/DownloadQueue';
-import type { TorrentFile } from '@ValenceRequests/downloads/TorrentFile';
-import type { TorrentLayout } from '@ValenceRequests/downloads/TorrentLayout';
-import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { QueuedDownloadState } from "@ValenceContracts/schemas/DownloadQueue";
+import type { TorrentFile } from "@ValenceRequests/downloads/TorrentFile";
+import type { TorrentLayout } from "@ValenceRequests/downloads/TorrentLayout";
+import type { ReleaseFile } from "@ValenceRequests/indexers/ReleaseFile";
 
 type ClientItem = {
   remoteId: string;
   title: string;
   state: QueuedDownloadState;
-  phase?: 'remote' | 'local' | null;
+  phase?: "remote" | "local" | null;
   sharerQueue?: { place: number | null } | null;
-  problem: Said | null;
+  problem: Message | null;
   progress: number;
   sizeBytes: number | null;
   doneBytes: number | null;

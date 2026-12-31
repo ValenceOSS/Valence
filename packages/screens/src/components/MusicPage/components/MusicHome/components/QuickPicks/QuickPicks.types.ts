@@ -1,4 +1,4 @@
-import type { MusicView } from '@ValenceClient/music/musicView';
+import type { MusicView } from "@ValenceClient/music/musicView";
 
 type QuickPick = {
   key: string;

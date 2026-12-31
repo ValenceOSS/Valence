@@ -1,4 +1,4 @@
-import type { EditorsPlaylist } from '@ValenceContracts/schemas/MusicEditors';
+import type { EditorsPlaylist } from "@ValenceContracts/schemas/MusicEditors";
 
 type EditorsArtworkProps = {
   playlist: EditorsPlaylist;

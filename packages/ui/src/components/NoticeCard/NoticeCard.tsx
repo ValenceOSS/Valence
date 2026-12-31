@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { Info as InfoIcon, TriangleAlert as WarningIcon, X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { StatusRing } from '@ValenceUI/StatusRing';
-import { cn } from '@ValenceUI/cn';
-import type { NoticeCardProps, NoticeTone } from './NoticeCard.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { useEffect, useRef, useState } from "react";
+import { Info as InfoIcon, TriangleAlert as WarningIcon, X as XIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { StatusRing } from "@ValenceUI/StatusRing";
+import { cn } from "@ValenceUI/cn";
+import type { NoticeCardProps, NoticeTone } from "./NoticeCard.types";
+import { t } from "@ValenceI18n/t";
 
 const SECOND_MS = 1000;
 
@@ -20,15 +19,15 @@ const SECOND_MS = 1000;
  */
 const markOf = (tone: NoticeTone) => {
   switch (tone) {
-    case 'worked':
+    case "worked":
       return <StatusRing status="done" size={20} />;
-    case 'working':
+    case "working":
       return <StatusRing status="running" size={20} />;
-    case 'failed':
+    case "failed":
       return <StatusRing status="failed" size={20} />;
-    case 'warning':
+    case "warning":
       return <Icon of={WarningIcon} size={18} className="text-highlight" />;
-    case 'info':
+    case "info":
       return <Icon of={InfoIcon} size={18} tone="muted" />;
   }
 };
@@ -66,7 +65,7 @@ const NoticeCard = ({
   const [left, setLeft] = useState(countdown?.seconds ?? 0);
   const [isPaused, setIsPaused] = useState(false);
   const shell = useRef<HTMLDivElement>(null);
-  const isDanger = tone === 'failed';
+  const isDanger = tone === "failed";
   const seconds = countdown?.seconds;
 
   useEffect(() => {
@@ -74,7 +73,7 @@ const NoticeCard = ({
   }, [seconds, tone]);
 
   useEffect(() => {
-    const stack = shell.current?.closest('[data-sonner-toaster]') ?? shell.current;
+    const stack = shell.current?.closest("[data-sonner-toaster]") ?? shell.current;
 
     if (countdown === undefined || stack === null) {
       return undefined;
@@ -90,14 +89,14 @@ const NoticeCard = ({
       setIsPaused(document.hidden);
     };
 
-    stack.addEventListener('pointerenter', pause);
-    stack.addEventListener('pointerleave', resume);
-    document.addEventListener('visibilitychange', follow);
+    stack.addEventListener("pointerenter", pause);
+    stack.addEventListener("pointerleave", resume);
+    document.addEventListener("visibilitychange", follow);
 
     return () => {
-      stack.removeEventListener('pointerenter', pause);
-      stack.removeEventListener('pointerleave', resume);
-      document.removeEventListener('visibilitychange', follow);
+      stack.removeEventListener("pointerenter", pause);
+      stack.removeEventListener("pointerleave", resume);
+      document.removeEventListener("visibilitychange", follow);
     };
   }, [countdown]);
 
@@ -122,9 +121,9 @@ const NoticeCard = ({
       <div
         ref={shell}
         className={cn(
-          'mx-auto flex w-fit max-w-[min(30rem,calc(100vw-2rem))] items-center gap-2.5 rounded-full border py-1.5 pe-1.5 ps-3.5 text-text',
-          'border-[var(--menu-line)] bg-surface-raised shadow-[var(--shadow-overlay)]',
-          isDanger && 'border-danger/30',
+          "mx-auto flex w-fit max-w-[min(30rem,calc(100vw-2rem))] items-center gap-2.5 rounded-full border py-1.5 pe-1.5 ps-3.5 text-text",
+          "border-[var(--menu-line)] bg-surface-raised shadow-[var(--shadow-overlay)]",
+          isDanger && "border-danger/30",
         )}
       >
         <span className="flex shrink-0 items-center [&_svg]:size-4">{markOf(tone)}</span>
@@ -155,7 +154,7 @@ const NoticeCard = ({
           size="xs"
           isIconOnly
           isPill
-          label={say('common.dismiss')}
+          label={t("common.dismiss")}
           onClick={onDismiss}
           className="shrink-0"
         >
@@ -169,10 +168,10 @@ const NoticeCard = ({
     <div
       ref={shell}
       className={cn(
-        'flex w-[min(26rem,calc(100vw-2rem))] flex-col rounded-2xl border p-1',
-        'border-[var(--menu-line)] bg-[var(--frame-card)] shadow-[var(--shadow-overlay)]',
-        '[background-image:linear-gradient(var(--frame-card),var(--frame-card))] [background-color:var(--color-surface)]',
-        isDanger && 'border-danger/30',
+        "flex w-[min(26rem,calc(100vw-2rem))] flex-col rounded-2xl border p-1",
+        "border-[var(--menu-line)] bg-[var(--frame-card)] shadow-[var(--shadow-overlay)]",
+        "[background-image:linear-gradient(var(--frame-card),var(--frame-card))] [background-color:var(--color-surface)]",
+        isDanger && "border-danger/30",
       )}
     >
       <div className="valence-card-face text-text">
@@ -206,7 +205,7 @@ const NoticeCard = ({
             variant="subtle"
             size="xs"
             isIconOnly
-            label={say('common.dismiss')}
+            label={t("common.dismiss")}
             onClick={onDismiss}
             className="-mt-0.5 shrink-0"
           >
@@ -223,9 +222,9 @@ const NoticeCard = ({
             <span />
           ) : (
             <p className="text-text-muted">
-              {countdown.lead ?? say('ui.noticeCard.thisWillCloseIn')}{' '}
-              <span className={cn('tabular-nums', isDanger ? 'text-danger' : 'text-text')}>
-                {sayCount('common.count.seconds', left)}
+              {countdown.lead ?? t("ui.noticeCard.thisWillCloseIn")}{" "}
+              <span className={cn("tabular-nums", isDanger ? "text-danger" : "text-text")}>
+                {t("common.count.seconds", { count: left })}
               </span>
             </p>
           )}
@@ -248,6 +247,6 @@ const NoticeCard = ({
   );
 };
 
-NoticeCard.displayName = 'NoticeCard';
+NoticeCard.displayName = "NoticeCard";
 
 export { NoticeCard };

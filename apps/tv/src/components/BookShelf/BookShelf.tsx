@@ -1,13 +1,13 @@
-import { memo } from 'react';
-import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { BookTile } from '@ValenceTv/components/BookTile/BookTile';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { BookShelfProps } from './BookShelf.types';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { memo } from "react";
+import { seriesAuthors } from "@ValenceClient/books/seriesAuthors";
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import { BookTile } from "@ValenceTv/components/BookTile/BookTile";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { BookShelfProps } from "./BookShelf.types";
+import { t } from "@ValenceI18n/t";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const IN_VIEW = 8;
 
@@ -35,12 +35,12 @@ const BookShelfRow = ({ title, books, onOpen, onOpenSeries, onFocus }: BookShelf
         windowSize={3}
         removeClippedSubviews={false}
         data={books}
-        keyExtractor={(item) => ('series' in item ? `series:${item.series.name}` : item.book.id)}
+        keyExtractor={(item) => ("series" in item ? `series:${item.series.name}` : item.book.id)}
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.inside}
         style={styles.row}
         renderItem={({ item }) => {
-          if ('series' in item) {
+          if ("series" in item) {
             const { series } = item;
             const [first] = series.books;
 
@@ -48,9 +48,9 @@ const BookShelfRow = ({ title, books, onOpen, onOpenSeries, onFocus }: BookShelf
               <BookTile
                 book={first}
                 name={series.name}
-                detail={seriesAuthors(series).join(', ')}
+                detail={seriesAuthors(series).join(", ")}
                 count={series.books.length}
-                countLabel={sayCount('common.count.books', series.books.length)}
+                countLabel={t("common.count.books", { count: series.books.length })}
                 onPress={() => {
                   onOpenSeries?.(series);
                 }}
@@ -76,7 +76,7 @@ const BookShelfRow = ({ title, books, onOpen, onOpenSeries, onFocus }: BookShelf
 
 const BookShelf = memo(BookShelfRow);
 
-BookShelf.displayName = 'BookShelf';
+BookShelf.displayName = "BookShelf";
 
 const styles = StyleSheet.create({
   shelf: { gap: tokens.space.xs },
@@ -84,10 +84,10 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },
-  row: { overflow: 'visible' },
+  row: { overflow: "visible" },
   inside: {
     paddingHorizontal: tokens.space.edge,
     paddingVertical: tokens.space.md,

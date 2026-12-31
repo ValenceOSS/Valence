@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const TONE_MAPPINGS = ['tonemapx', 'libplacebo', 'zscale', 'unavailable'] as const;
+const TONE_MAPPINGS = ["tonemapx", "libplacebo", "zscale", "unavailable"] as const;
 
 const ToneMappingSchema = z.enum(TONE_MAPPINGS);
 

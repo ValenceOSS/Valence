@@ -1,4 +1,4 @@
-import type { Requester } from '@ValenceContracts/schemas/MediaRequest';
+import type { Requester } from "@ValenceContracts/schemas/MediaRequest";
 
 type Me = { accountId: string; profileId: string | null };
 
@@ -10,7 +10,7 @@ type Me = { accountId: string; profileId: string | null };
  * @param me - Who is looking, where anybody is.
  * @returns Whether it was them.
  */
-const isMyAsk = (asker: Pick<Requester, 'id' | 'askingProfile'>, me: Me | null): boolean => {
+const isMyAsk = (asker: Pick<Requester, "id" | "askingProfile">, me: Me | null): boolean => {
   if (me === null || asker.id !== me.accountId) {
     return false;
   }

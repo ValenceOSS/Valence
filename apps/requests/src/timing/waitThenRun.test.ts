@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
-import { waitThenRun } from './waitThenRun';
+import { describe, expect, it, vi } from "vitest";
+import { waitThenRun } from "./waitThenRun";
 
-describe('waitThenRun', () => {
-  it('runs once the time has passed, unless stopped first', () => {
+describe("waitThenRun", () => {
+  it("runs once the time has passed, unless stopped first", () => {
     vi.useFakeTimers();
 
     const ran = vi.fn();

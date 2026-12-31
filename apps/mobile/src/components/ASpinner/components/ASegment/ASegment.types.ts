@@ -1,4 +1,4 @@
-import type { Animated } from 'react-native';
+import type { Animated } from "react-native";
 
 type ASegmentProps = {
   glow: Animated.Value | Animated.AnimatedInterpolation<number>;

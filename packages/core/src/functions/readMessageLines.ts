@@ -1,5 +1,5 @@
-import { readMarks } from '@ValenceCore/functions/readMarks';
-import type { MessageLine } from '@ValenceCore/functions/readMarks.types';
+import { readMarks } from "@ValenceCore/functions/readMarks";
+import type { MessageLine } from "@ValenceCore/functions/readMarks.types";
 
 /**
  * Reads a short message a line at a time, the way a chat app such as Discord does: a line opening
@@ -10,15 +10,15 @@ import type { MessageLine } from '@ValenceCore/functions/readMarks.types';
  * @returns Its lines, each saying what kind it is.
  */
 const readMessageLines = (text: string): MessageLine[] =>
-  text.split('\n').map((line) => {
+  text.split("\n").map((line) => {
     const quoted = /^>\s?(.*)$/u.exec(line);
     const listed = /^[-*]\s+(.*)$/u.exec(line);
 
     return quoted !== null
-      ? { kind: 'quote', marks: readMarks(quoted[1] ?? '') }
+      ? { kind: "quote", marks: readMarks(quoted[1] ?? "") }
       : listed !== null
-        ? { kind: 'item', marks: readMarks(listed[1] ?? '') }
-        : { kind: 'line', marks: readMarks(line) };
+        ? { kind: "item", marks: readMarks(listed[1] ?? "") }
+        : { kind: "line", marks: readMarks(line) };
   });
 
 export { readMessageLines };

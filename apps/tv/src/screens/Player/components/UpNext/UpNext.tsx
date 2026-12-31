@@ -1,20 +1,19 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
-import { useRemote } from '@ValenceTv/remote/useRemote';
-import type { HWEvent } from 'react-native';
-import { SkipForward, X } from '@keyline-icons/react-native';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { nameTheNextEpisode } from '@ValenceClient/playback/nameTheNextEpisode';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { UpNextProps } from './UpNext.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Animated, Easing, StyleSheet, Text, View } from "react-native";
+import { useRemote } from "@ValenceTv/remote/useRemote";
+import type { HWEvent } from "react-native";
+import { SkipForward, X } from "@keyline-icons/react-native";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { nameTheNextEpisode } from "@ValenceClient/playback/nameTheNextEpisode";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { UpNextProps } from "./UpNext.types";
+import { t } from "@ValenceI18n/t";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { giveFocusTo } from "@ValenceTv/navigation/giveFocusTo";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const STILL = { width: 560, height: 315 };
 
@@ -53,12 +52,12 @@ const UpNext = ({ episode, isAsking, offer, onPlay, onStay }: UpNextProps) => {
   const [arriving] = useState(() => new Animated.Value(STARTS_AT));
   const playRef = useRef<View>(null);
   const creditsRef = useRef<View>(null);
-  const holder = useRef<'play' | 'credits' | null>(null);
-  const wanted = useRef<'play' | 'credits'>('play');
+  const holder = useRef<"play" | "credits" | null>(null);
+  const wanted = useRef<"play" | "credits">("play");
   const reclaiming = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const sendTheRemote = useCallback(() => {
-    giveFocusTo((wanted.current === 'play' ? playRef : creditsRef).current);
+    giveFocusTo((wanted.current === "play" ? playRef : creditsRef).current);
   }, []);
 
   const reclaim = useCallback(() => {
@@ -75,7 +74,7 @@ const UpNext = ({ episode, isAsking, offer, onPlay, onStay }: UpNextProps) => {
     }, RECLAIMS_AFTER_MS);
   }, [sendTheRemote]);
 
-  const holdTheRemote = useCallback((button: 'play' | 'credits') => {
+  const holdTheRemote = useCallback((button: "play" | "credits") => {
     holder.current = button;
     wanted.current = button;
   }, []);
@@ -83,10 +82,10 @@ const UpNext = ({ episode, isAsking, offer, onPlay, onStay }: UpNextProps) => {
   const hearRemote = useCallback(
     (event: HWEvent) => {
       const heading =
-        event.eventType === 'right' || event.eventType === 'swipeRight'
-          ? 'credits'
-          : event.eventType === 'left' || event.eventType === 'swipeLeft'
-            ? 'play'
+        event.eventType === "right" || event.eventType === "swipeRight"
+          ? "credits"
+          : event.eventType === "left" || event.eventType === "swipeLeft"
+            ? "play"
             : null;
 
       if (heading === null) {
@@ -103,7 +102,7 @@ const UpNext = ({ episode, isAsking, offer, onPlay, onStay }: UpNextProps) => {
   useRemote(hearRemote);
 
   const loseTheRemote = useCallback(
-    (button: 'play' | 'credits') => {
+    (button: "play" | "credits") => {
       if (holder.current === button) {
         holder.current = null;
       }
@@ -159,7 +158,7 @@ const UpNext = ({ episode, isAsking, offer, onPlay, onStay }: UpNextProps) => {
         <View style={[STILL, styles.still]}>
           <Artwork
             path={
-              episode.hasBackdrop ? artworkUrl(episode.id, 'backdrop', { size: 'medium' }) : null
+              episode.hasBackdrop ? artworkUrl(episode.id, "backdrop", { size: "medium" }) : null
             }
             style={STILL}
           />
@@ -178,11 +177,11 @@ const UpNext = ({ episode, isAsking, offer, onPlay, onStay }: UpNextProps) => {
 
         <View style={styles.heading}>
           <Text style={styles.label}>
-            {isAsking ? say('common.areYouStillWatching') : say('common.nextEpisode')}
+            {isAsking ? t("common.areYouStillWatching") : t("common.nextEpisode")}
           </Text>
           {isCounting && isStill ? (
             <Text style={styles.label}>
-              {sayCount('common.startsInCountSeconds', Math.ceil(offer.secondsLeft))}
+              {t("common.startsInCountSeconds", { count: Math.ceil(offer.secondsLeft) })}
             </Text>
           ) : null}
         </View>
@@ -193,9 +192,7 @@ const UpNext = ({ episode, isAsking, offer, onPlay, onStay }: UpNextProps) => {
         <View style={styles.actions}>
           <View style={styles.action}>
             <Button
-              label={
-                isAsking ? say('tv.player.upNext.keepWatching') : say('common.playNextEpisode')
-              }
+              label={isAsking ? t("tv.player.upNext.keepWatching") : t("common.playNextEpisode")}
               icon={SkipForward}
               variant="confirm"
               size="md"
@@ -203,27 +200,27 @@ const UpNext = ({ episode, isAsking, offer, onPlay, onStay }: UpNextProps) => {
               hasPreferredFocus
               ref={playRef}
               onFocus={() => {
-                holdTheRemote('play');
+                holdTheRemote("play");
               }}
               onBlur={() => {
-                loseTheRemote('play');
+                loseTheRemote("play");
               }}
               onPress={onPlay}
             />
           </View>
           <View style={styles.action}>
             <Button
-              label={isAsking ? say('common.cancel') : say('common.watchCredits')}
+              label={isAsking ? t("common.cancel") : t("common.watchCredits")}
               {...(isAsking ? { icon: X } : {})}
               variant="overlay"
               size="md"
               isWide
               ref={creditsRef}
               onFocus={() => {
-                holdTheRemote('credits');
+                holdTheRemote("credits");
               }}
               onBlur={() => {
-                loseTheRemote('credits');
+                loseTheRemote("credits");
               }}
               onPress={onStay}
             />
@@ -234,18 +231,18 @@ const UpNext = ({ episode, isAsking, offer, onPlay, onStay }: UpNextProps) => {
   );
 };
 
-UpNext.displayName = 'UpNext';
+UpNext.displayName = "UpNext";
 
 const styles = StyleSheet.create({
   card: {
-    position: 'absolute',
+    position: "absolute",
     right: tokens.space.edge,
     bottom: tokens.space.xl * 2 + tokens.space.lg,
     width: STILL.width,
   },
-  still: { borderRadius: tokens.radii.lg, marginBottom: tokens.space.sm, overflow: 'hidden' },
+  still: { borderRadius: tokens.radii.lg, marginBottom: tokens.space.sm, overflow: "hidden" },
   bar: {
-    position: 'absolute',
+    position: "absolute",
     left: 0,
     right: 0,
     bottom: 0,
@@ -253,11 +250,11 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.scrim,
   },
   counted: {
-    height: '100%',
+    height: "100%",
     backgroundColor: tokens.colours.onScrim,
-    transformOrigin: 'left center',
+    transformOrigin: "left center",
   },
-  heading: { flexDirection: 'row', justifyContent: 'space-between', gap: tokens.space.sm },
+  heading: { flexDirection: "row", justifyContent: "space-between", gap: tokens.space.sm },
   label: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
@@ -267,10 +264,10 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   action: { flex: 1 },
-  actions: { flexDirection: 'row', gap: tokens.space.sm, marginTop: tokens.space.sm },
+  actions: { flexDirection: "row", gap: tokens.space.sm, marginTop: tokens.space.sm },
 });
 
 export { UpNext };

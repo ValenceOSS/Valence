@@ -1,5 +1,5 @@
-import { extname } from 'node:path';
-import { SIDECAR_EXTENSIONS } from '@ValenceServer/library/SIDECAR_EXTENSIONS';
+import { extname } from "node:path";
+import { SIDECAR_EXTENSIONS } from "@ValenceServer/library/SIDECAR_EXTENSIONS";
 
 /**
  * Whether a file is of a kind that belongs beside a video, such as subtitles, an NFO or a picture,

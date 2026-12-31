@@ -6,9 +6,9 @@
  * @returns Its key, or nothing.
  */
 const seriesKeyOf = (name: string | null | undefined): string | null => {
-  const key = name?.trim().toLowerCase() ?? '';
+  const key = name?.trim().toLowerCase() ?? "";
 
-  return key === '' ? null : key;
+  return key === "" ? null : key;
 };
 
 export { seriesKeyOf };

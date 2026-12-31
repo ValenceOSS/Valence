@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
-import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { KeptListening, KeptListeningShelf } from '@ValenceContracts/schemas/KeptListening';
+import { useEffect, useMemo, useState } from "react";
+import { theKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type { KeptListening, KeptListeningShelf } from "@ValenceContracts/schemas/KeptListening";
 
 /**
  * The music and audiobooks this device keeps from the server in use, kept up to date as their

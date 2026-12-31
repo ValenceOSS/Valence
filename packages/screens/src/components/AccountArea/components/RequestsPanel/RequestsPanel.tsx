@@ -1,24 +1,27 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Spinner } from '@ValenceUI/Spinner';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { catalogueTitleOfRequest } from '@ValenceClient/requests/catalogueTitleOfRequest';
-import { describeOthersStillWanting } from '@ValenceClient/requests/describeOthersStillWanting';
-import { removeMediaRequest } from '@ValenceClient/requests/fetchMediaRequests';
-import { progressOfRequest } from '@ValenceClient/requests/progressOfRequest';
-import { requestsOfMine } from '@ValenceClient/requests/requestsOfMine';
-import { useMe } from '@ValenceClient/requests/useMe';
-import { askersOf } from '@ValenceContracts/functions/askersOf';
-import { RequestRow } from '@ValenceScreens/components/AccountArea/components/RequestsPanel/components/RequestRow/RequestRow';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { askingOf } from '@ValenceScreens/requests/askingOf';
-import { placeOfArrival } from '@ValenceScreens/requests/placeOfArrival';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import { say } from '@ValenceI18n/say';
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { Inbox as InboxIcon } from "@keyline-icons/react";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { catalogueTitleOfRequest } from "@ValenceClient/requests/catalogueTitleOfRequest";
+import { describeOthersStillWanting } from "@ValenceClient/requests/describeOthersStillWanting";
+import { removeMediaRequest } from "@ValenceClient/requests/fetchMediaRequests";
+import { progressOfRequest } from "@ValenceClient/requests/progressOfRequest";
+import { requestsOfMine } from "@ValenceClient/requests/requestsOfMine";
+import { useMe } from "@ValenceClient/requests/useMe";
+import { askersOf } from "@ValenceContracts/functions/askersOf";
+import { RequestRow } from "@ValenceScreens/components/AccountArea/components/RequestsPanel/components/RequestRow/RequestRow";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { askingOf } from "@ValenceScreens/requests/askingOf";
+import { placeOfArrival } from "@ValenceScreens/requests/placeOfArrival";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What the profile looking has requested, as a page of their account, and nobody else's: what is
@@ -34,14 +37,14 @@ const RequestsPanel = () => {
   const libraries = useQuery(libraryQueries.all());
   const { coming, here } = requestsOfMine(requests.data ?? [], me);
   const progress = useQuery(
-    requestsQueries.requestProgress(coming.some((request) => request.state === 'downloading')),
+    requestsQueries.requestProgress(coming.some((request) => request.state === "downloading")),
   );
   const [cancelling, setCancelling] = useState<MediaRequest | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const named = new Map((libraries.data ?? []).map((library) => [library.id, library.name]));
 
   const open = (request: MediaRequest) => {
-    if (request.state === 'available' && request.mediaId !== null) {
+    if (request.state === "available" && request.mediaId !== null) {
       go({ ...placeOfArrival(request.kind, request.mediaId), account: null });
 
       return;
@@ -51,7 +54,7 @@ const RequestsPanel = () => {
   };
 
   const rows = (shown: readonly MediaRequest[], canCancel: boolean) => (
-    <div role="list">
+    <List inset>
       {shown.map((request) => (
         <RequestRow
           key={request.id}
@@ -62,14 +65,14 @@ const RequestsPanel = () => {
           onCancel={canCancel ? setCancelling : null}
         />
       ))}
-    </div>
+    </List>
   );
 
   if (requests.isError) {
     return (
-      <CouldNotRead
-        said={say('common.theRequestsCouldNotBeRead')}
-        isTryingAgain={requests.isFetching}
+      <ErrorState
+        title={t("common.theRequestsCouldNotBeRead")}
+        tryingAgain={requests.isFetching}
         onTryAgain={() => {
           void requests.refetch();
         }}
@@ -78,48 +81,52 @@ const RequestsPanel = () => {
   }
 
   if (requests.data === undefined || me === null) {
-    return <Spinner isCentered label={say('common.readingTheRequests')} size="sm" />;
+    return <Spinner center="area" label={t("common.readingTheRequests")} size="sm" />;
   }
 
   return (
     <>
       {problem === null ? null : (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-sm text-error">
           {problem}
         </p>
       )}
 
-      <PanelCard title={say('common.inProgress')} isFlush>
+      <Card title={t("common.inProgress")} padding="none">
         {coming.length === 0 ? (
-          <p className="px-4 py-6 text-center text-sm text-text-muted">
-            {say('phone.theSearch.asked.nothingAskedForYet')}
-          </p>
+          <EmptyState
+            icon={InboxIcon}
+            title={t("phone.theSearch.asked.nothingAskedForYet")}
+            size="compact"
+          />
         ) : (
           rows(coming, true)
         )}
-      </PanelCard>
+      </Card>
 
       {here.length === 0 ? null : (
-        <PanelCard title={say('common.inYourLibrary')} isFlush>
+        <Card title={t("common.inYourLibrary")} padding="none">
           {rows(here, false)}
-        </PanelCard>
+        </Card>
       )}
 
-      <ConfirmDialog
+      <AlertDialog
         title={
           cancelling === null
-            ? say('common.cancelThisRequest')
-            : say('common.cancelTitle', { title: cancelling.title })
+            ? t("common.cancelThisRequest")
+            : t("common.cancelTitle", { title: cancelling.title })
         }
         detail={
           (cancelling === null ? null : describeOthersStillWanting(askersOf(cancelling), me)) ??
-          say('common.itWillNotBeFetchedAnd')
+          t("common.itWillNotBeFetchedAnd")
         }
-        confirmLabel={say('common.cancelRequest')}
-        isDestructive
-        isOpen={cancelling !== null}
-        onClose={() => {
-          setCancelling(null);
+        confirmLabel={t("common.cancelRequest")}
+        destructive
+        open={cancelling !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setCancelling(null);
+          }
         }}
         onConfirm={() => {
           const gone = cancelling;
@@ -142,6 +149,6 @@ const RequestsPanel = () => {
   );
 };
 
-RequestsPanel.displayName = 'RequestsPanel';
+RequestsPanel.displayName = "RequestsPanel";
 
 export { RequestsPanel };

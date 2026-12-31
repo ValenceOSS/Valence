@@ -5,7 +5,7 @@ type ProseComment = {
   text: string;
 };
 
-type Language = 'rust' | 'css';
+type Language = "rust" | "css";
 
 /**
  * Decides whether a comment is one its language is allowed to keep. Rust keeps its doc comments and
@@ -17,11 +17,11 @@ type Language = 'rust' | 'css';
  * @returns Whether to leave it where it is.
  */
 const isKept = (language: Language, text: string): boolean => {
-  if (language === 'css') {
+  if (language === "css") {
     return false;
   }
 
-  return text.startsWith('///') || text.startsWith('//!') || text.startsWith('// SAFETY:');
+  return text.startsWith("///") || text.startsWith("//!") || text.startsWith("// SAFETY:");
 };
 
 /**
@@ -37,11 +37,11 @@ const commentStartsAt = (line: string, language: Language): number => {
   let quote: string | null = null;
 
   for (let at = 0; at < line.length; at += 1) {
-    const here = line[at] ?? '';
-    const next = line[at + 1] ?? '';
+    const here = line[at] ?? "";
+    const next = line[at + 1] ?? "";
 
     if (quote !== null) {
-      if (here === '\\') {
+      if (here === "\\") {
         at += 1;
       } else if (here === quote) {
         quote = null;
@@ -56,11 +56,11 @@ const commentStartsAt = (line: string, language: Language): number => {
       continue;
     }
 
-    if (language === 'rust' && here === '/' && next === '/') {
+    if (language === "rust" && here === "/" && next === "/") {
       return at;
     }
 
-    if (here === '/' && next === '*') {
+    if (here === "/" && next === "*") {
       return at;
     }
   }
@@ -79,12 +79,12 @@ const commentStartsAt = (line: string, language: Language): number => {
  */
 const findProseComments = (source: string, language: Language): ProseComment[] => {
   const found: ProseComment[] = [];
-  const lines = source.split('\n');
+  const lines = source.split("\n");
   let opened: ProseComment | null = null;
 
   for (const [index, line] of lines.entries()) {
     if (opened !== null) {
-      if (line.includes('*/')) {
+      if (line.includes("*/")) {
         found.push({ ...opened, endLine: index + 1 });
         opened = null;
       }
@@ -100,7 +100,7 @@ const findProseComments = (source: string, language: Language): ProseComment[] =
 
     const text = line.slice(at).trim();
     const comment = { line: index + 1, column: at, endLine: index + 1, text };
-    const opensBlock = text.startsWith('/*') && !text.includes('*/');
+    const opensBlock = text.startsWith("/*") && !text.includes("*/");
 
     if (isKept(language, text)) {
       continue;

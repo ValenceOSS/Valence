@@ -1,4 +1,4 @@
-import { resolvesSafely } from './resolvesSafely';
+import { resolvesSafely } from "./resolvesSafely";
 
 const POSTER_LIMIT_BYTES = 5_242_880;
 
@@ -11,7 +11,7 @@ type PosterAttachment = {
 
 type PosterRequest = (
   url: string,
-  init: { redirect: 'manual'; headers: Record<string, string>; signal: AbortSignal },
+  init: { redirect: "manual"; headers: Record<string, string>; signal: AbortSignal },
 ) => Promise<Response>;
 
 /**
@@ -67,19 +67,19 @@ const fetchPosterAttachment = async (
 
   try {
     const response = await request(url, {
-      redirect: 'manual',
-      headers: { 'user-agent': 'Valence' },
+      redirect: "manual",
+      headers: { "user-agent": "Valence" },
       signal: AbortSignal.timeout(POSTER_TIMEOUT_MILLISECONDS),
     });
-    const type = response.headers.get('content-type')?.split(';')[0]?.trim() ?? '';
+    const type = response.headers.get("content-type")?.split(";")[0]?.trim() ?? "";
 
-    if (!response.ok || !type.startsWith('image/')) {
+    if (!response.ok || !type.startsWith("image/")) {
       return null;
     }
 
     const bytes = await readUpTo(response, POSTER_LIMIT_BYTES);
 
-    return bytes === null || bytes.length === 0 ? null : { base64: bytes.toString('base64'), type };
+    return bytes === null || bytes.length === 0 ? null : { base64: bytes.toString("base64"), type };
   } catch {
     return null;
   }

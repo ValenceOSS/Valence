@@ -1,15 +1,15 @@
-import { useQuery } from '@tanstack/react-query';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { Switch } from '@ValenceUI/Switch';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { useProfileSetting } from '@ValenceScreens/profiles/useProfileSetting';
-import { HomePanel } from '@ValenceScreens/components/AccountArea/components/HomePanel/HomePanel';
-import { PluginHomeRowsPanel } from '@ValenceScreens/components/AccountArea/components/PluginHomeRowsPanel/PluginHomeRowsPanel';
-import { say } from '@ValenceI18n/say';
+import { useQuery } from "@tanstack/react-query";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useProfileSetting } from "@ValenceScreens/profiles/useProfileSetting";
+import { HomePanel } from "@ValenceScreens/components/AccountArea/components/HomePanel/HomePanel";
+import { PluginHomeRowsPanel } from "@ValenceScreens/components/AccountArea/components/PluginHomeRowsPanel/PluginHomeRowsPanel";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Everything about what the profile watching sees on its home page: the seasonal rows, which
@@ -18,35 +18,35 @@ import { say } from '@ValenceI18n/say';
 const HomeSettings = () => {
   const profile = useQuery(profileQueries.watching()).data ?? null;
   const keep = useProfileSetting();
-  const canLeaveOut = useServerHas('home.leavesOut') === true;
+  const canLeaveOut = useServerHas("home.leavesOut") === true;
   const isShowingSeasonal = profile?.showsSeasonalRows ?? true;
 
   return (
     <>
-      <PanelCard title={say('screens.accountArea.homeSettings.rows')} isFlush>
-        <SettingList isInset>
-          <SettingRow
-            title={say('screens.accountArea.profileSettings.seasonalRows')}
-            description={say('screens.accountArea.short.seasonalRows')}
+      <Card title={t("screens.accountArea.homeSettings.rows")} padding="none">
+        <List inset>
+          <ListRow
+            title={t("screens.accountArea.profileSettings.seasonalRows")}
+            description={t("screens.accountArea.short.seasonalRows")}
             info={
               <SettingInfo
-                name={say('screens.accountArea.profileSettings.seasonalRows')}
-                detail={say('screens.accountArea.profileSettings.showsChristmasFilmsOnTheHomePage')}
+                name={t("screens.accountArea.profileSettings.seasonalRows")}
+                detail={t("screens.accountArea.profileSettings.showsChristmasFilmsOnTheHomePage")}
               />
             }
           >
             <Switch
-              label={say('screens.accountArea.profileSettings.seasonalRows')}
-              isLabelHidden
-              isOn={isShowingSeasonal}
+              label={t("screens.accountArea.profileSettings.seasonalRows")}
+              hideLabel
+              checked={isShowingSeasonal}
               disabled={profile === null}
-              onToggle={() => {
+              onCheckedChange={() => {
                 keep({ showsSeasonalRows: !isShowingSeasonal });
               }}
             />
-          </SettingRow>
-        </SettingList>
-      </PanelCard>
+          </ListRow>
+        </List>
+      </Card>
 
       {canLeaveOut ? <HomePanel /> : null}
 
@@ -55,6 +55,6 @@ const HomeSettings = () => {
   );
 };
 
-HomeSettings.displayName = 'HomeSettings';
+HomeSettings.displayName = "HomeSettings";
 
 export { HomeSettings };

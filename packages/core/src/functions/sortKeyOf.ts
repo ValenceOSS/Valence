@@ -9,8 +9,8 @@ const LEADING_ARTICLE = /^(?:the|a|an)\s+(?=\S)/iu;
  * @returns The text to compare.
  */
 const sortKeyOf = (title: string, sortTitle?: string | null): string =>
-  (sortTitle === null || sortTitle === undefined || sortTitle.trim() === ''
-    ? title.replace(LEADING_ARTICLE, '')
+  (sortTitle === null || sortTitle === undefined || sortTitle.trim() === ""
+    ? title.replace(LEADING_ARTICLE, "")
     : sortTitle
   ).toLocaleLowerCase();
 

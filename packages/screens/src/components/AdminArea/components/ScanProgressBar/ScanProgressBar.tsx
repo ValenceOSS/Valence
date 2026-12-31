@@ -1,8 +1,8 @@
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { cn } from '@ValenceUI/cn';
-import type { ScanProgressBarProps } from './ScanProgressBar.types';
-import { describeScanPhase } from '@ValenceScreens/components/AdminArea/describeScanPhase';
-import { say } from '@ValenceI18n/say';
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { ScanProgressBarProps } from "./ScanProgressBar.types";
+import { describeScanPhase } from "@ValenceScreens/components/AdminArea/describeScanPhase";
+import { t } from "@ValenceI18n/t";
 
 /**
  * How far through a scan something actually is: which stage it has reached, and how many files it has
@@ -39,35 +39,35 @@ const ScanProgressBar = ({
       role="progressbar"
       aria-label={phaseLabel === null ? label : `${label}: ${phaseLabel}`}
       {...(isKnown
-        ? { 'aria-valuenow': processed, 'aria-valuemin': 0, 'aria-valuemax': total }
+        ? { "aria-valuenow": processed, "aria-valuemin": 0, "aria-valuemax": total }
         : {})}
       className="flex shrink-0 items-center gap-2"
     >
       {isStopping ? (
-        <span className="shrink-0 text-xs text-warning">{say('common.stopping2')}</span>
+        <span className="shrink-0 text-xs text-warning">{t("common.stopping2")}</span>
       ) : phaseLabel === null ? null : (
-        <span className="shrink-0 text-xs text-text-muted">{phaseLabel}</span>
+        <span className="shrink-0 text-xs text-muted">{phaseLabel}</span>
       )}
 
-      <span className="block h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-[var(--surface-hover)]">
+      <span className="block h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-wash">
         <span
           style={isKnown && !isEmpty ? { width: `${(fraction * 100).toString()}%` } : undefined}
           className={cn(
-            'block h-full rounded-full bg-primary',
-            isKnown ? 'transition-[width] duration-300' : 'w-full animate-pulse',
-            isEmpty ? 'w-full' : '',
+            "block h-full rounded-full bg-primary",
+            isKnown ? "transition-[width] duration-300" : "w-full animate-pulse",
+            isEmpty ? "w-full" : "",
           )}
         />
       </span>
 
       {isKnown && !isEmpty ? (
-        <span className="shrink-0 text-xs tabular-nums text-text-muted">
+        <span className="shrink-0 text-xs tabular-nums text-muted">
           <FormattedNumber value={processed} />/<FormattedNumber value={total} />
         </span>
       ) : null}
 
-      {item === null || item === undefined || item === '' ? null : (
-        <span className="min-w-0 truncate text-xs text-text-muted" title={item}>
+      {item === null || item === undefined || item === "" ? null : (
+        <span className="min-w-0 truncate text-xs text-muted" title={item}>
           {item}
         </span>
       )}
@@ -75,6 +75,6 @@ const ScanProgressBar = ({
   );
 };
 
-ScanProgressBar.displayName = 'ScanProgressBar';
+ScanProgressBar.displayName = "ScanProgressBar";
 
 export { ScanProgressBar };

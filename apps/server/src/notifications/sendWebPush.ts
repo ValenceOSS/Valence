@@ -1,6 +1,6 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import webPush from 'web-push';
-import type { PushEndpoint } from './NotificationStore';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import webPush from "web-push";
+import type { PushEndpoint } from "./NotificationStore";
 
 const { sendNotification, setVapidDetails } = webPush;
 
@@ -8,17 +8,17 @@ type PushPayload = {
   title: string;
   body: string;
   link: string | null;
-  said: { title: Said; body: Said };
+  said: { title: Message; body: Message };
 };
 
-type PushOutcome = 'delivered' | 'gone' | 'failed';
+type PushOutcome = "delivered" | "gone" | "failed";
 
 type VapidKeys = {
   publicKey: string;
   privateKey: string;
 };
 
-const VAPID_CONTACT = 'mailto:valence@localhost';
+const VAPID_CONTACT = "mailto:valence@localhost";
 
 const GONE_STATUSES = new Set([404, 410]);
 
@@ -64,14 +64,14 @@ const sendWebPush = async (
   try {
     const { statusCode } = await call(endpoint, JSON.stringify(payload), keys);
 
-    return statusCode >= 200 && statusCode < 300 ? 'delivered' : 'failed';
+    return statusCode >= 200 && statusCode < 300 ? "delivered" : "failed";
   } catch (error) {
     const statusCode =
-      error !== null && typeof error === 'object' && 'statusCode' in error
+      error !== null && typeof error === "object" && "statusCode" in error
         ? Number(error.statusCode)
         : 0;
 
-    return GONE_STATUSES.has(statusCode) ? 'gone' : 'failed';
+    return GONE_STATUSES.has(statusCode) ? "gone" : "failed";
   }
 };
 

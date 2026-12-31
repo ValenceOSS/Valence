@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Whether a bar that sticks to the top of what scrolls it has stuck there, told by a marker drawn
@@ -13,7 +13,7 @@ const useIsStuck = () => {
   useEffect(() => {
     const marker = stickRef.current;
 
-    if (marker === null || typeof IntersectionObserver === 'undefined') {
+    if (marker === null || typeof IntersectionObserver === "undefined") {
       return;
     }
 

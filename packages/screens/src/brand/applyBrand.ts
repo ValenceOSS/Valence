@@ -1,10 +1,10 @@
-import type { Brand } from '@ValenceContracts/schemas/Brand';
-import { say } from '@ValenceI18n/say';
-import { accentStyleOf } from '@ValenceScreens/theme/accentStyleOf';
+import type { Brand } from "@ValenceContracts/schemas/Brand";
+import { t } from "@ValenceI18n/t";
+import { accentStyleOf } from "@ValenceScreens/theme/accentStyleOf";
 
-const STYLE_ID = 'valence-brand';
+const STYLE_ID = "valence-brand";
 
-const VALENCE_ICON = '/icon.png?v=layers';
+const VALENCE_ICON = "/icon.png?v=layers";
 
 /**
  * Finds the element in the document's head that something is said in, making it where it is not
@@ -38,7 +38,7 @@ const headElement = <T extends Element>(doc: Document, selector: string, make: (
  * @param doc - The document to mark, which is the real one in everything but a test.
  */
 const applyBrand = (brand: Brand, doc: Document = document): void => {
-  doc.title = brand.name ?? say('common.valence');
+  doc.title = brand.name ?? t("common.valence");
 
   const description = doc.head.querySelector('meta[name="description"]');
 
@@ -46,18 +46,18 @@ const applyBrand = (brand: Brand, doc: Document = document): void => {
     description?.remove();
   } else {
     headElement(doc, 'meta[name="description"]', () => {
-      const made = doc.createElement('meta');
+      const made = doc.createElement("meta");
 
-      made.name = 'description';
+      made.name = "description";
 
       return made;
     }).content = brand.description;
   }
 
   headElement(doc, 'link[rel="icon"]', () => {
-    const made = doc.createElement('link');
+    const made = doc.createElement("link");
 
-    made.rel = 'icon';
+    made.rel = "icon";
 
     return made;
   }).href = brand.logo ?? VALENCE_ICON;
@@ -73,7 +73,7 @@ const applyBrand = (brand: Brand, doc: Document = document): void => {
   const sheet =
     style ??
     headElement(doc, `#${STYLE_ID}`, () => {
-      const made = doc.createElement('style');
+      const made = doc.createElement("style");
 
       made.id = STYLE_ID;
 

@@ -1,14 +1,14 @@
-import { useQuery } from '@tanstack/react-query';
-import { Heart as HeartFilledIcon } from '@keyline-icons/react/fill';
-import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
-import { coverAlbumsOf } from '@ValenceClient/music/coverAlbumsOf';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
-import { musicMenuFor } from './musicMenuFor';
-import { useMusicNavigation } from './useMusicNavigation';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import type { MusicTileProps } from '@ValenceScreens/components/MusicTile/MusicTile.types';
-import { say } from '@ValenceI18n/say';
+import { useQuery } from "@tanstack/react-query";
+import { Heart as HeartFilledIcon } from "@keyline-icons/react/fill";
+import { PlaylistCover } from "@ValenceScreens/components/PlaylistCover/PlaylistCover";
+import { coverAlbumsOf } from "@ValenceClient/music/coverAlbumsOf";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
+import { musicMenuFor } from "./musicMenuFor";
+import { useMusicNavigation } from "./useMusicNavigation";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import type { MusicTileProps } from "@ValenceScreens/components/MusicTile/MusicTile.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The tile that opens somebody's liked songs, which sits at the front of their playlists wherever
@@ -23,11 +23,11 @@ const useLikedSongsTile = (): MusicTileProps => {
   const addingTo = useMyPlaylists();
 
   return {
-    title: say('common.likedSongs2'),
-    detail: say('common.everySongYouHaveLiked'),
+    title: t("common.likedSongs2"),
+    detail: t("common.everySongYouHaveLiked"),
     artwork: (
       <PlaylistCover
-        name="Liked Songs"
+        name={t("common.likedSongs2")}
         albumIds={coverAlbumsOf(liked.data ?? [])}
         standIn={HeartFilledIcon}
         iconSize={40}
@@ -35,9 +35,9 @@ const useLikedSongsTile = (): MusicTileProps => {
       />
     ),
     onOpen: () => {
-      open({ kind: 'liked' });
+      open({ kind: "liked" });
     },
-    menu: musicMenuFor({ kind: 'liked' }, say('common.likedSongs2'), player, open, addingTo),
+    menu: musicMenuFor({ kind: "liked" }, t("common.likedSongs2"), player, open, addingTo),
   };
 };
 

@@ -1,7 +1,7 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { cn } from '@ValenceUI/cn';
-import type { PointerEvent } from 'react';
-import type { ScrollTrackProps } from './ScrollTrack.types';
+import { useLayoutEffect, useRef, useState } from "react";
+import { cn } from "@ValenceUI/cn";
+import type { PointerEvent } from "react";
+import type { ScrollTrackProps } from "./ScrollTrack.types";
 
 /**
  * Valence's own sideways scrollbar for a box that scrolls sideways, drawn the same everywhere and
@@ -36,16 +36,16 @@ const ScrollTrack = ({ targetRef, isDisabled = false, className }: ScrollTrackPr
         share:
           element.scrollWidth === 0 ? 1 : Math.min(1, element.clientWidth / element.scrollWidth),
         along: room <= 0 ? 0 : Math.min(1, Math.abs(element.scrollLeft) / room),
-        isRtl: getComputedStyle(element).direction === 'rtl',
+        isRtl: getComputedStyle(element).direction === "rtl",
       });
     };
 
     measure();
-    element.addEventListener('scroll', measure, { passive: true });
+    element.addEventListener("scroll", measure, { passive: true });
 
-    if (typeof ResizeObserver === 'undefined') {
+    if (typeof ResizeObserver === "undefined") {
       return () => {
-        element.removeEventListener('scroll', measure);
+        element.removeEventListener("scroll", measure);
       };
     }
 
@@ -66,7 +66,7 @@ const ScrollTrack = ({ targetRef, isDisabled = false, className }: ScrollTrackPr
     changing.observe(element, { childList: true });
 
     return () => {
-      element.removeEventListener('scroll', measure);
+      element.removeEventListener("scroll", measure);
       watching.disconnect();
       changing.disconnect();
     };
@@ -130,23 +130,23 @@ const ScrollTrack = ({ targetRef, isDisabled = false, className }: ScrollTrackPr
       ref={track}
       aria-hidden
       data-slot="scroll-track"
-      className={cn('group flex h-2.5 shrink-0 items-center', className)}
+      className={cn("group flex h-2.5 shrink-0 items-center", className)}
       onPointerDown={isDisabled ? undefined : jump}
     >
       <div
         className={cn(
-          'relative w-full rounded-full bg-text/10 transition-[height] duration-150 ease-out still:transition-none',
-          isDisabled ? 'h-1' : isHeld ? 'h-2.5' : 'h-1 group-hover:h-1.5',
+          "relative w-full rounded-full bg-text/10 transition-[height] duration-150 ease-out still:transition-none",
+          isDisabled ? "h-1" : isHeld ? "h-2.5" : "h-1 group-hover:h-1.5",
         )}
       >
         <div
           className={cn(
-            'absolute inset-y-0 rounded-full transition-colors',
+            "absolute inset-y-0 rounded-full transition-colors",
             isDisabled
-              ? 'pointer-events-none bg-text/15'
+              ? "pointer-events-none bg-text/15"
               : isHeld
-                ? 'bg-text/60'
-                : 'bg-text/35 hover:bg-text/50',
+                ? "bg-text/60"
+                : "bg-text/35 hover:bg-text/50",
           )}
           style={{
             width: `${(view.share * 100).toFixed(3)}%`,
@@ -162,6 +162,6 @@ const ScrollTrack = ({ targetRef, isDisabled = false, className }: ScrollTrackPr
   );
 };
 
-ScrollTrack.displayName = 'ScrollTrack';
+ScrollTrack.displayName = "ScrollTrack";
 
 export { ScrollTrack };

@@ -1,9 +1,9 @@
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { partsOfDownload } from '@ValenceTv/requests/partsOfDownload';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { DownloadPanelProps } from './DownloadPanel.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { partsOfDownload } from "@ValenceTv/requests/partsOfDownload";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { DownloadPanelProps } from "./DownloadPanel.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const BAR_HEIGHT = 10;
 
@@ -21,9 +21,9 @@ const DownloadPanel = ({ label, progress }: DownloadPanelProps) => {
   const { percent, arrived, speed, left } = partsOfDownload(progress);
   const done = Math.min(Math.max(progress.progress, 0), 1);
   const facts = [
-    { name: say('common.downloaded'), value: arrived },
-    { name: say('common.speed'), value: speed },
-    { name: say('common.timeLeft'), value: left },
+    { name: t("common.downloaded"), value: arrived },
+    { name: t("common.speed"), value: speed },
+    { name: t("common.timeLeft"), value: left },
   ].filter((fact) => fact.value !== null);
 
   return (
@@ -57,7 +57,7 @@ const DownloadPanel = ({ label, progress }: DownloadPanelProps) => {
   );
 };
 
-DownloadPanel.displayName = 'DownloadPanel';
+DownloadPanel.displayName = "DownloadPanel";
 
 const styles = StyleSheet.create({
   panel: {
@@ -65,30 +65,30 @@ const styles = StyleSheet.create({
     padding: tokens.space.md,
     gap: tokens.space.sm,
     borderRadius: tokens.radii.lg,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: "rgba(255,255,255,0.08)",
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: "rgba(255,255,255,0.08)",
     marginBottom: tokens.space.xs,
   },
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   label: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   percent: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   track: {
-    flexDirection: 'row',
+    flexDirection: "row",
     height: BAR_HEIGHT,
     borderRadius: BAR_HEIGHT / 2,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    overflow: 'hidden',
+    backgroundColor: "rgba(255,255,255,0.15)",
+    overflow: "hidden",
   },
   fill: {
     height: BAR_HEIGHT,
@@ -96,12 +96,12 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.accent,
   },
   foot: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "flex-end",
+    justifyContent: "space-between",
     marginTop: tokens.space.xs,
   },
-  facts: { flexDirection: 'row', gap: tokens.space.lg },
+  facts: { flexDirection: "row", gap: tokens.space.lg },
   fact: { gap: 2 },
   factName: {
     fontFamily: FONT_FAMILIES.sans,
@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });
 

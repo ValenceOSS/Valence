@@ -1,7 +1,7 @@
-import { useQueryClient } from '@tanstack/react-query';
-import type { EditorsPlaylist } from '@ValenceContracts/schemas/MusicEditors';
-import { importPlaylist } from '@ValenceClient/music/importPlaylist';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
+import { useQueryClient } from "@tanstack/react-query";
+import type { EditorsPlaylist } from "@ValenceContracts/schemas/MusicEditors";
+import { importPlaylist } from "@ValenceClient/music/importPlaylist";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
 
 /**
  * Opens a playlist the catalogues' editors made, to look at: it is read into a copy kept in step
@@ -21,7 +21,7 @@ const useOpenEditorsPlaylist = () => {
       isPreview: true,
     });
 
-    if (answer.kind === 'refused') {
+    if (answer.kind === "refused") {
       return null;
     }
 

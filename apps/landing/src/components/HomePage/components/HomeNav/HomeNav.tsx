@@ -1,9 +1,9 @@
-import { readStarCount } from '@ValenceCore/project/readStarCount';
-import { SiteNav } from '@ValenceUI/SiteNav';
-import { HomeReleaseStrip } from '@ValenceLanding/components/HomePage/components/HomeReleaseStrip/HomeReleaseStrip';
-import { LandingLink } from '@ValenceLanding/components/LandingLink/LandingLink';
-import repository from 'virtual:github-stars';
-import type { HomeNavProps } from './HomeNav.types';
+import { readStarCount } from "@ValenceCore/project/readStarCount";
+import { SiteNav } from "@ValenceUI/SiteNav";
+import { HomeReleaseStrip } from "@ValenceLanding/components/HomePage/components/HomeReleaseStrip/HomeReleaseStrip";
+import { LandingLink } from "@ValenceLanding/components/LandingLink/LandingLink";
+import repository from "virtual:github-stars";
+import type { HomeNavProps } from "./HomeNav.types";
 
 const STAR_COUNT = readStarCount(repository);
 
@@ -23,6 +23,6 @@ const HomeNav = ({ isShown }: HomeNavProps) => (
   />
 );
 
-HomeNav.displayName = 'HomeNav';
+HomeNav.displayName = "HomeNav";
 
 export { HomeNav };

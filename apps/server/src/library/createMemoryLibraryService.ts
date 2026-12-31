@@ -1,22 +1,25 @@
-import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
-import { searchRankOf } from '@ValenceCore/functions/searchRankOf';
-import { randomUUID } from 'node:crypto';
-import { groupIntoShows, buildShowDetail } from './groupIntoShows';
-import { audioTracksWanted } from '@ValenceServer/library/audioTracksWanted';
-import { audioFacetsOf } from '@ValenceServer/library/audioFacetsOf';
+import { holdsSearch } from "@ValenceCore/functions/holdsSearch";
+import { nearestNames } from "@ValenceCore/functions/nearestNames";
+import { holdsWords } from "@ValenceCore/functions/holdsWords";
+import { mayBecomeKind } from "@ValenceContracts/functions/mayBecomeKind";
+import { searchRankOf } from "@ValenceCore/functions/searchRankOf";
+import { randomUUID } from "node:crypto";
+import { groupIntoShows, buildShowDetail } from "./groupIntoShows";
+import { audioTracksWanted } from "@ValenceServer/library/audioTracksWanted";
+import { audioFacetsOf } from "@ValenceServer/library/audioFacetsOf";
 import type {
   Library,
   MediaDetail,
   MediaSummary,
   PreviewMoment,
-} from '@ValenceContracts/schemas/Library';
-import type { LibraryService, ListItemsOptions, PreviewMomentOutcome } from './LibraryService';
-import type { Person } from '@ValenceContracts/schemas/Person';
-import type { LeftOut } from '@ValenceContracts/schemas/LeftOut';
-import { isUnderAny } from './isUnderAny';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import { isKeptOnHome } from '@ValenceServer/home/isKeptOnHome';
-import { LIBRARY_PARTS_BY_KIND } from '@ValenceContracts/schemas/LibraryPart';
+} from "@ValenceContracts/schemas/Library";
+import type { LibraryService, ListItemsOptions, PreviewMomentOutcome } from "./LibraryService";
+import type { Person } from "@ValenceContracts/schemas/Person";
+import type { LeftOut } from "@ValenceContracts/schemas/LeftOut";
+import { isUnderAny } from "./isUnderAny";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import { isKeptOnHome } from "@ValenceServer/home/isKeptOnHome";
+import { LIBRARY_PARTS_BY_KIND } from "@ValenceContracts/schemas/LibraryPart";
 
 /**
  * Cuts everything held about an item down to what a browser needs to draw it. Written once and used
@@ -98,7 +101,7 @@ type MemoryState = {
     accountId: string;
     mediaItemId?: string;
     seriesId?: string;
-    effect: 'allow' | 'deny';
+    effect: "allow" | "deny";
   }[];
   ageOf?: (mediaId: string) => number | null;
   previewMoments?: Map<string, PreviewMoment>;
@@ -124,7 +127,7 @@ const withinCeiling = (
   accountId: string,
   item: { id: string; seriesId: string | null; libraryId: string },
 ): boolean => {
-  const named = (effect: 'allow' | 'deny') =>
+  const named = (effect: "allow" | "deny") =>
     (state.exceptions ?? []).some(
       (one) =>
         one.accountId === accountId &&
@@ -133,11 +136,11 @@ const withinCeiling = (
           (one.seriesId !== undefined && item.seriesId !== null && one.seriesId === item.seriesId)),
     );
 
-  if (named('deny')) {
+  if (named("deny")) {
     return false;
   }
 
-  if (named('allow')) {
+  if (named("allow")) {
     return true;
   }
 
@@ -167,7 +170,7 @@ const withinCeiling = (
  * @returns Whether the account may reach it.
  */
 const reaches = (state: MemoryState, viewer: Viewer, libraryId: string): boolean => {
-  if (viewer.kind !== 'account' || viewer.isAdministrator) {
+  if (viewer.kind !== "account" || viewer.isAdministrator) {
     return true;
   }
 
@@ -187,7 +190,7 @@ const reachesItem = (
   viewer: Viewer,
   item: { id: string; seriesId: string | null; libraryId: string },
 ): boolean => {
-  if (viewer.kind !== 'account' || viewer.isAdministrator) {
+  if (viewer.kind !== "account" || viewer.isAdministrator) {
     return true;
   }
 
@@ -221,7 +224,7 @@ const hides = (
   viewer: Viewer,
   what: { id: string; seriesId: string | null; libraryId: string },
 ): boolean => {
-  if (viewer.kind !== 'account' || viewer.profileId === null) {
+  if (viewer.kind !== "account" || viewer.profileId === null) {
     return false;
   }
 
@@ -246,7 +249,7 @@ const hides = (
  * @returns Whether to show it.
  */
 const visible = (state: MemoryState, viewer: Viewer, item: MediaDetail): boolean =>
-  !(viewer.kind === 'account' && (viewer.lockedLibraries ?? []).includes(item.libraryId)) &&
+  !(viewer.kind === "account" && (viewer.lockedLibraries ?? []).includes(item.libraryId)) &&
   reachesItem(state, viewer, {
     id: item.id,
     seriesId: seriesIdOf(state, item),
@@ -276,22 +279,31 @@ const seriesIdOf = (state: MemoryState, item: MediaDetail): string | null => {
 };
 
 /**
- * Matches a typed search against an item, in step with what the database version searches: title,
- * series title, description, tagline and cast. A memory service that searched differently would let
- * every test of the HTTP surface pass while describing behaviour the real server does not have.
+ * Whether an item answers a search by its name, or its show's for an episode, by an episode's own
+ * title or by its cast, in step with the database version.
  *
  * @param item - The item being tested.
- * @param search - What was typed, lowered.
- * @returns Whether the item matches.
+ * @param search - What was typed.
+ * @param isListedAsShow - Whether an episode is listed as its show.
+ * @returns Whether it does.
  */
-const matchesSearch = (item: MediaDetail, search: string): boolean =>
-  [
-    item.title,
-    item.metadata.seriesTitle ?? '',
-    item.metadata.overview ?? '',
-    item.metadata.tagline ?? '',
-    ...(item.metadata.cast ?? []).map((member) => member.name),
-  ].some((against) => against.toLowerCase().includes(search));
+const matchesSearch = (item: MediaDetail, search: string, isListedAsShow: boolean): boolean =>
+  holdsSearch(item.metadata.seriesTitle ?? item.title, search) ||
+  holdsWords(item.title, search, isListedAsShow ? "whole" : "started") ||
+  (item.metadata.cast ?? []).some((member) => holdsWords(member.name, search, "whole"));
+
+/**
+ * Whether an item's description or tagline holds what was typed, which a search falls back to where
+ * nothing answers it otherwise.
+ *
+ * @param item - The item being tested.
+ * @param search - What was typed.
+ * @returns Whether it does.
+ */
+const describesSearch = (item: MediaDetail, search: string): boolean =>
+  [item.metadata.overview, item.metadata.tagline].some((said) =>
+    holdsWords(said ?? "", search, "whole"),
+  );
 
 /**
  * Tells whether an item holds a track of the audio asked for, in step with the database version.
@@ -363,16 +375,15 @@ const itemsIn = (
   libraryIds: readonly string[],
   options: ListItemsOptions,
 ): MediaDetail[] => {
-  const search = options.search?.toLowerCase() ?? '';
+  const search = options.search ?? "";
 
-  const matching = state.media
+  const asked = state.media
     .filter((item) => libraryIds.includes(item.libraryId))
     .filter((item) => visible(state, viewer, item))
-    .filter((item) => search === '' || matchesSearch(item, search))
     .filter(
       (item) =>
         options.kind === undefined ||
-        (options.kind === 'shows'
+        (options.kind === "shows"
           ? (item.metadata.seriesTitle ?? null) !== null
           : (item.metadata.seriesTitle ?? null) === null),
     )
@@ -396,12 +407,31 @@ const itemsIn = (
       (item) =>
         options.minYourStars === undefined ||
         (state.starsFor?.(item.id) ?? 0) >= options.minYourStars,
-    )
+    );
+  const nearest = new Set(
+    nearestNames(
+      [...new Set(asked.map((item) => item.metadata.seriesTitle ?? item.title))],
+      search,
+    ),
+  );
+  const isNear = (item: MediaDetail): boolean =>
+    nearest.has(item.metadata.seriesTitle ?? item.title);
+  const isAnswered = asked.some((item) => matchesSearch(item, search, options.showsOnce === true));
+  const answers = (item: MediaDetail): boolean =>
+    isAnswered
+      ? matchesSearch(item, search, options.showsOnce === true)
+      : isNear(item) || describesSearch(item, search);
+  const matching = asked
+    .filter((item) => search === "" || answers(item))
     .sort((left, right) => {
-      if (search !== '') {
+      if (search !== "") {
+        if (!isAnswered && isNear(left) !== isNear(right)) {
+          return isNear(left) ? -1 : 1;
+        }
+
         const ranked =
-          searchRankOf([left.title, left.metadata.seriesTitle], search) -
-          searchRankOf([right.title, right.metadata.seriesTitle], search);
+          searchRankOf([left.metadata.seriesTitle ?? left.title], search) -
+          searchRankOf([right.metadata.seriesTitle ?? right.title], search);
 
         if (ranked !== 0) {
           return ranked;
@@ -412,19 +442,19 @@ const itemsIn = (
         return rated === 0 ? left.title.localeCompare(right.title) : rated;
       }
 
-      if (options.order === 'yourRating') {
+      if (options.order === "yourRating") {
         const given = (state.starsFor?.(right.id) ?? 0) - (state.starsFor?.(left.id) ?? 0);
 
         return given === 0 ? left.title.localeCompare(right.title) : given;
       }
 
-      if (options.order === 'rated') {
+      if (options.order === "rated") {
         const rated = (right.metadata.rating ?? -1) - (left.metadata.rating ?? -1);
 
         return rated === 0 ? left.title.localeCompare(right.title) : rated;
       }
 
-      return options.order === 'newest'
+      return options.order === "newest"
         ? right.addedAt.localeCompare(left.addedAt)
         : left.title.localeCompare(right.title);
     });
@@ -456,7 +486,7 @@ const itemsIn = (
  */
 const isOffered = (state: MemoryState, viewer: Viewer, libraryId: string): boolean =>
   reaches(state, viewer, libraryId) &&
-  (viewer.kind !== 'account' ||
+  (viewer.kind !== "account" ||
     viewer.profileId === null ||
     !(state.hidden ?? []).some(
       (row) => row.profileId === viewer.profileId && row.libraryId === libraryId,
@@ -503,8 +533,8 @@ const createMemoryLibraryService = (
       keepsShowsTogether: true,
       metadataLanguage: null,
       usesOriginalTitle: false,
-      coverShape: 'square',
-      higherProfileAsks: 'ask',
+      coverShape: "square",
+      higherProfileAsks: "ask",
       fulfilment: null,
     };
 
@@ -525,7 +555,7 @@ const createMemoryLibraryService = (
     if (input.kind !== undefined && mayBecomeKind(found.kind, input.kind)) {
       found.kind = input.kind;
       found.flavour = null;
-      found.fulfilment = input.kind === 'anime' ? null : found.fulfilment;
+      found.fulfilment = input.kind === "anime" ? null : found.fulfilment;
     }
 
     if (input.takesRequests !== undefined) {
@@ -685,13 +715,17 @@ const createMemoryLibraryService = (
 
           return [
             {
-              kind: one.mediaItemId === undefined ? ('series' as const) : ('item' as const),
+              kind: one.mediaItemId === undefined ? ("series" as const) : ("item" as const),
               subjectId,
               title:
                 state.media.find((item) => item.id === subjectId)?.title ??
                 (state.series ?? []).find((entry) => entry.id === subjectId)?.title ??
                 subjectId,
               effect: one.effect,
+              artworkMediaId:
+                one.mediaItemId === undefined
+                  ? (state.media.find((item) => seriesIdOf(state, item) === subjectId)?.id ?? null)
+                  : subjectId,
             },
           ];
         }),
@@ -699,7 +733,7 @@ const createMemoryLibraryService = (
 
   setException: (accountId, subject, effect) => {
     const exists =
-      subject.kind === 'item'
+      subject.kind === "item"
         ? state.media.some((item) => item.id === subject.subjectId)
         : (state.series ?? []).some((entry) => entry.id === subject.subjectId);
 
@@ -712,12 +746,12 @@ const createMemoryLibraryService = (
         (one) =>
           !(
             one.accountId === accountId &&
-            (subject.kind === 'item' ? one.mediaItemId : one.seriesId) === subject.subjectId
+            (subject.kind === "item" ? one.mediaItemId : one.seriesId) === subject.subjectId
           ),
       ),
       {
         accountId,
-        ...(subject.kind === 'item'
+        ...(subject.kind === "item"
           ? { mediaItemId: subject.subjectId }
           : { seriesId: subject.subjectId }),
         effect,
@@ -731,7 +765,7 @@ const createMemoryLibraryService = (
     Promise.resolve(
       (state.exceptions ?? [])
         .filter(
-          (one) => (subject.kind === 'item' ? one.mediaItemId : one.seriesId) === subject.subjectId,
+          (one) => (subject.kind === "item" ? one.mediaItemId : one.seriesId) === subject.subjectId,
         )
         .map((one) => ({ accountId: one.accountId, effect: one.effect })),
     ),
@@ -743,7 +777,7 @@ const createMemoryLibraryService = (
       (one) =>
         !(
           one.accountId === accountId &&
-          (subject.kind === 'item' ? one.mediaItemId : one.seriesId) === subject.subjectId
+          (subject.kind === "item" ? one.mediaItemId : one.seriesId) === subject.subjectId
         ),
     );
 
@@ -761,7 +795,7 @@ const createMemoryLibraryService = (
     ),
 
   isOutOfReach: (viewer, mediaId) => {
-    if (viewer.kind !== 'account' || viewer.isAdministrator) {
+    if (viewer.kind !== "account" || viewer.isAdministrator) {
       return Promise.resolve(false);
     }
 
@@ -784,7 +818,7 @@ const createMemoryLibraryService = (
   },
 
   isSeriesOutOfReach: (viewer, seriesId) => {
-    if (viewer.kind !== 'account' || viewer.isAdministrator) {
+    if (viewer.kind !== "account" || viewer.isAdministrator) {
       return Promise.resolve(false);
     }
 
@@ -864,7 +898,7 @@ const createMemoryLibraryService = (
     Promise.resolve(
       state.media
         .filter((item) =>
-          scope.kind === 'item'
+          scope.kind === "item"
             ? scope.mediaId !== null && item.id === scope.mediaId
             : scope.seriesId !== null && toSummary(item).seriesId === scope.seriesId,
         )
@@ -872,7 +906,6 @@ const createMemoryLibraryService = (
     ),
 
   findPeople: (viewer, search, limit) => {
-    const looking = search.trim().toLowerCase();
     const found = new Map<number, { name: string; imageUrl: string | null; titles: Set<string> }>();
 
     for (const item of state.media.filter(
@@ -882,7 +915,7 @@ const createMemoryLibraryService = (
         (one.parentId ?? null) === null,
     )) {
       for (const member of item.metadata.cast ?? []) {
-        if (member.personId === null || !member.name.toLowerCase().includes(looking)) {
+        if (member.personId === null || !holdsSearch(member.name, search)) {
           continue;
         }
 
@@ -977,7 +1010,7 @@ const createMemoryLibraryService = (
   scan: (libraryId, force = false) =>
     Promise.resolve(
       state.libraries.some((entry) => entry.id === libraryId)
-        ? { jobId: `job-${libraryId}${force ? '-force' : ''}`, state: 'queued' }
+        ? { jobId: `job-${libraryId}${force ? "-force" : ""}`, state: "queued" }
         : null,
     ),
 
@@ -992,11 +1025,11 @@ const createMemoryLibraryService = (
     const found = state.libraries.find((entry) => entry.id === libraryId);
 
     if (found === undefined) {
-      return Promise.resolve({ kind: 'noLibrary' } as const);
+      return Promise.resolve({ kind: "noLibrary" } as const);
     }
 
     if (asked.path === found.path || !isUnderAny(asked.path, [found.path])) {
-      return Promise.resolve({ kind: 'outside' } as const);
+      return Promise.resolve({ kind: "outside" } as const);
     }
 
     const held = (state.leftOut ?? []).find(
@@ -1016,7 +1049,7 @@ const createMemoryLibraryService = (
       state.leftOut = [...(state.leftOut ?? []), leftOut];
     }
 
-    return Promise.resolve({ kind: 'left', leftOut, jobId: `job-${libraryId}` } as const);
+    return Promise.resolve({ kind: "left", leftOut, jobId: `job-${libraryId}` } as const);
   },
 
   bringBack: (libraryId, leftOutId) => {
@@ -1069,38 +1102,38 @@ const createMemoryLibraryService = (
 
   deleteMedia: (mediaId) => {
     if (!state.media.some((one) => one.id === mediaId)) {
-      return Promise.resolve({ kind: 'absent' });
+      return Promise.resolve({ kind: "absent" });
     }
 
     state.media = state.media.filter((one) => one.id !== mediaId);
 
-    return Promise.resolve({ kind: 'deleted' });
+    return Promise.resolve({ kind: "deleted" });
   },
 
   deleteSeries: (seriesId) => {
     const files = state.media.filter((one) => seriesIdOf(state, one) === seriesId).length;
 
     if (files === 0) {
-      return Promise.resolve({ kind: 'absent' });
+      return Promise.resolve({ kind: "absent" });
     }
 
     state.media = state.media.filter((one) => seriesIdOf(state, one) !== seriesId);
 
-    return Promise.resolve({ kind: 'deleted', files });
+    return Promise.resolve({ kind: "deleted", files });
   },
 
   moveMedia: (mediaIds, toLibraryId) => {
     const moving = state.media.filter((one) => mediaIds.includes(one.id));
 
     if (moving.length === 0) {
-      return Promise.resolve({ kind: 'absent' });
+      return Promise.resolve({ kind: "absent" });
     }
 
     state.media = state.media.map((one) =>
       mediaIds.includes(one.id) ? { ...one, libraryId: toLibraryId } : one,
     );
 
-    return Promise.resolve({ kind: 'moved', files: moving.length, jobId: null });
+    return Promise.resolve({ kind: "moved", files: moving.length, jobId: null });
   },
 
   mediaIdsAt: () => Promise.resolve({}),
@@ -1119,12 +1152,12 @@ const createMemoryLibraryService = (
     const item = state.media.find((one) => one.id === mediaId);
 
     if (item === undefined) {
-      return Promise.resolve({ kind: 'absent' } satisfies PreviewMomentOutcome);
+      return Promise.resolve({ kind: "absent" } satisfies PreviewMomentOutcome);
     }
 
     if (moment.atSeconds >= item.durationSeconds) {
       return Promise.resolve({
-        kind: 'beyondTheEnd',
+        kind: "beyondTheEnd",
         durationSeconds: item.durationSeconds,
       } satisfies PreviewMomentOutcome);
     }
@@ -1132,7 +1165,7 @@ const createMemoryLibraryService = (
     state.previewMoments = state.previewMoments ?? new Map<string, PreviewMoment>();
     state.previewMoments.set(mediaId, moment);
 
-    return Promise.resolve({ kind: 'set', moment } satisfies PreviewMomentOutcome);
+    return Promise.resolve({ kind: "set", moment } satisfies PreviewMomentOutcome);
   },
 
   clearPreviewMoment: (mediaId) =>
@@ -1152,7 +1185,7 @@ const createMemoryLibraryService = (
       return Promise.resolve(null);
     }
 
-    return Promise.resolve({ jobId: `clear-${libraryId}`, state: 'queued' });
+    return Promise.resolve({ jobId: `clear-${libraryId}`, state: "queued" });
   },
 
   reset: (libraryId) => {
@@ -1162,7 +1195,7 @@ const createMemoryLibraryService = (
 
     state.media = state.media.filter((item) => item.libraryId !== libraryId);
 
-    return Promise.resolve({ jobId: `reset-${libraryId}`, state: 'queued' });
+    return Promise.resolve({ jobId: `reset-${libraryId}`, state: "queued" });
   },
 
   remove: (libraryId) => {
@@ -1179,40 +1212,40 @@ const createMemoryLibraryService = (
   regeneratePreviews: (libraryId) =>
     Promise.resolve(
       state.libraries.some((entry) => entry.id === libraryId)
-        ? { jobId: `regenerate-previews-${libraryId}`, state: 'queued' }
+        ? { jobId: `regenerate-previews-${libraryId}`, state: "queued" }
         : null,
     ),
 
   remakePreviews: (libraryId) =>
     Promise.resolve(
       state.libraries.some((entry) => entry.id === libraryId)
-        ? { jobId: `regenerate-previews-${libraryId}`, state: 'queued' }
+        ? { jobId: `regenerate-previews-${libraryId}`, state: "queued" }
         : null,
     ),
 
   fetchLogos: (libraryId) =>
     Promise.resolve(
       state.libraries.some((entry) => entry.id === libraryId)
-        ? { jobId: `fetch-logos-${libraryId}`, state: 'queued' }
+        ? { jobId: `fetch-logos-${libraryId}`, state: "queued" }
         : null,
     ),
 
   regenerateTrickplay: (libraryId) =>
     Promise.resolve(
       state.libraries.some((entry) => entry.id === libraryId)
-        ? { jobId: `regenerate-trickplay-${libraryId}`, state: 'queued' }
+        ? { jobId: `regenerate-trickplay-${libraryId}`, state: "queued" }
         : null,
     ),
 
   detectSegments: (libraryId) =>
     Promise.resolve(
       state.libraries.some((entry) => entry.id === libraryId)
-        ? { jobId: `detect-segments-${libraryId}`, state: 'queued' }
+        ? { jobId: `detect-segments-${libraryId}`, state: "queued" }
         : null,
     ),
 
   readScanState: () =>
-    Promise.resolve({ state: 'completed', phase: null, processed: null, total: null, item: null }),
+    Promise.resolve({ state: "completed", phase: null, processed: null, total: null, item: null }),
 
   readBarePosterUrl: (mediaId) =>
     Promise.resolve(
@@ -1229,10 +1262,10 @@ const createMemoryLibraryService = (
     ),
 
   readArtworkChoices: (mediaId) =>
-    Promise.resolve(state.media.some((item) => item.id === mediaId) ? 'unavailable' : 'missing'),
+    Promise.resolve(state.media.some((item) => item.id === mediaId) ? "unavailable" : "missing"),
 
   chooseArtwork: (mediaId) =>
-    Promise.resolve(state.media.some((item) => item.id === mediaId) ? 'unavailable' : 'missing'),
+    Promise.resolve(state.media.some((item) => item.id === mediaId) ? "unavailable" : "missing"),
 });
 
 export type { MemoryState };

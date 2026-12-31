@@ -1,4 +1,4 @@
-import type { Viewing } from '@ValenceContracts/schemas/Viewing';
+import type { Viewing } from "@ValenceContracts/schemas/Viewing";
 
 /**
  * Names the title a viewing was of: the programme for an episode, the film itself otherwise.

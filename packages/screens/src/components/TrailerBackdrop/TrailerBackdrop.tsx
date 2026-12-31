@@ -1,14 +1,12 @@
-import { Volume as VolumeIcon, VolumeOff as VolumeOffIcon } from '@keyline-icons/react';
-import { useReducedMotionConfig } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { VideoSurface } from '@ValenceUI/VideoSurface';
-import { readSoundPreference, saveSoundPreference } from '@ValenceClient/playback/soundPreference';
-import { attachShaka } from '@ValenceScreens/playback/attachShaka';
-import { glassSquare } from '@ValenceScreens/components/PlayWithRestart/glassSquare';
-import { say } from '@ValenceI18n/say';
-import type { TrailerBackdropProps } from './TrailerBackdrop.types';
+import { Volume as VolumeIcon, VolumeOff as VolumeOffIcon } from "@keyline-icons/react";
+import { useReducedMotionConfig } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { VideoSurface } from "@ValenceLabs/core/components/VideoSurface/VideoSurface";
+import { readSoundPreference, saveSoundPreference } from "@ValenceClient/playback/soundPreference";
+import { attachShaka } from "@ValenceScreens/playback/attachShaka";
+import { t } from "@ValenceI18n/t";
+import type { TrailerBackdropProps } from "./TrailerBackdrop.types";
 
 const SETTLE_MILLISECONDS = 1200;
 
@@ -54,7 +52,7 @@ const TrailerBackdrop = ({ backdrop, trailerUrl, label, closing }: TrailerBackdr
     const start = async () => {
       await element.play();
 
-      if (isStillCurrent() && readSoundPreference() !== 'muted') {
+      if (isStillCurrent() && readSoundPreference() !== "muted") {
         element.muted = false;
         setIsMuted(false);
       }
@@ -97,7 +95,7 @@ const TrailerBackdrop = ({ backdrop, trailerUrl, label, closing }: TrailerBackdr
         label={label}
         videoRef={videoRef}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-          hasStarted && !hasEnded ? 'opacity-100' : 'opacity-0'
+          hasStarted && !hasEnded ? "opacity-100" : "opacity-0"
         }`}
         onPlayingChange={(playing) => {
           setIsPlaying(playing);
@@ -119,14 +117,15 @@ const TrailerBackdrop = ({ backdrop, trailerUrl, label, closing }: TrailerBackdr
       <div className="absolute end-4 top-4 z-10 flex items-center gap-2 sm:end-6 sm:top-6">
         {!isPlaying || !hasStarted || hasEnded ? null : (
           <Button
-            variant="ghost"
-            size="none"
+            variant="glass"
+            size="lg"
+            morph={false}
+            icon={isMuted ? VolumeOffIcon : VolumeIcon}
             label={
               isMuted
-                ? say('screens.mediaPreview.turnSoundOn')
-                : say('screens.mediaPreview.turnSoundOff')
+                ? t("screens.mediaPreview.turnSoundOn")
+                : t("screens.mediaPreview.turnSoundOff")
             }
-            className={glassSquare}
             onClick={() => {
               const element = videoRef.current;
 
@@ -138,11 +137,9 @@ const TrailerBackdrop = ({ backdrop, trailerUrl, label, closing }: TrailerBackdr
 
               element.muted = isSilenced;
               setIsMuted(isSilenced);
-              saveSoundPreference(isSilenced ? 'muted' : 'audible');
+              saveSoundPreference(isSilenced ? "muted" : "audible");
             }}
-          >
-            <Icon of={isMuted ? VolumeOffIcon : VolumeIcon} size={18} />
-          </Button>
+          />
         )}
 
         {closing}
@@ -151,6 +148,6 @@ const TrailerBackdrop = ({ backdrop, trailerUrl, label, closing }: TrailerBackdr
   );
 };
 
-TrailerBackdrop.displayName = 'TrailerBackdrop';
+TrailerBackdrop.displayName = "TrailerBackdrop";
 
 export { TrailerBackdrop };

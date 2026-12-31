@@ -1,4 +1,4 @@
-import type { Bounds } from './opaqueBounds';
+import type { Bounds } from "./opaqueBounds";
 
 const INTERIOR = 0.8;
 

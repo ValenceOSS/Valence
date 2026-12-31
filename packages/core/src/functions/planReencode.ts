@@ -1,24 +1,24 @@
-import { compressedAudioFor } from '@ValenceCore/functions/compressedAudioFor';
-import { isLosslessAudio } from '@ValenceCore/functions/isLosslessAudio';
-import { reencodeBitrateFor } from '@ValenceCore/functions/reencodeBitrateFor';
-import { resolveQualityStep } from '@ValenceCore/functions/resolveQualityStep';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
+import { compressedAudioFor } from "@ValenceCore/functions/compressedAudioFor";
+import { isLosslessAudio } from "@ValenceCore/functions/isLosslessAudio";
+import { reencodeBitrateFor } from "@ValenceCore/functions/reencodeBitrateFor";
+import { resolveQualityStep } from "@ValenceCore/functions/resolveQualityStep";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
 
 const CODECS_AN_MP4_HOLDS: ReadonlySet<string> = new Set([
-  'aac',
-  'ac3',
-  'eac3',
-  'mp3',
-  'alac',
-  'flac',
-  'opus',
+  "aac",
+  "ac3",
+  "eac3",
+  "mp3",
+  "alac",
+  "flac",
+  "opus",
 ]);
 
 type ReencodeVideo =
-  | { kind: 'copy' }
+  | { kind: "copy" }
   | {
-      kind: 'encode';
+      kind: "encode";
       codec: string;
       maxWidth: number;
       maxHeight: number;
@@ -26,8 +26,8 @@ type ReencodeVideo =
     };
 
 type ReencodeAudioTrack =
-  | { kind: 'copy'; index: number }
-  | { kind: 'encode'; index: number; codec: string; channels: number; maxBitrateKbps: number };
+  | { kind: "copy"; index: number }
+  | { kind: "encode"; index: number; codec: string; channels: number; maxBitrateKbps: number };
 
 type ReencodePlan = {
   video: ReencodeVideo;
@@ -57,13 +57,13 @@ type ReencodePlan = {
  */
 const planReencode = (item: MediaItem, settings: ReencodeSettings): ReencodePlan => {
   const clamp = settings.quality === null ? null : resolveQualityStep(item, settings.quality);
-  const isMp4 = settings.mode === 'keep' && settings.container === 'mp4';
+  const isMp4 = settings.mode === "keep" && settings.container === "mp4";
 
   const video: ReencodeVideo =
-    settings.mode === 'audioOnly' || settings.videoCodec === null
-      ? { kind: 'copy' }
+    settings.mode === "audioOnly" || settings.videoCodec === null
+      ? { kind: "copy" }
       : {
-          kind: 'encode',
+          kind: "encode",
           codec: settings.videoCodec,
           maxWidth: clamp?.maxWidth ?? item.width,
           maxHeight: clamp?.maxHeight ?? item.height,
@@ -75,18 +75,18 @@ const planReencode = (item: MediaItem, settings: ReencodeSettings): ReencodePlan
           ).capKbps,
         };
 
-  const compresses = settings.audio === 'compress' || settings.mode === 'audioOnly';
+  const compresses = settings.audio === "compress" || settings.mode === "audioOnly";
 
   const audioTracks = item.audioStreams.map((stream): ReencodeAudioTrack => {
     const mustChange = isMp4 && !CODECS_AN_MP4_HOLDS.has(stream.codec.toLowerCase());
 
     if (!mustChange && (!compresses || !isLosslessAudio(stream))) {
-      return { kind: 'copy', index: stream.index };
+      return { kind: "copy", index: stream.index };
     }
 
     const compressed = compressedAudioFor(stream, clamp?.maxAudioBitrateKbps ?? null);
 
-    return { kind: 'encode', index: stream.index, ...compressed };
+    return { kind: "encode", index: stream.index, ...compressed };
   });
 
   return {

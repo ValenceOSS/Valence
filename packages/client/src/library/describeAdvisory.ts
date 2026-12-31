@@ -1,14 +1,14 @@
-import type { Advisory } from '@ValenceContracts/schemas/Advisory';
-import { say } from '@ValenceI18n/say';
+import type { Advisory } from "@ValenceContracts/schemas/Advisory";
+import { t } from "@ValenceI18n/t";
 
 const NAMES: Readonly<Record<Advisory, () => string>> = {
-  violence: () => say('client.library.describeAdvisory.violence'),
-  language: () => say('client.library.describeAdvisory.language'),
-  sex: () => say('client.library.describeAdvisory.sex'),
-  nudity: () => say('client.library.describeAdvisory.nudity'),
-  drugs: () => say('client.library.describeAdvisory.drugs'),
-  frightening: () => say('client.library.describeAdvisory.frightening'),
-  discrimination: () => say('client.library.describeAdvisory.discrimination'),
+  violence: () => t("client.library.describeAdvisory.violence"),
+  language: () => t("client.library.describeAdvisory.language"),
+  sex: () => t("client.library.describeAdvisory.sex"),
+  nudity: () => t("client.library.describeAdvisory.nudity"),
+  drugs: () => t("client.library.describeAdvisory.drugs"),
+  frightening: () => t("client.library.describeAdvisory.frightening"),
+  discrimination: () => t("client.library.describeAdvisory.discrimination"),
 };
 
 /**

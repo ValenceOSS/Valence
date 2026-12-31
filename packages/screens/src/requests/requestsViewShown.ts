@@ -1,4 +1,4 @@
-import { readBrowsing } from '@ValenceScreens/requests/readBrowsing';
+import { readBrowsing } from "@ValenceScreens/requests/readBrowsing";
 
 /**
  * Which of the Requests views an address is showing, so that arriving at trending films from the
@@ -11,10 +11,10 @@ const requestsViewShown = (requestsView: string | null): string => {
   const browsing = readBrowsing(requestsView);
 
   if (browsing !== null) {
-    return browsing.kind === 'film' ? 'film:popular' : 'series:popular';
+    return browsing.kind === "film" ? "film:popular" : "series:popular";
   }
 
-  return requestsView === 'mine' || requestsView === 'books' ? requestsView : 'discover';
+  return requestsView === "mine" || requestsView === "books" ? requestsView : "discover";
 };
 
 export { requestsViewShown };

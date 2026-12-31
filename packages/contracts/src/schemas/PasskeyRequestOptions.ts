@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const PasskeyRequestOptionsSchema = z.object({
   challenge: z.string().min(1),
@@ -8,12 +8,12 @@ const PasskeyRequestOptionsSchema = z.object({
     .array(
       z.object({
         id: z.string().min(1),
-        type: z.literal('public-key'),
+        type: z.literal("public-key"),
         transports: z.array(z.string()).optional(),
       }),
     )
     .optional(),
-  userVerification: z.enum(['required', 'preferred', 'discouraged']).optional(),
+  userVerification: z.enum(["required", "preferred", "discouraged"]).optional(),
 });
 
 type PasskeyRequestOptions = z.infer<typeof PasskeyRequestOptionsSchema>;

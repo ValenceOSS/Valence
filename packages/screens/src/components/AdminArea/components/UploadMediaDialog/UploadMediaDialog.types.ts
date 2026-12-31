@@ -1,6 +1,6 @@
-import type { Library } from '@ValenceContracts/schemas/Library';
+import type { Library } from "@ValenceContracts/schemas/Library";
 
-type UploadStatus = 'waiting' | 'uploading' | 'done' | 'failed';
+type UploadStatus = "waiting" | "uploading" | "done" | "failed";
 
 type QueuedUpload = {
   id: string;
@@ -15,6 +15,7 @@ type UploadMediaDialogProps = {
   folder?: string;
   onClose: () => void;
   onUploaded: (library: Library) => void;
+  dropped?: readonly File[] | undefined;
 };
 
 export type { QueuedUpload, UploadMediaDialogProps, UploadStatus };

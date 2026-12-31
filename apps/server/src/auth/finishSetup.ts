@@ -1,9 +1,9 @@
-import { APIError, createAuthEndpoint } from 'better-auth/api';
-import { setSessionCookie } from 'better-auth/cookies';
-import { z } from 'zod';
-import type { BetterAuthPlugin } from 'better-auth';
+import { APIError, createAuthEndpoint } from "better-auth/api";
+import { setSessionCookie } from "better-auth/cookies";
+import { z } from "zod";
+import type { BetterAuthPlugin } from "better-auth";
 
-const CREDENTIAL = 'credential';
+const CREDENTIAL = "credential";
 
 const SecondFactorSchema = z.object({ twoFactorEnabled: z.boolean().nullish() });
 
@@ -20,11 +20,11 @@ const SecondFactorSchema = z.object({ twoFactorEnabled: z.boolean().nullish() })
  */
 const finishSetup = () =>
   ({
-    id: 'finish-setup',
+    id: "finish-setup",
     endpoints: {
       finishSetup: createAuthEndpoint.serverOnly(
         {
-          method: 'POST',
+          method: "POST",
           body: z.object({ userId: z.string().min(1), password: z.string().optional() }),
         },
         async (context) => {
@@ -33,7 +33,7 @@ const finishSetup = () =>
           const found = await internalAdapter.findUserById(userId);
 
           if (found === null) {
-            throw new APIError('NOT_FOUND');
+            throw new APIError("NOT_FOUND");
           }
 
           if (password !== undefined) {

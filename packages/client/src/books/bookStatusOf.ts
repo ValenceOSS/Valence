@@ -1,6 +1,6 @@
-import type { BookStanding } from '@ValenceContracts/schemas/BookStanding';
+import type { BookStanding } from "@ValenceContracts/schemas/BookStanding";
 
-type BookStatus = 'notStarted' | 'inProgress' | 'finished' | 'didNotFinish';
+type BookStatus = "notStarted" | "inProgress" | "finished" | "didNotFinish";
 
 /**
  * Where a profile stands with a book: finished where it said so or got to the end, did not finish
@@ -12,18 +12,18 @@ type BookStatus = 'notStarted' | 'inProgress' | 'finished' | 'didNotFinish';
  * @returns The book's status.
  */
 const bookStatusOf = (
-  standing: Pick<BookStanding, 'status'> | undefined,
+  standing: Pick<BookStanding, "status"> | undefined,
   place: { isFinished: boolean } | undefined,
 ): BookStatus => {
-  if (standing?.status === 'finished' || place?.isFinished === true) {
-    return 'finished';
+  if (standing?.status === "finished" || place?.isFinished === true) {
+    return "finished";
   }
 
-  if (standing?.status === 'paused') {
-    return 'didNotFinish';
+  if (standing?.status === "paused") {
+    return "didNotFinish";
   }
 
-  return place === undefined && standing === undefined ? 'notStarted' : 'inProgress';
+  return place === undefined && standing === undefined ? "notStarted" : "inProgress";
 };
 
 export type { BookStatus };

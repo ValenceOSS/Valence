@@ -2,29 +2,29 @@ import {
   Clock as ClockIcon,
   EyeOff as EyeOffIcon,
   Unlink as UnlinkIcon,
-} from '@keyline-icons/react';
-import { SHARE_ENDING_SAID } from '@ValenceContracts/schemas/Share';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
-import type { ShareEnding } from '@ValenceContracts/schemas/Share';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react";
+import { SHARE_ENDING_SAID } from "@ValenceContracts/schemas/Share";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
+import type { ShareEnding } from "@ValenceContracts/schemas/Share";
+import { t } from "@ValenceI18n/t";
 
 type EndingTold = {
   said: string;
   detail: string;
-  icon: IconGlyph;
+  icon: Glyph;
 };
 
-const TOLD: Record<ShareEnding, { detail: string; icon: IconGlyph }> = {
+const TOLD: Record<ShareEnding, { detail: string; icon: Glyph }> = {
   withdrawn: {
-    detail: say('screens.sharing.describeShareEnding.somebodyStoppedItWorkingWhoeverSent'),
+    detail: t("screens.sharing.describeShareEnding.somebodyStoppedItWorkingWhoeverSent"),
     icon: UnlinkIcon,
   },
   expired: {
-    detail: say('screens.sharing.describeShareEnding.itWasMadeToLastA'),
+    detail: t("screens.sharing.describeShareEnding.itWasMadeToLastA"),
     icon: ClockIcon,
   },
   spent: {
-    detail: say('screens.sharing.describeShareEnding.itWasMadeToBeOpened'),
+    detail: t("screens.sharing.describeShareEnding.itWasMadeToBeOpened"),
     icon: EyeOffIcon,
   },
 };

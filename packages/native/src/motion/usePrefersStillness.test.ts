@@ -1,10 +1,10 @@
-import { AccessibilityInfo } from 'react-native';
-import { renderHook, waitFor } from '@testing-library/react-native';
-import { usePrefersStillness } from './usePrefersStillness';
+import { AccessibilityInfo } from "react-native";
+import { renderHook, waitFor } from "@testing-library/react-native";
+import { usePrefersStillness } from "./usePrefersStillness";
 
-describe('usePrefersStillness', () => {
-  it('moves things until the device says somebody has asked for less motion', async () => {
-    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
+describe("usePrefersStillness", () => {
+  it("moves things until the device says somebody has asked for less motion", async () => {
+    jest.spyOn(AccessibilityInfo, "isReduceMotionEnabled").mockResolvedValue(true);
 
     const { result } = await renderHook(() => usePrefersStillness());
 
@@ -13,8 +13,8 @@ describe('usePrefersStillness', () => {
     });
   });
 
-  it('keeps moving things for somebody who has not', async () => {
-    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(false);
+  it("keeps moving things for somebody who has not", async () => {
+    jest.spyOn(AccessibilityInfo, "isReduceMotionEnabled").mockResolvedValue(false);
 
     const { result } = await renderHook(() => usePrefersStillness());
 

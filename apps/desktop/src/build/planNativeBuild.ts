@@ -1,18 +1,18 @@
-const CRATE = 'valence-desktop-native';
+const CRATE = "valence-desktop-native";
 
 const WINDOWS_TARGETS: Record<string, string> = {
-  x64: 'x86_64-pc-windows-msvc',
-  arm64: 'aarch64-pc-windows-msvc',
+  x64: "x86_64-pc-windows-msvc",
+  arm64: "aarch64-pc-windows-msvc",
 };
 
 const MAC_TARGETS: Record<string, string> = {
-  x64: 'x86_64-apple-darwin',
-  arm64: 'aarch64-apple-darwin',
+  x64: "x86_64-apple-darwin",
+  arm64: "aarch64-apple-darwin",
 };
 
 type NativeBuild =
-  | { kind: 'none' }
-  | { kind: 'build'; args: string[]; library: string; module: string };
+  | { kind: "none" }
+  | { kind: "build"; args: string[]; library: string; module: string };
 
 /**
  * Chooses how to build the desktop app's native module for one processor, or says there is nothing
@@ -30,7 +30,7 @@ type NativeBuild =
  * @throws If Windows or macOS is asked for a processor it has no target for.
  */
 const planNativeBuild = (platform: string, arch: string): NativeBuild => {
-  if (platform === 'darwin') {
+  if (platform === "darwin") {
     const macTarget = MAC_TARGETS[arch];
 
     if (macTarget === undefined) {
@@ -38,24 +38,24 @@ const planNativeBuild = (platform: string, arch: string): NativeBuild => {
     }
 
     return {
-      kind: 'build',
+      kind: "build",
       args: [
-        'build',
-        '--release',
-        '-p',
+        "build",
+        "--release",
+        "-p",
         CRATE,
-        '--target',
+        "--target",
         macTarget,
-        '--config',
-        'profile.release.strip=false',
+        "--config",
+        "profile.release.strip=false",
       ],
       library: `target/${macTarget}/release/libvalence_desktop_native.dylib`,
       module: `valence-${arch}.node`,
     };
   }
 
-  if (platform !== 'win32') {
-    return { kind: 'none' };
+  if (platform !== "win32") {
+    return { kind: "none" };
   }
 
   const target = WINDOWS_TARGETS[arch];
@@ -65,8 +65,8 @@ const planNativeBuild = (platform: string, arch: string): NativeBuild => {
   }
 
   return {
-    kind: 'build',
-    args: ['build', '--release', '-p', CRATE, '--target', target],
+    kind: "build",
+    args: ["build", "--release", "-p", CRATE, "--target", target],
     library: `target/${target}/release/valence_desktop_native.dll`,
     module: `valence-${arch}.node`,
   };

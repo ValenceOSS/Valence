@@ -1,5 +1,5 @@
-import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
-import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
+import { RELEASE_TYPE_NAMES } from "@ValenceClient/requests/RELEASE_TYPE_NAMES";
+import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * What tells one artist or album MusicBrainz found apart from the others: an album's artist, kind
@@ -16,7 +16,7 @@ const describeMusicMatch = (match: MusicCatalogueHit): string | null => {
     match.disambiguation,
   ].filter((part) => part !== null);
 
-  return parts.length === 0 ? null : parts.join(' · ');
+  return parts.length === 0 ? null : parts.join(" · ");
 };
 
 export { describeMusicMatch };

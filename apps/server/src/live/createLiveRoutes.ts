@@ -1,6 +1,6 @@
-import { createLiveFetch } from './createLiveFetch';
+import { createLiveFetch } from "./createLiveFetch";
 
-type LiveRoute = 'direct' | 'proxy';
+type LiveRoute = "direct" | "proxy";
 
 /**
  * A fetch that asks one way first and the other where the first does not answer well — refused,
@@ -41,15 +41,15 @@ const fallingBack =
  * @returns The routes.
  */
 const createLiveRoutes = (proxy: string) => {
-  const through = proxy === '' ? null : createLiveFetch(proxy);
+  const through = proxy === "" ? null : createLiveFetch(proxy);
   const chosen = new Map<string, LiveRoute>();
 
   return {
-    proxy: proxy === '' ? null : proxy,
+    proxy: proxy === "" ? null : proxy,
     hasProxy: through !== null,
     fetcherOf: (route: LiveRoute): typeof fetch =>
-      route === 'proxy' && through !== null ? through : fetch,
-    routeOf: (channelId: string): LiveRoute => chosen.get(channelId) ?? 'direct',
+      route === "proxy" && through !== null ? through : fetch,
+    routeOf: (channelId: string): LiveRoute => chosen.get(channelId) ?? "direct",
     choose: (channelId: string, route: LiveRoute): void => {
       chosen.set(channelId, route);
     },

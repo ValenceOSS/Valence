@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing } from 'react-native';
-import { PAGE_DOT } from '@ValenceTv/components/PageDots/PAGE_DOT';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { placeOfDot } from '@ValenceTv/components/PageDots/placeOfDot';
-import { StretchPill } from '@ValenceTv/components/StretchPill/StretchPill';
-import type { PageDotProps } from './PageDot.types';
+import { useEffect, useRef, useState } from "react";
+import { Animated, Easing } from "react-native";
+import { PAGE_DOT } from "@ValenceTv/components/PageDots/PAGE_DOT";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { placeOfDot } from "@ValenceTv/components/PageDots/placeOfDot";
+import { StretchPill } from "@ValenceTv/components/StretchPill/StretchPill";
+import type { PageDotProps } from "./PageDot.types";
 
 const HANDS_OVER = {
   duration: 300,
@@ -49,6 +49,6 @@ const PageDot = ({ at, current }: PageDotProps) => {
   return <StretchPill x={x} width={width} height={PAGE_DOT.size} colour="#ffffff" />;
 };
 
-PageDot.displayName = 'PageDot';
+PageDot.displayName = "PageDot";
 
 export { PageDot };

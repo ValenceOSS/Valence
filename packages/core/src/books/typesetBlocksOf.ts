@@ -1,37 +1,37 @@
-import type { BookNode } from './readBookDocument.types';
-import type { TypesetBlock, TypesetRun } from '@ValenceContracts/schemas/BookText';
+import type { BookNode } from "./readBookDocument.types";
+import type { TypesetBlock, TypesetRun } from "@ValenceContracts/schemas/BookText";
 
 const BLOCK_TAGS: ReadonlySet<string> = new Set([
-  'p',
-  'div',
-  'section',
-  'article',
-  'aside',
-  'header',
-  'footer',
-  'li',
-  'dd',
-  'dt',
-  'figure',
-  'figcaption',
-  'pre',
-  'table',
-  'tr',
+  "p",
+  "div",
+  "section",
+  "article",
+  "aside",
+  "header",
+  "footer",
+  "li",
+  "dd",
+  "dt",
+  "figure",
+  "figcaption",
+  "pre",
+  "table",
+  "tr",
 ]);
 
-const KINDS: Readonly<Record<string, TypesetBlock['kind']>> = {
-  h1: 'title',
-  h2: 'heading',
-  h3: 'subheading',
-  h4: 'subheading',
-  h5: 'subheading',
-  h6: 'subheading',
-  blockquote: 'quote',
+const KINDS: Readonly<Record<string, TypesetBlock["kind"]>> = {
+  h1: "title",
+  h2: "heading",
+  h3: "subheading",
+  h4: "subheading",
+  h5: "subheading",
+  h6: "subheading",
+  blockquote: "quote",
 };
 
-const ITALIC: ReadonlySet<string> = new Set(['em', 'i', 'cite', 'var']);
+const ITALIC: ReadonlySet<string> = new Set(["em", "i", "cite", "var"]);
 
-const BOLD: ReadonlySet<string> = new Set(['strong', 'b']);
+const BOLD: ReadonlySet<string> = new Set(["strong", "b"]);
 
 /**
  * A chapter's text as the blocks a typesetter sets it in: each paragraph, heading and quotation as
@@ -54,7 +54,7 @@ const typesetBlocksOf = (nodes: readonly BookNode[]): TypesetBlock[] => {
           text:
             at === 0 ? run.text.trimStart() : at === all.length - 1 ? run.text.trimEnd() : run.text,
         }))
-        .filter((run) => run.text !== '');
+        .filter((run) => run.text !== "");
 
       if (runs.length > 0 || open.anchors.length > 0) {
         blocks.push({ ...open, runs });
@@ -64,7 +64,7 @@ const typesetBlocksOf = (nodes: readonly BookNode[]): TypesetBlock[] => {
     open = null;
   };
 
-  const begin = (kind: TypesetBlock['kind']) => {
+  const begin = (kind: TypesetBlock["kind"]) => {
     close();
     open = { kind, runs: [], anchors: waiting };
     waiting = [];
@@ -72,30 +72,30 @@ const typesetBlocksOf = (nodes: readonly BookNode[]): TypesetBlock[] => {
 
   const add = (run: TypesetRun) => {
     if (open === null) {
-      if (run.text.trim() === '') {
+      if (run.text.trim() === "") {
         return;
       }
 
-      begin('paragraph');
+      begin("paragraph");
     }
 
     const last = open?.runs.at(-1);
 
     if (last !== undefined && last.isItalic === run.isItalic && last.isBold === run.isBold) {
-      last.text = `${last.text}${run.text}`.replace(/ {2,}/g, ' ');
+      last.text = `${last.text}${run.text}`.replace(/ {2,}/g, " ");
     } else {
       open?.runs.push(run);
     }
   };
 
-  const walk = (node: BookNode, isItalic: boolean, isBold: boolean, kind: TypesetBlock['kind']) => {
-    if (node.kind === 'text') {
-      add({ text: node.text.replace(/\s+/g, ' '), isItalic, isBold });
+  const walk = (node: BookNode, isItalic: boolean, isBold: boolean, kind: TypesetBlock["kind"]) => {
+    if (node.kind === "text") {
+      add({ text: node.text.replace(/\s+/g, " "), isItalic, isBold });
 
       return;
     }
 
-    const name = node.attributes['id'] ?? node.attributes['name'];
+    const name = node.attributes["id"] ?? node.attributes["name"];
 
     if (name !== undefined) {
       if (open === null) {
@@ -105,17 +105,17 @@ const typesetBlocksOf = (nodes: readonly BookNode[]): TypesetBlock[] => {
       }
     }
 
-    if (node.tag === 'img') {
-      const address = node.attributes['src'];
-      const wide = Number(node.attributes['width']);
-      const tall = Number(node.attributes['height']);
+    if (node.tag === "img") {
+      const address = node.attributes["src"];
+      const wide = Number(node.attributes["width"]);
+      const tall = Number(node.attributes["height"]);
 
-      if (address !== undefined && address !== '') {
+      if (address !== undefined && address !== "") {
         const carriesOn = open === null ? null : open.kind;
 
         close();
         blocks.push({
-          kind: 'picture',
+          kind: "picture",
           runs: [],
           anchors: waiting,
           picture: {
@@ -134,19 +134,19 @@ const typesetBlocksOf = (nodes: readonly BookNode[]): TypesetBlock[] => {
       return;
     }
 
-    if (node.tag === 'script' || node.tag === 'style') {
+    if (node.tag === "script" || node.tag === "style") {
       return;
     }
 
-    if (node.tag === 'hr') {
-      begin('break');
+    if (node.tag === "hr") {
+      begin("break");
       close();
 
       return;
     }
 
-    if (node.tag === 'br') {
-      add({ text: ' ', isItalic, isBold });
+    if (node.tag === "br") {
+      add({ text: " ", isItalic, isBold });
 
       return;
     }
@@ -169,7 +169,7 @@ const typesetBlocksOf = (nodes: readonly BookNode[]): TypesetBlock[] => {
   };
 
   for (const node of nodes) {
-    walk(node, false, false, 'paragraph');
+    walk(node, false, false, "paragraph");
   }
 
   close();

@@ -1,23 +1,23 @@
-import { z } from 'zod';
-import { fingerprintOfText } from '@ValenceContracts/functions/fingerprintOfText';
+import { z } from "zod";
+import { fingerprintOfText } from "@ValenceContracts/functions/fingerprintOfText";
 
-const LOG_LEVELS = ['debug', 'info', 'warn', 'error'] as const;
+const LOG_LEVELS = ["debug", "info", "warn", "error"] as const;
 
 const LOG_SOURCES = [
-  'server',
-  'scanner',
-  'transcoder',
-  'jobs',
-  'auth',
-  'playback',
-  'catalogue',
-  'music',
-  'requests',
-  'plugins',
-  'console',
+  "server",
+  "scanner",
+  "transcoder",
+  "jobs",
+  "auth",
+  "playback",
+  "catalogue",
+  "music",
+  "requests",
+  "plugins",
+  "console",
 ] as const;
 
-const LOG_SORTS = ['newest', 'oldest', 'severest', 'busiest'] as const;
+const LOG_SORTS = ["newest", "oldest", "severest", "busiest"] as const;
 
 const LogLevelSchema = z.enum(LOG_LEVELS);
 
@@ -51,9 +51,9 @@ const LogPageSchema = z.object({
 });
 
 const LogQuerySchema = z.object({
-  levels: z.array(LogLevelSchema).default(['warn', 'error']),
+  levels: z.array(LogLevelSchema).default(["warn", "error"]),
   sources: z.array(LogSourceSchema).default([]),
-  search: z.string().default(''),
+  search: z.string().default(""),
   sinceMs: z.number().int().nonnegative().nullable().default(null),
   untilMs: z.number().int().nonnegative().nullable().default(null),
   jobId: z.string().nullable().default(null),
@@ -62,7 +62,7 @@ const LogQuerySchema = z.object({
   mediaId: z.string().nullable().default(null),
   sessionId: z.string().nullable().default(null),
   requestId: z.string().nullable().default(null),
-  sort: LogSortSchema.default('newest'),
+  sort: LogSortSchema.default("newest"),
   offset: z.number().int().nonnegative().default(0),
   limit: z.number().int().positive().max(1000).default(200),
 });
@@ -123,9 +123,9 @@ const KEPT_FOR_DAYS: Readonly<Record<LogLevel, number>> = {
   error: 30,
 };
 
-const DEFAULT_LEVELS: readonly LogLevel[] = ['warn', 'error'];
+const DEFAULT_LEVELS: readonly LogLevel[] = ["warn", "error"];
 
-const SEPARATOR = '\u001f';
+const SEPARATOR = "\u001f";
 
 const MOST_KEY_CHARACTERS = 600;
 
@@ -186,10 +186,10 @@ const sameEventKey = (record: {
     record.level,
     record.source,
     record.message,
-    record.context.jobId ?? '',
-    record.context.libraryId ?? '',
-    record.context.mediaId ?? '',
-    record.context.sessionId ?? '',
+    record.context.jobId ?? "",
+    record.context.libraryId ?? "",
+    record.context.mediaId ?? "",
+    record.context.sessionId ?? "",
   ].join(SEPARATOR);
 
   return key.length <= MOST_KEY_CHARACTERS

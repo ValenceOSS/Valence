@@ -1,8 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { StreamTrendProps } from './StreamTrend.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { StreamTrendProps } from "./StreamTrend.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const CHART_HEIGHT = 90;
 
@@ -34,7 +34,7 @@ const StreamTrend = ({ title, label, values, ceiling, scale, newest, slots }: St
           {title}
         </Text>
         <Text numberOfLines={1} style={[styles.newest, newest === null && styles.unknown]}>
-          {newest ?? '—'}
+          {newest ?? "—"}
         </Text>
       </View>
 
@@ -61,14 +61,14 @@ const StreamTrend = ({ title, label, values, ceiling, scale, newest, slots }: St
             </View>
           ))
         ) : (
-          <Text style={styles.nothing}>{say('ui.trendChart.nothingMeasuredYet')}</Text>
+          <Text style={styles.nothing}>{t("ui.trendChart.nothingMeasuredYet")}</Text>
         )}
       </View>
     </View>
   );
 };
 
-StreamTrend.displayName = 'StreamTrend';
+StreamTrend.displayName = "StreamTrend";
 
 const styles = StyleSheet.create({
   card: {
@@ -76,52 +76,52 @@ const styles = StyleSheet.create({
     gap: 4,
     padding: tokens.space.sm,
     borderRadius: tokens.radii.lg,
-    backgroundColor: 'rgba(255,255,255,0.07)',
+    backgroundColor: "rgba(255,255,255,0.07)",
   },
-  head: { flexDirection: 'row', alignItems: 'baseline', gap: tokens.space.sm },
+  head: { flexDirection: "row", alignItems: "baseline", gap: tokens.space.sm },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     flex: 1,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   newest: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.accent,
     fontSize: tokens.type.body,
-    fontWeight: '700',
-    fontVariant: ['tabular-nums'],
+    fontWeight: "700",
+    fontVariant: ["tabular-nums"],
   },
-  unknown: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontWeight: '400' },
+  unknown: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontWeight: "400" },
   scale: {
     fontFamily: FONT_FAMILIES.sans,
-    alignSelf: 'flex-end',
+    alignSelf: "flex-end",
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 2,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
   },
   chart: {
     height: CHART_HEIGHT,
-    flexDirection: 'row',
-    alignItems: 'flex-end',
+    flexDirection: "row",
+    alignItems: "flex-end",
     gap: 2,
     borderBottomWidth: 2,
     borderBottomColor: tokens.colours.line,
   },
   line: {
-    position: 'absolute',
+    position: "absolute",
     left: 0,
     right: 0,
     borderTopWidth: 1,
-    borderStyle: 'dashed',
+    borderStyle: "dashed",
     borderColor: tokens.colours.line,
   },
   top: { top: 0 },
   middle: { top: CHART_HEIGHT / 2 },
-  slot: { flex: 1, height: '100%', justifyContent: 'flex-end' },
+  slot: { flex: 1, height: "100%", justifyContent: "flex-end" },
   bar: {
-    width: '100%',
+    width: "100%",
     minHeight: 2,
     borderTopLeftRadius: 3,
     borderTopRightRadius: 3,
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
   nothing: {
     fontFamily: FONT_FAMILIES.sans,
     flex: 1,
-    alignSelf: 'center',
+    alignSelf: "center",
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
   },

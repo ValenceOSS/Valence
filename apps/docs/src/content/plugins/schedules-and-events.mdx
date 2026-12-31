@@ -51,7 +51,7 @@ List the topics you want in the manifest's `events`, and give one `events` handl
 ```ts
 definePlugin({
   events: async (event, { valence }) => {
-    if (event.topic === 'playback.finished' && event.profileId !== null && event.mediaId !== null) {
+    if (event.topic === "playback.finished" && event.profileId !== null && event.mediaId !== null) {
       await sendProgress(valence, event.profileId, event.mediaId);
     }
   },
@@ -87,6 +87,7 @@ type PluginEvent = {
   occurredAt: string;
   accountId?: string | null;
   profileId: string | null;
+  isChild?: boolean;
   mediaId: string | null;
   positionSeconds: number | null;
   durationSeconds: number | null;
@@ -101,12 +102,13 @@ Playback and session events name the device in `client`: its `label`, the device
 
 `playback.finished` comes by the same rule that marks something watched in Valence: stopping past nine tenths of it, or inside its end credits where they are marked and start in its second half. It is judged against how long the library knows the thing runs. A plugin with its own rule for what counts, such as a scrobbler's, applies it to `playback.stopped` instead.
 
-`accountId` names the account a playback or `requests.available` event is about, so a plugin can tell two profiles called Kid on different accounts apart.
+`accountId` names the account a playback or `requests.available` event is about, so a plugin can tell two profiles called Sam on different accounts apart.
 
 Who an event reaches follows who it is about:
 
 - **An event about a profile** reaches your plugin only if that profile connected an account to it or opened one of its pages.
 - **A plugin that hears everybody**, with [`viewing` and `household`](/plugins/permissions#viewing), hears every playback and session event, whoever it is about, guests included, and while it handles one may read and change that person's viewing, and nothing else of theirs.
+- **An event about a child** reaches your plugin only if it is [suitable for children](/plugins/manifest#child-profiles) and that profile opened one of its pages, even where it hears everybody. It has `isChild` set to `true`, and neither `accountId` nor `client`.
 - **A guest's** playback and session events, and anything about somebody Valence can't name, reach only a plugin that hears everybody.
 - **`requests.available`** names an account but no profile, and reaches your plugin only if someone on that account uses it.
 - **An event about nobody**, such as `library.scanned`, reaches every plugin that listed it.
@@ -138,21 +140,21 @@ A job is a piece of work queued with Valence, which runs it in the background, o
 definePlugin({
   pages: {
     import: {
-      render: () => ({ kind: 'page', blocks: [] }),
+      render: () => ({ kind: "page", blocks: [] }),
       act: async ({ valence }) => {
-        await valence.jobs.enqueue('import-page', 1, { key: 'import' });
+        await valence.jobs.enqueue("import-page", 1, { key: "import" });
       },
     },
   },
   jobs: {
-    'import-page': async ({ valence, job }, payload) => {
+    "import-page": async ({ valence, job }, payload) => {
       const page = Number(payload);
       const more = await importPage(valence, job.profileId, page);
 
       await valence.jobs.progress(page, more ? page + 1 : page);
 
       if (more) {
-        await valence.jobs.enqueue('import-page', page + 1);
+        await valence.jobs.enqueue("import-page", page + 1);
       }
     },
   },
@@ -167,7 +169,7 @@ definePlugin({
 | `key`          | Up to 100 characters; while a job with this key waits to start, another isn't queued                           |
 | `profileId`    | Who the job is for, by default whoever the work queuing it is for; it must be somebody who has used the plugin |
 
-The handler gets `job`, with its `id`, `kind`, which `attempt` this is from 1, and the `profileId` it is for, and acts for that person as an event handler would. A request nobody signed in to, through a [public route](/plugins/routes), can't queue jobs. A handler that throws is tried again after a wait that doubles each time, up to three more times. `valence.jobs.progress(processed, total)` shows how far a job has got on the [jobs page](/use/jobs-and-logs), and can only be called from a job.
+The handler gets `job`, with its `id`, `kind`, which `attempt` this is from 1, the `profileId` it is for and whether that `isChild`, and acts for that person as an event handler would. A request nobody signed in to, through a [public route](/plugins/routes), can't queue jobs. A handler that throws is tried again after a wait that doubles each time, up to three more times. `valence.jobs.progress(processed, total)` shows how far a job has got on the [jobs page](/use/jobs-and-logs), and can only be called from a job.
 
 A payload is any value `valence.storage` keeps, up to 16,000 characters as JSON, and a plugin may have at most 500 jobs waiting or running. Each plugin runs one job at a time, and one plugin's backlog never holds up another's. Turning a plugin off or removing it drops the jobs it had waiting. Jobs need `apiVersion` `^1.4`.
 

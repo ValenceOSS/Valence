@@ -1,5 +1,5 @@
-import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { homedir } from "node:os";
+import { join } from "node:path";
 
 type FixturesDirectoryOptions = {
   configured: string | undefined;
@@ -17,9 +17,9 @@ type FixturesDirectoryOptions = {
  * @returns The directory fixtures are built into and read from.
  */
 const fixturesDirectory = ({ configured, home }: FixturesDirectoryOptions): string => {
-  const named = configured?.trim() ?? '';
+  const named = configured?.trim() ?? "";
 
-  return named.length > 0 ? named : join(home, '.cache', 'valence-fixtures');
+  return named.length > 0 ? named : join(home, ".cache", "valence-fixtures");
 };
 
 /**
@@ -28,6 +28,6 @@ const fixturesDirectory = ({ configured, home }: FixturesDirectoryOptions): stri
  * @returns The directory, honouring `VALENCE_FIXTURES_DIR` where it is set.
  */
 const fixturesDirectoryHere = (): string =>
-  fixturesDirectory({ configured: process.env['VALENCE_FIXTURES_DIR'], home: homedir() });
+  fixturesDirectory({ configured: process.env["VALENCE_FIXTURES_DIR"], home: homedir() });
 
 export { fixturesDirectory, fixturesDirectoryHere };

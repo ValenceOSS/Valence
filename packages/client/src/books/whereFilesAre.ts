@@ -1,4 +1,4 @@
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says where a book's files are, so a book can be told from another of the same name: the file's
@@ -18,13 +18,13 @@ const whereFilesAre = (files: readonly string[]): string[] => {
     return [only];
   }
 
-  const folders = files.map((file) => file.split('/').slice(0, -1));
+  const folders = files.map((file) => file.split("/").slice(0, -1));
   const [first = []] = folders;
   const parted = first.findIndex((part, at) => folders.some((folder) => folder[at] !== part));
   const holding = first.slice(0, parted === -1 ? first.length : parted);
-  const counted = sayCount('common.count.files', files.length);
+  const counted = t("common.count.files", { count: files.length });
 
-  return holding.length === 0 ? [counted] : [holding.join('/'), counted];
+  return holding.length === 0 ? [counted] : [holding.join("/"), counted];
 };
 
 export { whereFilesAre };

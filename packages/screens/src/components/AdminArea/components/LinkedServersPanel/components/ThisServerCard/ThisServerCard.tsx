@@ -1,30 +1,30 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Image as ImageIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { FilePicker } from '@ValenceUI/FilePicker';
-import { Icon } from '@ValenceUI/Icon';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { notify } from '@ValenceUI/notify';
-import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoice';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { ServerCallingCard } from '@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/ServerCallingCard/ServerCallingCard';
-import { changeServerPicture } from '@ValenceClient/admin/changeServerPicture';
-import { changeLinkIdentity } from '@ValenceClient/admin/changeLinkIdentity';
-import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { say } from '@ValenceI18n/say';
-import type { LinkIdentityChange } from '@ValenceContracts/schemas/LinkedServer';
-import type { ThisServerCardProps } from './ThisServerCard.types';
-import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
-import { FramePictureDialog } from '@ValenceScreens/components/FramePictureDialog/FramePictureDialog';
-import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import { SavedText } from '@ValenceScreens/components/AdminArea/components/SavedText/SavedText';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Image as ImageIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceUI/Badge";
+import { Button } from "@ValenceUI/Button";
+import { FilePicker } from "@ValenceUI/FilePicker";
+import { Icon } from "@ValenceUI/Icon";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { SettingList } from "@ValenceUI/SettingList";
+import { SettingRow } from "@ValenceUI/SettingRow";
+import { Switch } from "@ValenceUI/Switch";
+import { notify } from "@ValenceUI/notify";
+import { ColourChoice } from "@ValenceScreens/components/ColourChoice/ColourChoice";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { ServerCallingCard } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/ServerCallingCard/ServerCallingCard";
+import { changeServerPicture } from "@ValenceClient/admin/changeServerPicture";
+import { changeLinkIdentity } from "@ValenceClient/admin/changeLinkIdentity";
+import { serverPictureUrl } from "@ValenceClient/linking/serverPictureUrl";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { t } from "@ValenceI18n/t";
+import type { LinkIdentityChange } from "@ValenceContracts/schemas/LinkedServer";
+import type { ThisServerCardProps } from "./ThisServerCard.types";
+import { PICTURE_LIMITS } from "@ValenceContracts/constants/PICTURE_LIMITS";
+import { FramePictureDialog } from "@ValenceScreens/components/FramePictureDialog/FramePictureDialog";
+import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import { SavedText } from "@ValenceScreens/components/AdminArea/components/SavedText/SavedText";
 
 const IS_LOCAL = /^https?:\/\/(localhost|127\.|\[::1\])/u;
 
@@ -49,7 +49,7 @@ const ThisServerCard = ({ identity }: ThisServerCardProps) => {
       return false;
     }
 
-    notify.worked(say('screens.adminArea.linkedServersPanel.savedThisServer'));
+    notify.worked(t("screens.adminArea.linkedServersPanel.savedThisServer"));
     await reread();
 
     return true;
@@ -69,12 +69,12 @@ const ThisServerCard = ({ identity }: ThisServerCardProps) => {
 
   return (
     <PanelCard
-      title={say('common.thisServer')}
+      title={t("common.thisServer")}
       isFlush
       actions={
         <PanelCardInfo
-          label={say('screens.adminArea.linkedServersPanel.aboutThisServer')}
-          detail={say('screens.adminArea.linkedServersPanel.howOtherServersSeeThisOne')}
+          label={t("screens.adminArea.linkedServersPanel.aboutThisServer")}
+          detail={t("screens.adminArea.linkedServersPanel.howOtherServersSeeThisOne")}
         />
       }
     >
@@ -88,13 +88,13 @@ const ThisServerCard = ({ identity }: ThisServerCardProps) => {
           standing={
             IS_LOCAL.test(identity.address) ? (
               <Badge tone="warning" size="sm">
-                {say('screens.adminArea.linkedServersPanel.notReachableFromOtherServers')}
+                {t("screens.adminArea.linkedServersPanel.notReachableFromOtherServers")}
               </Badge>
             ) : null
           }
         >
           <ColourChoice
-            label={say('common.colour')}
+            label={t("common.colour")}
             value={identity.colour}
             isCompact
             onChange={(colour) => {
@@ -102,15 +102,13 @@ const ThisServerCard = ({ identity }: ThisServerCardProps) => {
             }}
           />
           <FilePicker
-            label={say('common.chooseAPicture')}
+            label={t("common.chooseAPicture")}
             accept="image/png,image/jpeg,image/webp,image/avif,image/gif"
             size="sm"
             onPick={setFraming}
           >
             <Icon of={ImageIcon} size={15} />
-            {identity.pictureAt === null
-              ? say('common.chooseAPicture')
-              : say('common.chooseAnother')}
+            {identity.pictureAt === null ? t("common.chooseAPicture") : t("common.chooseAnother")}
           </FilePicker>
           <FramePictureDialog
             file={framing}
@@ -133,7 +131,7 @@ const ThisServerCard = ({ identity }: ThisServerCardProps) => {
                 changePicture(null);
               }}
             >
-              {say('screens.adminArea.linkedServersPanel.removeThePicture')}
+              {t("screens.adminArea.linkedServersPanel.removeThePicture")}
             </Button>
           )}
         </ServerCallingCard>
@@ -141,26 +139,26 @@ const ThisServerCard = ({ identity }: ThisServerCardProps) => {
 
       <SettingList isInset>
         <SettingRow
-          title={say('common.name')}
-          description={say('screens.adminArea.linkedServersPanel.whatOtherServersCallThisOne')}
+          title={t("common.name")}
+          description={t("screens.adminArea.linkedServersPanel.whatOtherServersCallThisOne")}
         >
           <SavedText
-            label={say('common.name')}
+            label={t("common.name")}
             saved={identity.name}
             onSave={(name) => save({ name })}
           />
         </SettingRow>
 
         <SettingRow
-          title={say('common.address')}
+          title={t("common.address")}
           description={
             IS_LOCAL.test(identity.address)
-              ? say('screens.adminArea.linkedServersPanel.otherServersCantReachLocalhost')
-              : say('screens.adminArea.linkedServersPanel.whereOtherServersReachThisOne')
+              ? t("screens.adminArea.linkedServersPanel.otherServersCantReachLocalhost")
+              : t("screens.adminArea.linkedServersPanel.whereOtherServersReachThisOne")
           }
         >
           <SavedText
-            label={say('common.address')}
+            label={t("common.address")}
             type="url"
             saved={identity.address}
             onSave={(address) => save({ address })}
@@ -168,11 +166,11 @@ const ThisServerCard = ({ identity }: ThisServerCardProps) => {
         </SettingRow>
 
         <SettingRow
-          title={say('screens.adminArea.linkedServersPanel.dropRequestsALinkedServerHas')}
-          description={say('screens.adminArea.linkedServersPanel.removesARequestHereOnce')}
+          title={t("screens.adminArea.linkedServersPanel.dropRequestsALinkedServerHas")}
+          description={t("screens.adminArea.linkedServersPanel.removesARequestHereOnce")}
         >
           <Switch
-            label={say('screens.adminArea.linkedServersPanel.dropRequestsALinkedServerHas')}
+            label={t("screens.adminArea.linkedServersPanel.dropRequestsALinkedServerHas")}
             isLabelHidden
             isOn={identity.dropsRequestsElsewhere}
             onToggle={() => {
@@ -185,6 +183,6 @@ const ThisServerCard = ({ identity }: ThisServerCardProps) => {
   );
 };
 
-ThisServerCard.displayName = 'ThisServerCard';
+ThisServerCard.displayName = "ThisServerCard";
 
 export { ThisServerCard };

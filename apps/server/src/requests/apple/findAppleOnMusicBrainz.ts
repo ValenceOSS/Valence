@@ -1,13 +1,13 @@
-import { z } from 'zod';
-import { findNamedOnMusicBrainz } from '@ValenceServer/requests/musicBrainz/findNamedOnMusicBrainz';
-import { baseTitleOf } from '@ValenceServer/requests/musicBrainz/baseTitleOf';
-import { tidyAlbumTitle } from '@ValenceServer/music/web/tidyAlbumTitle';
-import type { MusicCatalogueKind } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { findNamedOnMusicBrainz } from "@ValenceServer/requests/musicBrainz/findNamedOnMusicBrainz";
+import { baseTitleOf } from "@ValenceServer/requests/musicBrainz/baseTitleOf";
+import { tidyAlbumTitle } from "@ValenceServer/music/web/tidyAlbumTitle";
+import type { MusicCatalogueKind } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
-const ARTIST = 'artist:';
+const ARTIST = "artist:";
 
-const ARTIST_ID = 'artistid:';
+const ARTIST_ID = "artistid:";
 
 const LookupSchema = z.object({
   results: z
@@ -44,11 +44,11 @@ const findAppleOnMusicBrainz = async (
     );
     const name = read.success ? read.data.results[0]?.artistName : undefined;
 
-    return name === undefined ? null : findNamedOnMusicBrainz(web, 'artist', name, null);
+    return name === undefined ? null : findNamedOnMusicBrainz(web, "artist", name, null);
   }
 
   if (appleId.startsWith(ARTIST)) {
-    return findNamedOnMusicBrainz(web, 'artist', appleId.slice(ARTIST.length), null);
+    return findNamedOnMusicBrainz(web, "artist", appleId.slice(ARTIST.length), null);
   }
 
   const read =

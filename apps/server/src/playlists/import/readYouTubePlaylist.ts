@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { ImportedList, ImportedSong } from './ImportedSong';
+import { z } from "zod";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { ImportedList, ImportedSong } from "./ImportedSong";
 
 const PAGES_READ = 40;
 
@@ -39,11 +39,11 @@ const songOf = (title: string, channel: string | undefined): ImportedSong | null
   }
 
   const clean = title
-    .replace(/\s*[([](?:official|lyric|audio|video|visuali[sz]er|hd|4k)[^)\]]*[)\]]/giu, '')
+    .replace(/\s*[([](?:official|lyric|audio|video|visuali[sz]er|hd|4k)[^)\]]*[)\]]/giu, "")
     .trim();
   const split = /\s+[-–—]\s+/u.exec(clean);
 
-  if (split !== null && !channel.endsWith(' - Topic')) {
+  if (split !== null && !channel.endsWith(" - Topic")) {
     return {
       artist: clean.slice(0, split.index).trim(),
       title: clean.slice(split.index + split[0].length).trim(),
@@ -52,11 +52,11 @@ const songOf = (title: string, channel: string | undefined): ImportedSong | null
   }
 
   const artist = channel
-    .replace(/\s+-\s+Topic$/u, '')
-    .replace(/VEVO$/u, '')
+    .replace(/\s+-\s+Topic$/u, "")
+    .replace(/VEVO$/u, "")
     .trim();
 
-  return artist === '' ? null : { artist, title: clean, album: null };
+  return artist === "" ? null : { artist, title: clean, album: null };
 };
 
 /**
@@ -87,8 +87,8 @@ const readYouTubePlaylist = async (
     const read = ItemsSchema.safeParse(
       await web.json(
         `https://www.googleapis.com/youtube/v3/playlistItems?${new URLSearchParams({
-          part: 'snippet',
-          maxResults: '50',
+          part: "snippet",
+          maxResults: "50",
           playlistId: id,
           key,
           ...(token === undefined ? {} : { pageToken: token }),
@@ -120,7 +120,7 @@ const readYouTubePlaylist = async (
 
   const about = PlaylistSchema.safeParse(
     await web.json(
-      `https://www.googleapis.com/youtube/v3/playlists?${new URLSearchParams({ part: 'snippet', id, key }).toString()}`,
+      `https://www.googleapis.com/youtube/v3/playlists?${new URLSearchParams({ part: "snippet", id, key }).toString()}`,
     ),
   );
 

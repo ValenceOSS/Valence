@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { AudibleBook } from './AudibleBook';
+import { z } from "zod";
+import type { AudibleBook } from "./AudibleBook";
 
 const AudibleBookSchema = z.object({
   asin: z.string(),

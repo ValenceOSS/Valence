@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import type { ComponentRef } from 'react';
-import { FlatList, View } from 'react-native';
-import { groupHolding, spreadsFor } from '@ValenceClient/books/spreadsFor';
-import { usePaperOf } from '@ValenceMobile/hooks/usePaperOf';
-import { ASpread } from './components/ASpread/ASpread';
-import type { APageTurnerProps } from './APageTurner.types';
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { ComponentRef } from "react";
+import { FlatList, View } from "react-native";
+import { groupHolding, spreadsFor } from "@ValenceClient/books/spreadsFor";
+import { usePaperOf } from "@ValenceMobile/hooks/usePaperOf";
+import { ASpread } from "./components/ASpread/ASpread";
+import type { APageTurnerProps } from "./APageTurner.types";
 
 const NONE_WIDE = new Set<number>();
 
@@ -193,7 +193,7 @@ const APageTurner = ({
           maxToRenderPerBatch={2}
           windowSize={3}
           getItemLayout={(_, at) => ({ length: room.width, offset: room.width * at, index: at })}
-          keyExtractor={(spread) => (spread.length === 0 ? 'past-the-end' : spread.join('-'))}
+          keyExtractor={(spread) => (spread.length === 0 ? "past-the-end" : spread.join("-"))}
           onMomentumScrollEnd={({ nativeEvent }) => {
             settleOn(Math.round(nativeEvent.contentOffset.x / room.width));
           }}
@@ -218,6 +218,6 @@ const APageTurner = ({
   );
 };
 
-APageTurner.displayName = 'APageTurner';
+APageTurner.displayName = "APageTurner";
 
 export { APageTurner };

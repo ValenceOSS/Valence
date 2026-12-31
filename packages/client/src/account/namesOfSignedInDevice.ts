@@ -1,5 +1,5 @@
-import type { SignedInDevice } from '@ValenceContracts/schemas/SignedInDevice';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import type { SignedInDevice } from "@ValenceContracts/schemas/SignedInDevice";
+import { translateMessage } from "@ValenceI18n/translateMessage";
 
 /**
  * What a signed-in device is called and what it reaches Valence through, in this client's language,
@@ -11,8 +11,8 @@ import { sayAgain } from '@ValenceI18n/sayAgain';
 const namesOfSignedInDevice = (
   device: SignedInDevice,
 ): { device: string; client: string | null } => ({
-  device: sayAgain(device.device ?? device.name),
-  client: device.client === null ? null : sayAgain(device.client),
+  device: translateMessage(device.device ?? device.name),
+  client: device.client === null ? null : translateMessage(device.client),
 });
 
 export { namesOfSignedInDevice };

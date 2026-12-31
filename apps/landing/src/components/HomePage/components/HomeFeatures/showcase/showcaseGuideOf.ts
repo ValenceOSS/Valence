@@ -1,5 +1,5 @@
-import type { LiveGuide } from '@ValenceContracts/schemas/LiveTv';
-import { SHOWCASE_CHANNELS } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_CHANNELS';
+import type { LiveGuide } from "@ValenceContracts/schemas/LiveTv";
+import { SHOWCASE_CHANNELS } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_CHANNELS";
 
 const HALF_HOUR = 30 * 60 * 1000;
 
@@ -14,8 +14,8 @@ const HALF_HOUR = 30 * 60 * 1000;
 const showcaseGuideOf = (from: number, until: number): LiveGuide => {
   const start = Math.floor(from / HALF_HOUR) * HALF_HOUR - HALF_HOUR;
   const channels = SHOWCASE_CHANNELS.map((channel, at) => ({
-    id: `00000000-0000-4000-8000-0000000005${at.toString().padStart(2, '0')}`,
-    sourceId: '00000000-0000-4000-8000-000000000500',
+    id: `00000000-0000-4000-8000-0000000005${at.toString().padStart(2, "0")}`,
+    sourceId: "00000000-0000-4000-8000-000000000500",
     number: (101 + at).toString(),
     name: channel.name,
     group: channel.group,
@@ -39,7 +39,7 @@ const showcaseGuideOf = (from: number, until: number): LiveGuide => {
       const title = channel.shows[turn % channel.shows.length] ?? channel.name;
 
       made.push({
-        channelId: channels[at]?.id ?? '',
+        channelId: channels[at]?.id ?? "",
         startsAt: new Date(startsAt).toISOString(),
         endsAt: new Date(startsAt + length).toISOString(),
         title,

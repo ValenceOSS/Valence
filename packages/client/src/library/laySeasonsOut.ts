@@ -1,8 +1,8 @@
-import { describeAirDate } from '@ValenceCore/functions/describeAirDate';
-import { findGaps } from '@ValenceCore/functions/findGaps';
-import { inSeasonOrder } from '@ValenceCore/functions/inSeasonOrder';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ShowDetail } from '@ValenceContracts/schemas/Show';
+import { describeAirDate } from "@ValenceCore/functions/describeAirDate";
+import { findGaps } from "@ValenceCore/functions/findGaps";
+import { inSeasonOrder } from "@ValenceCore/functions/inSeasonOrder";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ShowDetail } from "@ValenceContracts/schemas/Show";
 
 type ASeasonRow = {
   key: string;
@@ -56,7 +56,7 @@ const laySeasonsOut = (
       (one) => one.episodeNumber === episodeNumber,
     )?.airDate;
 
-    return airDate === undefined || airDate === null ? '' : describeAirDate(airDate, today);
+    return airDate === undefined || airDate === null ? "" : describeAirDate(airDate, today);
   };
 
   const rows = [

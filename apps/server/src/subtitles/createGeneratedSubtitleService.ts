@@ -1,19 +1,19 @@
-import { say } from '@ValenceI18n/say';
-import { describeSubtitleLabel } from './describeSubtitleLabel';
-import { trackId } from './SubtitleService';
-import type { SubtitleService, SubtitleTrack } from './SubtitleService';
-import type { SubtitleSettings } from '@ValenceContracts/schemas/SubtitleSettings';
+import { t } from "@ValenceI18n/t";
+import { describeSubtitleLabel } from "./describeSubtitleLabel";
+import { trackId } from "./SubtitleService";
+import type { SubtitleService, SubtitleTrack } from "./SubtitleService";
+import type { SubtitleSettings } from "@ValenceContracts/schemas/SubtitleSettings";
 
 type GeneratedWords =
-  | { state: 'ready'; content: string; language: string | null }
-  | { state: 'working' }
-  | { state: 'unavailable' };
+  | { state: "ready"; content: string; language: string | null }
+  | { state: "working" }
+  | { state: "unavailable" };
 
 type Writer = {
   generateSubtitle?: (request: {
     inputPath: string;
     audioStreamIndex: number | null;
-    model: SubtitleSettings['whisperModel'];
+    model: SubtitleSettings["whisperModel"];
     language: string | null;
     translate: boolean;
   }) => Promise<GeneratedWords>;
@@ -87,7 +87,7 @@ const createGeneratedSubtitleService = ({
       })
       .catch(() => null);
 
-    if (heard?.state !== 'ready') {
+    if (heard?.state !== "ready") {
       return null;
     }
 
@@ -95,16 +95,16 @@ const createGeneratedSubtitleService = ({
       content: heard.content,
       track: {
         id: trackId(
-          `${found.path}#generated#${saved.whisperModel}#${saved.whisperLanguage ?? 'auto'}#${String(saved.translatesToEnglish)}`,
+          `${found.path}#generated#${saved.whisperModel}#${saved.whisperLanguage ?? "auto"}#${String(saved.translatesToEnglish)}`,
         ),
         language: heard.language,
-        label: say('server.subtitles.generated.languageGenerated', {
+        label: t("server.subtitles.generated.languageGenerated", {
           language: describeSubtitleLabel(heard.language, false, false),
         }),
-        format: 'generated',
+        format: "generated",
         isForced: false,
         isHearingImpaired: false,
-        delivery: 'text',
+        delivery: "text",
         streamIndex: null,
       },
     };

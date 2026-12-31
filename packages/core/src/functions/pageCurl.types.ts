@@ -5,7 +5,7 @@ type CurlLeaf = {
   y: number;
   width: number;
   height: number;
-  spine: 'left' | 'right';
+  spine: "left" | "right";
 };
 
 type CurlFold = { at: CurlPoint; normal: CurlPoint };

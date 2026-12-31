@@ -1,4 +1,4 @@
-import type { About } from '@ValenceContracts/schemas/About';
+import type { About } from "@ValenceContracts/schemas/About";
 
 /**
  * How long what a server said about itself is kept before it is asked again: for good once it has

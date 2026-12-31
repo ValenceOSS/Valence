@@ -24,6 +24,6 @@ const SUBTITLE_SCORES = {
     hearingImpaired: 1,
     streamingService: 1,
   },
-} as const satisfies Record<'movie' | 'episode', Record<string, number>>;
+} as const satisfies Record<"movie" | "episode", Record<string, number>>;
 
 export { SUBTITLE_SCORES };

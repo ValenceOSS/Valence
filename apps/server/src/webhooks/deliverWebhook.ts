@@ -1,18 +1,18 @@
-import { addressToSend } from './addressToSend';
-import type { WebhookBrand } from './WebhookBrand';
-import { fetchPosterAttachment } from './fetchPosterAttachment';
-import { formatWebhookBody } from './formatWebhookBody';
-import { isSafeWebhookUrl } from './isSafeWebhookUrl';
-import { createPinnedWebhookFetcher } from './createPinnedWebhookFetcher';
-import { signWebhookPayload, WEBHOOK_SIGNATURE_HEADER } from './signWebhookPayload';
-import { webhookNoticeFor } from './webhookNoticeFor';
-import type { PosterAttachment } from './fetchPosterAttachment';
+import { addressToSend } from "./addressToSend";
+import type { WebhookBrand } from "./WebhookBrand";
+import { fetchPosterAttachment } from "./fetchPosterAttachment";
+import { formatWebhookBody } from "./formatWebhookBody";
+import { isSafeWebhookUrl } from "./isSafeWebhookUrl";
+import { createPinnedWebhookFetcher } from "./createPinnedWebhookFetcher";
+import { signWebhookPayload, WEBHOOK_SIGNATURE_HEADER } from "./signWebhookPayload";
+import { webhookNoticeFor } from "./webhookNoticeFor";
+import type { PosterAttachment } from "./fetchPosterAttachment";
 import type {
   CustomWebhook,
   WebhookPayload,
   WebhookPreset,
-} from '@ValenceContracts/schemas/Webhook';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceContracts/schemas/Webhook";
+import { t } from "@ValenceI18n/t";
 
 const WEBHOOK_TIMEOUT_MILLISECONDS = 10_000;
 
@@ -65,13 +65,13 @@ const deliverWebhook = async (
   fetchPoster: (url: string | null) => Promise<PosterAttachment | null> = fetchPosterAttachment,
 ): Promise<WebhookAttempt> => {
   if (!isSafeWebhookUrl(target.url)) {
-    return { ok: false, status: null, error: say('error.common.valenceWillNotSendDeliveriesTo') };
+    return { ok: false, status: null, error: t("error.common.valenceWillNotSendDeliveriesTo") };
   }
 
   const call: WebhookFetcher = fetchImpl ?? createPinnedWebhookFetcher(target.reachesLocalNetwork);
 
   const poster =
-    target.preset === 'pushover'
+    target.preset === "pushover"
       ? await fetchPoster(webhookNoticeFor(payload, target.brand.name).posterUrl)
       : null;
 
@@ -86,18 +86,18 @@ const deliverWebhook = async (
     return { ok: false, status: null, error: problem };
   }
 
-  const custom = target.preset === 'custom' ? target.custom : null;
+  const custom = target.preset === "custom" ? target.custom : null;
   const isSigned = custom?.isSigned ?? true;
 
   try {
     const response = await call(addressToSend(target.preset, target.url), {
-      method: custom?.method ?? 'POST',
+      method: custom?.method ?? "POST",
       headers: {
         ...Object.fromEntries(
           (custom?.headers ?? []).map((header) => [header.name.toLowerCase(), header.value]),
         ),
-        'content-type': contentType,
-        'user-agent': 'Valence',
+        "content-type": contentType,
+        "user-agent": "Valence",
         ...(isSigned
           ? { [WEBHOOK_SIGNATURE_HEADER]: signWebhookPayload(target.secret, body) }
           : {}),
@@ -111,7 +111,7 @@ const deliverWebhook = async (
       status: response.status,
       error: response.ok
         ? null
-        : say('server.webhooks.deliverWebhook.theReceiverAnsweredStatus', {
+        : t("server.webhooks.deliverWebhook.theReceiverAnsweredStatus", {
             status: response.status.toString(),
           }),
     };
@@ -122,7 +122,7 @@ const deliverWebhook = async (
       error:
         error instanceof Error
           ? error.message
-          : say('server.webhooks.deliverWebhook.theDeliveryCouldNotBeMade'),
+          : t("server.webhooks.deliverWebhook.theDeliveryCouldNotBeMade"),
     };
   }
 };

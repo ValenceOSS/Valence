@@ -1,4 +1,4 @@
-import type { FaceLeaving } from '@ValenceScreens/components/FaceFlight/FaceFlight.types';
+import type { FaceLeaving } from "@ValenceScreens/components/FaceFlight/FaceFlight.types";
 type ProfileGateProps = {
   onSignedIn: (face?: FaceLeaving) => void;
   name?: string;

@@ -9,9 +9,9 @@
  */
 const localDayOf = (instant: Date = new Date()): string =>
   [
-    instant.getFullYear().toString().padStart(4, '0'),
-    (instant.getMonth() + 1).toString().padStart(2, '0'),
-    instant.getDate().toString().padStart(2, '0'),
-  ].join('-');
+    instant.getFullYear().toString().padStart(4, "0"),
+    (instant.getMonth() + 1).toString().padStart(2, "0"),
+    instant.getDate().toString().padStart(2, "0"),
+  ].join("-");
 
 export { localDayOf };

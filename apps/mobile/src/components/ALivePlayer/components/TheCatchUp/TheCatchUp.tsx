@@ -1,20 +1,20 @@
-import { useQuery } from '@tanstack/react-query';
-import { Play } from '@keyline-icons/react-native/fill';
-import { useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import type { ScrollViewInstance } from 'react-native';
-import { AChoiceMenu } from '@ValenceMobile/components/AChoiceMenu/AChoiceMenu';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { APlayerPanel } from '@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel';
-import { groupRecordingsByDay } from '@ValenceClient/live/groupRecordingsByDay';
-import { liveClockTime } from '@ValenceClient/live/liveClockTime';
-import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { say } from '@ValenceI18n/say';
-import type { TheCatchUpProps } from './TheCatchUp.types';
+import { useQuery } from "@tanstack/react-query";
+import { Play } from "@keyline-icons/react-native/fill";
+import { useRef, useState } from "react";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import type { ScrollViewInstance } from "react-native";
+import { AChoiceMenu } from "@ValenceMobile/components/AChoiceMenu/AChoiceMenu";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { APlayerPanel } from "@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel";
+import { groupRecordingsByDay } from "@ValenceClient/live/groupRecordingsByDay";
+import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import { liveQueries } from "@ValenceClient/query/liveQueries";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { t } from "@ValenceI18n/t";
+import type { TheCatchUpProps } from "./TheCatchUp.types";
 
 const CARD_WIDE = 240;
 
@@ -24,7 +24,7 @@ const { colours } = PLAYER_LOOK;
 
 const styles = StyleSheet.create({
   backToLiveRoom: {
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    backgroundColor: "rgba(255, 255, 255, 0.12)",
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 9,
@@ -36,8 +36,8 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   card: {
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderColor: 'transparent',
+    backgroundColor: "rgba(255, 255, 255, 0.08)",
+    borderColor: "transparent",
     borderRadius: 12,
     borderWidth: 2,
     gap: 6,
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     minHeight: 2 * DESCRIPTION_LINE,
   },
   heading: PLAYER_LOOK.styles.heading,
-  now: { alignItems: 'center', flexDirection: 'row', gap: 6, marginTop: 4 },
+  now: { alignItems: "center", flexDirection: "row", gap: 6, marginTop: 4 },
   unseen: { opacity: 0 },
   nowLabel: { color: colours.text, fontFamily: FONTS.sans.bold, fontSize: 13 },
   row: { gap: 16, paddingRight: 24, paddingTop: 16 },
@@ -67,17 +67,17 @@ const styles = StyleSheet.create({
     color: colours.text,
     fontFamily: FONTS.sans.bold,
     fontSize: 22,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
   },
   title: { color: colours.text, fontFamily: FONTS.sans.bold, fontSize: 15 },
   top: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 12,
-    justifyContent: 'space-between',
+    justifyContent: "space-between",
     marginRight: 44,
   },
-  waiting: { alignItems: 'flex-start', paddingVertical: 24 },
+  waiting: { alignItems: "flex-start", paddingVertical: 24 },
 });
 
 /**
@@ -117,12 +117,12 @@ const TheCatchUp = ({
   const isPlayingThatDay = shown === playingDay;
 
   return (
-    <APlayerPanel label={say('screens.liveTvPage.catchUp')} onClose={onClose} isAlongTheFoot>
+    <APlayerPanel label={t("screens.liveTvPage.catchUp")} onClose={onClose} isAlongTheFoot>
       <View>
         <View style={styles.top}>
           {days.length > 1 ? (
             <AChoiceMenu
-              label={say('screens.liveTvPage.catchUp')}
+              label={t("screens.liveTvPage.catchUp")}
               isDark
               items={days.map((one, at) => ({ id: at.toString(), label: one.day }))}
               value={shown.toString()}
@@ -131,13 +131,13 @@ const TheCatchUp = ({
               }}
             />
           ) : (
-            <Text style={styles.heading}>{day?.day ?? say('screens.liveTvPage.catchUp')}</Text>
+            <Text style={styles.heading}>{day?.day ?? t("screens.liveTvPage.catchUp")}</Text>
           )}
 
           {playing === null ? null : (
-            <Button tone="bare" label={say('screens.liveTvPage.backToLive')} onPress={onBackToLive}>
+            <Button tone="bare" label={t("screens.liveTvPage.backToLive")} onPress={onBackToLive}>
               <View style={styles.backToLiveRoom}>
-                <Text style={styles.backToLive}>{say('screens.liveTvPage.backToLive')}</Text>
+                <Text style={styles.backToLive}>{t("screens.liveTvPage.backToLive")}</Text>
               </View>
             </Button>
           )}
@@ -148,9 +148,9 @@ const TheCatchUp = ({
             <ASpinner colour={colours.text} />
           </View>
         ) : recordings.isError ? (
-          <Text style={styles.said}>{say('common.thatCouldNotBeRead')}</Text>
+          <Text style={styles.said}>{t("common.thatCouldNotBeRead")}</Text>
         ) : day === undefined ? (
-          <Text style={styles.said}>{say('screens.liveTvPage.nothingToCatchUpOnYet')}</Text>
+          <Text style={styles.said}>{t("screens.liveTvPage.nothingToCatchUpOnYet")}</Text>
         ) : (
           <ScrollView
             ref={row}
@@ -192,15 +192,15 @@ const TheCatchUp = ({
                         {recording.title}
                       </Text>
                       <Text style={styles.description} numberOfLines={2}>
-                        {recording.description ?? ''}
+                        {recording.description ?? ""}
                       </Text>
                       <View
                         style={[styles.now, !isPlaying && styles.unseen]}
                         accessibilityElementsHidden={!isPlaying}
-                        importantForAccessibility={isPlaying ? 'auto' : 'no-hide-descendants'}
+                        importantForAccessibility={isPlaying ? "auto" : "no-hide-descendants"}
                       >
                         <Icon of={Play} size={16} colour={colours.text} />
-                        <Text style={styles.nowLabel}>{say('phone.watching.playingNow')}</Text>
+                        <Text style={styles.nowLabel}>{t("phone.watching.playingNow")}</Text>
                       </View>
                     </View>
                   </Button>
@@ -214,6 +214,6 @@ const TheCatchUp = ({
   );
 };
 
-TheCatchUp.displayName = 'TheCatchUp';
+TheCatchUp.displayName = "TheCatchUp";
 
 export { TheCatchUp };

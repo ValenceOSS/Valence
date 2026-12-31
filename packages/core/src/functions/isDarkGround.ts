@@ -1,4 +1,4 @@
-import { luminanceOf } from '@ValenceCore/functions/luminanceOf';
+import { luminanceOf } from "@ValenceCore/functions/luminanceOf";
 
 const DARK_BELOW = 0.03;
 

@@ -1,5 +1,5 @@
-import type { TitleSubjectKind } from '@ValenceContracts/schemas/TitleEdit';
-import type { SubjectKeys } from './subjectKeysOf';
+import type { TitleSubjectKind } from "@ValenceContracts/schemas/TitleEdit";
+import type { SubjectKeys } from "./subjectKeysOf";
 
 type KeyMove = { from: string; to: string; kind: TitleSubjectKind };
 
@@ -20,13 +20,13 @@ const NUMBERED_EPISODE = /:s\d+e\d+$/u;
  * @returns The keys to move edits from and to.
  */
 const movesBetween = (before: SubjectKeys, after: SubjectKeys): KeyMove[] => {
-  if (before.kind === 'film' && after.kind === 'film') {
+  if (before.kind === "film" && after.kind === "film") {
     return UNMATCHED.test(before.film) && before.film !== after.film
-      ? [{ from: before.film, to: after.film, kind: 'film' }]
+      ? [{ from: before.film, to: after.film, kind: "film" }]
       : [];
   }
 
-  if (before.kind !== 'episode' || after.kind !== 'episode') {
+  if (before.kind !== "episode" || after.kind !== "episode") {
     return [];
   }
 
@@ -39,10 +39,10 @@ const movesBetween = (before: SubjectKeys, after: SubjectKeys): KeyMove[] => {
   const moves: KeyMove[] = [];
 
   if (isMatchedSince) {
-    moves.push({ from: before.show, to: after.show, kind: 'show' });
+    moves.push({ from: before.show, to: after.show, kind: "show" });
 
     if (before.season !== null && after.season !== null) {
-      moves.push({ from: before.season, to: after.season, kind: 'season' });
+      moves.push({ from: before.season, to: after.season, kind: "season" });
     }
   }
 
@@ -52,7 +52,7 @@ const movesBetween = (before: SubjectKeys, after: SubjectKeys): KeyMove[] => {
     after.episode !== null &&
     before.episode !== after.episode
   ) {
-    moves.push({ from: before.episode, to: after.episode, kind: 'episode' });
+    moves.push({ from: before.episode, to: after.episode, kind: "episode" });
   }
 
   return moves;

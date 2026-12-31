@@ -1,47 +1,52 @@
-import { DeviceEventEmitter, StyleSheet, TextInput, View } from 'react-native';
-import { FIELD_FOCUSED } from '@ValenceMobile/components/Screen/FIELD_FOCUSED';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import type { TextFieldFills, TextFieldProps } from './TextField.types';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { theColours } from '@ValenceMobile/theme/theColours';
+import { DeviceEventEmitter, StyleSheet, TextInput, View } from "react-native";
+import { FIELD_FOCUSED } from "@ValenceMobile/components/Screen/FIELD_FOCUSED";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import type { TextFieldFills, TextFieldProps } from "./TextField.types";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+
+const EDGE_IN_THE_DARK = 0.4;
+
+const EDGE_IN_THE_LIGHT = 0.55;
 
 const styles = StyleSheet.create({
   action: { paddingHorizontal: 16, paddingVertical: 14 },
-  divider: { alignSelf: 'stretch', marginVertical: 12, width: StyleSheet.hairlineWidth },
+  divider: { alignSelf: "stretch", marginVertical: 12, width: StyleSheet.hairlineWidth },
   field: {
-    borderRadius: 8,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 10,
+    borderWidth: 1,
     fontFamily: FONTS.sans.medium,
     fontSize: 16,
     paddingHorizontal: 14,
-    paddingVertical: 13,
+    paddingVertical: 15,
   },
   labelled: { gap: 8 },
-  holding: { alignItems: 'center', flexDirection: 'row', padding: 0 },
+  holding: { alignItems: "center", flexDirection: "row", padding: 0 },
   bare: { borderWidth: 0, flex: 1, paddingHorizontal: 0, paddingVertical: 12 },
-  inside: { backgroundColor: 'transparent', borderWidth: 0, flex: 1 },
-  offScreen: { height: 1, opacity: 0, position: 'absolute', width: 1 },
+  inside: { backgroundColor: "transparent", borderWidth: 0, flex: 1 },
+  offScreen: { height: 1, opacity: 0, position: "absolute", width: 1 },
 });
 
 const CONTENT_TYPES = {
-  username: 'username',
-  password: 'password',
-  newPassword: 'newPassword',
-  url: 'URL',
-  oneTimeCode: 'oneTimeCode',
-  none: 'none',
+  username: "username",
+  password: "password",
+  newPassword: "newPassword",
+  url: "URL",
+  oneTimeCode: "oneTimeCode",
+  none: "none",
 } as const;
 
 const AUTOCOMPLETES = {
-  username: 'username',
-  password: 'current-password',
-  newPassword: 'new-password',
-  url: 'url',
-  oneTimeCode: 'one-time-code',
-  none: 'off',
+  username: "username",
+  password: "current-password",
+  newPassword: "new-password",
+  url: "url",
+  oneTimeCode: "one-time-code",
+  none: "off",
 } as const;
 
 /**
@@ -55,23 +60,25 @@ const AUTOCOMPLETES = {
  */
 const whatItFills = (
   fills: TextFieldFills | undefined,
-  keyboard: TextFieldProps['keyboard'],
+  keyboard: TextFieldProps["keyboard"],
   isSecret: boolean,
 ): TextFieldFills =>
   fills ??
-  (keyboard === 'code'
-    ? 'oneTimeCode'
-    : keyboard === 'url'
-      ? 'url'
+  (keyboard === "code"
+    ? "oneTimeCode"
+    : keyboard === "url"
+      ? "url"
       : isSecret
-        ? 'password'
-        : 'none');
+        ? "password"
+        : "none");
 
 /**
  * The only thing on a phone that owns typing.
  *
  * Named by its label rather than by a placeholder, because a placeholder disappears the moment
- * somebody starts typing and takes the only description of the field with it.
+ * somebody starts typing and takes the only description of the field with it. Its box is solid,
+ * whatever is drawn behind it, with an edge that stands out from the page as clearly as a control
+ * has to, so the place to type is plain to see.
  *
  * @param label - What the field is for.
  * @param value - What is in it.
@@ -102,7 +109,7 @@ const TextField = ({
   onValueChange,
   placeholder,
   isSecret = false,
-  keyboard = 'default',
+  keyboard = "default",
   onSubmit,
   onLeave,
   action,
@@ -117,8 +124,8 @@ const TextField = ({
   const colours = useTheColours();
   const isDark = colours.surface === theColours.dark.surface;
   const ground = {
-    backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(48, 60, 81, 0.05)',
-    borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colours.border,
+    backgroundColor: colours.surfaceRaised,
+    borderColor: withAlpha(colours.text, isDark ? EDGE_IN_THE_DARK : EDGE_IN_THE_LIGHT),
   };
 
   const typing = (
@@ -128,11 +135,11 @@ const TextField = ({
       autoFocus={hasFocusOnMount}
       autoCapitalize="none"
       autoCorrect={false}
-      keyboardType={keyboard === 'url' ? 'url' : keyboard === 'code' ? 'number-pad' : 'default'}
+      keyboardType={keyboard === "url" ? "url" : keyboard === "code" ? "number-pad" : "default"}
       textContentType={CONTENT_TYPES[holds]}
       autoComplete={AUTOCOMPLETES[holds]}
-      returnKeyType={keyboard === 'search' ? 'search' : 'default'}
-      clearButtonMode={keyboard === 'search' ? 'while-editing' : 'never'}
+      returnKeyType={keyboard === "search" ? "search" : "default"}
+      clearButtonMode={keyboard === "search" ? "while-editing" : "never"}
       onChangeText={onValueChange}
       onFocus={() => {
         DeviceEventEmitter.emit(FIELD_FOCUSED);
@@ -149,8 +156,8 @@ const TextField = ({
       {...(isOffScreen
         ? {
             accessibilityElementsHidden: true,
-            importantForAccessibility: 'no-hide-descendants' as const,
-            pointerEvents: 'none' as const,
+            importantForAccessibility: "no-hide-descendants" as const,
+            pointerEvents: "none" as const,
           }
         : {})}
       value={value}
@@ -196,6 +203,6 @@ const TextField = ({
   );
 };
 
-TextField.displayName = 'TextField';
+TextField.displayName = "TextField";
 
 export { TextField };

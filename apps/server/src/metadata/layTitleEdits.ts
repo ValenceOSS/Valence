@@ -1,7 +1,7 @@
-import { overlayTitleEdits } from './overlayTitleEdits';
-import type { EditableColumns, EditScope } from './EditableColumns';
-import type { SubjectKeys } from './subjectKeysOf';
-import type { TitleEditStore } from './createTitleEditStore';
+import { overlayTitleEdits } from "./overlayTitleEdits";
+import type { EditableColumns, EditScope } from "./EditableColumns";
+import type { SubjectKeys } from "./subjectKeysOf";
+import type { TitleEditStore } from "./createTitleEditStore";
 
 /**
  * Lays the edits kept for a file's titles over what a scan is about to store for it, and hands back
@@ -14,15 +14,15 @@ import type { TitleEditStore } from './createTitleEditStore';
  * @returns The columns to store, and how to note what the catalogue said.
  */
 const layTitleEdits = async (
-  store: Pick<TitleEditStore, 'editsFor' | 'noteCatalogue'>,
+  store: Pick<TitleEditStore, "editsFor" | "noteCatalogue">,
   libraryId: string,
   keys: SubjectKeys,
   columns: EditableColumns,
 ): Promise<{ columns: EditableColumns; noteCatalogue: () => Promise<void> }> => {
   const keyOf: Partial<Record<EditScope, string>> =
-    keys.kind === 'film'
+    keys.kind === "film"
       ? { film: keys.film }
-      : keys.kind === 'episode'
+      : keys.kind === "episode"
         ? { show: keys.show, ...(keys.episode === null ? {} : { episode: keys.episode }) }
         : {};
   const wanted = Object.values(keyOf);

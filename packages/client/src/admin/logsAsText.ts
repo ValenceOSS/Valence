@@ -1,13 +1,13 @@
-import { logLineAsText } from './logLineAsText';
-import type { LogRecord } from '@ValenceContracts/schemas/Log';
-import { say } from '@ValenceI18n/say';
+import { logLineAsText } from "./logLineAsText";
+import type { LogRecord } from "@ValenceContracts/schemas/Log";
+import { t } from "@ValenceI18n/t";
 
 const WARNING = [
-  say('client.admin.logsAsText.valenceLogExport'),
-  say('client.admin.logsAsText.theseLinesQuoteFilePathsWhich'),
-  say('client.admin.logsAsText.titlesOnTheDiskReadWhat'),
-  '',
-].join('\n');
+  t("client.admin.logsAsText.valenceLogExport"),
+  t("client.admin.logsAsText.theseLinesQuoteFilePathsWhich"),
+  t("client.admin.logsAsText.titlesOnTheDiskReadWhat"),
+  "",
+].join("\n");
 
 /**
  * Turns the records on screen into something worth pasting into a bug report.
@@ -26,6 +26,6 @@ const logsAsText = (records: readonly LogRecord[]): string =>
   `${WARNING}${[...records]
     .sort((one, other) => one.atMs - other.atMs)
     .map(logLineAsText)
-    .join('\n')}\n`;
+    .join("\n")}\n`;
 
 export { logsAsText };

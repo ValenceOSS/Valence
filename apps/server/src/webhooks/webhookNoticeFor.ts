@@ -1,31 +1,30 @@
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { clipText } from './clipText';
-import { describeSeasons } from './describeSeasons';
-import { describeSpan } from './describeSpan';
-import { isListenedTo } from './isListenedTo';
-import { nameOfItem } from './nameOfItem';
-import { nameOfViewer } from './nameOfViewer';
-import { REQUEST_STATE_NAMES } from '@ValenceContracts/constants/REQUEST_STATE_NAMES';
-import { MEDIA_KIND_LABELS } from '@ValenceContracts/schemas/MediaKind';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import type { PlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { clipText } from "./clipText";
+import { describeSeasons } from "./describeSeasons";
+import { describeSpan } from "./describeSpan";
+import { isListenedTo } from "./isListenedTo";
+import { nameOfItem } from "./nameOfItem";
+import { nameOfViewer } from "./nameOfViewer";
+import { REQUEST_STATE_NAMES } from "@ValenceContracts/constants/REQUEST_STATE_NAMES";
+import { MEDIA_KIND_LABELS } from "@ValenceContracts/schemas/MediaKind";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
+import type { PlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
 import type {
   ArrivedTitle,
   WebhookEvent,
   WebhookPayload,
   WebhookRequest,
-} from '@ValenceContracts/schemas/Webhook';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { sayParts } from '@ValenceI18n/sayParts';
-import type { StringKey } from '@ValenceI18n/StringKey';
-import { nameOfAsker } from '@ValenceContracts/functions/nameOfAsker';
+} from "@ValenceContracts/schemas/Webhook";
+import { t } from "@ValenceI18n/t";
+import { tParts } from "@ValenceI18n/tParts";
+import type { StringKey } from "@ValenceI18n/StringKey";
+import { nameOfAsker } from "@ValenceContracts/functions/nameOfAsker";
 
-type WebhookTone = 'failure' | 'attention' | 'arrival' | 'viewing' | 'quiet';
+type WebhookTone = "failure" | "attention" | "arrival" | "viewing" | "quiet";
 
 type NoticeWords = readonly (string | { strong: string })[];
 
-type NoticeDetail = { label: string | null; text: string; look: 'quote' | 'code' };
+type NoticeDetail = { label: string | null; text: string; look: "quote" | "code" };
 
 type NoticeLink = { label: string; url: string };
 
@@ -46,19 +45,19 @@ type WebhookNotice = {
   posterUrl: string | null;
 };
 
-type NoticeParts = Pick<WebhookNotice, 'title' | 'tone'> &
-  Partial<Omit<WebhookNotice, 'title' | 'tone' | 'isUrgent'>>;
+type NoticeParts = Pick<WebhookNotice, "title" | "tone"> &
+  Partial<Omit<WebhookNotice, "title" | "tone" | "isUrgent">>;
 
 type RequestEvent = Extract<
   WebhookPayload,
   {
     event:
-      | 'requests.made'
-      | 'requests.approved'
-      | 'requests.refused'
-      | 'requests.chosen'
-      | 'requests.filed'
-      | 'requests.available';
+      | "requests.made"
+      | "requests.approved"
+      | "requests.refused"
+      | "requests.chosen"
+      | "requests.filed"
+      | "requests.available";
   }
 >;
 
@@ -66,18 +65,18 @@ type ServerEvent = Extract<
   WebhookPayload,
   {
     event:
-      | 'webhook.test'
-      | 'job.completed'
-      | 'job.failed'
-      | 'job.stalled'
-      | 'job.working'
-      | 'library.scanned'
-      | 'catalogue.unreachable'
-      | 'catalogue.reachable'
-      | 'transcoder.unreachable'
-      | 'transcoder.reachable'
-      | 'disk.low'
-      | 'disk.recovered';
+      | "webhook.test"
+      | "job.completed"
+      | "job.failed"
+      | "job.stalled"
+      | "job.working"
+      | "library.scanned"
+      | "catalogue.unreachable"
+      | "catalogue.reachable"
+      | "transcoder.unreachable"
+      | "transcoder.reachable"
+      | "disk.low"
+      | "disk.recovered";
   }
 >;
 
@@ -85,14 +84,14 @@ type RequestsServiceEvent = Extract<
   WebhookPayload,
   {
     event:
-      | 'requests.unreachable'
-      | 'requests.reachable'
-      | 'requests.vpnDown'
-      | 'requests.vpnUp'
-      | 'requests.indexerFailing'
-      | 'requests.indexerWorking'
-      | 'requests.downloadStarted'
-      | 'requests.downloadFailed';
+      | "requests.unreachable"
+      | "requests.reachable"
+      | "requests.vpnDown"
+      | "requests.vpnUp"
+      | "requests.indexerFailing"
+      | "requests.indexerWorking"
+      | "requests.downloadStarted"
+      | "requests.downloadFailed";
   }
 >;
 
@@ -100,14 +99,14 @@ type PeopleEvent = Extract<
   WebhookPayload,
   {
     event:
-      | 'auth.succeeded'
-      | 'auth.failed'
-      | 'profile.chosen'
-      | 'account.created'
-      | 'account.deleted'
-      | 'account.roleChanged'
-      | 'session.started'
-      | 'session.ended';
+      | "auth.succeeded"
+      | "auth.failed"
+      | "profile.chosen"
+      | "account.created"
+      | "account.deleted"
+      | "account.roleChanged"
+      | "session.started"
+      | "session.ended";
   }
 >;
 
@@ -118,30 +117,30 @@ const PLUGIN_DETAILS_SHOWN = 10;
 const TAG_LIMIT = 80;
 
 const PLAYED: Record<PlaybackMode, () => string> = {
-  DirectPlay: () => say('server.webhooks.discordEmbedFor.directPlay'),
-  DirectStream: () => say('server.webhooks.discordEmbedFor.directStream'),
-  Remux: () => say('common.remux'),
-  Transcode: () => say('common.transcode'),
+  DirectPlay: () => t("server.webhooks.discordEmbedFor.directPlay"),
+  DirectStream: () => t("server.webhooks.discordEmbedFor.directStream"),
+  Remux: () => t("common.remux"),
+  Transcode: () => t("common.transcode"),
 };
 
 const REQUESTED: Record<MediaRequestKind, StringKey> = {
-  film: 'server.webhooks.notice.requestedFilm',
-  series: 'server.webhooks.notice.requestedSeries',
-  artist: 'server.webhooks.notice.requestedArtist',
-  album: 'server.webhooks.notice.requestedAlbum',
-  song: 'server.webhooks.notice.requestedSong',
-  book: 'server.webhooks.notice.requestedBook',
-  bookSeries: 'server.webhooks.notice.requestedBookSeries',
+  film: "server.webhooks.notice.requestedFilm",
+  series: "server.webhooks.notice.requestedSeries",
+  artist: "server.webhooks.notice.requestedArtist",
+  album: "server.webhooks.notice.requestedAlbum",
+  song: "server.webhooks.notice.requestedSong",
+  book: "server.webhooks.notice.requestedBook",
+  bookSeries: "server.webhooks.notice.requestedBookSeries",
 };
 
 const READY: Record<MediaRequestKind, StringKey> = {
-  film: 'server.webhooks.notice.readyToWatch',
-  series: 'server.webhooks.notice.readyToWatch',
-  artist: 'server.webhooks.notice.readyToListen',
-  album: 'server.webhooks.notice.readyToListen',
-  song: 'server.webhooks.notice.readyToListen',
-  book: 'server.webhooks.notice.readyToRead',
-  bookSeries: 'server.webhooks.notice.readyToRead',
+  film: "server.webhooks.notice.readyToWatch",
+  series: "server.webhooks.notice.readyToWatch",
+  artist: "server.webhooks.notice.readyToListen",
+  album: "server.webhooks.notice.readyToListen",
+  song: "server.webhooks.notice.readyToListen",
+  book: "server.webhooks.notice.readyToRead",
+  bookSeries: "server.webhooks.notice.readyToRead",
 };
 
 /**
@@ -162,7 +161,7 @@ const strong = (text: string): { strong: string } => ({ strong: text });
 const words = (
   key: StringKey,
   fillings: Readonly<Record<string, string | { strong: string }>>,
-): NoticeWords => sayParts(key, fillings);
+): NoticeWords => tParts(key, fillings);
 
 /**
  * Where a device was, on the small line under a notice: the device, what it reaches Valence
@@ -180,7 +179,7 @@ const placesOf = (where: {
   ...(where.clientLabel === null ? [] : [where.clientLabel]),
   ...(where.address === null || where.address === undefined
     ? []
-    : [say('server.webhooks.notice.fromAddress', { address: where.address })]),
+    : [t("server.webhooks.notice.fromAddress", { address: where.address })]),
 ];
 
 /**
@@ -194,11 +193,11 @@ const positionOf = (positionSeconds: number): string => {
   const minutes = Math.floor((positionSeconds % 3600) / 60);
   const seconds = Math.floor(positionSeconds % 60)
     .toString()
-    .padStart(2, '0');
+    .padStart(2, "0");
 
   return hours === 0
     ? `${minutes.toString()}:${seconds}`
-    : `${hours.toString()}:${minutes.toString().padStart(2, '0')}:${seconds}`;
+    : `${hours.toString()}:${minutes.toString().padStart(2, "0")}:${seconds}`;
 };
 
 /**
@@ -210,7 +209,7 @@ const positionOf = (positionSeconds: number): string => {
 const titleOfRequest = (request: WebhookRequest): string =>
   request.year === null
     ? request.title
-    : say('common.titleYear', {
+    : t("common.titleYear", {
         title: request.title,
         year: request.year.toString(),
       });
@@ -232,13 +231,13 @@ const askerOf = (request: WebhookRequest): { strong: string } =>
  */
 const requestContextOf = (request: WebhookRequest): string[] => {
   const seasons =
-    request.kind === 'series' && request.seasons !== null ? describeSeasons(request.seasons) : null;
+    request.kind === "series" && request.seasons !== null ? describeSeasons(request.seasons) : null;
 
   return [
     ...(seasons === null ? [] : [seasons]),
     ...(request.artistName === null
       ? []
-      : [say('server.webhooks.notice.byArtist', { artist: request.artistName })]),
+      : [t("server.webhooks.notice.byArtist", { artist: request.artistName })]),
   ];
 };
 
@@ -253,17 +252,17 @@ const requestContextOf = (request: WebhookRequest): string[] => {
  */
 const requestParts = (
   request: WebhookRequest,
-  event: Pick<NoticeParts, 'lead' | 'tone' | 'details' | 'tags'> & { tellsTheStory?: boolean },
+  event: Pick<NoticeParts, "lead" | "tone" | "details" | "tags"> & { tellsTheStory?: boolean },
 ): NoticeParts => ({
   title: titleOfRequest(request),
   lead: event.lead ?? [],
   context: requestContextOf(request),
-  body: event.tellsTheStory === true ? (request.overview ?? '') : '',
+  body: event.tellsTheStory === true ? (request.overview ?? "") : "",
   tags: event.tags ?? [],
   details: event.details ?? [],
   tone: event.tone,
   posterUrl: request.posterUrl,
-  footer: say('common.requests'),
+  footer: t("common.requests"),
 });
 
 /**
@@ -273,72 +272,72 @@ const requestParts = (
  * @returns The notice's parts, or nothing for an event about no request.
  */
 const requestEventParts = (payload: RequestEvent): NoticeParts | null => {
-  if (payload.event === 'requests.made' && payload.data.request !== null) {
+  if (payload.event === "requests.made" && payload.data.request !== null) {
     const { request } = payload.data;
-    const isWaiting = request.state === 'awaitingApproval';
+    const isWaiting = request.state === "awaitingApproval";
 
     return requestParts(request, {
       lead: words(REQUESTED[request.kind], { asker: askerOf(request) }),
       tags: isWaiting ? [REQUEST_STATE_NAMES.awaitingApproval] : [],
-      tone: isWaiting ? 'attention' : 'quiet',
+      tone: isWaiting ? "attention" : "quiet",
       tellsTheStory: true,
     });
   }
 
-  if (payload.event === 'requests.approved' && payload.data.request !== null) {
+  if (payload.event === "requests.approved" && payload.data.request !== null) {
     const { request, approvedBy } = payload.data;
     const asker = askerOf(request);
 
     return requestParts(request, {
       lead:
         approvedBy === null
-          ? words('server.webhooks.notice.approvedAutomatically', { asker })
-          : words('server.webhooks.notice.approvedRequest', {
+          ? words("server.webhooks.notice.approvedAutomatically", { asker })
+          : words("server.webhooks.notice.approvedRequest", {
               approver: strong(approvedBy),
               asker,
             }),
-      tone: 'quiet',
+      tone: "quiet",
     });
   }
 
-  if (payload.event === 'requests.refused' && payload.data.request !== null) {
+  if (payload.event === "requests.refused" && payload.data.request !== null) {
     const { request, reason } = payload.data;
 
     return requestParts(request, {
-      lead: words('server.webhooks.notice.requestDeclined', { asker: askerOf(request) }),
+      lead: words("server.webhooks.notice.requestDeclined", { asker: askerOf(request) }),
       details:
         reason === null
           ? []
-          : [{ label: say('server.webhooks.discordEmbedFor.reason'), text: reason, look: 'quote' }],
-      tone: 'failure',
+          : [{ label: t("server.webhooks.discordEmbedFor.reason"), text: reason, look: "quote" }],
+      tone: "failure",
     });
   }
 
-  if (payload.event === 'requests.chosen' && payload.data.request !== null) {
+  if (payload.event === "requests.chosen" && payload.data.request !== null) {
     const { request, release } = payload.data;
 
     return requestParts(request, {
-      lead: words('server.webhooks.notice.foundARelease', { asker: askerOf(request) }),
-      details: [{ label: say('common.release'), text: release, look: 'code' }],
-      tone: 'viewing',
+      lead: words("server.webhooks.notice.foundARelease", { asker: askerOf(request) }),
+      details: [{ label: t("common.release"), text: release, look: "code" }],
+      tone: "viewing",
     });
   }
 
-  if (payload.event === 'requests.filed' && payload.data.request !== null) {
+  if (payload.event === "requests.filed" && payload.data.request !== null) {
     const { request } = payload.data;
 
     return requestParts(request, {
-      lead: words('server.webhooks.notice.inTheLibrary', { asker: askerOf(request) }),
-      tone: 'viewing',
+      lead: words("server.webhooks.notice.inTheLibrary", { asker: askerOf(request) }),
+      tone: "viewing",
     });
   }
 
-  if (payload.event === 'requests.available' && payload.data.request !== null) {
+  if (payload.event === "requests.available" && payload.data.request !== null) {
     const { request } = payload.data;
 
     return requestParts(request, {
       lead: words(READY[request.kind], { asker: askerOf(request) }),
-      tone: 'arrival',
+      tone: "arrival",
       tellsTheStory: true,
     });
   }
@@ -355,9 +354,7 @@ const requestEventParts = (payload: RequestEvent): NoticeParts | null => {
 const arrivalOf = (arrival: ArrivedTitle): string =>
   arrival.episodes <= 1
     ? arrival.title
-    : sayCount('server.webhooks.notice.titleEpisodes', arrival.episodes, {
-        title: arrival.title,
-      });
+    : t("server.webhooks.notice.titleEpisodes", { title: arrival.title, count: arrival.episodes });
 
 /**
  * A detail a plugin sent with its event, as a tag: a number before what it counts, anything else
@@ -372,9 +369,9 @@ const pluginTagOf = (name: string, value: string | number | boolean | null): str
     return null;
   }
 
-  return typeof value === 'number'
-    ? say('server.webhooks.notice.pluginCount', { count: value.toString(), name })
-    : say('server.webhooks.notice.pluginDetail', { name, value: String(value) });
+  return typeof value === "number"
+    ? t("server.webhooks.notice.pluginCount", { count: value.toString(), name })
+    : t("server.webhooks.notice.pluginDetail", { name, value: String(value) });
 };
 
 /**
@@ -388,8 +385,8 @@ const pluginTagOf = (name: string, value: string | number | boolean | null): str
 const backAgain = (title: string, lead: NoticeWords, footer: string): NoticeParts => ({
   title,
   lead,
-  context: [say('server.webhooks.notice.noActionNeeded')],
-  tone: 'arrival',
+  context: [t("server.webhooks.notice.noActionNeeded")],
+  tone: "arrival",
   footer,
 });
 
@@ -403,10 +400,10 @@ const backAgain = (title: string, lead: NoticeWords, footer: string): NoticePart
 const problemOf = (
   problem: string,
   docs: string | null = null,
-): Pick<NoticeParts, 'details' | 'link'> => ({
-  details: [{ label: null, text: problem, look: 'quote' }],
+): Pick<NoticeParts, "details" | "link"> => ({
+  details: [{ label: null, text: problem, look: "quote" }],
   link:
-    docs === null ? null : { label: say('server.webhooks.discordEmbedFor.howToFixIt'), url: docs },
+    docs === null ? null : { label: t("server.webhooks.discordEmbedFor.howToFixIt"), url: docs },
 });
 
 /**
@@ -417,10 +414,10 @@ const problemOf = (
  * @returns The notice's parts.
  */
 const bareRequestParts = (payload: RequestEvent): NoticeParts => {
-  const footer = say('common.requests');
+  const footer = t("common.requests");
 
   switch (payload.event) {
-    case 'requests.made': {
+    case "requests.made": {
       return {
         title: payload.data.title,
         lead: words(REQUESTED[payload.data.kind], {
@@ -431,67 +428,67 @@ const bareRequestParts = (payload: RequestEvent): NoticeParts => {
             }),
           ),
         }),
-        tone: 'quiet',
+        tone: "quiet",
         footer,
       };
     }
 
-    case 'requests.approved': {
+    case "requests.approved": {
       const { approvedBy } = payload.data;
 
       return {
         title: payload.data.title,
         lead:
           approvedBy === null
-            ? [say('server.webhooks.notice.approvedItAutomatically')]
-            : words('server.webhooks.notice.approverApprovedIt', { approver: strong(approvedBy) }),
-        tone: 'quiet',
+            ? [t("server.webhooks.notice.approvedItAutomatically")]
+            : words("server.webhooks.notice.approverApprovedIt", { approver: strong(approvedBy) }),
+        tone: "quiet",
         footer,
       };
     }
 
-    case 'requests.refused': {
+    case "requests.refused": {
       return {
         title: payload.data.title,
-        lead: [say('server.webhooks.notice.itWasDeclined')],
+        lead: [t("server.webhooks.notice.itWasDeclined")],
         details:
           payload.data.reason === null
             ? []
             : [
                 {
-                  label: say('server.webhooks.discordEmbedFor.reason'),
+                  label: t("server.webhooks.discordEmbedFor.reason"),
                   text: payload.data.reason,
-                  look: 'quote',
+                  look: "quote",
                 },
               ],
-        tone: 'failure',
+        tone: "failure",
         footer,
       };
     }
 
-    case 'requests.chosen': {
+    case "requests.chosen": {
       return {
         title: payload.data.title,
-        lead: [say('server.webhooks.notice.foundAReleaseForIt')],
-        details: [{ label: say('common.release'), text: payload.data.release, look: 'code' }],
-        tone: 'viewing',
+        lead: [t("server.webhooks.notice.foundAReleaseForIt")],
+        details: [{ label: t("common.release"), text: payload.data.release, look: "code" }],
+        tone: "viewing",
         footer,
       };
     }
 
-    case 'requests.filed': {
+    case "requests.filed": {
       return {
         title: payload.data.title,
-        lead: [say('server.webhooks.notice.nowInTheLibrary')],
-        tone: 'viewing',
+        lead: [t("server.webhooks.notice.nowInTheLibrary")],
+        tone: "viewing",
         footer,
       };
     }
 
-    case 'requests.available': {
+    case "requests.available": {
       return {
         title: payload.data.title,
-        lead: words('server.webhooks.notice.readyToWatch', {
+        lead: words("server.webhooks.notice.readyToWatch", {
           asker: strong(
             nameOfAsker({
               profileName: payload.data.profileName,
@@ -499,7 +496,7 @@ const bareRequestParts = (payload: RequestEvent): NoticeParts => {
             }),
           ),
         }),
-        tone: 'arrival',
+        tone: "arrival",
         footer,
       };
     }
@@ -514,7 +511,7 @@ const bareRequestParts = (payload: RequestEvent): NoticeParts => {
  * @returns The notice's parts.
  */
 const scanParts = (
-  data: Extract<WebhookPayload, { event: 'library.scanned' }>['data'],
+  data: Extract<WebhookPayload, { event: "library.scanned" }>["data"],
 ): NoticeParts => {
   const { libraries, added, updated, removed, failed } = data;
   const [only] = libraries;
@@ -522,29 +519,30 @@ const scanParts = (
   return {
     title:
       libraries.length === 1 && only !== undefined
-        ? say('server.webhooks.notice.libraryScanned', { library: only.libraryName })
-        : sayCount('server.webhooks.notice.librariesScanned', libraries.length),
+        ? t("server.webhooks.notice.libraryScanned", { library: only.libraryName })
+        : t("server.webhooks.notice.librariesScanned", { count: libraries.length }),
     context: libraries.length === 1 ? [] : libraries.map((one) => one.libraryName),
     tags: [
-      sayCount('server.jobs.phase.arrived', added),
-      sayCount('common.count.updated', updated),
-      sayCount('common.count.removed', removed),
-      ...(failed === 0 ? [] : [sayCount('common.count.unreadable', failed)]),
+      t("server.jobs.phase.arrived", { count: added }),
+      t("common.count.updated", { count: updated }),
+      t("common.count.removed", { count: removed }),
+      ...(failed === 0 ? [] : [t("common.count.unreadable", { count: failed })]),
     ],
     sections: libraries.flatMap((one) =>
       one.arrived.length === 0
         ? []
         : [
             {
-              heading: sayCount('server.webhooks.notice.libraryAdded', one.added, {
+              heading: t("server.webhooks.notice.libraryAdded", {
                 library: one.libraryName,
+                count: one.added,
               }),
               lines: [
                 ...one.arrived.map(arrivalOf),
                 ...(one.arrivedNotListed === 0
                   ? []
                   : [
-                      say('server.webhooks.discordEmbedFor.andMore', {
+                      t("server.webhooks.discordEmbedFor.andMore", {
                         count: one.arrivedNotListed.toString(),
                       }),
                     ]),
@@ -552,8 +550,8 @@ const scanParts = (
             },
           ],
     ),
-    tone: added > 0 ? 'arrival' : 'quiet',
-    footer: say('common.libraries'),
+    tone: added > 0 ? "arrival" : "quiet",
+    footer: t("common.libraries"),
   };
 };
 
@@ -565,7 +563,7 @@ const scanParts = (
  * @returns The notice's parts.
  */
 const playbackParts = (
-  payload: Extract<WebhookPayload, { event: 'playback.started' | 'playback.stopped' }>,
+  payload: Extract<WebhookPayload, { event: "playback.started" | "playback.stopped" }>,
 ): NoticeParts => {
   const { item } = payload.data;
   const isListening = isListenedTo(item.kind);
@@ -573,20 +571,20 @@ const playbackParts = (
   const shared = {
     title: nameOfItem(item),
     context: payload.data.fromServer === null ? placesOf(payload.data) : [],
-    tone: 'viewing' as const,
+    tone: "viewing" as const,
     posterUrl: item.posterUrl,
     footer: item.libraryName,
   };
 
-  if (payload.event === 'playback.started') {
+  if (payload.event === "playback.started") {
     const runtime = describeSpan(item.durationSeconds);
 
     return {
       ...shared,
       lead: words(
         isListening
-          ? 'server.webhooks.discordEmbedFor.viewerStartedListening'
-          : 'server.webhooks.discordEmbedFor.viewerStartedWatching',
+          ? "server.webhooks.discordEmbedFor.viewerStartedListening"
+          : "server.webhooks.discordEmbedFor.viewerStartedWatching",
         { viewer },
       ),
       tags: [
@@ -607,8 +605,8 @@ const playbackParts = (
     ...shared,
     lead: words(
       isListening
-        ? 'server.webhooks.discordEmbedFor.viewerStoppedListening'
-        : 'server.webhooks.discordEmbedFor.viewerStoppedWatching',
+        ? "server.webhooks.discordEmbedFor.viewerStoppedListening"
+        : "server.webhooks.discordEmbedFor.viewerStoppedWatching",
       { viewer },
     ),
     tags: [
@@ -616,10 +614,10 @@ const playbackParts = (
         ? []
         : [
             durationSeconds === null || durationSeconds === 0
-              ? say('server.webhooks.notice.stoppedAtPosition', {
+              ? t("server.webhooks.notice.stoppedAtPosition", {
                   position: positionOf(positionSeconds),
                 })
-              : say('server.webhooks.notice.stoppedAtPositionOf', {
+              : t("server.webhooks.notice.stoppedAtPositionOf", {
                   position: positionOf(positionSeconds),
                   duration: positionOf(durationSeconds),
                 }),
@@ -628,8 +626,8 @@ const playbackParts = (
         ? []
         : [
             isListening
-              ? say('server.webhooks.notice.percentListened', { percent })
-              : say('server.webhooks.notice.percentWatched', { percent }),
+              ? t("server.webhooks.notice.percentListened", { percent })
+              : t("server.webhooks.notice.percentWatched", { percent }),
           ]),
     ],
   };
@@ -642,10 +640,10 @@ const playbackParts = (
  * @returns The notice's parts.
  */
 const mediaParts = (
-  payload: Extract<WebhookPayload, { event: 'media.added' | 'media.removed' }>,
+  payload: Extract<WebhookPayload, { event: "media.added" | "media.removed" }>,
 ): NoticeParts => {
   const item = payload.data;
-  const isAdded = payload.event === 'media.added';
+  const isAdded = payload.event === "media.added";
   const runtime = describeSpan(item.durationSeconds);
   const shared = {
     title: nameOfItem(item),
@@ -656,29 +654,29 @@ const mediaParts = (
   if (!isAdded) {
     return {
       ...shared,
-      lead: words('server.webhooks.discordEmbedFor.noLongerInLibraryName', {
+      lead: words("server.webhooks.discordEmbedFor.noLongerInLibraryName", {
         libraryName: strong(item.libraryName),
       }),
-      tone: 'quiet',
+      tone: "quiet",
     };
   }
 
   return {
     ...shared,
-    lead: words('server.webhooks.discordEmbedFor.arrivedInLibraryName', {
+    lead: words("server.webhooks.discordEmbedFor.arrivedInLibraryName", {
       libraryName: strong(item.libraryName),
     }),
-    body: item.overview ?? '',
+    body: item.overview ?? "",
     tags: [
       MEDIA_KIND_LABELS[item.kind],
       ...(runtime === null ? [] : [runtime]),
       ...(item.quality === null ? [] : [item.quality]),
       ...(item.rating === null || item.rating <= 0
         ? []
-        : [say('server.webhooks.notice.rating', { rating: item.rating.toFixed(1) })]),
+        : [t("server.webhooks.notice.rating", { rating: item.rating.toFixed(1) })]),
     ],
     context: item.genres.slice(0, GENRES_SHOWN),
-    tone: 'arrival',
+    tone: "arrival",
   };
 };
 
@@ -690,21 +688,21 @@ const mediaParts = (
  * @returns The notice's parts.
  */
 const seriesNewsParts = (
-  payload: Extract<WebhookPayload, { event: 'audiobooks.seriesNews' }>,
+  payload: Extract<WebhookPayload, { event: "audiobooks.seriesNews" }>,
 ): NoticeParts => {
   const { title, series, author, releaseDate, change } = payload.data;
 
   return {
     title,
     lead:
-      change === 'added'
-        ? words('server.webhooks.notice.newInSeries', { series: strong(series) })
-        : words('server.webhooks.notice.datedInSeries', { series: strong(series) }),
+      change === "added"
+        ? words("server.webhooks.notice.newInSeries", { series: strong(series) })
+        : words("server.webhooks.notice.datedInSeries", { series: strong(series) }),
     context: [
       ...(author === null ? [] : [author]),
-      ...(releaseDate === null ? [] : [say('common.outOn', { date: releaseDate })]),
+      ...(releaseDate === null ? [] : [t("common.outOn", { date: releaseDate })]),
     ],
-    tone: 'arrival',
+    tone: "arrival",
   };
 };
 
@@ -717,115 +715,115 @@ const seriesNewsParts = (
  */
 const serverParts = (payload: ServerEvent, serverName: string): NoticeParts => {
   switch (payload.event) {
-    case 'webhook.test': {
+    case "webhook.test": {
       return {
-        title: say('server.webhooks.notice.serverCanReachThisWebhook', { server: serverName }),
-        lead: [say('server.webhooks.notice.testLead')],
-        tone: 'quiet',
-        footer: say('common.webhooks'),
+        title: t("server.webhooks.notice.serverCanReachThisWebhook", { server: serverName }),
+        lead: [t("server.webhooks.notice.testLead")],
+        tone: "quiet",
+        footer: t("common.webhooks"),
       };
     }
 
-    case 'job.completed': {
+    case "job.completed": {
       return {
-        title: say('contracts.schemas.webhook.jobFinished'),
-        lead: words('server.webhooks.notice.jobHasFinished', { job: strong(payload.data.label) }),
+        title: t("contracts.schemas.webhook.jobFinished"),
+        lead: words("server.webhooks.notice.jobHasFinished", { job: strong(payload.data.label) }),
         context: payload.data.subjectName === null ? [] : [payload.data.subjectName],
-        tone: 'quiet',
-        footer: say('common.jobs'),
+        tone: "quiet",
+        footer: t("common.jobs"),
       };
     }
 
-    case 'job.failed': {
+    case "job.failed": {
       return {
-        title: say('contracts.schemas.webhook.jobFailed'),
-        lead: words('server.webhooks.notice.jobHasFailed', { job: strong(payload.data.label) }),
+        title: t("contracts.schemas.webhook.jobFailed"),
+        lead: words("server.webhooks.notice.jobHasFailed", { job: strong(payload.data.label) }),
         context: payload.data.subjectName === null ? [] : [payload.data.subjectName],
         ...problemOf(payload.data.reason),
-        tone: 'failure',
-        footer: say('common.jobs'),
+        tone: "failure",
+        footer: t("common.jobs"),
       };
     }
 
-    case 'job.stalled': {
+    case "job.stalled": {
       return {
-        title: say('server.webhooks.notice.jobKeepsFailing'),
+        title: t("server.webhooks.notice.jobKeepsFailing"),
         lead: words(
           payload.data.everSucceeded
-            ? 'server.webhooks.notice.jobFailsSinceItWorked'
-            : 'server.webhooks.notice.jobHasNeverWorked',
+            ? "server.webhooks.notice.jobFailsSinceItWorked"
+            : "server.webhooks.notice.jobHasNeverWorked",
           { job: strong(payload.data.label) },
         ),
-        tags: [sayCount('screens.admin.describeAuditDetail.attempts', payload.data.failures)],
+        tags: [t("screens.admin.describeAuditDetail.attempts", { count: payload.data.failures })],
         details: [
           {
-            label: say('server.webhooks.notice.latestError'),
+            label: t("server.webhooks.notice.latestError"),
             text: payload.data.reason,
-            look: 'quote',
+            look: "quote",
           },
         ],
-        tone: 'failure',
-        footer: say('common.jobs'),
+        tone: "failure",
+        footer: t("common.jobs"),
       };
     }
 
-    case 'job.working': {
+    case "job.working": {
       return backAgain(
-        say('server.webhooks.notice.jobWorksAgain'),
-        words('server.webhooks.notice.jobRunsAgain', { job: strong(payload.data.label) }),
-        say('common.jobs'),
+        t("server.webhooks.notice.jobWorksAgain"),
+        words("server.webhooks.notice.jobRunsAgain", { job: strong(payload.data.label) }),
+        t("common.jobs"),
       );
     }
 
-    case 'library.scanned': {
+    case "library.scanned": {
       return scanParts(payload.data);
     }
 
-    case 'catalogue.unreachable': {
+    case "catalogue.unreachable": {
       return {
-        title: say('server.webhooks.notice.catalogueDown'),
-        lead: [say('server.webhooks.notice.catalogueDownLead')],
-        tone: 'failure',
-        footer: say('common.server'),
+        title: t("server.webhooks.notice.catalogueDown"),
+        lead: [t("server.webhooks.notice.catalogueDownLead")],
+        tone: "failure",
+        footer: t("common.server"),
       };
     }
 
-    case 'catalogue.reachable': {
+    case "catalogue.reachable": {
       return backAgain(
-        say('server.webhooks.notice.catalogueBack'),
-        [say('server.webhooks.notice.reachableAgain')],
-        say('common.server'),
+        t("server.webhooks.notice.catalogueBack"),
+        [t("server.webhooks.notice.reachableAgain")],
+        t("common.server"),
       );
     }
 
-    case 'transcoder.unreachable': {
+    case "transcoder.unreachable": {
       return {
-        title: say('server.webhooks.notice.transcoderDown'),
+        title: t("server.webhooks.notice.transcoderDown"),
         ...problemOf(payload.data.reason),
-        tone: 'failure',
-        footer: say('common.server'),
+        tone: "failure",
+        footer: t("common.server"),
       };
     }
 
-    case 'transcoder.reachable': {
+    case "transcoder.reachable": {
       return backAgain(
-        say('server.webhooks.notice.transcoderBack'),
-        [say('server.webhooks.notice.respondingAgain')],
-        say('common.server'),
+        t("server.webhooks.notice.transcoderBack"),
+        [t("server.webhooks.notice.respondingAgain")],
+        t("common.server"),
       );
     }
 
-    case 'disk.low':
-    case 'disk.recovered': {
+    case "disk.low":
+    case "disk.recovered": {
       const { mountPoint, availableBytes, totalBytes } = payload.data;
-      const isLow = payload.event === 'disk.low';
+      const isLow = payload.event === "disk.low";
       const percent = totalBytes === 0 ? 0 : (availableBytes / totalBytes) * 100;
 
       return {
         title: isLow
-          ? say('server.webhooks.notice.runningOutOfSpace')
-          : say('server.webhooks.notice.spaceFreedUp'),
-        lead: words('server.webhooks.notice.freeOfTotal', {
+          ? t("server.webhooks.notice.runningOutOfSpace")
+          : t("server.webhooks.notice.spaceFreedUp"),
+        lead: words("server.webhooks.notice.freeOfTotal", {
           mount: strong(mountPoint),
           free: strong(formatBytes(availableBytes)),
           total: formatBytes(totalBytes),
@@ -834,12 +832,12 @@ const serverParts = (payload: ServerEvent, serverName: string): NoticeParts => {
           totalBytes === 0
             ? []
             : [
-                say('server.webhooks.notice.percentFree', {
+                t("server.webhooks.notice.percentFree", {
                   percent: percent < 10 ? percent.toFixed(1) : Math.round(percent).toString(),
                 }),
               ],
-        tone: isLow ? 'failure' : 'arrival',
-        footer: say('common.server'),
+        tone: isLow ? "failure" : "arrival",
+        footer: t("common.server"),
       };
     }
   }
@@ -852,90 +850,90 @@ const serverParts = (payload: ServerEvent, serverName: string): NoticeParts => {
  * @returns The notice's parts.
  */
 const requestsServiceParts = (payload: RequestsServiceEvent): NoticeParts => {
-  const footer = say('common.requests');
+  const footer = t("common.requests");
 
   switch (payload.event) {
-    case 'requests.unreachable': {
+    case "requests.unreachable": {
       return {
-        title: say('server.webhooks.notice.requestsDown'),
+        title: t("server.webhooks.notice.requestsDown"),
         ...problemOf(payload.data.reason, payload.data.docs),
-        tone: 'failure',
+        tone: "failure",
         footer,
       };
     }
 
-    case 'requests.reachable': {
+    case "requests.reachable": {
       return backAgain(
-        say('server.webhooks.notice.requestsBack'),
-        [say('server.webhooks.notice.respondingAgain')],
+        t("server.webhooks.notice.requestsBack"),
+        [t("server.webhooks.notice.respondingAgain")],
         footer,
       );
     }
 
-    case 'requests.vpnDown': {
+    case "requests.vpnDown": {
       return {
-        title: say('server.webhooks.notice.vpnDown'),
+        title: t("server.webhooks.notice.vpnDown"),
         ...problemOf(payload.data.reason, payload.data.docs),
-        tone: 'failure',
+        tone: "failure",
         footer,
       };
     }
 
-    case 'requests.vpnUp': {
+    case "requests.vpnUp": {
       const { publicAddress, country } = payload.data;
 
       return {
-        title: say('server.webhooks.notice.vpnUp'),
+        title: t("server.webhooks.notice.vpnUp"),
         context: [
           ...(publicAddress === null
             ? []
-            : [say('server.webhooks.notice.publicAddress', { address: publicAddress })]),
+            : [t("server.webhooks.notice.publicAddress", { address: publicAddress })]),
           ...(country === null ? [] : [country]),
         ],
-        tone: 'arrival',
+        tone: "arrival",
         footer,
       };
     }
 
-    case 'requests.indexerFailing': {
+    case "requests.indexerFailing": {
       return {
-        title: say('server.webhooks.notice.indexerFailing'),
-        lead: words('server.webhooks.notice.indexerKeepsFailing', {
+        title: t("server.webhooks.notice.indexerFailing"),
+        lead: words("server.webhooks.notice.indexerKeepsFailing", {
           indexer: strong(payload.data.name),
         }),
         ...problemOf(payload.data.problem, payload.data.docs),
-        tone: 'failure',
+        tone: "failure",
         footer,
       };
     }
 
-    case 'requests.indexerWorking': {
+    case "requests.indexerWorking": {
       return backAgain(
-        say('server.webhooks.notice.indexerBack'),
-        words('server.webhooks.notice.indexerRespondsAgain', {
+        t("server.webhooks.notice.indexerBack"),
+        words("server.webhooks.notice.indexerRespondsAgain", {
           indexer: strong(payload.data.name),
         }),
         footer,
       );
     }
 
-    case 'requests.downloadStarted': {
+    case "requests.downloadStarted": {
       return {
-        title: say('contracts.schemas.webhook.downloadStarted'),
+        title: t("contracts.schemas.webhook.downloadStarted"),
         lead: [strong(payload.data.title)],
-        context: [say('server.webhooks.notice.sentToClient', { client: payload.data.client })],
-        tone: 'arrival',
+        context: [t("server.webhooks.notice.sentToClient", { client: payload.data.client })],
+        tone: "arrival",
         footer,
       };
     }
 
-    case 'requests.downloadFailed': {
+    case "requests.downloadFailed": {
       return {
-        title: say('common.downloadFailed'),
+        title: t("common.downloadFailed"),
         lead: [strong(payload.data.title)],
         context: [payload.data.client],
         ...problemOf(payload.data.problem),
-        tone: 'failure',
+        tone: "failure",
         footer,
       };
     }
@@ -951,87 +949,87 @@ const requestsServiceParts = (payload: RequestsServiceEvent): NoticeParts => {
  */
 const peopleParts = (payload: PeopleEvent, serverName: string): NoticeParts => {
   switch (payload.event) {
-    case 'auth.succeeded': {
+    case "auth.succeeded": {
       return {
-        title: say('server.webhooks.discordEmbedFor.nameSignedIn', { name: payload.data.name }),
+        title: t("server.webhooks.discordEmbedFor.nameSignedIn", { name: payload.data.name }),
         context: placesOf(payload.data),
-        tone: 'attention',
-        footer: say('common.accounts'),
+        tone: "attention",
+        footer: t("common.accounts"),
       };
     }
 
-    case 'auth.failed': {
+    case "auth.failed": {
       return {
-        title: say('server.webhooks.discordEmbedFor.aSignInWasRefused'),
-        lead: words('server.webhooks.notice.triedIdentifier', {
+        title: t("server.webhooks.discordEmbedFor.aSignInWasRefused"),
+        lead: words("server.webhooks.notice.triedIdentifier", {
           identifier: strong(payload.data.identifier),
         }),
         context: placesOf(payload.data),
-        details: [{ label: null, text: payload.data.reason, look: 'quote' }],
-        tone: 'failure',
-        footer: say('common.accounts'),
+        details: [{ label: null, text: payload.data.reason, look: "quote" }],
+        tone: "failure",
+        footer: t("common.accounts"),
       };
     }
 
-    case 'profile.chosen': {
+    case "profile.chosen": {
       return {
-        title: say('server.webhooks.discordEmbedFor.nameIsWatching', {
+        title: t("server.webhooks.discordEmbedFor.nameIsWatching", {
           name: nameOfAsker({
             profileName: payload.data.profileName,
             household: payload.data.accountName,
           }),
         }),
         context: placesOf(payload.data),
-        tone: 'attention',
-        footer: say('common.accounts'),
+        tone: "attention",
+        footer: t("common.accounts"),
       };
     }
 
-    case 'account.created': {
+    case "account.created": {
       return {
-        title: say('server.webhooks.notice.newAccount'),
-        lead: words('server.webhooks.discordEmbedFor.nameNowHasAnAccount', {
+        title: t("server.webhooks.notice.newAccount"),
+        lead: words("server.webhooks.discordEmbedFor.nameNowHasAnAccount", {
           name: strong(payload.data.name),
         }),
-        tone: 'arrival',
-        footer: say('common.accounts'),
+        tone: "arrival",
+        footer: t("common.accounts"),
       };
     }
 
-    case 'account.deleted': {
+    case "account.deleted": {
       return {
-        title: say('contracts.schemas.webhook.accountDeleted'),
-        lead: words('server.webhooks.discordEmbedFor.nameSAccountWasDeleted', {
+        title: t("contracts.schemas.webhook.accountDeleted"),
+        lead: words("server.webhooks.discordEmbedFor.nameSAccountWasDeleted", {
           name: strong(payload.data.name),
         }),
-        tone: 'failure',
-        footer: say('common.accounts'),
+        tone: "failure",
+        footer: t("common.accounts"),
       };
     }
 
-    case 'account.roleChanged': {
-      const isGiven = payload.data.change === 'given';
+    case "account.roleChanged": {
+      const isGiven = payload.data.change === "given";
 
       return {
         title: isGiven
-          ? say('server.webhooks.notice.roleGiven')
-          : say('server.webhooks.notice.roleTakenAway'),
+          ? t("server.webhooks.notice.roleGiven")
+          : t("server.webhooks.notice.roleTakenAway"),
         lead: words(
           isGiven
-            ? 'server.webhooks.notice.wasGivenRole'
-            : 'server.webhooks.notice.noLongerHasRole',
+            ? "server.webhooks.notice.wasGivenRole"
+            : "server.webhooks.notice.noLongerHasRole",
           { name: strong(payload.data.name), role: strong(payload.data.role) },
         ),
-        tone: 'attention',
-        footer: say('common.accounts'),
+        tone: "attention",
+        footer: t("common.accounts"),
       };
     }
 
-    case 'session.started': {
+    case "session.started": {
       const { accountName, profileName, guestOf } = payload.data;
 
       return {
-        title: say('server.webhooks.viewerOpenedServer', {
+        title: t("server.webhooks.viewerOpenedServer", {
           viewer: nameOfViewer(payload.data),
           server: serverName,
         }),
@@ -1039,28 +1037,28 @@ const peopleParts = (payload: PeopleEvent, serverName: string): NoticeParts => {
           ...placesOf(payload.data),
           ...(guestOf === null || (accountName === null && profileName === null)
             ? []
-            : [say('server.webhooks.notice.guestOf', { host: guestOf })]),
+            : [t("server.webhooks.notice.guestOf", { host: guestOf })]),
           ...(accountName === null || profileName === null || accountName === profileName
             ? []
-            : [say('server.webhooks.notice.onAccount', { account: accountName })]),
+            : [t("server.webhooks.notice.onAccount", { account: accountName })]),
         ],
-        tone: 'viewing',
-        footer: say('common.sessions'),
+        tone: "viewing",
+        footer: t("common.sessions"),
       };
     }
 
-    case 'session.ended': {
+    case "session.ended": {
       const stayed = describeSpan(payload.data.lastedSeconds);
 
       return {
-        title: say('server.webhooks.viewerClosedServer', {
+        title: t("server.webhooks.viewerClosedServer", {
           viewer: nameOfViewer(payload.data),
           server: serverName,
         }),
         context: placesOf({ ...payload.data, address: null }),
-        tags: stayed === null ? [] : [say('server.webhooks.notice.stayed', { span: stayed })],
-        tone: 'quiet',
-        footer: say('common.sessions'),
+        tags: stayed === null ? [] : [t("server.webhooks.notice.stayed", { span: stayed })],
+        tone: "quiet",
+        footer: t("common.sessions"),
       };
     }
   }
@@ -1075,21 +1073,21 @@ const peopleParts = (payload: PeopleEvent, serverName: string): NoticeParts => {
  */
 const partsFor = (payload: WebhookPayload, serverName: string): NoticeParts => {
   switch (payload.event) {
-    case 'media.added':
-    case 'media.removed': {
+    case "media.added":
+    case "media.removed": {
       return mediaParts(payload);
     }
 
-    case 'audiobooks.seriesNews': {
+    case "audiobooks.seriesNews": {
       return seriesNewsParts(payload);
     }
 
-    case 'playback.started':
-    case 'playback.stopped': {
+    case "playback.started":
+    case "playback.stopped": {
       return playbackParts(payload);
     }
 
-    case 'plugin.event': {
+    case "plugin.event": {
       return {
         title: payload.data.title,
         tags: Object.entries(payload.data.detail)
@@ -1099,69 +1097,69 @@ const partsFor = (payload: WebhookPayload, serverName: string): NoticeParts => {
 
             return tag === null ? [] : [tag];
           }),
-        tone: 'quiet',
+        tone: "quiet",
         footer: payload.data.pluginName,
       };
     }
 
-    case 'requests.made':
-    case 'requests.approved':
-    case 'requests.refused':
-    case 'requests.chosen':
-    case 'requests.filed':
-    case 'requests.available': {
+    case "requests.made":
+    case "requests.approved":
+    case "requests.refused":
+    case "requests.chosen":
+    case "requests.filed":
+    case "requests.available": {
       return requestEventParts(payload) ?? bareRequestParts(payload);
     }
 
-    case 'webhook.test':
-    case 'job.completed':
-    case 'job.failed':
-    case 'job.stalled':
-    case 'job.working':
-    case 'library.scanned':
-    case 'catalogue.unreachable':
-    case 'catalogue.reachable':
-    case 'transcoder.unreachable':
-    case 'transcoder.reachable':
-    case 'disk.low':
-    case 'disk.recovered': {
+    case "webhook.test":
+    case "job.completed":
+    case "job.failed":
+    case "job.stalled":
+    case "job.working":
+    case "library.scanned":
+    case "catalogue.unreachable":
+    case "catalogue.reachable":
+    case "transcoder.unreachable":
+    case "transcoder.reachable":
+    case "disk.low":
+    case "disk.recovered": {
       return serverParts(payload, serverName);
     }
 
-    case 'requests.unreachable':
-    case 'requests.reachable':
-    case 'requests.vpnDown':
-    case 'requests.vpnUp':
-    case 'requests.indexerFailing':
-    case 'requests.indexerWorking':
-    case 'requests.downloadStarted':
-    case 'requests.downloadFailed': {
+    case "requests.unreachable":
+    case "requests.reachable":
+    case "requests.vpnDown":
+    case "requests.vpnUp":
+    case "requests.indexerFailing":
+    case "requests.indexerWorking":
+    case "requests.downloadStarted":
+    case "requests.downloadFailed": {
       return requestsServiceParts(payload);
     }
 
-    case 'auth.succeeded':
-    case 'auth.failed':
-    case 'profile.chosen':
-    case 'account.created':
-    case 'account.deleted':
-    case 'account.roleChanged':
-    case 'session.started':
-    case 'session.ended': {
+    case "auth.succeeded":
+    case "auth.failed":
+    case "profile.chosen":
+    case "account.created":
+    case "account.deleted":
+    case "account.roleChanged":
+    case "session.started":
+    case "session.ended": {
       return peopleParts(payload, serverName);
     }
   }
 };
 
 const URGENT_EVENTS: ReadonlySet<WebhookEvent> = new Set([
-  'job.failed',
-  'job.stalled',
-  'catalogue.unreachable',
-  'transcoder.unreachable',
-  'disk.low',
-  'requests.unreachable',
-  'requests.vpnDown',
-  'requests.indexerFailing',
-  'requests.downloadFailed',
+  "job.failed",
+  "job.stalled",
+  "catalogue.unreachable",
+  "transcoder.unreachable",
+  "disk.low",
+  "requests.unreachable",
+  "requests.vpnDown",
+  "requests.indexerFailing",
+  "requests.downloadFailed",
 ]);
 
 /**
@@ -1174,7 +1172,7 @@ const URGENT_EVENTS: ReadonlySet<WebhookEvent> = new Set([
  */
 const webhookNoticeFor = (
   payload: WebhookPayload,
-  serverName: string = say('common.valence'),
+  serverName: string = t("common.valence"),
 ): WebhookNotice => {
   const parts = partsFor(payload, serverName);
   const posterUrl = parts.posterUrl ?? null;
@@ -1183,12 +1181,12 @@ const webhookNoticeFor = (
     title: parts.title,
     lead: parts.lead ?? [],
     context: (parts.context ?? [])
-      .map((one) => one.replace(/\s+/gu, ' ').trim())
-      .filter((one) => one !== ''),
-    body: parts.body ?? '',
+      .map((one) => one.replace(/\s+/gu, " ").trim())
+      .filter((one) => one !== ""),
+    body: parts.body ?? "",
     tags: (parts.tags ?? [])
-      .map((one) => clipText(one.replace(/\s+/gu, ' ').trim(), TAG_LIMIT))
-      .filter((one) => one !== ''),
+      .map((one) => clipText(one.replace(/\s+/gu, " ").trim(), TAG_LIMIT))
+      .filter((one) => one !== ""),
     details: parts.details ?? [],
     sections: parts.sections ?? [],
     link: parts.link ?? null,

@@ -1,9 +1,9 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { spring } from '@ValenceUI/animations/reveal';
-import { cn } from '@ValenceUI/cn';
-import { MenuPage } from './components/MenuPage/MenuPage';
-import type { MenuPagesProps } from './MenuPages.types';
+import { useLayoutEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { spring } from "@ValenceUI/animations/reveal";
+import { cn } from "@ValenceUI/cn";
+import { MenuPage } from "./components/MenuPage/MenuPage";
+import type { MenuPagesProps } from "./MenuPages.types";
 
 /**
  * The pages of a menu whose rows lead to pages of their own, such as the filters behind one choice
@@ -22,20 +22,20 @@ import type { MenuPagesProps } from './MenuPages.types';
 const MenuPages = ({ page, direction, fitsWidth = false, children, className }: MenuPagesProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const inside = useRef<HTMLDivElement | null>(null);
-  const [size, setSize] = useState<{ width: number | 'auto'; height: number | 'auto' }>({
-    width: 'auto',
-    height: 'auto',
+  const [size, setSize] = useState<{ width: number | "auto"; height: number | "auto" }>({
+    width: "auto",
+    height: "auto",
   });
 
   useLayoutEffect(() => {
     const element = inside.current;
 
-    if (element === null || typeof ResizeObserver === 'undefined') {
+    if (element === null || typeof ResizeObserver === "undefined") {
       return undefined;
     }
 
     const watching = new ResizeObserver(() => {
-      setSize({ width: fitsWidth ? element.offsetWidth : 'auto', height: element.offsetHeight });
+      setSize({ width: fitsWidth ? element.offsetWidth : "auto", height: element.offsetHeight });
     });
 
     watching.observe(element);
@@ -47,12 +47,12 @@ const MenuPages = ({ page, direction, fitsWidth = false, children, className }: 
 
   return (
     <motion.div
-      className={cn('relative shrink-0 overflow-hidden', className)}
+      className={cn("relative shrink-0 overflow-hidden", className)}
       initial={false}
       animate={size}
       transition={prefersReducedMotion === true ? { duration: 0 } : spring}
     >
-      <div ref={inside} className={cn('relative', fitsWidth ? 'w-max min-w-full' : 'w-full')}>
+      <div ref={inside} className={cn("relative", fitsWidth ? "w-max min-w-full" : "w-full")}>
         <AnimatePresence mode="popLayout" custom={direction} initial={false}>
           <MenuPage key={page} direction={direction}>
             {children}
@@ -63,6 +63,6 @@ const MenuPages = ({ page, direction, fitsWidth = false, children, className }: 
   );
 };
 
-MenuPages.displayName = 'MenuPages';
+MenuPages.displayName = "MenuPages";
 
 export { MenuPages };

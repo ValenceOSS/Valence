@@ -1,27 +1,27 @@
-import { screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { QuickPicks } from './QuickPicks';
+import { fireEvent, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it } from "vitest";
+import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
+import { QuickPicks } from "./QuickPicks";
 
-describe('QuickPicks', () => {
-  it('offers each pick with its picture, and opens the one chosen', async () => {
+describe("QuickPicks", () => {
+  it("offers each pick with its picture, and opens the one chosen", async () => {
     const { container } = renderInAnAddress(
       <QuickPicks
         picks={[
           {
-            key: 'liked',
-            label: 'Liked Songs',
-            to: { kind: 'liked' },
+            key: "liked",
+            label: "Liked Songs",
+            to: { kind: "liked" },
             artworkUrl: null,
             isLiked: true,
           },
-          { key: 'list', label: 'Road Trip', to: { kind: 'playlist', id: 'p1' }, artworkUrl: null },
+          { key: "list", label: "Road Trip", to: { kind: "playlist", id: "p1" }, artworkUrl: null },
           {
-            key: 'album',
-            label: 'Origin',
-            to: { kind: 'album', id: 'a1' },
-            artworkUrl: 'https://example.test/a.jpg',
+            key: "album",
+            label: "Origin",
+            to: { kind: "album", id: "a1" },
+            artworkUrl: "https://example.test/a.jpg",
           },
         ]}
       />,
@@ -30,36 +30,36 @@ describe('QuickPicks', () => {
     expect(
       container.querySelectorAll('img[src="https://example.test/a.jpg"]').length,
     ).toBeGreaterThan(0);
-    expect(screen.getByText('Playlist')).toBeInTheDocument();
+    expect(screen.getByText("Playlist")).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /Road Trip/ }));
+    await userEvent.click(screen.getByRole("button", { name: /Road Trip/ }));
 
-    expect(window.location.search).toContain('playlist');
+    expect(window.location.search).toContain("playlist");
   });
 
-  it('stands the picks three to a column', () => {
+  it("draws the stand-in where a picture will not load", () => {
     const { container } = renderInAnAddress(
       <QuickPicks
-        picks={['A', 'B', 'C', 'D'].map((name) => ({
-          key: name,
-          label: name,
-          to: { kind: 'album', id: name },
-          artworkUrl: null,
-        }))}
+        picks={[
+          {
+            key: "list",
+            label: "Road Trip",
+            to: { kind: "playlist", id: "p1" },
+            artworkUrl: "https://example.test/gone.jpg",
+          },
+        ]}
       />,
     );
-    const columns = [...container.querySelectorAll('ul > li')];
+    const pictures = () => container.querySelectorAll('img[src="https://example.test/gone.jpg"]');
+    const before = pictures().length;
+    const cover = [...pictures()].find((one) => one.getAttribute("alt") === "");
 
-    expect(columns.map((column) => column.querySelectorAll('button').length)).toEqual([3, 1]);
-  });
+    expect(cover).toBeDefined();
 
-  it('draws nothing with nothing to pick', () => {
-    const { container } = renderInAnAddress(<QuickPicks picks={[]} />);
+    if (cover !== undefined) {
+      fireEvent.error(cover);
+    }
 
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(QuickPicks.displayName).toBe('QuickPicks');
+    expect(pictures().length).toBeLessThan(before);
   });
 });

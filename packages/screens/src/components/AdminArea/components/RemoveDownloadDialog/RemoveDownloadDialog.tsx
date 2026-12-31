@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import type { RemoveDownloadDialogProps } from './RemoveDownloadDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { useState } from "react";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import type { RemoveDownloadDialogProps } from "./RemoveDownloadDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks before taking downloads out of their clients — one, or several ticked together — and whether
@@ -37,52 +37,62 @@ const RemoveDownloadDialog = ({
 
   const title =
     download === undefined
-      ? say('screens.adminArea.removeDownloadDialog.removeThisDownload')
+      ? t("screens.adminArea.removeDownloadDialog.removeThisDownload")
       : isOne
-        ? say('common.removeName', { name: download.title })
-        : sayCount('screens.adminArea.removeDownloadDialog.removeCountDownloads', downloads.length);
+        ? t("common.removeName", { name: download.title })
+        : t("screens.adminArea.removeDownloadDialog.removeCountDownloads", {
+            count: downloads.length,
+          });
 
   return (
     <Dialog
       label={title}
-      isOpen={downloads.length > 0}
-      onClose={onClose}
+      open={downloads.length > 0}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
       className="sm:w-[min(28rem,92vw)]"
     >
-      <DialogTitle title={title} />
+      <DialogHeader close closeLabel={t("common.close")}>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-3">
-        <p className="font-body text-sm text-text-muted">
-          {!isOne
-            ? downloads.length > 1
-              ? say('screens.adminArea.removeDownloadDialog.theyAreTakenOutOfTheirClients')
-              : say('screens.adminArea.removeDownloadDialog.itIsTakenOutOfItsClient')
-            : say('screens.adminArea.removeDownloadDialog.itIsTakenOutOfName', {
-                name: download.clientName,
-              })}
-        </p>
-
-        {keepsFinishedFiles ? (
-          <p className="font-body text-sm text-text-muted">
+      <DialogContent>
+        <div className="flex flex-col gap-3">
+          <p className="font-body text-sm text-muted">
             {!isOne
-              ? say('screens.adminArea.removeDownloadDialog.theClientKeepsWhatItHasFinished')
-              : say('screens.adminArea.removeDownloadDialog.nameKeepsWhatItHasFinished', {
+              ? downloads.length > 1
+                ? t("screens.adminArea.removeDownloadDialog.theyAreTakenOutOfTheirClients")
+                : t("screens.adminArea.removeDownloadDialog.itIsTakenOutOfItsClient")
+              : t("screens.adminArea.removeDownloadDialog.itIsTakenOutOfName", {
                   name: download.clientName,
                 })}
           </p>
-        ) : (
-          <Checkbox
-            label={say('screens.adminArea.removeDownloadDialog.deleteWhatItDownloadedAsWell')}
-            checked={deleteData}
-            onCheckedChange={setDeleteData}
-          />
-        )}
+
+          {keepsFinishedFiles ? (
+            <p className="font-body text-sm text-muted">
+              {!isOne
+                ? t("screens.adminArea.removeDownloadDialog.theClientKeepsWhatItHasFinished")
+                : t("screens.adminArea.removeDownloadDialog.nameKeepsWhatItHasFinished", {
+                    name: download.clientName,
+                  })}
+            </p>
+          ) : (
+            <Checkbox
+              label={t("screens.adminArea.removeDownloadDialog.deleteWhatItDownloadedAsWell")}
+              checked={deleteData}
+              onCheckedChange={setDeleteData}
+            />
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
-          label: say('common.forget'),
+          label: t("common.forget"),
           onChoose: () => {
             onConfirm(deleteData && !keepsFinishedFiles);
           },
@@ -92,6 +102,6 @@ const RemoveDownloadDialog = ({
   );
 };
 
-RemoveDownloadDialog.displayName = 'RemoveDownloadDialog';
+RemoveDownloadDialog.displayName = "RemoveDownloadDialog";
 
 export { RemoveDownloadDialog };

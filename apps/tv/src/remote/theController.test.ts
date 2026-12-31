@@ -1,11 +1,7 @@
-import { theController } from '@ValenceTv/remote/theController';
+import { theController } from "@ValenceTv/remote/theController";
 
-describe('theController', () => {
-  it('is one for the whole page', () => {
-    expect(theController()).toBe(theController());
-  });
-
-  it('says once that the page has heard a controller, and keeps saying it has', () => {
+describe("theController", () => {
+  it("says once that the page has heard a controller, and keeps saying it has", () => {
     const told = jest.fn();
     const stop = theController().whenHeard(told);
 

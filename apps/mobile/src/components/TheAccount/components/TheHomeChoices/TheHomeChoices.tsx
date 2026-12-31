@@ -1,19 +1,20 @@
-import { Alert, StyleSheet, View } from 'react-native';
-import { useHomePageChoices } from '@ValenceClient/home/useHomePageChoices';
-import { leavingOff } from '@ValenceClient/home/leavingOff';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { Alert, StyleSheet, View } from "react-native";
+import { useHomePageChoices } from "@ValenceClient/home/useHomePageChoices";
+import { leavingOff } from "@ValenceClient/home/leavingOff";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { ALibrariesByServer } from "@ValenceMobile/components/ALibrariesByServer/ALibrariesByServer";
+import { ALibrarySwitch } from "@ValenceMobile/components/ALibrarySwitch/ALibrarySwitch";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { Toggle } from "@ValenceMobile/components/Toggle/Toggle";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   unread: { paddingHorizontal: 16, paddingVertical: 14 },
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 12,
     minHeight: 52,
     paddingHorizontal: 16,
@@ -24,15 +25,13 @@ const styles = StyleSheet.create({
 
 /**
  * What this profile keeps off its films and programmes home page: a switch for each library its
- * titles come from, saying which server each is on where some are on servers linked to this one,
- * and a switch for each genre, any of which can be turned back on even once no library holds it any
- * more.
+ * titles come from, beside the mark of its kind, under the server it is on where some are on
+ * servers linked to this one, and a switch for each genre, any of which can be turned back on even
+ * once no library holds it any more.
  */
 const TheHomeChoices = () => {
   const colours = useTheColours();
   const { isOffered, preferences, isUnreadable, libraries, genres, change } = useHomePageChoices();
-  const originOf = useOriginOf();
-  const isAnyElsewhere = libraries.some((library) => library.linkedServerId !== null);
 
   /**
    * Keeps a change to what stays off the home page, and says so where it could not be kept.
@@ -42,7 +41,7 @@ const TheHomeChoices = () => {
   const keep = (asked: Parameters<typeof change>[0]) => {
     void change(asked).then((isKept) => {
       if (!isKept) {
-        Alert.alert(say('common.couldNotSaveYourHomePage'));
+        Alert.alert(t("common.couldNotSaveYourHomePage"));
       }
     });
   };
@@ -54,7 +53,7 @@ const TheHomeChoices = () => {
   if (isUnreadable) {
     return (
       <View style={styles.unread}>
-        <Words tone="muted">{say('common.thatCouldNotBeRead')}</Words>
+        <Words tone="muted">{t("common.thatCouldNotBeRead")}</Words>
       </View>
     );
   }
@@ -66,36 +65,27 @@ const TheHomeChoices = () => {
   return (
     <>
       {libraries.length === 0 ? null : (
-        <AGroup title={say('common.libraries')}>
-          {libraries.map((library) => {
-            const isOn = !preferences.leftOutLibraryIds.includes(library.id);
-
-            return (
-              <View key={library.id} style={styles.row}>
-                <View style={styles.words}>
-                  <Words>{library.name}</Words>
-                  {isAnyElsewhere ? (
-                    <Words size="small" tone="muted" lines={1}>
-                      {originOf(library.id)?.name ?? say('common.thisServer')}
-                    </Words>
-                  ) : null}
-                </View>
-
-                <Toggle
-                  label={say('common.showNameOnHome', { name: library.name })}
-                  isOn={isOn}
-                  onToggle={(isTurnedOn) => {
-                    keep(leavingOff('library', library.id, !isTurnedOn));
-                  }}
-                />
-              </View>
-            );
-          })}
+        <AGroup title={t("common.libraries")}>
+          <ALibrariesByServer
+            libraries={libraries}
+            rowOf={(library) => (
+              <ALibrarySwitch
+                key={library.id}
+                kind={library.kind}
+                name={library.name}
+                label={t("common.showNameOnHome", { name: library.name })}
+                isOn={!preferences.leftOutLibraryIds.includes(library.id)}
+                onToggle={(isTurnedOn) => {
+                  keep(leavingOff("library", library.id, !isTurnedOn));
+                }}
+              />
+            )}
+          />
         </AGroup>
       )}
 
       {genres.length === 0 ? null : (
-        <AGroup title={say('common.genres')}>
+        <AGroup title={t("common.genres")}>
           {genres.map((genre) => (
             <View key={genre} style={styles.row}>
               <View style={styles.words}>
@@ -103,10 +93,10 @@ const TheHomeChoices = () => {
               </View>
 
               <Toggle
-                label={say('common.showNameOnHome', { name: genre })}
+                label={t("common.showNameOnHome", { name: genre })}
                 isOn={!preferences.leftOutGenres.includes(genre)}
                 onToggle={(isTurnedOn) => {
-                  keep(leavingOff('genre', genre, !isTurnedOn));
+                  keep(leavingOff("genre", genre, !isTurnedOn));
                 }}
               />
             </View>
@@ -117,6 +107,6 @@ const TheHomeChoices = () => {
   );
 };
 
-TheHomeChoices.displayName = 'TheHomeChoices';
+TheHomeChoices.displayName = "TheHomeChoices";
 
 export { TheHomeChoices };

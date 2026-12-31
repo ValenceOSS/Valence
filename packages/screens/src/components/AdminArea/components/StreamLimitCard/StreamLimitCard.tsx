@@ -1,20 +1,20 @@
-import { QUALITY_STEPS, QualityStepIdSchema } from '@ValenceContracts/schemas/QualityStep';
-import { SelectField } from '@ValenceUI/SelectField';
-import { Switch } from '@ValenceUI/Switch';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import type { StreamLimitCardProps } from './StreamLimitCard.types';
-import { say } from '@ValenceI18n/say';
+import { QUALITY_STEPS, QualityStepIdSchema } from "@ValenceContracts/schemas/QualityStep";
+import { SelectField } from "@ValenceUI/SelectField";
+import { Switch } from "@ValenceUI/Switch";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { SettingList } from "@ValenceUI/SettingList";
+import { SettingRow } from "@ValenceUI/SettingRow";
+import type { StreamLimitCardProps } from "./StreamLimitCard.types";
+import { t } from "@ValenceI18n/t";
 
-const NO_LIMIT = 'none';
+const NO_LIMIT = "none";
 
-const OFFERED_QUALITIES = QUALITY_STEPS.filter((step) => step.id !== '240p' && step.id !== '144p');
+const OFFERED_QUALITIES = QUALITY_STEPS.filter((step) => step.id !== "240p" && step.id !== "144p");
 
-const BITRATE_CHOICES = ['40', '20', '10', '8', '4', '2'] as const;
+const BITRATE_CHOICES = ["40", "20", "10", "8", "4", "2"] as const;
 
-const STREAM_CHOICES = ['1', '2', '3', '4', '5', '10'] as const;
+const STREAM_CHOICES = ["1", "2", "3", "4", "5", "10"] as const;
 
 /**
  * The choices a menu offers, with a value saved earlier that is not among them kept in its place,
@@ -27,7 +27,7 @@ const STREAM_CHOICES = ['1', '2', '3', '4', '5', '10'] as const;
 const withSaved = (choices: readonly string[], saved: string): string[] => {
   const isHighestFirst = Number(choices[0]) > Number(choices.at(-1));
 
-  return saved === '' || choices.includes(saved)
+  return saved === "" || choices.includes(saved)
     ? [...choices]
     : [...choices, saved].sort((a, b) =>
         isHighestFirst ? Number(b) - Number(a) : Number(a) - Number(b),
@@ -50,28 +50,28 @@ const StreamLimitCard = ({ typed, onChange, children }: StreamLimitCardProps) =>
 
       <PanelCard
         isFlush
-        title={say('screens.adminArea.streamLimitCard.limits')}
+        title={t("screens.adminArea.streamLimitCard.limits")}
         actions={
           <PanelCardInfo
-            label={say('common.aboutName', {
-              name: say('screens.adminArea.streamLimitCard.limits'),
+            label={t("common.aboutName", {
+              name: t("screens.adminArea.streamLimitCard.limits"),
             })}
-            detail={say('screens.adminArea.streamLimitCard.lowerLimitsMeanMoreOfWhat')}
+            detail={t("screens.adminArea.streamLimitCard.lowerLimitsMeanMoreOfWhat")}
           />
         }
       >
         <SettingList isInset>
           <SettingRow
-            title={say('screens.adminArea.linkedServersPanel.highestQuality')}
-            description={say('screens.adminArea.streamLimitCard.anythingAboveThisIsSentAt')}
+            title={t("screens.adminArea.linkedServersPanel.highestQuality")}
+            description={t("screens.adminArea.streamLimitCard.anythingAboveThisIsSentAt")}
           >
             <SelectField
-              label={say('screens.adminArea.linkedServersPanel.highestQuality')}
+              label={t("screens.adminArea.linkedServersPanel.highestQuality")}
               isLabelHidden
               size="sm"
               className="w-36 shrink-0"
               options={[
-                { id: NO_LIMIT, label: say('common.noLimit') },
+                { id: NO_LIMIT, label: t("common.noLimit") },
                 ...OFFERED_QUALITIES.map((step) => ({ id: step.id, label: step.label })),
               ]}
               value={typed.quality ?? NO_LIMIT}
@@ -83,11 +83,11 @@ const StreamLimitCard = ({ typed, onChange, children }: StreamLimitCardProps) =>
 
           {typed.quality === null ? null : (
             <SettingRow
-              title={say('screens.adminArea.streamLimitCard.limitDownloadsToo')}
-              description={say('screens.adminArea.streamLimitCard.downloadsAreSavedAtThisQuality')}
+              title={t("screens.adminArea.streamLimitCard.limitDownloadsToo")}
+              description={t("screens.adminArea.streamLimitCard.downloadsAreSavedAtThisQuality")}
             >
               <Switch
-                label={say('screens.adminArea.streamLimitCard.limitDownloadsToo')}
+                label={t("screens.adminArea.streamLimitCard.limitDownloadsToo")}
                 isLabelHidden
                 isOn={typed.limitsDownloads}
                 onToggle={() => {
@@ -99,47 +99,47 @@ const StreamLimitCard = ({ typed, onChange, children }: StreamLimitCardProps) =>
           )}
 
           <SettingRow
-            title={say('screens.adminArea.streamLimitCard.highestBitrate')}
-            description={say('screens.adminArea.streamLimitCard.everythingPlayedIsSentAtOr')}
+            title={t("screens.adminArea.streamLimitCard.highestBitrate")}
+            description={t("screens.adminArea.streamLimitCard.everythingPlayedIsSentAtOr")}
           >
             <SelectField
-              label={say('screens.adminArea.streamLimitCard.highestBitrate')}
+              label={t("screens.adminArea.streamLimitCard.highestBitrate")}
               isLabelHidden
               size="sm"
               className="w-36 shrink-0"
               options={[
-                { id: NO_LIMIT, label: say('common.noLimit') },
+                { id: NO_LIMIT, label: t("common.noLimit") },
                 ...withSaved(BITRATE_CHOICES, typed.bitrate).map((mbps) => ({
                   id: mbps,
-                  label: say('client.playback.describeRungCost.valueMbps', { value: mbps }),
+                  label: t("client.playback.describeRungCost.valueMbps", { value: mbps }),
                 })),
               ]}
-              value={typed.bitrate === '' ? NO_LIMIT : typed.bitrate}
+              value={typed.bitrate === "" ? NO_LIMIT : typed.bitrate}
               onSelect={(id) => {
-                onChange({ ...typed, bitrate: id === NO_LIMIT ? '' : id });
+                onChange({ ...typed, bitrate: id === NO_LIMIT ? "" : id });
               }}
             />
           </SettingRow>
 
           <SettingRow
-            title={say('screens.adminArea.accountStreamLimits.streamsAtOnce')}
-            description={say('screens.adminArea.streamLimitCard.howManyThingsCanPlayAt')}
+            title={t("screens.adminArea.accountStreamLimits.streamsAtOnce")}
+            description={t("screens.adminArea.streamLimitCard.howManyThingsCanPlayAt")}
           >
             <SelectField
-              label={say('screens.adminArea.accountStreamLimits.streamsAtOnce')}
+              label={t("screens.adminArea.accountStreamLimits.streamsAtOnce")}
               isLabelHidden
               size="sm"
               className="w-36 shrink-0"
               options={[
-                { id: NO_LIMIT, label: say('common.noLimit') },
+                { id: NO_LIMIT, label: t("common.noLimit") },
                 ...withSaved(STREAM_CHOICES, typed.streams).map((count) => ({
                   id: count,
                   label: count,
                 })),
               ]}
-              value={typed.streams === '' ? NO_LIMIT : typed.streams}
+              value={typed.streams === "" ? NO_LIMIT : typed.streams}
               onSelect={(id) => {
-                onChange({ ...typed, streams: id === NO_LIMIT ? '' : id });
+                onChange({ ...typed, streams: id === NO_LIMIT ? "" : id });
               }}
             />
           </SettingRow>
@@ -149,6 +149,6 @@ const StreamLimitCard = ({ typed, onChange, children }: StreamLimitCardProps) =>
   );
 };
 
-StreamLimitCard.displayName = 'StreamLimitCard';
+StreamLimitCard.displayName = "StreamLimitCard";
 
 export { StreamLimitCard };

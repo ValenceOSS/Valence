@@ -1,8 +1,8 @@
-import type { MetricsDatabase } from '@ValenceMetrics/db/MetricsDatabase';
-import { dailyInstalls, installs } from '@ValenceMetrics/db/Schema';
-import { installRowOf } from '@ValenceMetrics/reports/installRowOf';
-import { A_DAY } from '@ValenceMetrics/stats/A_DAY';
-import { fakeReportOf } from './fakeReportOf';
+import type { MetricsDatabase } from "@ValenceMetrics/db/MetricsDatabase";
+import { dailyInstalls, installs } from "@ValenceMetrics/db/Schema";
+import { installRowOf } from "@ValenceMetrics/reports/installRowOf";
+import { A_DAY } from "@ValenceMetrics/stats/A_DAY";
+import { fakeReportOf } from "./fakeReportOf";
 
 const HISTORY_DAYS = 120;
 
@@ -15,10 +15,10 @@ const HISTORY_DAYS = 120;
 const uuidOf = (random: () => number): string => {
   const hex = Array.from({ length: 32 }, () => Math.floor(random() * 16).toString(16));
 
-  hex[12] = '4';
-  hex[16] = '89ab'.charAt(Math.floor(random() * 4));
+  hex[12] = "4";
+  hex[16] = "89ab".charAt(Math.floor(random() * 4));
 
-  const whole = hex.join('');
+  const whole = hex.join("");
 
   return `${whole.slice(0, 8)}-${whole.slice(8, 12)}-${whole.slice(12, 16)}-${whole.slice(16, 20)}-${whole.slice(20)}`;
 };

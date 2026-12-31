@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { TextField } from '@ValenceUI/TextField';
-import { say } from '@ValenceI18n/say';
-import type { SavedTextProps } from './SavedText.types';
+import { useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { TextField } from "@ValenceUI/TextField";
+import { t } from "@ValenceI18n/t";
+import type { SavedTextProps } from "./SavedText.types";
 
 const FINE = () => null;
 
@@ -16,12 +16,12 @@ const FINE = () => null;
  * @param problemOf - Says what is wrong with a typed value, where anything can be.
  * @param type - The kind of text.
  */
-const SavedText = ({ label, saved, onSave, problemOf = FINE, type = 'text' }: SavedTextProps) => {
+const SavedText = ({ label, saved, onSave, problemOf = FINE, type = "text" }: SavedTextProps) => {
   const [value, setValue] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const shown = value ?? saved;
   const problem = value === null ? null : problemOf(value);
-  const isChanged = value !== null && value.trim() !== saved && value.trim() !== '';
+  const isChanged = value !== null && value.trim() !== saved && value.trim() !== "";
 
   return (
     <span className="flex w-96 max-w-full items-start gap-2">
@@ -53,13 +53,13 @@ const SavedText = ({ label, saved, onSave, problemOf = FINE, type = 'text' }: Sa
               });
           }}
         >
-          {say('common.save')}
+          {t("common.save")}
         </Button>
       ) : null}
     </span>
   );
 };
 
-SavedText.displayName = 'SavedText';
+SavedText.displayName = "SavedText";
 
 export { SavedText };

@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Minus, Plus } from '@keyline-icons/react';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { useState } from "react";
+import { Minus, Plus } from "@keyline-icons/react";
+import { FormattedNumber } from "@ValenceUI/FormattedNumber";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
 
 /**
  * A count written in the reader's own format, stepped up and down.
@@ -39,6 +39,6 @@ const FormattedNumberDemo = () => {
   );
 };
 
-FormattedNumberDemo.displayName = 'FormattedNumberDemo';
+FormattedNumberDemo.displayName = "FormattedNumberDemo";
 
 export { FormattedNumberDemo };

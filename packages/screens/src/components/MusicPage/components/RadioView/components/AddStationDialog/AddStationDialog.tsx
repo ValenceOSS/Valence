@@ -1,17 +1,20 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { FilePicker } from '@ValenceUI/FilePicker';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
-import { radioQueries } from '@ValenceClient/query/radioQueries';
-import { addOwnStation, importStations } from '@ValenceClient/radio/fetchRadio';
-import type { AddStationDialogProps } from './AddStationDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { FileInput } from "@ValenceLabs/core/components/FileInput/FileInput";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { say as toast } from "@ValenceLabs/core/components/Toast/say";
+import { radioQueries } from "@ValenceClient/query/radioQueries";
+import { addOwnStation, importStations } from "@ValenceClient/radio/fetchRadio";
+import type { AddStationDialogProps } from "./AddStationDialog.types";
+import { t } from "@ValenceI18n/t";
 
 const MOST_FILE_BYTES = 512 * 1024;
 
@@ -24,65 +27,79 @@ const MOST_FILE_BYTES = 512 * 1024;
  */
 const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
   const cache = useQueryClient();
-  const [name, setName] = useState('');
-  const [streamUrl, setStreamUrl] = useState('');
-  const [logoUrl, setLogoUrl] = useState('');
-  const [tags, setTags] = useState('');
+  const [name, setName] = useState("");
+  const [streamUrl, setStreamUrl] = useState("");
+  const [logoUrl, setLogoUrl] = useState("");
+  const [tags, setTags] = useState("");
   const [isSaving, setIsSaving] = useState(false);
 
   const finish = () => {
-    setName('');
-    setStreamUrl('');
-    setLogoUrl('');
-    setTags('');
+    setName("");
+    setStreamUrl("");
+    setLogoUrl("");
+    setTags("");
     void cache.invalidateQueries({ queryKey: radioQueries.key });
     onClose();
   };
 
   const isWeb = (address: string) => /^https?:\/\/\S+$/iu.test(address.trim());
-  const isReady = name.trim() !== '' && isWeb(streamUrl) && (logoUrl === '' || isWeb(logoUrl));
+  const isReady = name.trim() !== "" && isWeb(streamUrl) && (logoUrl === "" || isWeb(logoUrl));
 
   return (
-    <Dialog label={say('screens.radio.addAStation')} isOpen={isOpen} onClose={onClose}>
-      <DialogTitle
-        title={say('screens.radio.addAStation')}
-        detail={say('screens.radio.addAStationDetail')}
-      />
+    <Dialog
+      label={t("screens.radio.addAStation")}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+      focusFirst
+    >
+      <DialogHeader>
+        <DialogTitle>{t("screens.radio.addAStation")}</DialogTitle>
+        <DialogSubtitle>{t("screens.radio.addAStationDetail")}</DialogSubtitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-4">
-        <TextField label={say('common.name')} value={name} onValueChange={setName} />
-        <TextField
-          label={say('screens.adminArea.liveTvPanel.streamAddress')}
-          type="url"
-          value={streamUrl}
-          onValueChange={setStreamUrl}
-          placeholder="https://"
-        />
-        <TextField
-          label={say('screens.adminArea.liveTvPanel.logoAddressOptional')}
-          type="url"
-          value={logoUrl}
-          onValueChange={setLogoUrl}
-          placeholder="https://"
-        />
-        <TextField
-          label={say('screens.radio.genres')}
-          description={say('screens.radio.genresDetail')}
-          value={tags}
-          onValueChange={setTags}
-        />
+      <DialogContent>
+        <div className="flex flex-col gap-5">
+          <Field label={t("common.name")}>
+            <Input value={name} onValueChange={setName} />
+          </Field>
+          <Field label={t("screens.adminArea.liveTvPanel.streamAddress")}>
+            <Input
+              type="url"
+              value={streamUrl}
+              onValueChange={setStreamUrl}
+              placeholder="https://"
+            />
+          </Field>
+          <Field label={t("screens.adminArea.liveTvPanel.logoAddressOptional")}>
+            <Input type="url" value={logoUrl} onValueChange={setLogoUrl} placeholder="https://" />
+          </Field>
+          <Field label={t("screens.radio.genres")} description={t("screens.radio.genresDetail")}>
+            <Input value={tags} onValueChange={setTags} />
+          </Field>
+        </div>
       </DialogContent>
 
       <DialogFooter
         lead={
-          <FilePicker
-            label={say('screens.radio.importAFile')}
+          <FileInput
+            look="button"
             accept=".m3u,.m3u8,.pls,audio/x-mpegurl,audio/x-scpls"
             variant="ghost"
             size="sm"
-            onPick={(file) => {
+            value={[]}
+            onFilesChange={(files) => {
+              const file = files[0];
+
+              if (file === undefined) {
+                return;
+              }
+
               if (file.size > MOST_FILE_BYTES) {
-                notify.say(say('screens.radio.thatFileIsTooBig'));
+                failed(t("screens.radio.thatFileIsTooBig"));
 
                 return;
               }
@@ -90,10 +107,10 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
               void file.text().then(async (text) => {
                 const added = await importStations(text);
 
-                notify.say(
+                toast(
                   added === null || added === 0
-                    ? say('screens.radio.noStationsWereFoundInIt')
-                    : sayCount('screens.radio.count.stationsAdded', added),
+                    ? t("screens.radio.noStationsWereFoundInIt")
+                    : t("screens.radio.count.stationsAdded", { count: added }),
                 );
 
                 if (added !== null && added > 0) {
@@ -102,29 +119,29 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
               });
             }}
           >
-            {say('screens.radio.importAFile')}
-          </FilePicker>
+            {t("screens.radio.importAFile")}
+          </FileInput>
         }
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
-          label: say('screens.radio.addStation'),
-          isDisabled: !isReady,
-          isLoading: isSaving,
+          label: t("screens.radio.addStation"),
+          disabled: !isReady,
+          loading: isSaving,
           onChoose: () => {
             setIsSaving(true);
             void addOwnStation({
               name: name.trim(),
               streamUrl: streamUrl.trim(),
-              logoUrl: logoUrl.trim() === '' ? null : logoUrl.trim(),
+              logoUrl: logoUrl.trim() === "" ? null : logoUrl.trim(),
               tags: tags
-                .split(',')
+                .split(",")
                 .map((tag) => tag.trim())
-                .filter((tag) => tag !== ''),
+                .filter((tag) => tag !== ""),
             }).then((added) => {
               setIsSaving(false);
 
               if (added === null) {
-                notify.say(say('common.thatCouldNotBeSavedTryAgain'));
+                failed(t("common.thatCouldNotBeSavedTryAgain"));
 
                 return;
               }
@@ -138,6 +155,6 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
   );
 };
 
-AddStationDialog.displayName = 'AddStationDialog';
+AddStationDialog.displayName = "AddStationDialog";
 
 export { AddStationDialog };

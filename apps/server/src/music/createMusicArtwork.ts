@@ -1,7 +1,7 @@
-import { mkdir, readFile, stat } from 'node:fs/promises';
-import { join } from 'node:path';
-import sharp from 'sharp';
-import type { MusicArtwork } from './scanMusicLibrary';
+import { mkdir, readFile, stat } from "node:fs/promises";
+import { join } from "node:path";
+import sharp from "sharp";
+import type { MusicArtwork } from "./scanMusicLibrary";
 
 const EDGE = 1000;
 
@@ -24,9 +24,9 @@ const WEBP_QUALITY = 86;
 const createMusicArtwork = (directory: string): MusicArtwork => ({
   keep: async (kind, id, source) => {
     const bytes =
-      'picture' in source
+      "picture" in source
         ? source.picture.bytes
-        : 'bytes' in source
+        : "bytes" in source
           ? source.bytes
           : await readFile(source.path).catch(() => null);
 
@@ -41,9 +41,9 @@ const createMusicArtwork = (directory: string): MusicArtwork => ({
     const drawn = await sharp(bytes)
       .rotate()
       .resize({
-        width: kind === 'banner' ? BANNER_EDGE : EDGE,
-        height: kind === 'banner' ? BANNER_EDGE : EDGE,
-        fit: 'inside',
+        width: kind === "banner" ? BANNER_EDGE : EDGE,
+        height: kind === "banner" ? BANNER_EDGE : EDGE,
+        fit: "inside",
         withoutEnlargement: true,
       })
       .webp({ quality: WEBP_QUALITY })

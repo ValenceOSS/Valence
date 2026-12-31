@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
-import type { DeviceNotes, HeldSession } from '@ValenceServer/devices/DeviceNotes';
-import { readDevicesOf } from './readDevicesOf';
+import { describe, expect, it, vi } from "vitest";
+import type { DeviceNotes, HeldSession } from "@ValenceServer/devices/DeviceNotes";
+import { readDevicesOf } from "./readDevicesOf";
 
 const NOW = new Date(Date.UTC(2026, 10, 1, 12));
 
@@ -8,7 +8,7 @@ const held = (id: string, deviceId: string | null = null): HeldSession => ({
   id,
   deviceId,
   device: null,
-  userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:131.0) Gecko/20100101 Firefox/131.0',
+  userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:131.0) Gecko/20100101 Firefox/131.0",
   ipAddress: null,
   createdAt: new Date(Date.UTC(2026, 9, 1)),
   lastActiveAt: null,
@@ -29,16 +29,16 @@ const notesHolding = (
 
 const nobodyPresent = { list: () => [] };
 
-describe('readDevicesOf', () => {
-  it('reads the account’s sign-ins and their names from the server’s notes', async () => {
+describe("readDevicesOf", () => {
+  it("reads the account’s sign-ins and their names from the server’s notes", async () => {
     const notes = notesHolding(
-      [held('first', 'mac-device'), held('second', 'mac-device')],
-      new Map([['mac-device', 'Office Mac']]),
+      [held("first", "mac-device"), held("second", "mac-device")],
+      new Map([["mac-device", "Office Mac"]]),
     );
-    const heldWithoutNotes = vi.fn(() => Promise.resolve([held('elsewhere')]));
+    const heldWithoutNotes = vi.fn(() => Promise.resolve([held("elsewhere")]));
 
     const devices = await readDevicesOf({
-      userId: 'ada',
+      userId: "ada",
       currentSessionId: null,
       notes,
       heldWithoutNotes,
@@ -46,48 +46,48 @@ describe('readDevicesOf', () => {
       now: NOW,
     });
 
-    expect(notes.heldBy).toHaveBeenCalledWith('ada', NOW);
-    expect(notes.renamedBy).toHaveBeenCalledWith('ada');
+    expect(notes.heldBy).toHaveBeenCalledWith("ada", NOW);
+    expect(notes.renamedBy).toHaveBeenCalledWith("ada");
     expect(heldWithoutNotes).not.toHaveBeenCalled();
     expect(devices).toHaveLength(1);
     expect(devices[0]).toMatchObject({
-      key: 'mac-device',
+      key: "mac-device",
       isCurrent: false,
-      renamed: 'Office Mac',
+      renamed: "Office Mac",
     });
   });
 
-  it('reads the sign-ins alone where the server keeps no notes, and names none of them', async () => {
+  it("reads the sign-ins alone where the server keeps no notes, and names none of them", async () => {
     const devices = await readDevicesOf({
-      userId: 'ada',
-      currentSessionId: 'only',
+      userId: "ada",
+      currentSessionId: "only",
       notes: undefined,
-      heldWithoutNotes: () => Promise.resolve([held('only')]),
+      heldWithoutNotes: () => Promise.resolve([held("only")]),
       presence: nobodyPresent,
       now: NOW,
     });
 
     expect(devices).toHaveLength(1);
-    expect(devices[0]).toMatchObject({ key: 'only', isCurrent: true, renamed: null });
-    expect(devices[0]?.device?.message).toBe('Mac');
+    expect(devices[0]).toMatchObject({ key: "only", isCurrent: true, renamed: null });
+    expect(devices[0]?.device?.message).toBe("Mac");
   });
 
-  it('counts a device as in use where a connection present now holds one of its sign-ins', async () => {
+  it("counts a device as in use where a connection present now holds one of its sign-ins", async () => {
     const devices = await readDevicesOf({
-      userId: 'ada',
+      userId: "ada",
       currentSessionId: null,
-      notes: notesHolding([held('in-use'), held('idle')]),
+      notes: notesHolding([held("in-use"), held("idle")]),
       heldWithoutNotes: () => Promise.resolve([]),
-      presence: { list: () => [{ sessionId: null }, { sessionId: 'in-use' }] },
+      presence: { list: () => [{ sessionId: null }, { sessionId: "in-use" }] },
       now: NOW,
     });
 
     expect(
       devices.map(({ id, isActiveNow, lastActiveAt }) => ({ id, isActiveNow, lastActiveAt })),
     ).toStrictEqual([
-      { id: 'in-use', isActiveNow: true, lastActiveAt: NOW.toISOString() },
+      { id: "in-use", isActiveNow: true, lastActiveAt: NOW.toISOString() },
       {
-        id: 'idle',
+        id: "idle",
         isActiveNow: false,
         lastActiveAt: new Date(Date.UTC(2026, 9, 1)).toISOString(),
       },

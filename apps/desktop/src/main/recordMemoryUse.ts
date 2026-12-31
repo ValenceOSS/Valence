@@ -1,6 +1,6 @@
-import { appendFileSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { app } from 'electron';
+import { appendFileSync, statSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { app } from "electron";
 
 const EVERY_MS = 5 * 60 * 1000;
 
@@ -21,7 +21,7 @@ const aReading = (): string => {
       (one) =>
         `${one.type}:${one.pid.toString()}=${Math.round(one.memory.workingSetSize / KIB).toString()}MB`,
     )
-    .join(' ');
+    .join(" ");
 
   return `${new Date().toISOString()} ${processes}\n`;
 };
@@ -35,7 +35,7 @@ const aReading = (): string => {
  * @returns A way to stop recording.
  */
 const recordMemoryUse = (): (() => void) => {
-  const file = join(app.getPath('userData'), 'memory.log');
+  const file = join(app.getPath("userData"), "memory.log");
 
   const record = () => {
     const size = (() => {
@@ -47,7 +47,7 @@ const recordMemoryUse = (): (() => void) => {
     })();
 
     if (size > LARGEST_BYTES) {
-      writeFileSync(file, '');
+      writeFileSync(file, "");
     }
 
     appendFileSync(file, aReading());

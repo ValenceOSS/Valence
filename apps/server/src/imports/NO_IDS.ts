@@ -1,4 +1,4 @@
-import type { SourceIds } from './SourceReader';
+import type { SourceIds } from "./SourceReader";
 
 const NO_IDS: SourceIds = {
   tmdb: null,

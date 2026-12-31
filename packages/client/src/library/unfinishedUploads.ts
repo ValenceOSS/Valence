@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
-const STORAGE_KEY = 'valence.unfinishedUploads';
+const STORAGE_KEY = "valence.unfinishedUploads";
 
 const UnfinishedUploadSchema = z.object({
   key: z.string(),
@@ -26,7 +26,7 @@ type UnfinishedUpload = z.infer<typeof UnfinishedUploadSchema>;
  * @returns The key.
  */
 const keyOfUpload = (libraryId: string, path: string, file: File): string =>
-  [libraryId, path, file.size.toString(), file.lastModified.toString()].join('\n');
+  [libraryId, path, file.size.toString(), file.lastModified.toString()].join("\n");
 
 /**
  * Reads every upload on this device that was begun and never finished.

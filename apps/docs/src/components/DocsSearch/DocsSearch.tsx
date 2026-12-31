@@ -1,14 +1,14 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from '@tanstack/react-router';
-import { Search as SearchIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { CommandPalette } from '@ValenceUI/CommandPalette';
-import { Icon } from '@ValenceUI/Icon';
-import { groupResults } from '@ValenceDocs/components/DocsSearch/groupResults';
-import { searchDocs } from '@ValenceDocs/content/searchDocs';
-import { toSearchText } from '@ValenceDocs/content/toSearchText';
-import type { DocPage } from '@ValenceDocs/content/DocPage.types';
-import type { SearchEntry } from '@ValenceDocs/content/searchDocs';
+import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { Search as SearchIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceUI/Button";
+import { CommandPalette } from "@ValenceUI/CommandPalette";
+import { Icon } from "@ValenceUI/Icon";
+import { groupResults } from "@ValenceDocs/components/DocsSearch/groupResults";
+import { searchDocs } from "@ValenceDocs/content/searchDocs";
+import { toSearchText } from "@ValenceDocs/content/toSearchText";
+import type { DocPage } from "@ValenceDocs/content/DocPage.types";
+import type { SearchEntry } from "@ValenceDocs/content/searchDocs";
 
 type DocsSearchProps = {
   pages: readonly DocPage[];
@@ -29,12 +29,12 @@ type DocsSearchProps = {
 const DocsSearch = ({ pages, sources }: DocsSearchProps) => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [entries, setEntries] = useState<readonly SearchEntry[] | null>(null);
 
   const close = useCallback(() => {
     setIsOpen(false);
-    setQuery('');
+    setQuery("");
   }, []);
 
   useEffect(() => {
@@ -42,21 +42,21 @@ const DocsSearch = ({ pages, sources }: DocsSearchProps) => {
       const isTyping =
         event.target instanceof HTMLElement &&
         (event.target.isContentEditable ||
-          ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName));
+          ["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName));
 
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         setIsOpen((wasOpen) => !wasOpen);
-      } else if (event.key === '/' && !isTyping) {
+      } else if (event.key === "/" && !isTyping) {
         event.preventDefault();
         setIsOpen(true);
       }
     };
 
-    window.addEventListener('keydown', onKey);
+    window.addEventListener("keydown", onKey);
 
     return () => {
-      window.removeEventListener('keydown', onKey);
+      window.removeEventListener("keydown", onKey);
     };
   }, []);
 
@@ -93,7 +93,7 @@ const DocsSearch = ({ pages, sources }: DocsSearchProps) => {
   }, [entries, isOpen, pages, sources]);
 
   const groups = groupResults(
-    query.trim() === ''
+    query.trim() === ""
       ? pages.map((page) => ({
           path: page.path,
           title: page.title,
@@ -142,8 +142,8 @@ const DocsSearch = ({ pages, sources }: DocsSearchProps) => {
         placeholder="Search every page"
         emptyLabel={
           entries === null || entries.length === 0
-            ? 'Reading the pages...'
-            : 'Nothing matches that.'
+            ? "Reading the pages..."
+            : "Nothing matches that."
         }
         onSelect={(path) => {
           close();
@@ -154,7 +154,7 @@ const DocsSearch = ({ pages, sources }: DocsSearchProps) => {
   );
 };
 
-DocsSearch.displayName = 'DocsSearch';
+DocsSearch.displayName = "DocsSearch";
 
 export type { DocsSearchProps };
 

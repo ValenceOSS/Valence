@@ -1,5 +1,5 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { KeptBookmarks } from '@ValenceClient/books/KeptBookmarks';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type { KeptBookmarks } from "@ValenceClient/books/KeptBookmarks";
 
 /**
  * Keeps a book's bookmarks on this device, with the changes still to be sent.

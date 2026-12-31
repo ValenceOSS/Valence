@@ -1,7 +1,7 @@
-import { saying } from '@ValenceI18n/saying';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
-const SETTLED = new Set<MediaRequest['state']>(['available', 'refused']);
+const SETTLED = new Set<MediaRequest["state"]>(["available", "refused"]);
 
 /**
  * Requests as the server shows them, with any still open whose library has since been removed
@@ -20,8 +20,8 @@ const withLibraryGone = (
       ? request
       : {
           ...request,
-          state: 'failed',
-          problem: saying('server.requests.noLibraryToPutThisIn'),
+          state: "failed",
+          problem: toMessage("server.requests.noLibraryToPutThisIn"),
           problemCode: null,
         },
   );

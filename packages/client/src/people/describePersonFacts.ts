@@ -1,12 +1,12 @@
-import { ageOn } from '@ValenceClient/people/ageOn';
-import { describeDay } from '@ValenceClient/people/describeDay';
-import { say } from '@ValenceI18n/say';
-import type { Person } from '@ValenceContracts/schemas/Person';
+import { ageOn } from "@ValenceClient/people/ageOn";
+import { describeDay } from "@ValenceClient/people/describeDay";
+import { t } from "@ValenceI18n/t";
+import type { Person } from "@ValenceContracts/schemas/Person";
 
 const GENDER_WORDS = {
-  female: 'screens.personDialog.genderFemale',
-  male: 'screens.personDialog.genderMale',
-  nonBinary: 'screens.personDialog.genderNonBinary',
+  female: "screens.personDialog.genderFemale",
+  male: "screens.personDialog.genderMale",
+  nonBinary: "screens.personDialog.genderNonBinary",
 } as const;
 
 type PersonFact = { label: string; value: string };
@@ -34,35 +34,35 @@ const describePersonFacts = (
       ? null
       : ageOn(person.bornOn, died === null ? today : new Date(`${died}T00:00:00`));
   const facts = [
-    { label: say('screens.personDialog.knownFor'), value: person?.knownFor ?? null },
+    { label: t("screens.personDialog.knownFor"), value: person?.knownFor ?? null },
     {
-      label: say('screens.personDialog.knownCredits'),
+      label: t("screens.personDialog.knownCredits"),
       value: credits === 0 ? null : credits.toString(),
     },
     {
-      label: say('screens.personDialog.gender'),
+      label: t("screens.personDialog.gender"),
       value:
         person?.gender === null || person?.gender === undefined
           ? null
-          : say(GENDER_WORDS[person.gender]),
+          : t(GENDER_WORDS[person.gender]),
     },
     {
-      label: say('screens.personDialog.birthdate'),
+      label: t("screens.personDialog.birthdate"),
       value:
         born !== null && age !== null
-          ? say('screens.personDialog.age', { date: born, age: age.toString() })
+          ? t("screens.personDialog.age", { date: born, age: age.toString() })
           : born,
     },
-    { label: say('screens.personDialog.diedOn'), value: describeDay(died) },
-    { label: say('screens.personDialog.placeOfBirth'), value: person?.bornIn ?? null },
+    { label: t("screens.personDialog.diedOn"), value: describeDay(died) },
+    { label: t("screens.personDialog.placeOfBirth"), value: person?.bornIn ?? null },
     {
-      label: say('screens.adminArea.titlePage.animeSettingsCard.searchedAs'),
+      label: t("screens.adminArea.titlePage.animeSettingsCard.searchedAs"),
       value:
         person?.alsoKnownAs === null ||
         person?.alsoKnownAs === undefined ||
         person.alsoKnownAs.length === 0
           ? null
-          : person.alsoKnownAs.join(', '),
+          : person.alsoKnownAs.join(", "),
     },
   ];
 

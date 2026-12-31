@@ -1,10 +1,10 @@
-import { Button } from '@ValenceUI/Button';
-import { FormField } from '@ValenceUI/FormField';
-import { cn } from '@ValenceUI/cn';
-import { OpenOnSite } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/OpenOnSite/OpenOnSite';
-import { addressOfId } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/addressOfId';
-import type { CatalogueIdRowProps } from './CatalogueIdRow.types';
-import { say } from '@ValenceI18n/say';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { OpenOnSite } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/OpenOnSite/OpenOnSite";
+import { addressOfId } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/addressOfId";
+import type { CatalogueIdRowProps } from "./CatalogueIdRow.types";
+import { t } from "@ValenceI18n/t";
 
 const MATCHED = /^(?:movie|tv):(\d+)$/u;
 
@@ -20,18 +20,18 @@ const MATCHED = /^(?:movie|tv):(\d+)$/u;
  */
 const CatalogueIdRow = ({ subjectKey, isShow, onFixMatch, className }: CatalogueIdRowProps) => {
   const id = MATCHED.exec(subjectKey)?.[1] ?? null;
-  const address = id === null ? null : addressOfId('tmdb', id, isShow);
-  const site = say('screens.adminArea.sourcedField.tmdb');
+  const address = id === null ? null : addressOfId("tmdb", id, isShow);
+  const site = t("screens.adminArea.sourcedField.tmdb");
 
   return (
-    <FormField
+    <Field
       label={site}
       {...(className === undefined ? {} : { className })}
       aside={
         onFixMatch === undefined ? undefined : (
           <span className="ms-auto">
             <Button variant="ghost" size="xs" className="h-7" onClick={onFixMatch}>
-              {say('screens.adminArea.mediaTitlePage.fixMatch')}
+              {t("screens.adminArea.mediaTitlePage.fixMatch")}
             </Button>
           </span>
         )
@@ -39,22 +39,22 @@ const CatalogueIdRow = ({ subjectKey, isShow, onFixMatch, className }: Catalogue
     >
       <span
         className={cn(
-          'flex h-8 items-center gap-1 text-[0.8125rem] tabular-nums',
-          id === null ? 'text-text-muted' : 'text-text',
+          "flex h-8 items-center gap-1 text-[0.8125rem] tabular-nums",
+          id === null ? "text-muted" : "text-text",
         )}
       >
-        {id ?? say('screens.adminArea.titleDetails.notMatchedYet')}
+        {id ?? t("screens.adminArea.titleDetails.notMatchedYet")}
         {address === null ? null : (
           <OpenOnSite
             href={address}
-            label={say('screens.adminArea.titleDetails.openOnSite', { site })}
+            label={t("screens.adminArea.titleDetails.openOnSite", { site })}
           />
         )}
       </span>
-    </FormField>
+    </Field>
   );
 };
 
-CatalogueIdRow.displayName = 'CatalogueIdRow';
+CatalogueIdRow.displayName = "CatalogueIdRow";
 
 export { CatalogueIdRow };

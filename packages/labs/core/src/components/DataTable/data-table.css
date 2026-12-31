@@ -1,0 +1,6 @@
+@keyframes v-table-in {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}

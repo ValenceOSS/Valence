@@ -1,19 +1,19 @@
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
-import type { BookDetail } from '@ValenceContracts/schemas/Book';
-import type { KeptListening } from '@ValenceContracts/schemas/KeptListening';
-import type { AudioQuality, MusicAlbumDetail, MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { PlaylistDetail } from '@ValenceContracts/schemas/Playlist';
-import { say } from '@ValenceI18n/say';
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { playlistArtworkUrl } from "@ValenceClient/music/fetchPlaylists";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { isAudiobookFormat } from "@ValenceContracts/schemas/Book";
+import type { BookDetail } from "@ValenceContracts/schemas/Book";
+import type { KeptListening } from "@ValenceContracts/schemas/KeptListening";
+import type { AudioQuality, MusicAlbumDetail, MusicTrack } from "@ValenceContracts/schemas/Music";
+import type { PlaylistDetail } from "@ValenceContracts/schemas/Playlist";
+import { t } from "@ValenceI18n/t";
 
 type ListeningToKeep =
-  | { kind: 'album'; detail: MusicAlbumDetail; quality: AudioQuality }
-  | { kind: 'playlist'; detail: PlaylistDetail; quality: AudioQuality }
-  | { kind: 'liked'; tracks: MusicTrack[]; quality: AudioQuality }
-  | { kind: 'audiobook'; detail: BookDetail };
+  | { kind: "album"; detail: MusicAlbumDetail; quality: AudioQuality }
+  | { kind: "playlist"; detail: PlaylistDetail; quality: AudioQuality }
+  | { kind: "liked"; tracks: MusicTrack[]; quality: AudioQuality }
+  | { kind: "audiobook"; detail: BookDetail };
 
 /**
  * What a device keeps of an album, a playlist, liked songs or an audiobook: everything it needs
@@ -32,12 +32,12 @@ const keptListeningOf = (toKeep: ListeningToKeep, keptAt = new Date()): KeptList
     chapters: [],
   };
 
-  if (toKeep.kind === 'album') {
+  if (toKeep.kind === "album") {
     const { album, tracks } = toKeep.detail;
 
     return {
       ...common,
-      kind: 'album',
+      kind: "album",
       id: album.id,
       title: album.title,
       byline: album.artist.name,
@@ -47,7 +47,7 @@ const keptListeningOf = (toKeep: ListeningToKeep, keptAt = new Date()): KeptList
     };
   }
 
-  if (toKeep.kind === 'playlist') {
+  if (toKeep.kind === "playlist") {
     const { playlist, entries } = toKeep.detail;
     const tracks = entries.flatMap((entry) =>
       entry.item?.track === null || entry.item?.track === undefined ? [] : [entry.item.track],
@@ -56,7 +56,7 @@ const keptListeningOf = (toKeep: ListeningToKeep, keptAt = new Date()): KeptList
 
     return {
       ...common,
-      kind: 'playlist',
+      kind: "playlist",
       id: playlist.id,
       title: playlist.name,
       byline: playlist.owner?.name ?? null,
@@ -68,12 +68,12 @@ const keptListeningOf = (toKeep: ListeningToKeep, keptAt = new Date()): KeptList
     };
   }
 
-  if (toKeep.kind === 'liked') {
+  if (toKeep.kind === "liked") {
     return {
       ...common,
-      kind: 'liked',
-      id: 'liked',
-      title: say('common.likedSongs'),
+      kind: "liked",
+      id: "liked",
+      title: t("common.likedSongs"),
       byline: null,
       artworkFrom: null,
       quality: toKeep.quality,
@@ -85,10 +85,10 @@ const keptListeningOf = (toKeep: ListeningToKeep, keptAt = new Date()): KeptList
 
   return {
     ...common,
-    kind: 'audiobook',
+    kind: "audiobook",
     id: book.id,
     title: book.title,
-    byline: book.authors?.join(', ') ?? null,
+    byline: book.authors?.join(", ") ?? null,
     artworkFrom: book.hasCover ? bookCoverUrl(book.id) : null,
     quality: null,
     tracks: [],

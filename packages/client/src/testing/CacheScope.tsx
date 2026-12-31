@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { CacheScopeProps } from './CacheScope.types';
+import { useState } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { CacheScopeProps } from "./CacheScope.types";
 
 /**
  * Holds a cache for whatever is rendered inside it, made fresh each time.
@@ -29,6 +29,6 @@ const CacheScope = ({ children }: CacheScopeProps) => {
   return <QueryClientProvider client={answers}>{children}</QueryClientProvider>;
 };
 
-CacheScope.displayName = 'CacheScope';
+CacheScope.displayName = "CacheScope";
 
 export { CacheScope };

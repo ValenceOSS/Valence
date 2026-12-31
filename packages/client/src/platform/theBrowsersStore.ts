@@ -1,5 +1,5 @@
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
-import type { KeptStorage } from '@ValenceClient/platform/KeptStorage';
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
+import type { KeptStorage } from "@ValenceClient/platform/KeptStorage";
 
 /**
  * Where this client keeps what belongs to the device rather than to the account — which profile is

@@ -1,6 +1,6 @@
-import { Platform } from 'react-native';
-import { DeviceType, deviceName, deviceType, isDevice, modelName } from 'expo-device';
-import type { DeviceHints } from '@ValenceContracts/schemas/DeviceHints';
+import { Platform } from "react-native";
+import { DeviceType, deviceName, deviceType, isDevice, modelName } from "expo-device";
+import type { DeviceHints } from "@ValenceContracts/schemas/DeviceHints";
 
 type Phone = {
   system: typeof Platform.OS;
@@ -18,7 +18,7 @@ type Phone = {
  */
 const thisPhone = (): Phone => ({
   system: Platform.OS,
-  isPad: Platform.OS === 'ios' && Platform.isPad,
+  isPad: Platform.OS === "ios" && Platform.isPad,
   isDevice,
   isTablet: deviceType === DeviceType.TABLET,
   name: deviceName,
@@ -36,12 +36,12 @@ const thisPhone = (): Phone => ({
  * @returns What to tell the server.
  */
 const hintsAboutThisPhone = (phone: Phone = thisPhone()): DeviceHints => {
-  const system = phone.system === 'android' ? 'android' : phone.isPad ? 'ipados' : 'ios';
+  const system = phone.system === "android" ? "android" : phone.isPad ? "ipados" : "ios";
 
   return {
-    app: 'phone',
+    app: "phone",
     system,
-    form: phone.isPad || phone.isTablet ? 'tablet' : 'phone',
+    form: phone.isPad || phone.isTablet ? "tablet" : "phone",
     ...(phone.isDevice && phone.model !== null ? { model: phone.model } : {}),
     ...(phone.isDevice && phone.name !== null ? { name: phone.name } : {}),
   };

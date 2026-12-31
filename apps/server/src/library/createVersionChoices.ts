@@ -1,8 +1,8 @@
-import { dirname } from 'node:path';
-import { and, eq, inArray, isNull, ne } from 'drizzle-orm';
-import { mediaItem, versionChoice } from '#dialect/Schema';
-import { labelOfVersion } from '@ValenceServer/library/placement/labelOfVersion';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { dirname } from "node:path";
+import { and, eq, inArray, isNull, ne } from "drizzle-orm";
+import { mediaItem, versionChoice } from "#dialect/Schema";
+import { labelOfVersion } from "@ValenceServer/library/placement/labelOfVersion";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 type VersionChoice = { label?: string | null; isStanding?: boolean };
 
@@ -84,7 +84,7 @@ const createVersionChoices = (db: AnyValenceDatabase) => {
       if (choice.label !== null) {
         await db
           .update(mediaItem)
-          .set({ versionLabel: choice.label === '' ? null : choice.label })
+          .set({ versionLabel: choice.label === "" ? null : choice.label })
           .where(eq(mediaItem.id, id));
       }
 
@@ -142,8 +142,8 @@ const createVersionChoices = (db: AnyValenceDatabase) => {
         .update(mediaItem)
         .set({
           versionLabel:
-            label === null || label === ''
-              ? labelOfVersion(file.path, folder.slice(folder.lastIndexOf('/') + 1))
+            label === null || label === ""
+              ? labelOfVersion(file.path, folder.slice(folder.lastIndexOf("/") + 1))
               : label,
         })
         .where(eq(mediaItem.id, mediaId));

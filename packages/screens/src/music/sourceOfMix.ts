@@ -1,5 +1,5 @@
-import type { QueueSource } from '@ValenceClient/music/playQueue';
-import type { MixKind } from '@ValenceContracts/schemas/MusicMix';
+import type { QueueSource } from "@ValenceClient/music/playQueue";
+import type { MixKind } from "@ValenceContracts/schemas/MusicMix";
 
 /**
  * What a mix plays as: a radio, which keeps going with songs like the ones in it, where it is an
@@ -10,7 +10,7 @@ import type { MixKind } from '@ValenceContracts/schemas/MusicMix';
  * @returns The queue's source.
  */
 const sourceOfMix = (mix: { id: string; kind: MixKind; title: string }): QueueSource => ({
-  kind: mix.kind === 'radio' || mix.kind === 'station' ? 'radio' : 'tracks',
+  kind: mix.kind === "radio" || mix.kind === "station" ? "radio" : "tracks",
   id: mix.id,
   name: mix.title,
   isMix: true,

@@ -1,23 +1,23 @@
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { ArrowRight as ArrowRightIcon } from '@keyline-icons/react';
-import { useEffect, useState } from 'react';
-import { AnimatePresence, useReducedMotionConfig, motion } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { revealTransition, revealVariants, staggerVariants } from '@ValenceUI/animations/reveal';
-import { albumArtworkUrl, fetchAlbum } from '@ValenceClient/music/fetchMusic';
-import { fetchMix } from '@ValenceClient/music/fetchMixes';
-import { sourceOfMix } from '@ValenceScreens/music/sourceOfMix';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { MusicBackdrop } from '@ValenceScreens/components/MusicBackdrop/MusicBackdrop';
-import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
-import { isPlayingFrom } from '@ValenceScreens/music/isPlayingFrom';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { cn } from '@ValenceUI/cn';
-import type { MusicFeatured, MusicFeatureProps } from './MusicFeature.types';
-import { say } from '@ValenceI18n/say';
+import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { ArrowRight as ArrowRightIcon } from "@keyline-icons/react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, useReducedMotionConfig, motion } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import { staggerVariants } from "@ValenceLabs/core/animations/staggerVariants";
+import { albumArtworkUrl, fetchAlbum } from "@ValenceClient/music/fetchMusic";
+import { fetchMix } from "@ValenceClient/music/fetchMixes";
+import { sourceOfMix } from "@ValenceScreens/music/sourceOfMix";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { MusicBackdrop } from "@ValenceScreens/components/MusicBackdrop/MusicBackdrop";
+import { isPlayingFrom } from "@ValenceScreens/music/isPlayingFrom";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { MusicFeatured, MusicFeatureProps } from "./MusicFeature.types";
+import { t } from "@ValenceI18n/t";
 
 const STAYS_MS = 8000;
 
@@ -28,14 +28,14 @@ const STAYS_MS = 8000;
  * @returns What to draw for it.
  */
 const leadOf = (slide: MusicFeatured) =>
-  slide.kind === 'album'
+  slide.kind === "album"
     ? {
         key: `album:${slide.album.id}`,
         title: slide.album.title,
         byline: slide.album.artist.name,
         cover: slide.album.hasArtwork ? albumArtworkUrl(slide.album.id) : null,
       }
-    : slide.kind === 'mix'
+    : slide.kind === "mix"
       ? {
           key: `mix:${slide.mix.id}`,
           title: slide.mix.title,
@@ -49,7 +49,7 @@ const leadOf = (slide: MusicFeatured) =>
       : {
           key: `release:${slide.title.id}`,
           title: slide.title.title,
-          byline: slide.title.subtitle ?? '',
+          byline: slide.title.subtitle ?? "",
           cover: slide.title.posterUrl,
         };
 
@@ -100,16 +100,16 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
 
   const lead = leadOf(slide);
   const view =
-    slide.kind === 'album'
-      ? ({ kind: 'album', id: slide.album.id } as const)
-      : slide.kind === 'mix'
-        ? ({ kind: 'mix', id: slide.mix.id } as const)
+    slide.kind === "album"
+      ? ({ kind: "album", id: slide.album.id } as const)
+      : slide.kind === "mix"
+        ? ({ kind: "mix", id: slide.mix.id } as const)
         : null;
   const isOn = view !== null && isPlayingFrom(view, state);
   const isPlaying = isOn && state.isPlaying;
 
   const go = () => {
-    if (slide.kind === 'release') {
+    if (slide.kind === "release") {
       onAsk?.(`${slide.title.kind}:${slide.title.id}`);
 
       return;
@@ -121,15 +121,15 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
   };
 
   const start = () => {
-    if (slide.kind === 'album') {
+    if (slide.kind === "album") {
       void fetchAlbum(slide.album.id).then((read) => {
         player.play(read.tracks, 0, {
-          source: { kind: 'album', id: slide.album.id, name: slide.album.title },
+          source: { kind: "album", id: slide.album.id, name: slide.album.title },
         });
       });
     }
 
-    if (slide.kind === 'mix') {
+    if (slide.kind === "mix") {
       void fetchMix(slide.mix.id).then((read) => {
         player.play(read.tracks, 0, { source: sourceOfMix(slide.mix) });
       });
@@ -139,10 +139,10 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
   return (
     <section
       aria-label={slide.eyebrow}
-      aria-roledescription={say('screens.musicHome.musicFeature.carousel')}
+      aria-roledescription={t("screens.musicHome.musicFeature.carousel")}
       className="-mb-2"
       onFocus={(event) => {
-        if (event.target.matches(':focus-visible')) {
+        if (event.target.matches(":focus-visible")) {
           setIsHeld(true);
         }
       }}
@@ -169,11 +169,11 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
             <MusicBackdrop src={lead.cover} />
             <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--color-shade)_70%,transparent),transparent_75%)]" />
             <Button
-              variant="bare"
-              size="none"
-              label={say('common.openTitle', { title: lead.title })}
-              hasTooltip={false}
-              className="absolute end-[5cqi] top-1/2 hidden w-[min(30cqi,17rem)] -translate-y-1/2 rotate-[3deg] transition-transform duration-300 ease-out hover:rotate-0 sm:block"
+              variant="plain"
+              morph={false}
+              aria-label={t("common.openTitle", { title: lead.title })}
+              tooltip={false}
+              className="absolute h-auto p-0 [&>.v-btn-text]:contents end-[5cqi] top-1/2 hidden w-[min(30cqi,17rem)] -translate-y-1/2 rotate-[3deg] transition-transform duration-300 ease-out hover:rotate-0 sm:block"
               onClick={go}
             >
               <MusicArtwork src={lead.cover} label={lead.title} isLifted className="w-full" />
@@ -209,21 +209,15 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
           </motion.p>
 
           <motion.div variants={rises} transition={moves} className="mt-3">
-            {slide.kind === 'release' ? (
-              <Button
-                variant="confirm"
-                size="none"
-                className={`${PLAY_ON_ARTWORK} sm:w-48`}
-                onClick={go}
-              >
-                {say('screens.musicHome.musicFeature.takeALook')}
-                <Icon of={ArrowRightIcon} size={18} />
+            {slide.kind === "release" ? (
+              <Button size="lg" icon={ArrowRightIcon} className="w-full sm:w-48" onClick={go}>
+                {t("screens.musicHome.musicFeature.takeALook")}
               </Button>
             ) : (
               <Button
-                variant="confirm"
-                size="none"
-                className={`${PLAY_ON_ARTWORK} sm:w-48`}
+                size="lg"
+                icon={isPlaying ? PauseFilledIcon : PlayFilledIcon}
+                className="w-full sm:w-48"
                 onClick={() => {
                   if (isOn) {
                     player.toggle();
@@ -234,8 +228,7 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
                   start();
                 }}
               >
-                <Icon of={isPlaying ? PauseFilledIcon : PlayFilledIcon} size={18} />
-                {isPlaying ? say('common.pause') : say('common.play')}
+                {isPlaying ? t("common.pause") : t("common.play")}
               </Button>
             )}
           </motion.div>
@@ -253,14 +246,16 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
               return (
                 <Button
                   key={shown.key}
-                  variant="bare"
-                  size="none"
-                  hasTooltip={false}
-                  label={say('screens.musicHome.musicFeature.showTitle', { title: shown.title })}
+                  variant="plain"
+                  morph={false}
+                  shape="pill"
+                  aria-label={t("screens.musicHome.musicFeature.showTitle", {
+                    title: shown.title,
+                  })}
                   aria-current={index === at % count}
                   className={cn(
-                    'relative h-1.5 overflow-hidden rounded-full bg-on-scrim/50 transition-[width] duration-300',
-                    index === at % count ? 'w-6' : 'w-1.5 hover:bg-on-scrim/80',
+                    "relative h-1.5 min-h-0 overflow-hidden p-0 bg-on-scrim/50 transition-[width] duration-300",
+                    index === at % count ? "w-6" : "w-1.5 hover:bg-on-scrim/80",
                   )}
                   onClick={() => {
                     setAt(index);
@@ -273,7 +268,7 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
                       className="absolute inset-0 origin-left rounded-full bg-on-scrim rtl:origin-right"
                       initial={{ scaleX: isStill ? 1 : 0 }}
                       animate={{ scaleX: 1 }}
-                      transition={{ duration: isStill ? 0 : STAYS_MS / 1000, ease: 'linear' }}
+                      transition={{ duration: isStill ? 0 : STAYS_MS / 1000, ease: "linear" }}
                     />
                   ) : null}
                 </Button>
@@ -286,6 +281,6 @@ const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProp
   );
 };
 
-MusicFeature.displayName = 'MusicFeature';
+MusicFeature.displayName = "MusicFeature";
 
 export { MusicFeature };

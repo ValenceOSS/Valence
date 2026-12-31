@@ -1,4 +1,4 @@
-import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
+import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Where a record's cover is read from: this server, which finds it once — in Apple's catalogue,
@@ -16,7 +16,7 @@ const releaseGroupCoverUrl = (
 ): string => {
   const asked =
     hint === null || hint.artist === null
-      ? ''
+      ? ""
       : `?${new URLSearchParams({
           title: hint.title,
           artist: hint.artist,

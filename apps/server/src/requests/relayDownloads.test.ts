@@ -1,12 +1,12 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { describe, expect, it, vi } from 'vitest';
-import { relayDownloads } from './relayDownloads';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { describe, expect, it, vi } from "vitest";
+import { relayDownloads } from "./relayDownloads";
 import type {
   ServiceEvent,
   DownloadQueue,
   DownloadStreamFrame,
-} from '@ValenceContracts/schemas/DownloadQueue';
+} from "@ValenceContracts/schemas/DownloadQueue";
 
 const QUEUE: DownloadQueue = { clients: [], downloads: [], checkedAt: null };
 
@@ -15,10 +15,10 @@ const QUEUE: DownloadQueue = { clients: [], downloads: [], checkedAt: null };
  */
 const anEvent = (id: number): ServiceEvent => ({
   id,
-  kind: 'started',
-  title: 'Dune',
-  clientName: 'qBittorrent',
-  at: '2026-09-19T00:00:00.000Z',
+  kind: "started",
+  title: "Dune",
+  clientName: "qBittorrent",
+  at: "2026-09-19T00:00:00.000Z",
 });
 
 /**
@@ -31,7 +31,7 @@ const aRelay = (streams: DownloadStreamFrame[][]) => {
     events: ServiceEvent[];
     acknowledged: number[][];
     connected: number;
-    lost: Said[];
+    lost: Message[];
     waited: number[];
   } = { queues: [], events: [], acknowledged: [], connected: 0, lost: [], waited: [] };
 
@@ -43,7 +43,7 @@ const aRelay = (streams: DownloadStreamFrame[][]) => {
 
       opened += 1;
 
-      return Promise.resolve(sayVerbatim(`stream ${opened.toString()} ended`));
+      return Promise.resolve(verbatimMessage(`stream ${opened.toString()} ended`));
     },
     onQueue: (queue) => heard.queues.push(queue),
     onEvent: (event) => {
@@ -70,15 +70,15 @@ const aRelay = (streams: DownloadStreamFrame[][]) => {
   return { relaying, heard };
 };
 
-describe('relayDownloads', () => {
-  it('hands on the queue, and each event once, acknowledging every time it is seen', async () => {
+describe("relayDownloads", () => {
+  it("hands on the queue, and each event once, acknowledging every time it is seen", async () => {
     const { relaying, heard } = aRelay([
       [
-        { kind: 'queue', queue: QUEUE },
-        { kind: 'events', events: [anEvent(1)] },
-        { kind: 'events', events: [anEvent(1), anEvent(2)] },
+        { kind: "queue", queue: QUEUE },
+        { kind: "events", events: [anEvent(1)] },
+        { kind: "events", events: [anEvent(1), anEvent(2)] },
       ],
-      [{ kind: 'events', events: [anEvent(2)] }],
+      [{ kind: "events", events: [anEvent(2)] }],
     ]);
 
     await relaying;
@@ -88,31 +88,31 @@ describe('relayDownloads', () => {
     expect(heard.acknowledged).toStrictEqual([[1], [1, 2], [2]]);
   });
 
-  it('reopens a stream that ends, saying why and waiting first, and says when it is back', async () => {
+  it("reopens a stream that ends, saying why and waiting first, and says when it is back", async () => {
     const { relaying, heard } = aRelay([
-      [{ kind: 'queue', queue: QUEUE }],
+      [{ kind: "queue", queue: QUEUE }],
       [],
-      [{ kind: 'queue', queue: QUEUE }],
+      [{ kind: "queue", queue: QUEUE }],
     ]);
 
     await relaying;
 
-    expect(heard.lost).toStrictEqual(['stream 1 ended', 'stream 2 ended', 'stream 3 ended']);
+    expect(heard.lost).toStrictEqual(["stream 1 ended", "stream 2 ended", "stream 3 ended"]);
     expect(heard.waited).toStrictEqual([5000, 5000]);
     expect(heard.connected).toBe(2);
   });
 
-  it('leaves an event it could not handle unacknowledged, and handles it when it comes again', async () => {
+  it("leaves an event it could not handle unacknowledged, and handles it when it comes again", async () => {
     const acknowledged: number[][] = [];
     let opened = 0;
     let tries = 0;
 
     await relayDownloads({
       stream: (onFrame) => {
-        onFrame({ kind: 'events', events: [anEvent(1), anEvent(2)] });
+        onFrame({ kind: "events", events: [anEvent(1), anEvent(2)] });
         opened += 1;
 
-        return Promise.resolve(sayVerbatim('ended'));
+        return Promise.resolve(verbatimMessage("ended"));
       },
       onQueue: () => undefined,
       onEvent: (event) => {
@@ -120,7 +120,7 @@ describe('relayDownloads', () => {
           tries += 1;
 
           if (tries === 1) {
-            return Promise.reject(new Error('the database went away'));
+            return Promise.reject(new Error("the database went away"));
           }
         }
 
@@ -142,20 +142,20 @@ describe('relayDownloads', () => {
     expect(tries).toBe(2);
   });
 
-  it('carries on when an acknowledgement does not land', async () => {
+  it("carries on when an acknowledgement does not land", async () => {
     let opened = 0;
 
     await expect(
       relayDownloads({
         stream: (onFrame) => {
-          onFrame({ kind: 'events', events: [anEvent(1)] });
+          onFrame({ kind: "events", events: [anEvent(1)] });
           opened += 1;
 
-          return Promise.resolve(sayVerbatim('ended'));
+          return Promise.resolve(verbatimMessage("ended"));
         },
         onQueue: () => undefined,
         onEvent: () => undefined,
-        acknowledge: () => Promise.reject(new Error('the requests service is down')),
+        acknowledge: () => Promise.reject(new Error("the requests service is down")),
         onConnected: () => undefined,
         onLost: () => undefined,
         wait: () => Promise.resolve(),
@@ -165,17 +165,17 @@ describe('relayDownloads', () => {
     ).resolves.toBeUndefined();
   });
 
-  it('remembers only the last thousand events it handed on', async () => {
+  it("remembers only the last thousand events it handed on", async () => {
     const many = Array.from({ length: 1001 }, (_, index) => anEvent(index + 1));
     const onEvent = vi.fn();
     let opened = 0;
 
     await relayDownloads({
       stream: (onFrame) => {
-        onFrame({ kind: 'events', events: opened === 0 ? many : [anEvent(1), anEvent(1001)] });
+        onFrame({ kind: "events", events: opened === 0 ? many : [anEvent(1), anEvent(1001)] });
         opened += 1;
 
-        return Promise.resolve(sayVerbatim('ended'));
+        return Promise.resolve(verbatimMessage("ended"));
       },
       onQueue: () => undefined,
       onEvent,

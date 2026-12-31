@@ -1,7 +1,7 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import type { Season } from '@ValenceContracts/constants/SEASONS';
-import { LikeThisSchema } from '@ValenceContracts/schemas/Likeness';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import type { Season } from "@ValenceContracts/constants/SEASONS";
+import { LikeThisSchema } from "@ValenceContracts/schemas/Likeness";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Reads the films in the libraries the server ties to a season, best rated first.

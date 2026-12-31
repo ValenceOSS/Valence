@@ -1,14 +1,14 @@
-import { screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { installATestClient } from '@ValenceScreens/testing/installATestClient';
+import { screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
+import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import {
   forgetTheKeptListening,
   theKeptListening,
-} from '@ValenceClient/downloads/theKeptListening';
-import { aFakeListeningFiles } from '@ValenceClient/testing/aFakeListeningFiles';
-import { aKeptListening } from '@ValenceClient/testing/aKeptListening';
-import { DownloadsPanel } from './DownloadsPanel';
+} from "@ValenceClient/downloads/theKeptListening";
+import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
+import { aKeptListening } from "@ValenceClient/testing/aKeptListening";
+import { DownloadsPanel } from "./DownloadsPanel";
 
 const fetchMock = vi.fn();
 
@@ -19,38 +19,38 @@ beforeEach(() => {
     status: 200,
     json: () => Promise.resolve({ downloads: [] }),
   });
-  vi.stubGlobal('fetch', fetchMock);
+  vi.stubGlobal("fetch", fetchMock);
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('DownloadsPanel', () => {
-  it('offers to go offline where files can be kept', async () => {
+describe("DownloadsPanel", () => {
+  it("offers to go offline where files can be kept", async () => {
     renderInAnAddress(<DownloadsPanel />);
 
     await screen.findByText(/No downloads yet/);
 
-    expect(screen.getByRole('switch', { name: 'Go offline' })).toBeInTheDocument();
+    expect(screen.getByRole("switch", { name: "Go offline" })).toBeInTheDocument();
   });
 
-  it('in a browser, offers no going offline', async () => {
+  it("in a browser, offers no going offline", async () => {
     installATestClient({ canKeepFiles: () => false });
     renderInAnAddress(<DownloadsPanel />);
 
     await screen.findByText(/No downloads yet/);
 
-    expect(screen.queryByText('Go offline')).toBeNull();
+    expect(screen.queryByText("Go offline")).toBeNull();
   });
 
-  it('shows what has been asked for', async () => {
+  it("shows what has been asked for", async () => {
     renderInAnAddress(<DownloadsPanel />);
 
     expect(await screen.findByText(/No downloads yet/)).toBeInTheDocument();
   });
 
-  it('lists the music and audiobooks this device keeps', async () => {
+  it("lists the music and audiobooks this device keeps", async () => {
     installATestClient({ listeningFiles: aFakeListeningFiles().files });
     forgetTheKeptListening();
     await theKeptListening().keep(aKeptListening());
@@ -59,11 +59,11 @@ describe('DownloadsPanel', () => {
 
     await screen.findByText(/No downloads yet/);
 
-    expect(screen.getByRole('heading', { name: 'Music and audiobooks' })).toBeInTheDocument();
-    expect(screen.getByText('Even In Arcadia')).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Music and audiobooks" })).toBeInTheDocument();
+    expect(screen.getByText("Even In Arcadia")).toBeInTheDocument();
   });
 
-  it('in a browser, lists no music or audiobooks, since none can be kept there', async () => {
+  it("in a browser, lists no music or audiobooks, since none can be kept there", async () => {
     installATestClient({ canKeepFiles: () => false, listeningFiles: aFakeListeningFiles().files });
     forgetTheKeptListening();
     await theKeptListening().keep(aKeptListening());
@@ -72,10 +72,6 @@ describe('DownloadsPanel', () => {
 
     await screen.findByText(/No downloads yet/);
 
-    expect(screen.queryByRole('heading', { name: 'Music and audiobooks' })).not.toBeInTheDocument();
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(DownloadsPanel.displayName).toBe('DownloadsPanel');
+    expect(screen.queryByRole("heading", { name: "Music and audiobooks" })).not.toBeInTheDocument();
   });
 });

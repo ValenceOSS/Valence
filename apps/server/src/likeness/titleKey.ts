@@ -1,4 +1,4 @@
-import type { TitleKind } from './Likeness';
+import type { TitleKind } from "./Likeness";
 
 /**
  * Names a title by its kind and the catalogue's identifier for it, a film and a programme being

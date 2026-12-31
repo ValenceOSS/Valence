@@ -1,14 +1,14 @@
-import type { CueColumn } from '@ValenceClient/playback/cornerOf';
+import type { CueColumn } from "@ValenceClient/playback/cornerOf";
 
 type ItLinesUp = {
-  alignSelf: 'flex-start' | 'center' | 'flex-end';
-  textAlign: 'left' | 'center' | 'right';
+  alignSelf: "flex-start" | "center" | "flex-end";
+  textAlign: "left" | "center" | "right";
 };
 
 const LINED_UP: Record<CueColumn, ItLinesUp> = {
-  left: { alignSelf: 'flex-start', textAlign: 'left' },
-  centre: { alignSelf: 'center', textAlign: 'center' },
-  right: { alignSelf: 'flex-end', textAlign: 'right' },
+  left: { alignSelf: "flex-start", textAlign: "left" },
+  centre: { alignSelf: "center", textAlign: "center" },
+  right: { alignSelf: "flex-end", textAlign: "right" },
 };
 
 /**

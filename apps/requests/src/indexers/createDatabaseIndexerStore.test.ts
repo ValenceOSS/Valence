@@ -1,15 +1,15 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { describe, expect, it } from 'vitest';
-import { aScratchDatabase } from '#dialect/aScratchDatabase';
-import { createDatabaseIndexerStore } from './createDatabaseIndexerStore';
-import type { IndexerRecord } from './IndexerRecord';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { describe, expect, it } from "vitest";
+import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { createDatabaseIndexerStore } from "./createDatabaseIndexerStore";
+import type { IndexerRecord } from "./IndexerRecord";
 
 const AN_INDEXER: IndexerRecord = {
-  id: '0f8fad5b-d9cb-469f-a165-70867728950e',
-  name: 'Jackett',
-  kind: 'torznab',
-  url: 'http://jackett:9117/',
-  apiKey: 'a-key',
+  id: "0f8fad5b-d9cb-469f-a165-70867728950e",
+  name: "Jackett",
+  kind: "torznab",
+  url: "http://jackett:9117/",
+  apiKey: "a-key",
   definitionId: null,
   settings: {},
   session: null,
@@ -18,25 +18,26 @@ const AN_INDEXER: IndexerRecord = {
   categories: [2000, 5000],
   requestsPerMinute: 30,
   timeoutSeconds: 20,
-  privacy: 'public',
+  privacy: "public",
   removesWhenDone: null,
   seedSeconds: null,
   seedRatio: null,
-  capabilities: { categories: [], modes: [{ mode: 'search', parameters: ['q'] }], limit: 100 },
+  capabilities: { categories: [], modes: [{ mode: "search", parameters: ["q"] }], limit: 100 },
   failures: 0,
   lastProblem: null,
   lastProblemCode: null,
   lastFailedAt: null,
+  restsUntil: null,
   turnedOffBecause: null,
   sourceAppId: null,
   sourceIndexerId: null,
   libraryIds: [],
-  createdAt: '2026-09-19T00:00:00.000Z',
-  updatedAt: '2026-09-19T00:00:00.000Z',
+  createdAt: "2026-09-19T00:00:00.000Z",
+  updatedAt: "2026-09-19T00:00:00.000Z",
 };
 
-describe('createDatabaseIndexerStore', () => {
-  it('keeps an indexer, and reads it back as it was given', async () => {
+describe("createDatabaseIndexerStore", () => {
+  it("keeps an indexer, and reads it back as it was given", async () => {
     const store = createDatabaseIndexerStore(await aScratchDatabase());
 
     expect(await store.insert(AN_INDEXER)).toEqual(AN_INDEXER);
@@ -44,7 +45,7 @@ describe('createDatabaseIndexerStore', () => {
     expect(await store.find(AN_INDEXER.id)).toEqual(AN_INDEXER);
   });
 
-  it('finds nothing that was never kept', async () => {
+  it("finds nothing that was never kept", async () => {
     const store = createDatabaseIndexerStore(await aScratchDatabase());
 
     expect(await store.find(AN_INDEXER.id)).toBeNull();
@@ -52,23 +53,23 @@ describe('createDatabaseIndexerStore', () => {
     expect(await store.remove(AN_INDEXER.id)).toBe(false);
   });
 
-  it('records a failure, and clears it again', async () => {
+  it("records a failure, and clears it again", async () => {
     const store = createDatabaseIndexerStore(await aScratchDatabase());
 
     await store.insert(AN_INDEXER);
 
     const failed = await store.update(AN_INDEXER.id, {
       failures: 1,
-      lastProblem: sayVerbatim('Timed out'),
+      lastProblem: verbatimMessage("Timed out"),
       lastProblemCode: null,
-      lastFailedAt: '2026-09-19T01:00:00.000Z',
-      updatedAt: '2026-09-19T01:00:00.000Z',
+      lastFailedAt: "2026-09-19T01:00:00.000Z",
+      updatedAt: "2026-09-19T01:00:00.000Z",
     });
 
     expect(failed).toMatchObject({
       failures: 1,
-      lastFailedAt: '2026-09-19T01:00:00.000Z',
-      updatedAt: '2026-09-19T01:00:00.000Z',
+      lastFailedAt: "2026-09-19T01:00:00.000Z",
+      updatedAt: "2026-09-19T01:00:00.000Z",
     });
 
     expect(await store.update(AN_INDEXER.id, { failures: 0, lastFailedAt: null })).toMatchObject({
@@ -78,22 +79,33 @@ describe('createDatabaseIndexerStore', () => {
     });
   });
 
-  it('can move when an indexer was made', async () => {
+  it("can move when an indexer was made", async () => {
     const store = createDatabaseIndexerStore(await aScratchDatabase());
 
-    await store.insert({ ...AN_INDEXER, lastFailedAt: '2026-09-19T01:00:00.000Z' });
+    await store.insert({ ...AN_INDEXER, lastFailedAt: "2026-09-19T01:00:00.000Z" });
 
     expect(
-      (await store.update(AN_INDEXER.id, { createdAt: '2026-01-01T00:00:00.000Z' }))?.createdAt,
-    ).toBe('2026-01-01T00:00:00.000Z');
+      (await store.update(AN_INDEXER.id, { createdAt: "2026-01-01T00:00:00.000Z" }))?.createdAt,
+    ).toBe("2026-01-01T00:00:00.000Z");
   });
 
-  it('forgets an indexer', async () => {
+  it("forgets an indexer", async () => {
     const store = createDatabaseIndexerStore(await aScratchDatabase());
 
     await store.insert(AN_INDEXER);
 
     expect(await store.remove(AN_INDEXER.id)).toBe(true);
     expect(await store.list()).toEqual([]);
+  });
+
+  it("keeps until when an indexer rests, and clears it again", async () => {
+    const store = createDatabaseIndexerStore(await aScratchDatabase());
+    const restsUntil = "2026-09-19T01:00:00.000Z";
+
+    await store.insert({ ...AN_INDEXER, restsUntil });
+
+    expect((await store.find(AN_INDEXER.id))?.restsUntil).toBe(restsUntil);
+    expect((await store.update(AN_INDEXER.id, { failures: 1 }))?.restsUntil).toBe(restsUntil);
+    expect((await store.update(AN_INDEXER.id, { restsUntil: null }))?.restsUntil).toBeNull();
   });
 });

@@ -1,6 +1,6 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { revealTransition, revealVariants } from '@ValenceUI/animations/reveal';
-import type { RevealProps } from './Reveal.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { revealTransition, revealVariants } from "@ValenceUI/animations/reveal";
+import type { RevealProps } from "./Reveal.types";
 
 /**
  * Brings one block of a page in on its own, rising into place or fading for somebody who has asked
@@ -22,7 +22,7 @@ const Reveal = ({ children, delay = 0, className }: RevealProps) => {
       initial="hidden"
       animate="shown"
       variants={revealVariants(prefersReducedMotion)}
-      transition={{ ...revealTransition(prefersReducedMotion, 'heavy'), delay }}
+      transition={{ ...revealTransition(prefersReducedMotion, "heavy"), delay }}
       className={className}
     >
       {children}
@@ -30,6 +30,6 @@ const Reveal = ({ children, delay = 0, className }: RevealProps) => {
   );
 };
 
-Reveal.displayName = 'Reveal';
+Reveal.displayName = "Reveal";
 
 export { Reveal };

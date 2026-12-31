@@ -1,7 +1,7 @@
-import type { PluginEvent } from '@ValenceSDK/host/PluginDefinition';
-import { isAboutViewing } from './isAboutViewing';
+import type { PluginEvent } from "@ValenceSDK/host/PluginDefinition";
+import { isAboutViewing } from "./isAboutViewing";
 
-const ABOUT_NOBODY = new Set(['media.added', 'media.removed', 'library.scanned']);
+const ABOUT_NOBODY = new Set(["media.added", "media.removed", "library.scanned"]);
 
 /**
  * Whether a plugin is told of an event, by who it is about: one about a profile reaches a plugin
@@ -26,7 +26,7 @@ const isForThem = (
   accountsUsing: ReadonlySet<string>,
   hearsEverybody = false,
 ): boolean => {
-  if (event.topic === 'profile.removed') {
+  if (event.topic === "profile.removed") {
     return true;
   }
 

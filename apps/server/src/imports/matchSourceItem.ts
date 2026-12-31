@@ -1,15 +1,15 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
-import type { PathMapping } from '@ValenceContracts/schemas/MediaImport';
-import { mapSourcePath } from './mapSourcePath';
-import { titleKey } from './titleKey';
-import type { SourceItem } from './SourceReader';
-import type { ValenceIndex } from './readValenceIndex';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { PathMapping } from "@ValenceContracts/schemas/MediaImport";
+import { mapSourcePath } from "./mapSourcePath";
+import { titleKey } from "./titleKey";
+import type { SourceItem } from "./SourceReader";
+import type { ValenceIndex } from "./readValenceIndex";
 
 type ItemMatch =
-  | { kind: 'item'; mediaItemId: string; by: 'id' | 'path' | 'title' }
-  | { kind: 'series'; seriesId: string; by: 'id' | 'title' }
-  | { kind: 'unmatched'; reason: Said };
+  | { kind: "item"; mediaItemId: string; by: "id" | "path" | "title" }
+  | { kind: "series"; seriesId: string; by: "id" | "title" }
+  | { kind: "unmatched"; reason: Message };
 
 type MatchContext = {
   index: ValenceIndex;
@@ -37,32 +37,32 @@ const onlyOne = (found: readonly string[] | undefined): string | null =>
  */
 const filmByTitle = (item: SourceItem, index: ValenceIndex): ItemMatch => {
   const key = titleKey(item.title);
-  const years = item.year === null ? [''] : [item.year, item.year - 1, item.year + 1, ''];
+  const years = item.year === null ? [""] : [item.year, item.year - 1, item.year + 1, ""];
 
   for (const year of years) {
     const found = index.filmsByTitle.get(`${key}|${year.toString()}`);
 
     if (found !== undefined && found.length > 1) {
       return {
-        kind: 'unmatched',
-        reason: saying('server.imports.matchSourceItem.moreThanOneMatches'),
+        kind: "unmatched",
+        reason: toMessage("server.imports.matchSourceItem.moreThanOneMatches"),
       };
     }
 
     const one = onlyOne(found);
 
     if (one !== null) {
-      return { kind: 'item', mediaItemId: one, by: 'title' };
+      return { kind: "item", mediaItemId: one, by: "title" };
     }
   }
 
-  return { kind: 'unmatched', reason: saying('server.imports.matchSourceItem.nothingMatches') };
+  return { kind: "unmatched", reason: toMessage("server.imports.matchSourceItem.nothingMatches") };
 };
 
-const KIND_IN_VALENCE: Readonly<Partial<Record<SourceItem['kind'], string>>> = {
-  movie: 'film',
-  episode: 'episode',
-  track: 'track',
+const KIND_IN_VALENCE: Readonly<Partial<Record<SourceItem["kind"], string>>> = {
+  movie: "film",
+  episode: "episode",
+  track: "track",
 };
 
 /**
@@ -85,7 +85,7 @@ const matchSourceItem = (item: SourceItem, context: MatchContext): ItemMatch => 
   const byPath =
     item.path === null ? null : (index.byPath.get(mapSourcePath(item.path, mappings)) ?? null);
   const pathMatch: ItemMatch | null =
-    byPath === null ? null : { kind: 'item', mediaItemId: byPath, by: 'path' };
+    byPath === null ? null : { kind: "item", mediaItemId: byPath, by: "path" };
   const sameFile =
     byPath !== null && index.kinds.get(byPath) === KIND_IN_VALENCE[item.kind] ? pathMatch : null;
 
@@ -93,45 +93,45 @@ const matchSourceItem = (item: SourceItem, context: MatchContext): ItemMatch => 
     return sameFile;
   }
 
-  if (item.kind === 'movie') {
+  if (item.kind === "movie") {
     const byTmdb = item.ids.tmdb === null ? undefined : index.filmsByTmdb.get(item.ids.tmdb)?.[0];
     const byImdb =
       item.ids.imdb === null ? undefined : index.filmsByImdb.get(item.ids.imdb.toLowerCase())?.[0];
     const byId = byTmdb ?? byImdb ?? null;
 
     if (byId !== null) {
-      return { kind: 'item', mediaItemId: byId, by: 'id' };
+      return { kind: "item", mediaItemId: byId, by: "id" };
     }
 
     return pathMatch ?? filmByTitle(item, index);
   }
 
-  if (item.kind === 'series') {
+  if (item.kind === "series") {
     const tmdb =
       item.ids.tmdb ?? (item.ids.tvdb === null ? null : (tmdbOfTvdb.get(item.ids.tvdb) ?? null));
     const byId = tmdb === null ? null : (index.seriesByTmdb.get(tmdb) ?? null);
 
     if (byId !== null) {
-      return { kind: 'series', seriesId: byId, by: 'id' };
+      return { kind: "series", seriesId: byId, by: "id" };
     }
 
     const found = index.seriesByTitle.get(titleKey(item.title));
     const one = onlyOne(found);
 
     if (one !== null) {
-      return { kind: 'series', seriesId: one, by: 'title' };
+      return { kind: "series", seriesId: one, by: "title" };
     }
 
     return {
-      kind: 'unmatched',
+      kind: "unmatched",
       reason:
         found !== undefined && found.length > 1
-          ? saying('server.imports.matchSourceItem.moreThanOneMatches')
-          : saying('server.imports.matchSourceItem.nothingMatches'),
+          ? toMessage("server.imports.matchSourceItem.moreThanOneMatches")
+          : toMessage("server.imports.matchSourceItem.nothingMatches"),
     };
   }
 
-  if (item.kind === 'episode') {
+  if (item.kind === "episode") {
     const show = item.seriesId === null ? undefined : parents.get(item.seriesId);
     const tmdb =
       show?.ids.tmdb ??
@@ -148,7 +148,7 @@ const matchSourceItem = (item: SourceItem, context: MatchContext): ItemMatch => 
         : (index.episodesByTmdb.get(`${tmdb}|${position}`) ?? null);
 
     if (byId !== null) {
-      return { kind: 'item', mediaItemId: byId, by: 'id' };
+      return { kind: "item", mediaItemId: byId, by: "id" };
     }
 
     if (pathMatch !== null) {
@@ -161,11 +161,11 @@ const matchSourceItem = (item: SourceItem, context: MatchContext): ItemMatch => 
         : onlyOne(index.episodesByTitle.get(`${titleKey(show.title)}|${position}`));
 
     return byTitle === null
-      ? { kind: 'unmatched', reason: saying('server.imports.matchSourceItem.nothingMatches') }
-      : { kind: 'item', mediaItemId: byTitle, by: 'title' };
+      ? { kind: "unmatched", reason: toMessage("server.imports.matchSourceItem.nothingMatches") }
+      : { kind: "item", mediaItemId: byTitle, by: "title" };
   }
 
-  if (item.kind === 'track') {
+  if (item.kind === "track") {
     const album = item.albumId === null ? undefined : parents.get(item.albumId);
     const position =
       item.trackNumber === null
@@ -185,7 +185,7 @@ const matchSourceItem = (item: SourceItem, context: MatchContext): ItemMatch => 
             .find((found) => found !== undefined) ?? null);
 
     if (byId !== null) {
-      return { kind: 'item', mediaItemId: byId, by: 'id' };
+      return { kind: "item", mediaItemId: byId, by: "id" };
     }
 
     if (pathMatch !== null) {
@@ -198,13 +198,13 @@ const matchSourceItem = (item: SourceItem, context: MatchContext): ItemMatch => 
         : onlyOne(index.tracksByAlbumTitle.get(`${titleKey(album.title)}|${position}`));
 
     return byTitle === null
-      ? { kind: 'unmatched', reason: saying('server.imports.matchSourceItem.nothingMatches') }
-      : { kind: 'item', mediaItemId: byTitle, by: 'title' };
+      ? { kind: "unmatched", reason: toMessage("server.imports.matchSourceItem.nothingMatches") }
+      : { kind: "item", mediaItemId: byTitle, by: "title" };
   }
 
   return {
-    kind: 'unmatched',
-    reason: saying('server.imports.matchSourceItem.valenceKeepsNothingLikeIt'),
+    kind: "unmatched",
+    reason: toMessage("server.imports.matchSourceItem.valenceKeepsNothingLikeIt"),
   };
 };
 

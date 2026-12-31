@@ -1,10 +1,11 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { Rail, RailOpens } from '@ValenceClient/library/groupIntoRails';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { Rail, RailOpens } from "@ValenceClient/library/groupIntoRails";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 type LibraryRailProps = {
   rail: Rail;
   isHome: boolean;
+  drawsPosters?: boolean;
   progress: Map<string, WatchProgress>;
   flagOf: (media: MediaSummary) => string | null;
   onPlayFilm: (media: MediaSummary, startSeconds: number) => void;

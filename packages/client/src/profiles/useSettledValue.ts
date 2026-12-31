@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 /**
  * A value as it stands once it has stopped changing for a moment, for work too costly to redo on

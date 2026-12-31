@@ -1,13 +1,12 @@
-import { RotateCw as RotateCwIcon, Smartphone as SmartphoneIcon } from '@keyline-icons/react';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { useNavigate } from '@tanstack/react-router';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { keptFraction } from '@ValenceCore/functions/describeKeeping';
-import { keepAFile, pauseAFile } from '@ValenceClient/downloads/keepingFiles';
-import type { KeepingControlsProps } from './KeepingControls.types';
-import { say } from '@ValenceI18n/say';
+import { RotateCw as RotateCwIcon, Smartphone as SmartphoneIcon } from "@keyline-icons/react";
+import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { useNavigate } from "@tanstack/react-router";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { keptFraction } from "@ValenceCore/functions/describeKeeping";
+import { keepAFile, pauseAFile } from "@ValenceClient/downloads/keepingFiles";
+import type { KeepingControlsProps } from "./KeepingControls.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What can be done about the copy of a prepared download on this machine.
@@ -24,55 +23,59 @@ const KeepingControls = ({ download, held }: KeepingControlsProps) => {
   if (held === null) {
     return (
       <Button
-        variant="glossy"
+        variant="secondary"
         size="sm"
+        shape="pill"
+        icon={SmartphoneIcon}
         onClick={() => {
           void keepAFile(download);
         }}
       >
-        <Icon of={SmartphoneIcon} size={15} />
-        {say('screens.downloadList.keepingControls.keepOnThisDevice')}
+        {t("screens.downloadList.keepingControls.keepOnThisDevice")}
       </Button>
     );
   }
 
-  if (held.state === 'here') {
+  if (held.state === "here") {
     return (
       <Button
-        variant="glossy"
+        variant="primary"
         size="sm"
+        shape="pill"
+        icon={PlayFilledIcon}
         onClick={() => {
-          void go({ to: '/kept/$downloadId', params: { downloadId: download.id } });
+          void go({ to: "/kept/$downloadId", params: { downloadId: download.id } });
         }}
       >
-        <Icon of={PlayFilledIcon} size={15} />
-        {say('common.play')}
+        {t("common.play")}
       </Button>
     );
   }
 
-  if (held.state === 'failed') {
+  if (held.state === "failed") {
     return (
       <Button
         variant="secondary"
         size="sm"
+        shape="pill"
+        icon={RotateCwIcon}
         onClick={() => {
           void pauseAFile(download.id, false);
         }}
       >
-        <Icon of={RotateCwIcon} size={15} />
-        {say('common.tryAgain')}
+        {t("common.tryAgain")}
       </Button>
     );
   }
 
   return (
     <>
-      {held.state !== 'fetching' ? null : (
-        <ProgressBar
+      {held.state !== "fetching" ? null : (
+        <Progress
+          thin
           value={keptFraction(held) ?? 0}
           max={1}
-          label={say('screens.downloadList.keepingControls.fetchingTitleToThisDevice', {
+          label={t("screens.downloadList.keepingControls.fetchingTitleToThisDevice", {
             title: download.title,
           })}
           className="w-28"
@@ -82,24 +85,23 @@ const KeepingControls = ({ download, held }: KeepingControlsProps) => {
       <Button
         variant="ghost"
         size="sm"
-        isIconOnly
+        shape="pill"
+        icon={held.state === "paused" ? PlayFilledIcon : PauseFilledIcon}
         label={
-          held.state === 'paused'
-            ? say('common.carryOnFetchingTitle', { title: download.title })
-            : say('screens.downloadList.keepingControls.stopFetchingTitleForNow', {
+          held.state === "paused"
+            ? t("common.carryOnFetchingTitle", { title: download.title })
+            : t("screens.downloadList.keepingControls.stopFetchingTitleForNow", {
                 title: download.title,
               })
         }
         onClick={() => {
-          void pauseAFile(download.id, held.state !== 'paused');
+          void pauseAFile(download.id, held.state !== "paused");
         }}
-      >
-        <Icon of={held.state === 'paused' ? PlayFilledIcon : PauseFilledIcon} size={16} />
-      </Button>
+      />
     </>
   );
 };
 
-KeepingControls.displayName = 'KeepingControls';
+KeepingControls.displayName = "KeepingControls";
 
 export { KeepingControls };

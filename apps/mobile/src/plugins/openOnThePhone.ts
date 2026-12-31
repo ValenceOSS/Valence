@@ -1,6 +1,6 @@
-import { BACK_IN_THE_APP } from '@ValenceContracts/constants/BACK_IN_THE_APP';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { signInOnTheWeb } from '@ValenceMobile/platform/signInOnTheWeb';
+import { BACK_IN_THE_APP } from "@ValenceContracts/constants/BACK_IN_THE_APP";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { signInOnTheWeb } from "@ValenceMobile/platform/signInOnTheWeb";
 
 /**
  * Opens a page of this Valence that a plugin page sent somebody to, such as the sign-in page of an
@@ -14,13 +14,13 @@ import { signInOnTheWeb } from '@ValenceMobile/platform/signInOnTheWeb';
  * @returns Once the sheet has closed, however it closed.
  */
 const openOnThePhone = async (path: string): Promise<void> => {
-  if (!path.startsWith('/') || path.startsWith('//')) {
+  if (!path.startsWith("/") || path.startsWith("//")) {
     return;
   }
 
   const address = new URL(onThisServer(path));
 
-  address.searchParams.set('returnTo', BACK_IN_THE_APP);
+  address.searchParams.set("returnTo", BACK_IN_THE_APP);
 
   await signInOnTheWeb(address.toString()).catch(() => null);
 };

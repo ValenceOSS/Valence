@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { interleaveHistory } from './interleaveHistory';
-import type { BookReading } from '@ValenceContracts/schemas/Book';
-import type { Viewing } from '@ValenceContracts/schemas/Viewing';
+import { describe, expect, it } from "vitest";
+import { interleaveHistory } from "./interleaveHistory";
+import type { BookReading } from "@ValenceContracts/schemas/Book";
+import type { Viewing } from "@ValenceContracts/schemas/Viewing";
 
 const watched = (id: string, at: string): Viewing => ({
   id,
@@ -20,10 +20,10 @@ const watched = (id: string, at: string): Viewing => ({
 const read = (id: string, at: string): BookReading => ({
   book: {
     id,
-    libraryId: 'l',
+    libraryId: "l",
     title: id,
-    layout: 'reflow',
-    direction: 'leftToRight',
+    layout: "reflow",
+    direction: "leftToRight",
     year: null,
     overview: null,
     genres: null,
@@ -44,51 +44,51 @@ const read = (id: string, at: string): BookReading => ({
 });
 
 const order = (entries: ReturnType<typeof interleaveHistory>) =>
-  entries.map((one) => (one.kind === 'viewing' ? one.viewing.id : one.reading.book.id));
+  entries.map((one) => (one.kind === "viewing" ? one.viewing.id : one.reading.book.id));
 
-describe('interleaveHistory', () => {
-  it('puts what was watched and what was read into one list, most recent first', () => {
+describe("interleaveHistory", () => {
+  it("puts what was watched and what was read into one list, most recent first", () => {
     expect(
       order(
         interleaveHistory(
           [
-            watched('film', '2026-09-18T20:00:00.000Z'),
-            watched('episode', '2026-09-16T20:00:00.000Z'),
+            watched("film", "2026-09-18T20:00:00.000Z"),
+            watched("episode", "2026-09-16T20:00:00.000Z"),
           ],
-          [read('novel', '2026-09-17T20:00:00.000Z')],
+          [read("novel", "2026-09-17T20:00:00.000Z")],
           false,
         ),
       ),
-    ).toEqual(['film', 'novel', 'episode']);
+    ).toEqual(["film", "novel", "episode"]);
   });
 
-  it('holds back a book read before the oldest viewing shown while older ones are to come', () => {
+  it("holds back a book read before the oldest viewing shown while older ones are to come", () => {
     expect(
       order(
         interleaveHistory(
-          [watched('film', '2026-09-18T20:00:00.000Z')],
-          [read('novel', '2026-09-01T20:00:00.000Z'), read('manga', '2026-09-18T21:00:00.000Z')],
+          [watched("film", "2026-09-18T20:00:00.000Z")],
+          [read("novel", "2026-09-01T20:00:00.000Z"), read("manga", "2026-09-18T21:00:00.000Z")],
           true,
         ),
       ),
-    ).toEqual(['manga', 'film']);
+    ).toEqual(["manga", "film"]);
   });
 
-  it('shows every book once there is nothing older to come', () => {
+  it("shows every book once there is nothing older to come", () => {
     expect(
       order(
         interleaveHistory(
-          [watched('film', '2026-09-18T20:00:00.000Z')],
-          [read('novel', '2026-09-01T20:00:00.000Z')],
+          [watched("film", "2026-09-18T20:00:00.000Z")],
+          [read("novel", "2026-09-01T20:00:00.000Z")],
           false,
         ),
       ),
-    ).toEqual(['film', 'novel']);
+    ).toEqual(["film", "novel"]);
   });
 
-  it('shows what was read where nothing has been watched', () => {
-    expect(order(interleaveHistory([], [read('novel', '2026-09-01T20:00:00.000Z')], true))).toEqual(
-      ['novel'],
+  it("shows what was read where nothing has been watched", () => {
+    expect(order(interleaveHistory([], [read("novel", "2026-09-01T20:00:00.000Z")], true))).toEqual(
+      ["novel"],
     );
   });
 });

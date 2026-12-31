@@ -1,4 +1,4 @@
-import type { TableHTMLAttributes } from 'react';
+import type { TableHTMLAttributes } from "react";
 
 /**
  * Draws a table from a page, scrolling sideways on its own when it is wider than the column.
@@ -11,6 +11,6 @@ const DocTable = ({ children }: TableHTMLAttributes<HTMLTableElement>) => (
   </div>
 );
 
-DocTable.displayName = 'DocTable';
+DocTable.displayName = "DocTable";
 
 export { DocTable };

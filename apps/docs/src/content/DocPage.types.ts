@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from 'react';
+import type { ComponentType, ReactNode } from "react";
 
 type DocContentProps = { components?: Record<string, (props: never) => ReactNode> };
 

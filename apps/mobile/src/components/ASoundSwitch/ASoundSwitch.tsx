@@ -1,9 +1,9 @@
-import { Volume, VolumeX } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import type { ASoundSwitchProps } from './ASoundSwitch.types';
-import { say } from '@ValenceI18n/say';
+import { Volume, VolumeX } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import type { ASoundSwitchProps } from "./ASoundSwitch.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   reach: { padding: 14 },
@@ -16,17 +16,13 @@ const styles = StyleSheet.create({
  * @param onToggle - Told to turn the sound the other way.
  */
 const ASoundSwitch = ({ isMuted, onToggle }: ASoundSwitchProps) => (
-  <Button
-    tone="bare"
-    label={isMuted ? say('common.unmute') : say('common.mute')}
-    onPress={onToggle}
-  >
+  <Button tone="bare" label={isMuted ? t("common.unmute") : t("common.mute")} onPress={onToggle}>
     <View style={styles.reach}>
       <Icon of={isMuted ? VolumeX : Volume} size={22} colour="#ffffff" />
     </View>
   </Button>
 );
 
-ASoundSwitch.displayName = 'ASoundSwitch';
+ASoundSwitch.displayName = "ASoundSwitch";
 
 export { ASoundSwitch };

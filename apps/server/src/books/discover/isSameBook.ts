@@ -7,10 +7,10 @@
 const wordsOf = (text: string): string =>
   text
     .toLowerCase()
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
-    .replace(/\([^)]*\)|\[[^\]]*\]/gu, ' ')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .replace(/\([^)]*\)|\[[^\]]*\]/gu, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
 /**
@@ -21,7 +21,7 @@ const wordsOf = (text: string): string =>
  * @returns Its names.
  */
 const namesOf = (title: string): Set<string> =>
-  new Set([title, ...title.split(':')].map(wordsOf).filter((name) => name !== ''));
+  new Set([title, ...title.split(":")].map(wordsOf).filter((name) => name !== ""));
 
 /**
  * Whether two listings are the same book: by the same author's surname, and with one's whole title
@@ -37,7 +37,7 @@ const isSameBook = (
   other: { title: string; author: string | null | undefined },
 ): boolean => {
   const surname = (author: string | null | undefined) =>
-    author === null || author === undefined ? '' : (wordsOf(author).split(' ').at(-1) ?? '');
+    author === null || author === undefined ? "" : (wordsOf(author).split(" ").at(-1) ?? "");
 
   return (
     surname(one.author) === surname(other.author) &&

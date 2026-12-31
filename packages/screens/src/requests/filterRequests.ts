@@ -1,8 +1,9 @@
-import { askersOf } from '@ValenceContracts/functions/askersOf';
-import { describeRequestBadge } from '@ValenceClient/requests/describeRequestBadge';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { holdsSearch } from "@ValenceCore/functions/holdsSearch";
+import { askersOf } from "@ValenceContracts/functions/askersOf";
+import { describeRequestBadge } from "@ValenceClient/requests/describeRequestBadge";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
-const NOT_JUDGED = 'quality:';
+const NOT_JUDGED = "quality:";
 
 /**
  * The ids ticked within one group, with the group's own prefix taken off.
@@ -33,12 +34,11 @@ const filterRequests = (
   selected: ReadonlySet<string>,
   search: string,
 ): MediaRequest[] => {
-  const kinds = tickedIn(selected, 'kind:');
-  const states = tickedIn(selected, 'state:');
-  const libraries = tickedIn(selected, 'library:');
-  const askers = tickedIn(selected, 'who:');
+  const kinds = tickedIn(selected, "kind:");
+  const states = tickedIn(selected, "state:");
+  const libraries = tickedIn(selected, "library:");
+  const askers = tickedIn(selected, "who:");
   const qualities = tickedIn(selected, NOT_JUDGED);
-  const words = search.trim().toLowerCase();
 
   return requests.filter(
     (request) =>
@@ -46,13 +46,10 @@ const filterRequests = (
       (states.length === 0 || states.includes(describeRequestBadge(request).label)) &&
       (libraries.length === 0 || libraries.includes(request.libraryId)) &&
       (askers.length === 0 || askersOf(request).some((asker) => askers.includes(asker.id))) &&
-      (qualities.length === 0 || qualities.includes(request.profileName ?? '')) &&
-      (words === '' ||
-        request.title.toLowerCase().includes(words) ||
+      (qualities.length === 0 || qualities.includes(request.profileName ?? "")) &&
+      (holdsSearch(request.title, search) ||
         askersOf(request).some((asker) =>
-          [asker.name, asker.askingProfile?.name ?? ''].some((name) =>
-            name.toLowerCase().includes(words),
-          ),
+          [asker.name, asker.askingProfile?.name ?? ""].some((name) => holdsSearch(name, search)),
         )),
   );
 };

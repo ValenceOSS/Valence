@@ -1,5 +1,5 @@
-import type { TranscodeReuse } from '@ValenceContracts/schemas/TranscodeReuse';
-import { say } from '@ValenceI18n/say';
+import type { TranscodeReuse } from "@ValenceContracts/schemas/TranscodeReuse";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Writes what a session found already made when it started, for a viewer's statistics panel and an
@@ -20,18 +20,18 @@ import { say } from '@ValenceI18n/say';
  */
 const describeTranscodeReuse = (reuse: TranscodeReuse | null): string => {
   if (reuse === null) {
-    return say('core.describeTranscodeReuse.nANothingIsBeingTranscoded');
+    return t("core.describeTranscodeReuse.nANothingIsBeingTranscoded");
   }
 
   switch (reuse) {
-    case 'whole':
-      return say('core.describeTranscodeReuse.yesTheWholeTranscodeWasAlready');
-    case 'shared':
-      return say('core.describeTranscodeReuse.sharedAnotherViewersTranscodeOfExactly');
-    case 'partial':
-      return say('core.describeTranscodeReuse.partlyResumedWhereAnEarlierSession');
-    case 'none':
-      return say('core.describeTranscodeReuse.noThisTranscodeIsBeingMade');
+    case "whole":
+      return t("core.describeTranscodeReuse.yesTheWholeTranscodeWasAlready");
+    case "shared":
+      return t("core.describeTranscodeReuse.sharedAnotherViewersTranscodeOfExactly");
+    case "partial":
+      return t("core.describeTranscodeReuse.partlyResumedWhereAnEarlierSession");
+    case "none":
+      return t("core.describeTranscodeReuse.noThisTranscodeIsBeingMade");
   }
 };
 

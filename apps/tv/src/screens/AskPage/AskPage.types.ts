@@ -1,5 +1,5 @@
 type AskPageProps = {
-  kind: 'film' | 'series';
+  kind: "film" | "series";
   id: string;
   onOpenFilm: (mediaId: string) => void;
   onPlay?: (mediaId: string) => void;

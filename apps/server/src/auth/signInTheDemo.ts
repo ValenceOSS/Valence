@@ -1,7 +1,7 @@
-import { APIError, createAuthEndpoint } from 'better-auth/api';
-import { setSessionCookie } from 'better-auth/cookies';
-import { z } from 'zod';
-import type { BetterAuthPlugin } from 'better-auth';
+import { APIError, createAuthEndpoint } from "better-auth/api";
+import { setSessionCookie } from "better-auth/cookies";
+import { z } from "zod";
+import type { BetterAuthPlugin } from "better-auth";
 
 /**
  * Lets the server sign somebody in to a shared demo account without its password, since a demo's
@@ -14,16 +14,16 @@ import type { BetterAuthPlugin } from 'better-auth';
  */
 const signInTheDemo = () =>
   ({
-    id: 'sign-in-the-demo',
+    id: "sign-in-the-demo",
     endpoints: {
       signInTheDemo: createAuthEndpoint.serverOnly(
-        { method: 'POST', body: z.object({ userId: z.string().min(1) }) },
+        { method: "POST", body: z.object({ userId: z.string().min(1) }) },
         async (context) => {
           const { internalAdapter } = context.context;
           const found = await internalAdapter.findUserById(context.body.userId);
 
           if (found === null) {
-            throw new APIError('NOT_FOUND');
+            throw new APIError("NOT_FOUND");
           }
 
           const session = await internalAdapter.createSession(found.id);

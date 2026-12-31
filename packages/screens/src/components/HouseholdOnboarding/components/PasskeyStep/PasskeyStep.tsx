@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { giveFirstPassword } from '@ValenceClient/setup/giveFirstPassword';
-import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
-import { PasskeyOffer } from '@ValenceScreens/components/PasskeyOffer/PasskeyOffer';
-import { useSignInStanding } from '@ValenceScreens/passkeys/useSignInStanding';
-import type { PasskeyStepProps } from './PasskeyStep.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { say as toast } from "@ValenceLabs/core/components/Toast/say";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { giveFirstPassword } from "@ValenceClient/setup/giveFirstPassword";
+import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
+import { PasskeyOffer } from "@ValenceScreens/components/PasskeyOffer/PasskeyOffer";
+import { useSignInStanding } from "@ValenceScreens/passkeys/useSignInStanding";
+import type { PasskeyStepProps } from "./PasskeyStep.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The last step of setting a household up. A passkey is offered as something to take or leave to an
@@ -25,7 +25,7 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
   const cache = useQueryClient();
   const standing = useSignInStanding();
   const [isChoosingAPassword, setIsChoosingAPassword] = useState(false);
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
   const [isKeeping, setIsKeeping] = useState(false);
 
@@ -48,17 +48,17 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
       return;
     }
 
-    notify.say(say('screens.firstPassword.passwordSet'));
+    toast(t("screens.firstPassword.passwordSet"));
     await readAgain();
   };
 
   return (
     <div className="flex flex-col gap-5">
-      {standing === 'hasPasskey' ? (
-        <p className="text-center text-sm text-text">
-          {say('screens.householdOnboarding.thatIsSetYouCanSign')}
+      {standing === "hasPasskey" ? (
+        <p className="text-base text-text">
+          {t("screens.householdOnboarding.thatIsSetYouCanSign")}
         </p>
-      ) : isChoosingAPassword && standing === 'needsAWayIn' ? (
+      ) : isChoosingAPassword && standing === "needsAWayIn" ? (
         <form
           noValidate
           className="flex flex-col gap-3"
@@ -67,24 +67,33 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
             void keepThePassword();
           }}
         >
-          <TextField
-            label={say('common.password')}
-            type="password"
-            autoComplete="new-password"
-            value={password}
-            onValueChange={setPassword}
-            description={sayCount('common.atLeastCountCharacters', MINIMUM_PASSWORD_LENGTH)}
-            hasFocusOnMount
+          <Field
+            label={t("common.password")}
+            description={t("common.atLeastCountCharacters", { count: MINIMUM_PASSWORD_LENGTH })}
             {...(problem === null ? {} : { error: problem })}
-          />
+          >
+            <Input
+              type="password"
+              size="lg"
+              shape="pill"
+              autoComplete="new-password"
+              autoFocus
+              value={password}
+              onValueChange={setPassword}
+            />
+          </Field>
 
           <Button
             type="submit"
             variant="secondary"
-            isLoading={isKeeping}
+            size="lg"
+            shape="pill"
+            morph={false}
+            className="self-start"
+            loading={isKeeping}
             disabled={password.length < MINIMUM_PASSWORD_LENGTH}
           >
-            {say('screens.adminArea.accountsPanel.setAPassword')}
+            {t("screens.adminArea.accountsPanel.setAPassword")}
           </Button>
         </form>
       ) : (
@@ -95,34 +104,39 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
         />
       )}
 
-      {standing !== 'needsAWayIn' ? null : (
+      {standing !== "needsAWayIn" ? null : (
         <Button
           variant="ghost"
           size="sm"
+          shape="pill"
+          morph={false}
+          className="self-start"
           onClick={() => {
             setIsChoosingAPassword((current) => !current);
           }}
         >
           {isChoosingAPassword
-            ? say('common.useAPasskeyInstead')
-            : say('screens.welcomePage.useAPasswordInstead')}
+            ? t("common.useAPasskeyInstead")
+            : t("screens.welcomePage.useAPasswordInstead")}
         </Button>
       )}
 
       <Button
-        variant="glossy"
+        variant="primary"
         size="lg"
-        className="w-full"
-        isLoading={isFinishing}
-        disabled={standing === 'needsAWayIn' || standing === 'reading'}
+        shape="pill"
+        morph={false}
+        className="self-start"
+        loading={isFinishing}
+        disabled={standing === "needsAWayIn" || standing === "reading"}
         onClick={onFinish}
       >
-        {say('screens.householdOnboarding.finish')}
+        {t("screens.householdOnboarding.finish")}
       </Button>
     </div>
   );
 };
 
-PasskeyStep.displayName = 'PasskeyStep';
+PasskeyStep.displayName = "PasskeyStep";
 
 export { PasskeyStep };

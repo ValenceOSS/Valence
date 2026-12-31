@@ -1,14 +1,14 @@
-import { asc, gte, lt } from 'drizzle-orm';
-import { resourceSample } from '#dialect/Schema';
+import { asc, gte, lt } from "drizzle-orm";
+import { resourceSample } from "#dialect/Schema";
 import {
   RESOURCE_SAMPLE_KEPT_FOR_DAYS,
   sinceMsForRange,
-} from '@ValenceContracts/schemas/ResourceSample';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+} from "@ValenceContracts/schemas/ResourceSample";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type {
   ResourceSampleRange,
   ResourceSampleRecord,
-} from '@ValenceContracts/schemas/ResourceSample';
+} from "@ValenceContracts/schemas/ResourceSample";
 
 type ResourceHistoryStore = {
   record: (sample: {

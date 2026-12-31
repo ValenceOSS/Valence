@@ -1,14 +1,14 @@
-import { fetchMyStreamLimit } from '@ValenceClient/streams/fetchMyStreamLimit';
-import { queryOptions } from '@tanstack/react-query';
-import { fetchSession, hasAPassword, listPasskeys } from '@ValenceClient/session/auth';
-import { readVersion } from '@ValenceClient/session/readVersion';
-import { fetchProfiles } from '@ValenceClient/profiles/fetchProfiles';
-import { fetchEveryone } from '@ValenceClient/profiles/fetchEveryone';
-import { fetchWayIn } from '@ValenceClient/profiles/fetchWayIn';
-import { fetchSetupStatus } from '@ValenceClient/setup/fetchSetupStatus';
-import { fetchMyPermissions } from '@ValenceClient/session/fetchMyPermissions';
+import { fetchMyStreamLimit } from "@ValenceClient/streams/fetchMyStreamLimit";
+import { queryOptions } from "@tanstack/react-query";
+import { fetchSession, hasAPassword, listPasskeys } from "@ValenceClient/session/auth";
+import { readVersion } from "@ValenceClient/session/readVersion";
+import { fetchProfiles } from "@ValenceClient/profiles/fetchProfiles";
+import { fetchEveryone } from "@ValenceClient/profiles/fetchEveryone";
+import { fetchWayIn } from "@ValenceClient/profiles/fetchWayIn";
+import { fetchSetupStatus } from "@ValenceClient/setup/fetchSetupStatus";
+import { fetchMyPermissions } from "@ValenceClient/session/fetchMyPermissions";
 
-const SESSION = ['session'] as const;
+const SESSION = ["session"] as const;
 
 /**
  * Whether the server has been set up, which decides whether anything else is worth asking.
@@ -17,7 +17,7 @@ const SESSION = ['session'] as const;
  */
 const setup = () =>
   queryOptions({
-    queryKey: [...SESSION, 'setup'],
+    queryKey: [...SESSION, "setup"],
     queryFn: () => fetchSetupStatus(),
   });
 
@@ -32,7 +32,7 @@ const setup = () =>
  */
 const who = () =>
   queryOptions({
-    queryKey: [...SESSION, 'who'],
+    queryKey: [...SESSION, "who"],
     queryFn: () => fetchSession(),
   });
 
@@ -43,7 +43,7 @@ const who = () =>
  */
 const password = () =>
   queryOptions({
-    queryKey: [...SESSION, 'who', 'password'],
+    queryKey: [...SESSION, "who", "password"],
     queryFn: () => hasAPassword(),
   });
 
@@ -54,7 +54,7 @@ const password = () =>
  */
 const passkeys = () =>
   queryOptions({
-    queryKey: [...SESSION, 'who', 'passkeys'],
+    queryKey: [...SESSION, "who", "passkeys"],
     queryFn: () => listPasskeys(),
   });
 
@@ -65,7 +65,7 @@ const passkeys = () =>
  */
 const version = () =>
   queryOptions({
-    queryKey: [...SESSION, 'version'],
+    queryKey: [...SESSION, "version"],
     queryFn: () => readVersion(),
   });
 
@@ -76,7 +76,7 @@ const version = () =>
  */
 const profiles = () =>
   queryOptions({
-    queryKey: [...SESSION, 'profiles'],
+    queryKey: [...SESSION, "profiles"],
     queryFn: () => fetchProfiles(),
   });
 
@@ -88,7 +88,7 @@ const profiles = () =>
  */
 const everyone = () =>
   queryOptions({
-    queryKey: [...SESSION, 'everyone'],
+    queryKey: [...SESSION, "everyone"],
     queryFn: () => fetchEveryone(),
   });
 
@@ -100,7 +100,7 @@ const everyone = () =>
  */
 const wayIn = () =>
   queryOptions({
-    queryKey: [...SESSION, 'everyone', 'wayIn'],
+    queryKey: [...SESSION, "everyone", "wayIn"],
     queryFn: () => fetchWayIn(),
   });
 
@@ -116,7 +116,7 @@ const wayIn = () =>
  */
 const permissions = () =>
   queryOptions({
-    queryKey: [...SESSION, 'permissions'],
+    queryKey: [...SESSION, "permissions"],
     queryFn: () => fetchMyPermissions(),
   });
 
@@ -128,7 +128,7 @@ const permissions = () =>
  */
 const streamLimit = () =>
   queryOptions({
-    queryKey: [...SESSION, 'streamLimit'],
+    queryKey: [...SESSION, "streamLimit"],
     queryFn: () => fetchMyStreamLimit(),
   });
 

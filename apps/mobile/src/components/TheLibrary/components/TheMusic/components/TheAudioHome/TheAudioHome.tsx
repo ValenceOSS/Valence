@@ -1,3 +1,4 @@
+import { useStockedKinds } from "@ValenceClient/library/useStockedKinds";
 import {
   BookOpen,
   Heart,
@@ -8,37 +9,38 @@ import {
   Radio,
   Sparkles,
   User,
-} from '@keyline-icons/react-native';
-import { useQuery } from '@tanstack/react-query';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { StyleSheet, View } from 'react-native';
-import { albumArtworkUrl, artistImageUrl } from '@ValenceClient/music/fetchMusic';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { stillListening } from '@ValenceClient/books/stillListening';
-import { coverAlbumsOf } from '@ValenceClient/music/coverAlbumsOf';
-import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
-import { mixShelvesOf } from '@ValenceClient/music/mixShelvesOf';
-import { usePlayEpisode } from '@ValenceClient/podcasts/usePlayEpisode';
-import { usePlayStation } from '@ValenceClient/radio/usePlayStation';
-import { describeEpisode } from '@ValenceClient/podcasts/describeEpisode';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { podcastQueries } from '@ValenceClient/query/podcastQueries';
-import { radioQueries } from '@ValenceClient/query/radioQueries';
-import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
-import { AQuickCard } from '@ValenceMobile/components/AQuickCard/AQuickCard';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useAskAboutAnAlbum } from '@ValenceMobile/music/useAskAboutAnAlbum';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { DiscoveredAudiobook } from '@ValenceContracts/schemas/AudiobookDiscovery';
-import type { MusicMixSummary } from '@ValenceContracts/schemas/MusicMix';
-import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
-import type { TheAudioHomeProps } from './TheAudioHome.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+} from "@keyline-icons/react-native";
+import { useQuery } from "@tanstack/react-query";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { StyleSheet, View } from "react-native";
+import { albumArtworkUrl, artistImageUrl } from "@ValenceClient/music/fetchMusic";
+import { useAudiobookCoverShape } from "@ValenceClient/books/useAudiobookCoverShape";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { stillListening } from "@ValenceClient/books/stillListening";
+import { coverAlbumsOf } from "@ValenceClient/music/coverAlbumsOf";
+import { playlistArtworkUrl } from "@ValenceClient/music/fetchPlaylists";
+import { mixShelvesOf } from "@ValenceClient/music/mixShelvesOf";
+import { usePlayEpisode } from "@ValenceClient/podcasts/usePlayEpisode";
+import { usePlayStation } from "@ValenceClient/radio/usePlayStation";
+import { describeEpisode } from "@ValenceClient/podcasts/describeEpisode";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { podcastQueries } from "@ValenceClient/query/podcastQueries";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { radioQueries } from "@ValenceClient/query/radioQueries";
+import { AMusicTile } from "@ValenceMobile/components/AMusicTile/AMusicTile";
+import { AQuickCard } from "@ValenceMobile/components/AQuickCard/AQuickCard";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useAskAboutAnAlbum } from "@ValenceMobile/music/useAskAboutAnAlbum";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { DiscoveredAudiobook } from "@ValenceContracts/schemas/AudiobookDiscovery";
+import type { MusicMixSummary } from "@ValenceContracts/schemas/MusicMix";
+import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
+import type { TheAudioHomeProps } from "./TheAudioHome.types";
+import { t } from "@ValenceI18n/t";
 
 const RECENT = 18;
 
@@ -47,8 +49,8 @@ const QUICK = 8;
 const BIG = 168;
 
 const styles = StyleSheet.create({
-  quick: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  quickOne: { width: '48.8%' },
+  quick: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  quickOne: { width: "48.8%" },
 });
 
 /**
@@ -57,7 +59,8 @@ const styles = StyleSheet.create({
  * the mixes made for them, their top mixes, the next books in their series and those coming out,
  * the stations built around the artists they play, what was added lately, their playlists, the
  * newest episodes of the shows they follow, their favourite stations and the playlists shared with
- * them.
+ * them. A kids’ profile is shown no podcast episodes or radio stations, and a profile is shown
+ * audiobooks only where it has any to hear.
  *
  * @param onAlbum - Told to open an album.
  * @param onArtist - Told to open an artist.
@@ -88,29 +91,37 @@ const TheAudioHome = ({
   const colours = useTheColours();
   const playEpisode = usePlayEpisode();
   const playStation = usePlayStation();
-  const albums = useQuery(musicQueries.albums('recent'));
-  const hasCompilations = useServerHas('music.compilations') === true;
+  const albums = useQuery(musicQueries.albums("recent"));
+  const hasCompilations = useServerHas("music.compilations") === true;
   const compilations = useQuery({
-    ...musicQueries.albums('recent', true),
+    ...musicQueries.albums("recent", true),
     enabled: hasCompilations,
   });
   const artists = useQuery(musicQueries.artists());
   const playlists = useQuery(musicQueries.playlists());
   const liked = useQuery(musicQueries.liked());
   const mixes = useQuery(musicQueries.mixes());
-  const listening = useQuery(bookQueries.listening());
-  const discovered = useQuery(bookQueries.discover());
-  const podcasts = useQuery(podcastQueries.mine());
-  const radio = useQuery(radioQueries.mine());
+  const isKids = useIsWatchingKids();
+  const stock = useStockedKinds();
+  const hasBooks = stock?.audiobooks === true;
+  const listening = useQuery({ ...bookQueries.listening(), enabled: hasBooks });
+  const discovered = useQuery({ ...bookQueries.discover(), enabled: hasBooks });
+  const podcasts = useQuery({ ...podcastQueries.mine(), enabled: !isKids });
+  const radio = useQuery({ ...radioQueries.mine(), enabled: !isKids && stock?.music === true });
+  const stations = isKids ? undefined : radio.data;
   const mine = (playlists.data ?? []).filter((playlist) => playlist.isMine);
   const shared = (playlists.data ?? []).filter((playlist) => !playlist.isMine);
   const recent = albums.data ?? [];
   const shelved = mixShelvesOf(mixes.data ?? []);
-  const books = stillListening(listening.data ?? []);
-  const episodes = podcasts.data?.continuing ?? [];
+  const books = hasBooks ? stillListening(listening.data ?? []) : [];
+  const areBooksTall = useAudiobookCoverShape(books.map(({ book }) => book)) === "poster";
+  const episodes = isKids ? [] : (podcasts.data?.continuing ?? []);
+  const newest = isKids ? [] : (podcasts.data?.newest ?? []);
   const followed = (artists.data ?? []).filter((artist) => artist.isFavourite);
-  const shelfOf = (kind: 'nextInSeries' | 'upcoming') =>
-    (discovered.data?.shelves ?? []).find((shelf) => shelf.kind === kind)?.books ?? [];
+  const shelfOf = (kind: "nextInSeries" | "upcoming") =>
+    hasBooks
+      ? ((discovered.data?.shelves ?? []).find((shelf) => shelf.kind === kind)?.books ?? [])
+      : [];
 
   const aPlaylist = (playlist: PlaylistSummary) => {
     const ownCover = playlistArtworkUrl(playlist);
@@ -121,7 +132,7 @@ const TheAudioHome = ({
         title={playlist.name}
         detail={
           playlist.isMine || playlist.owner === null
-            ? sayCount('common.count.songs', playlist.entryCount)
+            ? t("common.count.songs", { count: playlist.entryCount })
             : playlist.owner.name
         }
         artwork={ownCover === null ? null : onThisServer(ownCover)}
@@ -141,7 +152,7 @@ const TheAudioHome = ({
       detail={mix.detail}
       artwork={mix.coverUrls[0] ?? null}
       albumIds={mix.coverAlbumIds}
-      standIn={mix.kind === 'radio' || mix.kind === 'station' ? Radio : Sparkles}
+      standIn={mix.kind === "radio" || mix.kind === "station" ? Radio : Sparkles}
       onPress={() => {
         onMix(mix.id);
       }}
@@ -162,7 +173,7 @@ const TheAudioHome = ({
           if (bookId !== null) {
             onBook(bookId);
           } else if (openLibraryId !== null) {
-            onAsk('book', openLibraryId.toString());
+            onAsk("book", openLibraryId.toString());
           }
         }}
       />
@@ -172,7 +183,7 @@ const TheAudioHome = ({
   const quick = [
     <AQuickCard
       key="liked"
-      title={say('common.likedSongs')}
+      title={t("common.likedSongs")}
       artwork={null}
       albumIds={coverAlbumsOf(liked.data ?? [])}
       standIn={Heart}
@@ -239,16 +250,17 @@ const TheAudioHome = ({
       {!albums.isPending && recent.length === 0 && mine.length === 0 && shared.length === 0 ? (
         <ANothingHere
           of={MusicNote}
-          title={say('common.noMusicYet')}
-          detail={say('common.onceAMusicLibraryHasBeen3')}
+          title={t("common.noMusicYet")}
+          detail={t("common.onceAMusicLibraryHasBeen3")}
         />
       ) : null}
 
       {books.length === 0 && episodes.length === 0 ? null : (
-        <AShelf title={say('common.continueListening')}>
+        <AShelf title={t("common.continueListening")}>
           {books.map(({ book, detail }) => (
             <AMusicTile
               key={`book-${book.id}`}
+              isTall={areBooksTall}
               title={book.title}
               detail={detail}
               artwork={book.hasCover ? onThisServer(bookCoverUrl(book.id)) : null}
@@ -274,23 +286,23 @@ const TheAudioHome = ({
       )}
 
       {shelved.madeFor.length === 0 ? null : (
-        <AShelf title={say('common.madeForYou')}>{shelved.madeFor.map(aMix)}</AShelf>
+        <AShelf title={t("common.madeForYou")}>{shelved.madeFor.map(aMix)}</AShelf>
       )}
 
-      {shelfOf('nextInSeries').length === 0 ? null : (
-        <AShelf title={say('common.nextInYourSeries')}>
-          {shelfOf('nextInSeries').map(aDiscoveredBook)}
+      {shelfOf("nextInSeries").length === 0 ? null : (
+        <AShelf title={t("common.nextInYourSeries")}>
+          {shelfOf("nextInSeries").map(aDiscoveredBook)}
         </AShelf>
       )}
 
       {shelved.top.length === 0 ? null : (
-        <AShelf title={say('screens.musicPage.musicHome.yourTopMixes')}>
+        <AShelf title={t("screens.musicPage.musicHome.yourTopMixes")}>
           {shelved.top.map(aMix)}
         </AShelf>
       )}
 
       {recent.length === 0 ? null : (
-        <AShelf title={say('common.recentlyAdded')} onSeeAll={onAllAlbums}>
+        <AShelf title={t("common.recentlyAdded")} onSeeAll={onAllAlbums}>
           {recent.slice(0, RECENT).map((album) => (
             <AMusicTile
               key={album.id}
@@ -311,7 +323,7 @@ const TheAudioHome = ({
 
       {!hasCompilations || (compilations.data ?? []).length === 0 ? null : (
         <AShelf
-          title={say('client.requests.releaseTypeNames.compilations')}
+          title={t("client.requests.releaseTypeNames.compilations")}
           {...(onAllCompilations === undefined ? {} : { onSeeAll: onAllCompilations })}
         >
           {(compilations.data ?? []).slice(0, RECENT).map((album) => (
@@ -332,31 +344,31 @@ const TheAudioHome = ({
       )}
 
       {shelved.stations.length === 0 ? null : (
-        <AShelf title={say('screens.musicPage.musicHome.recommendedStations')}>
+        <AShelf title={t("screens.musicPage.musicHome.recommendedStations")}>
           {shelved.stations.map(aMix)}
         </AShelf>
       )}
 
-      <AShelf title={say('common.yourPlaylists')}>
+      <AShelf title={t("common.yourPlaylists")}>
         <AMusicTile
-          title={say('common.likedSongs')}
-          detail={sayCount('common.count.songs', (liked.data ?? []).length)}
+          title={t("common.likedSongs")}
+          detail={t("common.count.songs", { count: (liked.data ?? []).length })}
           artwork={null}
           albumIds={coverAlbumsOf(liked.data ?? [])}
           onPress={onLiked}
         />
         {mine.map(aPlaylist)}
         <AMusicTile
-          title={say('common.newPlaylist')}
+          title={t("common.newPlaylist")}
           artwork={null}
           standIn={Plus}
           onPress={onMakePlaylist}
         />
       </AShelf>
 
-      {(podcasts.data?.newest ?? []).length === 0 ? null : (
-        <AShelf title={say('common.newEpisodes')}>
-          {(podcasts.data?.newest ?? []).map((episode) => (
+      {newest.length === 0 ? null : (
+        <AShelf title={t("common.newEpisodes")}>
+          {newest.map((episode) => (
             <AMusicTile
               key={episode.key}
               title={episode.title}
@@ -374,15 +386,15 @@ const TheAudioHome = ({
         </AShelf>
       )}
 
-      {shelfOf('upcoming').length === 0 ? null : (
-        <AShelf title={say('server.catalogue.discoverShelves.comingSoon')}>
-          {shelfOf('upcoming').map(aDiscoveredBook)}
+      {shelfOf("upcoming").length === 0 ? null : (
+        <AShelf title={t("server.catalogue.discoverShelves.comingSoon")}>
+          {shelfOf("upcoming").map(aDiscoveredBook)}
         </AShelf>
       )}
 
-      {(radio.data?.favourites ?? []).length === 0 ? null : (
-        <AShelf title={say('common.yourStations')}>
-          {(radio.data?.favourites ?? []).map((station) => (
+      {(stations?.favourites ?? []).length === 0 ? null : (
+        <AShelf title={t("common.yourStations")}>
+          {(stations?.favourites ?? []).map((station) => (
             <AMusicTile
               key={station.key}
               title={station.name}
@@ -398,12 +410,12 @@ const TheAudioHome = ({
       )}
 
       {shared.length === 0 ? null : (
-        <AShelf title={say('common.sharedWithYou')}>{shared.map(aPlaylist)}</AShelf>
+        <AShelf title={t("common.sharedWithYou")}>{shared.map(aPlaylist)}</AShelf>
       )}
     </>
   );
 };
 
-TheAudioHome.displayName = 'TheAudioHome';
+TheAudioHome.displayName = "TheAudioHome";
 
 export { TheAudioHome };

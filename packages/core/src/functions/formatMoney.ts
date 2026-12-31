@@ -1,8 +1,8 @@
 const STEPS: readonly (readonly [number, string])[] = [
-  [1e12, 'T'],
-  [1e9, 'B'],
-  [1e6, 'M'],
-  [1e3, 'K'],
+  [1e12, "T"],
+  [1e9, "B"],
+  [1e6, "M"],
+  [1e3, "K"],
 ];
 
 /**
@@ -16,7 +16,7 @@ const STEPS: readonly (readonly [number, string])[] = [
  * @returns The amount, shortened.
  */
 const formatMoney = (amount: number): string => {
-  const sign = amount < 0 ? '-' : '';
+  const sign = amount < 0 ? "-" : "";
   const size = Math.abs(amount);
   const step = STEPS.find(([from]) => size >= from);
 

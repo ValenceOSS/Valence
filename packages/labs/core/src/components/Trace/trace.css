@@ -1,0 +1,12 @@
+@keyframes v-trace-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+    filter: blur(2px);
+  }
+}
+@keyframes v-trace-fade {
+  from {
+    opacity: 0;
+  }
+}

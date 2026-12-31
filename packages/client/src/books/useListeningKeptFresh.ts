@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { listeningKept } from '@ValenceClient/books/listeningKept';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
+import { useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { listeningKept } from "@ValenceClient/books/listeningKept";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
 
 /**
  * Reads again where somebody is in their audiobooks each time the player keeps their place, so

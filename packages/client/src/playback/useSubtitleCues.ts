@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
-import { isStyledSubtitle } from '@ValenceContracts/functions/isStyledSubtitle';
-import { playbackQueries } from '@ValenceClient/query/playbackQueries';
-import type { SubtitleCue } from '@ValenceClient/playback/fetchSubtitleCues';
-import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
+import { useQuery } from "@tanstack/react-query";
+import { isStyledSubtitle } from "@ValenceContracts/functions/isStyledSubtitle";
+import { playbackQueries } from "@ValenceClient/query/playbackQueries";
+import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
+import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
 
 const NO_CUES: SubtitleCue[] = [];
 
@@ -23,7 +23,7 @@ const NO_CUES: SubtitleCue[] = [];
  * @returns The lines to draw.
  */
 const useSubtitleCues = (mediaId: string, track: SubtitleTrack | null): SubtitleCue[] => {
-  const trackId = track?.id ?? '';
+  const trackId = track?.id ?? "";
   const isStyled = track !== null && isStyledSubtitle(track.format);
   const styled = useQuery({ ...playbackQueries.styledCues(mediaId, trackId), enabled: isStyled });
   const isStyledLate = styled.data === undefined || styled.data === null;

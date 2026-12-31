@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Button,
   ContentUnavailableView,
@@ -10,7 +10,7 @@ import {
   Toolbar,
   ToolbarItem,
   VStack,
-} from '@expo/ui/swift-ui';
+} from "@expo/ui/swift-ui";
 import {
   Animation,
   animation,
@@ -24,22 +24,21 @@ import {
   listStyle,
   navigationBarTitleDisplayMode,
   navigationTitle,
-} from '@expo/ui/swift-ui/modifiers';
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import type { ABookmarksPageProps } from './ABookmarksPage.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+} from "@expo/ui/swift-ui/modifiers";
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import type { ABookmarksPageProps } from "./ABookmarksPage.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   picture: { borderRadius: 4, height: 56, width: 40 },
 });
 
-const PRIMARY = foregroundStyle({ type: 'hierarchical', style: 'primary' });
+const PRIMARY = foregroundStyle({ type: "hierarchical", style: "primary" });
 
-const SECONDARY = foregroundStyle({ type: 'hierarchical', style: 'secondary' });
+const SECONDARY = foregroundStyle({ type: "hierarchical", style: "secondary" });
 
-const FOOTNOTE = font({ textStyle: 'footnote' });
+const FOOTNOTE = font({ textStyle: "footnote" });
 
 /**
  * A book's bookmarks as a page of their own inside the reader's sheet, pushed from the Bookmarks row
@@ -90,12 +89,12 @@ const ABookmarksPage = ({ bookmarks, onBookmark, onRemove }: ABookmarksPageProps
     <Toolbar>
       {bookmarks.length === 0 ? (
         <ContentUnavailableView
-          title={say('common.noBookmarksYet')}
+          title={t("common.noBookmarksYet")}
           systemImage="bookmark"
-          description={say('common.pagesYouBookmarkAppearHere')}
+          description={t("common.pagesYouBookmarkAppearHere")}
           modifiers={[
-            navigationTitle(say('common.bookmarks')),
-            navigationBarTitleDisplayMode('inline'),
+            navigationTitle(t("common.bookmarks")),
+            navigationBarTitleDisplayMode("inline"),
           ]}
         />
       ) : (
@@ -105,10 +104,10 @@ const ABookmarksPage = ({ bookmarks, onBookmark, onRemove }: ABookmarksPageProps
             setPicked(now.map(String));
           }}
           modifiers={[
-            navigationTitle(say('common.bookmarks')),
-            navigationBarTitleDisplayMode('inline'),
-            listStyle('insetGrouped'),
-            environment('editMode', isSelecting ? 'active' : 'inactive'),
+            navigationTitle(t("common.bookmarks")),
+            navigationBarTitleDisplayMode("inline"),
+            listStyle("insetGrouped"),
+            environment("editMode", isSelecting ? "active" : "inactive"),
             animation(Animation.default, isSelecting),
           ]}
         >
@@ -159,7 +158,7 @@ const ABookmarksPage = ({ bookmarks, onBookmark, onRemove }: ABookmarksPageProps
                     onPress={() => {
                       onBookmark(bookmark.id);
                     }}
-                    modifiers={[buttonStyle('plain'), disabled(isSelecting)]}
+                    modifiers={[buttonStyle("plain"), disabled(isSelecting)]}
                   >
                     {row}
                   </Button>
@@ -174,7 +173,7 @@ const ABookmarksPage = ({ bookmarks, onBookmark, onRemove }: ABookmarksPageProps
           <ToolbarItem placement="topBarTrailing">
             <Button
               role="destructive"
-              label={sayCount('common.count.removeBookmarks', chosen.length)}
+              label={t("common.count.removeBookmarks", { count: chosen.length })}
               onPress={() => {
                 onRemove(chosen);
                 pick(false);
@@ -185,7 +184,7 @@ const ABookmarksPage = ({ bookmarks, onBookmark, onRemove }: ABookmarksPageProps
         {bookmarks.length === 0 ? null : (
           <ToolbarItem placement="topBarTrailing">
             <Button
-              label={isPicking ? say('common.done') : say('common.select')}
+              label={isPicking ? t("common.done") : t("common.select")}
               onPress={() => {
                 pick(!isPicking);
               }}
@@ -197,6 +196,6 @@ const ABookmarksPage = ({ bookmarks, onBookmark, onRemove }: ABookmarksPageProps
   );
 };
 
-ABookmarksPage.displayName = 'ABookmarksPage';
+ABookmarksPage.displayName = "ABookmarksPage";
 
 export { ABookmarksPage };

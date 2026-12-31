@@ -1,9 +1,9 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { docsFor } from '@ValenceCore/functions/docsFor';
-import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
-import { Badge } from '@ValenceUI/Badge';
-import type { IndexerReportListProps } from './IndexerReportList.types';
-import { say } from '@ValenceI18n/say';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { docsFor } from "@ValenceCore/functions/docsFor";
+import { HowToFix } from "@ValenceScreens/components/HowToFix/HowToFix";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import type { IndexerReportListProps } from "./IndexerReportList.types";
 
 /**
  * What each indexer said to a search: how many it found and how long it took, or why it could not
@@ -13,15 +13,15 @@ import { say } from '@ValenceI18n/say';
  */
 const IndexerReportList = ({ reports }: IndexerReportListProps) => (
   <ul
-    aria-label={say('screens.adminArea.indexerReportList.whatEachIndexerSaid')}
+    aria-label={t("screens.adminArea.indexerReportList.whatEachIndexerSaid")}
     className="flex flex-wrap gap-2 px-4"
   >
     {reports.map((report) => (
       <li key={report.indexerId} className="flex items-center gap-1.5">
-        <Badge size="sm" tone={report.problem === null ? 'quiet' : 'danger'}>
+        <Badge size="sm" tone={report.problem === null ? "quiet" : "error"}>
           {report.problem === null
             ? `${report.indexerName}: ${report.found.toString()} in ${(report.tookMs / 1000).toFixed(1)}s`
-            : `${report.indexerName}: ${sayAgain(report.problem)}`}
+            : `${report.indexerName}: ${translateMessage(report.problem)}`}
         </Badge>
 
         <HowToFix href={docsFor(report.problemCode)} />
@@ -30,6 +30,6 @@ const IndexerReportList = ({ reports }: IndexerReportListProps) => (
   </ul>
 );
 
-IndexerReportList.displayName = 'IndexerReportList';
+IndexerReportList.displayName = "IndexerReportList";
 
 export { IndexerReportList };

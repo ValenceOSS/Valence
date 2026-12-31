@@ -1,17 +1,17 @@
-import { albumArtworkUrl, fetchAlbum } from '@ValenceClient/music/fetchMusic';
-import { CoverOrigin } from '@ValenceScreens/components/CoverOrigin/CoverOrigin';
-import { takeOffCover } from '@ValenceScreens/music/coverFlight';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
-import { musicMenuFor } from '@ValenceScreens/music/musicMenuFor';
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
-import { isPlayingFrom } from '@ValenceScreens/music/isPlayingFrom';
-import type { MusicAlbum } from '@ValenceContracts/schemas/Music';
-import type { AlbumShelfProps } from './AlbumShelf.types';
+import { albumArtworkUrl, fetchAlbum } from "@ValenceClient/music/fetchMusic";
+import { CoverOrigin } from "@ValenceScreens/components/CoverOrigin/CoverOrigin";
+import { takeOffCover } from "@ValenceScreens/music/coverFlight";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
+import { musicMenuFor } from "@ValenceScreens/music/musicMenuFor";
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import { useCardOrigin } from "@ValenceScreens/linking/useCardOrigin";
+import { isPlayingFrom } from "@ValenceScreens/music/isPlayingFrom";
+import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
+import type { AlbumShelfProps } from "./AlbumShelf.types";
 
 /**
  * The line under an album's name where nobody says otherwise: who it is by and when.
@@ -20,7 +20,7 @@ import type { AlbumShelfProps } from './AlbumShelf.types';
  * @returns The line.
  */
 const byAndWhen = (album: MusicAlbum): string =>
-  [album.year?.toString(), album.artist.name].filter((part) => part !== undefined).join(' · ');
+  [album.year?.toString(), album.artist.name].filter((part) => part !== undefined).join(" · ");
 
 /**
  * A shelf of albums under it, each opening its page or playing straight away — or
@@ -30,7 +30,7 @@ const byAndWhen = (album: MusicAlbum): string =>
  * @param heading - What the albums are.
  * @param albums - The albums.
  * @param detailOf - The line under each album's name.
- * @param layout - A rail to page through, or a grid that wraps, for a page that is only this.
+ * @param layout - A rail to page through, a grid that wraps, or a grid that is the whole page.
  * @param action - Anything to do with the whole shelf, beside its heading.
  */
 const AlbumShelf = ({
@@ -38,7 +38,7 @@ const AlbumShelf = ({
   about,
   albums,
   detailOf = byAndWhen,
-  layout = 'rail',
+  layout = "rail",
   action,
 }: AlbumShelfProps) => {
   const { open } = useMusicNavigation();
@@ -75,18 +75,18 @@ const AlbumShelf = ({
               artwork={<CoverOrigin name={`album:${album.id}`}>{cover}</CoverOrigin>}
               onOpen={() => {
                 takeOffCover(`album:${album.id}`, cover);
-                open({ kind: 'album', id: album.id });
+                open({ kind: "album", id: album.id });
               }}
               menu={musicMenuFor(
-                { kind: 'album', id: album.id },
+                { kind: "album", id: album.id },
                 album.title,
                 player,
                 open,
                 addingTo,
               )}
-              isPlaying={state.isPlaying && isPlayingFrom({ kind: 'album', id: album.id }, state)}
+              isPlaying={state.isPlaying && isPlayingFrom({ kind: "album", id: album.id }, state)}
               onPlay={() => {
-                if (isPlayingFrom({ kind: 'album', id: album.id }, state)) {
+                if (isPlayingFrom({ kind: "album", id: album.id }, state)) {
                   player.toggle();
 
                   return;
@@ -94,7 +94,7 @@ const AlbumShelf = ({
 
                 void fetchAlbum(album.id).then((read) => {
                   player.play(read.tracks, 0, {
-                    source: { kind: 'album', id: album.id, name: album.title },
+                    source: { kind: "album", id: album.id, name: album.title },
                   });
                 });
               }}
@@ -106,6 +106,6 @@ const AlbumShelf = ({
   );
 };
 
-AlbumShelf.displayName = 'AlbumShelf';
+AlbumShelf.displayName = "AlbumShelf";
 
 export { AlbumShelf };

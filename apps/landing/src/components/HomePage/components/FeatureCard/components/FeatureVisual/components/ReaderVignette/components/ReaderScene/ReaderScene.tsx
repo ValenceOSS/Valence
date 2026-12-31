@@ -1,41 +1,41 @@
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
-import { Slider } from '@ValenceUI/Slider';
-import { PAGE_TURN } from '@ValenceCore/tokens/PAGE_TURN';
-import { ReaderChrome } from '@ValenceScreens/components/ReaderChrome/ReaderChrome';
-import { say } from '@ValenceI18n/say';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
-import { nothing } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing';
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { Slider } from "@ValenceUI/Slider";
+import { PAGE_TURN } from "@ValenceCore/tokens/PAGE_TURN";
+import { ReaderChrome } from "@ValenceScreens/components/ReaderChrome/ReaderChrome";
+import { t } from "@ValenceI18n/t";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
+import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
 
 const SPREADS = [
   [
     [
-      '“And a happy new year!”',
-      '“Good afternoon!” said Scrooge.',
-      'His nephew left the room without an angry word, notwithstanding. He stopped at the outer door to bestow the greetings of the season on the clerk.',
+      "“And a happy new year!”",
+      "“Good afternoon!” said Scrooge.",
+      "His nephew left the room without an angry word, notwithstanding. He stopped at the outer door to bestow the greetings of the season on the clerk.",
     ],
     [
-      '“Are there no prisons?” asked Scrooge.',
-      '“Plenty of prisons,” said the gentleman, laying down the pen again.',
-      '“And the Union workhouses?” demanded Scrooge. “Are they still in operation?”',
-    ],
-  ],
-  [
-    [
-      '“Nothing!” Scrooge replied.',
-      '“You wish to be anonymous?”',
-      '“I wish to be left alone,” said Scrooge. “Since you ask me what I wish, gentlemen, that is my answer.”',
-    ],
-    [
-      '“Many can’t go there; and many would rather die.”',
-      'Seeing clearly that it would be useless to pursue their point, the gentlemen withdrew.',
+      "“Are there no prisons?” asked Scrooge.",
+      "“Plenty of prisons,” said the gentleman, laying down the pen again.",
+      "“And the Union workhouses?” demanded Scrooge. “Are they still in operation?”",
     ],
   ],
   [
     [
-      'Meanwhile the fog and darkness thickened so, that people ran about with flaring links, proffering their services to go before horses in carriages.',
+      "“Nothing!” Scrooge replied.",
+      "“You wish to be anonymous?”",
+      "“I wish to be left alone,” said Scrooge. “Since you ask me what I wish, gentlemen, that is my answer.”",
     ],
     [
-      'The ancient tower of a church, whose gruff old bell was always peeping slyly down at Scrooge, became invisible, and struck the hours in the clouds.',
+      "“Many can’t go there; and many would rather die.”",
+      "Seeing clearly that it would be useless to pursue their point, the gentlemen withdrew.",
+    ],
+  ],
+  [
+    [
+      "Meanwhile the fog and darkness thickened so, that people ran about with flaring links, proffering their services to go before horses in carriages.",
+    ],
+    [
+      "The ancient tower of a church, whose gruff old bell was always peeping slyly down at Scrooge, became invisible, and struck the hours in the clouds.",
     ],
   ],
 ] as const;
@@ -68,8 +68,8 @@ const ReaderScene = () => {
           0,
         );
   const shown = interpolate(frame, [...FADES_BACK], [1, 0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
   });
   const turning = TURNS.find((turn) => frame >= turn.at && frame < turn.at + leaves + arrives);
   const sliding =
@@ -106,7 +106,7 @@ const ReaderScene = () => {
           footer={
             <>
               <Slider
-                label={say('screens.bookDialog.howFarThrough')}
+                label={t("screens.bookDialog.howFarThrough")}
                 tone="glass"
                 isSlim
                 value={readTo}
@@ -155,6 +155,6 @@ const ReaderScene = () => {
   );
 };
 
-ReaderScene.displayName = 'ReaderScene';
+ReaderScene.displayName = "ReaderScene";
 
 export { ReaderScene };

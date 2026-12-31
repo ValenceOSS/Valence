@@ -1,5 +1,5 @@
-import { WEBHOOK_ADDRESS_SETTINGS } from '@ValenceContracts/schemas/Webhook';
-import type { WebhookPreset } from '@ValenceContracts/schemas/Webhook';
+import { WEBHOOK_ADDRESS_SETTINGS } from "@ValenceContracts/schemas/Webhook";
+import type { WebhookPreset } from "@ValenceContracts/schemas/Webhook";
 
 /**
  * The address a delivery is posted to: the subscription's own, less the settings Valence moves into

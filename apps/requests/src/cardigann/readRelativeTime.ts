@@ -19,11 +19,11 @@ const UNITS: readonly (readonly [RegExp, number])[] = [
 const readRelativeTime = (text: string, nowMs: number): Date | null => {
   const words = text.toLowerCase();
 
-  if (words.includes('now')) {
+  if (words.includes("now")) {
     return new Date(nowMs);
   }
 
-  const parts = [...words.replace(/,|\bago\b|\band\b/g, ' ').matchAll(/([\d.]+)\s*([^\d\s.]+)/g)];
+  const parts = [...words.replace(/,|\bago\b|\band\b/g, " ").matchAll(/([\d.]+)\s*([^\d\s.]+)/g)];
 
   if (parts.length === 0) {
     return null;
@@ -31,7 +31,7 @@ const readRelativeTime = (text: string, nowMs: number): Date | null => {
 
   let ago = 0;
 
-  for (const [, amount = '', unit = ''] of parts) {
+  for (const [, amount = "", unit = ""] of parts) {
     const length = UNITS.find(([pattern]) => pattern.test(unit))?.[1];
 
     if (length === undefined) {

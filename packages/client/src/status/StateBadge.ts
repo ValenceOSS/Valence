@@ -1,4 +1,4 @@
-import type { StatusTone } from '@ValenceClient/status/StatusTone';
+import type { StatusTone } from "@ValenceClient/status/StatusTone";
 
 type StateBadge = {
   label: string;

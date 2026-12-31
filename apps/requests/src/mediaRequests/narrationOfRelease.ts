@@ -1,4 +1,4 @@
-import type { Narration } from '@ValenceContracts/schemas/MediaRequest';
+import type { Narration } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Which narration of a book a release's name says it is, by a narrator's surname appearing in it as
@@ -13,11 +13,11 @@ const narrationOfRelease = (title: string, narrations: readonly Narration[]): st
     title
       .toLowerCase()
       .split(/[^\p{L}\p{N}']+/u)
-      .filter((word) => word !== ''),
+      .filter((word) => word !== ""),
   );
   const named = narrations.filter((narration) =>
     narration.narrators.some((narrator) => {
-      const surname = narrator.trim().split(/\s+/).at(-1)?.toLowerCase() ?? '';
+      const surname = narrator.trim().split(/\s+/).at(-1)?.toLowerCase() ?? "";
 
       return surname.length > 1 && words.has(surname);
     }),

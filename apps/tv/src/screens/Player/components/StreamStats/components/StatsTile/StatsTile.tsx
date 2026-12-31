@@ -1,7 +1,7 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { StatsTileProps } from './StatsTile.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { StatsTileProps } from "./StatsTile.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * One figure at the head of the stream's statistics, as the web's summary draws them: what it is,
@@ -17,12 +17,12 @@ const StatsTile = ({ label, value }: StatsTileProps) => (
       {label}
     </Text>
     <Text numberOfLines={1} style={[styles.value, value === null && styles.unknown]}>
-      {value ?? '—'}
+      {value ?? "—"}
     </Text>
   </View>
 );
 
-StatsTile.displayName = 'StatsTile';
+StatsTile.displayName = "StatsTile";
 
 const styles = StyleSheet.create({
   tile: {
@@ -32,22 +32,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.sm,
     paddingVertical: tokens.space.xs + 4,
     borderRadius: tokens.radii.md,
-    backgroundColor: 'rgba(255,255,255,0.07)',
+    backgroundColor: "rgba(255,255,255,0.07)",
   },
   label: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 2,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   value: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '700',
-    fontVariant: ['tabular-nums'],
+    fontWeight: "700",
+    fontVariant: ["tabular-nums"],
   },
-  unknown: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontWeight: '400' },
+  unknown: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontWeight: "400" },
 });
 
 export { StatsTile };

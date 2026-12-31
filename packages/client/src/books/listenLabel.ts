@@ -1,5 +1,5 @@
-import type { ListeningProgress } from '@ValenceContracts/schemas/Book';
-import { say } from '@ValenceI18n/say';
+import type { ListeningProgress } from "@ValenceContracts/schemas/Book";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What the button that starts a book playing says: to listen, to carry on where somebody left off,
@@ -10,9 +10,9 @@ import { say } from '@ValenceI18n/say';
  */
 const listenLabel = (place: ListeningProgress | null | undefined): string =>
   place === null || place === undefined
-    ? say('client.books.listenLabel.listen')
+    ? t("client.books.listenLabel.listen")
     : place.isFinished
-      ? say('client.books.listenLabel.listenAgain')
-      : say('common.continueListening');
+      ? t("client.books.listenLabel.listenAgain")
+      : t("common.continueListening");
 
 export { listenLabel };

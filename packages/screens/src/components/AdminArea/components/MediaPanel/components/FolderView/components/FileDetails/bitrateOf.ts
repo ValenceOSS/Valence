@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says how fast a stream's bits go, in kilobits below a megabit a second and in megabits above.
@@ -8,7 +8,7 @@ import { say } from '@ValenceI18n/say';
  */
 const bitrateOf = (kbps: number): string =>
   kbps < 1000
-    ? say('common.valueKbps', { value: kbps.toString() })
-    : say('client.playback.describeRungCost.valueMbps', { value: (kbps / 1000).toFixed(1) });
+    ? t("common.valueKbps", { value: kbps.toString() })
+    : t("client.playback.describeRungCost.valueMbps", { value: (kbps / 1000).toFixed(1) });
 
 export { bitrateOf };

@@ -8,7 +8,7 @@ type ArtworkPart = { season: number; episode: number | null };
  */
 const queryOfPart = (part: ArtworkPart | undefined): string =>
   part === undefined
-    ? ''
+    ? ""
     : `?${new URLSearchParams({
         season: part.season.toString(),
         ...(part.episode === null ? {} : { episode: part.episode.toString() }),

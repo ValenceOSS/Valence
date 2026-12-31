@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { spawnSync } from "node:child_process";
 import {
   copyFileSync,
   existsSync,
@@ -7,30 +7,30 @@ import {
   readFileSync,
   rmSync,
   writeFileSync,
-} from 'node:fs';
-import { tmpdir } from 'node:os';
-import { basename, dirname, extname, join, relative } from 'node:path';
-import { AUDIO_RECIPES, audioClipArguments } from './audioClipArguments';
-import { chapterMarks } from './chapterMarks';
-import { clipArguments } from './clipArguments';
-import { colourOf } from './colourOf';
-import { coverArguments } from './coverArguments';
-import { epubEntries } from './epubEntries';
-import { fillArguments } from './fillArguments';
-import { storedZip } from './storedZip';
-import { taggedCopyArguments } from './taggedCopyArguments';
-import { tagsFromPath } from './tagsFromPath';
-import type { PathTags } from './tagsFromPath';
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, dirname, extname, join, relative } from "node:path";
+import { AUDIO_RECIPES, audioClipArguments } from "./audioClipArguments";
+import { chapterMarks } from "./chapterMarks";
+import { clipArguments } from "./clipArguments";
+import { colourOf } from "./colourOf";
+import { coverArguments } from "./coverArguments";
+import { epubEntries } from "./epubEntries";
+import { fillArguments } from "./fillArguments";
+import { storedZip } from "./storedZip";
+import { taggedCopyArguments } from "./taggedCopyArguments";
+import { tagsFromPath } from "./tagsFromPath";
+import type { PathTags } from "./tagsFromPath";
 
-const say = (line: string): void => {
+const print = (line: string): void => {
   process.stdout.write(`${line}\n`);
 };
 
-const ffmpeg = process.env['VALENCE_FFMPEG'] ?? 'ffmpeg';
+const ffmpeg = process.env["VALENCE_FFMPEG"] ?? "ffmpeg";
 
-const fill = fillArguments(process.argv.slice(2), process.env['INIT_CWD'] ?? process.cwd());
+const fill = fillArguments(process.argv.slice(2), process.env["INIT_CWD"] ?? process.cwd());
 
-if (fill.kind === 'refused') {
+if (fill.kind === "refused") {
   process.stderr.write(`${fill.message}\n`);
   process.exit(1);
 }
@@ -40,7 +40,7 @@ if (fill.cover !== null && !existsSync(fill.cover)) {
   process.exit(1);
 }
 
-const scratch = mkdtempSync(join(tmpdir(), 'valence-library-fill-'));
+const scratch = mkdtempSync(join(tmpdir(), "valence-library-fill-"));
 
 const clips = new Map<string, string>();
 
@@ -52,7 +52,7 @@ const clips = new Map<string, string>();
  * @throws If FFmpeg cannot be run or fails.
  */
 const run = (args: string[], what: string): void => {
-  const outcome = spawnSync(ffmpeg, args, { encoding: 'utf8' });
+  const outcome = spawnSync(ffmpeg, args, { encoding: "utf8" });
 
   if (outcome.error !== undefined) {
     throw new Error(`${ffmpeg} could not be run. Run pnpm ffmpeg:sync, or put ffmpeg on PATH.`);
@@ -100,7 +100,7 @@ const clipFor = (extension: string): string => {
  * @param shape - Whether it is an album's cover or a book's.
  * @returns Where the picture is.
  */
-const coverFor = (name: string, shape: 'album' | 'book'): string => {
+const coverFor = (name: string, shape: "album" | "book"): string => {
   if (fill.cover !== null) {
     return fill.cover;
   }
@@ -127,7 +127,7 @@ const coverTheFolderOf = (file: string): void => {
     return;
   }
 
-  const picture = coverFor(basename(folder), 'album');
+  const picture = coverFor(basename(folder), "album");
   const cover = join(folder, `cover${extname(picture).toLowerCase()}`);
 
   if (!existsSync(cover)) {
@@ -135,7 +135,7 @@ const coverTheFolderOf = (file: string): void => {
   }
 };
 
-const marks = join(scratch, 'chapters.txt');
+const marks = join(scratch, "chapters.txt");
 
 writeFileSync(marks, chapterMarks(fill.seconds, fill.chapters));
 
@@ -148,26 +148,26 @@ writeFileSync(marks, chapterMarks(fill.seconds, fill.chapters));
  * @returns Each tag's name and value, as FFmpeg calls them.
  */
 const tagsOf = (tags: PathTags): [string, string][] => {
-  const named: [string, string][] = [['title', tags.title]];
+  const named: [string, string][] = [["title", tags.title]];
 
   if (tags.artist !== null) {
-    named.push(['artist', tags.artist], ['album_artist', tags.artist]);
+    named.push(["artist", tags.artist], ["album_artist", tags.artist]);
   }
 
   if (tags.album !== null) {
-    named.push(['album', tags.album]);
+    named.push(["album", tags.album]);
   }
 
   if (tags.track !== null) {
-    named.push(['track', tags.track.toString()]);
+    named.push(["track", tags.track.toString()]);
   }
 
   if (tags.year !== null) {
-    named.push(['date', tags.year.toString()]);
+    named.push(["date", tags.year.toString()]);
   }
 
   if (tags.narrator !== null) {
-    named.push(['composer', tags.narrator]);
+    named.push(["composer", tags.narrator]);
   }
 
   return named;
@@ -183,8 +183,8 @@ const make = (file: string): void => {
   const extension = extname(file).slice(1).toLowerCase();
   const tags = tagsFromPath(fill.root, file);
 
-  if (extension === 'epub') {
-    const picture = coverFor(tags.album ?? tags.title, 'book');
+  if (extension === "epub") {
+    const picture = coverFor(tags.album ?? tags.title, "book");
     const pictureExtension = extname(picture).slice(1).toLowerCase();
 
     writeFileSync(
@@ -195,7 +195,7 @@ const make = (file: string): void => {
           author: tags.artist,
           cover: {
             data: readFileSync(picture),
-            mediaType: pictureExtension === 'jpg' ? 'image/jpeg' : `image/${pictureExtension}`,
+            mediaType: pictureExtension === "jpg" ? "image/jpeg" : `image/${pictureExtension}`,
             extension: pictureExtension,
           },
         }),
@@ -216,7 +216,7 @@ const make = (file: string): void => {
     output: file,
     extension,
     tags: [...tagsOf(tags), ...fill.tags],
-    chapters: extension === 'm4b' ? marks : null,
+    chapters: extension === "m4b" ? marks : null,
   });
 
   if (args === null) {
@@ -236,16 +236,16 @@ try {
 
     if (existsSync(file)) {
       kept += 1;
-      say(`kept   ${shown}, which is already there`);
+      print(`kept   ${shown}, which is already there`);
     } else {
       mkdirSync(dirname(file), { recursive: true });
       make(file);
       made += 1;
-      say(`made   ${shown}`);
+      print(`made   ${shown}`);
     }
   }
 
-  say(
+  print(
     `${made.toString()} made and ${kept.toString()} kept in ${fill.root}. Scan the library to see them.`,
   );
 } catch (error) {

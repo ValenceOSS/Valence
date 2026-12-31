@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Host } from '@expo/ui/swift-ui';
-import { requireNativeView } from 'expo';
-import { View } from 'react-native';
-import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
-import { APageColumn } from './components/APageColumn/APageColumn';
-import type { APageScrubberProps, NativePageScrubberProps } from './APageScrubber.types';
+import { useState } from "react";
+import { Host } from "@expo/ui/swift-ui";
+import { requireNativeView } from "expo";
+import { View } from "react-native";
+import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
+import { APageColumn } from "./components/APageColumn/APageColumn";
+import type { APageScrubberProps, NativePageScrubberProps } from "./APageScrubber.types";
 
-const TheColumn = requireNativeView<NativePageScrubberProps>('ValencePageScrubber', 'PageScrubber');
+const TheColumn = requireNativeView<NativePageScrubberProps>("ValencePageScrubber", "PageScrubber");
 
 /**
  * A column of a book's pages to scrub through, drawn by SwiftUI on the system's glass: the page in
@@ -64,6 +64,6 @@ const APageScrubber = ({ onPage, onScrubbing, style, ...rest }: APageScrubberPro
   );
 };
 
-APageScrubber.displayName = 'APageScrubber';
+APageScrubber.displayName = "APageScrubber";
 
 export { APageScrubber };

@@ -1,4 +1,4 @@
-import { rangeOf } from '@ValenceCore/releases/rangeOf';
+import { rangeOf } from "@ValenceCore/releases/rangeOf";
 
 type Episodes = {
   seasons: number[];
@@ -60,8 +60,8 @@ const readEpisodes = (spaced: string): Episodes => {
 
   if (episode?.[1] !== undefined && episode[2] !== undefined) {
     const first = Number(episode[2]);
-    const more = [...(episode[3] ?? '').matchAll(/\d{1,4}/g)].map((found) => Number(found[0]));
-    const isRange = /-/.test(episode[3] ?? '') && more.length === 1;
+    const more = [...(episode[3] ?? "").matchAll(/\d{1,4}/g)].map((found) => Number(found[0]));
+    const isRange = /-/.test(episode[3] ?? "") && more.length === 1;
 
     return {
       ...nothing,
@@ -116,15 +116,15 @@ const readEpisodes = (spaced: string): Episodes => {
   const aired = /\b((?:19|20)\d{2})[ -](0[1-9]|1[0-2])[ -](0[1-9]|[12]\d|3[01])\b/.exec(spaced);
 
   if (aired !== null) {
-    return { ...nothing, airDate: `${aired[1] ?? ''}-${aired[2] ?? ''}-${aired[3] ?? ''}` };
+    return { ...nothing, airDate: `${aired[1] ?? ""}-${aired[2] ?? ""}-${aired[3] ?? ""}` };
   }
 
   const isNumbered =
-    spaced.startsWith('[') ||
+    spaced.startsWith("[") ||
     /\s-\s?E?(?!(?:19|20)\d{2}\b)\d{2,4}\b|\(\d{2,4}-\d{2,4}\)/i.test(spaced);
 
   return isNumbered && !nothing.isCompleteSeries
-    ? { ...nothing, absoluteEpisodes: readAbsolute(spaced.replace(/^\[[^\]]*\]\s*/, '')) }
+    ? { ...nothing, absoluteEpisodes: readAbsolute(spaced.replace(/^\[[^\]]*\]\s*/, "")) }
     : nothing;
 };
 

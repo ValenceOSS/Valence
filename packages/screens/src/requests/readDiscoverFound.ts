@@ -1,7 +1,7 @@
-import { CATALOGUE_BROWSE_KINDS } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { CatalogueSearch } from '@ValenceContracts/schemas/CatalogueTitle';
+import { CATALOGUE_BROWSE_KINDS } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { CatalogueSearch } from "@ValenceContracts/schemas/CatalogueTitle";
 
-const PREFIX = 'found:';
+const PREFIX = "found:";
 
 /**
  * Reads which kind of what a search of Discover found the address is showing, and the words, out
@@ -16,11 +16,11 @@ const readDiscoverFound = (view: string | null): CatalogueSearch | null => {
   }
 
   const rest = view.slice(PREFIX.length);
-  const at = rest.indexOf(':');
+  const at = rest.indexOf(":");
   const kind = CATALOGUE_BROWSE_KINDS.find((candidate) => candidate === rest.slice(0, at));
   const query = rest.slice(at + 1);
 
-  return at === -1 || kind === undefined || query === '' ? null : { kind, query };
+  return at === -1 || kind === undefined || query === "" ? null : { kind, query };
 };
 
 export { readDiscoverFound };

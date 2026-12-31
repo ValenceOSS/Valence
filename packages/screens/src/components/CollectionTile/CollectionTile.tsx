@@ -1,13 +1,13 @@
-import { Button } from '@ValenceUI/Button';
-import { CollectionCover } from '@ValenceScreens/components/CollectionCover/CollectionCover';
-import type { CollectionTileProps } from './CollectionTile.types';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { CollectionCover } from "@ValenceScreens/components/CollectionCover/CollectionCover";
+import type { CollectionTileProps } from "./CollectionTile.types";
+import { t } from "@ValenceI18n/t";
 
 const LIFTS = [
-  'transition-[translate,scale] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-  'hover-hover:group-hover/tile:-translate-y-1 group-active/tile:scale-[0.98]',
-  'motion-reduce:transition-none motion-reduce:hover-hover:group-hover/tile:translate-y-0',
-].join(' ');
+  "transition-[translate,scale] duration-[var(--duration-fast)] ease-[var(--ease-out)]",
+  "hover-hover:group-hover/tile:-translate-y-1 group-active/tile:scale-[0.98]",
+  "motion-reduce:transition-none motion-reduce:hover-hover:group-hover/tile:translate-y-0",
+].join(" ");
 
 /**
  * A collection on a shelf: its cover standing upright among the posters, its name, and how many
@@ -19,13 +19,15 @@ const LIFTS = [
 const CollectionTile = ({ collection, onOpen }: CollectionTileProps) => (
   <div className="group/tile min-w-0">
     <Button
-      variant="bare"
-      size="none"
-      hasTooltip={false}
-      className="flex w-full min-w-0 flex-col items-stretch gap-3 rounded-lg text-start"
+      variant="plain"
+      morph={false}
+      tooltip={false}
+      className="group/press flex h-auto w-full min-w-0 flex-col items-stretch justify-start gap-3 rounded-lg p-0 text-start whitespace-normal focus-visible:[outline:none] [&>.v-btn-text]:contents"
       onClick={onOpen}
     >
-      <span className={`block rounded-lg shadow-[var(--shadow-artwork)] ${LIFTS}`}>
+      <span
+        className={`block rounded-lg shadow-[var(--shadow-artwork)] group-focus-visible/press:[outline:var(--focus-ring)] group-focus-visible/press:outline-offset-[-2px] ${LIFTS}`}
+      >
         <CollectionCover collection={collection} className="w-full" />
       </span>
 
@@ -33,14 +35,14 @@ const CollectionTile = ({ collection, onOpen }: CollectionTileProps) => (
         <span className="truncate text-[0.9375rem] font-semibold tracking-[-0.01em] text-text">
           {collection.name}
         </span>
-        <span className="truncate text-[0.8125rem] text-text-muted">
-          {sayCount('common.count.titles', collection.entryCount)}
+        <span className="truncate text-[0.8125rem] text-muted">
+          {t("common.count.titles", { count: collection.entryCount })}
         </span>
       </span>
     </Button>
   </div>
 );
 
-CollectionTile.displayName = 'CollectionTile';
+CollectionTile.displayName = "CollectionTile";
 
 export { CollectionTile };

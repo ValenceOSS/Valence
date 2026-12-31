@@ -1,8 +1,8 @@
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
-import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
-import { SHOWCASE_COLOURS } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/SHOWCASE_COLOURS';
-import { NOBODYS_COLOUR } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/NOBODYS_COLOUR';
-import type { ShowcaseFaceProps } from './ShowcaseFace.types';
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
+import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
+import { SHOWCASE_COLOURS } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/SHOWCASE_COLOURS";
+import { NOBODYS_COLOUR } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/NOBODYS_COLOUR";
+import type { ShowcaseFaceProps } from "./ShowcaseFace.types";
 
 /**
  * Somebody in the made-up household the landing shows, drawn by the app's own face: their initial
@@ -16,13 +16,13 @@ const ShowcaseFace = ({ name, isLifted = false, className }: ShowcaseFaceProps) 
   <FaceCircle
     name={name}
     colour={SHOWCASE_COLOURS[name] ?? NOBODYS_COLOUR}
-    avatar={{ kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED }}
+    avatar={{ kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED }}
     source=""
     isLifted={isLifted}
     {...(className === undefined ? {} : { className })}
   />
 );
 
-ShowcaseFace.displayName = 'ShowcaseFace';
+ShowcaseFace.displayName = "ShowcaseFace";
 
 export { ShowcaseFace };

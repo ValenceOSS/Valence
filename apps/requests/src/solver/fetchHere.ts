@@ -1,4 +1,4 @@
-import type { PageRequest } from '@ValenceRequests/solver/PageRequest';
+import type { PageRequest } from "@ValenceRequests/solver/PageRequest";
 
 declare const FileReader: new () => {
   result: string | ArrayBuffer | null;
@@ -21,8 +21,8 @@ const fetchHere = async (request: PageRequest): Promise<string> => {
   const response = await fetch(request.url, {
     method: request.method,
     headers: request.headers,
-    credentials: 'include',
-    redirect: 'follow',
+    credentials: "include",
+    redirect: "follow",
     ...(request.body === null ? {} : { body: request.body }),
   });
   const headers: Record<string, string> = {};
@@ -36,10 +36,10 @@ const fetchHere = async (request: PageRequest): Promise<string> => {
     const reader = new FileReader();
 
     reader.onload = () => {
-      resolve(typeof reader.result === 'string' ? reader.result : '');
+      resolve(typeof reader.result === "string" ? reader.result : "");
     };
     reader.onerror = () => {
-      reject(new Error('The answer could not be read'));
+      reject(new Error("The answer could not be read"));
     };
     reader.readAsDataURL(blob);
   });

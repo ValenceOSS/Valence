@@ -1,20 +1,20 @@
-import { useEffect, useRef } from 'react';
-import { isTheDesktopClient, nowWatching } from '@ValenceScreens/desktop/theDesktopShell';
-import { theWatchingStatus } from '@ValenceScreens/playback/theWatchingStatus';
-import { theIdleStatus } from '@ValenceScreens/playback/theIdleStatus';
-import { mayShowOnDiscord } from '@ValenceScreens/playback/mayShowOnDiscord';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import type { LibraryKind, MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { DiscordPresence as DiscordSettings } from '@ValenceContracts/schemas/DiscordPresence';
+import { useEffect, useRef } from "react";
+import { isTheDesktopClient, nowWatching } from "@ValenceScreens/desktop/theDesktopShell";
+import { theWatchingStatus } from "@ValenceScreens/playback/theWatchingStatus";
+import { theIdleStatus } from "@ValenceScreens/playback/theIdleStatus";
+import { mayShowOnDiscord } from "@ValenceScreens/playback/mayShowOnDiscord";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import type { LibraryKind, MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { DiscordPresence as DiscordSettings } from "@ValenceContracts/schemas/DiscordPresence";
 
 const REFRESHED_EVERY = 15;
 
 type DiscordPresence = {
-  media: Pick<MediaSummary, 'id' | 'title'> &
+  media: Pick<MediaSummary, "id" | "title"> &
     Partial<
       Pick<
         MediaSummary,
-        'seriesTitle' | 'seasonNumber' | 'episodeNumber' | 'externalId' | 'posterUrl' | 'libraryId'
+        "seriesTitle" | "seasonNumber" | "episodeNumber" | "externalId" | "posterUrl" | "libraryId"
       >
     > & {
       durationSeconds?: number;
@@ -86,13 +86,13 @@ const useDiscordPresence = ({
     libraryId,
     durationSeconds,
   } = media;
-  const isSeries = typeof seriesTitle === 'string' && seriesTitle !== '';
+  const isSeries = typeof seriesTitle === "string" && seriesTitle !== "";
   const shouldSay =
     isAllowed &&
     isTheDesktopClient() &&
     mayShowOnDiscord(
       {
-        kind: isSeries ? 'episode' : 'film',
+        kind: isSeries ? "episode" : "film",
         isPlaying,
         libraryKind,
         ...(libraryId === undefined ? {} : { libraryId }),

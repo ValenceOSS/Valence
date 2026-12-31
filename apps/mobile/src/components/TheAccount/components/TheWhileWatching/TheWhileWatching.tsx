@@ -1,20 +1,20 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { StyleSheet, View } from 'react-native';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { useHasLinkedServers } from '@ValenceClient/linking/useHasLinkedServers';
-import { useProfileChange } from '@ValenceClient/profiles/useProfileChange';
-import type { ProfileChange } from '@ValenceClient/profiles/ProfileChange';
-import { STILL_WATCHING_CHOICES } from '@ValenceClient/profiles/STILL_WATCHING_CHOICES';
-import { STILL_WATCHING_OFF } from '@ValenceContracts/schemas/StillWatching';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
-import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { StyleSheet, View } from "react-native";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { useHasLinkedServers } from "@ValenceClient/linking/useHasLinkedServers";
+import { useProfileChange } from "@ValenceClient/profiles/useProfileChange";
+import type { ProfileChange } from "@ValenceClient/profiles/ProfileChange";
+import { STILL_WATCHING_CHOICES } from "@ValenceClient/profiles/STILL_WATCHING_CHOICES";
+import { STILL_WATCHING_OFF } from "@ValenceContracts/schemas/StillWatching";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
+import { AControlRow } from "@ValenceMobile/components/AControlRow/AControlRow";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   asks: { gap: 4 },
@@ -23,14 +23,15 @@ const styles = StyleSheet.create({
 
 /**
  * How playback behaves for the profile watching: after how many episodes it asks whether anybody is
- * still watching, whether it plays the best copy a linked server has where there is one, and, where the server can
- * find them, whether it skips intros. Each choice is kept the moment it is made, and one that is not
- * kept says so as the switch goes back.
+ * still watching, whether it plays the best copy a linked server has where there is one, and, where
+ * the server can find them, whether it skips intros. Each choice is kept the moment it is made, and
+ * one that is not kept says so as the switch goes back.
  */
 const TheWhileWatching = () => {
   const colours = useTheColours();
   const change = useProfileChange();
-  const canSkipIntros = useServerHas('playback.skipsIntros') === true;
+  const canShowOnScreen = useServerHas("playback.onScreen") === true;
+  const canSkipIntros = useServerHas("playback.skipsIntros") === true;
   const hasLinkedServers = useHasLinkedServers();
   const asked = useQuery(profileQueries.watching());
   const profile = asked.data ?? null;
@@ -40,7 +41,7 @@ const TheWhileWatching = () => {
     return asked.isPending ? (
       <ASpinner colour={colours.textMuted} />
     ) : (
-      <Words tone="danger">{say('phone.theAccount.theProfile.thatProfileCouldNotBeRead')}</Words>
+      <Words tone="danger">{t("phone.theAccount.theProfile.thatProfileCouldNotBeRead")}</Words>
     );
   }
 
@@ -53,72 +54,73 @@ const TheWhileWatching = () => {
     setRefusal(null);
     void change(chosen).then((isKept) => {
       if (!isKept) {
-        setRefusal(say('common.thoseChangesWereNotSaved'));
+        setRefusal(t("common.thoseChangesWereNotSaved"));
       }
     });
   };
 
   return (
     <>
-      <AGroup title={say('common.playback')}>
+      <AGroup>
         <View style={styles.row}>
           <View style={styles.asks}>
-            <Words>{say('common.askIfYouAreStillWatching')}</Words>
+            <Words>{t("common.askIfYouAreStillWatching")}</Words>
             <Words size="small" tone="muted">
-              {say('phone.theAccount.theProfile.afterThisManyEpisodesPlayBy')}
+              {t("screens.accountArea.short.stillWatching")}
             </Words>
           </View>
 
           <SegmentedRow
-            label={say('common.askIfYouAreStillWatching')}
+            label={t("common.askIfYouAreStillWatching")}
             items={STILL_WATCHING_CHOICES}
             value={
               profile.askStillWatchingAfter === STILL_WATCHING_OFF
-                ? 'off'
+                ? "off"
                 : profile.askStillWatchingAfter.toString()
             }
             onSelect={(chosen) => {
               keep({
-                askStillWatchingAfter: chosen === 'off' ? STILL_WATCHING_OFF : Number(chosen),
+                askStillWatchingAfter: chosen === "off" ? STILL_WATCHING_OFF : Number(chosen),
               });
             }}
+            fills
           />
         </View>
 
         {hasLinkedServers ? (
-          <View style={styles.row}>
-            <View style={styles.asks}>
-              <Words>{say('screens.accountArea.profileSettings.preferTheBestCopy')}</Words>
-              <Words size="small" tone="muted">
-                {say('screens.accountArea.profileSettings.whereALinkedServerHasABetter')}
-              </Words>
-            </View>
-            <Toggle
-              label={say('screens.accountArea.profileSettings.preferTheBestCopy')}
-              isOn={profile.prefersBestCopy}
-              onToggle={(isOn) => {
-                keep({ prefersBestCopy: isOn });
-              }}
-            />
-          </View>
+          <AControlRow
+            title={t("screens.accountArea.profileSettings.preferTheBestCopy")}
+            detail={t("screens.accountArea.profileSettings.whereALinkedServerHasABetter")}
+            label={t("screens.accountArea.profileSettings.preferTheBestCopy")}
+            isOn={profile.prefersBestCopy}
+            onToggle={(isOn) => {
+              keep({ prefersBestCopy: isOn });
+            }}
+          />
         ) : null}
 
         {canSkipIntros ? (
-          <View style={styles.row}>
-            <View style={styles.asks}>
-              <Words>{say('screens.accountArea.profileSettings.skipIntrosAutomatically')}</Words>
-              <Words size="small" tone="muted">
-                {say('screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro')}
-              </Words>
-            </View>
-            <Toggle
-              label={say('screens.accountArea.profileSettings.skipIntrosAutomatically')}
-              isOn={profile.skipsIntros}
-              onToggle={(isOn) => {
-                keep({ skipsIntros: isOn });
-              }}
-            />
-          </View>
+          <AControlRow
+            title={t("screens.accountArea.profileSettings.skipIntrosAutomatically")}
+            detail={t("screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro")}
+            label={t("screens.accountArea.profileSettings.skipIntrosAutomatically")}
+            isOn={profile.skipsIntros}
+            onToggle={(isOn) => {
+              keep({ skipsIntros: isOn });
+            }}
+          />
+        ) : null}
+
+        {canShowOnScreen ? (
+          <AControlRow
+            title={t("common.whosOnScreen")}
+            detail={t("common.whosOnScreen.showWhenPaused")}
+            label={t("common.whosOnScreen")}
+            isOn={profile.showsOnScreen}
+            onToggle={(isOn) => {
+              keep({ showsOnScreen: isOn });
+            }}
+          />
         ) : null}
       </AGroup>
 
@@ -127,6 +129,6 @@ const TheWhileWatching = () => {
   );
 };
 
-TheWhileWatching.displayName = 'TheWhileWatching';
+TheWhileWatching.displayName = "TheWhileWatching";
 
 export { TheWhileWatching };

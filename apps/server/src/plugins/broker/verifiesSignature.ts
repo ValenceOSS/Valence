@@ -1,10 +1,10 @@
-import { createPublicKey, verify } from 'node:crypto';
-import type { KeyObject } from 'node:crypto';
-import { PluginRefusalError } from './PluginRefusalError';
+import { createPublicKey, verify } from "node:crypto";
+import type { KeyObject } from "node:crypto";
+import { PluginRefusalError } from "./PluginRefusalError";
 
 const RAW_ECDSA_LENGTHS = new Set([64, 96, 132]);
 
-const ED25519_SPKI_PREFIX = Buffer.from('302a300506032b6570032100', 'hex');
+const ED25519_SPKI_PREFIX = Buffer.from("302a300506032b6570032100", "hex");
 
 /**
  * Reads a public key given as PEM, or for Ed25519 also as the 32 bytes of the key in hex, which is
@@ -18,15 +18,15 @@ const keyOf = (algorithm: string, publicKey: string): KeyObject => {
   const trimmed = publicKey.trim();
 
   try {
-    return algorithm === 'ed25519' && /^[0-9a-f]{64}$/iu.test(trimmed)
+    return algorithm === "ed25519" && /^[0-9a-f]{64}$/iu.test(trimmed)
       ? createPublicKey({
-          key: Buffer.concat([ED25519_SPKI_PREFIX, Buffer.from(trimmed, 'hex')]),
-          format: 'der',
-          type: 'spki',
+          key: Buffer.concat([ED25519_SPKI_PREFIX, Buffer.from(trimmed, "hex")]),
+          format: "der",
+          type: "spki",
         })
       : createPublicKey(trimmed);
   } catch (error) {
-    throw new PluginRefusalError('That public key could not be read.', { cause: error });
+    throw new PluginRefusalError("That public key could not be read.", { cause: error });
   }
 };
 
@@ -43,24 +43,24 @@ const keyOf = (algorithm: string, publicKey: string): KeyObject => {
  * @returns Whether it verifies.
  */
 const verifiesSignature = async (
-  algorithm: 'ed25519' | 'rsa-sha256' | 'ecdsa-sha256',
+  algorithm: "ed25519" | "rsa-sha256" | "ecdsa-sha256",
   publicKey: string,
   message: string,
   signature: Buffer,
 ): Promise<boolean> => {
   const key = keyOf(algorithm, publicKey);
-  const kind = algorithm === 'ed25519' ? 'ed25519' : algorithm === 'rsa-sha256' ? 'rsa' : 'ec';
+  const kind = algorithm === "ed25519" ? "ed25519" : algorithm === "rsa-sha256" ? "rsa" : "ec";
 
   if (key.asymmetricKeyType !== kind) {
     throw new PluginRefusalError(`That public key is not an ${kind} key.`);
   }
 
-  const check = (dsaEncoding: 'der' | 'ieee-p1363'): Promise<boolean> =>
+  const check = (dsaEncoding: "der" | "ieee-p1363"): Promise<boolean> =>
     new Promise((resolve) => {
       try {
         verify(
-          algorithm === 'ed25519' ? null : 'sha256',
-          Buffer.from(message, 'utf8'),
+          algorithm === "ed25519" ? null : "sha256",
+          Buffer.from(message, "utf8"),
           { key, dsaEncoding },
           signature,
           (error, isValid) => {
@@ -73,10 +73,10 @@ const verifiesSignature = async (
     });
 
   return (
-    (await check('der')) ||
-    (algorithm === 'ecdsa-sha256' &&
+    (await check("der")) ||
+    (algorithm === "ecdsa-sha256" &&
       RAW_ECDSA_LENGTHS.has(signature.length) &&
-      (await check('ieee-p1363')))
+      (await check("ieee-p1363")))
   );
 };
 

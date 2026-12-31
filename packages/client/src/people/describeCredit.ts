@@ -1,6 +1,5 @@
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import type { PersonCredit } from '@ValenceContracts/schemas/CatalogueTitle';
+import { t } from "@ValenceI18n/t";
+import type { PersonCredit } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**
  * Says how somebody is credited on a title, leaving out what the catalogue does not know.
@@ -10,17 +9,17 @@ import type { PersonCredit } from '@ValenceContracts/schemas/CatalogueTitle';
  */
 const describeCredit = (credit: PersonCredit): string | undefined => {
   const episodes =
-    credit.kind !== 'series' || credit.episodeCount === null
+    credit.kind !== "series" || credit.episodeCount === null
       ? null
-      : sayCount('common.count.episodes', credit.episodeCount);
+      : t("common.count.episodes", { count: credit.episodeCount });
 
   if (credit.role === null) {
     return episodes ?? undefined;
   }
 
   return episodes === null
-    ? say('screens.personDialog.asRole', { role: credit.role })
-    : say('screens.personDialog.creditEpisodes', { episodes, role: credit.role });
+    ? t("screens.personDialog.asRole", { role: credit.role })
+    : t("screens.personDialog.creditEpisodes", { episodes, role: credit.role });
 };
 
 export { describeCredit };

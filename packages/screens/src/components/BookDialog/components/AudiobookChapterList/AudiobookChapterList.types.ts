@@ -1,4 +1,4 @@
-import type { AudiobookChapter } from '@ValenceClient/books/audiobookChaptersOf';
+import type { AudiobookChapter } from "@ValenceClient/books/audiobookChaptersOf";
 
 type AudiobookChapterListProps = {
   chapters: readonly AudiobookChapter[];

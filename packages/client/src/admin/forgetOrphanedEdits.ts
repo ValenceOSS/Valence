@@ -1,7 +1,7 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { OrphanOutcomeSchema } from '@ValenceContracts/schemas/OrphanedEdits';
-import type { ForgetOrphanRequest, OrphanOutcome } from '@ValenceContracts/schemas/OrphanedEdits';
-import { say } from '@ValenceI18n/say';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { OrphanOutcomeSchema } from "@ValenceContracts/schemas/OrphanedEdits";
+import type { ForgetOrphanRequest, OrphanOutcome } from "@ValenceContracts/schemas/OrphanedEdits";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Throws away the edits of a title that has gone.
@@ -13,9 +13,9 @@ import { say } from '@ValenceI18n/say';
 const forgetOrphanedEdits = async (request: ForgetOrphanRequest): Promise<OrphanOutcome> =>
   OrphanOutcomeSchema.parse(
     await changeOnServer(
-      '/api/admin/titles/orphans/forget',
-      { method: 'POST', json: request },
-      say('client.admin.fetchCorrections.thatCouldNotBeChanged'),
+      "/api/admin/titles/orphans/forget",
+      { method: "POST", json: request },
+      t("client.admin.fetchCorrections.thatCouldNotBeChanged"),
     ),
   );
 

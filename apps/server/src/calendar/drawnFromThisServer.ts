@@ -1,5 +1,5 @@
-import { cataloguePicturePath } from '@ValenceServer/images/cataloguePicturePath';
-import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
+import { cataloguePicturePath } from "@ValenceServer/images/cataloguePicturePath";
+import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 /**
  * Points an entry's pictures from the catalogue at this server, which keeps them, so a client never

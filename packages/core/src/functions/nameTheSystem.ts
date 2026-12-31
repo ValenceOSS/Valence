@@ -1,21 +1,21 @@
-import type { DeviceSystem } from '@ValenceContracts/schemas/DeviceIdentity';
-import { say } from '@ValenceI18n/say';
+import type { DeviceSystem } from "@ValenceContracts/schemas/DeviceIdentity";
+import { t } from "@ValenceI18n/t";
 
 /* oxlint-disable valence/no-hard-coded-strings -- systems' own product names, which are not translated */
 const SYSTEM_NAMES: Readonly<Record<DeviceSystem, string>> = {
-  ios: 'iOS',
-  ipados: 'iPadOS',
-  android: say('common.android'),
-  macos: 'macOS',
-  windows: say('common.windows'),
-  linux: say('common.linux'),
-  chromeos: 'ChromeOS',
-  tvos: 'tvOS',
-  androidTv: say('common.androidTV'),
-  fireOs: 'Fire OS',
-  webos: 'webOS',
-  tizen: 'Tizen',
-  xbox: say('common.xbox'),
+  ios: "iOS",
+  ipados: "iPadOS",
+  android: t("common.android"),
+  macos: "macOS",
+  windows: t("common.windows"),
+  linux: t("common.linux"),
+  chromeos: "ChromeOS",
+  tvos: "tvOS",
+  androidTv: t("common.androidTV"),
+  fireOs: "Fire OS",
+  webos: "webOS",
+  tizen: "Tizen",
+  xbox: t("common.xbox"),
 };
 /* oxlint-enable valence/no-hard-coded-strings */
 

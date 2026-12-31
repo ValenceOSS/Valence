@@ -3,8 +3,8 @@ import {
   Monitor24k as Monitor4kIcon,
   Monitor2Hd as MonitorHdIcon,
   Monitor2Sd as MonitorSdIcon,
-} from '@keyline-icons/react/fill';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
+} from "@keyline-icons/react/fill";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
 
 /**
  * Picks the solid screen marked with a resolution tier — SD, HD, 2K or 4K — for a rung of the quality
@@ -15,17 +15,17 @@ import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
  */
 const resolutionIconOf = (step: QualityStepId) => {
   switch (step) {
-    case '2160p':
+    case "2160p":
       return Monitor4kIcon;
-    case '1440p':
+    case "1440p":
       return Monitor2kIcon;
-    case '1080p':
-    case '720p':
+    case "1080p":
+    case "720p":
       return MonitorHdIcon;
-    case '480p':
-    case '360p':
-    case '240p':
-    case '144p':
+    case "480p":
+    case "360p":
+    case "240p":
+    case "144p":
       return MonitorSdIcon;
   }
 };

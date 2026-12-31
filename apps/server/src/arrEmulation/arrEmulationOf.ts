@@ -1,14 +1,14 @@
-import { statfs } from 'node:fs/promises';
-import { say } from '@ValenceI18n/say';
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
-import type { ArrAsked, ArrEmulation, ArrKind } from '@ValenceServer/arrEmulation/ArrEmulation';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { MediaRequestAsk } from '@ValenceContracts/schemas/MediaRequest';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
+import { statfs } from "node:fs/promises";
+import { t } from "@ValenceI18n/t";
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
+import type { ArrAsked, ArrEmulation, ArrKind } from "@ValenceServer/arrEmulation/ArrEmulation";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { MediaRequestAsk } from "@ValenceContracts/schemas/MediaRequest";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
 
-const SEERR_GRANTS: readonly Permission[] = ['requests.ask', 'requests.autoApprove'];
+const SEERR_GRANTS: readonly Permission[] = ["requests.ask", "requests.autoApprove"];
 
-const LIBRARY_KIND_OF = { film: 'movies', series: 'shows' } as const;
+const LIBRARY_KIND_OF = { film: "movies", series: "shows" } as const;
 
 /**
  * How much room the disk a library is on has, and how much it holds, where it can be read.
@@ -54,15 +54,15 @@ const arrEmulationOf = (
     sayRequestsChanged,
   } = context;
 
-  const ask = async (asked: Parameters<ArrEmulation['ask']>[0]): Promise<ArrAsked> => {
+  const ask = async (asked: Parameters<ArrEmulation["ask"]>[0]): Promise<ArrAsked> => {
     const { seerr } = await settings.read();
     const account = ((await listUsers?.()) ?? []).find((one) => one.id === seerr.accountId);
 
     if (account === undefined) {
       return {
-        kind: 'refused',
+        kind: "refused",
         status: 403,
-        message: say('server.arrEmulation.chooseTheAccountSeerrAsksAs'),
+        message: t("server.arrEmulation.chooseTheAccountSeerrAsksAs"),
       };
     }
 
@@ -73,35 +73,35 @@ const arrEmulationOf = (
     const wanted: MediaRequestAsk = {
       kind: asked.kind,
       tmdbId: asked.tmdbId,
-      seasons: asked.kind === 'series' ? asked.seasons : null,
+      seasons: asked.kind === "series" ? asked.seasons : null,
       ...(asked.libraryId === undefined ? {} : { libraryId: asked.libraryId }),
       ...(asked.profileId === undefined ? {} : { profileId: asked.profileId }),
     };
     const profile = await profileForAsk(asker, wanted);
 
-    if (profile.kind === 'refused') {
-      return { kind: 'refused', status: profile.status, message: profile.error };
+    if (profile.kind === "refused") {
+      return { kind: "refused", status: profile.status, message: profile.error };
     }
 
     const drafted = await draftFor(asker, wanted, profile.profileId);
 
-    if (drafted.kind === 'refused') {
-      return { kind: 'refused', status: drafted.status, message: drafted.error };
+    if (drafted.kind === "refused") {
+      return { kind: "refused", status: drafted.status, message: drafted.error };
     }
 
     const answer = await throughRequests(
       asker,
       (client) => client.addRequest({ ...drafted.draft, isApproved: true }),
-      ['requests.ask'],
+      ["requests.ask"],
     );
 
-    if (answer.kind !== 'answered') {
-      return { kind: 'refused', status: answer.status, message: answer.error };
+    if (answer.kind !== "answered") {
+      return { kind: "refused", status: answer.status, message: answer.error };
     }
 
     sayOfAsk(answer.value.request, answer.value.isNew, true);
 
-    return { kind: 'asked', request: answer.value.request };
+    return { kind: "asked", request: answer.value.request };
   };
 
   return {
@@ -110,9 +110,9 @@ const arrEmulationOf = (
     profiles: async () => {
       const answer = await requestsClient?.listProfiles();
 
-      return answer?.kind === 'answered'
+      return answer?.kind === "answered"
         ? answer.value
-            .filter((profile) => profile.kind === 'video')
+            .filter((profile) => profile.kind === "video")
             .map((profile) => ({ id: profile.id, name: profile.name }))
         : [];
     },
@@ -130,7 +130,7 @@ const arrEmulationOf = (
     downloads: async () => {
       const answer = await requestsClient?.downloads();
 
-      return answer?.kind === 'answered' ? answer.value.downloads : [];
+      return answer?.kind === "answered" ? answer.value.downloads : [];
     },
     describe: (tmdbId, kind) => describeForRequest(tmdbId, kind),
     filmsHeld: (tmdbIds) => discovery.lookup.films(tmdbIds),
@@ -141,7 +141,7 @@ const arrEmulationOf = (
     withdraw: async (request) => {
       const answer = await requestsClient?.removeRequest(request.id, true);
 
-      if (answer?.kind === 'answered') {
+      if (answer?.kind === "answered") {
         sayRequestsChanged();
       }
     },

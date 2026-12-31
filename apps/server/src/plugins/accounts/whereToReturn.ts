@@ -1,4 +1,4 @@
-import { BACK_IN_THE_APP } from '@ValenceContracts/constants/BACK_IN_THE_APP';
+import { BACK_IN_THE_APP } from "@ValenceContracts/constants/BACK_IN_THE_APP";
 
 /**
  * Whether a character is one a browser drops or reads as a break in an address.
@@ -25,12 +25,12 @@ const whereToReturn = (asked: string | undefined): string => {
   }
 
   return asked !== undefined &&
-    asked.startsWith('/') &&
-    !asked.startsWith('//') &&
-    !asked.includes('\\') &&
+    asked.startsWith("/") &&
+    !asked.startsWith("//") &&
+    !asked.includes("\\") &&
     ![...asked].some(isControl)
     ? asked
-    : '/';
+    : "/";
 };
 
 export { whereToReturn };

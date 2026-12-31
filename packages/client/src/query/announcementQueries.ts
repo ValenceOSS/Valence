@@ -1,7 +1,7 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchAnnouncement } from '@ValenceClient/announcements/fetchAnnouncement';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchAnnouncement } from "@ValenceClient/announcements/fetchAnnouncement";
 
-const ANNOUNCEMENT = ['announcement'] as const;
+const ANNOUNCEMENT = ["announcement"] as const;
 
 /**
  * The announcement up for everybody, read again whenever the socket says it changed and once a
@@ -11,7 +11,7 @@ const ANNOUNCEMENT = ['announcement'] as const;
  */
 const current = () =>
   queryOptions({
-    queryKey: [...ANNOUNCEMENT, 'current'],
+    queryKey: [...ANNOUNCEMENT, "current"],
     queryFn: () => fetchAnnouncement(),
     refetchInterval: 60_000,
   });

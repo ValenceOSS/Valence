@@ -1,25 +1,25 @@
-import { useContext } from 'react';
-import * as RadixTooltip from '@radix-ui/react-tooltip';
-import { tooltipScopeContext } from '@ValenceUI/tooltipScopeContext';
-import { cn } from '@ValenceUI/cn';
-import { Kbd } from '@ValenceUI/Kbd';
-import { usePortalContainer } from '@ValenceUI/usePortalContainer';
-import { windowBarHeight } from '@ValenceUI/windowBarHeight';
-import type { TooltipProps } from './Tooltip.types';
+import { useContext } from "react";
+import * as RadixTooltip from "@radix-ui/react-tooltip";
+import { tooltipScopeContext } from "@ValenceUI/tooltipScopeContext";
+import { cn } from "@ValenceUI/cn";
+import { Kbd } from "@ValenceUI/Kbd";
+import { usePortalContainer } from "@ValenceUI/usePortalContainer";
+import { windowBarHeight } from "@ValenceUI/windowBarHeight";
+import type { TooltipProps } from "./Tooltip.types";
 
 const COLLISION_PADDING = 8;
 
 const DELAY_MILLISECONDS = 450;
 
 const POPUP_MOTION = [
-  'origin-[var(--radix-tooltip-content-transform-origin)]',
-  'data-[state=delayed-open]:animate-in data-[state=closed]:animate-out',
-  'data-[state=delayed-open]:fade-in-0 data-[state=closed]:fade-out-0',
-  'data-[state=delayed-open]:zoom-in-95 data-[state=closed]:zoom-out-95',
-  'duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-  'data-[state=closed]:duration-[var(--duration-leaving)]',
-  'motion-reduce:duration-[var(--duration-instant)]',
-].join(' ');
+  "origin-[var(--radix-tooltip-content-transform-origin)]",
+  "data-[state=delayed-open]:animate-in data-[state=closed]:animate-out",
+  "data-[state=delayed-open]:fade-in-0 data-[state=closed]:fade-out-0",
+  "data-[state=delayed-open]:zoom-in-95 data-[state=closed]:zoom-out-95",
+  "duration-[var(--duration-fast)] ease-[var(--ease-out)]",
+  "data-[state=closed]:duration-[var(--duration-leaving)]",
+  "motion-reduce:duration-[var(--duration-instant)]",
+].join(" ");
 
 /**
  * Names a control for the pointer that has stopped on it, which is how a bar of icons stays
@@ -64,7 +64,7 @@ const Tooltip = ({
   detail,
   keys,
   children,
-  side = 'top',
+  side = "top",
   isDisabled = false,
   isOpen,
   delayMilliseconds = DELAY_MILLISECONDS,
@@ -98,8 +98,8 @@ const Tooltip = ({
           }}
           data-slot="tooltip-content"
           className={cn(
-            'z-50 max-w-[min(32rem,calc(100vw-2rem))] rounded-sm bg-text px-2.5 py-1.5 text-xs font-medium leading-4 text-pretty text-surface',
-            'shadow-[var(--shadow-raised)]',
+            "z-50 max-w-[min(32rem,calc(100vw-2rem))] rounded-sm bg-text px-2.5 py-1.5 text-xs font-medium leading-4 text-pretty text-surface",
+            "shadow-[var(--shadow-raised)]",
             POPUP_MOTION,
           )}
         >
@@ -131,6 +131,6 @@ const Tooltip = ({
   );
 };
 
-Tooltip.displayName = 'Tooltip';
+Tooltip.displayName = "Tooltip";
 
 export { Tooltip };

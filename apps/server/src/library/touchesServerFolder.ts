@@ -1,6 +1,6 @@
-import { realpath } from 'node:fs/promises';
-import { basename, dirname, join, parse, resolve } from 'node:path';
-import { isUnderAny } from '@ValenceServer/library/isUnderAny';
+import { realpath } from "node:fs/promises";
+import { basename, dirname, join, parse, resolve } from "node:path";
+import { isUnderAny } from "@ValenceServer/library/isUnderAny";
 
 /**
  * The real place of a folder, or where it would be if it is not there: the real place of the nearest

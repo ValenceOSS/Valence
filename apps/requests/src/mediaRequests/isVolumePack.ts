@@ -1,5 +1,5 @@
-import { volumeOf } from '@ValenceRequests/mediaRequests/volumeOf';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import { volumeOf } from "@ValenceRequests/mediaRequests/volumeOf";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 const RANGES =
   /\bv(?:ol(?:ume)?s?)?\.?\s*0*(\d{1,3})\s*(?:[-–~]|to|thru)\s*(?:v(?:ol(?:ume)?)?\.?\s*)?0*(\d{1,3})(?!\d)/giu;
@@ -20,10 +20,10 @@ const NOT_A_BOOK =
  */
 const wordsOf = (name: string): string =>
   ` ${name
-    .normalize('NFKD')
-    .replace(/\p{Diacritic}/gu, '')
+    .normalize("NFKD")
+    .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()} `;
 
 /**
@@ -37,7 +37,7 @@ const wordsOf = (name: string): string =>
  * @returns Whether it holds that volume.
  */
 const isVolumePack = (
-  request: Pick<MediaRequestRecord, 'title'>,
+  request: Pick<MediaRequestRecord, "title">,
   releaseTitle: string,
 ): boolean => {
   const wanted = volumeOf(request.title);

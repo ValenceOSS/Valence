@@ -1,11 +1,11 @@
-import { lookup } from 'node:dns/promises';
-import { isIP } from 'node:net';
-import { Readable } from 'node:stream';
-import { isPublicAddress } from '@ValenceCore/network/isPublicAddress';
-import { openPinnedRequest } from '@ValenceCore/network/openPinnedRequest';
-import type { PinnedAnswer, PinnedRequestInit } from '@ValenceCore/network/openPinnedRequest';
-import type { GuardedFetch, GuardedInit } from '@ValenceRequests/network/GuardedFetch';
-import type { GuardFor } from '@ValenceRequests/network/GuardFor';
+import { lookup } from "node:dns/promises";
+import { isIP } from "node:net";
+import { Readable } from "node:stream";
+import { isPublicAddress } from "@ValenceCore/network/isPublicAddress";
+import { openPinnedRequest } from "@ValenceCore/network/openPinnedRequest";
+import type { PinnedAnswer, PinnedRequestInit } from "@ValenceCore/network/openPinnedRequest";
+import type { GuardedFetch, GuardedInit } from "@ValenceRequests/network/GuardedFetch";
+import type { GuardFor } from "@ValenceRequests/network/GuardFor";
 
 type Reach = (url: string, init: GuardedInit) => Promise<Response>;
 
@@ -31,7 +31,7 @@ const reachPlainly: Reach = (url, init) =>
     ...(init.signal === undefined ? {} : { signal: init.signal }),
   });
 
-const METHODS = ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'] as const;
+const METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"] as const;
 
 const REDIRECTS = new Set([301, 302, 303, 307, 308]);
 
@@ -41,8 +41,8 @@ const MOST_REDIRECTS = 5;
 
 const openOnThePublicInternet: Open = (address, init, signal, allowsPrivateNetwork) =>
   openPinnedRequest(address, init, {
-    hosts: 'any',
-    userAgent: 'Valence-Requests',
+    hosts: "any",
+    userAgent: "Valence-Requests",
     followRedirects: false,
     allowsHttp: true,
     allowsAnyPort: true,
@@ -65,7 +65,7 @@ const isOnPrivateNetwork = async (
   host: string,
   addressesOf: (hostname: string) => Promise<string[]>,
 ): Promise<boolean> => {
-  const hostname = URL.parse(`http://${host}`)?.hostname.replace(/^\[(.*)\]$/, '$1') ?? '';
+  const hostname = URL.parse(`http://${host}`)?.hostname.replace(/^\[(.*)\]$/, "$1") ?? "";
   const addresses = isIP(hostname) === 0 ? await addressesOf(hostname).catch(() => []) : [hostname];
 
   return addresses.length > 0 && addresses.every((address) => !isPublicAddress(address));
@@ -93,14 +93,14 @@ const createGuardedFetch =
   (trustedHosts): GuardedFetch => {
     const trusted = new Set(trustedHosts.map((host) => host.toLowerCase()));
     const trustedNames = new Set(
-      trustedHosts.map((host) => URL.parse(`http://${host}`)?.hostname.toLowerCase() ?? ''),
+      trustedHosts.map((host) => URL.parse(`http://${host}`)?.hostname.toLowerCase() ?? ""),
     );
     let onPrivateNetwork: Promise<boolean> | null = null;
 
     const isConfigured = (parsed: URL): boolean =>
       trusted.has(parsed.host.toLowerCase()) ||
-      (parsed.protocol === 'https:' &&
-        parsed.port === '' &&
+      (parsed.protocol === "https:" &&
+        parsed.port === "" &&
         trustedNames.has(parsed.hostname.toLowerCase()));
 
     const isHomeServer = (): Promise<boolean> => {
@@ -113,17 +113,17 @@ const createGuardedFetch =
 
     return async (url, init) => {
       let current = url;
-      let method = init.method ?? 'GET';
+      let method = init.method ?? "GET";
       let body = init.body;
 
       for (let hop = 0; hop <= MOST_REDIRECTS; hop += 1) {
         const parsed = URL.parse(current);
 
         if (parsed === null) {
-          throw new TypeError('That is not an address');
+          throw new TypeError("That is not an address");
         }
 
-        const asked = { ...init, method, body, redirect: 'manual' as const };
+        const asked = { ...init, method, body, redirect: "manual" as const };
         let response: Response;
 
         if (isConfigured(parsed)) {
@@ -132,7 +132,7 @@ const createGuardedFetch =
           const known = METHODS.find((one) => one === method.toUpperCase());
 
           if (known === undefined) {
-            throw new TypeError('That method is not one to make');
+            throw new TypeError("That method is not one to make");
           }
 
           const answer = await open(
@@ -157,12 +157,12 @@ const createGuardedFetch =
               headers: answer.headers,
             },
           );
-          Object.defineProperty(response, 'url', { value: answer.url.toString() });
+          Object.defineProperty(response, "url", { value: answer.url.toString() });
         }
 
-        const location = response.headers.get('location');
+        const location = response.headers.get("location");
 
-        if (init.redirect === 'manual' || location === null || !REDIRECTS.has(response.status)) {
+        if (init.redirect === "manual" || location === null || !REDIRECTS.has(response.status)) {
           return response;
         }
 
@@ -172,14 +172,14 @@ const createGuardedFetch =
 
         if (
           response.status === 303 ||
-          ((response.status === 301 || response.status === 302) && method.toUpperCase() === 'POST')
+          ((response.status === 301 || response.status === 302) && method.toUpperCase() === "POST")
         ) {
-          method = 'GET';
+          method = "GET";
           body = undefined;
         }
       }
 
-      throw new Error('That went through too many redirects');
+      throw new Error("That went through too many redirects");
     };
   };
 

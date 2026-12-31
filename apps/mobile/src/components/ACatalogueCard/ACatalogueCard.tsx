@@ -1,12 +1,12 @@
-import { useQuery } from '@tanstack/react-query';
-import { byMediaId } from '@ValenceClient/playback/watchProgress';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { isTitleWatched } from '@ValenceClient/requests/isTitleWatched';
-import { describeStanding } from '@ValenceClient/requests/describeStanding';
-import { APoster } from '@ValenceMobile/components/APoster/APoster';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { pictureOnThisServer } from '@ValenceMobile/platform/pictureOnThisServer';
-import type { ACatalogueCardProps } from './ACatalogueCard.types';
+import { useQuery } from "@tanstack/react-query";
+import { byMediaId } from "@ValenceClient/playback/watchProgress";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { isTitleWatched } from "@ValenceClient/requests/isTitleWatched";
+import { describeStanding } from "@ValenceClient/requests/describeStanding";
+import { APoster } from "@ValenceMobile/components/APoster/APoster";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
+import type { ACatalogueCardProps } from "./ACatalogueCard.types";
 
 /**
  * Something from the catalogue, as a poster saying whether it is here or asked for already.
@@ -40,6 +40,6 @@ const ACatalogueCard = ({ title, onAsk, wide }: ACatalogueCardProps) => {
   );
 };
 
-ACatalogueCard.displayName = 'ACatalogueCard';
+ACatalogueCard.displayName = "ACatalogueCard";
 
 export { ACatalogueCard };

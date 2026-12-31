@@ -1,4 +1,4 @@
-import type { VideoCodec } from '@ValenceContracts/schemas/MediaItem';
+import type { VideoCodec } from "@ValenceContracts/schemas/MediaItem";
 
 type EncodeBitrateOptions = {
   sourceBitrateKbps: number;
@@ -27,7 +27,7 @@ const PIXEL_EXPONENT = 0.75;
  * @returns The dimension, or null where it cannot be used.
  */
 const usableSize = (value: number | null | undefined): number | null =>
-  typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null;
+  typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null;
 
 const EFFICIENCY: Partial<Record<VideoCodec, number>> = {
   hevc: 0.6,

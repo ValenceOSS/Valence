@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { aMediaRequest } from '@ValenceClient/testing/aMediaRequest';
-import { aRequestItem } from '@ValenceClient/testing/aRequestItem';
-import { seasonsOfTitle } from './seasonsOfTitle';
-import type { TitleFile } from '@ValenceContracts/schemas/AdminCatalogue';
+import { describe, expect, it } from "vitest";
+import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
+import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
+import { seasonsOfTitle } from "./seasonsOfTitle";
+import type { TitleFile } from "@ValenceContracts/schemas/AdminCatalogue";
 
 /**
  * An episode file the library holds.
@@ -24,14 +24,14 @@ const aFile = (season: number, episode: number, lastEpisode: number | null = nul
   addedAt: null,
 });
 
-describe('seasonsOfTitle', () => {
-  it('lists each season the catalogue, the library or the request knows, specials first', () => {
+describe("seasonsOfTitle", () => {
+  it("lists each season the catalogue, the library or the request knows, specials first", () => {
     const seasons = seasonsOfTitle(
       null,
       [aFile(2, 1)],
       [
-        { season: 1, episodeCount: 2, firstAired: null, standing: 'askable' },
-        { season: 0, episodeCount: 1, firstAired: null, standing: 'askable' },
+        { season: 1, episodeCount: 2, firstAired: null, standing: "askable" },
+        { season: 0, episodeCount: 1, firstAired: null, standing: "askable" },
       ],
     );
 
@@ -40,40 +40,40 @@ describe('seasonsOfTitle', () => {
       [1, 2],
       [2, 1],
     ]);
-    expect(seasons[2]?.episodes[0]?.part).toBe('library');
-    expect(seasons[2]?.episodes[0]?.path).toBeTypeOf('string');
-    expect(seasons[1]?.episodes[0]).toMatchObject({ part: 'notAsked', path: null });
+    expect(seasons[2]?.episodes[0]?.part).toBe("library");
+    expect(seasons[2]?.episodes[0]?.path).toBeTypeOf("string");
+    expect(seasons[1]?.episodes[0]).toMatchObject({ part: "notAsked", path: null });
   });
 
-  it('says where each episode asked for stands, and whether its season is followed', () => {
+  it("says where each episode asked for stands, and whether its season is followed", () => {
     const request = aMediaRequest({
-      kind: 'series',
+      kind: "series",
       items: [
-        aRequestItem({ id: 'a', season: 1, episode: 1, state: 'downloading', title: 'One' }),
-        aRequestItem({ id: 'b', season: 1, episode: 2, state: 'wanted', isFollowed: false }),
+        aRequestItem({ id: "a", season: 1, episode: 1, state: "downloading", title: "One" }),
+        aRequestItem({ id: "b", season: 1, episode: 2, state: "wanted", isFollowed: false }),
       ],
     });
     const [season] = seasonsOfTitle(request, [], []);
 
     expect(season).toMatchObject({ season: 1, isAsked: true, isFollowed: true });
     expect(season?.episodes).toMatchObject([
-      { episode: 1, title: 'One', part: 'downloading', itemId: 'a' },
-      { episode: 2, part: 'notFollowed', itemId: 'b' },
+      { episode: 1, title: "One", part: "downloading", itemId: "a" },
+      { episode: 2, part: "notFollowed", itemId: "b" },
     ]);
   });
 
-  it('counts a double episode as both, with its one file', () => {
+  it("counts a double episode as both, with its one file", () => {
     const [season] = seasonsOfTitle(null, [aFile(1, 1, 2)], []);
 
     expect(season?.episodes.map((one) => one.path)).toEqual([
-      '/media/Show/Season 1/1.mkv',
-      '/media/Show/Season 1/1.mkv',
+      "/media/Show/Season 1/1.mkv",
+      "/media/Show/Season 1/1.mkv",
     ]);
   });
 
-  it('lists anime by its cours, each episode numbered from the first', () => {
+  it("lists anime by its cours, each episode numbered from the first", () => {
     const request = aMediaRequest({
-      kind: 'series',
+      kind: "series",
       anime: {
         anilistId: null,
         malId: null,
@@ -81,7 +81,7 @@ describe('seasonsOfTitle', () => {
         cours: [
           {
             cour: 1,
-            name: 'Show',
+            name: "Show",
             names: [],
             anilistId: null,
             malId: null,
@@ -91,7 +91,7 @@ describe('seasonsOfTitle', () => {
           },
           {
             cour: 2,
-            name: 'Show Second Arc',
+            name: "Show Second Arc",
             names: [],
             anilistId: null,
             malId: null,
@@ -105,19 +105,26 @@ describe('seasonsOfTitle', () => {
           { season: 1, episode: 1, absolute: 1, cour: 1 },
           { season: 1, episode: 2, absolute: 2, cour: 2 },
         ],
-        courSource: 'anilist',
+        courSource: "anilist",
         groupId: null,
         groups: [],
         films: [],
       },
-      items: [aRequestItem({ season: 1, episode: 2, cour: 2, absolute: 2, state: 'wanted' })],
+      items: [aRequestItem({ season: 1, episode: 2, cour: 2, absolute: 2, state: "wanted" })],
     });
-    const cours = seasonsOfTitle(request, [aFile(1, 1)], []);
+    const matchedTo = { title: "Another Show", year: 2024 };
+    const cours = seasonsOfTitle(
+      request,
+      [aFile(1, 1)],
+      [{ season: 1, episodeCount: 1, firstAired: null, standing: "library", matchedTo }],
+    );
+
+    expect(cours.map((one) => one.matchedTo)).toEqual([undefined, matchedTo, undefined]);
 
     expect(cours.map((one) => [one.season, one.name])).toEqual([
       [0, null],
-      [1, 'Show'],
-      [2, 'Show Second Arc'],
+      [1, "Show"],
+      [2, "Show Second Arc"],
     ]);
     expect(cours[2]).toMatchObject({
       span: {
@@ -128,8 +135,8 @@ describe('seasonsOfTitle', () => {
         lastAbsolute: 2,
       },
       isAsked: true,
-      episodes: [{ episode: 2, aired: { season: 1, episode: 2 }, part: 'queued' }],
+      episodes: [{ episode: 2, aired: { season: 1, episode: 2 }, part: "queued" }],
     });
-    expect(cours[1]?.episodes[0]).toMatchObject({ episode: 1, part: 'library' });
+    expect(cours[1]?.episodes[0]).toMatchObject({ episode: 1, part: "library" });
   });
 });

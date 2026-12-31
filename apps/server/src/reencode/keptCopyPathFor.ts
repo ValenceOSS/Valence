@@ -1,10 +1,10 @@
-import { basename, dirname, extname, join } from 'node:path';
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import { KEPT_COPY_MARK } from '@ValenceServer/library/isKeptCopy';
-import { readStackPart } from '@ValenceServer/library/naming/readStackPart';
-import { reencodePathsFor } from './reencodePathsFor';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
+import { basename, dirname, extname, join } from "node:path";
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import { KEPT_COPY_MARK } from "@ValenceServer/library/isKeptCopy";
+import { readStackPart } from "@ValenceServer/library/naming/readStackPart";
+import { reencodePathsFor } from "./reencodePathsFor";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
 
 type KeptCopyPath = {
   directory: string;
@@ -15,7 +15,7 @@ type KeptCopyPathOptions = {
   libraryPath: string;
   originalPath: string;
   requestId: string;
-  item: Pick<MediaItem, 'width' | 'height' | 'videoCodec'>;
+  item: Pick<MediaItem, "width" | "height" | "videoCodec">;
   settings: ReencodeSettings;
   isSplit?: boolean;
 };
@@ -28,7 +28,7 @@ type KeptCopyPathOptions = {
  * @param settings - What was asked for.
  * @returns The rung's name, such as 1080p.
  */
-const rungOf = (item: Pick<MediaItem, 'width' | 'height'>, settings: ReencodeSettings): string => {
+const rungOf = (item: Pick<MediaItem, "width" | "height">, settings: ReencodeSettings): string => {
   const asked = QUALITY_STEPS.find((step) => step.id === settings.quality);
 
   if (asked !== undefined && item.height > asked.maxHeight) {
@@ -65,12 +65,12 @@ const keptCopyPathFor = ({
   const ownExtension = extname(originalPath).slice(1);
   const extension = settings.container ?? ownExtension;
 
-  if (settings.placement !== 'beside') {
+  if (settings.placement !== "beside") {
     const { directory } = reencodePathsFor(libraryPath, originalPath, requestId);
 
     return {
       directory,
-      output: `${directory}/${requestId}${extension === '' ? '' : `.${extension}`}`,
+      output: `${directory}/${requestId}${extension === "" ? "" : `.${extension}`}`,
     };
   }
 
@@ -79,7 +79,7 @@ const keptCopyPathFor = ({
   const stem = isSplit ? (readStackPart(basename(originalPath))?.name ?? ownStem) : ownStem;
   const codec = (settings.videoCodec ?? item.videoCodec).toUpperCase();
   const bitrate =
-    settings.maxBitrateKbps === undefined ? '' : ` ${settings.maxBitrateKbps.toString()}kbps`;
+    settings.maxBitrateKbps === undefined ? "" : ` ${settings.maxBitrateKbps.toString()}kbps`;
   const mark = KEPT_COPY_MARK.slice(0, -1);
 
   return {

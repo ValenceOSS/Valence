@@ -1,6 +1,7 @@
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { SignInATelevision } from '@ValenceMobile/components/TheAccount/components/TheDevices/components/SignInATelevision/SignInATelevision';
-import type { ATelevisionToSignInProps } from './ATelevisionToSignIn.types';
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { SignInATelevision } from "@ValenceMobile/components/TheAccount/components/TheDevices/components/SignInATelevision/SignInATelevision";
+import { t } from "@ValenceI18n/t";
+import type { ATelevisionToSignInProps } from "./ATelevisionToSignIn.types";
 
 /**
  * Signing in the television whose code was scanned with the phone's camera, opened straight from
@@ -11,11 +12,11 @@ import type { ATelevisionToSignInProps } from './ATelevisionToSignIn.types';
  * @param onBack - Told somebody is done with it.
  */
 const ATelevisionToSignIn = ({ code, askedFrom, onBack }: ATelevisionToSignInProps) => (
-  <Screen scrolls onBack={onBack}>
+  <Screen scrolls onBack={onBack} title={t("common.signInATelevision")}>
     <SignInATelevision startsWith={code} askedFrom={askedFrom} />
   </Screen>
 );
 
-ATelevisionToSignIn.displayName = 'ATelevisionToSignIn';
+ATelevisionToSignIn.displayName = "ATelevisionToSignIn";
 
 export { ATelevisionToSignIn };

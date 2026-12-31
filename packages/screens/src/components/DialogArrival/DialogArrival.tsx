@@ -1,5 +1,5 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import type { DialogArrivalProps } from './DialogArrival.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import type { DialogArrivalProps } from "./DialogArrival.types";
 
 /**
  * Fades a dialog's content in as it opens, under the headline and sections rising in their turn, so
@@ -16,7 +16,7 @@ const DialogArrival = ({ children, className }: DialogArrivalProps) => {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: prefersReducedMotion === true ? 0 : 0.35, ease: 'easeOut' }}
+      transition={{ duration: prefersReducedMotion === true ? 0 : 0.35, ease: "easeOut" }}
       className={className}
     >
       {children}
@@ -24,6 +24,6 @@ const DialogArrival = ({ children, className }: DialogArrivalProps) => {
   );
 };
 
-DialogArrival.displayName = 'DialogArrival';
+DialogArrival.displayName = "DialogArrival";
 
 export { DialogArrival };

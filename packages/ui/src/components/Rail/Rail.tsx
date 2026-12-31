@@ -1,51 +1,52 @@
-import { Children, useState } from 'react';
-import type { UIEvent } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
+import { Children, useState } from "react";
+import type { UIEvent } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
 import {
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
-} from '@keyline-icons/react';
-import { cn } from '@ValenceUI/cn';
-import { RAIL } from '@ValenceUI/tokens/rail';
+} from "@keyline-icons/react";
+import { cn } from "@ValenceUI/cn";
+import { RAIL } from "@ValenceUI/tokens/rail";
 import {
   bounceSpring,
   groupVariants,
   revealVariants,
   stillTransition,
-} from '@ValenceUI/animations/reveal';
-import { usePagedScroller } from '@ValenceUI/usePagedScroller';
-import { snapRowContext } from '@ValenceUI/snapRowContext';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Link } from '@ValenceUI/Link';
-import type { RailProps } from './Rail.types';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceUI/animations/reveal";
+import { usePagedScroller } from "@ValenceUI/usePagedScroller";
+import { snapRowContext } from "@ValenceUI/snapRowContext";
+import { FormattedNumber } from "@ValenceUI/FormattedNumber";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { Link } from "@ValenceUI/Link";
+import type { RailProps } from "./Rail.types";
+import { t } from "@ValenceI18n/t";
 
-const TOKENS = ['[--rail-gap:1rem] [--rail-peek:0rem]', RAIL.lane].join(' ');
+const TOKENS = ["[--rail-gap:1rem] [--rail-peek:0rem]", RAIL.lane].join(" ");
 
 const PER = {
-  wide: '[--rail-per:2] sm:[--rail-per:2] md:[--rail-per:3] lg:[--rail-per:4] xl:[--rail-per:5] min-[1920px]:[--rail-per:6] min-[2560px]:[--rail-per:7] min-[3200px]:[--rail-per:8]',
+  wide: "[--rail-per:2] sm:[--rail-per:2] md:[--rail-per:3] lg:[--rail-per:4] xl:[--rail-per:5] min-[1920px]:[--rail-per:6] min-[2560px]:[--rail-per:7] min-[3200px]:[--rail-per:8]",
+  big: "[--rail-per:1] sm:[--rail-per:2] lg:[--rail-per:3] min-[1920px]:[--rail-per:4] min-[2560px]:[--rail-per:5] min-[3200px]:[--rail-per:6]",
   portrait:
-    '[--rail-per:3] @md:[--rail-per:4] @2xl:[--rail-per:5] @4xl:[--rail-per:7] @6xl:[--rail-per:9] @[120rem]:[--rail-per:11] @[160rem]:[--rail-per:13] @[200rem]:[--rail-per:16]',
+    "[--rail-per:3] @md:[--rail-per:4] @2xl:[--rail-per:5] @4xl:[--rail-per:7] @6xl:[--rail-per:9] @[120rem]:[--rail-per:11] @[160rem]:[--rail-per:13] @[200rem]:[--rail-per:16]",
   compact:
-    '[--rail-per:4] @md:[--rail-per:6] @2xl:[--rail-per:8] @4xl:[--rail-per:11] @6xl:[--rail-per:14] @[120rem]:[--rail-per:17] @[160rem]:[--rail-per:21] @[200rem]:[--rail-per:25]',
+    "[--rail-per:4] @md:[--rail-per:6] @2xl:[--rail-per:8] @4xl:[--rail-per:11] @6xl:[--rail-per:14] @[120rem]:[--rail-per:17] @[160rem]:[--rail-per:21] @[200rem]:[--rail-per:25]",
   large:
-    '[--rail-per:2] @md:[--rail-per:3] @2xl:[--rail-per:4] @4xl:[--rail-per:5] @5xl:[--rail-per:6] @6xl:[--rail-per:7] @[90rem]:[--rail-per:8] @[120rem]:[--rail-per:11] @[160rem]:[--rail-per:15] @[200rem]:[--rail-per:19]',
+    "[--rail-per:2] @md:[--rail-per:3] @2xl:[--rail-per:4] @4xl:[--rail-per:5] @5xl:[--rail-per:6] @6xl:[--rail-per:7] @[90rem]:[--rail-per:8] @[120rem]:[--rail-per:11] @[160rem]:[--rail-per:15] @[200rem]:[--rail-per:19]",
   poster:
-    '[--rail-per:3] sm:[--rail-per:4] md:[--rail-per:5] lg:[--rail-per:6] xl:[--rail-per:8] 2xl:[--rail-per:9] min-[1920px]:[--rail-per:10] min-[2560px]:[--rail-per:12] min-[3200px]:[--rail-per:14]',
+    "[--rail-per:3] sm:[--rail-per:4] md:[--rail-per:5] lg:[--rail-per:6] xl:[--rail-per:8] 2xl:[--rail-per:9] min-[1920px]:[--rail-per:10] min-[2560px]:[--rail-per:12] min-[3200px]:[--rail-per:14]",
   banner:
-    '[--rail-per:1] @xl:[--rail-per:2] @4xl:[--rail-per:3] @6xl:[--rail-per:4] @[110rem]:[--rail-per:5]',
+    "[--rail-per:1] @xl:[--rail-per:2] @4xl:[--rail-per:3] @6xl:[--rail-per:4] @[110rem]:[--rail-per:5]",
   library:
-    '[--rail-per:2] sm:[--rail-per:3] md:[--rail-per:4] lg:[--rail-per:5] xl:[--rail-per:7] 2xl:[--rail-per:8] min-[1920px]:[--rail-per:9] min-[2560px]:[--rail-per:11] min-[3200px]:[--rail-per:13]',
+    "[--rail-per:2] sm:[--rail-per:3] md:[--rail-per:4] lg:[--rail-per:5] xl:[--rail-per:7] 2xl:[--rail-per:8] min-[1920px]:[--rail-per:9] min-[2560px]:[--rail-per:11] min-[3200px]:[--rail-per:13]",
 } as const;
 
 const FITTED = [
-  '[&>*]:w-[calc((100%-var(--rail-peek)-(var(--rail-per)-1)*var(--rail-gap))/var(--rail-per))]',
-  '[&>*]:shrink-0 [&>*]:snap-start',
-].join(' ');
+  "[&>*]:w-[calc((100%-var(--rail-peek)-(var(--rail-per)-1)*var(--rail-gap))/var(--rail-per))]",
+  "[&>*]:shrink-0 [&>*]:snap-start",
+].join(" ");
 
-const LANE = 'px-[var(--rail-lane)] scroll-px-[var(--rail-lane)]';
+const LANE = "px-[var(--rail-lane)] scroll-px-[var(--rail-lane)]";
 
 const VIEWED = { once: true, amount: 0.15 } as const;
 
@@ -81,6 +82,8 @@ const LEAD_SCREENS = 2;
  * @param about - One line under the title saying what the row is and why it is there.
  * @param tag - A small label beside the title, such as where the row's cards come from.
  * @param action - A control for the right of the title bar, such as a way to see everything.
+ * @param cards - How large each card stands, and so how many fit to a row: film artwork lying
+ *   flat, the same drawn bigger with fewer to a row, or one of the upright and square shapes.
  * @param onOpenTitle - Told when the title was pressed, where the row leads somewhere fuller.
  * @param titleHref - The address the title leads to, which makes it a link that can also be opened in
  *   a tab of its own; told to `onOpenTitle` when it is simply clicked.
@@ -114,12 +117,12 @@ const Rail = ({
   onOpenTitle,
   titleHref,
   sizesCards = false,
-  cards = 'wide',
+  cards = "wide",
   hasArrows = true,
-  turns = 'arrows',
-  arrowSize = 'lg',
+  turns = "arrows",
+  arrowSize = "lg",
   isTitleHidden = false,
-  look = 'title',
+  look = "title",
   className,
 }: RailProps) => {
   const every = Children.toArray(children);
@@ -153,8 +156,8 @@ const Rail = ({
   return (
     <section
       className={cn(
-        'group/rail flex flex-col gap-3',
-        sizesCards ? cn('@container', TOKENS) : '',
+        "group/rail flex flex-col gap-3",
+        sizesCards ? cn("@container", TOKENS) : "",
         className,
       )}
       aria-label={title}
@@ -166,17 +169,17 @@ const Rail = ({
         viewport={VIEWED}
         transition={prefersReducedMotion === true ? stillTransition : bounceSpring}
         className={cn(
-          'relative z-10 flex items-end justify-between gap-4',
-          sizesCards ? (hasArrows ? 'px-[var(--rail-lane)]' : '') : 'px-1',
-          isTitleHidden ? 'sr-only' : '',
+          "relative z-10 flex items-end justify-between gap-4",
+          sizesCards ? (hasArrows ? "px-[var(--rail-lane)]" : "") : "px-1",
+          isTitleHidden ? "sr-only" : "",
         )}
       >
         <div className="flex min-w-0 flex-col gap-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <h2
               className={cn(
-                'flex items-baseline gap-2',
-                look === 'section' ? RAIL.sectionTitle : RAIL.title,
+                "flex items-baseline gap-2",
+                look === "section" ? RAIL.sectionTitle : RAIL.title,
               )}
             >
               {onOpenTitle === undefined ? (
@@ -205,7 +208,7 @@ const Rail = ({
 
               {count === undefined ? null : (
                 <>
-                  {' '}
+                  {" "}
                   <FormattedNumber
                     value={count}
                     className="text-sm font-normal text-text-muted/70"
@@ -226,21 +229,21 @@ const Rail = ({
         <div className="flex items-center gap-2">
           {action}
 
-          {!hasPages || turns === 'dots' ? null : (
+          {!hasPages || turns === "dots" ? null : (
             <span className="flex items-center">
               <Button
                 variant="glass"
                 size={arrowSize}
                 isIconOnly
                 joins="next"
-                label={say('ui.rail.backAPageOfTitle', { title })}
+                label={t("ui.rail.backAPageOfTitle", { title })}
                 hasTooltip={false}
                 disabled={isAtStart}
                 onClick={() => {
                   scrollTo(pages.at - 1);
                 }}
               >
-                <Icon of={ChevronLeftIcon} size={arrowSize === 'sm' ? 14 : 18} />
+                <Icon of={ChevronLeftIcon} size={arrowSize === "sm" ? 14 : 18} />
               </Button>
 
               <Button
@@ -248,14 +251,14 @@ const Rail = ({
                 size={arrowSize}
                 isIconOnly
                 joins="previous"
-                label={say('ui.rail.forwardAPageOfTitle', { title })}
+                label={t("ui.rail.forwardAPageOfTitle", { title })}
                 hasTooltip={false}
                 disabled={isAtEnd}
                 onClick={() => {
                   scrollTo(pages.at + 1);
                 }}
               >
-                <Icon of={ChevronRightIcon} size={arrowSize === 'sm' ? 14 : 18} />
+                <Icon of={ChevronRightIcon} size={arrowSize === "sm" ? 14 : 18} />
               </Button>
             </span>
           )}
@@ -268,21 +271,21 @@ const Rail = ({
           onScroll={onTrackScroll}
           variants={groupVariants}
           initial="hidden"
-          animate={hasArrived ? 'shown' : 'hidden'}
+          animate={hasArrived ? "shown" : "hidden"}
           onViewportEnter={() => {
             setHasArrived(true);
           }}
           viewport={VIEWED}
           className={cn(
-            'valence-rail -my-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth py-6',
-            sizesCards ? cn(FITTED, PER[cards], hasArrows ? LANE : '') : 'scroll-p-1 px-1',
+            "valence-rail -my-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth py-6",
+            sizesCards ? cn(FITTED, PER[cards], hasArrows ? LANE : "") : "scroll-p-1 px-1",
           )}
         >
           <snapRowContext.Provider value={true}>{shown}</snapRowContext.Provider>
         </motion.ul>
       </div>
 
-      {!hasPages || turns !== 'dots' ? null : (
+      {!hasPages || turns !== "dots" ? null : (
         <div className="flex justify-center gap-1.5">
           {Array.from({ length: pages.count }, (_, page) => (
             <Button
@@ -290,14 +293,14 @@ const Rail = ({
               variant="bare"
               size="none"
               hasTooltip={false}
-              label={say('ui.rail.pageOfTitle', {
+              label={t("ui.rail.pageOfTitle", {
                 page: (page + 1).toString(),
                 title,
               })}
               aria-current={page === pages.at}
               className={cn(
-                'h-1.5 rounded-full bg-text transition-[width,opacity] duration-300',
-                page === pages.at ? 'w-6 opacity-90' : 'w-1.5 opacity-30 hover:opacity-60',
+                "h-1.5 rounded-full bg-text transition-[width,opacity] duration-300",
+                page === pages.at ? "w-6 opacity-90" : "w-1.5 opacity-30 hover:opacity-60",
               )}
               onClick={() => {
                 scrollTo(page);
@@ -310,6 +313,6 @@ const Rail = ({
   );
 };
 
-Rail.displayName = 'Rail';
+Rail.displayName = "Rail";
 
 export { Rail };

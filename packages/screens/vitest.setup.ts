@@ -1,14 +1,14 @@
-import '@testing-library/jest-dom/vitest';
-import { configure } from '@testing-library/react';
-import { afterEach, beforeEach } from 'vitest';
-import { toast } from 'sonner';
-import { MotionGlobalConfig } from 'motion/react';
-import { installATestClient } from './src/testing/installATestClient';
-import { tidyAfterATest } from './src/testing/tidyAfterATest';
-import { failOnConsole } from '@valence/core/src/testing/failOnConsole';
-import '@valence/ui/src/testing/stubMediaElements';
-import '@valence/ui/src/testing/stubLayout';
-import '@valence/ui/src/testing/stubChartLayout';
+import "@testing-library/jest-dom/vitest";
+import { configure } from "@testing-library/react";
+import { afterEach, beforeEach } from "vitest";
+import { toast } from "sonner";
+import { MotionGlobalConfig } from "motion/react";
+import { installATestClient } from "./src/testing/installATestClient";
+import { tidyAfterATest } from "./src/testing/tidyAfterATest";
+import { failOnConsole } from "@valence/core/src/testing/failOnConsole";
+import "@valence/ui/src/testing/stubMediaElements";
+import "@valence/ui/src/testing/stubLayout";
+import "@valence/ui/src/testing/stubChartLayout";
 
 /**
  * Gives the tests web storage back, on a Node that has taken it away.
@@ -30,14 +30,14 @@ import '@valence/ui/src/testing/stubChartLayout';
  * non-string values a browser does.
  */
 const restoreWebStorage = async (): Promise<void> => {
-  if (typeof globalThis.localStorage !== 'undefined') {
+  if (typeof globalThis.localStorage !== "undefined") {
     return;
   }
 
-  const { JSDOM } = await import('jsdom');
-  const { window: storage } = new JSDOM('', { url: 'http://localhost:3000/' });
+  const { JSDOM } = await import("jsdom");
+  const { window: storage } = new JSDOM("", { url: "http://localhost:3000/" });
 
-  for (const name of ['localStorage', 'sessionStorage'] as const) {
+  for (const name of ["localStorage", "sessionStorage"] as const) {
     Object.defineProperty(globalThis, name, {
       value: storage[name],
       configurable: true,
@@ -62,24 +62,24 @@ class LayoutlessResizeObserver implements ResizeObserver {
   }
 }
 
-if (!('ResizeObserver' in globalThis)) {
+if (!("ResizeObserver" in globalThis)) {
   globalThis.ResizeObserver = LayoutlessResizeObserver;
 }
 
-if (!('scrollIntoView' in Element.prototype)) {
+if (!("scrollIntoView" in Element.prototype)) {
   Element.prototype.scrollIntoView = (): void => undefined;
 }
 
-if (!('scrollTo' in Element.prototype)) {
+if (!("scrollTo" in Element.prototype)) {
   Element.prototype.scrollTo = (): void => undefined;
 }
 
 class LayoutlessIntersectionObserver implements IntersectionObserver {
   readonly root = null;
 
-  readonly rootMargin = '';
+  readonly rootMargin = "";
 
-  readonly scrollMargin = '';
+  readonly scrollMargin = "";
 
   readonly thresholds: readonly number[] = [];
 
@@ -100,7 +100,7 @@ class LayoutlessIntersectionObserver implements IntersectionObserver {
   }
 }
 
-if (!('IntersectionObserver' in globalThis)) {
+if (!("IntersectionObserver" in globalThis)) {
   globalThis.IntersectionObserver = LayoutlessIntersectionObserver;
 }
 
@@ -113,11 +113,11 @@ if (!('IntersectionObserver' in globalThis)) {
  * component did.
  */
 const answerMediaQueries = (): void => {
-  if (typeof window === 'undefined' || typeof window.matchMedia === 'function') {
+  if (typeof window === "undefined" || typeof window.matchMedia === "function") {
     return;
   }
 
-  Object.defineProperty(window, 'matchMedia', {
+  Object.defineProperty(window, "matchMedia", {
     configurable: true,
     writable: true,
     value: (media: string) => ({
@@ -143,7 +143,7 @@ answerMediaQueries();
  * test failing for the absence of a pointer rather than for anything the component did.
  */
 const answerPointerCapture = (): void => {
-  if (typeof Element === 'undefined' || typeof Element.prototype.hasPointerCapture === 'function') {
+  if (typeof Element === "undefined" || typeof Element.prototype.hasPointerCapture === "function") {
     return;
   }
 
@@ -164,7 +164,7 @@ answerPointerCapture();
  * leaves.
  */
 const answerAnimationFrames = (): void => {
-  if (typeof window === 'undefined') {
+  if (typeof window === "undefined") {
     return;
   }
 
@@ -179,12 +179,12 @@ const answerAnimationFrames = (): void => {
   };
 
   for (const scope of [window, globalThis]) {
-    Object.defineProperty(scope, 'requestAnimationFrame', {
+    Object.defineProperty(scope, "requestAnimationFrame", {
       configurable: true,
       writable: true,
       value: ask,
     });
-    Object.defineProperty(scope, 'cancelAnimationFrame', {
+    Object.defineProperty(scope, "cancelAnimationFrame", {
       configurable: true,
       writable: true,
       value: cancel,
@@ -214,55 +214,55 @@ const waitLongEnoughForAScreen = (): void => {
 
 waitLongEnoughForAScreen();
 
-if (!('PointerEvent' in globalThis)) {
-  Object.defineProperty(globalThis, 'PointerEvent', {
+if (!("PointerEvent" in globalThis)) {
+  Object.defineProperty(globalThis, "PointerEvent", {
     configurable: true,
     value: MouseEvent,
   });
 }
 
-if (typeof window !== 'undefined') {
-  Object.defineProperty(window, 'scrollTo', {
+if (typeof window !== "undefined") {
+  Object.defineProperty(window, "scrollTo", {
     configurable: true,
     writable: true,
     value: () => undefined,
   });
 }
 
-if (typeof Element !== 'undefined') {
-  Object.defineProperty(Element.prototype, 'scrollIntoView', {
+if (typeof Element !== "undefined") {
+  Object.defineProperty(Element.prototype, "scrollIntoView", {
     configurable: true,
     writable: true,
     value: () => undefined,
   });
 }
 
-if (typeof HTMLMediaElement !== 'undefined') {
-  Object.defineProperty(HTMLMediaElement.prototype, 'load', {
+if (typeof HTMLMediaElement !== "undefined") {
+  Object.defineProperty(HTMLMediaElement.prototype, "load", {
     configurable: true,
     writable: true,
     value: () => undefined,
   });
 }
 
-if (typeof HTMLCanvasElement !== 'undefined') {
-  Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+if (typeof HTMLCanvasElement !== "undefined") {
+  Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
     configurable: true,
     writable: true,
     value: () => null,
   });
 }
 
-if (typeof HTMLImageElement !== 'undefined' && !('decode' in HTMLImageElement.prototype)) {
-  Object.defineProperty(HTMLImageElement.prototype, 'decode', {
+if (typeof HTMLImageElement !== "undefined" && !("decode" in HTMLImageElement.prototype)) {
+  Object.defineProperty(HTMLImageElement.prototype, "decode", {
     configurable: true,
     writable: true,
     value: async () => Promise.resolve(),
   });
 }
 
-if (typeof Element !== 'undefined' && !('animate' in Element.prototype)) {
-  Object.defineProperty(Element.prototype, 'animate', {
+if (typeof Element !== "undefined" && !("animate" in Element.prototype)) {
+  Object.defineProperty(Element.prototype, "animate", {
     configurable: true,
     writable: true,
     value: () => ({
@@ -271,7 +271,7 @@ if (typeof Element !== 'undefined' && !('animate' in Element.prototype)) {
       commitStyles: () => undefined,
     }),
   });
-  Object.defineProperty(Element.prototype, 'getAnimations', {
+  Object.defineProperty(Element.prototype, "getAnimations", {
     configurable: true,
     writable: true,
     value: () => [],

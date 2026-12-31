@@ -1,4 +1,4 @@
-import type { RequestedAlbumStore } from '@ValenceServer/requests/albums/RequestedAlbumStore';
+import type { RequestedAlbumStore } from "@ValenceServer/requests/albums/RequestedAlbumStore";
 
 /**
  * Finds the album a request filed, once the library has read it: by the MusicBrainz release group

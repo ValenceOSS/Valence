@@ -1,26 +1,28 @@
-import { useEffect, useRef, useState } from 'react';
-import { useScrollHeldAsItShrinks } from '@ValenceScreens/scrolling/useScrollHeldAsItShrinks';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
-import { NameDialog } from '@ValenceScreens/components/NameDialog/NameDialog';
-import { usePlaylistFolderEditing } from '@ValenceScreens/music/usePlaylistFolderEditing';
+import { holdsSearch } from "@ValenceCore/functions/holdsSearch";
+import { useEffect, useRef, useState } from "react";
+import { useScrollHeldAsItShrinks } from "@ValenceScreens/scrolling/useScrollHeldAsItShrinks";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { PlaylistCover } from "@ValenceScreens/components/PlaylistCover/PlaylistCover";
+import { NameDialog } from "@ValenceScreens/components/NameDialog/NameDialog";
+import { usePlaylistFolderEditing } from "@ValenceScreens/music/usePlaylistFolderEditing";
 import {
   readOpenPlaylistFolders,
   saveOpenPlaylistFolders,
-} from '@ValenceScreens/music/openPlaylistFolders';
-import { sayCount } from '@ValenceI18n/sayCount';
-import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
-import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
-import type { PlaylistTreeFolder } from '@ValenceClient/music/PlaylistTree';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+} from "@ValenceScreens/music/openPlaylistFolders";
+import { t } from "@ValenceI18n/t";
+import type { MenuGroup } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
+import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
+import type { PlaylistTreeFolder } from "@ValenceClient/music/PlaylistTree";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ChevronRight as ChevronRightIcon,
   FolderPlus as FolderPlusIcon,
   ListFilter as ListFilterIcon,
   Download as ImportIcon,
   Plus as PlusIcon,
-} from '@keyline-icons/react';
+  Search as SearchIcon,
+} from "@keyline-icons/react";
 import {
   Headphones as HeadphonesIcon,
   Heart as HeartIcon,
@@ -32,7 +34,7 @@ import {
   Record as AlbumsIcon,
   User as ArtistsIcon,
   Users as CompilationsIcon,
-} from '@keyline-icons/react/duotone';
+} from "@keyline-icons/react/duotone";
 import {
   Folder as FolderFilledIcon,
   Headphones as HeadphonesFilledIcon,
@@ -43,34 +45,38 @@ import {
   Record as AlbumsFilledIcon,
   User as ArtistsFilledIcon,
   Users as CompilationsFilledIcon,
-} from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { ContextMenu } from '@ValenceUI/ContextMenu';
-import { Icon } from '@ValenceUI/Icon';
-import { TextField } from '@ValenceUI/TextField';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { cn } from '@ValenceUI/cn';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { pictureOf } from '@ValenceScreens/components/ArtistShelf/ArtistShelf';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { RecentlyPlayedArtwork } from '@ValenceScreens/components/RecentlyPlayedArtwork/RecentlyPlayedArtwork';
-import { recentlyPlayedEntryOf } from '@ValenceScreens/music/recentlyPlayedEntryOf';
-import { PlaylistArt } from '@ValenceScreens/components/PlaylistArt/PlaylistArt';
-import { PlaylistDialog } from '@ValenceScreens/components/PlaylistDialog/PlaylistDialog';
-import { ImportPlaylistDialog } from '@ValenceScreens/components/ImportPlaylistDialog/ImportPlaylistDialog';
-import { Equaliser } from '@ValenceScreens/components/Equaliser/Equaliser';
-import { isPlayingFrom } from '@ValenceScreens/music/isPlayingFrom';
-import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
-import { musicMenuFor } from '@ValenceScreens/music/musicMenuFor';
-import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import type { DragEvent, ReactNode } from 'react';
-import type { MusicView } from '@ValenceClient/music/musicView';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react/fill";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ContextMenuRoot } from "@ValenceLabs/core/components/ContextMenuRoot/ContextMenuRoot";
+import { ContextMenuTrigger } from "@ValenceLabs/core/components/ContextMenuTrigger/ContextMenuTrigger";
+import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";
+import { GroupedMenuItems } from "@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { HoverHighlight } from "@ValenceLabs/core/components/HoverHighlight/HoverHighlight";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useSlidingHighlight } from "@ValenceLabs/core/functions/useSlidingHighlight";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { pictureOf } from "@ValenceScreens/components/ArtistShelf/ArtistShelf";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { RecentlyPlayedArtwork } from "@ValenceScreens/components/RecentlyPlayedArtwork/RecentlyPlayedArtwork";
+import { recentlyPlayedEntryOf } from "@ValenceScreens/music/recentlyPlayedEntryOf";
+import { PlaylistArt } from "@ValenceScreens/components/PlaylistArt/PlaylistArt";
+import { PlaylistDialog } from "@ValenceScreens/components/PlaylistDialog/PlaylistDialog";
+import { ImportPlaylistDialog } from "@ValenceScreens/components/ImportPlaylistDialog/ImportPlaylistDialog";
+import { Equaliser } from "@ValenceScreens/components/Equaliser/Equaliser";
+import { isPlayingFrom } from "@ValenceScreens/music/isPlayingFrom";
+import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
+import { musicMenuFor } from "@ValenceScreens/music/musicMenuFor";
+import { useStockedKinds } from "@ValenceClient/library/useStockedKinds";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import type { DragEvent, ReactNode } from "react";
+import type { MusicView } from "@ValenceClient/music/musicView";
 
 type Entry = {
   key: string;
@@ -78,19 +84,19 @@ type Entry = {
   detail: string;
   artwork: ReactNode;
   view: MusicView;
-  menu?: ActionMenuGroup[];
+  menu?: MenuGroup[];
   inside?: Entry[];
   folderId?: string;
   dragsPlaylist?: string;
 };
 
-const COVER = 'size-10 rounded-[0.625rem]';
+const COVER = "size-10 rounded-thumb";
 
 const PLAYED_FROM_SETTLES_MS = 1_500;
 
-const PLAYLIST_DRAGGED = 'application/x-valence-playlist';
+const PLAYLIST_DRAGGED = "application/x-valence-playlist";
 
-const TOP = 'top';
+const TOP = "top";
 
 /**
  * Whether two views of the music section are the same page, so the one showing can be marked.
@@ -100,7 +106,7 @@ const TOP = 'top';
  * @returns Whether they are the same page.
  */
 const isSameView = (left: MusicView, right: MusicView): boolean =>
-  left.kind === right.kind && ('id' in left ? left.id : null) === ('id' in right ? right.id : null);
+  left.kind === right.kind && ("id" in left ? left.id : null) === ("id" in right ? right.id : null);
 
 /**
  * The sidebar of the music section, standing on the page with nothing round it: the places to go,
@@ -114,10 +120,10 @@ const MusicLibrary = () => {
   const cache = useQueryClient();
   const addingTo = useMyPlaylists();
   const { containerRef, rect, follow, clear } = useSlidingHighlight();
-  const [filter, setFilter] = useState('');
-  const [making, setMaking] = useState<'byHand' | 'smart' | null>(null);
+  const [filter, setFilter] = useState("");
+  const [making, setMaking] = useState<"byHand" | "smart" | null>(null);
   const [isImporting, setIsImporting] = useState(false);
-  const canMakeSmart = useServerHas('library.smartLists') === true;
+  const canMakeSmart = useServerHas("library.smartLists") === true;
   const playlists = useQuery(musicQueries.playlists());
   const followed = useQuery(musicQueries.artists(true));
   const recentlyPlayed = useQuery(musicQueries.recentlyPlayed());
@@ -150,7 +156,7 @@ const MusicLibrary = () => {
       if (event.dataTransfer.types.includes(PLAYLIST_DRAGGED)) {
         event.preventDefault();
         event.stopPropagation();
-        event.dataTransfer.dropEffect = 'move';
+        event.dataTransfer.dropEffect = "move";
         setDropOn(folderId ?? TOP);
       }
     },
@@ -162,7 +168,7 @@ const MusicLibrary = () => {
 
       setDropOn(null);
 
-      if (playlistId === '') {
+      if (playlistId === "") {
         return;
       }
 
@@ -182,7 +188,7 @@ const MusicLibrary = () => {
 
     const later = setTimeout(() => {
       void cache.invalidateQueries({ queryKey: musicQueries.recentlyPlayed().queryKey });
-      void cache.invalidateQueries({ queryKey: musicQueries.albums('played').queryKey });
+      void cache.invalidateQueries({ queryKey: musicQueries.albums("played").queryKey });
     }, PLAYED_FROM_SETTLES_MS);
 
     return () => {
@@ -191,56 +197,65 @@ const MusicLibrary = () => {
   }, [cache, playingId]);
 
   const stock = useStockedKinds();
+  const isKids = useIsWatchingKids();
   const places = [
-    { label: say('common.home'), to: { kind: 'home' }, of: HomeIcon, lit: HomeFilledIcon },
+    { label: t("common.home"), to: { kind: "home" }, of: HomeIcon, lit: HomeFilledIcon },
     {
-      label: say('common.likedSongs2'),
-      to: { kind: 'liked' },
+      label: t("common.likedSongs2"),
+      to: { kind: "liked" },
       of: HeartIcon,
       lit: HeartFilledIcon,
     },
     {
-      label: say('common.songs2'),
-      to: { kind: 'songs' } as const,
+      label: t("common.songs2"),
+      to: { kind: "songs" } as const,
       of: SongsIcon,
       lit: SongsFilledIcon,
     },
-    { label: say('common.albums'), to: { kind: 'albums' }, of: AlbumsIcon, lit: AlbumsFilledIcon },
+    { label: t("common.albums"), to: { kind: "albums" }, of: AlbumsIcon, lit: AlbumsFilledIcon },
     {
-      label: say('common.artists'),
-      to: { kind: 'artists' },
+      label: t("common.artists"),
+      to: { kind: "artists" },
       of: ArtistsIcon,
       lit: ArtistsFilledIcon,
     },
     {
-      label: say('client.requests.releaseTypeNames.compilations'),
-      to: { kind: 'compilations' },
+      label: t("client.requests.releaseTypeNames.compilations"),
+      to: { kind: "compilations" },
       of: CompilationsIcon,
       lit: CompilationsFilledIcon,
     },
     {
-      label: say('common.playlists'),
-      to: { kind: 'playlists' },
+      label: t("common.playlists"),
+      to: { kind: "playlists" },
       of: PlaylistsIcon,
       lit: PlaylistsFilledIcon,
     },
-    {
-      label: say('common.podcasts'),
-      to: { kind: 'podcasts' } as const,
-      of: PodcastIcon,
-      lit: PodcastIcon,
-    },
-    {
-      label: say('screens.mixArtwork.station'),
-      to: { kind: 'radio' } as const,
-      of: RadioIcon,
-      lit: RadioIcon,
-    },
+    ...(isKids
+      ? []
+      : [
+          {
+            label: t("common.podcasts"),
+            to: { kind: "podcasts" } as const,
+            of: PodcastIcon,
+            lit: PodcastIcon,
+          },
+        ]),
+    ...(isKids || (stock !== null && !stock.music)
+      ? []
+      : [
+          {
+            label: t("screens.mixArtwork.station"),
+            to: { kind: "radio" } as const,
+            of: RadioIcon,
+            lit: RadioIcon,
+          },
+        ]),
     ...(stock?.audiobooks === true
       ? [
           {
-            label: say('screens.adminArea.cataloguePanel.audiobooks'),
-            to: { kind: 'audiobooks' } as const,
+            label: t("screens.adminArea.cataloguePanel.audiobooks"),
+            to: { kind: "audiobooks" } as const,
             of: HeadphonesIcon,
             lit: HeadphonesFilledIcon,
           },
@@ -248,20 +263,18 @@ const MusicLibrary = () => {
       : []),
   ] satisfies { label: string; to: MusicView; of: typeof HomeIcon; lit: typeof HomeIcon }[];
 
-  const typed = filter.trim().toLowerCase();
-  const matching = (entries: Entry[]) =>
-    entries.filter((entry) => typed === '' || entry.name.toLowerCase().includes(typed));
+  const matching = (entries: Entry[]) => entries.filter((entry) => holdsSearch(entry.name, filter));
 
   const playlistEntry = (playlist: PlaylistSummary): Entry => {
-    const to = { kind: 'playlist', id: playlist.id } as const;
+    const to = { kind: "playlist", id: playlist.id } as const;
 
     return {
       key: `playlist-${playlist.id}`,
       name: playlist.name,
       detail:
         playlist.owner === null
-          ? say('screens.musicPage.musicLibrary.playlistOfARemovedProfile')
-          : say('screens.musicPage.musicLibrary.playlistOwner', { owner: playlist.owner.name }),
+          ? t("screens.musicPage.musicLibrary.playlistOfARemovedProfile")
+          : t("screens.musicPage.musicLibrary.playlistOwner", { owner: playlist.owner.name }),
       artwork: <PlaylistArt playlist={playlist} className={COVER} />,
       view: to,
       dragsPlaylist: playlist.id,
@@ -279,7 +292,7 @@ const MusicLibrary = () => {
     ...folders.map((one): Entry => ({
       key: `folder-${one.folder.id}`,
       name: one.folder.name,
-      detail: sayCount('common.count.playlists', one.count),
+      detail: t("common.count.playlists", { count: one.count }),
       artwork: (
         <PlaylistCover
           name={one.folder.name}
@@ -289,14 +302,14 @@ const MusicLibrary = () => {
           className={COVER}
         />
       ),
-      view: { kind: 'folder', id: one.folder.id } as const,
+      view: { kind: "folder", id: one.folder.id } as const,
       folderId: one.folder.id,
       menu: editing.folderGroupsFor(one.folder, () => {
-        if (view.kind === 'folder' && view.id === one.folder.id) {
+        if (view.kind === "folder" && view.id === one.folder.id) {
           open(
             one.folder.parentId === null
-              ? { kind: 'playlists' }
-              : { kind: 'folder', id: one.folder.parentId },
+              ? { kind: "playlists" }
+              : { kind: "folder", id: one.folder.parentId },
           );
         }
       }),
@@ -312,49 +325,49 @@ const MusicLibrary = () => {
     takesPlaylists?: boolean;
   }[] = [
     {
-      heading: say('common.playlists'),
+      heading: t("common.playlists"),
       takesPlaylists: true,
       action: (
-        <ActionMenu
-          label={say('common.create')}
-          trigger={<Icon of={PlusIcon} size={16} />}
+        <GroupedMenu
+          label={t("common.create")}
+          icon={PlusIcon}
           size="sm"
           align="end"
           groups={[
             {
               items: [
                 {
-                  id: 'byHand',
-                  label: say('common.newPlaylist'),
-                  icon: <Icon of={PlusIcon} size={16} />,
+                  id: "byHand",
+                  label: t("common.newPlaylist"),
+                  icon: PlusIcon,
                   onChoose: () => {
-                    setMaking('byHand');
+                    setMaking("byHand");
                   },
                 },
                 ...(canMakeSmart
                   ? [
                       {
-                        id: 'smart',
-                        label: say('common.newSmartPlaylist'),
-                        icon: <Icon of={ListFilterIcon} size={16} />,
+                        id: "smart",
+                        label: t("common.newSmartPlaylist"),
+                        icon: ListFilterIcon,
                         onChoose: () => {
-                          setMaking('smart');
+                          setMaking("smart");
                         },
                       },
                     ]
                   : []),
                 {
-                  id: 'folder',
-                  label: say('common.newFolder'),
-                  icon: <Icon of={FolderPlusIcon} size={16} />,
+                  id: "folder",
+                  label: t("common.newFolder"),
+                  icon: FolderPlusIcon,
                   onChoose: () => {
                     editing.startNewFolder(null);
                   },
                 },
                 {
-                  id: 'import',
-                  label: say('screens.playlistImport.importAPlaylist'),
-                  icon: <Icon of={ImportIcon} size={16} />,
+                  id: "import",
+                  label: t("screens.playlistImport.importAPlaylist"),
+                  icon: ImportIcon,
                   onChoose: () => {
                     setIsImporting(true);
                   },
@@ -365,17 +378,17 @@ const MusicLibrary = () => {
         />
       ),
       entries:
-        typed === ''
+        filter.trim() === ""
           ? treeEntries(editing.tree.folders, editing.tree.playlists)
           : matching((playlists.data ?? []).map(playlistEntry)),
     },
     {
-      heading: say('common.following'),
+      heading: t("common.following"),
       entries: matching(
         (followed.data ?? []).map((artist) => ({
           key: `artist-${artist.id}`,
           name: artist.name,
-          detail: say('common.artist'),
+          detail: t("common.artist"),
           artwork: (
             <MusicArtwork
               src={pictureOf(artist)}
@@ -384,12 +397,12 @@ const MusicLibrary = () => {
               className="size-10"
             />
           ),
-          view: { kind: 'artist', id: artist.id },
+          view: { kind: "artist", id: artist.id },
         })),
       ),
     },
     {
-      heading: say('screens.musicPage.musicHome.recentlyPlayed'),
+      heading: t("screens.musicPage.musicHome.recentlyPlayed"),
       entries: matching(
         (recentlyPlayed.data ?? []).map((item) => {
           const entry = recentlyPlayedEntryOf(item);
@@ -401,7 +414,7 @@ const MusicLibrary = () => {
             artwork: (
               <RecentlyPlayedArtwork
                 item={item}
-                className={entry.shape === 'round' ? 'size-10' : COVER}
+                className={entry.shape === "round" ? "size-10" : COVER}
               />
             ),
             view: entry.view,
@@ -418,79 +431,83 @@ const MusicLibrary = () => {
       <li
         key={entry.key}
         className="flex flex-col"
-        draggable={entry.dragsPlaylist !== undefined && typed === ''}
+        draggable={entry.dragsPlaylist !== undefined && filter.trim() === ""}
         onDragStart={(event) => {
           if (entry.dragsPlaylist !== undefined) {
             event.dataTransfer.setData(PLAYLIST_DRAGGED, entry.dragsPlaylist);
-            event.dataTransfer.effectAllowed = 'move';
+            event.dataTransfer.effectAllowed = "move";
           }
         }}
         {...(entry.folderId === undefined ? {} : dropTargetFor(entry.folderId))}
         onPointerEnter={() => {
-          if (entry.view.kind === 'artist') {
+          if (entry.view.kind === "artist") {
             void cache.prefetchQuery(musicQueries.artist(entry.view.id));
           }
         }}
       >
         <div data-highlight className="relative">
-          <ContextMenu
-            label={entry.name}
-            groups={entry.menu ?? musicMenuFor(entry.view, entry.name, player, open, addingTo)}
-          >
-            <Button
-              variant="bare"
-              size="none"
-              hasTooltip={false}
-              aria-current={isHere ? 'page' : undefined}
-              className={cn(
-                'flex w-full items-center gap-3 rounded-md p-1.5 text-start',
-                isHere || (entry.folderId !== undefined && dropOn === entry.folderId)
-                  ? 'bg-hover'
-                  : '',
-                entry.folderId === undefined ? '' : 'pe-9',
-              )}
-              onClick={() => {
-                open(entry.view);
-              }}
-            >
-              {entry.artwork}
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span
-                  className={cn(
-                    'truncate text-sm text-text',
-                    isHere ? 'font-semibold' : 'font-medium',
-                  )}
-                >
-                  {entry.name}
+          <ContextMenuRoot>
+            <ContextMenuTrigger className="block">
+              <Button
+                variant="plain"
+                morph={false}
+                tooltip={false}
+                aria-current={isHere ? "page" : undefined}
+                className={cn(
+                  "h-auto w-full justify-start rounded-tile p-1.5 text-start font-normal [&>.v-btn-text]:flex [&>.v-btn-text]:w-full [&>.v-btn-text]:min-w-0 [&>.v-btn-text]:items-center [&>.v-btn-text]:gap-3",
+                  isHere || (entry.folderId !== undefined && dropOn === entry.folderId)
+                    ? "bg-wash"
+                    : "",
+                  entry.folderId === undefined ? "" : "pe-9",
+                )}
+                onClick={() => {
+                  open(entry.view);
+                }}
+              >
+                {entry.artwork}
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span
+                    className={cn(
+                      "truncate text-sm text-text",
+                      isHere ? "font-semibold" : "font-medium",
+                    )}
+                  >
+                    {entry.name}
+                  </span>
+                  <span className="truncate text-xs text-muted">{entry.detail}</span>
                 </span>
-                <span className="truncate text-xs text-text-muted">{entry.detail}</span>
-              </span>
-              {isPlayingFrom(entry.view, state) ? (
-                <Equaliser
-                  label={say('common.playing')}
-                  isMoving={state.isPlaying}
-                  className="me-1.5 shrink-0 text-text"
-                />
-              ) : null}
-            </Button>
-          </ContextMenu>
+                {isPlayingFrom(entry.view, state) ? (
+                  <Equaliser
+                    label={t("common.playing")}
+                    isMoving={state.isPlaying}
+                    className="me-1.5 shrink-0 text-text"
+                  />
+                ) : null}
+              </Button>
+            </ContextMenuTrigger>
+            <DropdownPopup>
+              <GroupedMenuItems
+                groups={entry.menu ?? musicMenuFor(entry.view, entry.name, player, open, addingTo)}
+              />
+            </DropdownPopup>
+          </ContextMenuRoot>
 
           {entry.folderId === undefined ? null : (
             <Button
               variant="ghost"
-              size="sm"
-              isIconOnly
-              label={
+              size="xs"
+              tooltip={false}
+              aria-label={
                 openFolders.has(entry.folderId)
-                  ? say('screens.music.playlistFolders.hideWhatIsInName', {
+                  ? t("screens.music.playlistFolders.hideWhatIsInName", {
                       name: entry.name,
                     })
-                  : say('screens.music.playlistFolders.showWhatIsInName', {
+                  : t("screens.music.playlistFolders.showWhatIsInName", {
                       name: entry.name,
                     })
               }
               aria-expanded={openFolders.has(entry.folderId)}
-              className="absolute inset-y-0 end-1 my-auto"
+              className="absolute inset-y-0 end-1 my-auto p-0"
               onClick={() => {
                 if (entry.folderId !== undefined) {
                   toggleFolder(entry.folderId);
@@ -501,8 +518,8 @@ const MusicLibrary = () => {
                 of={ChevronRightIcon}
                 size={14}
                 className={cn(
-                  'transition-transform duration-[var(--duration-fast)] rtl:-scale-x-100',
-                  openFolders.has(entry.folderId) ? 'rotate-90' : '',
+                  "transition-transform duration-150 rtl:-scale-x-100",
+                  openFolders.has(entry.folderId) ? "rotate-90" : "",
                 )}
               />
             </Button>
@@ -516,7 +533,7 @@ const MusicLibrary = () => {
                 key="inside"
                 className="flex flex-col overflow-hidden ps-3.5"
                 initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
+                animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
                 transition={revealTransition(prefersReducedMotion)}
               >
@@ -530,14 +547,14 @@ const MusicLibrary = () => {
   };
 
   return (
-    <nav aria-label={say('common.yourLibrary')} className="flex h-full min-h-0 flex-col">
+    <nav aria-label={t("common.yourLibrary")} className="flex h-full min-h-0 flex-col">
       <div
         ref={containerRef}
         className="valence-scrollbar relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-2 pb-6"
         onPointerMove={follow}
         onPointerLeave={clear}
       >
-        <HoverHighlight rect={rect} radius="md" />
+        <HoverHighlight rect={rect} />
 
         <div ref={heldContent} className="relative">
           <ul className="relative flex flex-col">
@@ -547,15 +564,15 @@ const MusicLibrary = () => {
               return (
                 <li key={to.kind} data-highlight>
                   <Button
-                    variant="bare"
-                    size="none"
-                    hasTooltip={false}
-                    aria-current={isHere ? 'page' : undefined}
+                    variant="plain"
+                    morph={false}
+                    tooltip={false}
+                    aria-current={isHere ? "page" : undefined}
                     className={cn(
-                      'flex h-10 w-full items-center gap-3 rounded-md px-3 text-start text-[0.9375rem] font-medium',
+                      "h-10 w-full justify-start gap-3 rounded-tile px-3 text-start text-[0.9375rem] font-medium",
                       isHere
-                        ? 'bg-hover font-semibold text-text'
-                        : 'text-text-muted hover:text-text',
+                        ? "bg-wash font-semibold text-text"
+                        : "text-muted pointer-fine:hover:text-text",
                     )}
                     onClick={() => {
                       open(to);
@@ -570,15 +587,16 @@ const MusicLibrary = () => {
           </ul>
 
           <div className="relative pt-3 pb-1">
-            <TextField
-              label={say('screens.searchArea.everythingYouOwn')}
-              isLabelHidden
-              type="search"
-              size="sm"
-              placeholder={say('screens.searchArea.everythingYouOwn')}
-              value={filter}
-              onValueChange={setFilter}
-            />
+            <Field label={t("screens.searchArea.everythingYouOwn")} hideLabel>
+              <Input
+                type="search"
+                size="sm"
+                icon={SearchIcon}
+                placeholder={t("screens.searchArea.everythingYouOwn")}
+                value={filter}
+                onValueChange={setFilter}
+              />
+            </Field>
           </div>
 
           {sections.map(({ heading, action, entries, takesPlaylists }) =>
@@ -586,12 +604,12 @@ const MusicLibrary = () => {
               <section key={heading} aria-label={heading} className="relative pt-4">
                 <div
                   className={cn(
-                    'mb-1.5 flex h-7 items-center justify-between rounded-md ps-3 pe-1',
-                    takesPlaylists === true && dropOn === TOP ? 'bg-hover' : '',
+                    "mb-1.5 flex h-7 items-center justify-between rounded-tile ps-3 pe-1",
+                    takesPlaylists === true && dropOn === TOP ? "bg-wash" : "",
                   )}
                   {...(takesPlaylists === true ? dropTargetFor(null) : {})}
                 >
-                  <h2 className="text-xs font-semibold text-text-muted">{heading}</h2>
+                  <h2 className="text-xs font-semibold text-muted">{heading}</h2>
                   {action}
                 </div>
 
@@ -605,12 +623,12 @@ const MusicLibrary = () => {
 
       <PlaylistDialog
         isOpen={making !== null}
-        isSmart={making === 'smart'}
+        isSmart={making === "smart"}
         onClose={() => {
           setMaking(null);
         }}
         onSaved={(playlistId) => {
-          open({ kind: 'playlist', id: playlistId });
+          open({ kind: "playlist", id: playlistId });
         }}
       />
 
@@ -624,13 +642,13 @@ const MusicLibrary = () => {
           setIsImporting(false);
         }}
         onImported={(playlistId) => {
-          open({ kind: 'playlist', id: playlistId });
+          open({ kind: "playlist", id: playlistId });
         }}
       />
     </nav>
   );
 };
 
-MusicLibrary.displayName = 'MusicLibrary';
+MusicLibrary.displayName = "MusicLibrary";
 
 export { MusicLibrary, isSameView };

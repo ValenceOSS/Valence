@@ -1,4 +1,4 @@
-import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/CatalogueLookup';
+import type { CatalogueLookup } from "@ValenceServer/requests/catalogue/CatalogueLookup";
 
 type Reach = {
   isItemOutOfReach: (mediaId: string) => Promise<boolean>;

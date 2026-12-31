@@ -1,5 +1,5 @@
-import { LOG_LEVELS } from '@ValenceContracts/schemas/Log';
-import type { LogView } from './logView.types';
+import { LOG_LEVELS } from "@ValenceContracts/schemas/Log";
+import type { LogView } from "./logView.types";
 
 const LOG_PAGE_SIZE = 200;
 
@@ -8,14 +8,14 @@ const LOG_PAGE_SIZE = 200;
  * newest first.
  */
 const defaultLogView = (): LogView => ({
-  range: '24h',
+  range: "24h",
   zoom: null,
   levels: [...LOG_LEVELS],
   sources: [],
   jobKinds: [],
   ids: {},
-  search: '',
-  sort: 'newest',
+  search: "",
+  sort: "newest",
   limit: LOG_PAGE_SIZE,
 });
 

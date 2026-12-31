@@ -1,21 +1,21 @@
-import { splitArtists } from './splitArtists';
-import type { ArtistSeparators } from '@ValenceContracts/schemas/ArtistSeparators';
-import type { UnreadableExplainer } from '@ValenceServer/library/unreadable/UnreadableExplainer';
-import { reasonOfAudioFailure } from '@ValenceServer/library/unreadable/reasonOfAudioFailure';
-import { reportUnreadablePaths } from '@ValenceServer/library/unreadable/reportUnreadablePaths';
-import { underAnyOf } from '@ValenceServer/library/underAnyOf';
-import { partsOfCollaboration } from '@ValenceCore/functions/partsOfCollaboration';
-import { partsOfCredit } from '@ValenceCore/functions/partsOfCredit';
-import type { TrackLoudness } from '@ValenceContracts/schemas/Music';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { basename, dirname } from 'node:path';
-import { isAudioFile } from './isAudioFile';
-import { hasRealWords } from './hasRealWords';
-import { nameKey } from './nameKey';
-import { isVariousArtists, VARIOUS_ARTISTS } from './isVariousArtists';
-import type { ScanResult } from '@ValenceContracts/schemas/Library';
-import type { TrackPicture, TrackTags } from './TrackTags';
+import { splitArtists } from "./splitArtists";
+import type { ArtistSeparators } from "@ValenceContracts/schemas/ArtistSeparators";
+import type { UnreadableExplainer } from "@ValenceServer/library/unreadable/UnreadableExplainer";
+import { reasonOfAudioFailure } from "@ValenceServer/library/unreadable/reasonOfAudioFailure";
+import { reportUnreadablePaths } from "@ValenceServer/library/unreadable/reportUnreadablePaths";
+import { underAnyOf } from "@ValenceServer/library/underAnyOf";
+import { partsOfCollaboration } from "@ValenceCore/functions/partsOfCollaboration";
+import { partsOfCredit } from "@ValenceCore/functions/partsOfCredit";
+import type { TrackLoudness } from "@ValenceContracts/schemas/Music";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { basename, dirname } from "node:path";
+import { isAudioFile } from "./isAudioFile";
+import { hasRealWords } from "./hasRealWords";
+import { nameKey } from "./nameKey";
+import { isVariousArtists, VARIOUS_ARTISTS } from "./isVariousArtists";
+import type { ScanResult } from "@ValenceContracts/schemas/Library";
+import type { TrackPicture, TrackTags } from "./TrackTags";
 
 type ScanFindings = {
   files: ScannedFile[];
@@ -108,7 +108,7 @@ type MusicStore = {
 
 type MusicArtwork = {
   keep: (
-    kind: 'album' | 'artist' | 'banner',
+    kind: "album" | "artist" | "banner",
     id: string,
     source: ArtworkSource,
   ) => Promise<string | null>;
@@ -124,7 +124,7 @@ type ScanMusicLibraryOptions = {
   force?: boolean;
   isPartial?: boolean;
   splitsArtistsOn?: ArtistSeparators;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
   onProgress?: (processed: number, total: number) => void;
   isCancelled?: () => boolean;
 };
@@ -132,7 +132,7 @@ type ScanMusicLibraryOptions = {
 const LYRIC_FILE = /\.(lrc|txt)$/i;
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- stored as an artist's name and matched against file tags
-const UNKNOWN_ARTIST = 'Unknown Artist';
+const UNKNOWN_ARTIST = "Unknown Artist";
 
 /**
  * A file's path without its extension, which is what a track and the lyrics beside it share.
@@ -140,7 +140,7 @@ const UNKNOWN_ARTIST = 'Unknown Artist';
  * @param path - The file.
  * @returns The path it is named from.
  */
-const stemOf = (path: string): string => path.replace(/\.[^./]+$/, '');
+const stemOf = (path: string): string => path.replace(/\.[^./]+$/, "");
 
 /**
  * The MusicBrainz id tagged for one of the artists a credit names, where the ids can be told
@@ -203,7 +203,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
     artwork,
     force = false,
     isPartial = false,
-    splitsArtistsOn = 'listed',
+    splitsArtistsOn = "listed",
     onProblem,
     onProgress,
     isCancelled,
@@ -284,7 +284,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
     }
 
     const tags =
-      read.tags === null || splitsArtistsOn === 'listed'
+      read.tags === null || splitsArtistsOn === "listed"
         ? read.tags
         : {
             ...read.tags,
@@ -298,7 +298,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
         file.path,
         (await files.accessProblemOf?.(file.path)) ??
           (read.error === null
-            ? saying('server.music.couldNotReadTrack')
+            ? toMessage("server.music.couldNotReadTrack")
             : reasonOfAudioFailure(file.path, read.error)),
       );
 
@@ -404,7 +404,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
               ? null
               : { path: folderArt }
             : { picture: tags.picture };
-        const kept = source === null ? null : await artwork.keep('album', album.id, source);
+        const kept = source === null ? null : await artwork.keep("album", album.id, source);
 
         if (kept !== null) {
           pictured.add(album.id);
@@ -417,7 +417,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
 
         const image = await files.findArtistImage(folder).catch(() => null);
         const kept =
-          image === null ? null : await artwork.keep('artist', albumArtist.id, { path: image });
+          image === null ? null : await artwork.keep("artist", albumArtist.id, { path: image });
 
         if (kept !== null) {
           await store.setArtistImage(albumArtist.id, kept);
@@ -433,7 +433,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
       failed += 1;
       onProblem?.(
         file.path,
-        saying('server.music.couldNotKeepTrack', {
+        toMessage("server.music.couldNotKeepTrack", {
           reason: error instanceof Error ? error.message : String(error),
         }),
       );
@@ -441,7 +441,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
   }
 
   const present = new Set(found.map((file) => file.path));
-  const within = `${root.replace(/\/+$/, '')}/`;
+  const within = `${root.replace(/\/+$/, "")}/`;
   const isUnreadable = underAnyOf(walked.unreadable);
   const gone = [...stored.keys()].filter(
     (path) => !present.has(path) && !isUnreadable(path) && (!isPartial || path.startsWith(within)),
@@ -449,7 +449,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
   const hasVanished = found.length === 0 && gone.length > 0;
 
   if (hasVanished) {
-    onProblem?.(root, saying('server.library.scanLibrary.nothingWasFoundWhereThisLibrary'));
+    onProblem?.(root, toMessage("server.library.scanLibrary.nothingWasFoundWhereThisLibrary"));
   }
 
   const now = new Date();

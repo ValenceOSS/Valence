@@ -1,26 +1,25 @@
-import { StateWithReason } from '@ValenceScreens/components/AdminArea/components/StateWithReason/StateWithReason';
-import { rowActionsColumn } from '@ValenceUI/DataTable/rowActionsColumn';
-import { useMemo } from 'react';
+import { StateWithReason } from "@ValenceScreens/components/AdminArea/components/StateWithReason/StateWithReason";
+import { groupedMenuColumn } from "@ValenceScreens/components/GroupedMenu/groupedMenuColumn";
+import { useMemo } from "react";
 import {
   Bin as BinFilledIcon,
   Pen as PenFilledIcon,
   Plug as PlugFilledIcon,
   ToggleOff as ToggleOffIcon,
   ToggleOn as ToggleOnIcon,
-} from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { describeClientState } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeClientState';
-import { ReadoutLines } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/ReadoutLines/ReadoutLines';
-import { speedsOf } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf';
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import { DOWNLOAD_CLIENT_LOOKS } from '@ValenceScreens/components/AdminArea/DOWNLOAD_CLIENT_LOOKS';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import type { DownloadClient } from '@ValenceContracts/schemas/DownloadClient';
-import type { DownloadClientsTableProps } from './DownloadClientsTable.types';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { describeClientState } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeClientState";
+import { ReadoutLines } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/ReadoutLines/ReadoutLines";
+import { speedsOf } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf";
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
+import { DOWNLOAD_CLIENT_LOOKS } from "@ValenceScreens/components/AdminArea/DOWNLOAD_CLIENT_LOOKS";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { DownloadClient } from "@ValenceContracts/schemas/DownloadClient";
+import type { DownloadClientsTableProps } from "./DownloadClientsTable.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Every download client, in the order releases are offered to them, set out the way the libraries
@@ -51,8 +50,8 @@ const DownloadClientsTable = ({
   const columns = useMemo<DataTableColumn<DownloadClient>[]>(
     () => [
       {
-        id: 'name',
-        header: say('common.client'),
+        id: "name",
+        header: t("common.client"),
         accessorFn: (client) => client.name,
         cell: ({ row }) => {
           const look = DOWNLOAD_CLIENT_LOOKS[row.original.kind];
@@ -65,8 +64,8 @@ const DownloadClientsTable = ({
                   {row.original.name}
                   <span className="sr-only"> {look.label}</span>
                 </span>
-                <span className="truncate text-xs text-text-muted">
-                  {row.original.kind === 'plugin' || row.original.kind === 'direct'
+                <span className="truncate text-xs text-muted">
+                  {row.original.kind === "plugin" || row.original.kind === "direct"
                     ? row.original.localPath
                     : row.original.url}
                 </span>
@@ -76,32 +75,30 @@ const DownloadClientsTable = ({
         },
       },
       {
-        id: 'priority',
+        id: "priority",
         meta: { hidesOnPhones: true },
-        header: say('common.priority'),
+        header: t("common.priority"),
         accessorFn: (client) => client.priority,
-        cell: ({ row }) => (
-          <span className="tabular-nums text-text-muted">{row.original.priority}</span>
-        ),
+        cell: ({ row }) => <span className="tabular-nums text-muted">{row.original.priority}</span>,
       },
       {
-        id: 'state',
-        header: say('common.status'),
+        id: "state",
+        header: t("common.status"),
         accessorFn: (client) => describeClientState(client.isEnabled, byId.get(client.id)).label,
         cell: ({ row }) => {
           const state = describeClientState(row.original.isEnabled, byId.get(row.original.id));
 
           return testingId === row.original.id ? (
-            <Spinner size="sm" label={say('common.testingName', { name: row.original.name })} />
+            <Spinner size="sm" label={t("common.testingName", { name: row.original.name })} />
           ) : (
             <StateWithReason state={state} />
           );
         },
       },
       {
-        id: 'speed',
+        id: "speed",
         meta: { hidesOnPhones: true },
-        header: say('common.speed'),
+        header: t("common.speed"),
         accessorFn: (client) => byId.get(client.id)?.downloadBytesPerSecond ?? -1,
         cell: ({ row }) => {
           const reading = byId.get(row.original.id);
@@ -118,15 +115,16 @@ const DownloadClientsTable = ({
         },
       },
       {
-        id: 'test',
-        header: '',
+        id: "test",
+        header: "",
         enableSorting: false,
-        meta: { shrinks: true, hidesOnPhones: true },
+        meta: { end: true, hidesOnPhones: true },
         cell: ({ row }) => (
           <Button
             variant="ghost"
             size="sm"
-            label={say('screens.downloadsPanel.downloadClientsTable.testName', {
+            icon={PlugFilledIcon}
+            aria-label={t("screens.downloadsPanel.downloadClientsTable.testName", {
               name: row.original.name,
             })}
             disabled={testingId !== null}
@@ -134,40 +132,37 @@ const DownloadClientsTable = ({
               onTest(row.original);
             }}
           >
-            {say('common.test')}
-            <Icon of={PlugFilledIcon} size={14} />
+            {t("common.test")}
           </Button>
         ),
       },
-      rowActionsColumn(
+      groupedMenuColumn(
         (item) => item.name,
         (item) => [
           {
             items: [
               {
-                id: 'change',
-                label: say('common.change'),
-                icon: <Icon of={PenFilledIcon} size={15} />,
+                id: "change",
+                label: t("common.change"),
+                icon: PenFilledIcon,
                 onChoose: () => {
                   onChange(item);
                 },
               },
               {
-                id: 'test',
-                label: say('common.test'),
-                detail: say(
-                  'screens.downloadsPanel.downloadClientsTable.logsInAndAsksWhichVersion',
-                ),
-                icon: <Icon of={PlugFilledIcon} size={15} />,
+                id: "test",
+                label: t("common.test"),
+                detail: t("screens.downloadsPanel.downloadClientsTable.logsInAndAsksWhichVersion"),
+                icon: PlugFilledIcon,
                 isDisabled: testingId !== null,
                 onChoose: () => {
                   onTest(item);
                 },
               },
               {
-                id: 'switch',
-                label: item.isEnabled ? say('common.switchOff') : say('common.switchOn'),
-                icon: <Icon of={item.isEnabled ? ToggleOffIcon : ToggleOnIcon} size={15} />,
+                id: "switch",
+                label: item.isEnabled ? t("common.switchOff") : t("common.switchOn"),
+                icon: item.isEnabled ? ToggleOffIcon : ToggleOnIcon,
                 onChoose: () => {
                   onSwitch(item);
                 },
@@ -177,9 +172,9 @@ const DownloadClientsTable = ({
           {
             items: [
               {
-                id: 'remove',
-                label: say('common.forget'),
-                icon: <Icon of={BinFilledIcon} size={15} />,
+                id: "remove",
+                label: t("common.forget"),
+                icon: BinFilledIcon,
                 isDestructive: true,
                 onChoose: () => {
                   onRemove(item);
@@ -195,18 +190,16 @@ const DownloadClientsTable = ({
 
   return (
     <DataTable
-      height="fills"
-      label={say('screens.downloadsPanel.downloadClientsTable.downloadClients')}
+      height="fill"
+      label={t("screens.downloadsPanel.downloadClientsTable.downloadClients")}
       columns={columns}
       rows={[...clients]}
       getRowId={(client) => client.id}
-      emptyMessage={say(
-        'screens.downloadsPanel.downloadClientsTable.noDownloadClientsYetAddQBittorrent',
-      )}
+      empty={t("screens.downloadsPanel.downloadClientsTable.noDownloadClientsYetAddQBittorrent")}
     />
   );
 };
 
-DownloadClientsTable.displayName = 'DownloadClientsTable';
+DownloadClientsTable.displayName = "DownloadClientsTable";
 
 export { DownloadClientsTable };

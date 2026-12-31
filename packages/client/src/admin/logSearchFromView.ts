@@ -1,8 +1,8 @@
-import { LOG_LEVELS } from '@ValenceContracts/schemas/Log';
-import { defaultLogView } from './defaultLogView';
-import { logViewSelection } from './logViewSelection';
-import type { LogView } from './logView.types';
-import type { ObservabilitySearch } from './ObservabilitySearchSchema';
+import { LOG_LEVELS } from "@ValenceContracts/schemas/Log";
+import { defaultLogView } from "./defaultLogView";
+import { logViewSelection } from "./logViewSelection";
+import type { LogView } from "./logView.types";
+import type { ObservabilitySearch } from "./ObservabilitySearchSchema";
 
 /**
  * Writes what the log is showing into the address, in the fewest words: a filter, a range or an
@@ -18,16 +18,16 @@ import type { ObservabilitySearch } from './ObservabilitySearchSchema';
 const logSearchFromView = (
   view: LogView,
   text: string,
-): Pick<ObservabilitySearch, 'q' | 'range' | 'from' | 'until' | 'sort'> => {
+): Pick<ObservabilitySearch, "q" | "range" | "from" | "until" | "sort"> => {
   const start = defaultLogView();
   const isEveryLevel = view.levels.length === LOG_LEVELS.length;
   const filters = [...logViewSelection(view)].filter(
-    (id) => !(isEveryLevel && id.startsWith('level:')),
+    (id) => !(isEveryLevel && id.startsWith("level:")),
   );
-  const q = [...filters, text.trim()].filter((part) => part !== '').join(' ');
+  const q = [...filters, text.trim()].filter((part) => part !== "").join(" ");
 
   return {
-    q: q === '' ? undefined : q,
+    q: q === "" ? undefined : q,
     range: view.range === start.range ? undefined : view.range,
     from: view.zoom === null ? undefined : view.zoom.fromMs,
     until: view.zoom === null ? undefined : view.zoom.untilMs,

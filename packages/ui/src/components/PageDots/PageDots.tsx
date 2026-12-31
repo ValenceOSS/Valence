@@ -1,20 +1,20 @@
-import { motion } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { cn } from '@ValenceUI/cn';
-import type { PageDotsProps } from './PageDots.types';
-import { say } from '@ValenceI18n/say';
+import { motion } from "motion/react";
+import { Button } from "@ValenceUI/Button";
+import { Tooltip } from "@ValenceUI/Tooltip";
+import { cn } from "@ValenceUI/cn";
+import type { PageDotsProps } from "./PageDots.types";
+import { t } from "@ValenceI18n/t";
 
 const TONES = {
   page: {
-    lit: 'bg-text',
-    track: 'bg-text/25',
-    rest: 'bg-text-muted/40 group-hover:bg-text-muted',
+    lit: "bg-text",
+    track: "bg-text/25",
+    rest: "bg-text-muted/40 group-hover:bg-text-muted",
   },
   overlay: {
-    lit: 'bg-on-scrim',
-    track: 'bg-on-scrim/30',
-    rest: 'bg-on-scrim/45 group-hover:bg-on-scrim/80',
+    lit: "bg-on-scrim",
+    track: "bg-on-scrim/30",
+    rest: "bg-on-scrim/45 group-hover:bg-on-scrim/80",
   },
 } as const;
 
@@ -47,7 +47,7 @@ const PageDots = ({
   label,
   className,
   progress,
-  tone = 'page',
+  tone = "page",
 }: PageDotsProps) => {
   if (count <= 1) {
     return null;
@@ -56,7 +56,7 @@ const PageDots = ({
   const ink = TONES[tone];
 
   return (
-    <ul aria-label={label} className={cn('flex items-center gap-1.5', className)}>
+    <ul aria-label={label} className={cn("flex items-center gap-1.5", className)}>
       {Array.from({ length: count }, (_, index) => index).map((index) => {
         const named = labels?.[index];
 
@@ -66,10 +66,10 @@ const PageDots = ({
             size="none"
             aria-label={
               named === undefined
-                ? say('ui.pageDots.showPage', { page: (index + 1).toString() })
-                : say('ui.pageDots.showName', { name: named })
+                ? t("ui.pageDots.showPage", { page: (index + 1).toString() })
+                : t("ui.pageDots.showName", { name: named })
             }
-            aria-current={selectedIndex === index ? 'true' : undefined}
+            aria-current={selectedIndex === index ? "true" : undefined}
             onClick={() => {
               onSelect(index);
             }}
@@ -77,19 +77,19 @@ const PageDots = ({
           >
             <span
               className={cn(
-                'block h-1.5 overflow-hidden rounded-full',
-                'transition-[width,background-color] duration-[var(--duration-base)] ease-[var(--ease-out)]',
-                'motion-reduce:transition-none',
+                "block h-1.5 overflow-hidden rounded-full",
+                "transition-[width,background-color] duration-[var(--duration-base)] ease-[var(--ease-out)]",
+                "motion-reduce:transition-none",
                 selectedIndex === index
-                  ? cn('w-6', progress === undefined ? ink.lit : ink.track)
-                  : cn('w-1.5', ink.rest),
+                  ? cn("w-6", progress === undefined ? ink.lit : ink.track)
+                  : cn("w-1.5", ink.rest),
               )}
             >
               {selectedIndex === index && progress !== undefined ? (
                 <motion.span
                   data-slot="page-dots-fill"
                   style={{ scaleX: progress }}
-                  className={cn('block h-full w-full origin-left rounded-full', ink.lit)}
+                  className={cn("block h-full w-full origin-left rounded-full", ink.lit)}
                 />
               ) : null}
             </span>
@@ -106,6 +106,6 @@ const PageDots = ({
   );
 };
 
-PageDots.displayName = 'PageDots';
+PageDots.displayName = "PageDots";
 
 export { PageDots };

@@ -1,7 +1,7 @@
-import { join } from 'node:path';
-import { build } from 'esbuild';
+import { join } from "node:path";
+import { build } from "esbuild";
 
-const OUT = join(import.meta.dirname, '..', '..', 'dist', 'valence-oxlint.js');
+const OUT = join(import.meta.dirname, "..", "..", "dist", "valence-oxlint.js");
 
 /**
  * Bundles Valence's own lint rules into the one file oxlint loads, since oxlint reads a plugin with
@@ -15,14 +15,14 @@ const buildValencePlugin = async (outfile = OUT): Promise<string> => {
     stdin: {
       contents: "export { valencePlugin as default } from './valencePlugin';",
       resolveDir: import.meta.dirname,
-      loader: 'ts',
+      loader: "ts",
     },
     bundle: true,
-    platform: 'node',
-    format: 'esm',
-    packages: 'external',
+    platform: "node",
+    format: "esm",
+    packages: "external",
     outfile,
-    logLevel: 'warning',
+    logLevel: "warning",
   });
 
   return outfile;

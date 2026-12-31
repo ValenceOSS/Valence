@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { HostnameSchema } from './HostnameSchema';
+import { z } from "zod";
+import { HostnameSchema } from "./HostnameSchema";
 
 const LinkHostSchema = z.union([
   HostnameSchema,
@@ -8,11 +8,11 @@ const LinkHostSchema = z.union([
     .max(255)
     .regex(
       /^\*\.(?!-)[a-z0-9-]{1,63}(?<!-)(\.(?!-)[a-z0-9-]{1,63}(?<!-))+$/,
-      'A pattern is *. and then a host of at least two parts, in lower case',
+      "A pattern is *. and then a host of at least two parts, in lower case",
     )
     .refine(
-      (host) => /[a-z]/.test(host.slice(host.lastIndexOf('.') + 1)),
-      'A pattern ends in a name, not in numbers',
+      (host) => /[a-z]/.test(host.slice(host.lastIndexOf(".") + 1)),
+      "A pattern ends in a name, not in numbers",
     ),
 ]);
 

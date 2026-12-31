@@ -1,41 +1,41 @@
-import { releaseFromArr } from '@ValenceRequests/arrApps/releaseFromArr';
-import { ArrAcknowledgementSchema } from '@ValenceRequests/arrApps/schemas/ArrAcknowledgementSchema';
-import type { Release, ReleaseSearchOutcome } from '@ValenceContracts/schemas/Indexer';
-import { basename } from 'node:path';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
-import type { Fulfilment, HandedTo } from '@ValenceContracts/schemas/ArrApp';
-import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
-import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
-import type { ArrAppRecord, ArrAppStore } from '@ValenceRequests/arrApps/ArrAppRecord';
-import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
-import type { HandOffHandler, ItemSighting } from '@ValenceRequests/arrApps/handOff/HandOffHandler';
-import { handOffHandlerFor } from '@ValenceRequests/arrApps/handOff/handOffHandlerFor';
-import { problemOfQueueRecord } from '@ValenceRequests/arrApps/problemOfQueueRecord';
-import { readArrQueue } from '@ValenceRequests/arrApps/readArrQueue';
-import type { ArrQueueRecord } from '@ValenceRequests/arrApps/schemas/ArrQueuePageSchema';
-import type { EventStore } from '@ValenceRequests/events/EventStore';
-import { mapClientPath } from '@ValenceRequests/mediaRequests/mapClientPath';
+import { releaseFromArr } from "@ValenceRequests/arrApps/releaseFromArr";
+import { ArrAcknowledgementSchema } from "@ValenceRequests/arrApps/schemas/ArrAcknowledgementSchema";
+import type { Release, ReleaseSearchOutcome } from "@ValenceContracts/schemas/Indexer";
+import { basename } from "node:path";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Fulfilment, HandedTo } from "@ValenceContracts/schemas/ArrApp";
+import type { ProblemCode } from "@ValenceContracts/schemas/ProblemCode";
+import { ArrAppFailure } from "@ValenceRequests/arrApps/ArrAppFailure";
+import type { ArrAppRecord, ArrAppStore } from "@ValenceRequests/arrApps/ArrAppRecord";
+import type { ArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import type { HandOffHandler, ItemSighting } from "@ValenceRequests/arrApps/handOff/HandOffHandler";
+import { handOffHandlerFor } from "@ValenceRequests/arrApps/handOff/handOffHandlerFor";
+import { problemOfQueueRecord } from "@ValenceRequests/arrApps/problemOfQueueRecord";
+import { readArrQueue } from "@ValenceRequests/arrApps/readArrQueue";
+import type { ArrQueueRecord } from "@ValenceRequests/arrApps/schemas/ArrQueuePageSchema";
+import type { EventStore } from "@ValenceRequests/events/EventStore";
+import { mapClientPath } from "@ValenceRequests/mediaRequests/mapClientPath";
 import type {
   MediaRequestRecord,
   MediaRequestStore,
-} from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+} from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 import type {
   RequestItemRecord,
   RequestItemStore,
-} from '@ValenceRequests/mediaRequests/RequestItemRecord';
-import type { RequestLogStore } from '@ValenceRequests/mediaRequests/RequestLogStore';
+} from "@ValenceRequests/mediaRequests/RequestItemRecord";
+import type { RequestLogStore } from "@ValenceRequests/mediaRequests/RequestLogStore";
 
 type CreateHandOffWorkerOptions = {
   requests: MediaRequestStore;
   items: RequestItemStore;
-  apps: Pick<ArrAppStore, 'find'>;
-  connect: (app: ArrAppRecord) => Pick<ArrCaller, 'read' | 'send'>;
+  apps: Pick<ArrAppStore, "find">;
+  connect: (app: ArrAppRecord) => Pick<ArrCaller, "read" | "send">;
   events: EventStore;
-  log: Pick<RequestLogStore, 'add'>;
+  log: Pick<RequestLogStore, "add">;
   handlerFor?: (
-    kind: ArrAppRecord['kind'],
-    caller: Pick<ArrCaller, 'read' | 'send'>,
+    kind: ArrAppRecord["kind"],
+    caller: Pick<ArrCaller, "read" | "send">,
   ) => HandOffHandler | null;
   now?: () => Date;
   watchEveryMs?: number;
@@ -44,11 +44,11 @@ type CreateHandOffWorkerOptions = {
 
 type HandedOff = { request: MediaRequestRecord; items: RequestItemRecord[] };
 
-type AppTrouble = { problem: Said; problemCode: ProblemCode | null };
+type AppTrouble = { problem: Message; problemCode: ProblemCode | null };
 
 const WATCH_EVERY_MS = 60_000;
 
-const SETTLED = new Set<RequestItemRecord['state']>(['filed', 'available']);
+const SETTLED = new Set<RequestItemRecord["state"]>(["filed", "available"]);
 
 /**
  * Whether a film or an episode is out, as the request worker judges it: a film by the day its
@@ -119,14 +119,14 @@ const createHandOffWorker = ({
 
   const at = () => now().toISOString();
 
-  const note = async (request: MediaRequestRecord, message: Said, code: ProblemCode | null) => {
+  const note = async (request: MediaRequestRecord, message: Message, code: ProblemCode | null) => {
     await log.add(request.id, message, code);
     print(`${request.title}: ${message.message}`);
   };
 
   const trouble = async (
     request: MediaRequestRecord,
-    problem: Said,
+    problem: Message,
     problemCode: ProblemCode | null = null,
   ) => {
     if (request.problem?.message !== problem.message) {
@@ -136,7 +136,7 @@ const createHandOffWorker = ({
     await requests.update(request.id, { problem, problemCode, updatedAt: at() });
   };
 
-  const change = (item: RequestItemRecord, changes: Partial<Omit<RequestItemRecord, 'id'>>) =>
+  const change = (item: RequestItemRecord, changes: Partial<Omit<RequestItemRecord, "id">>) =>
     JSON.stringify({ ...item, ...changes }) === JSON.stringify(item)
       ? null
       : items.update(item.id, { ...changes, updatedAt: at() });
@@ -149,40 +149,40 @@ const createHandOffWorker = ({
     const today = at().slice(0, 10);
     const filed: { item: RequestItemRecord; folder: string }[] = [];
     let isStarted = false;
-    let failure: Said | null = null;
+    let failure: Message | null = null;
 
     for (const sighting of sightings) {
       const item = mine.find((one) => one.id === sighting.itemId);
 
-      if (item === undefined || SETTLED.has(item.state) || sighting.kind === 'unchanged') {
+      if (item === undefined || SETTLED.has(item.state) || sighting.kind === "unchanged") {
         continue;
       }
 
-      if (sighting.kind === 'imported') {
+      if (sighting.kind === "imported") {
         const filePath = mapClientPath(sighting.path, app);
 
         await change(item, {
-          state: 'filed',
+          state: "filed",
           problem: null,
           problemCode: null,
           filePath,
           filedTitle: basename(filePath),
           releaseName:
-            sighting.release === undefined || sighting.release === '' ? null : sighting.release,
+            sighting.release === undefined || sighting.release === "" ? null : sighting.release,
         });
         filed.push({ item, folder: mapClientPath(sighting.folder, app) });
         continue;
       }
 
-      if (sighting.kind === 'queued') {
+      if (sighting.kind === "queued") {
         const { record } = sighting;
         const problem = problemOfQueueRecord(record);
 
-        isStarted ||= item.state !== 'downloading';
+        isStarted ||= item.state !== "downloading";
         failure = problem !== null && item.problem?.message !== problem.message ? problem : failure;
 
         await change(item, {
-          state: 'downloading',
+          state: "downloading",
           problem,
           problemCode: null,
           releaseTitle: record.title,
@@ -192,27 +192,27 @@ const createHandOffWorker = ({
       }
 
       await change(item, {
-        state: isOut(item, today) ? 'wanted' : 'waiting',
+        state: isOut(item, today) ? "wanted" : "waiting",
         problem: null,
         problemCode: null,
-        ...(item.state === 'downloading' ? { releaseTitle: null, downloadedBytes: null } : {}),
+        ...(item.state === "downloading" ? { releaseTitle: null, downloadedBytes: null } : {}),
       });
     }
 
-    const queued = sightings.find((one) => one.kind === 'queued');
+    const queued = sightings.find((one) => one.kind === "queued");
 
-    if (isStarted && queued?.kind === 'queued') {
+    if (isStarted && queued?.kind === "queued") {
       await events.add({
-        kind: 'chosen',
+        kind: "chosen",
         title: request.title,
         requestId: request.id,
         requestedById: request.requestedById,
         releaseTitle: queued.record.title,
       });
-      await events.add({ kind: 'started', title: request.title, clientName: app.name });
+      await events.add({ kind: "started", title: request.title, clientName: app.name });
       await note(
         request,
-        saying('requests.arrApps.handOff.nameIsDownloadingTitle', {
+        toMessage("requests.arrApps.handOff.nameIsDownloadingTitle", {
           name: app.name,
           title: queued.record.title,
         }),
@@ -222,7 +222,7 @@ const createHandOffWorker = ({
 
     if (failure !== null) {
       await events.add({
-        kind: 'failed',
+        kind: "failed",
         title: request.title,
         clientName: app.name,
         problem: failure,
@@ -237,12 +237,12 @@ const createHandOffWorker = ({
     filed: readonly { item: RequestItemRecord; folder: string }[],
     app: ArrAppRecord,
   ) => {
-    const isMusic = request.kind === 'artist' || request.kind === 'album';
+    const isMusic = request.kind === "artist" || request.kind === "album";
     const told = isMusic ? filed : filed.slice(0, 1);
 
     for (const { item, folder } of told) {
       await events.add({
-        kind: 'filed',
+        kind: "filed",
         title: request.title,
         requestId: request.id,
         requestedById: request.requestedById,
@@ -257,9 +257,9 @@ const createHandOffWorker = ({
     if (filed.length > 0) {
       await note(
         request,
-        saying('requests.arrApps.handOff.nameImportedItIntoFolder', {
+        toMessage("requests.arrApps.handOff.nameImportedItIntoFolder", {
           name: app.name,
-          folder: filed[0]?.folder ?? '',
+          folder: filed[0]?.folder ?? "",
         }),
         null,
       );
@@ -269,14 +269,14 @@ const createHandOffWorker = ({
   const handOver = async (
     handedOff: HandedOff,
     handOff: Fulfilment,
-    queueOf: (app: ArrAppRecord, caller: Pick<ArrCaller, 'read'>) => Promise<ArrQueueRecord[]>,
+    queueOf: (app: ArrAppRecord, caller: Pick<ArrCaller, "read">) => Promise<ArrQueueRecord[]>,
     down: Map<string, AppTrouble>,
   ) => {
     const { request } = handedOff;
     const app = await apps.find(handOff.appId);
 
     if (app === null) {
-      await trouble(request, saying('requests.arrApps.handOff.theAppItWasHandedToIsGone'));
+      await trouble(request, toMessage("requests.arrApps.handOff.theAppItWasHandedToIsGone"));
 
       return;
     }
@@ -287,7 +287,7 @@ const createHandOffWorker = ({
     if (handler === null) {
       await trouble(
         request,
-        saying('requests.arrApps.handOff.nameIsSwitchedOffOrCannotTakeRequests', {
+        toMessage("requests.arrApps.handOff.nameIsSwitchedOffOrCannotTakeRequests", {
           name: app.name,
         }),
       );
@@ -305,7 +305,7 @@ const createHandOffWorker = ({
         await requests.update(request.id, { handOffId, updatedAt: at() });
         await note(
           request,
-          saying('requests.arrApps.handOff.handedToName', { name: app.name }),
+          toMessage("requests.arrApps.handOff.handedToName", { name: app.name }),
           null,
         );
       }
@@ -335,12 +335,12 @@ const createHandOffWorker = ({
         await requests.update(request.id, { handOffId: null, updatedAt: at() });
       }
 
-      const problem = saying('requests.arrApps.handOff.nameSaidProblem', {
+      const problem = toMessage("requests.arrApps.handOff.nameSaidProblem", {
         name: app.name,
-        problem: error.said,
+        problem: error.translatable,
       });
 
-      if (error.problemCode === 'ArrAppUnreachable') {
+      if (error.problemCode === "ArrAppUnreachable") {
         down.set(app.id, { problem, problemCode: error.problemCode });
       }
 
@@ -351,38 +351,38 @@ const createHandOffWorker = ({
   return {
     searchNow: async (
       id: string,
-    ): Promise<'searched' | 'failed' | 'notApproved' | 'notHandedOff'> => {
+    ): Promise<"searched" | "failed" | "notApproved" | "notHandedOff"> => {
       const request = await requests.find(id);
       const handOff = request?.handOff ?? null;
 
       if (request === null || handOff === null) {
-        return 'notHandedOff';
+        return "notHandedOff";
       }
 
-      if (request.approval !== 'approved') {
-        return 'notApproved';
+      if (request.approval !== "approved") {
+        return "notApproved";
       }
 
       if (request.handOffId === null) {
-        return 'failed';
+        return "failed";
       }
 
       const app = await apps.find(handOff.appId);
       const handler = app?.isEnabled === true ? handlerFor(app.kind, connect(app)) : null;
 
       if (app === null || handler === null) {
-        return 'failed';
+        return "failed";
       }
 
       try {
         await handler.search(request, request.handOffId);
         await note(
           request,
-          saying('requests.arrApps.handOff.askedNameToSearchAgain', { name: app.name }),
+          toMessage("requests.arrApps.handOff.askedNameToSearchAgain", { name: app.name }),
           null,
         );
 
-        return 'searched';
+        return "searched";
       } catch (error) {
         if (!(error instanceof ArrAppFailure)) {
           throw error;
@@ -390,14 +390,14 @@ const createHandOffWorker = ({
 
         await trouble(
           request,
-          saying('requests.arrApps.handOff.nameSaidProblem', {
+          toMessage("requests.arrApps.handOff.nameSaidProblem", {
             name: app.name,
-            problem: error.said,
+            problem: error.translatable,
           }),
           error.problemCode,
         );
 
-        return 'failed';
+        return "failed";
       }
     },
 
@@ -417,7 +417,7 @@ const createHandOffWorker = ({
         indexerName: app.name,
         found,
         tookMs: Math.max(0, now().getTime() - started),
-        problem: trouble?.said ?? null,
+        problem: trouble?.translatable ?? null,
         problemCode: trouble?.problemCode ?? null,
       });
 
@@ -452,11 +452,11 @@ const createHandOffWorker = ({
       }
     },
 
-    pick: async (id: string, release: Release): Promise<Said | null> => {
+    pick: async (id: string, release: Release): Promise<Message | null> => {
       const request = await requests.find(id);
       const handOff = request?.handOff ?? null;
       const app = handOff === null ? null : await apps.find(handOff.appId);
-      const [indexer, ...guid] = release.id.split(':');
+      const [indexer, ...guid] = release.id.split(":");
       const indexerId = Number(indexer);
 
       if (
@@ -467,19 +467,19 @@ const createHandOffWorker = ({
         !Number.isInteger(indexerId) ||
         guid.length === 0
       ) {
-        return saying('requests.arrApps.handOff.thatIsNotOneOfItsReleases');
+        return toMessage("requests.arrApps.handOff.thatIsNotOneOfItsReleases");
       }
 
       try {
         await connect(app).send(
-          'POST',
-          '/release',
-          { guid: guid.join(':'), indexerId },
+          "POST",
+          "/release",
+          { guid: guid.join(":"), indexerId },
           ArrAcknowledgementSchema,
         );
         await note(
           request,
-          saying('requests.arrApps.handOff.askedNameToFetchTitle', {
+          toMessage("requests.arrApps.handOff.askedNameToFetchTitle", {
             name: app.name,
             title: release.title,
           }),
@@ -492,9 +492,9 @@ const createHandOffWorker = ({
           throw error;
         }
 
-        return saying('requests.arrApps.handOff.nameSaidProblem', {
+        return toMessage("requests.arrApps.handOff.nameSaidProblem", {
           name: app.name,
-          problem: error.said,
+          problem: error.translatable,
         });
       }
     },
@@ -518,7 +518,7 @@ const createHandOffWorker = ({
         appId: app.id,
         appName: app.name,
         appKind: app.kind,
-        link: page === null ? null : `${app.url.replace(/\/+$/, '')}${page}`,
+        link: page === null ? null : `${app.url.replace(/\/+$/, "")}${page}`,
       };
     },
 
@@ -528,7 +528,7 @@ const createHandOffWorker = ({
       const queues = new Map<string, Promise<ArrQueueRecord[]>>();
       const down = new Map<string, AppTrouble>();
 
-      const queueOf = (app: ArrAppRecord, caller: Pick<ArrCaller, 'read'>) => {
+      const queueOf = (app: ArrAppRecord, caller: Pick<ArrCaller, "read">) => {
         const known = queues.get(app.id) ?? readArrQueue(caller);
 
         queues.set(app.id, known);
@@ -545,7 +545,7 @@ const createHandOffWorker = ({
 
         if (
           handOff === null ||
-          request.approval !== 'approved' ||
+          request.approval !== "approved" ||
           (request.handOffId !== null && !isWatching)
         ) {
           continue;

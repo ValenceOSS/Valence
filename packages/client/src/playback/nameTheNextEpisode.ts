@@ -1,6 +1,6 @@
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { say } from '@ValenceI18n/say';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import { t } from "@ValenceI18n/t";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Names the episode offered next by its place in the series and its title, by its place alone where
@@ -10,17 +10,17 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  * @returns What to call it.
  */
 const nameTheNextEpisode = (
-  episode: Pick<MediaSummary, 'title'> &
-    Partial<Pick<MediaSummary, 'seasonNumber' | 'episodeNumber' | 'episodeNumberEnd'>>,
+  episode: Pick<MediaSummary, "title"> &
+    Partial<Pick<MediaSummary, "seasonNumber" | "episodeNumber" | "episodeNumberEnd">>,
 ): string =>
-  typeof episode.seasonNumber !== 'number' || typeof episode.episodeNumber !== 'number'
+  typeof episode.seasonNumber !== "number" || typeof episode.episodeNumber !== "number"
     ? episode.title
-    : episode.title === ''
-      ? say('client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber', {
+    : episode.title === ""
+      ? t("client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber", {
           seasonNumber: episode.seasonNumber.toString(),
           episodeNumber: describeEpisodeNumbers(episode.episodeNumber, episode.episodeNumberEnd),
         })
-      : say('client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumberTitle', {
+      : t("client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumberTitle", {
           seasonNumber: episode.seasonNumber.toString(),
           episodeNumber: describeEpisodeNumbers(episode.episodeNumber, episode.episodeNumberEnd),
           title: episode.title,

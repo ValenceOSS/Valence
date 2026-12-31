@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from "@ValenceI18n/t";
 
 /**
  * What a season is called where the catalogue gives it no name of its own.
@@ -8,12 +8,12 @@ import { say } from '@ValenceI18n/say';
  */
 const nameOfSeason = (seasonNumber: number | null): string => {
   if (seasonNumber === null) {
-    return say('common.episodes');
+    return t("common.episodes");
   }
 
   return seasonNumber === 0
-    ? say('common.specials')
-    : say('common.seasonSeasonNumber', { seasonNumber });
+    ? t("common.specials")
+    : t("common.seasonSeasonNumber", { seasonNumber });
 };
 
 export { nameOfSeason };

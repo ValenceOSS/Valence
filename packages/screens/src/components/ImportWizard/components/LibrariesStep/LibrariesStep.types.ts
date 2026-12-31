@@ -1,4 +1,4 @@
-import type { MediaImportSource } from '@ValenceContracts/schemas/MediaImport';
+import type { MediaImportSource } from "@ValenceContracts/schemas/MediaImport";
 
 type LibrariesStepProps = {
   source: MediaImportSource;

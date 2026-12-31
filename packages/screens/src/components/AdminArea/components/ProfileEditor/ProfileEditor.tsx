@@ -1,65 +1,63 @@
-import { isVideoKind } from '@ValenceContracts/functions/isVideoKind';
-import { accountHandleOf } from '@ValenceClient/accounts/accountHandleOf';
-import { notify } from '@ValenceUI/notify';
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import {
-  ShieldUser as ShieldUserIcon,
-  Users as UsersIcon,
-  X as XIcon,
-} from '@keyline-icons/react/fill';
-import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
-import { stepSlide } from '@ValenceUI/animations/stepSlide';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
-import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { SwitchList } from '@ValenceScreens/components/AdminArea/components/SwitchList/SwitchList';
-import { LibraryUseList } from '@ValenceScreens/components/AdminArea/components/LibraryUseList/LibraryUseList';
-import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
-import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
-import { ADMINISTRATOR } from '@ValenceContracts/schemas/Permission';
-import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { Form } from '@ValenceUI/Form';
-import { profileFormSchema } from './profileFormSchema';
-import { useQuery } from '@tanstack/react-query';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { ANIME_AUDIO_POLICIES } from '@ValenceContracts/schemas/AnimeAudioPolicy';
-import { ANIME_AUDIO_NAMES } from '@ValenceClient/requests/ANIME_AUDIO_NAMES';
-import { Switch } from '@ValenceUI/Switch';
-import { TabRow } from '@ValenceUI/TabRow';
-import { Tabs } from '@ValenceUI/Tabs';
-import { TextField } from '@ValenceUI/TextField';
-import { MUSIC_QUALITIES } from '@ValenceContracts/schemas/ParsedRelease';
-import { LANGUAGE_NAMES } from '@ValenceCore/functions/describeTrack';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { addProfile, changeProfile } from '@ValenceClient/requests/fetchProfiles';
-import { QualitySizes } from '@ValenceScreens/components/AdminArea/components/ProfileEditor/components/QualitySizes/QualitySizes';
-import { RankedChoices } from '@ValenceScreens/components/AdminArea/components/RankedChoices/RankedChoices';
-import { QUALITY_NAMES } from '@ValenceScreens/components/AdminArea/QUALITY_NAMES';
-import { formFor } from './readProfileForm';
-import { ChoiceRow } from '@ValenceScreens/components/ChoiceRow/ChoiceRow';
-import type { ProfileKind, ReleaseWait } from '@ValenceContracts/schemas/QualityProfile';
-import type { ProfileTab } from './readProfileForm';
-import type { ProfileEditorProps } from './ProfileEditor.types';
-import { say } from '@ValenceI18n/say';
-import { nameVideoQuality } from '@ValenceScreens/components/AdminArea/nameVideoQuality';
-import { VIDEO_QUALITY_IDS } from '@ValenceContracts/schemas/QualityProfile';
-import { CustomFormats } from '@ValenceScreens/components/AdminArea/components/ProfileEditor/components/CustomFormats/CustomFormats';
+import { isVideoKind } from "@ValenceContracts/functions/isVideoKind";
+import { accountHandleOf } from "@ValenceClient/accounts/accountHandleOf";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { ShieldUser as ShieldUserIcon, Users as UsersIcon } from "@keyline-icons/react/fill";
+import { AnimatedHeight } from "@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight";
+import { stepSlide } from "@ValenceLabs/core/animations/stepSlide";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
+import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingChoice";
+import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
+import { SwitchList } from "@ValenceScreens/components/AdminArea/components/SwitchList/SwitchList";
+import { LibraryUseList } from "@ValenceScreens/components/AdminArea/components/LibraryUseList/LibraryUseList";
+import { AccountFace } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace";
+import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES";
+import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
+import { useZodForm } from "@ValenceClient/forms/useZodForm";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { profileFormSchema } from "./profileFormSchema";
+import { useQuery } from "@tanstack/react-query";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { ANIME_AUDIO_POLICIES } from "@ValenceContracts/schemas/AnimeAudioPolicy";
+import { ANIME_AUDIO_NAMES } from "@ValenceClient/requests/ANIME_AUDIO_NAMES";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { MUSIC_QUALITIES } from "@ValenceContracts/schemas/ParsedRelease";
+import { LANGUAGE_NAMES } from "@ValenceCore/functions/describeTrack";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { addProfile, changeProfile } from "@ValenceClient/requests/fetchProfiles";
+import { QualitySizes } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/components/QualitySizes/QualitySizes";
+import { RankedChoices } from "@ValenceScreens/components/AdminArea/components/RankedChoices/RankedChoices";
+import { QUALITY_NAMES } from "@ValenceScreens/components/AdminArea/QUALITY_NAMES";
+import { formFor } from "./readProfileForm";
+import { ChoiceRow } from "@ValenceScreens/components/ChoiceRow/ChoiceRow";
+import type { ProfileKind, ReleaseWait } from "@ValenceContracts/schemas/QualityProfile";
+import type { ProfileTab } from "./readProfileForm";
+import type { ProfileEditorProps } from "./ProfileEditor.types";
+import { t } from "@ValenceI18n/t";
+import { nameVideoQuality } from "@ValenceScreens/components/AdminArea/nameVideoQuality";
+import { VIDEO_QUALITY_IDS } from "@ValenceContracts/schemas/QualityProfile";
+import { CustomFormats } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/components/CustomFormats/CustomFormats";
 
 const TABS: readonly { id: ProfileTab; label: string }[] = [
-  { id: 'quality', label: say('common.quality') },
-  { id: 'matching', label: say('screens.adminArea.profileEditor.matching') },
-  { id: 'access', label: say('common.access') },
+  { id: "quality", label: t("common.quality") },
+  { id: "matching", label: t("screens.adminArea.profileEditor.matching") },
+  { id: "access", label: t("common.access") },
 ];
 
 /**
@@ -71,8 +69,8 @@ const TABS: readonly { id: ProfileTab; label: string }[] = [
 const isProfileTab = (value: string): value is ProfileTab => TABS.some((tab) => tab.id === value);
 
 const KINDS: readonly { id: ProfileKind; label: string }[] = [
-  { id: 'video', label: say('common.filmsAndSeries') },
-  { id: 'music', label: say('common.music') },
+  { id: "video", label: t("common.filmsAndSeries") },
+  { id: "music", label: t("common.music") },
 ];
 
 const LANGUAGES: readonly { id: string; label: string }[] = Object.entries(LANGUAGE_NAMES)
@@ -81,19 +79,19 @@ const LANGUAGES: readonly { id: string; label: string }[] = Object.entries(LANGU
 
 const WAITS: readonly { id: ReleaseWait; label: string; note: string }[] = [
   {
-    id: 'cinemas',
-    label: say('common.inCinemas'),
-    note: say('screens.adminArea.profileEditor.fromTheDayItOpensInCinemas'),
+    id: "cinemas",
+    label: t("common.inCinemas"),
+    note: t("screens.adminArea.profileEditor.fromTheDayItOpensInCinemas"),
   },
   {
-    id: 'digital',
-    label: say('screens.adminArea.profileEditor.digitally'),
-    note: say('screens.adminArea.profileEditor.onceItCanBeBoughtOrStreamed'),
+    id: "digital",
+    label: t("screens.adminArea.profileEditor.digitally"),
+    note: t("screens.adminArea.profileEditor.onceItCanBeBoughtOrStreamed"),
   },
   {
-    id: 'physical',
-    label: say('common.onDisc'),
-    note: say('screens.adminArea.profileEditor.onceItIsOutOnBluRayOrDvd'),
+    id: "physical",
+    label: t("common.onDisc"),
+    note: t("screens.adminArea.profileEditor.onceItIsOutOnBluRayOrDvd"),
   },
 ];
 
@@ -108,11 +106,11 @@ const optionsOf = <Value extends keyof typeof QUALITY_NAMES>(values: readonly Va
 
 const VIDEO_QUALITY_OPTIONS = VIDEO_QUALITY_IDS.map((id) => ({ id, label: nameVideoQuality(id) }));
 
-const ANY = 'any';
+const ANY = "any";
 
 const WHO = [
-  { id: 'anyone', label: say('common.anybody') },
-  { id: 'some', label: say('screens.adminArea.profileEditor.onlySomeRolesAndPeople') },
+  { id: "anyone", label: t("common.anybody") },
+  { id: "some", label: t("screens.adminArea.profileEditor.onlySomeRolesAndPeople") },
 ];
 
 /**
@@ -156,9 +154,9 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
   const prefersReducedMotion = useReducedMotionConfig();
   const [shownFor, setShownFor] = useState(profile);
   const [wasOpen, setWasOpen] = useState(isOpen);
-  const [tab, setTab] = useState<ProfileTab>('quality');
+  const [tab, setTab] = useState<ProfileTab>("quality");
   const hasMusic = (profiles.data ?? []).some(
-    (one) => one.kind === 'music' && one.id !== profile?.id,
+    (one) => one.kind === "music" && one.id !== profile?.id,
   );
   const [isChoosing, setIsChoosing] = useState(profile === null && !hasMusic);
   const [direction, setDirection] = useState(1);
@@ -172,13 +170,13 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
       : changeProfile(profile.id, draft));
 
     if (value === null) {
-      return refusal?.message ?? say('common.thatCouldNotBeSaved');
+      return refusal?.message ?? t("common.thatCouldNotBeSaved");
     }
 
-    notify.worked(
+    worked(
       profile === null
-        ? say('common.addedName', { name: value.name })
-        : say('common.savedName', { name: value.name }),
+        ? t("common.addedName", { name: value.name })
+        : t("common.savedName", { name: value.name }),
     );
     onSaved(value);
     onClose();
@@ -198,7 +196,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
 
     setShownFor(profile);
     form.reset(opened);
-    setTab('quality');
+    setTab("quality");
     setIsChoosing(profile === null && !hasMusic);
     setDirection(1);
     setIsForSome(opened.roleIds.length > 0 || opened.accountIds.length > 0);
@@ -206,11 +204,11 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
 
   const change = form.assign;
 
-  const isVideo = values.kind === 'video';
-  const kinds = KINDS.filter((one) => one.id === 'video' || !hasMusic);
-  const tabs = TABS.filter((one) => isVideo || one.id !== 'access');
+  const isVideo = values.kind === "video";
+  const kinds = KINDS.filter((one) => one.id === "video" || !hasMusic);
+  const tabs = TABS.filter((one) => isVideo || one.id !== "access");
   const forKind = (libraries.data ?? []).filter((library) =>
-    isVideo ? isVideoKind(library.kind) : library.kind === 'music',
+    isVideo ? isVideoKind(library.kind) : library.kind === "music",
   );
   const isChanged = JSON.stringify(values) !== JSON.stringify(formFor(profile));
   const others = (profiles.data ?? []).filter(
@@ -226,38 +224,45 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
     setTab(next);
   };
 
-  const title = profile === null ? say('common.addMediaProfile') : profile.name;
+  const title = profile === null ? t("common.addMediaProfile") : profile.name;
   const look = isVideo ? LIBRARY_KIND_NAMES.movies : LIBRARY_KIND_NAMES.music;
 
   const textRow = (
     key:
-      | 'preferredWords'
-      | 'requiredWords'
-      | 'bannedWords'
-      | 'minFormatScore'
-      | 'upgradeUntilFormatScore'
-      | 'smallestMb'
-      | 'largestMb',
+      | "preferredWords"
+      | "requiredWords"
+      | "bannedWords"
+      | "minFormatScore"
+      | "upgradeUntilFormatScore"
+      | "smallestMb"
+      | "largestMb",
     label: string,
     detail: string,
-    shape: { type?: 'number'; min?: number; placeholder?: string; width: string },
+    shape: { type?: "number"; min?: number; placeholder?: string; width: string },
   ) => (
-    <SettingRow title={label} info={<SettingInfo name={label} detail={detail} />}>
-      <TextField
-        label={label}
-        isLabelHidden
-        size="sm"
-        className={shape.width}
-        {...form.text(key)}
-        {...(shape.type === undefined ? {} : { type: shape.type })}
-        {...(shape.min === undefined ? {} : { min: shape.min })}
-        {...(shape.placeholder === undefined ? {} : { placeholder: shape.placeholder })}
-      />
-    </SettingRow>
+    <ListRow title={label} info={<SettingInfo name={label} detail={detail} />}>
+      <Field label={label} hideLabel className={shape.width} error={form.text(key).error}>
+        <Input
+          size="sm"
+          {...form.text(key)}
+          {...(shape.type === undefined ? {} : { type: shape.type })}
+          {...(shape.min === undefined ? {} : { min: shape.min })}
+          {...(shape.placeholder === undefined ? {} : { placeholder: shape.placeholder })}
+        />
+      </Field>
+    </ListRow>
   );
 
   return (
-    <Dialog label={title} isOpen={isOpen} onClose={onClose}>
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
       <Tabs
         value={tab}
         onValueChange={(next) => {
@@ -266,44 +271,50 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
           }
         }}
       >
-        <DialogTitle
-          size="compact"
-          className={isChoosing ? '' : 'border-b-0 pb-0'}
-          title={title}
-          detail={say('screens.adminArea.profileEditor.everyReleaseASearchFindsIs')}
-          {...(isChoosing ? {} : { icon: <IconTile of={look.icon} colour={look.colour} /> })}
+        <DialogHeader
+          compact
+          close
+          closeLabel={t("common.close")}
           {...(isChoosing
             ? {}
             : {
                 below: (
-                  <TabRow
-                    label={say('screens.adminArea.profileEditor.whichPartOfTheProfileTo')}
-                    tone="underlined"
+                  <TabList
+                    label={t("screens.adminArea.profileEditor.whichPartOfTheProfileTo")}
+                    look="underline"
                     size="sm"
-                    value={tab}
-                    groups={[{ items: tabs.map(({ id, label }) => ({ id, label })) }]}
-                    className="-mx-5 px-5"
-                  />
+                  >
+                    {tabs.map(({ id, label }) => (
+                      <Tab key={id} value={id}>
+                        {label}
+                      </Tab>
+                    ))}
+                  </TabList>
                 ),
               })}
         >
-          <Button
-            isIconOnly
-            variant="ghost"
-            size="sm"
-            label={say('common.close')}
-            onClick={onClose}
-          >
-            <Icon of={XIcon} size={16} />
-          </Button>
-        </DialogTitle>
+          <div className="flex items-center gap-3">
+            {isChoosing ? null : <IconTile of={look.icon} colour={look.colour} />}
+            <div className="flex min-w-0 flex-col">
+              <DialogTitle>{title}</DialogTitle>
+              <DialogSubtitle>
+                {t("screens.adminArea.profileEditor.everyReleaseASearchFindsIs")}
+              </DialogSubtitle>
+            </div>
+          </div>
+        </DialogHeader>
 
-        <Form label={title} onSubmit={form.submit} isDialog>
+        <Form
+          aria-label={title}
+          onSubmit={form.submit}
+          noValidate
+          className="flex min-h-0 max-w-none flex-1 flex-col"
+        >
           <DialogContent>
             <AnimatedHeight>
               <AnimatePresence mode="popLayout" custom={direction} initial={false}>
                 <motion.div
-                  key={isChoosing ? 'choosing' : tab}
+                  key={isChoosing ? "choosing" : tab}
                   custom={direction}
                   variants={stepSlide(prefersReducedMotion)}
                   initial="enter"
@@ -314,21 +325,21 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                   {isChoosing ? (
                     <div
                       role="group"
-                      aria-label={say('screens.adminArea.profileEditor.whatToAdd')}
+                      aria-label={t("screens.adminArea.profileEditor.whatToAdd")}
                       className="flex flex-col gap-1"
                     >
                       {kinds.map((one) => {
                         const shown =
-                          one.id === 'video' ? LIBRARY_KIND_NAMES.movies : LIBRARY_KIND_NAMES.music;
+                          one.id === "video" ? LIBRARY_KIND_NAMES.movies : LIBRARY_KIND_NAMES.music;
 
                         return (
                           <ChoiceRow
                             key={one.id}
                             label={one.label}
                             about={
-                              one.id === 'video'
-                                ? say('screens.adminArea.profileEditor.aboutVideoProfile')
-                                : say('screens.adminArea.profileEditor.aboutMusicProfile')
+                              one.id === "video"
+                                ? t("screens.adminArea.profileEditor.aboutVideoProfile")
+                                : t("screens.adminArea.profileEditor.aboutMusicProfile")
                             }
                             lead={<IconTile of={shown.icon} colour={shown.colour} />}
                             onChoose={() => {
@@ -342,28 +353,32 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                     </div>
                   ) : null}
 
-                  {!isChoosing && tab === 'quality' ? (
-                    <SettingList>
-                      <SettingRow title={say('common.name')}>
-                        <TextField
-                          label={say('common.name')}
-                          isLabelHidden
-                          size="sm"
+                  {!isChoosing && tab === "quality" ? (
+                    <List>
+                      <ListRow title={t("common.name")}>
+                        <Field
+                          label={t("common.name")}
+                          hideLabel
                           className="w-56"
-                          {...form.text('name')}
-                          placeholder={
-                            isVideo
-                              ? say('screens.adminArea.profileEditor.hD')
-                              : say('common.lossless')
-                          }
-                          required
-                        />
-                      </SettingRow>
+                          error={form.text("name").error}
+                        >
+                          <Input
+                            size="sm"
+                            {...form.text("name")}
+                            placeholder={
+                              isVideo
+                                ? t("screens.adminArea.profileEditor.hD")
+                                : t("common.lossless")
+                            }
+                            required
+                          />
+                        </Field>
+                      </ListRow>
 
-                      {profile === null || profile.kind === 'music' || kinds.length < 2 ? null : (
-                        <SettingRow title={say('screens.adminArea.profileEditor.for')}>
+                      {profile === null || profile.kind === "music" || kinds.length < 2 ? null : (
+                        <ListRow title={t("screens.adminArea.profileEditor.for")}>
                           <SettingChoice
-                            label={say('screens.adminArea.profileEditor.for')}
+                            label={t("screens.adminArea.profileEditor.for")}
                             options={kinds}
                             selectedId={values.kind}
                             onSelect={(next) => {
@@ -374,13 +389,13 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                               }
                             }}
                           />
-                        </SettingRow>
+                        </ListRow>
                       )}
 
                       {isVideo ? (
                         <RankedChoices
-                          label={say('screens.adminArea.profileEditor.qualities')}
-                          detail={`${say('screens.adminArea.profileEditor.tickWhatMayBeTakenBest')}\n\n${say('screens.adminArea.profileEditor.releasesThatDoNotSayTheirSource')}`}
+                          label={t("screens.adminArea.profileEditor.qualities")}
+                          detail={`${t("screens.adminArea.profileEditor.tickWhatMayBeTakenBest")}\n\n${t("screens.adminArea.profileEditor.releasesThatDoNotSayTheirSource")}`}
                           options={VIDEO_QUALITY_OPTIONS}
                           chosen={values.qualities}
                           onChange={(qualities) => {
@@ -389,9 +404,9 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                         />
                       ) : (
                         <RankedChoices
-                          label={say('screens.adminArea.profileEditor.formats')}
-                          detail={say(
-                            'screens.adminArea.profileEditor.selectTheAllowedFormatsBestFirst',
+                          label={t("screens.adminArea.profileEditor.formats")}
+                          detail={t(
+                            "screens.adminArea.profileEditor.selectTheAllowedFormatsBestFirst",
                           )}
                           options={optionsOf(MUSIC_QUALITIES)}
                           chosen={values.musicQualities}
@@ -403,8 +418,8 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
 
                       {isVideo ? (
                         <QualitySizes
-                          label={say('screens.adminArea.profileEditor.sizes')}
-                          detail={say('screens.adminArea.profileEditor.howLargeAReleaseOfEach')}
+                          label={t("screens.adminArea.profileEditor.sizes")}
+                          detail={t("screens.adminArea.profileEditor.howLargeAReleaseOfEach")}
                           qualities={values.qualities}
                           sizes={values.sizes}
                           onChange={(sizes) => {
@@ -414,48 +429,46 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                       ) : (
                         <>
                           {textRow(
-                            'smallestMb',
-                            say('screens.adminArea.profileEditor.smallestMBAnAlbum'),
-                            say('screens.adminArea.profileEditor.howLargeAnAlbumMayBe'),
+                            "smallestMb",
+                            t("screens.adminArea.profileEditor.smallestMBAnAlbum"),
+                            t("screens.adminArea.profileEditor.howLargeAnAlbumMayBe"),
                             {
-                              type: 'number',
+                              type: "number",
                               min: 0,
-                              placeholder: say('common.noLimit'),
-                              width: 'w-36',
+                              placeholder: t("common.noLimit"),
+                              width: "w-36",
                             },
                           )}
                           {textRow(
-                            'largestMb',
-                            say('screens.adminArea.profileEditor.largestMBAnAlbum'),
-                            say('screens.adminArea.profileEditor.howLargeAnAlbumMayBe'),
+                            "largestMb",
+                            t("screens.adminArea.profileEditor.largestMBAnAlbum"),
+                            t("screens.adminArea.profileEditor.howLargeAnAlbumMayBe"),
                             {
-                              type: 'number',
+                              type: "number",
                               min: 1,
-                              placeholder: say('common.noLimit'),
-                              width: 'w-36',
+                              placeholder: t("common.noLimit"),
+                              width: "w-36",
                             },
                           )}
                         </>
                       )}
-                    </SettingList>
+                    </List>
                   ) : null}
 
-                  {!isChoosing && tab === 'matching' ? (
-                    <SettingList>
+                  {!isChoosing && tab === "matching" ? (
+                    <List>
                       {isVideo ? (
-                        <SettingRow
-                          title={say('screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut')}
+                        <ListRow
+                          title={t("screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut")}
                           info={
                             <SettingInfo
-                              name={say(
-                                'screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut',
-                              )}
-                              detail={WAITS.map((one) => `${one.label}: ${one.note}`).join('\n')}
+                              name={t("screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut")}
+                              detail={WAITS.map((one) => `${one.label}: ${one.note}`).join("\n")}
                             />
                           }
                         >
                           <SettingChoice
-                            label={say('screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut')}
+                            label={t("screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut")}
                             options={WAITS}
                             selectedId={values.releaseWait}
                             onSelect={(next) => {
@@ -466,31 +479,31 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                               }
                             }}
                           />
-                        </SettingRow>
+                        </ListRow>
                       ) : null}
 
                       {textRow(
-                        'preferredWords',
-                        say('screens.adminArea.profileEditor.preferredWords'),
-                        say('screens.adminArea.profileEditor.eachOneAReleaseHasAdds'),
-                        { width: 'w-64' },
+                        "preferredWords",
+                        t("screens.adminArea.profileEditor.preferredWords"),
+                        t("screens.adminArea.profileEditor.eachOneAReleaseHasAdds"),
+                        { width: "w-64" },
                       )}
                       {textRow(
-                        'requiredWords',
-                        say('screens.adminArea.profileEditor.requiredWords'),
-                        say('screens.adminArea.profileEditor.aReleaseNeedsAtLeastOne'),
-                        { width: 'w-64' },
+                        "requiredWords",
+                        t("screens.adminArea.profileEditor.requiredWords"),
+                        t("screens.adminArea.profileEditor.aReleaseNeedsAtLeastOne"),
+                        { width: "w-64" },
                       )}
                       {textRow(
-                        'bannedWords',
-                        say('screens.adminArea.profileEditor.bannedWords'),
-                        say('screens.adminArea.profileEditor.aReleaseWithAnyIsRefused'),
-                        { width: 'w-64' },
+                        "bannedWords",
+                        t("screens.adminArea.profileEditor.bannedWords"),
+                        t("screens.adminArea.profileEditor.aReleaseWithAnyIsRefused"),
+                        { width: "w-64" },
                       )}
 
                       <CustomFormats
-                        label={say('screens.profileEditor.customFormats.customFormats')}
-                        detail={say('screens.profileEditor.customFormats.eachFormatAddsItsScore')}
+                        label={t("screens.profileEditor.customFormats.customFormats")}
+                        detail={t("screens.profileEditor.customFormats.eachFormatAddsItsScore")}
                         formats={values.formats}
                         onChange={(formats) => {
                           change({ formats });
@@ -498,37 +511,33 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                       />
 
                       {textRow(
-                        'minFormatScore',
-                        say('screens.profileEditor.customFormats.leastFormatScore'),
-                        say('screens.profileEditor.customFormats.releasesUnderItAreRefused'),
-                        { type: 'number', width: 'w-28' },
+                        "minFormatScore",
+                        t("screens.profileEditor.customFormats.leastFormatScore"),
+                        t("screens.profileEditor.customFormats.releasesUnderItAreRefused"),
+                        { type: "number", width: "w-28" },
                       )}
 
-                      <SettingRow
-                        title={say('screens.adminArea.profileEditor.upgradeToABetterReleaseLater')}
+                      <ListRow
+                        title={t("screens.adminArea.profileEditor.upgradeToABetterReleaseLater")}
                       >
                         <Switch
-                          label={say(
-                            'screens.adminArea.profileEditor.upgradeToABetterReleaseLater',
-                          )}
-                          isLabelHidden
-                          isOn={values.isUpgrading}
-                          onToggle={() => {
+                          label={t("screens.adminArea.profileEditor.upgradeToABetterReleaseLater")}
+                          hideLabel
+                          checked={values.isUpgrading}
+                          onCheckedChange={() => {
                             change({ isUpgrading: !values.isUpgrading });
                           }}
                         />
-                      </SettingRow>
+                      </ListRow>
 
                       {!values.isUpgrading ? null : isVideo ? (
                         <>
-                          <SettingRow
-                            title={say('screens.adminArea.profileEditor.untilTheQualityIs')}
-                          >
+                          <ListRow title={t("screens.adminArea.profileEditor.untilTheQualityIs")}>
                             <SettingChoice
-                              label={say('screens.adminArea.profileEditor.untilTheQualityIs')}
+                              label={t("screens.adminArea.profileEditor.untilTheQualityIs")}
                               options={anyOr(
                                 values.qualities.map((id) => ({ id, label: nameVideoQuality(id) })),
-                                say('screens.adminArea.profileEditor.theBestThereIs'),
+                                t("screens.adminArea.profileEditor.theBestThereIs"),
                               )}
                               selectedId={values.cutoff ?? ANY}
                               onSelect={(next) => {
@@ -537,27 +546,25 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                                 });
                               }}
                             />
-                          </SettingRow>
+                          </ListRow>
                           {textRow(
-                            'upgradeUntilFormatScore',
-                            say('screens.profileEditor.customFormats.untilTheFormatScoreIs'),
-                            say('screens.profileEditor.customFormats.eachFormatAddsItsScore'),
+                            "upgradeUntilFormatScore",
+                            t("screens.profileEditor.customFormats.untilTheFormatScoreIs"),
+                            t("screens.profileEditor.customFormats.eachFormatAddsItsScore"),
                             {
-                              type: 'number',
-                              placeholder: say(
-                                'screens.profileEditor.customFormats.anyFormatScore',
-                              ),
-                              width: 'w-40',
+                              type: "number",
+                              placeholder: t("screens.profileEditor.customFormats.anyFormatScore"),
+                              width: "w-40",
                             },
                           )}
                         </>
                       ) : (
-                        <SettingRow title={say('screens.adminArea.profileEditor.untilTheFormatIs')}>
+                        <ListRow title={t("screens.adminArea.profileEditor.untilTheFormatIs")}>
                           <SettingChoice
-                            label={say('screens.adminArea.profileEditor.untilTheFormatIs')}
+                            label={t("screens.adminArea.profileEditor.untilTheFormatIs")}
                             options={anyOr(
                               optionsOf(values.musicQualities),
-                              say('screens.adminArea.profileEditor.theBestThereIs'),
+                              t("screens.adminArea.profileEditor.theBestThereIs"),
                             )}
                             selectedId={values.upgradeUntilMusicQuality ?? ANY}
                             onSelect={(next) => {
@@ -567,25 +574,25 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                               });
                             }}
                           />
-                        </SettingRow>
+                        </ListRow>
                       )}
 
-                      <SettingRow
-                        title={say('screens.adminArea.profileEditor.preferredLanguage')}
+                      <ListRow
+                        title={t("screens.adminArea.profileEditor.preferredLanguage")}
                         info={
                           <SettingInfo
-                            name={say('screens.adminArea.profileEditor.preferredLanguage')}
-                            detail={say(
-                              'screens.adminArea.profileEditor.prefersReleasesThatSayTheyAre',
+                            name={t("screens.adminArea.profileEditor.preferredLanguage")}
+                            detail={t(
+                              "screens.adminArea.profileEditor.prefersReleasesThatSayTheyAre",
                             )}
                           />
                         }
                       >
                         <SettingChoice
-                          label={say('screens.adminArea.profileEditor.preferredLanguage')}
+                          label={t("screens.adminArea.profileEditor.preferredLanguage")}
                           options={anyOr(
                             LANGUAGES,
-                            say('screens.adminArea.profileEditor.useTheLibrarysLanguage'),
+                            t("screens.adminArea.profileEditor.useTheLibrarysLanguage"),
                           )}
                           selectedId={values.preferredLanguage ?? ANY}
                           onSelect={(next) => {
@@ -595,20 +602,20 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                             });
                           }}
                         />
-                      </SettingRow>
+                      </ListRow>
 
                       {isVideo ? (
-                        <SettingRow
-                          title={say('screens.adminArea.profileEditor.animeSpeech')}
+                        <ListRow
+                          title={t("screens.adminArea.profileEditor.animeSpeech")}
                           info={
                             <SettingInfo
-                              name={say('screens.adminArea.profileEditor.animeSpeech')}
-                              detail={say('screens.adminArea.profileEditor.howAnimeIsFetchedWhen')}
+                              name={t("screens.adminArea.profileEditor.animeSpeech")}
+                              detail={t("screens.adminArea.profileEditor.howAnimeIsFetchedWhen")}
                             />
                           }
                         >
                           <SettingChoice
-                            label={say('screens.adminArea.profileEditor.animeSpeech')}
+                            label={t("screens.adminArea.profileEditor.animeSpeech")}
                             options={ANIME_AUDIO_POLICIES.map((policy) => ({
                               id: policy,
                               label: ANIME_AUDIO_NAMES[policy],
@@ -618,104 +625,104 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                               change({
                                 animeAudio:
                                   ANIME_AUDIO_POLICIES.find((policy) => policy === next) ??
-                                  'subbed',
+                                  "subbed",
                               });
                             }}
                           />
-                        </SettingRow>
+                        </ListRow>
                       ) : null}
-                    </SettingList>
+                    </List>
                   ) : null}
 
-                  {!isChoosing && tab === 'access' && isVideo ? (
-                    <SettingList>
-                      <SettingRow
-                        title={say('screens.adminArea.profileEditor.alwaysUseThisProfile')}
+                  {!isChoosing && tab === "access" && isVideo ? (
+                    <List>
+                      <ListRow
+                        title={t("screens.adminArea.profileEditor.alwaysUseThisProfile")}
                         info={
                           <SettingInfo
-                            name={say('screens.adminArea.profileEditor.alwaysUseThisProfile')}
-                            detail={`${say('screens.adminArea.profileEditor.everyFilmAndSeriesRequestUsesThis')}\n\n${say('screens.adminArea.profileEditor.leaveOffToLetPeoplePick')}`}
+                            name={t("screens.adminArea.profileEditor.alwaysUseThisProfile")}
+                            detail={`${t("screens.adminArea.profileEditor.everyFilmAndSeriesRequestUsesThis")}\n\n${t("screens.adminArea.profileEditor.leaveOffToLetPeoplePick")}`}
                           />
                         }
                         {...(holdsDefault === undefined || values.isDefault
                           ? {}
                           : {
-                              description: say('screens.adminArea.profileEditor.nameHasThisNow', {
+                              description: t("screens.adminArea.profileEditor.nameHasThisNow", {
                                 name: holdsDefault.name,
                               }),
                             })}
                       >
                         <Switch
-                          label={say('screens.adminArea.profileEditor.alwaysUseThisProfile')}
-                          isLabelHidden
-                          isOn={values.isDefault}
-                          onToggle={() => {
+                          label={t("screens.adminArea.profileEditor.alwaysUseThisProfile")}
+                          hideLabel
+                          checked={values.isDefault}
+                          onCheckedChange={() => {
                             change({ isDefault: !values.isDefault });
                           }}
                         />
-                      </SettingRow>
+                      </ListRow>
 
                       {values.isDefault ? null : (
-                        <SettingRow
-                          title={say('screens.adminArea.profileEditor.useWhenNoQualityIsChosen')}
+                        <ListRow
+                          title={t("screens.adminArea.profileEditor.useWhenNoQualityIsChosen")}
                           info={
                             <SettingInfo
-                              name={say('screens.adminArea.profileEditor.useWhenNoQualityIsChosen')}
-                              detail={say(
-                                'screens.adminArea.profileEditor.videoRequestsThatChooseNoQuality',
+                              name={t("screens.adminArea.profileEditor.useWhenNoQualityIsChosen")}
+                              detail={t(
+                                "screens.adminArea.profileEditor.videoRequestsThatChooseNoQuality",
                               )}
                             />
                           }
                           {...(holdsFallback === undefined || values.isFallback
                             ? {}
                             : {
-                                description: say('screens.adminArea.profileEditor.nameHasThisNow', {
+                                description: t("screens.adminArea.profileEditor.nameHasThisNow", {
                                   name: holdsFallback.name,
                                 }),
                               })}
                         >
                           <Switch
-                            label={say('screens.adminArea.profileEditor.useWhenNoQualityIsChosen')}
-                            isLabelHidden
-                            isOn={values.isFallback}
-                            onToggle={() => {
+                            label={t("screens.adminArea.profileEditor.useWhenNoQualityIsChosen")}
+                            hideLabel
+                            checked={values.isFallback}
+                            onCheckedChange={() => {
                               change({ isFallback: !values.isFallback });
                             }}
                           />
-                        </SettingRow>
+                        </ListRow>
                       )}
 
                       {values.isDefault ? null : (
                         <div className="flex flex-col">
-                          <SettingRow
-                            title={say('common.whoCanUseIt')}
+                          <ListRow
+                            title={t("common.whoCanUseIt")}
                             info={
                               <SettingInfo
-                                name={say('common.whoCanUseIt')}
-                                detail={say(
-                                  'screens.adminArea.profileEditor.leaveBothEmptyAndAnyoneCan',
+                                name={t("common.whoCanUseIt")}
+                                detail={t(
+                                  "screens.adminArea.profileEditor.leaveBothEmptyAndAnyoneCan",
                                 )}
                               />
                             }
                           >
                             <SettingChoice
-                              label={say('common.whoCanUseIt')}
+                              label={t("common.whoCanUseIt")}
                               options={WHO}
-                              selectedId={isForSome ? 'some' : 'anyone'}
+                              selectedId={isForSome ? "some" : "anyone"}
                               onSelect={(next) => {
-                                setIsForSome(next === 'some');
+                                setIsForSome(next === "some");
 
-                                if (next !== 'some') {
+                                if (next !== "some") {
                                   change({ roleIds: [], accountIds: [] });
                                 }
                               }}
                             />
-                          </SettingRow>
+                          </ListRow>
 
                           {isForSome ? (
                             <>
                               <SwitchList
-                                label={say('common.roles')}
+                                label={t("common.roles")}
                                 items={(roles.data?.roles ?? []).map((role) => ({
                                   id: role.id,
                                   name: role.name,
@@ -740,7 +747,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                                 }}
                               />
                               <SwitchList
-                                label={say('common.people')}
+                                label={t("common.people")}
                                 items={(accounts.data ?? []).map((account) => ({
                                   id: account.id,
                                   name: account.name,
@@ -762,30 +769,28 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                       )}
 
                       <div className="flex flex-col">
-                        <SettingRow
-                          title={say('common.usedFor')}
+                        <ListRow
+                          title={t("common.usedFor")}
                           info={
                             <SettingInfo
-                              name={say('common.usedFor')}
-                              detail={say(
-                                'screens.adminArea.profileEditor.whichLibrariesOfferThisProfileWhen',
+                              name={t("common.usedFor")}
+                              detail={t(
+                                "screens.adminArea.profileEditor.whichLibrariesOfferThisProfileWhen",
                               )}
                             />
                           }
                         >
-                          <span className="text-sm text-text-muted tabular-nums">
+                          <span className="text-sm text-muted tabular-nums">
                             {forKind.length === 0
-                              ? say(
-                                  'screens.adminArea.profileEditor.thereAreNoFilmOrSeriesLibraries',
-                                )
+                              ? t("screens.adminArea.profileEditor.thereAreNoFilmOrSeriesLibraries")
                               : values.libraryIds.length === 0
-                                ? say('common.everyLibrary2')
-                                : say('common.doneOfTotal', {
+                                ? t("common.everyLibrary2")
+                                : t("common.doneOfTotal", {
                                     done: values.libraryIds.length.toString(),
                                     total: forKind.length.toString(),
                                   })}
                           </span>
-                        </SettingRow>
+                        </ListRow>
 
                         {forKind.length === 0 ? null : (
                           <LibraryUseList
@@ -797,7 +802,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                           />
                         )}
                       </div>
-                    </SettingList>
+                    </List>
                   ) : null}
                 </motion.div>
               </AnimatePresence>
@@ -810,7 +815,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                 key="footer"
                 className="shrink-0 overflow-hidden"
                 initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
+                animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={revealTransition(prefersReducedMotion)}
               >
@@ -818,7 +823,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                   {...(profile === null && !hasMusic
                     ? {
                         dismiss: {
-                          label: say('common.back'),
+                          label: t("common.back"),
                           onChoose: () => {
                             setDirection(-1);
                             setIsChoosing(true);
@@ -828,20 +833,20 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                     : {})}
                   note={
                     form.problem ??
-                    form.errorOf('qualities') ??
-                    form.errorOf('musicQualities') ??
-                    form.errorOf('formats') ??
-                    form.errorOf('sizes') ??
-                    null
+                    form.errorOf("qualities") ??
+                    form.errorOf("musicQualities") ??
+                    form.errorOf("formats") ??
+                    form.errorOf("sizes") ??
+                    undefined
                   }
                   confirm={{
                     label:
                       profile === null
-                        ? say('screens.adminArea.profileEditor.addProfile')
-                        : say('common.save'),
-                    isSubmit: true,
-                    isLoading: form.isSubmitting,
-                    isDisabled: !form.isValid || (profile !== null && !isChanged),
+                        ? t("screens.adminArea.profileEditor.addProfile")
+                        : t("common.save"),
+                    submit: true,
+                    loading: form.isSubmitting,
+                    disabled: !form.isValid || (profile !== null && !isChanged),
                   }}
                 />
               </motion.div>
@@ -853,6 +858,6 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
   );
 };
 
-ProfileEditor.displayName = 'ProfileEditor';
+ProfileEditor.displayName = "ProfileEditor";
 
 export { ProfileEditor };

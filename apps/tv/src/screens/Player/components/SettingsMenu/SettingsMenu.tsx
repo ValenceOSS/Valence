@@ -1,12 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { ChevronRight } from '@keyline-icons/react-native';
-import { SidePanel } from '@ValenceTv/components/SidePanel/SidePanel';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { SettingsMenuProps } from './SettingsMenu.types';
-import { say } from '@ValenceI18n/say';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { ChevronRight } from "@keyline-icons/react-native";
+import { SidePanel } from "@ValenceTv/components/SidePanel/SidePanel";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { SettingsMenuProps } from "./SettingsMenu.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * The player's settings, gathered in one panel down the right of the picture as the web's player
@@ -21,7 +21,7 @@ import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
  *   than the first.
  */
 const SettingsMenu = ({
-  title = say('common.settings'),
+  title = t("common.settings"),
   settings,
   onOpen,
   cameFrom = null,
@@ -60,23 +60,23 @@ const SettingsMenu = ({
   );
 };
 
-SettingsMenu.displayName = 'SettingsMenu';
+SettingsMenu.displayName = "SettingsMenu";
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.md,
     paddingHorizontal: tokens.space.md,
     paddingVertical: tokens.space.sm,
     borderRadius: tokens.radii.lg,
   },
-  focused: { backgroundColor: '#ffffff', borderRadius: tokens.radii.lg },
-  label: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: '600' },
+  focused: { backgroundColor: "#ffffff", borderRadius: tokens.radii.lg },
+  label: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: "600" },
   value: {
     fontFamily: FONT_FAMILIES.sans,
     flex: 1,
-    textAlign: 'right',
+    textAlign: "right",
     fontSize: tokens.type.body,
   },
 });

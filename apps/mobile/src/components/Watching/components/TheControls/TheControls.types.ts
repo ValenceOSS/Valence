@@ -1,7 +1,8 @@
-import type { Animated } from 'react-native';
-import type { Trickplay } from '@ValenceClient/playback/fetchTrickplay';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
+import type { Animated } from "react-native";
+import type { Trickplay } from "@ValenceClient/playback/fetchTrickplay";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
+import type { TheOnScreenStripProps } from "@ValenceMobile/components/Watching/components/TheOnScreenStrip/TheOnScreenStrip.types";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
 
 type TheControlsProps = {
   fade: Animated.Value;
@@ -27,10 +28,13 @@ type TheControlsProps = {
   onStats: () => void;
   onEpisodes?: (() => void) | undefined;
   onNext?: (() => void) | undefined;
+  onOnScreen?: (() => void) | undefined;
+  onScreen?: Omit<TheOnScreenStripProps, "at"> | undefined;
   shuffle?: { isOn: boolean; onToggle: () => void } | undefined;
   onParty?: (() => void) | undefined;
   onCast?: (() => void) | undefined;
   castingTo?: string | null;
+  screenTimeNote?: string | null;
 };
 
 export type { TheControlsProps };

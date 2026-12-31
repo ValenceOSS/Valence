@@ -1,4 +1,4 @@
-import type { PodcastProgress, PodcastShow } from '@ValenceContracts/schemas/Podcast';
+import type { PodcastProgress, PodcastShow } from "@ValenceContracts/schemas/Podcast";
 
 type KeptProgress = PodcastProgress & { updatedAt: string };
 

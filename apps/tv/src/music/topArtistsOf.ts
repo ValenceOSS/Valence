@@ -1,4 +1,4 @@
-import type { MusicAlbum, MusicArtist } from '@ValenceContracts/schemas/Music';
+import type { MusicAlbum, MusicArtist } from "@ValenceContracts/schemas/Music";
 
 /**
  * The artists this profile listens to most: those with the most albums among what it played, the

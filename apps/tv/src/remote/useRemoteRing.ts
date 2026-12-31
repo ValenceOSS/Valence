@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import { requireOptionalNativeModule } from 'expo';
-import type { NativeModule } from 'expo';
+import { useEffect, useRef } from "react";
+import { requireOptionalNativeModule } from "expo";
+import type { NativeModule } from "expo";
 
 type RingEvents = {
   onRingTurn: (turn: { degrees: number }) => void;
@@ -11,7 +11,7 @@ declare class ValenceRemoteRing extends NativeModule<RingEvents> {
   stop(): void;
 }
 
-const ring = requireOptionalNativeModule<ValenceRemoteRing>('ValenceRemoteRing');
+const ring = requireOptionalNativeModule<ValenceRemoteRing>("ValenceRemoteRing");
 
 /**
  * Tells a listener how far somebody has turned their thumb round the Siri Remote's clickpad while
@@ -33,7 +33,7 @@ const useRemoteRing = (isListening: boolean, onTurn: (degrees: number) => void):
       return;
     }
 
-    const heard = ring.addListener('onRingTurn', ({ degrees }) => {
+    const heard = ring.addListener("onRingTurn", ({ degrees }) => {
       told.current(degrees);
     });
 

@@ -1,5 +1,5 @@
-import type { AdminOverview } from '@ValenceClient/admin/fetchAdmin';
-import { say } from '@ValenceI18n/say';
+import type { AdminOverview } from "@ValenceClient/admin/fetchAdmin";
+import { t } from "@ValenceI18n/t";
 
 type ToneMapper = {
   label: string;
@@ -7,10 +7,10 @@ type ToneMapper = {
 };
 
 const SOFTWARE = {
-  tonemapx: 'tonemapx',
-  libplacebo: 'libplacebo',
-  zscale: 'zscale',
-  unavailable: '',
+  tonemapx: "tonemapx",
+  libplacebo: "libplacebo",
+  zscale: "zscale",
+  unavailable: "",
 } as const;
 
 /**
@@ -28,33 +28,33 @@ const SOFTWARE = {
  *   where the card is doing the work and there is a software mapper behind it.
  */
 const describeToneMapping = (
-  toneMapping: AdminOverview['transcoder']['toneMapping'],
+  toneMapping: AdminOverview["transcoder"]["toneMapping"],
   hardwareToneMaps: string[],
 ): ToneMapper => {
   const software = SOFTWARE[toneMapping];
 
   if (hardwareToneMaps.length > 0) {
     return {
-      label: say('screens.adminArea.describeToneMapping.valueOnTheDevice', {
-        value: hardwareToneMaps.join(', '),
+      label: t("screens.adminArea.describeToneMapping.valueOnTheDevice", {
+        value: hardwareToneMaps.join(", "),
       }),
       detail:
-        software === ''
-          ? say('screens.adminArea.describeToneMapping.anythingTheCardCannotTakeIs')
+        software === ""
+          ? t("screens.adminArea.describeToneMapping.anythingTheCardCannotTakeIs")
           : null,
     };
   }
 
-  if (software === '') {
+  if (software === "") {
     return {
-      label: say('common.none'),
-      detail: say('screens.adminArea.describeToneMapping.thisBuildHasNeitherLibplaceboNor'),
+      label: t("common.none"),
+      detail: t("screens.adminArea.describeToneMapping.thisBuildHasNeitherLibplaceboNor"),
     };
   }
 
   return {
-    label: say('screens.adminArea.describeToneMapping.softwareInSoftware', { software }),
-    detail: say('screens.adminArea.describeToneMapping.theCardProvedNoToneMapper', { software }),
+    label: t("screens.adminArea.describeToneMapping.softwareInSoftware", { software }),
+    detail: t("screens.adminArea.describeToneMapping.theCardProvedNoToneMapper", { software }),
   };
 };
 

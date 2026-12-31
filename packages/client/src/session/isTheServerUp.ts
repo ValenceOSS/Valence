@@ -6,7 +6,7 @@
  * @returns Whether it answered.
  */
 const isTheServerUp = async (): Promise<boolean> => {
-  const answer = await fetch('/api/health', { cache: 'no-store' }).catch(() => null);
+  const answer = await fetch("/api/health", { cache: "no-store" }).catch(() => null);
 
   return answer?.ok === true;
 };

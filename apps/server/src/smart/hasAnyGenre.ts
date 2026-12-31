@@ -1,6 +1,6 @@
-import { or, sql } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
-import { jsonContains } from '@ValenceDatabase/jsonContains';
+import { or, sql } from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
+import { jsonContains } from "@ValenceDatabase/jsonContains";
 
 /**
  * A condition that holds where a list of genres has one of those asked for, or, turned round, where

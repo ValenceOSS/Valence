@@ -3,11 +3,11 @@ import type {
   CatalogueSeason,
   RequestItem,
   SeasonStanding,
-} from '@ValenceContracts/schemas/MediaRequest';
+} from "@ValenceContracts/schemas/MediaRequest";
 
-type Asked = Pick<RequestItem, 'season' | 'state'>;
+type Asked = Pick<RequestItem, "season" | "state">;
 
-const HERE = new Set(['filed', 'available']);
+const HERE = new Set(["filed", "available"]);
 
 /**
  * Where a season stands for whoever is about to ask for it: nothing asked of it, asked and still
@@ -31,14 +31,14 @@ const standingOf = (
   const here = Math.max(filed, heldCount);
 
   if (here >= episodeCount && episodeCount > 0) {
-    return 'library';
+    return "library";
   }
 
   if (here > 0) {
-    return 'partly';
+    return "partly";
   }
 
-  return items.length === 0 ? 'askable' : 'requested';
+  return items.length === 0 ? "askable" : "requested";
 };
 
 /**
@@ -69,7 +69,7 @@ const seasonsOf = (
       season: episode.season,
       episodeCount: (kept?.episodeCount ?? 0) + 1,
       firstAired: aired ?? null,
-      standing: 'askable',
+      standing: "askable",
     });
   }
 

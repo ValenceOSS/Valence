@@ -21,21 +21,21 @@ function* tagsOf(text: string): Generator<FoundTag> {
   let tagEnds = -1;
 
   for (;;) {
-    const opens = text.indexOf('<', from);
+    const opens = text.indexOf("<", from);
 
     if (opens === -1) {
       return;
     }
 
     if (tagEnds < opens) {
-      tagEnds = text.indexOf('>', opens);
+      tagEnds = text.indexOf(">", opens);
     }
 
     if (tagEnds === -1) {
       return;
     }
 
-    const reopens = text.indexOf('<', opens + 1);
+    const reopens = text.indexOf("<", opens + 1);
 
     if ((reopens !== -1 && reopens < tagEnds) || tagEnds - opens > MOST_TAG_CHARACTERS) {
       from = reopens === -1 ? tagEnds + 1 : Math.min(reopens, tagEnds + 1);
@@ -43,7 +43,7 @@ function* tagsOf(text: string): Generator<FoundTag> {
     }
 
     const inside = text.slice(opens + 1, tagEnds);
-    const isClosing = inside.startsWith('/');
+    const isClosing = inside.startsWith("/");
     const named = /^[A-Za-z][\w:.-]*/u.exec(isClosing ? inside.slice(1) : inside);
 
     if (named !== null) {

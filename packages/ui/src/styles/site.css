@@ -1,3 +1,7 @@
+:root {
+  overscroll-behavior-y: auto;
+}
+
 html {
   font-size: max(100%, min(1vw, 1.78vh));
 }
@@ -11,7 +15,7 @@ html {
   --home-paper: #f2f2f4;
 }
 
-:root[data-theme='dark'] header {
+:root[data-theme="dark"] header {
   --color-surface-raised: #121212;
   --color-border: #272727;
   --color-text-muted: #a3a3a3;
@@ -20,7 +24,7 @@ html {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) header {
+  :root:not([data-theme="light"]) header {
     --color-surface-raised: #121212;
     --color-border: #272727;
     --color-text-muted: #a3a3a3;

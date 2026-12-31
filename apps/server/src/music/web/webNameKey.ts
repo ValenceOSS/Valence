@@ -1,4 +1,4 @@
-import { nameKey } from '@ValenceServer/music/nameKey';
+import { nameKey } from "@ValenceServer/music/nameKey";
 
 const DASHES = /[‐-―−]/gu;
 
@@ -10,6 +10,6 @@ const DASHES = /[‐-―−]/gu;
  * @param name - The name.
  * @returns What it is compared by.
  */
-const webNameKey = (name: string): string => nameKey(name.replace(DASHES, '-'));
+const webNameKey = (name: string): string => nameKey(name.replace(DASHES, "-"));
 
 export { webNameKey };

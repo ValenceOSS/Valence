@@ -1,7 +1,7 @@
-import { sortKeyOf } from '@ValenceCore/functions/sortKeyOf';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { MediaTitle } from './MediaTitle.types';
-import { say } from '@ValenceI18n/say';
+import { sortKeyOf } from "@ValenceCore/functions/sortKeyOf";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { MediaTitle } from "./MediaTitle.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Orders episodes as they are watched: by season, then by number, with anything unnumbered last.
@@ -38,7 +38,7 @@ const totalSize = (items: readonly MediaSummary[]): number | null => {
  * @returns It as text that sorts in number order.
  */
 const inOrder = (value: number | null | undefined): string =>
-  (value ?? 99_999).toString().padStart(5, '0');
+  (value ?? 99_999).toString().padStart(5, "0");
 
 /**
  * One edition of a film or an episode as a row beneath it: the file itself first, then its other
@@ -51,8 +51,8 @@ const inOrder = (value: number | null | undefined): string =>
 const editionRow = (edition: MediaSummary, at: number): MediaTitle => ({
   id: `edition ${edition.id}`,
   libraryId: edition.libraryId,
-  kind: 'version',
-  name: edition.versionLabel ?? say('common.original'),
+  kind: "version",
+  name: edition.versionLabel ?? t("common.original"),
   order: inOrder(at),
   year: null,
   lead: edition,
@@ -79,7 +79,7 @@ const episodeRow = (episode: MediaSummary, others: readonly MediaSummary[] = [])
   return {
     id: episode.id,
     libraryId: episode.libraryId,
-    kind: 'episode',
+    kind: "episode",
     name: episode.title,
     order: `${inOrder(episode.seasonNumber)}${inOrder(episode.episodeNumber)}`,
     year: null,
@@ -102,10 +102,10 @@ const episodeRow = (episode: MediaSummary, others: readonly MediaSummary[] = [])
  */
 const nameOfSeason = (season: number | null): string =>
   season === null
-    ? say('screens.mediaPanel.gatherTitles.noSeason')
+    ? t("screens.mediaPanel.gatherTitles.noSeason")
     : season === 0
-      ? say('common.specials')
-      : say('screens.mediaPanel.gatherTitles.seasonSeason', { season: season.toString() });
+      ? t("common.specials")
+      : t("screens.mediaPanel.gatherTitles.seasonSeason", { season: season.toString() });
 
 /**
  * Where a season sorts among the others: numbered seasons in order, then the specials, then
@@ -158,7 +158,7 @@ const partsOf = (
             {
               id: `season ${seriesKey} ${String(season)}`,
               libraryId: lead.libraryId,
-              kind: 'season' as const,
+              kind: "season" as const,
               name: nameOfSeason(season),
               order: placeOfSeason(season),
               year: null,
@@ -207,7 +207,7 @@ const gatherTitles = (items: readonly MediaSummary[]): MediaTitle[] => {
   for (const item of items) {
     const seriesTitle = item.seriesTitle ?? null;
 
-    if ((item.parentId ?? null) !== null && held.has(item.parentId ?? '')) {
+    if ((item.parentId ?? null) !== null && held.has(item.parentId ?? "")) {
       continue;
     }
 
@@ -218,7 +218,7 @@ const gatherTitles = (items: readonly MediaSummary[]): MediaTitle[] => {
       films.push({
         id: item.id,
         libraryId: item.libraryId,
-        kind: 'film',
+        kind: "film",
         name: item.title,
         order: sortKeyOf(item.title, item.sortTitle),
         year: item.year,
@@ -234,7 +234,7 @@ const gatherTitles = (items: readonly MediaSummary[]): MediaTitle[] => {
             .at(-1) ?? item.addedAt,
         posterFrom: item.hasPoster ? item.id : null,
         isMatched:
-          item.externalId !== null && item.externalId !== undefined && item.externalId !== '',
+          item.externalId !== null && item.externalId !== undefined && item.externalId !== "",
       });
       continue;
     }
@@ -255,7 +255,7 @@ const gatherTitles = (items: readonly MediaSummary[]): MediaTitle[] => {
     return {
       id: `series ${key}`,
       libraryId: lead.libraryId,
-      kind: 'series',
+      kind: "series",
       name: lead.seriesTitle ?? lead.title,
       order: sortKeyOf(lead.seriesTitle ?? lead.title, lead.seriesSortTitle),
       year: episodes.map((episode) => episode.year).find((year) => year !== null) ?? null,

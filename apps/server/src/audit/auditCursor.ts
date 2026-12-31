@@ -3,7 +3,7 @@ type AuditPlace = {
   id: string;
 };
 
-const SEPARATOR = '_';
+const SEPARATOR = "_";
 
 /**
  * Writes where a page of the audit log ended, as something opaque to hand back for the next page.
@@ -25,7 +25,7 @@ const readAuditCursor = (cursor: string): AuditPlace | null => {
   const at = Number(cursor.slice(0, split));
   const id = cursor.slice(split + 1);
 
-  return split <= 0 || !Number.isFinite(at) || id === '' ? null : { at: new Date(at), id };
+  return split <= 0 || !Number.isFinite(at) || id === "" ? null : { at: new Date(at), id };
 };
 
 export type { AuditPlace };

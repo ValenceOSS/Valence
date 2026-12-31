@@ -1,5 +1,5 @@
-import { tidyTheCode } from '@ValenceCore/functions/tidyTheCode';
-import type { ALinkIntoTheApp } from './readALinkIntoTheApp.types';
+import { tidyTheCode } from "@ValenceCore/functions/tidyTheCode";
+import type { ALinkIntoTheApp } from "./readALinkIntoTheApp.types";
 
 const A_LINK = /^valence:\/\/(device|open)(?:\?(.*))?$/u;
 
@@ -12,8 +12,8 @@ const A_LINK = /^valence:\/\/(device|open)(?:\?(.*))?$/u;
  */
 const readParameter = (query: string, name: string): string | null => {
   const found = query
-    .split('&')
-    .map((pair) => pair.split('='))
+    .split("&")
+    .map((pair) => pair.split("="))
     .find(([key]) => key === name)?.[1];
 
   if (found === undefined) {
@@ -43,16 +43,16 @@ const readALinkIntoTheApp = (url: string): ALinkIntoTheApp | null => {
     return null;
   }
 
-  const query = matched[2] ?? '';
-  const server = readParameter(query, 'server');
+  const query = matched[2] ?? "";
+  const server = readParameter(query, "server");
 
-  if (matched[1] === 'open') {
-    return { kind: 'open', server };
+  if (matched[1] === "open") {
+    return { kind: "open", server };
   }
 
-  const code = tidyTheCode(readParameter(query, 'user_code') ?? '');
+  const code = tidyTheCode(readParameter(query, "user_code") ?? "");
 
-  return code === '' ? null : { kind: 'device', code, server };
+  return code === "" ? null : { kind: "device", code, server };
 };
 
 export { readALinkIntoTheApp };

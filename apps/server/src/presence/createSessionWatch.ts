@@ -1,5 +1,5 @@
-import type { Cancel, Schedule } from '@ValenceServer/realtime/createCoalescer';
-import type { PresenceSession } from './PresenceService';
+import type { Cancel, Schedule } from "@ValenceServer/realtime/createCoalescer";
+import type { PresenceSession } from "./PresenceService";
 
 const MS_IN_SECOND = 1000;
 

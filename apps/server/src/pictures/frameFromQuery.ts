@@ -1,5 +1,5 @@
-import { FrameQuerySchema } from '@ValenceContracts/schemas/FrameQuery';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
+import { FrameQuerySchema } from "@ValenceContracts/schemas/FrameQuery";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**
  * Where an uploaded picture sits in its shape, read from the address it was sent to. An upload that

@@ -1,4 +1,4 @@
-import type { ALight } from '@ValenceMobile/components/AMoodBackground/AMoodBackground.types';
+import type { ALight } from "@ValenceMobile/components/AMoodBackground/AMoodBackground.types";
 
 const RGB = /^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/iu;
 
@@ -26,7 +26,7 @@ const tintOf = (lights: readonly ALight[]): string | null => {
 
   return vivid === null
     ? null
-    : `rgb(${vivid.map((channel) => Math.round(channel * KEPT).toString()).join(', ')})`;
+    : `rgb(${vivid.map((channel) => Math.round(channel * KEPT).toString()).join(", ")})`;
 };
 
 export { tintOf };

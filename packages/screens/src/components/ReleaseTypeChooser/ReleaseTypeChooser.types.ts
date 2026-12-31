@@ -1,4 +1,4 @@
-import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
+import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
 
 type ReleaseTypeChooserProps = {
   value: ReleaseType[];

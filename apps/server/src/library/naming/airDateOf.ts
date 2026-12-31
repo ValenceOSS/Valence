@@ -1,4 +1,4 @@
-import type { EpisodePath } from './EpisodePath.types';
+import type { EpisodePath } from "./EpisodePath.types";
 
 /**
  * The day an episode named by its air date aired, written as the catalogue writes it.
@@ -10,9 +10,9 @@ const airDateOf = (read: EpisodePath): string | null =>
   !read.isByDate || read.year === null || read.month === null || read.day === null
     ? null
     : [
-        String(read.year).padStart(4, '0'),
-        String(read.month).padStart(2, '0'),
-        String(read.day).padStart(2, '0'),
-      ].join('-');
+        String(read.year).padStart(4, "0"),
+        String(read.month).padStart(2, "0"),
+        String(read.day).padStart(2, "0"),
+      ].join("-");
 
 export { airDateOf };

@@ -1,7 +1,7 @@
-import { whyNoBrowserPlayer } from '@ValenceClient/playback/whyNoBrowserPlayer';
-import { hasAGpuAdapter } from '@ValenceScreens/playback/hasAGpuAdapter';
-import { readEngineSupport } from '@ValenceScreens/playback/readEngineSupport';
-import type { BrowserPlayer } from './BrowserPlayer';
+import { whyNoBrowserPlayer } from "@ValenceClient/playback/whyNoBrowserPlayer";
+import { hasAGpuAdapter } from "@ValenceScreens/playback/hasAGpuAdapter";
+import { readEngineSupport } from "@ValenceScreens/playback/readEngineSupport";
+import type { BrowserPlayer } from "./BrowserPlayer";
 
 /**
  * Whether Valence's own player can play video in this browser: ready where it decodes video here,
@@ -13,15 +13,15 @@ import type { BrowserPlayer } from './BrowserPlayer';
 const readBrowserPlayer = async (): Promise<BrowserPlayer> => {
   const support = await readEngineSupport();
   if (support.videoCodecs.length > 0) {
-    return { state: 'ready' };
+    return { state: "ready" };
   }
 
   return {
-    state: support.remuxVideoCodecs.length > 0 ? 'partial' : 'missing',
+    state: support.remuxVideoCodecs.length > 0 ? "partial" : "missing",
     gap: await whyNoBrowserPlayer({
       isSecureContext: window.isSecureContext,
-      hasVideoDecoder: typeof VideoDecoder !== 'undefined',
-      hasMediaSource: typeof MediaSource !== 'undefined',
+      hasVideoDecoder: typeof VideoDecoder !== "undefined",
+      hasMediaSource: typeof MediaSource !== "undefined",
       hasGpu: hasAGpuAdapter,
     }),
   };

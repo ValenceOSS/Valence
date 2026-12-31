@@ -1,5 +1,5 @@
-import type { IndexerSearchMode } from '@ValenceContracts/schemas/Indexer';
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
+import type { IndexerSearchMode } from "@ValenceContracts/schemas/Indexer";
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 
 /**
  * The profiles worth judging a search against, for what is being searched for.
@@ -19,15 +19,15 @@ const profilesForMode = (
   profiles: readonly QualityProfile[],
   mode: IndexerSearchMode,
 ): QualityProfile[] => {
-  if (mode === 'book') {
+  if (mode === "book") {
     return [];
   }
 
-  if (mode === 'search') {
+  if (mode === "search") {
     return [...profiles];
   }
 
-  const wanted = mode === 'music' ? 'music' : 'video';
+  const wanted = mode === "music" ? "music" : "video";
 
   return profiles.filter((profile) => profile.kind === wanted);
 };

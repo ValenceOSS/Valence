@@ -1,23 +1,23 @@
-import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useEventListener } from 'expo';
-import { useVideoPlayer, VideoView } from 'expo-video';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
-import { turnThisPhoneSideways } from '@ValenceMobile/platform/turnThisPhoneSideways';
-import type { VideoSource } from 'expo-video';
-import type { APreRollProps } from './APreRoll.types';
-import { say } from '@ValenceI18n/say';
+import { useEffect, useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useEventListener } from "expo";
+import { useVideoPlayer, VideoView } from "expo-video";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
+import { turnThisPhoneSideways } from "@ValenceMobile/platform/turnThisPhoneSideways";
+import type { VideoSource } from "expo-video";
+import type { APreRollProps } from "./APreRoll.types";
+import { t } from "@ValenceI18n/t";
 
 const GIVES_UP_AFTER_MILLISECONDS = 6_000;
 
 const styles = StyleSheet.create({
   picture: { flex: 1 },
-  skip: { position: 'absolute' },
-  whole: { backgroundColor: '#000000', flex: 1 },
+  skip: { position: "absolute" },
+  whole: { backgroundColor: "#000000", flex: 1 },
 });
 
 /**
@@ -56,7 +56,7 @@ const APreRoll = ({ address, onDone }: APreRollProps) => {
   useEffect(() => {
     const givesUp = setTimeout(onDone, GIVES_UP_AFTER_MILLISECONDS);
 
-    const started = player.addListener('playingChange', ({ isPlaying }) => {
+    const started = player.addListener("playingChange", ({ isPlaying }) => {
       if (isPlaying) {
         clearTimeout(givesUp);
       }
@@ -68,10 +68,10 @@ const APreRoll = ({ address, onDone }: APreRollProps) => {
     };
   }, [player, onDone]);
 
-  useEventListener(player, 'playToEnd', onDone);
+  useEventListener(player, "playToEnd", onDone);
 
-  useEventListener(player, 'statusChange', ({ status }) => {
-    if (status === 'error') {
+  useEventListener(player, "statusChange", ({ status }) => {
+    if (status === "error") {
       onDone();
     }
   });
@@ -96,13 +96,13 @@ const APreRoll = ({ address, onDone }: APreRollProps) => {
         ]}
       >
         <Button tone="ghost" onPress={onDone}>
-          {say('common.skip')}
+          {t("common.skip")}
         </Button>
       </View>
     </View>
   );
 };
 
-APreRoll.displayName = 'APreRoll';
+APreRoll.displayName = "APreRoll";
 
 export { APreRoll };

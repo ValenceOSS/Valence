@@ -1,15 +1,16 @@
-import { useContext, useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import type { GestureResponderEvent } from 'react-native';
-import { Canvas, LinearGradient, RoundedRect, vec } from '@shopify/react-native-skia';
-import { hexOfHsv } from '@ValenceCore/functions/hexOfHsv';
-import { hsvOf } from '@ValenceCore/functions/hsvOf';
-import { SHEET_HOLD } from '@ValenceMobile/components/ASheet/SHEET_HOLD';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { HUES } from '@ValenceMobile/pictures/HUES';
-import type { AColourPickerProps } from './AColourPicker.types';
-import { say } from '@ValenceI18n/say';
+import { useContext, useEffect, useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import type { GestureResponderEvent } from "react-native";
+import { Canvas, LinearGradient, RoundedRect, vec } from "@shopify/react-native-skia";
+import { hexOfHsv } from "@ValenceCore/functions/hexOfHsv";
+import { hsvOf } from "@ValenceCore/functions/hsvOf";
+import { SHEET_HOLD } from "@ValenceMobile/components/ASheet/SHEET_HOLD";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { HUES } from "@ValenceMobile/pictures/HUES";
+import type { AColourPickerProps } from "./AColourPicker.types";
+import { t } from "@ValenceI18n/t";
 
 const HEX = /^#[0-9a-f]{6}$/iu;
 
@@ -25,17 +26,17 @@ const styles = StyleSheet.create({
   field: { height: FIELD },
   hex: { flex: 1 },
   picker: { gap: 18, padding: THUMB / 2 },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 12 },
+  row: { alignItems: "center", flexDirection: "row", gap: 12 },
   sample: { borderRadius: 12, borderWidth: 1, height: 44, width: 44 },
-  strip: { height: STRIP, justifyContent: 'center' },
+  strip: { height: STRIP, justifyContent: "center" },
   thumb: {
     borderRadius: THUMB / 2,
     borderWidth: 3,
     height: THUMB,
     marginLeft: -THUMB / 2,
     marginTop: -THUMB / 2,
-    position: 'absolute',
-    boxShadow: '0 1px 4px rgba(0, 0, 0, 0.5)',
+    position: "absolute",
+    boxShadow: "0 1px 4px rgba(0, 0, 0, 0.5)",
     width: THUMB,
   },
 });
@@ -63,6 +64,10 @@ const along = (at: number, length: number): number =>
  */
 const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
   const colours = useTheColours();
+  const fieldDrawn = FIELD * DRAWN_LARGER;
+  const stripDrawn = STRIP * DRAWN_LARGER;
+  const thumbDrawn = THUMB * DRAWN_LARGER;
+  const roundedDrawn = ROUNDED * DRAWN_LARGER;
   const holdSheet = useContext(SHEET_HOLD);
   const [hsv, setHsv] = useState(() => hsvOf(value));
   const shown = HEX.test(value) ? value : hexOfHsv(hsv.hue, hsv.saturation, hsv.brightness);
@@ -112,37 +117,44 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
     <View
       style={styles.picker}
       onLayout={({ nativeEvent }) => {
-        setWidth(nativeEvent.layout.width - THUMB);
+        setWidth(nativeEvent.layout.width - thumbDrawn);
       }}
     >
       <View
         accessible
         accessibilityRole="adjustable"
-        accessibilityLabel={say('common.shade')}
+        accessibilityLabel={t("common.shade")}
         style={styles.field}
         {...dragged(({ nativeEvent }) => {
           move({
             ...hsv,
             saturation: along(nativeEvent.locationX, width),
-            brightness: 1 - along(nativeEvent.locationY, FIELD),
+            brightness: 1 - along(nativeEvent.locationY, fieldDrawn),
           });
         })}
       >
         {width === 0 ? null : (
-          <Canvas style={{ width, height: FIELD }} pointerEvents="none">
-            <RoundedRect x={0} y={0} width={width} height={FIELD} r={ROUNDED} color={pure} />
-            <RoundedRect x={0} y={0} width={width} height={FIELD} r={ROUNDED}>
+          <Canvas style={{ width, height: fieldDrawn }} pointerEvents="none">
+            <RoundedRect
+              x={0}
+              y={0}
+              width={width}
+              height={fieldDrawn}
+              r={roundedDrawn}
+              color={pure}
+            />
+            <RoundedRect x={0} y={0} width={width} height={fieldDrawn} r={roundedDrawn}>
               <LinearGradient
                 start={vec(0, 0)}
                 end={vec(width, 0)}
-                colors={['#ffffffff', '#ffffff00']}
+                colors={["#ffffffff", "#ffffff00"]}
               />
             </RoundedRect>
-            <RoundedRect x={0} y={0} width={width} height={FIELD} r={ROUNDED}>
+            <RoundedRect x={0} y={0} width={width} height={fieldDrawn} r={roundedDrawn}>
               <LinearGradient
                 start={vec(0, 0)}
-                end={vec(0, FIELD)}
-                colors={['#00000000', '#000000ff']}
+                end={vec(0, fieldDrawn)}
+                colors={["#00000000", "#000000ff"]}
               />
             </RoundedRect>
           </Canvas>
@@ -155,7 +167,7 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
               backgroundColor: shown,
               borderColor: colours.surface,
               left: hsv.saturation * width,
-              top: (1 - hsv.brightness) * FIELD,
+              top: (1 - hsv.brightness) * fieldDrawn,
             },
           ]}
         />
@@ -164,15 +176,15 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
       <View
         accessible
         accessibilityRole="adjustable"
-        accessibilityLabel={say('common.hue')}
+        accessibilityLabel={t("common.hue")}
         style={styles.strip}
         {...dragged(({ nativeEvent }) => {
           move({ ...hsv, hue: along(nativeEvent.locationX, width) * 359.9 });
         })}
       >
         {width === 0 ? null : (
-          <Canvas style={{ width, height: STRIP }} pointerEvents="none">
-            <RoundedRect x={0} y={0} width={width} height={STRIP} r={STRIP / 2}>
+          <Canvas style={{ width, height: stripDrawn }} pointerEvents="none">
+            <RoundedRect x={0} y={0} width={width} height={stripDrawn} r={stripDrawn / 2}>
               <LinearGradient start={vec(0, 0)} end={vec(width, 0)} colors={HUES} />
             </RoundedRect>
           </Canvas>
@@ -185,7 +197,7 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
               backgroundColor: pure,
               borderColor: colours.surface,
               left: (hsv.hue / 360) * width,
-              top: STRIP / 2,
+              top: stripDrawn / 2,
             },
           ]}
         />
@@ -195,11 +207,11 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
         <View style={[styles.sample, { backgroundColor: shown, borderColor: colours.border }]} />
         <View style={styles.hex}>
           <TextField
-            label={say('common.hexCode')}
+            label={t("common.hexCode")}
             isLabelHidden
             value={typed}
             onValueChange={(next) => {
-              const hex = next.startsWith('#') ? next : `#${next}`;
+              const hex = next.startsWith("#") ? next : `#${next}`;
 
               setTyped(hex);
 
@@ -215,6 +227,6 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
   );
 };
 
-AColourPicker.displayName = 'AColourPicker';
+AColourPicker.displayName = "AColourPicker";
 
 export { AColourPicker };

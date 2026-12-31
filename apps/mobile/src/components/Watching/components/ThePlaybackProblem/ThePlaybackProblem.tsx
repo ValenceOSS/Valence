@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { Animated, Share, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useEffect, useState } from "react";
+import { Animated, Share, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   CloudAlert,
   FileAlert,
@@ -8,18 +8,18 @@ import {
   SquarePlayOff,
   TriangleAlert,
   X,
-} from '@keyline-icons/react-native/fill';
-import { ABlur } from '@ValenceMobile/components/ABlur/ABlur';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import type { PlaybackProblemGroup } from '@ValenceContracts/schemas/PlaybackProblem';
-import type { ThePlaybackProblemProps } from './ThePlaybackProblem.types';
-import { say } from '@ValenceI18n/say';
+} from "@keyline-icons/react-native/fill";
+import { ABlur } from "@ValenceMobile/components/ABlur/ABlur";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import type { PlaybackProblemGroup } from "@ValenceContracts/schemas/PlaybackProblem";
+import type { ThePlaybackProblemProps } from "./ThePlaybackProblem.types";
+import { t } from "@ValenceI18n/t";
 
-const OVER_THE_PICTURE = '#ffffff';
+const OVER_THE_PICTURE = "#ffffff";
 
 const COMES_IN_OVER = 600;
 
@@ -38,25 +38,25 @@ const ICONS: Readonly<Record<PlaybackProblemGroup, AGlyph>> = {
 };
 
 const styles = StyleSheet.create({
-  actions: { alignItems: 'center', gap: 10, marginTop: 24 },
+  actions: { alignItems: "center", gap: 10, marginTop: 24 },
   badge: {
-    alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
-    borderColor: 'rgba(255, 255, 255, 0.22)',
+    alignItems: "center",
+    backgroundColor: "rgba(255, 255, 255, 0.12)",
+    borderColor: "rgba(255, 255, 255, 0.22)",
     borderRadius: BADGE / 2,
     borderWidth: StyleSheet.hairlineWidth,
     height: BADGE,
-    justifyContent: 'center',
+    justifyContent: "center",
     marginBottom: 20,
     width: BADGE,
   },
-  close: { position: 'absolute' },
-  closeIcon: { alignItems: 'center', height: 44, justifyContent: 'center', width: 44 },
+  close: { position: "absolute" },
+  closeIcon: { alignItems: "center", height: 44, justifyContent: "center", width: 44 },
   code: { marginTop: 20, opacity: 0.55 },
-  dim: { backgroundColor: 'rgba(0, 0, 0, 0.45)' },
-  fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
-  middle: { alignItems: 'center', flex: 1, justifyContent: 'center', paddingHorizontal: 32 },
-  words: { alignItems: 'center', gap: 8, maxWidth: 520 },
+  dim: { backgroundColor: "rgba(0, 0, 0, 0.45)" },
+  fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
+  middle: { alignItems: "center", flex: 1, justifyContent: "center", paddingHorizontal: 32 },
+  words: { alignItems: "center", gap: 8, maxWidth: 520 },
 });
 
 /**
@@ -118,15 +118,15 @@ const ThePlaybackProblem = ({
         </View>
 
         <View style={styles.actions}>
-          {problem.action === 'retry' && onRetry !== undefined ? (
+          {problem.action === "retry" && onRetry !== undefined ? (
             <Button tone="bright" onPress={onRetry}>
-              {say('common.tryAgain')}
+              {t("common.tryAgain")}
             </Button>
           ) : null}
 
-          {problem.action === 'signIn' && onSignIn !== undefined ? (
+          {problem.action === "signIn" && onSignIn !== undefined ? (
             <Button tone="bright" onPress={onSignIn}>
-              {say('screens.profileGate.signIn')}
+              {t("screens.profileGate.signIn")}
             </Button>
           ) : null}
 
@@ -136,13 +136,13 @@ const ThePlaybackProblem = ({
               void Share.share({ message: details }).catch(() => undefined);
             }}
           >
-            {say('client.playback.playbackProblems.shareDetails')}
+            {t("client.playback.playbackProblems.shareDetails")}
           </Button>
         </View>
 
         <View style={styles.code}>
           <Words size="small" colour={OVER_THE_PICTURE} isStrong>
-            {say('client.playback.playbackProblems.errorCode', { code: problem.code.toString() })}
+            {t("client.playback.playbackProblems.errorCode", { code: problem.code.toString() })}
           </Words>
         </View>
       </Animated.View>
@@ -150,11 +150,7 @@ const ThePlaybackProblem = ({
       <View
         style={[styles.close, { top: Math.max(room.top, EDGE), right: Math.max(room.right, EDGE) }]}
       >
-        <Button
-          tone="bare"
-          label={say('phone.watching.theControls.stopWatching')}
-          onPress={onClose}
-        >
+        <Button tone="bare" label={t("phone.watching.theControls.stopWatching")} onPress={onClose}>
           <View style={styles.closeIcon}>
             <Icon of={X} size={24} colour={OVER_THE_PICTURE} />
           </View>
@@ -164,6 +160,6 @@ const ThePlaybackProblem = ({
   );
 };
 
-ThePlaybackProblem.displayName = 'ThePlaybackProblem';
+ThePlaybackProblem.displayName = "ThePlaybackProblem";
 
 export { ThePlaybackProblem };

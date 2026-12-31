@@ -1,6 +1,6 @@
-import { I18nManager } from 'react-native';
-import { directionOf } from '@ValenceI18n/directionOf';
-import type { Language } from '@ValenceI18n/LANGUAGES';
+import { I18nManager } from "react-native";
+import { directionOf } from "@ValenceI18n/directionOf";
+import type { Language } from "@ValenceI18n/LANGUAGES";
 
 /**
  * Lays the app out for the way a language is written, mirroring it for Arabic and Hebrew. React
@@ -10,7 +10,7 @@ import type { Language } from '@ValenceI18n/LANGUAGES';
  * @returns Whether the app is laid out the wrong way until it is next opened.
  */
 const layOutFor = (language: Language): boolean => {
-  const isRightToLeft = directionOf(language) === 'rtl';
+  const isRightToLeft = directionOf(language) === "rtl";
 
   I18nManager.allowRTL(isRightToLeft);
   I18nManager.swapLeftAndRightInRTL(true);

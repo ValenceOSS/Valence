@@ -1,8 +1,8 @@
-import type { CatalogueEntry } from '@ValenceSDK/package/CatalogueSchema';
+import type { CatalogueEntry } from "@ValenceSDK/package/CatalogueSchema";
 
 type PluginMarkProps = {
   plugin: CatalogueEntry;
-  size?: 'md' | 'lg';
+  size?: "md" | "lg";
 };
 
 export type { PluginMarkProps };

@@ -1,18 +1,18 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { withAppDelegate, withEntitlementsPlist, withInfoPlist } from 'expo/config-plugins';
-import type { ConfigPlugin } from 'expo/config-plugins';
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { withAppDelegate, withEntitlementsPlist, withInfoPlist } from "expo/config-plugins";
+import type { ConfigPlugin } from "expo/config-plugins";
 
-const CAR_ROLE = 'CPTemplateApplicationSceneSessionRoleApplication';
+const CAR_ROLE = "CPTemplateApplicationSceneSessionRoleApplication";
 
 const THE_DELEGATE = join(
   import.meta.dirname,
-  '..',
-  'modules',
-  'carPlay',
-  'ios',
-  'app',
-  'CarPlaySceneDelegate.swift',
+  "..",
+  "modules",
+  "carPlay",
+  "ios",
+  "app",
+  "CarPlaySceneDelegate.swift",
 );
 
 /**
@@ -30,39 +30,39 @@ const THE_DELEGATE = join(
  */
 const withCarPlay: ConfigPlugin = (config) => {
   const withEntitlement = withEntitlementsPlist(config, (asked) => {
-    asked.modResults['com.apple.developer.carplay-audio'] = true;
+    asked.modResults["com.apple.developer.carplay-audio"] = true;
 
     return asked;
   });
 
   const withDelegate = withAppDelegate(withEntitlement, (asked) => {
-    asked.modResults.contents = `${asked.modResults.contents}\n${readFileSync(THE_DELEGATE, 'utf8')}`;
+    asked.modResults.contents = `${asked.modResults.contents}\n${readFileSync(THE_DELEGATE, "utf8")}`;
 
     return asked;
   });
 
   return withInfoPlist(withDelegate, (asked) => {
-    const manifest = asked.modResults['UIApplicationSceneManifest'];
+    const manifest = asked.modResults["UIApplicationSceneManifest"];
 
-    if (typeof manifest !== 'object' || manifest === null || Array.isArray(manifest)) {
-      throw new Error('The scene manifest was not written before CarPlay was added to it.');
+    if (typeof manifest !== "object" || manifest === null || Array.isArray(manifest)) {
+      throw new Error("The scene manifest was not written before CarPlay was added to it.");
     }
 
-    const configurations = Reflect.get(manifest, 'UISceneConfigurations');
+    const configurations = Reflect.get(manifest, "UISceneConfigurations");
 
     if (
-      typeof configurations !== 'object' ||
+      typeof configurations !== "object" ||
       configurations === null ||
       Array.isArray(configurations)
     ) {
-      throw new Error('The scene manifest has no scene configurations for CarPlay to join.');
+      throw new Error("The scene manifest has no scene configurations for CarPlay to join.");
     }
 
     Reflect.set(configurations, CAR_ROLE, [
       {
-        UISceneClassName: 'CPTemplateApplicationScene',
-        UISceneConfigurationName: 'CarPlay',
-        UISceneDelegateClassName: '$(PRODUCT_MODULE_NAME).CarPlaySceneDelegate',
+        UISceneClassName: "CPTemplateApplicationScene",
+        UISceneConfigurationName: "CarPlay",
+        UISceneDelegateClassName: "$(PRODUCT_MODULE_NAME).CarPlaySceneDelegate",
       },
     ]);
 

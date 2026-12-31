@@ -1,8 +1,8 @@
-import { profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
-import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
-import { HouseholdFace } from '@ValenceScreens/components/HouseholdFace/HouseholdFace';
-import { cn } from '@ValenceUI/cn';
-import type { AccountFaceProps } from './AccountFace.types';
+import { profileAvatarUrl } from "@ValenceContracts/schemas/ViewerProfile";
+import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
+import { HouseholdFace } from "@ValenceScreens/components/HouseholdFace/HouseholdFace";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { AccountFaceProps } from "./AccountFace.types";
 
 /**
  * Draws who an account is in the accounts list: the face its household was given, or where the
@@ -15,7 +15,7 @@ import type { AccountFaceProps } from './AccountFace.types';
 const AccountFace = ({ account, className }: AccountFaceProps) => {
   const { face } = account;
   const profile = account.profile ?? null;
-  const isHouseholdDrawn = face !== null && face.avatar.kind !== 'initial';
+  const isHouseholdDrawn = face !== null && face.avatar.kind !== "initial";
 
   if (!isHouseholdDrawn && profile !== null) {
     return (
@@ -24,7 +24,7 @@ const AccountFace = ({ account, className }: AccountFaceProps) => {
         colour={profile.colour}
         avatar={profile.avatar}
         source={profileAvatarUrl(profile)}
-        className={cn('size-8 shrink-0', className)}
+        className={cn("size-8 shrink-0", className)}
       />
     );
   }
@@ -33,11 +33,11 @@ const AccountFace = ({ account, className }: AccountFaceProps) => {
     return (
       <span
         className={cn(
-          'flex size-8 shrink-0 items-center justify-center rounded-full bg-subtle text-sm font-semibold text-text',
+          "flex size-8 shrink-0 items-center justify-center rounded-full bg-subtle text-sm font-semibold text-text",
           className,
         )}
       >
-        {(account.name.trim()[0] ?? '?').toUpperCase()}
+        {(account.name.trim()[0] ?? "?").toUpperCase()}
       </span>
     );
   }
@@ -46,11 +46,11 @@ const AccountFace = ({ account, className }: AccountFaceProps) => {
     <HouseholdFace
       household={face}
       accountId={account.id}
-      className={cn('size-8 shrink-0', className)}
+      className={cn("size-8 shrink-0", className)}
     />
   );
 };
 
-AccountFace.displayName = 'AccountFace';
+AccountFace.displayName = "AccountFace";
 
 export { AccountFace };

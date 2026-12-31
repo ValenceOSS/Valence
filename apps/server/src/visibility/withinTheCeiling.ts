@@ -1,14 +1,22 @@
-import { and, eq, exists, gt, isNull, notExists, or, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { ageCeiling, ageException, mediaItem, profileAgeCeiling } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { isNotATrack } from '@ValenceServer/music/isNotATrack';
-import { isStreamedItem } from '@ValenceServer/visibility/isStreamedItem';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { and, eq, exists, gt, isNull, notExists, or, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import {
+  ageCeiling,
+  ageException,
+  mediaItem,
+  musicTrack,
+  profileAgeCeiling,
+  profileTitleException,
+  viewerProfile,
+} from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { isNotATrack } from "@ValenceServer/music/isNotATrack";
+import { isStreamedItem } from "@ValenceServer/visibility/isStreamedItem";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
-const ALLOW = 'allow';
+const ALLOW = "allow";
 
-const DENY = 'deny';
+const DENY = "deny";
 
 /**
  * Whether an item is within the age an account is allowed, once every exception has had its say.
@@ -34,6 +42,10 @@ const DENY = 'deny';
  * A song is never read as unrated: nothing certificates music, so every track would otherwise be
  * refused to every account with a ceiling, which protects nobody from anything.
  *
+ * A profile has the same three rules of its own, inside its account's: the owner may block or allow
+ * a single title for one profile, and an allow there lifts only that profile's ceiling, never the
+ * account's. A profile set to hide explicit music hears no track marked explicit.
+ *
  * A film played straight from a source sits in no library anybody set a ceiling on, so every
  * ceiling the account or profile has, on any library, applies to it: the strictest one decides.
  *
@@ -45,33 +57,67 @@ const DENY = 'deny';
  * @returns The condition, or nothing where no ceiling applies.
  */
 const withinTheCeiling = (db: AnyValenceDatabase, viewer: Viewer): SQL | undefined => {
-  if (viewer.kind !== 'account') {
+  if (viewer.kind !== "account") {
     return undefined;
   }
 
   const { accountId, profileId, isAdministrator } = viewer;
 
+  const namedForTheProfile = (forProfile: string, effect: string) =>
+    db
+      .select({ one: sql`1` })
+      .from(profileTitleException)
+      .where(
+        and(
+          eq(profileTitleException.profileId, forProfile),
+          eq(profileTitleException.effect, effect),
+          or(
+            eq(profileTitleException.mediaItemId, mediaItem.id),
+            eq(profileTitleException.seriesId, mediaItem.seriesId),
+          ),
+        ),
+      );
+
   const withinTheProfiles =
     profileId === null
       ? undefined
-      : notExists(
-          db
-            .select({ one: sql`1` })
-            .from(profileAgeCeiling)
-            .where(
-              and(
-                eq(profileAgeCeiling.profileId, profileId),
-                or(eq(profileAgeCeiling.libraryId, mediaItem.libraryId), isStreamedItem(db)),
-                or(
-                  gt(mediaItem.certificationAge, profileAgeCeiling.maximumAge),
-                  and(
-                    isNull(mediaItem.certificationAge),
-                    eq(profileAgeCeiling.allowsUnrated, false),
-                    isNotATrack(db),
-                  ),
+      : and(
+          notExists(namedForTheProfile(profileId, DENY)),
+          notExists(
+            db
+              .select({ one: sql`1` })
+              .from(musicTrack)
+              .innerJoin(viewerProfile, eq(viewerProfile.id, profileId))
+              .where(
+                and(
+                  eq(musicTrack.mediaItemId, mediaItem.id),
+                  eq(musicTrack.isExplicit, true),
+                  eq(viewerProfile.hidesExplicitMusic, true),
                 ),
               ),
+          ),
+          or(
+            exists(namedForTheProfile(profileId, ALLOW)),
+            notExists(
+              db
+                .select({ one: sql`1` })
+                .from(profileAgeCeiling)
+                .where(
+                  and(
+                    eq(profileAgeCeiling.profileId, profileId),
+                    or(eq(profileAgeCeiling.libraryId, mediaItem.libraryId), isStreamedItem(db)),
+                    or(
+                      gt(mediaItem.certificationAge, profileAgeCeiling.maximumAge),
+                      and(
+                        isNull(mediaItem.certificationAge),
+                        eq(profileAgeCeiling.allowsUnrated, false),
+                        isNotATrack(db),
+                      ),
+                    ),
+                  ),
+                ),
             ),
+          ),
         );
 
   if (isAdministrator) {

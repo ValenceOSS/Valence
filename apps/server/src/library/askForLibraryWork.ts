@@ -1,6 +1,6 @@
-import { jobBehindTheKey } from '@ValenceServer/library/jobBehindTheKey';
-import type { JobQueue } from '@ValenceServer/jobs/JobQueue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { jobBehindTheKey } from "@ValenceServer/library/jobBehindTheKey";
+import type { JobQueue } from "@ValenceServer/jobs/JobQueue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 /**
  * Asks for a piece of work on a library, unless it is already being done.
@@ -28,7 +28,7 @@ import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
  * @returns The job that will do it, which may be one that was already doing it.
  */
 const askForLibraryWork = async (
-  jobs: Pick<JobQueue, 'enqueue' | 'liveJob'>,
+  jobs: Pick<JobQueue, "enqueue" | "liveJob">,
   kind: string,
   libraryId: string,
   payload: { [key: string]: JsonValue },
@@ -36,7 +36,7 @@ const askForLibraryWork = async (
   const going = await jobs.liveJob(kind, libraryId);
 
   if (going !== null) {
-    return { jobId: going, state: 'running' };
+    return { jobId: going, state: "running" };
   }
 
   return jobBehindTheKey(await jobs.enqueue(kind, payload, libraryId), kind, libraryId, jobs);

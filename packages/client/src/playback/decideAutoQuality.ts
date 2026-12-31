@@ -1,5 +1,5 @@
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
 
 const STALLS_BEFORE_STEPPING_DOWN = 2;
 
@@ -9,7 +9,7 @@ const SHARE_OF_THE_CONNECTION_TO_USE = 0.7;
 
 const HEADROOM_BEFORE_STEPPING_UP = 1.5;
 
-type AutoRung = QualityStepId | 'original';
+type AutoRung = QualityStepId | "original";
 
 type AutoQualityReading = {
   current: AutoRung;
@@ -28,7 +28,7 @@ type AutoQualityReading = {
  * @returns The kilobits a second, infinite for an original nobody measured.
  */
 const costOf = (rung: AutoRung, sourceBitrateKbps: number | null): number =>
-  rung === 'original'
+  rung === "original"
     ? (sourceBitrateKbps ?? Number.POSITIVE_INFINITY)
     : (QUALITY_STEPS.find((step) => step.id === rung)?.maxVideoBitrateKbps ??
       Number.POSITIVE_INFINITY);
@@ -52,7 +52,7 @@ const decideAutoQuality = ({
   stallsLately,
   steadySeconds,
 }: AutoQualityReading): AutoRung | null => {
-  const ladder: AutoRung[] = ['original', ...steps];
+  const ladder: AutoRung[] = ["original", ...steps];
   const at = ladder.indexOf(current);
 
   if (at === -1) {

@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
-import { HeightGrip } from './HeightGrip';
+import { useState } from "react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it } from "vitest";
+import { HeightGrip } from "./HeightGrip";
 
 const Harness = ({ standing = 200 }: { standing?: number }) => {
   const [height, setHeight] = useState<number | null>(null);
@@ -19,50 +19,50 @@ const Harness = ({ standing = 200 }: { standing?: number }) => {
   );
 };
 
-describe('HeightGrip', () => {
-  it('makes the box taller or shorter as it is dragged, from however tall it stood', () => {
+describe("HeightGrip", () => {
+  it("makes the box taller or shorter as it is dragged, from however tall it stood", () => {
     render(<Harness standing={200} />);
 
-    const grip = screen.getByRole('separator', { name: 'Height' });
+    const grip = screen.getByRole("separator", { name: "Height" });
 
     fireEvent.pointerDown(grip, { pointerId: 1, clientY: 100 });
     fireEvent.pointerMove(grip, { pointerId: 1, clientY: 160 });
 
-    expect(grip).toHaveAttribute('aria-valuenow', '260');
+    expect(grip).toHaveAttribute("aria-valuenow", "260");
 
     fireEvent.pointerMove(grip, { pointerId: 1, clientY: 0 });
 
-    expect(grip).toHaveAttribute('aria-valuenow', '128');
+    expect(grip).toHaveAttribute("aria-valuenow", "128");
 
     fireEvent.pointerUp(grip, { pointerId: 1 });
     fireEvent.pointerMove(grip, { pointerId: 1, clientY: 400 });
 
-    expect(grip).toHaveAttribute('aria-valuenow', '128');
+    expect(grip).toHaveAttribute("aria-valuenow", "128");
   });
 
-  it('steps with the arrow keys, and goes to either end with Home and End', async () => {
+  it("steps with the arrow keys, and goes to either end with Home and End", async () => {
     const user = userEvent.setup({ delay: null });
     render(<Harness standing={200} />);
 
-    const grip = screen.getByRole('separator', { name: 'Height' });
+    const grip = screen.getByRole("separator", { name: "Height" });
 
     act(() => {
       grip.focus();
     });
-    await user.keyboard('{ArrowDown}');
+    await user.keyboard("{ArrowDown}");
 
-    expect(grip).toHaveAttribute('aria-valuenow', '216');
+    expect(grip).toHaveAttribute("aria-valuenow", "216");
 
-    await user.keyboard('{End}');
+    await user.keyboard("{End}");
 
-    expect(grip).toHaveAttribute('aria-valuenow', '640');
+    expect(grip).toHaveAttribute("aria-valuenow", "640");
 
-    await user.keyboard('{Home}');
+    await user.keyboard("{Home}");
 
-    expect(grip).toHaveAttribute('aria-valuenow', '128');
+    expect(grip).toHaveAttribute("aria-valuenow", "128");
   });
 
-  it('says how tall the box stands before it has been moved, measured again on focus', () => {
+  it("says how tall the box stands before it has been moved, measured again on focus", () => {
     let standing = 200;
 
     render(
@@ -76,17 +76,17 @@ describe('HeightGrip', () => {
       />,
     );
 
-    const grip = screen.getByRole('separator', { name: 'Height' });
+    const grip = screen.getByRole("separator", { name: "Height" });
 
-    expect(grip).toHaveAttribute('aria-valuenow', '200');
+    expect(grip).toHaveAttribute("aria-valuenow", "200");
 
     standing = 712.4;
     act(() => grip.focus());
 
-    expect(grip).toHaveAttribute('aria-valuenow', '640');
+    expect(grip).toHaveAttribute("aria-valuenow", "640");
   });
 
-  it('is out of reach while disabled', () => {
+  it("is out of reach while disabled", () => {
     render(
       <HeightGrip
         label="Height"
@@ -99,6 +99,6 @@ describe('HeightGrip', () => {
       />,
     );
 
-    expect(screen.queryByRole('separator', { name: 'Height' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("separator", { name: "Height" })).not.toBeInTheDocument();
   });
 });

@@ -1,4 +1,4 @@
-import type { PhotoFilter, PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
+import type { PhotoFilter, PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 
 type PhotoFiltersProps = {
   picture: string | null;

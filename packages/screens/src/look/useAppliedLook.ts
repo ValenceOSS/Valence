@@ -1,12 +1,12 @@
-import { useLayoutEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { useStoredChoice } from '@ValenceClient/shell/choices/useStoredChoice';
-import { ACCENT } from '@ValenceClient/shell/choices/ACCENT';
-import { TEXT_SIZE } from '@ValenceClient/shell/choices/TEXT_SIZE';
-import { TRANSPARENCY } from '@ValenceClient/shell/choices/TRANSPARENCY';
-import { applyLook } from './applyLook';
+import { useLayoutEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useOfflineMode } from "@ValenceClient/offline/useOfflineMode";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useStoredChoice } from "@ValenceClient/shell/choices/useStoredChoice";
+import { ACCENT } from "@ValenceClient/shell/choices/ACCENT";
+import { TEXT_SIZE } from "@ValenceClient/shell/choices/TEXT_SIZE";
+import { TRANSPARENCY } from "@ValenceClient/shell/choices/TRANSPARENCY";
+import { applyLook } from "./applyLook";
 
 /**
  * Keeps the document looking the way this device asked: its text size, how much it sees through,
@@ -20,9 +20,9 @@ const useAppliedLook = (): void => {
   const accent = useStoredChoice(ACCENT);
   const watching = useQuery({
     ...profileQueries.watching(),
-    enabled: accent === 'profile' && !isOffline,
+    enabled: accent === "profile" && !isOffline,
   }).data;
-  const colour = accent === 'profile' ? (watching?.colour ?? null) : null;
+  const colour = accent === "profile" ? (watching?.colour ?? null) : null;
 
   useLayoutEffect(() => {
     applyLook({ textSize, transparency, accent: colour });

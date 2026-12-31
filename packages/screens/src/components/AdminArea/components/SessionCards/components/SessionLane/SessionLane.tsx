@@ -1,17 +1,16 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import {
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
-} from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { TruncatedText } from '@ValenceUI/TruncatedText';
-import { usePagedScroller } from '@ValenceUI/usePagedScroller';
-import { RowFoldButton } from '@ValenceScreens/components/AdminArea/components/RowFoldButton/RowFoldButton';
-import type { SessionLaneProps } from './SessionLane.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+} from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { TruncatedText } from "@ValenceLabs/core/components/TruncatedText/TruncatedText";
+import { usePagedScroller } from "@ValenceScreens/layout/usePagedScroller";
+import { RowFoldButton } from "@ValenceScreens/components/AdminArea/components/RowFoldButton/RowFoldButton";
+import type { SessionLaneProps } from "./SessionLane.types";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One person's sessions, as a panel under their face and name: their cards along one row that
@@ -35,13 +34,13 @@ const SessionLane = ({ name, face, count, size, children }: SessionLaneProps) =>
   }, [measure, size, count]);
 
   return (
-    <section aria-label={name} className="valence-card-face flex flex-col px-2 pb-2 pt-1.5">
+    <Card look="raised" padding="none" label={name} className="flex flex-col px-2 pt-1.5 pb-2">
       <header className="flex items-center gap-2.5 px-1 pb-1 pt-1.5">
         <RowFoldButton
-          label={say(
+          label={t(
             isOpen
-              ? 'screens.adminArea.sessionTable.hideTheSessionsOfName'
-              : 'screens.adminArea.sessionTable.showTheSessionsOfName',
+              ? "screens.adminArea.sessionTable.hideTheSessionsOfName"
+              : "screens.adminArea.sessionTable.showTheSessionsOfName",
             { name },
           )}
           isOpen={isOpen}
@@ -51,8 +50,8 @@ const SessionLane = ({ name, face, count, size, children }: SessionLaneProps) =>
         />
         {face}
         <TruncatedText text={name} className="text-sm font-semibold text-text" />
-        <span className="shrink-0 text-[0.78125rem] text-text-muted">
-          {sayCount('common.count.sessions', count)}
+        <span className="shrink-0 text-[0.78125rem] text-muted">
+          {t("common.count.sessions", { count })}
         </span>
 
         {!isOpen || pages.count <= 1 ? null : (
@@ -60,27 +59,23 @@ const SessionLane = ({ name, face, count, size, children }: SessionLaneProps) =>
             <Button
               variant="secondary"
               size="xs"
-              isIconOnly
-              label={say('screens.adminArea.sessionLane.backThroughTheSessionsOfName', { name })}
+              label={t("screens.adminArea.sessionLane.backThroughTheSessionsOfName", { name })}
               disabled={isAtStart}
               onClick={() => {
                 scrollTo(pages.at - 1);
               }}
-            >
-              <Icon of={ChevronLeftIcon} size={16} />
-            </Button>
+              icon={ChevronLeftIcon}
+            />
             <Button
               variant="secondary"
               size="xs"
-              isIconOnly
-              label={say('screens.adminArea.sessionLane.onThroughTheSessionsOfName', { name })}
+              label={t("screens.adminArea.sessionLane.onThroughTheSessionsOfName", { name })}
               disabled={isAtEnd}
               onClick={() => {
                 scrollTo(pages.at + 1);
               }}
-            >
-              <Icon of={ChevronRightIcon} size={16} />
-            </Button>
+              icon={ChevronRightIcon}
+            />
           </span>
         )}
       </header>
@@ -89,24 +84,24 @@ const SessionLane = ({ name, face, count, size, children }: SessionLaneProps) =>
         {isOpen ? (
           <motion.div
             initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
+            animate={{ height: "auto", opacity: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
             className="overflow-hidden"
           >
             <div
               ref={trackRef}
               onScroll={measure}
-              className="valence-rail flex gap-2 overflow-x-auto overscroll-x-contain pt-1"
+              className="flex [scrollbar-width:none] gap-2 overflow-x-auto overscroll-x-contain pt-1 [&::-webkit-scrollbar]:hidden"
             >
               {children}
             </div>
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </section>
+    </Card>
   );
 };
 
-SessionLane.displayName = 'SessionLane';
+SessionLane.displayName = "SessionLane";
 
 export { SessionLane };

@@ -1,38 +1,38 @@
-import { useEffect, useState } from 'react';
-import { RouterProvider } from '@tanstack/react-router';
-import { useQuery } from '@tanstack/react-query';
-import { buildRouter } from '@ValenceScreens/routes/buildRouter';
-import { ConnectToServer } from '@ValenceScreens/components/ConnectToServer/ConnectToServer';
-import { useAppliedTheme } from '@ValenceScreens/theme/useAppliedTheme';
-import { WindowBar } from '@ValenceScreens/components/WindowBar/WindowBar';
-import { useHistoryWays } from '@ValenceScreens/desktop/useHistoryWays';
-import { useHistoryKeys } from '@ValenceScreens/desktop/useHistoryKeys';
-import { historyKeysFor } from '@ValenceScreens/desktop/historyKeysFor';
-import { useAdminSidebarControl } from '@ValenceScreens/desktop/adminSidebarControl';
-import { useTheInbox } from '@ValenceScreens/notifications/useTheInbox';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { DOCS_ADDRESS } from '@ValenceContracts/constants/DOCS_ADDRESS';
-import type { DesktopUpdate } from '@ValenceContracts/schemas/DesktopUpdate';
-import type { WindowFrame } from '@ValenceContracts/schemas/WindowFrame';
+import { useEffect, useState } from "react";
+import { RouterProvider } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { buildRouter } from "@ValenceScreens/routes/buildRouter";
+import { ConnectToServer } from "@ValenceScreens/components/ConnectToServer/ConnectToServer";
+import { useAppliedTheme } from "@ValenceScreens/theme/useAppliedTheme";
+import { WindowBar } from "@ValenceScreens/components/WindowBar/WindowBar";
+import { useHistoryWays } from "@ValenceScreens/desktop/useHistoryWays";
+import { useHistoryKeys } from "@ValenceScreens/desktop/useHistoryKeys";
+import { historyKeysFor } from "@ValenceScreens/desktop/historyKeysFor";
+import { useAdminSidebarControl } from "@ValenceScreens/desktop/adminSidebarControl";
+import { useTheInbox } from "@ValenceScreens/notifications/useTheInbox";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { DOCS_ADDRESS } from "@ValenceContracts/constants/DOCS_ADDRESS";
+import type { DesktopUpdate } from "@ValenceContracts/schemas/DesktopUpdate";
+import type { WindowFrame } from "@ValenceContracts/schemas/WindowFrame";
 import {
   recentServerAddresses,
   rememberServerAddress,
   serverAddress,
-} from '@ValenceClient/session/serverAddress';
-import { nameTheChosenServer } from '@ValenceClient/session/nameTheChosenServer';
-import type { ServerBrand } from '@ValenceClient/session/ServerBrand';
-import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
-import { describeTheBuild } from '@ValenceClient/about/describeTheBuild';
-import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
-import { useServerIsLost } from '@ValenceClient/offline/useServerIsLost';
-import '@ValenceDesktop/TheWindow.types';
-import { useThisAppIsTurnedOff } from '@ValenceClient/about/useThisAppIsTurnedOff';
-import { ProblemCard } from '@ValenceScreens/components/ProblemCard/ProblemCard';
-import { Button } from '@ValenceUI/Button';
-import { Ban as BanIcon } from '@keyline-icons/react';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceClient/session/serverAddress";
+import { nameTheChosenServer } from "@ValenceClient/session/nameTheChosenServer";
+import type { ServerBrand } from "@ValenceClient/session/ServerBrand";
+import { theBuildInfo } from "@ValenceClient/about/theBuildInfo";
+import { describeTheBuild } from "@ValenceClient/about/describeTheBuild";
+import type { NearbyValence } from "@ValenceContracts/schemas/NearbyValence";
+import { useServerIsLost } from "@ValenceClient/offline/useServerIsLost";
+import "@ValenceDesktop/TheWindow.types";
+import { useThisAppIsTurnedOff } from "@ValenceClient/about/useThisAppIsTurnedOff";
+import { ProblemCard } from "@ValenceScreens/components/ProblemCard/ProblemCard";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Ban as BanIcon } from "@keyline-icons/react";
+import { t } from "@ValenceI18n/t";
 
-const router = buildRouter(say('common.valence'));
+const router = buildRouter(t("common.valence"));
 
 /**
  * Asks a server for its brand through the window, which reaches servers a page cannot.
@@ -124,7 +124,7 @@ const Desktop = () => {
   const isLost = useServerIsLost();
   const ways = useHistoryWays(router.history);
   const adminSidebar = useAdminSidebarControl();
-  const platform = document.documentElement.dataset['valencePlatform'];
+  const platform = document.documentElement.dataset["valencePlatform"];
 
   useAppliedTheme();
 
@@ -142,7 +142,7 @@ const Desktop = () => {
 
   useEffect(() => window.valence.frame.whenChanged(setFrame), []);
 
-  const chosen = server === null || server === '' ? null : server;
+  const chosen = server === null || server === "" ? null : server;
   const isInside = chosen !== null && !isLost;
   const isTurnedOff = useThisAppIsTurnedOff(isInside);
   const who = useQuery({ ...sessionQueries.who(), enabled: isInside });
@@ -161,9 +161,9 @@ const Desktop = () => {
         adminSidebar={adminSidebar}
         {...(isInside && who.data !== null && who.data !== undefined ? { inbox } : {})}
         onHelp={() => {
-          window.open(DOCS_ADDRESS, '_blank', 'noopener,noreferrer');
+          window.open(DOCS_ADDRESS, "_blank", "noopener,noreferrer");
         }}
-        {...(platform === 'darwin' || frame.isFullScreen
+        {...(platform === "darwin" || frame.isFullScreen
           ? {}
           : {
               frame: {
@@ -200,8 +200,8 @@ const Desktop = () => {
       ) : isTurnedOff ? (
         <ProblemCard
           icon={BanIcon}
-          headline={say('common.thisAppIsTurnedOffHere')}
-          reason={say('common.whoeverRunsThisServerHasTurned')}
+          headline={t("common.thisAppIsTurnedOffHere")}
+          reason={t("common.whoeverRunsThisServerHasTurned")}
           actions={
             <Button
               variant="secondary"
@@ -209,7 +209,7 @@ const Desktop = () => {
                 setServer(null);
               }}
             >
-              {say('common.useADifferentServer')}
+              {t("common.changeServerButton")}
             </Button>
           }
         />
@@ -220,6 +220,6 @@ const Desktop = () => {
   );
 };
 
-Desktop.displayName = 'Desktop';
+Desktop.displayName = "Desktop";
 
 export { Desktop };

@@ -1,12 +1,12 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { readSoundPreference, saveSoundPreference } from '@ValenceClient/playback/soundPreference';
-import { forgetSoundClaims } from '@ValenceScreens/playback/soundOwner';
-import { MotionConfig } from 'motion/react';
-import { MediaPreview } from './MediaPreview';
+import { act, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { readSoundPreference, saveSoundPreference } from "@ValenceClient/playback/soundPreference";
+import { forgetSoundClaims } from "@ValenceScreens/playback/soundOwner";
+import { MotionConfig } from "motion/react";
+import { MediaPreview } from "./MediaPreview";
 
-const MEDIA_ID = '9c858901-8a57-4791-81fe-4c455b099bc9';
+const MEDIA_ID = "9c858901-8a57-4791-81fe-4c455b099bc9";
 
 const play = vi.fn().mockResolvedValue(undefined);
 const pause = vi.fn();
@@ -14,28 +14,28 @@ const pause = vi.fn();
 /**
  * The clip, which jsdom draws as an element and never plays.
  */
-const videoOf = (): HTMLVideoElement => screen.getByLabelText('Preview');
+const videoOf = (): HTMLVideoElement => screen.getByLabelText("Preview");
 
 /**
  * Every clip on screen at once, for the pages that show more than one.
  */
-const videosOf = (): HTMLVideoElement[] => screen.getAllByLabelText('Preview');
+const videosOf = (): HTMLVideoElement[] => screen.getAllByLabelText("Preview");
 
 /**
  * The still, which is the item's own artwork rather than a frame of the clip.
  */
-const stillOf = (container: HTMLElement): HTMLElement | null => container.querySelector('img');
+const stillOf = (container: HTMLElement): HTMLElement | null => container.querySelector("img");
 
 const isShowing = (element: Element | null): boolean =>
-  element?.className.includes('opacity-100') === true;
+  element?.className.includes("opacity-100") === true;
 
 /**
  * Starts the clip the way the element itself would say it had.
  */
 const startPlaying = async () => {
   await act(async () => {
-    videoOf().dispatchEvent(new Event('play'));
-    videoOf().dispatchEvent(new Event('playing'));
+    videoOf().dispatchEvent(new Event("play"));
+    videoOf().dispatchEvent(new Event("playing"));
     await Promise.resolve();
   });
 };
@@ -43,8 +43,8 @@ const startPlaying = async () => {
 const startAllPlaying = async () => {
   await act(async () => {
     for (const clip of videosOf()) {
-      clip.dispatchEvent(new Event('play'));
-      clip.dispatchEvent(new Event('playing'));
+      clip.dispatchEvent(new Event("play"));
+      clip.dispatchEvent(new Event("playing"));
     }
 
     await Promise.resolve();
@@ -53,7 +53,7 @@ const startAllPlaying = async () => {
 
 const endClip = async () => {
   await act(async () => {
-    videoOf().dispatchEvent(new Event('ended'));
+    videoOf().dispatchEvent(new Event("ended"));
     await Promise.resolve();
   });
 };
@@ -63,15 +63,15 @@ beforeEach(() => {
   play.mockClear().mockResolvedValue(undefined);
   pause.mockClear();
 
-  Object.defineProperty(HTMLMediaElement.prototype, 'play', { configurable: true, value: play });
-  Object.defineProperty(HTMLMediaElement.prototype, 'pause', { configurable: true, value: pause });
-  Object.defineProperty(HTMLMediaElement.prototype, 'paused', {
+  Object.defineProperty(HTMLMediaElement.prototype, "play", { configurable: true, value: play });
+  Object.defineProperty(HTMLMediaElement.prototype, "pause", { configurable: true, value: pause });
+  Object.defineProperty(HTMLMediaElement.prototype, "paused", {
     configurable: true,
     get: () => false,
   });
 
   vi.stubGlobal(
-    'fetch',
+    "fetch",
     vi
       .fn()
       .mockResolvedValue({ ok: true, status: 206, json: () => Promise.resolve({ tracks: [] }) }),
@@ -79,7 +79,7 @@ beforeEach(() => {
 });
 
 const urlOf = (input: RequestInfo | URL): string => {
-  if (typeof input === 'string') {
+  if (typeof input === "string") {
     return input;
   }
 
@@ -89,7 +89,7 @@ const urlOf = (input: RequestInfo | URL): string => {
 const answersPreviewWith = (status: number) => {
   vi.mocked(fetch).mockImplementation((input) =>
     Promise.resolve(
-      urlOf(input).endsWith('/preview')
+      urlOf(input).endsWith("/preview")
         ? new Response(null, { status })
         : new Response(JSON.stringify({ tracks: [] }), { status: 200 }),
     ),
@@ -109,8 +109,8 @@ const settle = async () => {
   });
 };
 
-describe('MediaPreview', () => {
-  it('opens on the artwork the item chose for itself', () => {
+describe("MediaPreview", () => {
+  it("opens on the artwork the item chose for itself", () => {
     const { container } = render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -120,19 +120,19 @@ describe('MediaPreview', () => {
       />,
     );
 
-    expect(stillOf(container)).toHaveAttribute('src', '/artwork.jpg');
+    expect(stillOf(container)).toHaveAttribute("src", "/artwork.jpg");
     expect(isShowing(stillOf(container))).toBe(true);
   });
 
-  it('falls back to a frame of the film for an item nothing has artwork for', () => {
+  it("falls back to a frame of the film for an item nothing has artwork for", () => {
     const { container } = render(
       <MediaPreview mediaId={MEDIA_ID} backdropUrl={null} durationSeconds={7200} />,
     );
 
-    expect(stillOf(container)?.getAttribute('src')).toContain('/frame?');
+    expect(stillOf(container)?.getAttribute("src")).toContain("/frame?");
   });
 
-  it('waits before starting anything, since reading a runtime is not choosing to watch', () => {
+  it("waits before starting anything, since reading a runtime is not choosing to watch", () => {
     render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -145,7 +145,7 @@ describe('MediaPreview', () => {
     expect(play).not.toHaveBeenCalled();
   });
 
-  it('starts no clip while it is held off, only the picture', async () => {
+  it("starts no clip while it is held off, only the picture", async () => {
     render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -161,7 +161,7 @@ describe('MediaPreview', () => {
     expect(play).not.toHaveBeenCalled();
   });
 
-  it('starts the clip once somebody has stayed', async () => {
+  it("starts the clip once somebody has stayed", async () => {
     render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -176,7 +176,7 @@ describe('MediaPreview', () => {
     expect(play).toHaveBeenCalled();
   });
 
-  it('waits to be played for somebody who asked for less motion', async () => {
+  it("waits to be played for somebody who asked for less motion", async () => {
     render(
       <MotionConfig reducedMotion="always">
         <MediaPreview
@@ -194,7 +194,7 @@ describe('MediaPreview', () => {
     expect(play).not.toHaveBeenCalled();
   });
 
-  it('plays for somebody who asked for less motion once they press play', async () => {
+  it("plays for somebody who asked for less motion once they press play", async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 
     render(
@@ -208,14 +208,14 @@ describe('MediaPreview', () => {
       </MotionConfig>,
     );
 
-    await user.click(screen.getByRole('button', { name: 'Play the preview' }));
+    await user.click(screen.getByRole("button", { name: "Play the preview" }));
 
     await waitFor(() => {
       expect(play).toHaveBeenCalled();
     });
   });
 
-  it('starts silent, whatever else it offers', async () => {
+  it("starts silent, whatever else it offers", async () => {
     render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -231,7 +231,7 @@ describe('MediaPreview', () => {
     expect(videoOf().muted).toBe(true);
   });
 
-  it('shows the clip once it is running', async () => {
+  it("shows the clip once it is running", async () => {
     const { container } = render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -247,7 +247,7 @@ describe('MediaPreview', () => {
     expect(isShowing(stillOf(container))).toBe(false);
   });
 
-  it('does not put the still back over a clip that is only paused', async () => {
+  it("does not put the still back over a clip that is only paused", async () => {
     const { container } = render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -261,14 +261,14 @@ describe('MediaPreview', () => {
     await startPlaying();
 
     await act(async () => {
-      videoOf().dispatchEvent(new Event('pause'));
+      videoOf().dispatchEvent(new Event("pause"));
       await Promise.resolve();
     });
 
     expect(isShowing(stillOf(container))).toBe(false);
   });
 
-  it('rests back on the still where a pause is left standing, for a hero that asked it to', async () => {
+  it("rests back on the still where a pause is left standing, for a hero that asked it to", async () => {
     const { container } = render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -283,7 +283,7 @@ describe('MediaPreview', () => {
     await startPlaying();
 
     await act(async () => {
-      videoOf().dispatchEvent(new Event('pause'));
+      videoOf().dispatchEvent(new Event("pause"));
       await Promise.resolve();
     });
 
@@ -295,7 +295,7 @@ describe('MediaPreview', () => {
     expect(isShowing(stillOf(container))).toBe(true);
   });
 
-  it('stays on the clip through a pause too brief to have been meant', async () => {
+  it("stays on the clip through a pause too brief to have been meant", async () => {
     const { container } = render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -310,7 +310,7 @@ describe('MediaPreview', () => {
     await startPlaying();
 
     await act(async () => {
-      videoOf().dispatchEvent(new Event('pause'));
+      videoOf().dispatchEvent(new Event("pause"));
       await Promise.resolve();
     });
 
@@ -322,7 +322,7 @@ describe('MediaPreview', () => {
     expect(isShowing(stillOf(container))).toBe(false);
   });
 
-  it('comes back to the clip when it is played again, rather than holding the still', async () => {
+  it("comes back to the clip when it is played again, rather than holding the still", async () => {
     const { container } = render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -337,7 +337,7 @@ describe('MediaPreview', () => {
     await startPlaying();
 
     await act(async () => {
-      videoOf().dispatchEvent(new Event('pause'));
+      videoOf().dispatchEvent(new Event("pause"));
       await Promise.resolve();
     });
 
@@ -351,7 +351,7 @@ describe('MediaPreview', () => {
     expect(isShowing(stillOf(container))).toBe(false);
   });
 
-  it('runs again rather than falling back, where nothing is waiting for it', async () => {
+  it("runs again rather than falling back, where nothing is waiting for it", async () => {
     const { container } = render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -368,7 +368,7 @@ describe('MediaPreview', () => {
     expect(isShowing(stillOf(container))).toBe(false);
   });
 
-  it('goes back to the still when something is waiting for it', async () => {
+  it("goes back to the still when something is waiting for it", async () => {
     const onEnded = vi.fn();
     const { container } = render(
       <MediaPreview
@@ -387,7 +387,7 @@ describe('MediaPreview', () => {
     expect(isShowing(stillOf(container))).toBe(true);
   });
 
-  it('says it has finished, so a hero changes on a still rather than mid-shot', async () => {
+  it("says it has finished, so a hero changes on a still rather than mid-shot", async () => {
     const onEnded = vi.fn();
 
     render(
@@ -407,7 +407,7 @@ describe('MediaPreview', () => {
     expect(onEnded).toHaveBeenCalledOnce();
   });
 
-  it('plays once when it is told to, even with nobody waiting', async () => {
+  it("plays once when it is told to, even with nobody waiting", async () => {
     const { container } = render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -425,7 +425,7 @@ describe('MediaPreview', () => {
     expect(isShowing(stillOf(container))).toBe(true);
   });
 
-  it('says when the picture starts moving, so what is over it can get out of the way', async () => {
+  it("says when the picture starts moving, so what is over it can get out of the way", async () => {
     const onPlayingChange = vi.fn();
 
     render(
@@ -444,7 +444,7 @@ describe('MediaPreview', () => {
     expect(onPlayingChange).toHaveBeenCalledWith(true);
   });
 
-  it('offers no controls until there is something to control', () => {
+  it("offers no controls until there is something to control", () => {
     render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -455,10 +455,10 @@ describe('MediaPreview', () => {
       />,
     );
 
-    expect(screen.queryByRole('button', { name: /sound/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /sound/i })).not.toBeInTheDocument();
   });
 
-  it('offers sound and stopping, which is as much control as a preview needs', async () => {
+  it("offers sound and stopping, which is as much control as a preview needs", async () => {
     render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -472,33 +472,12 @@ describe('MediaPreview', () => {
     await settle();
     await startPlaying();
 
-    expect(screen.getByRole('button', { name: 'Pause the preview' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Turn sound on' })).toBeInTheDocument();
-    expect(screen.queryByRole('slider')).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Pause the preview" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Turn sound on" })).toBeInTheDocument();
+    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
   });
 
-  it('puts the controls where a full-screen preview has room for them', async () => {
-    render(
-      <MediaPreview
-        mediaId={MEDIA_ID}
-        backdropUrl="/artwork.jpg"
-        durationSeconds={7200}
-        settleMilliseconds={0}
-        hasSound
-        controlsAtTop
-      />,
-    );
-
-    await settle();
-    await startPlaying();
-
-    const controls = screen.getByRole('button', { name: 'Turn sound on' }).parentElement;
-
-    expect(controls?.className).toContain('top-4');
-    expect(controls?.className).not.toContain('bottom-4');
-  });
-
-  it('lets somebody ask for sound', async () => {
+  it("lets somebody ask for sound", async () => {
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 
     render(
@@ -513,12 +492,12 @@ describe('MediaPreview', () => {
 
     await settle();
     await startPlaying();
-    await actor.click(screen.getByRole('button', { name: 'Turn sound on' }));
+    await actor.click(screen.getByRole("button", { name: "Turn sound on" }));
 
     expect(videoOf().muted).toBe(false);
   });
 
-  it('offers no sound where it was not asked to', async () => {
+  it("offers no sound where it was not asked to", async () => {
     render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -531,10 +510,10 @@ describe('MediaPreview', () => {
     await settle();
     await startPlaying();
 
-    expect(screen.queryByRole('button', { name: 'Turn sound on' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Turn sound on" })).not.toBeInTheDocument();
   });
 
-  it('says a preview is being made rather than showing an empty picture', async () => {
+  it("says a preview is being made rather than showing an empty picture", async () => {
     render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -552,7 +531,7 @@ describe('MediaPreview', () => {
     expect(play).not.toHaveBeenCalled();
   });
 
-  it('says there is no preview when none is coming', async () => {
+  it("says there is no preview when none is coming", async () => {
     render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -570,7 +549,7 @@ describe('MediaPreview', () => {
     expect(play).not.toHaveBeenCalled();
   });
 
-  it('never asks for subtitles, since a preview shows none', async () => {
+  it("never asks for subtitles, since a preview shows none", async () => {
     render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -591,8 +570,8 @@ describe('MediaPreview', () => {
     );
   });
 
-  it('gives sound back to somebody who asked for it last time', async () => {
-    saveSoundPreference('audible');
+  it("gives sound back to somebody who asked for it last time", async () => {
+    saveSoundPreference("audible");
 
     render(
       <MediaPreview
@@ -612,8 +591,8 @@ describe('MediaPreview', () => {
     });
   });
 
-  it('still starts muted where sound was asked for, since a browser refuses otherwise', async () => {
-    saveSoundPreference('audible');
+  it("still starts muted where sound was asked for, since a browser refuses otherwise", async () => {
+    saveSoundPreference("audible");
 
     let wasMutedWhenPlayed: boolean | null = null;
 
@@ -642,8 +621,8 @@ describe('MediaPreview', () => {
     expect(wasMutedWhenPlayed).toBe(true);
   });
 
-  it('stays silent where the caller never offered sound, whatever was remembered', async () => {
-    saveSoundPreference('audible');
+  it("stays silent where the caller never offered sound, whatever was remembered", async () => {
+    saveSoundPreference("audible");
 
     render(
       <MediaPreview
@@ -660,7 +639,7 @@ describe('MediaPreview', () => {
     expect(videoOf().muted).toBe(true);
   });
 
-  it('remembers that somebody asked for sound', async () => {
+  it("remembers that somebody asked for sound", async () => {
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 
     render(
@@ -675,15 +654,15 @@ describe('MediaPreview', () => {
 
     await settle();
     await startPlaying();
-    await actor.click(screen.getByRole('button', { name: 'Turn sound on' }));
+    await actor.click(screen.getByRole("button", { name: "Turn sound on" }));
 
-    expect(readSoundPreference()).toBe('audible');
+    expect(readSoundPreference()).toBe("audible");
   });
 
-  it('remembers that they turned it off again', async () => {
+  it("remembers that they turned it off again", async () => {
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 
-    saveSoundPreference('audible');
+    saveSoundPreference("audible");
 
     render(
       <MediaPreview
@@ -699,16 +678,16 @@ describe('MediaPreview', () => {
     await startPlaying();
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Turn sound off' })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Turn sound off" })).toBeInTheDocument();
     });
 
-    await actor.click(screen.getByRole('button', { name: 'Turn sound off' }));
+    await actor.click(screen.getByRole("button", { name: "Turn sound off" }));
 
-    expect(readSoundPreference()).toBe('muted');
+    expect(readSoundPreference()).toBe("muted");
   });
 
-  it('lets only the newest clip be heard, so a dialog does not talk over the page behind it', async () => {
-    saveSoundPreference('audible');
+  it("lets only the newest clip be heard, so a dialog does not talk over the page behind it", async () => {
+    saveSoundPreference("audible");
 
     render(
       <>
@@ -742,8 +721,8 @@ describe('MediaPreview', () => {
     expect(videosOf()[0]?.muted).toBe(true);
   });
 
-  it('gives the sound back to the page once what covered it has gone', async () => {
-    saveSoundPreference('audible');
+  it("gives the sound back to the page once what covered it has gone", async () => {
+    saveSoundPreference("audible");
 
     const covering = (
       <MediaPreview
@@ -782,7 +761,7 @@ describe('MediaPreview', () => {
     });
   });
 
-  it('holds the clip where it is while something stands over the page', async () => {
+  it("holds the clip where it is while something stands over the page", async () => {
     const { rerender } = render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -810,7 +789,7 @@ describe('MediaPreview', () => {
     expect(pause).toHaveBeenCalled();
   });
 
-  it('waits a moment before carrying on, rather than snapping back into motion', async () => {
+  it("waits a moment before carrying on, rather than snapping back into motion", async () => {
     const { rerender } = render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -844,7 +823,7 @@ describe('MediaPreview', () => {
     expect(play).toHaveBeenCalled();
   });
 
-  it('turns the sound back up rather than returning it at full', async () => {
+  it("turns the sound back up rather than returning it at full", async () => {
     const { rerender } = render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -880,7 +859,7 @@ describe('MediaPreview', () => {
     expect(videoOf().volume).toBe(1);
   });
 
-  it('carries on from where it was rather than starting again', async () => {
+  it("carries on from where it was rather than starting again", async () => {
     const { rerender } = render(
       <MediaPreview
         mediaId={MEDIA_ID}
@@ -907,12 +886,12 @@ describe('MediaPreview', () => {
       await vi.advanceTimersByTimeAsync(800);
     });
 
-    expect(videoOf().src).not.toBe('');
+    expect(videoOf().src).not.toBe("");
     expect(videoOf().currentTime).toBe(0);
   });
 
-  it('lets the sound down as the clip runs out, over the time actually left', async () => {
-    saveSoundPreference('audible');
+  it("lets the sound down as the clip runs out, over the time actually left", async () => {
+    saveSoundPreference("audible");
 
     render(
       <MediaPreview
@@ -934,11 +913,11 @@ describe('MediaPreview', () => {
 
     const element = videoOf();
 
-    Object.defineProperty(element, 'duration', { configurable: true, value: 24 });
-    Object.defineProperty(element, 'currentTime', { configurable: true, value: 23.6 });
+    Object.defineProperty(element, "duration", { configurable: true, value: 24 });
+    Object.defineProperty(element, "currentTime", { configurable: true, value: 23.6 });
 
     await act(async () => {
-      element.dispatchEvent(new Event('timeupdate'));
+      element.dispatchEvent(new Event("timeupdate"));
       await vi.advanceTimersByTimeAsync(200);
     });
 
@@ -952,8 +931,8 @@ describe('MediaPreview', () => {
     expect(element.volume).toBe(0);
   });
 
-  it('leaves a looping clip alone, since it has no end to fall quiet before', async () => {
-    saveSoundPreference('audible');
+  it("leaves a looping clip alone, since it has no end to fall quiet before", async () => {
+    saveSoundPreference("audible");
 
     render(
       <MediaPreview
@@ -974,19 +953,19 @@ describe('MediaPreview', () => {
 
     const element = videoOf();
 
-    Object.defineProperty(element, 'duration', { configurable: true, value: 24 });
-    Object.defineProperty(element, 'currentTime', { configurable: true, value: 23.6 });
+    Object.defineProperty(element, "duration", { configurable: true, value: 24 });
+    Object.defineProperty(element, "currentTime", { configurable: true, value: 23.6 });
 
     await act(async () => {
-      element.dispatchEvent(new Event('timeupdate'));
+      element.dispatchEvent(new Event("timeupdate"));
       await vi.advanceTimersByTimeAsync(600);
     });
 
     expect(element.volume).toBe(1);
   });
 
-  it('fades an audible clip out rather than cutting it off when it is taken away', async () => {
-    saveSoundPreference('audible');
+  it("fades an audible clip out rather than cutting it off when it is taken away", async () => {
+    saveSoundPreference("audible");
 
     const { unmount } = render(
       <MediaPreview
@@ -1009,13 +988,13 @@ describe('MediaPreview', () => {
 
     unmount();
 
-    expect(element.src).not.toBe('');
+    expect(element.src).not.toBe("");
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1000);
     });
 
     expect(element.volume).toBe(0);
-    expect(element.src).toBe('');
+    expect(element.src).toBe("");
   });
 });

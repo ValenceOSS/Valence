@@ -1,5 +1,5 @@
-import type { WhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import { say } from '@ValenceI18n/say';
+import type { WhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What the player bar shows when nothing is playing, so its controls can still be drawn — at rest,
@@ -9,10 +9,10 @@ import { say } from '@ValenceI18n/say';
  * @returns A reading of nothing playing.
  */
 const idleWhatIsPlaying = (volume: number): WhatIsPlaying => ({
-  trackId: '',
-  title: say('common.nothingIsPlaying'),
+  trackId: "",
+  title: t("common.nothingIsPlaying"),
   artists: [],
-  albumId: '',
+  albumId: "",
   albumTitle: null,
   hasArtwork: false,
   positionSeconds: 0,

@@ -1,4 +1,4 @@
-import type { ApiKey } from '@ValenceContracts/schemas/ApiKey';
+import type { ApiKey } from "@ValenceContracts/schemas/ApiKey";
 
 type ApiKeyListProps = {
   keys: ApiKey[];

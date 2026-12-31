@@ -1,12 +1,12 @@
-import { Badge } from '@ValenceUI/Badge';
-import { BrandGlyph } from '@ValenceUI/BrandGlyph';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { namesOfSignedInDevice } from '@ValenceClient/account/namesOfSignedInDevice';
-import { nameTheAddress } from '@ValenceClient/format/nameTheAddress';
-import { WORDMARKS, marksOfDevice } from '@ValenceScreens/devices/marksOfDevice';
-import type { DeviceIdentityProps } from './DeviceIdentity.types';
-import { say } from '@ValenceI18n/say';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { BrandGlyph } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { namesOfSignedInDevice } from "@ValenceClient/account/namesOfSignedInDevice";
+import { nameTheAddress } from "@ValenceClient/format/nameTheAddress";
+import { WORDMARKS, marksOfDevice } from "@ValenceScreens/devices/marksOfDevice";
+import type { DeviceIdentityProps } from "./DeviceIdentity.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says which device a sign-in is: the mark of its system in a tile, its name, whether it is this
@@ -17,17 +17,17 @@ import { say } from '@ValenceI18n/say';
  * @param size - How large the tile and the name are drawn.
  * @param hasMark - Whether to mark this device as this one, left off where something else says so.
  */
-const DeviceIdentity = ({ device, size = 'sm', hasMark = true }: DeviceIdentityProps) => {
+const DeviceIdentity = ({ device, size = "sm", hasMark = true }: DeviceIdentityProps) => {
   const { device: name, client } = namesOfSignedInDevice(device);
   const { deviceGlyph, systemMark, clientGlyph, clientMark } = marksOfDevice(device.identity);
-  const glyph = size === 'md' ? 20 : 16;
+  const glyph = size === "md" ? 20 : 16;
 
   return (
     <span className="flex min-w-0 items-center gap-3">
       <span
         className={cn(
-          'flex shrink-0 items-center justify-center bg-[var(--surface-hover)] text-text-muted',
-          size === 'md' ? 'size-10 rounded-lg' : 'size-8 rounded-sm',
+          "flex shrink-0 items-center justify-center bg-wash text-muted",
+          size === "md" ? "size-10 rounded-lg" : "size-8 rounded-sm",
         )}
       >
         {systemMark === null || WORDMARKS.has(systemMark) ? (
@@ -41,8 +41,8 @@ const DeviceIdentity = ({ device, size = 'sm', hasMark = true }: DeviceIdentityP
         <span className="flex min-w-0 items-center gap-2">
           <span
             className={cn(
-              'min-w-0 truncate font-medium text-text',
-              size === 'md' ? 'text-[0.9375rem]' : '',
+              "min-w-0 truncate font-medium text-text",
+              size === "md" ? "text-[0.9375rem]" : "",
             )}
             title={device.userAgent ?? undefined}
           >
@@ -51,13 +51,13 @@ const DeviceIdentity = ({ device, size = 'sm', hasMark = true }: DeviceIdentityP
 
           {device.isCurrent && hasMark ? (
             <Badge size="sm" tone="accent">
-              {say('common.thisDevice')}
+              {t("common.thisDevice")}
             </Badge>
           ) : null}
         </span>
 
         {client === null && device.address === null ? null : (
-          <span className="flex min-w-0 items-center gap-1.5 text-xs text-text-muted">
+          <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted">
             {client === null ? null : clientMark === null ? (
               <Icon of={clientGlyph} size={13} className="shrink-0" />
             ) : (
@@ -66,7 +66,7 @@ const DeviceIdentity = ({ device, size = 'sm', hasMark = true }: DeviceIdentityP
             <span className="truncate">
               {[client, device.address === null ? null : nameTheAddress(device.address)]
                 .filter((part) => part !== null)
-                .join(' · ')}
+                .join(" · ")}
             </span>
           </span>
         )}
@@ -75,6 +75,6 @@ const DeviceIdentity = ({ device, size = 'sm', hasMark = true }: DeviceIdentityP
   );
 };
 
-DeviceIdentity.displayName = 'DeviceIdentity';
+DeviceIdentity.displayName = "DeviceIdentity";
 
 export { DeviceIdentity };

@@ -1,50 +1,51 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Slider } from '@ValenceUI/Slider';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
-import { cn } from '@ValenceUI/cn';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { BookText } from '@ValenceScreens/components/BookText/BookText';
-import { ReaderChrome } from '@ValenceScreens/components/ReaderChrome/ReaderChrome';
-import { ReaderContents } from '@ValenceScreens/components/ReaderContents/ReaderContents';
-import { ReadingLook } from '@ValenceScreens/components/ReadingLook/ReadingLook';
-import { READER_SERIF } from '@ValenceScreens/reading/READER_SERIF';
-import { READING_THEMES } from '@ValenceCore/tokens/READING_THEMES';
-import { readingThemeOf } from '@ValenceClient/books/readingThemeOf';
-import { SpreadStage } from '@ValenceScreens/components/SpreadStage/SpreadStage';
-import { groupHolding, spreadsFor } from '@ValenceClient/books/spreadsFor';
-import { MOST_GAP } from '@ValenceClient/books/readerPreferences';
-import { contentsEntryAt } from '@ValenceClient/books/contentsEntryAt';
-import { TEXT_LOOK } from '@ValenceClient/books/TEXT_LOOK';
-import { fractionOfBook } from '@ValenceClient/books/fractionOfBook';
-import { bookPageNumber } from '@ValenceClient/books/bookPageNumber';
-import { placeInBook } from '@ValenceClient/books/placeInBook';
-import { bookmarkPreviewOf } from '@ValenceClient/books/bookmarkPreviewOf';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { BookText } from "@ValenceScreens/components/BookText/BookText";
+import { ReaderChrome } from "@ValenceScreens/components/ReaderChrome/ReaderChrome";
+import { ReaderContents } from "@ValenceScreens/components/ReaderContents/ReaderContents";
+import { ReadingLook } from "@ValenceScreens/components/ReadingLook/ReadingLook";
+import { READER_SERIF } from "@ValenceScreens/reading/READER_SERIF";
+import { READING_THEMES } from "@ValenceCore/tokens/READING_THEMES";
+import { readingThemeOf } from "@ValenceClient/books/readingThemeOf";
+import { SpreadStage } from "@ValenceScreens/components/SpreadStage/SpreadStage";
+import { groupHolding, spreadsFor } from "@ValenceClient/books/spreadsFor";
+import { MOST_GAP } from "@ValenceClient/books/readerPreferences";
+import { contentsEntryAt } from "@ValenceClient/books/contentsEntryAt";
+import { TEXT_LOOK } from "@ValenceClient/books/TEXT_LOOK";
+import { fractionOfBook } from "@ValenceClient/books/fractionOfBook";
+import { bookPageNumber } from "@ValenceClient/books/bookPageNumber";
+import { placeInBook } from "@ValenceClient/books/placeInBook";
+import { bookmarkPreviewOf } from "@ValenceClient/books/bookmarkPreviewOf";
 import {
   TEXT_MARGINS,
   TEXT_SIZES,
   TEXT_SPACINGS,
   readTextPreferences,
   writeTextPreferences,
-} from '@ValenceClient/books/textPreferences';
-import { useChromeThatHides } from '@ValenceScreens/reading/useChromeThatHides';
-import { useTurnKeys } from '@ValenceScreens/reading/useTurnKeys';
-import type { TextPreferences } from '@ValenceClient/books/textPreferences';
-import type { TextReaderProps } from './TextReader.types';
-import { say } from '@ValenceI18n/say';
-import { TEXT_FLOW } from './TEXT_FLOW';
-import { ScrollingText } from './components/ScrollingText/ScrollingText';
+} from "@ValenceClient/books/textPreferences";
+import { useChromeThatHides } from "@ValenceScreens/reading/useChromeThatHides";
+import { useTurnKeys } from "@ValenceScreens/reading/useTurnKeys";
+import type { TextPreferences } from "@ValenceClient/books/textPreferences";
+import type { TextReaderProps } from "./TextReader.types";
+import { t } from "@ValenceI18n/t";
+import { TEXT_FLOW } from "./TEXT_FLOW";
+import { ScrollingText } from "./components/ScrollingText/ScrollingText";
 
 type Landing =
-  | { kind: 'within'; within: number }
-  | { kind: 'anchor'; anchor: string }
-  | { kind: 'start' }
-  | { kind: 'end' };
+  | { kind: "within"; within: number }
+  | { kind: "anchor"; anchor: string }
+  | { kind: "start" }
+  | { kind: "end" };
 
 const COLUMN_GAP = 48;
 
@@ -75,15 +76,15 @@ const MARK_SLACK = 0.000_001;
 const FLOW = TEXT_FLOW;
 
 const NAMES: Record<string, string> = {
-  small: say('common.small'),
-  medium: say('common.medium'),
-  large: say('common.large'),
-  larger: say('common.larger'),
-  tight: say('common.tight'),
-  normal: say('common.normal'),
-  loose: say('common.loose'),
-  narrow: say('common.narrow'),
-  wide: say('common.wide'),
+  small: t("common.small"),
+  medium: t("common.medium"),
+  large: t("common.large"),
+  larger: t("common.larger"),
+  tight: t("common.tight"),
+  normal: t("common.normal"),
+  loose: t("common.loose"),
+  narrow: t("common.narrow"),
+  wide: t("common.wide"),
 };
 
 /**
@@ -173,7 +174,7 @@ const TextReader = ({
     const opened = placeInBook(sizes, startAt);
 
     setPart(opened.part);
-    setLanding({ kind: 'within', within: opened.within });
+    setLanding({ kind: "within", within: opened.within });
   }, [contents.data, part, sizes, startAt]);
 
   useEffect(() => {
@@ -234,7 +235,7 @@ const TextReader = ({
     const count = Math.max(1, Math.round((element.scrollWidth + COLUMN_GAP) / step));
     const left = element.getBoundingClientRect().left;
     const found = new Map<string, number>();
-    const named = new Map([...element.querySelectorAll('[id]')].map((one) => [one.id, one]));
+    const named = new Map([...element.querySelectorAll("[id]")].map((one) => [one.id, one]));
 
     for (const entry of contents.data?.contents ?? []) {
       const anchor = entry.part === part ? entry.anchor : null;
@@ -257,11 +258,11 @@ const TextReader = ({
 
     if (landing !== null) {
       const landed =
-        landing.kind === 'start'
+        landing.kind === "start"
           ? 0
-          : landing.kind === 'end'
+          : landing.kind === "end"
             ? count - 1
-            : landing.kind === 'within'
+            : landing.kind === "within"
               ? Math.floor(landing.within * count)
               : (found.get(landing.anchor) ?? 0);
 
@@ -320,7 +321,7 @@ const TextReader = ({
 
     void cache
       .ensureQueryData(bookQueries.document(book.id, chapterId, part))
-      .then((html) => bookmarkPreviewOf(html ?? '', within))
+      .then((html) => bookmarkPreviewOf(html ?? "", within))
       .catch(() => ({ excerpt: null, picture: null }))
       .then((preview) => {
         marks.onMark({ pageNumber: null, fraction: at, pageShown, ...preview });
@@ -364,7 +365,7 @@ const TextReader = ({
       if (isScrolling) {
         const element = scrolling.current;
 
-        element?.scrollBy({ top: by * element.clientHeight * SCREEN_STEP, behavior: 'smooth' });
+        element?.scrollBy({ top: by * element.clientHeight * SCREEN_STEP, behavior: "smooth" });
 
         return;
       }
@@ -373,7 +374,7 @@ const TextReader = ({
 
       if (next >= spreads.length) {
         if (part < lastPart) {
-          goTo(part + 1, { kind: 'start' });
+          goTo(part + 1, { kind: "start" });
         }
 
         return;
@@ -381,7 +382,7 @@ const TextReader = ({
 
       if (next < 0) {
         if (part > 0) {
-          goTo(part - 1, { kind: 'end' });
+          goTo(part - 1, { kind: "end" });
         }
 
         return;
@@ -401,14 +402,14 @@ const TextReader = ({
     turn(-1);
   }, [turn]);
 
-  useTurnKeys({ isRightToLeft: book.direction === 'rightToLeft', forward, back, onClose });
+  useTurnKeys({ isRightToLeft: book.direction === "rightToLeft", forward, back, onClose });
 
   const follow = useCallback(
     (place: { part: number; anchor: string | null }) => {
       wake();
 
       const arriving: Landing =
-        place.anchor === null ? { kind: 'start' } : { kind: 'anchor', anchor: place.anchor };
+        place.anchor === null ? { kind: "start" } : { kind: "anchor", anchor: place.anchor };
 
       if (place.part === part && !isScrolling) {
         setLanding(arriving);
@@ -426,13 +427,13 @@ const TextReader = ({
 
     setSettings(next);
     writeTextPreferences(next);
-    setLanding({ kind: 'within', within });
+    setLanding({ kind: "within", within });
 
     if (next.isScrolling && part !== null) {
       setScrolledWithin(within);
       setScrollFrom((was) => ({
         part,
-        landing: { kind: 'within', within },
+        landing: { kind: "within", within },
         key: (was?.key ?? 0) + 1,
       }));
     } else if (isScrolling) {
@@ -449,9 +450,9 @@ const TextReader = ({
   const largerSize = TEXT_SIZES[sizeAt + 1];
 
   const paperStyle = {
-    colorScheme: look.isDark ? 'dark' : 'light',
-    '--reader-paper': look.paper,
-    '--reader-ink': look.ink,
+    colorScheme: look.isDark ? "dark" : "light",
+    "--reader-paper": look.paper,
+    "--reader-ink": look.ink,
   } as const;
 
   const flowStyle = {
@@ -459,12 +460,12 @@ const TextReader = ({
     height: `${textHeight.toString()}px`,
     columnWidth: `${textWidth.toString()}px`,
     columnGap: `${COLUMN_GAP.toString()}px`,
-    columnFill: 'auto',
+    columnFill: "auto",
     fontSize: `${TEXT_LOOK.size[settings.size].toString()}px`,
     lineHeight: TEXT_LOOK.leading[settings.spacing],
     fontFamily: READER_SERIF,
     fontWeight: look.isBold ? 600 : 400,
-    '--page-height': `${textHeight.toString()}px`,
+    "--page-height": `${textHeight.toString()}px`,
   } as const;
 
   const scrollStyle = {
@@ -472,7 +473,7 @@ const TextReader = ({
     lineHeight: TEXT_LOOK.leading[settings.spacing],
     fontFamily: READER_SERIF,
     fontWeight: look.isBold ? 600 : 400,
-    '--page-height': `${Math.round(box.height * PICTURE_SHARE).toString()}px`,
+    "--page-height": `${Math.round(box.height * PICTURE_SHARE).toString()}px`,
   } as const;
 
   const entries = contents.data?.contents ?? [];
@@ -481,9 +482,10 @@ const TextReader = ({
 
   if (contents.isError || text.isError) {
     return (
-      <CouldNotRead
-        said={say('common.thatBookCouldNotBeRead')}
-        isTryingAgain={contents.isFetching || text.isFetching}
+      <ErrorState
+        size="page"
+        title={t("common.thatBookCouldNotBeRead")}
+        tryingAgain={contents.isFetching || text.isFetching}
         onTryAgain={() => {
           void contents.refetch();
           void text.refetch();
@@ -494,11 +496,9 @@ const TextReader = ({
 
   if (contents.data === null || text.data === null) {
     return (
-      <div className="valence-below-the-bar z-50 flex flex-col items-center justify-center gap-2 bg-shade text-center">
-        <p className="text-lg font-medium text-on-scrim">{say('common.thatBookCouldNotBeRead')}</p>
-        <p className="text-sm text-on-scrim/70">
-          {say('screens.textReader.itsFileMayBeDamagedOr')}
-        </p>
+      <div className="valence-below-the-bar z-50 flex flex-col items-center justify-center gap-2 bg-void text-center">
+        <p className="text-lg font-medium text-mist">{t("common.thatBookCouldNotBeRead")}</p>
+        <p className="text-sm text-mist/70">{t("screens.textReader.itsFileMayBeDamagedOr")}</p>
       </div>
     );
   }
@@ -512,7 +512,7 @@ const TextReader = ({
         title={book.title}
         place={heading}
         isShown={isShown || isMenuOpen}
-        isRightToLeft={book.direction === 'rightToLeft'}
+        isRightToLeft={book.direction === "rightToLeft"}
         onForward={forward}
         onBack={back}
         onClose={onClose}
@@ -527,7 +527,7 @@ const TextReader = ({
         actions={
           <>
             <ReaderContents
-              label={say('common.contents')}
+              label={t("common.contents")}
               entries={entries.map((entry, at) => ({
                 id: at.toString(),
                 label: entry.title,
@@ -565,102 +565,109 @@ const TextReader = ({
                     }
               }
             >
-              <SettingList isInset>
-                <SettingRow title={say('common.pages')}>
-                  <SegmentedRow
-                    label={say('common.pages')}
+              <List inset>
+                <ListRow title={t("common.pages")}>
+                  <ToggleGroup
+                    label={t("common.pages")}
                     size="sm"
-                    items={[
-                      { id: 'single', label: say('screens.pageReader.onePage') },
-                      { id: 'double', label: say('screens.pageReader.twoPages') },
-                      { id: 'scroll', label: say('common.scroll') },
-                    ]}
-                    value={isScrolling ? 'scroll' : settings.isDouble ? 'double' : 'single'}
-                    onSelect={(id) => {
+                    value={isScrolling ? "scroll" : settings.isDouble ? "double" : "single"}
+                    onValueChange={(id) => {
                       change(
-                        id === 'scroll'
+                        id === "scroll"
                           ? { isScrolling: true }
-                          : { isScrolling: false, isDouble: id === 'double' },
+                          : { isScrolling: false, isDouble: id === "double" },
                       );
                     }}
-                  />
-                </SettingRow>
+                  >
+                    <Toggle value="single">{t("screens.pageReader.onePage")}</Toggle>
+                    <Toggle value="double">{t("screens.pageReader.twoPages")}</Toggle>
+                    <Toggle value="scroll">{t("common.scroll")}</Toggle>
+                  </ToggleGroup>
+                </ListRow>
 
                 {settings.isDouble && !isScrolling ? (
-                  <SettingRow
-                    title={say('screens.pageReader.gapBetweenPages')}
-                    description={say('screens.pageReader.gapPx', {
+                  <ListRow
+                    title={t("screens.pageReader.gapBetweenPages")}
+                    description={t("screens.pageReader.gapPx", {
                       gap: settings.gap.toString(),
                     })}
                   >
                     <Slider
-                      label={say('screens.pageReader.gapBetweenPages')}
+                      aria-label={t("screens.pageReader.gapBetweenPages")}
                       value={settings.gap}
                       max={MOST_GAP}
                       onValueChange={(next) => {
                         change({ gap: next });
                       }}
-                      tone="glass"
-                      isSlim
+                      slim
                       className="w-full min-w-48"
                     />
-                  </SettingRow>
+                  </ListRow>
                 ) : null}
 
                 {isScrolling ? null : (
-                  <SettingRow title={say('screens.pageReader.animateTurningPages')}>
+                  <ListRow inline title={t("screens.pageReader.animateTurningPages")}>
                     <Switch
-                      label={say('screens.pageReader.animateTurningPages')}
-                      isLabelHidden
-                      isOn={settings.isAnimated}
-                      onToggle={() => {
+                      label={t("screens.pageReader.animateTurningPages")}
+                      hideLabel
+                      checked={settings.isAnimated}
+                      onCheckedChange={() => {
                         change({ isAnimated: !settings.isAnimated });
                       }}
                     />
-                  </SettingRow>
+                  </ListRow>
                 )}
 
-                <SettingRow title={say('screens.textReader.spacing')}>
-                  <SegmentedRow
-                    label={say('screens.textReader.spacing')}
+                <ListRow title={t("screens.textReader.spacing")}>
+                  <ToggleGroup
+                    label={t("screens.textReader.spacing")}
                     size="sm"
-                    items={TEXT_SPACINGS.map((one) => ({ id: one, label: NAMES[one] ?? one }))}
                     value={settings.spacing}
-                    onSelect={(id) => {
+                    onValueChange={(id) => {
                       const spacing = TEXT_SPACINGS.find((one) => one === id);
 
                       if (spacing !== undefined) {
                         change({ spacing });
                       }
                     }}
-                  />
-                </SettingRow>
+                  >
+                    {TEXT_SPACINGS.map((one) => (
+                      <Toggle key={one} value={one}>
+                        {NAMES[one] ?? one}
+                      </Toggle>
+                    ))}
+                  </ToggleGroup>
+                </ListRow>
 
-                <SettingRow title={say('common.margins')}>
-                  <SegmentedRow
-                    label={say('common.margins')}
+                <ListRow title={t("common.margins")}>
+                  <ToggleGroup
+                    label={t("common.margins")}
                     size="sm"
-                    items={TEXT_MARGINS.map((one) => ({ id: one, label: NAMES[one] ?? one }))}
                     value={settings.margins}
-                    onSelect={(id) => {
+                    onValueChange={(id) => {
                       const margins = TEXT_MARGINS.find((one) => one === id);
 
                       if (margins !== undefined) {
                         change({ margins });
                       }
                     }}
-                  />
-                </SettingRow>
-              </SettingList>
+                  >
+                    {TEXT_MARGINS.map((one) => (
+                      <Toggle key={one} value={one}>
+                        {NAMES[one] ?? one}
+                      </Toggle>
+                    ))}
+                  </ToggleGroup>
+                </ListRow>
+              </List>
             </ReadingLook>
           </>
         }
         footer={
           <>
             <Slider
-              label={say('screens.bookDialog.howFarThrough')}
-              tone="glass"
-              isSlim
+              aria-label={t("screens.bookDialog.howFarThrough")}
+              slim
               value={dragged ?? Math.round(fraction * SLIDER_STEPS)}
               max={SLIDER_STEPS}
               onValueChange={(value) => {
@@ -673,15 +680,15 @@ const TextReader = ({
                 setDragged(null);
 
                 if (to.part === part && !isScrolling) {
-                  setLanding({ kind: 'within', within: to.within });
+                  setLanding({ kind: "within", within: to.within });
                 } else {
-                  goTo(to.part, { kind: 'within', within: to.within });
+                  goTo(to.part, { kind: "within", within: to.within });
                 }
               }}
               className="flex-1"
             />
 
-            <span className="w-12 shrink-0 text-end text-xs tabular-nums text-text-muted">
+            <span className="w-12 shrink-0 text-end text-xs tabular-nums text-muted">
               {`${Math.round(((dragged ?? fraction * SLIDER_STEPS) / SLIDER_STEPS) * 100).toString()}%`}
             </span>
           </>
@@ -694,9 +701,9 @@ const TextReader = ({
               bookId={book.id}
               chapterId={chapterId}
               startPart={scrollFrom?.part ?? part}
-              landing={scrollFrom?.landing ?? landing ?? { kind: 'start' }}
+              landing={scrollFrom?.landing ?? landing ?? { kind: "start" }}
               lastPart={lastPart}
-              pageClassName="bg-[var(--reader-paper)] text-[var(--reader-ink)] shadow-[var(--shadow-lifted)]"
+              pageClassName="bg-[var(--reader-paper)] text-[var(--reader-ink)] shadow-[var(--shadow-raise)]"
               inset={Math.max(
                 MOST_SCROLL_INSET,
                 Math.min(box.width, SCROLL_WIDTH) * TEXT_LOOK.margin[settings.margins] * 1.6,
@@ -711,7 +718,7 @@ const TextReader = ({
               onScroller={setScroller}
             />
           ) : text.data === undefined || part === null ? (
-            <Spinner isCentered label={say('common.openingTheBook')} />
+            <Spinner center="area" label={t("common.openingTheBook")} />
           ) : (
             <>
               <div
@@ -726,8 +733,8 @@ const TextReader = ({
 
               <div
                 className={cn(
-                  'h-full w-full transition-opacity duration-[var(--duration-fast)]',
-                  isLaidOut ? 'opacity-100' : 'opacity-0',
+                  "h-full w-full transition-opacity duration-150",
+                  isLaidOut ? "opacity-100" : "opacity-0",
                 )}
               >
                 <SpreadStage
@@ -735,7 +742,7 @@ const TextReader = ({
                   spreadAt={Math.min(at, Math.max(spreads.length - 1, 0))}
                   turnKey={`${chapterId}:${part.toString()}:${arrivals.toString()}`}
                   gap={settings.gap}
-                  isRightToLeft={book.direction === 'rightToLeft'}
+                  isRightToLeft={book.direction === "rightToLeft"}
                   isAnimated={settings.isAnimated}
                   canGoBack={part > 0}
                   canGoOn={part < lastPart}
@@ -745,11 +752,11 @@ const TextReader = ({
                       data-reader-page
                       aria-hidden={!isPageShown}
                       className={cn(
-                        'relative shrink-0 overflow-hidden bg-[var(--reader-paper)] text-[var(--reader-ink)]',
+                        "relative shrink-0 overflow-hidden bg-[var(--reader-paper)] text-[var(--reader-ink)]",
                         settings.isDouble && settings.gap === 0
-                          ? ''
-                          : 'rounded-md shadow-[var(--shadow-lifted)]',
-                        isPageShown ? '' : 'invisible',
+                          ? ""
+                          : "rounded-md shadow-[var(--shadow-raise)]",
+                        isPageShown ? "" : "invisible",
                       )}
                       style={{ width: sheetWidth, height: sheetHeight }}
                     >
@@ -769,7 +776,7 @@ const TextReader = ({
                             transform: `translateX(${(-number * step).toString()}px)`,
                           }}
                         >
-                          <BookText html={text.data ?? ''} onFollow={follow} />
+                          <BookText html={text.data ?? ""} onFollow={follow} />
                         </div>
                       </div>
 
@@ -791,6 +798,6 @@ const TextReader = ({
   );
 };
 
-TextReader.displayName = 'TextReader';
+TextReader.displayName = "TextReader";
 
 export { TextReader };

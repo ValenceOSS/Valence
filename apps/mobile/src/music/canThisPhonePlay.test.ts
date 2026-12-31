@@ -1,18 +1,18 @@
-import { Platform } from 'react-native';
-import { canThisPhonePlay } from './canThisPhonePlay';
+import { Platform } from "react-native";
+import { canThisPhonePlay } from "./canThisPhonePlay";
 
-describe('canThisPhonePlay', () => {
-  it('plays everything but Ogg on an iPhone', () => {
-    expect(canThisPhonePlay('audio/flac')).toBe(true);
-    expect(canThisPhonePlay('audio/ogg; codecs=opus')).toBe(false);
+describe("canThisPhonePlay", () => {
+  it("plays everything but Ogg on an iPhone", () => {
+    expect(canThisPhonePlay("audio/flac")).toBe(true);
+    expect(canThisPhonePlay("audio/ogg; codecs=opus")).toBe(false);
   });
 
-  it('plays Ogg on Android', () => {
+  it("plays Ogg on Android", () => {
     const was = Platform.OS;
 
-    Platform.OS = 'android';
+    Platform.OS = "android";
 
-    expect(canThisPhonePlay('audio/ogg; codecs=opus')).toBe(true);
+    expect(canThisPhonePlay("audio/ogg; codecs=opus")).toBe(true);
 
     Platform.OS = was;
   });

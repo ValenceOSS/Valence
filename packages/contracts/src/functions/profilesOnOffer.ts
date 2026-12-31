@@ -1,4 +1,4 @@
-import type { ProfileKind, QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
+import type { ProfileKind, QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 
 type Asker = {
   accountId: string;

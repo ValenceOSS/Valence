@@ -1,13 +1,13 @@
-import { StyleSheet, View } from 'react-native';
-import { Check } from '@keyline-icons/react-native/fill';
-import { BrowseOrderSchema } from '@ValenceClient/library/BrowseOrder';
-import { nameBrowseOrder } from '@ValenceClient/library/nameBrowseOrder';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { ArrangementRowProps } from './ArrangementRow.types';
-import { say } from '@ValenceI18n/say';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
+import { StyleSheet, View } from "react-native";
+import { Check } from "@keyline-icons/react-native/fill";
+import { BrowseOrderSchema } from "@ValenceClient/library/BrowseOrder";
+import { nameBrowseOrder } from "@ValenceClient/library/nameBrowseOrder";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { ArrangementRowProps } from "./ArrangementRow.types";
+import { t } from "@ValenceI18n/t";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";
 
 /**
  * The web's order, its filters and its choice to leave out what has been watched, as a row of pills
@@ -37,7 +37,7 @@ const ArrangementRow = ({
         <Button
           key={order}
           label={nameBrowseOrder(order)}
-          variant={arrangement.order === order ? 'primary' : 'soft'}
+          variant={arrangement.order === order ? "primary" : "soft"}
           size="md"
           isPill
           onFocus={onFocus}
@@ -61,8 +61,8 @@ const ArrangementRow = ({
       )}
 
       <Button
-        label={say('common.filters')}
-        variant={isFiltered ? 'primary' : 'soft'}
+        label={t("common.filters")}
+        variant={isFiltered ? "primary" : "soft"}
         size="md"
         isPill
         {...(isFiltered ? { icon: Check } : {})}
@@ -71,8 +71,8 @@ const ArrangementRow = ({
       />
 
       <Button
-        label={say('common.onlyWhatYouHaveNotWatched')}
-        variant={arrangement.isHidingWatched ? 'primary' : 'soft'}
+        label={t("common.onlyWhatYouHaveNotWatched")}
+        variant={arrangement.isHidingWatched ? "primary" : "soft"}
         size="md"
         isPill
         {...(arrangement.isHidingWatched ? { icon: Check } : {})}
@@ -85,17 +85,17 @@ const ArrangementRow = ({
   </FocusGuide>
 );
 
-ArrangementRow.displayName = 'ArrangementRow';
+ArrangementRow.displayName = "ArrangementRow";
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     gap: tokens.space.md,
     marginBottom: tokens.space.sm,
   },
-  orders: { flexDirection: 'row', gap: tokens.space.sm },
+  orders: { flexDirection: "row", gap: tokens.space.sm },
 });
 
 export { ArrangementRow };

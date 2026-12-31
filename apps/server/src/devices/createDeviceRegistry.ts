@@ -1,10 +1,10 @@
-import { pickerLabelOf } from '@ValenceServer/devices/pickerLabelOf';
+import { pickerLabelOf } from "@ValenceServer/devices/pickerLabelOf";
 import type {
   PresenceControlEvent,
   PresenceEntry,
   PresenceService,
-} from '@ValenceServer/presence/PresenceService';
-import { say } from '@ValenceI18n/say';
+} from "@ValenceServer/presence/PresenceService";
+import { t } from "@ValenceI18n/t";
 
 type DeviceOwner = {
   accountId: string;
@@ -12,7 +12,7 @@ type DeviceOwner = {
 };
 
 type DeviceRegistryOptions<Report> = {
-  presence: Pick<PresenceService, 'list' | 'tell' | 'watch'>;
+  presence: Pick<PresenceService, "list" | "tell" | "watch">;
   onChanged?: (accountId: string) => void;
   onReport?: (device: PresenceEntry, report: Report | null) => void;
   now?: () => number;
@@ -171,7 +171,7 @@ const createDeviceRegistry = <Report>({
         toClientId,
         event(
           from === undefined
-            ? say('server.devices.deviceRegistry.anotherDevice')
+            ? t("server.devices.deviceRegistry.anotherDevice")
             : pickerLabelOf(from),
         ),
       );

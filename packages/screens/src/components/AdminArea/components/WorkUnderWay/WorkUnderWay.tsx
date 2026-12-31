@@ -1,17 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { NoticeCard } from '@ValenceUI/NoticeCard';
-import { Spinner } from '@ValenceUI/Spinner';
-import { StepTrail } from '@ValenceUI/StepTrail';
-import { describeScanPhase } from '@ValenceScreens/components/AdminArea/describeScanPhase';
-import { describeQueueKind } from '@ValenceScreens/components/AdminArea/describeQueueKind';
-import { summariseProgress } from '@ValenceScreens/components/AdminArea/components/JobRunner/summariseProgress';
-import type { StepTrailStep } from '@ValenceUI/StepTrail.types';
-import type { WorkUnderWayProps } from './WorkUnderWay.types';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { NoticeCard } from "@ValenceScreens/components/NoticeCard/NoticeCard";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { StepTrail } from "@ValenceScreens/components/StepTrail/StepTrail";
+import { describeScanPhase } from "@ValenceScreens/components/AdminArea/describeScanPhase";
+import { describeQueueKind } from "@ValenceScreens/components/AdminArea/describeQueueKind";
+import { summariseProgress } from "@ValenceScreens/components/AdminArea/components/JobRunner/summariseProgress";
+import type { StepTrailStep } from "@ValenceScreens/components/StepTrail/StepTrail.types";
+import type { WorkUnderWayProps } from "./WorkUnderWay.types";
+import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
 
 /**
  * What Valence is working on, kept in the corner of every admin page so nobody has to go looking: a
@@ -33,8 +33,8 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
   const [isPointedAt, setIsPointedAt] = useState(false);
   const card = useRef<HTMLDivElement>(null);
   const isStill = useReducedMotionConfig() === true;
-  const jobs = working.filter((job) => job.state === 'running' || job.state === 'queued');
-  const running = jobs.filter((job) => job.state === 'running').length;
+  const jobs = working.filter((job) => job.state === "running" || job.state === "queued");
+  const running = jobs.filter((job) => job.state === "running").length;
   const waiting = jobs.length - running;
   const entries = [...progress.values()];
 
@@ -45,10 +45,10 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
       (entry) =>
         entry.kind === job.kind && (library === undefined || entry.libraryId === library.id),
     );
-    const summary = job.state === 'running' ? summariseProgress(theirs) : null;
+    const summary = job.state === "running" ? summariseProgress(theirs) : null;
     const name =
-      definition === undefined ? describeQueueKind(job.kind) : sayAgain(definition.label);
-    const file = definition === undefined && job.subject !== '' ? job.subject : null;
+      definition === undefined ? describeQueueKind(job.kind) : translateMessage(definition.label);
+    const file = definition === undefined && job.subject !== "" ? job.subject : null;
     const said = [
       summary?.phase === null || summary?.phase === undefined
         ? null
@@ -58,21 +58,21 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
 
     return {
       id: job.id.toString(),
-      label: library === undefined || job.subject === '' ? name : `${name} · ${library.name}`,
+      label: library === undefined || job.subject === "" ? name : `${name} · ${library.name}`,
       detail:
-        job.state === 'queued'
-          ? [say('screens.adminArea.workUnderWay.waitingItsTurn'), file]
+        job.state === "queued"
+          ? [t("screens.adminArea.workUnderWay.waitingItsTurn"), file]
               .filter((part) => part !== null)
-              .join(' · ')
-          : said.join(' · ') || undefined,
-      mark: job.state === 'running' ? 'current' : 'waiting',
+              .join(" · ")
+          : said.join(" · ") || undefined,
+      mark: job.state === "running" ? "current" : "waiting",
       ...(summary === null || summary.processed === null || summary.total === null
         ? {}
         : {
             aside: {
-              kind: 'badge' as const,
-              tone: 'quiet' as const,
-              text: say('screens.importWizard.runProgress.processedOfTotal', {
+              kind: "badge" as const,
+              tone: "quiet" as const,
+              text: t("screens.importWizard.runProgress.processedOfTotal", {
                 processed: summary.processed.toLocaleString(),
                 total: summary.total.toLocaleString(),
               }),
@@ -81,7 +81,7 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
     };
   });
 
-  const title = sayCount('screens.adminArea.workUnderWay.workingOn', jobs.length);
+  const title = t("screens.adminArea.workUnderWay.workingOn", { count: jobs.length });
   const isOpen = !isTucked && jobs.length > 0;
 
   useEffect(() => {
@@ -95,22 +95,22 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
       }
     };
     const tuckOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         setIsTucked(true);
       }
     };
 
-    document.addEventListener('pointerdown', tuckFromOutside);
-    document.addEventListener('keydown', tuckOnEscape);
+    document.addEventListener("pointerdown", tuckFromOutside);
+    document.addEventListener("keydown", tuckOnEscape);
 
     return () => {
-      document.removeEventListener('pointerdown', tuckFromOutside);
-      document.removeEventListener('keydown', tuckOnEscape);
+      document.removeEventListener("pointerdown", tuckFromOutside);
+      document.removeEventListener("keydown", tuckOnEscape);
     };
   }, [isOpen]);
   const morph = isStill
     ? { duration: 0 }
-    : { type: 'spring' as const, bounce: 0.35, duration: 0.55 };
+    : { type: "spring" as const, bounce: 0.35, duration: 0.55 };
 
   return (
     <>
@@ -122,8 +122,8 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: isStill ? 0 : 0.25, ease: 'easeOut' }}
-            className="pointer-events-none fixed inset-0 -z-10 bg-[color-mix(in_oklab,var(--frame-back)_35%,transparent)] backdrop-blur-md"
+            transition={{ duration: isStill ? 0 : 0.25, ease: "easeOut" }}
+            className="pointer-events-none fixed inset-0 -z-10 bg-[color-mix(in_oklab,var(--color-surface)_35%,transparent)] backdrop-blur-md"
           />
         ) : null}
       </AnimatePresence>
@@ -145,17 +145,16 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
                   layoutId="work-under-way"
                   className="pointer-events-auto"
                   transition={morph}
-                  style={{ borderRadius: 999 }}
                   initial={isStill ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                 >
                   <Button
-                    variant="raised"
+                    variant="secondary"
                     size="xl"
-                    isPill
                     label={title}
-                    hasTooltip={false}
+                    aria-label={title}
+                    tooltip={false}
                     onClick={() => {
                       setIsPointedAt(false);
                       setIsTucked(false);
@@ -179,7 +178,7 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
                       aria-hidden
                       initial={false}
                       animate={{
-                        width: isPointedAt ? 'auto' : 0,
+                        width: isPointedAt ? "auto" : 0,
                         opacity: isPointedAt ? 1 : 0,
                         marginLeft: isPointedAt ? 10 : 0,
                       }}
@@ -208,21 +207,24 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
                     tags={[
                       ...(running === 0
                         ? []
-                        : [sayCount('screens.cacheBreakdown.cacheRows.running', running)]),
+                        : [t("screens.cacheBreakdown.cacheRows.running", { count: running })]),
                       ...(waiting === 0
                         ? []
-                        : [sayCount('screens.adminArea.workUnderWay.waiting', waiting)]),
+                        : [t("screens.adminArea.workUnderWay.waiting", { count: waiting })]),
                     ]}
                     onDismiss={() => {
                       setIsTucked(true);
                     }}
                   >
-                    <div className="valence-scrollbar max-h-[45vh] overflow-y-auto">
+                    <ScrollArea
+                      label={t("screens.adminArea.workUnderWay.whatValenceIsDoing")}
+                      maxHeight="45vh"
+                    >
                       <StepTrail
-                        label={say('screens.adminArea.workUnderWay.whatValenceIsDoing')}
+                        label={t("screens.adminArea.workUnderWay.whatValenceIsDoing")}
                         steps={steps}
                       />
-                    </div>
+                    </ScrollArea>
                   </NoticeCard>
                 </motion.div>
               )}
@@ -234,6 +236,6 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
   );
 };
 
-WorkUnderWay.displayName = 'WorkUnderWay';
+WorkUnderWay.displayName = "WorkUnderWay";
 
 export { WorkUnderWay };

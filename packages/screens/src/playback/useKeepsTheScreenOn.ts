@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-const KEEP_THE_SCREEN_ON = 'valence:keep-the-screen-on';
+const KEEP_THE_SCREEN_ON = "valence:keep-the-screen-on";
 
 /**
  * Keeps the screen from dimming or turning off for as long as it is told to, as a film playing
@@ -21,11 +21,11 @@ const useKeepsTheScreenOn = (isOn: boolean): void => {
     let isLetGo = false;
 
     const hold = () => {
-      if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') {
+      if (!("wakeLock" in navigator) || document.visibilityState !== "visible") {
         return;
       }
 
-      void navigator.wakeLock.request('screen').then(
+      void navigator.wakeLock.request("screen").then(
         (held) => {
           if (isLetGo) {
             void held.release();
@@ -41,11 +41,11 @@ const useKeepsTheScreenOn = (isOn: boolean): void => {
 
     document.dispatchEvent(new CustomEvent(KEEP_THE_SCREEN_ON, { detail: true }));
     hold();
-    document.addEventListener('visibilitychange', hold);
+    document.addEventListener("visibilitychange", hold);
 
     return () => {
       isLetGo = true;
-      document.removeEventListener('visibilitychange', hold);
+      document.removeEventListener("visibilitychange", hold);
       document.dispatchEvent(new CustomEvent(KEEP_THE_SCREEN_ON, { detail: false }));
       void lock?.release().catch(() => undefined);
     };

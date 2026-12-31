@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { TitleFieldState } from '@ValenceContracts/schemas/TitleEdit';
+import type { ReactNode } from "react";
+import type { TitleFieldState } from "@ValenceContracts/schemas/TitleEdit";
 
 type SourcedFieldProps = {
   label: string;

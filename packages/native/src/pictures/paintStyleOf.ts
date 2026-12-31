@@ -1,4 +1,4 @@
-import { facePaint } from '@ValenceClient/profiles/facePaint';
+import { facePaint } from "@ValenceClient/profiles/facePaint";
 
 /**
  * The style a colour, or a gradient from it to a second, is painted with on a phone or a television,

@@ -1,43 +1,43 @@
-import { z } from 'zod';
-import { MediaSummarySchema } from './Library';
+import { z } from "zod";
+import { MediaSummarySchema } from "./Library";
 
 const TITLE_SORTS = [
-  'title',
-  'year',
-  'quality',
-  'codec',
-  'audio',
-  'length',
-  'size',
-  'added',
+  "title",
+  "year",
+  "quality",
+  "codec",
+  "audio",
+  "length",
+  "size",
+  "added",
 ] as const;
 
-const TITLE_SHOWS = ['all', 'look', 'twice', 'unreadable', 'edited'] as const;
+const TITLE_SHOWS = ["all", "look", "twice", "unreadable", "edited"] as const;
 
 const TITLE_FILTER_KINDS = [
-  'missing',
-  'resolution',
-  'range',
-  'codec',
-  'genre',
-  'tag',
-  'year',
-  'rating',
-  'added',
-  'subtitles',
+  "missing",
+  "resolution",
+  "range",
+  "codec",
+  "genre",
+  "tag",
+  "year",
+  "rating",
+  "added",
+  "subtitles",
 ] as const;
 
 const TitleFilterSchema = z.object({ kind: z.enum(TITLE_FILTER_KINDS), value: z.string().min(1) });
 
 const TitleListQuerySchema = z.object({
   libraryId: z.string().min(1),
-  sort: z.enum(TITLE_SORTS).default('title'),
+  sort: z.enum(TITLE_SORTS).default("title"),
   desc: z
-    .enum(['true', 'false'])
-    .default('false')
-    .transform((value) => value === 'true'),
+    .enum(["true", "false"])
+    .default("false")
+    .transform((value) => value === "true"),
   search: z.string().optional(),
-  show: z.enum(TITLE_SHOWS).default('all'),
+  show: z.enum(TITLE_SHOWS).default("all"),
   filter: z
     .union([z.string(), z.array(z.string())])
     .optional()
@@ -72,7 +72,7 @@ const ProblemFilesSchema = z.object({
 const TitleRowSchema = z.object({
   id: z.string(),
   key: z.string(),
-  kind: z.enum(['film', 'show']),
+  kind: z.enum(["film", "show"]),
   libraryId: z.string(),
   lead: MediaSummarySchema,
   name: z.string(),
@@ -115,7 +115,7 @@ const TitleKeysSchema = z.object({
     z.object({
       id: z.string(),
       leadId: z.string(),
-      kind: z.enum(['film', 'show']),
+      kind: z.enum(["film", "show"]),
       name: z.string(),
     }),
   ),
@@ -147,7 +147,7 @@ const TitleCandidatesSchema = z.object({
   matches: z.array(
     z.object({
       externalId: z.string(),
-      kind: z.enum(['tv', 'movie']),
+      kind: z.enum(["tv", "movie"]),
       title: z.string(),
       year: z.number().int().nullable(),
       overview: z.string().nullable(),
@@ -158,7 +158,7 @@ const TitleCandidatesSchema = z.object({
   total: z.number().int().nonnegative(),
 });
 
-const TITLE_VALUE_FIELDS = ['genres', 'tags', 'studios', 'networks'] as const;
+const TITLE_VALUE_FIELDS = ["genres", "tags", "studios", "networks"] as const;
 
 type TitleSort = (typeof TITLE_SORTS)[number];
 type TitleShow = (typeof TITLE_SHOWS)[number];

@@ -1,4 +1,4 @@
-import { PAGE_TURN } from '@ValenceCore/tokens/PAGE_TURN';
+import { PAGE_TURN } from "@ValenceCore/tokens/PAGE_TURN";
 
 /**
  * Whether a finger or pointer moving over a page is turning it rather than tapping or scrolling:

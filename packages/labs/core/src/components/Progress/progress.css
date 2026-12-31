@@ -1,0 +1,19 @@
+@keyframes v-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@keyframes v-progress-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes v-progress-flow {
+  to {
+    -webkit-mask-position: 32px 50%;
+    mask-position: 32px 50%;
+  }
+}

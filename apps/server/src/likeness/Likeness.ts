@@ -1,4 +1,4 @@
-type TitleKind = 'film' | 'series';
+type TitleKind = "film" | "series";
 
 type Likeness = {
   genres: number[];

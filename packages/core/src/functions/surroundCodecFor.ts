@@ -1,6 +1,6 @@
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 
-const DOLBY_DIGITAL_PLUS = 'eac3';
+const DOLBY_DIGITAL_PLUS = "eac3";
 
 const MOST_CHANNELS = 6;
 

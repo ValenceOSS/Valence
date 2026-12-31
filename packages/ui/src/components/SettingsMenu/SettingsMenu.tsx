@@ -1,30 +1,30 @@
-import { Icon } from '@ValenceUI/Icon';
+import { Icon } from "@ValenceUI/Icon";
 import {
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
-} from '@keyline-icons/react';
-import { Lock as LockFilledIcon } from '@keyline-icons/react/fill';
-import { useEffect, useRef, useState } from 'react';
-import * as RadixPopover from '@radix-ui/react-popover';
-import { Button } from '@ValenceUI/Button';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { MenuPages } from '@ValenceUI/MenuPages';
-import { Switch } from '@ValenceUI/Switch';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
-import { cn } from '@ValenceUI/cn';
-import { MENU } from '@ValenceUI/tokens/menu';
-import { POPUP_MOTION } from '@ValenceUI/animations/motion';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { usePortalContainer } from '@ValenceUI/usePortalContainer';
+} from "@keyline-icons/react";
+import { Lock as LockFilledIcon } from "@keyline-icons/react/fill";
+import { useEffect, useRef, useState } from "react";
+import * as RadixPopover from "@radix-ui/react-popover";
+import { Button } from "@ValenceUI/Button";
+import { HoverHighlight } from "@ValenceUI/HoverHighlight";
+import { MenuPages } from "@ValenceUI/MenuPages";
+import { Switch } from "@ValenceUI/Switch";
+import { useSlidingHighlight } from "@ValenceUI/useSlidingHighlight";
+import { cn } from "@ValenceUI/cn";
+import { MENU } from "@ValenceUI/tokens/menu";
+import { POPUP_MOTION } from "@ValenceUI/animations/motion";
+import { Tooltip } from "@ValenceUI/Tooltip";
+import { usePortalContainer } from "@ValenceUI/usePortalContainer";
 import type {
   SettingsChoiceRow,
   SettingsMenuProps,
   SettingsPanelRow,
   SettingsRow,
-} from './SettingsMenu.types';
+} from "./SettingsMenu.types";
 
 const ROW =
-  'relative z-10 flex min-h-9 w-full items-center gap-3 rounded-[0.625rem] px-3 py-2 text-start text-sm';
+  "relative z-10 flex min-h-9 w-full items-center gap-3 rounded-[0.625rem] px-3 py-2 text-start text-sm";
 
 /**
  * Reads what a row is currently set to, for the answer shown at its right — the chosen label for a
@@ -35,11 +35,11 @@ const ROW =
  * @returns The answer to show, or null where the row shows its own state.
  */
 const answerOf = (row: SettingsRow): string | null => {
-  if (row.kind === 'choice') {
+  if (row.kind === "choice") {
     return row.choices.find((choice) => choice.id === row.selectedId)?.label ?? null;
   }
 
-  return row.kind === 'toggle' ? null : (row.detail ?? null);
+  return row.kind === "toggle" ? null : (row.detail ?? null);
 };
 
 /**
@@ -50,7 +50,7 @@ const answerOf = (row: SettingsRow): string | null => {
  * @returns Whether pressing it opens something further.
  */
 const opensSomething = (row: SettingsRow): row is SettingsChoiceRow | SettingsPanelRow =>
-  row.kind === 'choice' || row.kind === 'panel';
+  row.kind === "choice" || row.kind === "panel";
 
 /**
  * Everything about what is playing, behind one control: audio tracks, subtitles, quality, speed,
@@ -74,7 +74,7 @@ const SettingsMenu = ({
   rows,
   onOpenChange,
   isDisabled = false,
-  tone = 'default',
+  tone = "default",
   offset = 12,
   className,
 }: SettingsMenuProps) => {
@@ -125,11 +125,11 @@ const SettingsMenu = ({
           aria-label={label}
           disabled={isDisabled}
           className={cn(
-            'inline-flex size-10 shrink-0 items-center justify-center rounded-md outline-none',
-            'text-current hover:bg-[var(--surface-hover)]',
-            'transition-colors duration-[var(--duration-instant)] ease-[var(--ease-out)]',
-            'motion-reduce:transition-none focus-visible:focus-ring',
-            'data-[state=open]:bg-[var(--surface-active)] disabled:cursor-not-allowed disabled:opacity-50',
+            "inline-flex size-10 shrink-0 items-center justify-center rounded-md outline-none",
+            "text-current hover:bg-[var(--surface-hover)]",
+            "transition-colors duration-[var(--duration-instant)] ease-[var(--ease-out)]",
+            "motion-reduce:transition-none focus-visible:focus-ring",
+            "data-[state=open]:bg-[var(--surface-active)] disabled:cursor-not-allowed disabled:opacity-50",
             className,
           )}
         >
@@ -148,8 +148,8 @@ const SettingsMenu = ({
           collisionPadding={12}
           data-slot="settings-menu"
           className={cn(
-            'z-50 flex w-80 flex-col overflow-hidden rounded-[calc(var(--radius-lg)+0.5rem)] p-2 text-text outline-none',
-            tone === 'overlay' ? 'valence-glass valence-glass--film' : 'valence-float',
+            "z-50 flex w-80 flex-col overflow-hidden rounded-[calc((var(--radius-lg)+0.5rem)*min(var(--radius-scale),1))] p-2 text-text outline-none",
+            tone === "overlay" ? "valence-glass valence-glass--film" : "valence-float",
             POPUP_MOTION,
           )}
         >
@@ -163,12 +163,12 @@ const SettingsMenu = ({
           >
             <HoverHighlight rect={rect} radius="nested" />
 
-            <MenuPages page={opened?.id ?? 'root'} direction={opened === null ? -1 : 1}>
+            <MenuPages page={opened?.id ?? "root"} direction={opened === null ? -1 : 1}>
               {opened === null
                 ? rows.map((row) => {
                     const answer = answerOf(row);
 
-                    if (row.kind === 'toggle') {
+                    if (row.kind === "toggle") {
                       return (
                         <Switch
                           key={row.id}
@@ -178,17 +178,17 @@ const SettingsMenu = ({
                           onToggle={row.onToggle}
                           icon={row.icon}
                           tone={tone}
-                          className={cn(ROW, 'shrink-0 ')}
+                          className={cn(ROW, "shrink-0 ")}
                         />
                       );
                     }
 
-                    if (row.kind === 'custom') {
+                    if (row.kind === "custom") {
                       return (
                         <div
                           key={row.id}
                           data-highlight={row.id}
-                          className={cn(ROW, 'shrink-0 cursor-default')}
+                          className={cn(ROW, "shrink-0 cursor-default")}
                         >
                           <span className="shrink-0 text-text-muted">{row.icon}</span>
 
@@ -211,7 +211,7 @@ const SettingsMenu = ({
                         variant="bare"
                         size="none"
                         onClick={() => {
-                          if (row.kind === 'action') {
+                          if (row.kind === "action") {
                             row.onSelect();
 
                             return;
@@ -221,7 +221,7 @@ const SettingsMenu = ({
                           hasMoved.current = true;
                           setOpenId(row.id);
                         }}
-                        className={cn(ROW, 'shrink-0 ')}
+                        className={cn(ROW, "shrink-0 ")}
                       >
                         <span className="shrink-0 text-text-muted">{row.icon}</span>
                         <span className="shrink-0">{row.label}</span>
@@ -244,13 +244,13 @@ const SettingsMenu = ({
                         hasMoved.current = true;
                         close();
                       }}
-                      className={cn(ROW, 'shrink-0 border-b border-[var(--surface-line)]')}
+                      className={cn(ROW, "shrink-0 border-b border-[var(--surface-line)]")}
                     >
                       <Icon of={ChevronLeftIcon} size={18} />
                       {opened.label}
                     </Button>,
 
-                    ...(opened.kind === 'panel'
+                    ...(opened.kind === "panel"
                       ? [
                           <div key="content" className="px-1 py-2">
                             {opened.content}
@@ -271,9 +271,9 @@ const SettingsMenu = ({
                             }}
                             className={cn(
                               ROW,
-                              'shrink-0',
+                              "shrink-0",
                               (choice.isDisabled === true || choice.isLocked === true) &&
-                                'opacity-50',
+                                "opacity-50",
                             )}
                           >
                             <span className={MENU.marker}>
@@ -311,6 +311,6 @@ const SettingsMenu = ({
   );
 };
 
-SettingsMenu.displayName = 'SettingsMenu';
+SettingsMenu.displayName = "SettingsMenu";
 
 export { SettingsMenu };

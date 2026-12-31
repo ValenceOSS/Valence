@@ -1,12 +1,12 @@
-import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
-import { matchAnimeRelease } from '@ValenceRequests/mediaRequests/matchAnimeRelease';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
+import { matchAnimeRelease } from "@ValenceRequests/mediaRequests/matchAnimeRelease";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { ParsedRelease } from "@ValenceContracts/schemas/ParsedRelease";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
 type Numbered = Pick<
   RequestItemRecord,
-  'id' | 'season' | 'episode' | 'title' | 'airDate' | 'releaseTitle'
+  "id" | "season" | "episode" | "title" | "airDate" | "releaseTitle"
 >;
 
 /**
@@ -23,7 +23,7 @@ type Numbered = Pick<
  * @returns The episodes it holds.
  */
 const animeEpisodesOf = (
-  request: Pick<MediaRequestRecord, 'title' | 'aliases' | 'anime' | 'numberingByGroup'>,
+  request: Pick<MediaRequestRecord, "title" | "aliases" | "anime" | "numberingByGroup">,
   items: readonly Numbered[],
   parsed: ParsedRelease,
   name: string,
@@ -41,19 +41,19 @@ const animeEpisodesOf = (
           isTitleChecked,
         );
   const titled = readAs(true);
-  const asReleased = titled === null || titled.kind === 'none' ? readAs(false) : titled;
-  const numbering = asReleased?.kind === 'matched' ? asReleased.numbering : null;
+  const asReleased = titled === null || titled.kind === "none" ? readAs(false) : titled;
+  const numbering = asReleased?.kind === "matched" ? asReleased.numbering : null;
   const named = matchAnimeRelease(request, items, parsed, name, null, true, numbering);
   const found =
-    named.kind === 'none'
+    named.kind === "none"
       ? matchAnimeRelease(request, items, parsed, name, null, false, numbering)
       : named;
 
-  if (found.kind === 'matched') {
+  if (found.kind === "matched") {
     return found.items;
   }
 
-  if (found.kind === 'none') {
+  if (found.kind === "none") {
     return [];
   }
 

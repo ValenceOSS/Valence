@@ -1,90 +1,91 @@
-import { takesSongRequests } from '@ValenceContracts/functions/takesSongRequests';
-import { readStreamLimit } from '@ValenceServer/streams/readStreamLimit';
-import { musicProfileOf } from '@ValenceContracts/functions/musicProfileOf';
-import { endWhatSignInsHeld } from '@ValenceServer/presence/endWhatSignInsHeld';
-import type { EndedSignIns } from '@ValenceServer/realtime/createSignedInSockets';
-import { readLibraryLocks } from '@ValenceServer/locks/readLibraryLocks';
-import { createPushDeliveries } from '@ValenceServer/notifications/createPushDeliveries';
-import { saying } from '@ValenceI18n/saying';
-import { notifyHousehold } from '@ValenceServer/notifications/notifyHousehold';
-import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
-import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
-import { askerFieldsOf } from '@ValenceServer/webhooks/askerFieldsOf';
-import { narrationOfSeries } from '@ValenceServer/requests/audible/narrationOfSeries';
-import { createInertBucketMounts } from '@ValenceServer/buckets/createInertBucketMounts';
-import { randomBytes } from 'node:crypto';
-import { unlockedLibraries } from '@ValenceServer/locks/unlockedLibraries';
-import { cookieOf } from '@ValenceServer/locks/cookieOf';
-import { UNLOCKED_COOKIE } from '@ValenceServer/locks/UNLOCKED_COOKIE';
-import { createMemoryPictureStore } from '@ValenceServer/pictures/createMemoryPictureStore';
-import { brandLogoAddress } from '@ValenceServer/brand/brandLogoAddress';
-import { BRAND_LOGO_LIMITS } from '@ValenceServer/brand/BRAND_LOGO_LIMITS';
-import { heldMusicOf } from '@ValenceServer/requests/arrivals/heldMusicOf';
-import { createMemoryCalendarFeedService } from '@ValenceServer/calendarFeed/createMemoryCalendarFeedService';
-import type { Asker } from '@ValenceServer/api/Asker';
-import { createLinkService } from '@ValenceServer/linking/createLinkService';
-import { createMemoryLinkStore } from '@ValenceServer/linking/createMemoryLinkStore';
-import { createPeerClient } from '@ValenceServer/linking/createPeerClient';
-import { createLinkSharingService } from '@ValenceServer/linking/createLinkSharingService';
-import { createMemoryLinkSharingStore } from '@ValenceServer/linking/createMemoryLinkSharingStore';
-import { createPeerClaims } from '@ValenceServer/linking/createPeerClaims';
-import { createPersonScope } from '@ValenceServer/linking/content/createPersonScope';
-import { linkSettingsOf } from '@ValenceServer/linking/linkSettingsOf';
-import { bodyOf } from '@ValenceI18n/bodyOf';
-import { refuseWith } from '@ValenceI18n/refuseWith';
-import type { RefusalBody } from '@ValenceI18n/RefusalBody';
-import { commitThisIsRunning } from '@ValenceServer/about/commitThisIsRunning';
-import { z } from '@hono/zod-openapi';
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
-import { readViewer } from '@ValenceServer/visibility/readViewer';
-import { readActing as readActingFor } from '@ValenceServer/profiles/acting/readActing';
-import { narrowToProfile } from '@ValenceServer/profiles/acting/narrowToProfile';
-import { createMemoryChosenProfiles } from '@ValenceServer/profiles/createMemoryChosenProfiles';
-import { createMemoryProfileLimits } from '@ValenceServer/profiles/limits/createMemoryProfileLimits';
-import { createProfileManagement } from '@ValenceServer/profiles/management/createProfileManagement';
-import { createAccountFaces } from '@ValenceServer/household/createAccountFaces';
-import { subjectOfRequest } from '@ValenceServer/visibility/subjectOfRequest';
-import type { Subject } from '@ValenceServer/visibility/subjectOfRequest';
-import type { Context, MiddlewareHandler } from 'hono';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import { createMemoryHiddenService } from '@ValenceServer/hiding/createMemoryHiddenService';
-import { createMemoryHomePreferences } from '@ValenceServer/home/createMemoryHomePreferences';
-import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
-import { createPresenceService } from '@ValenceServer/presence/PresenceService';
-import type { LibraryEntryChange } from '@ValenceServer/files/LibraryEntryChange';
-import { createUploadSessions } from '@ValenceServer/uploads/createUploadSessions';
-import { createUploadDisk } from '@ValenceServer/uploads/createUploadDisk';
-import type { UploadRefusal } from '@ValenceServer/uploads/UploadDisk';
-import { createFolderDisk } from '@ValenceServer/folders/createFolderDisk';
-import { tooBigToRead } from '@ValenceServer/api/tooBigToRead';
-import { createMemorySplashscreenStore } from '@ValenceServer/splashscreen/createMemorySplashscreenStore';
-import { JOB_DEFINITIONS } from '@ValenceServer/jobs/jobDefinitions';
-import type { RequestsAnswer, RequestsClient } from '@ValenceServer/requests/createRequestsClient';
-import { createMemoryMediaOriginStore } from '@ValenceServer/origins/createMemoryMediaOriginStore';
-import { readMediaOrigins } from '@ValenceServer/origins/readMediaOrigins';
-import { createMemoryStatisticsService } from '@ValenceServer/statistics/createMemoryStatisticsService';
-import { createMemoryAuditService } from '@ValenceServer/audit/createMemoryAuditService';
-import type { AuditRecording } from '@ValenceServer/audit/AuditService';
-import { readNoLibraryHealth } from '@ValenceServer/health/readNoLibraryHealth';
-import { createUpdateChecker } from '@ValenceServer/updates/createUpdateChecker';
-import type { AuditAction } from '@ValenceContracts/schemas/Audit';
-import { createMemoryMaintenanceService } from '@ValenceServer/maintenance/createMemoryMaintenanceService';
-import { createMemoryJobScheduleService } from '@ValenceServer/jobs/createMemoryJobScheduleService';
-import { createPhoneHandBacks } from '@ValenceServer/phone/createPhoneHandBacks';
-import { checkAccountAction } from '@ValenceServer/auth/checkAccountAction';
-import type { AccountActionRefusal } from '@ValenceServer/auth/checkAccountAction';
-import type { RoleChangeRefusal } from '@ValenceServer/auth/checkRoleChange';
-import { SEES_EVERY_REQUEST } from '@ValenceContracts/schemas/Permission';
-import { createMemoryPermissionService } from '@ValenceServer/auth/createMemoryPermissionService';
-import { createBetterAuthApiKeyService } from '@ValenceServer/auth/createBetterAuthApiKeyService';
-import { createMemoryWebhookStore } from '@ValenceServer/webhooks/createMemoryWebhookStore';
-import { createMemoryNotificationStore } from '@ValenceServer/notifications/createMemoryNotificationStore';
-import { narrowToKey } from '@ValenceServer/auth/narrowToKey';
-import { isDemoAccount } from '@ValenceServer/demo/isDemoAccount';
-import { withholdFromTheDemo } from '@ValenceServer/demo/withholdFromTheDemo';
-import { readSessionOnce } from '@ValenceServer/auth/readSessionOnce';
-import type { WebhookOccurrence } from '@ValenceServer/events/EventBus';
-import { MediaRequestAskSchema } from '@ValenceContracts/schemas/MediaRequest';
+import { takesSongRequests } from "@ValenceContracts/functions/takesSongRequests";
+import { readStreamLimit } from "@ValenceServer/streams/readStreamLimit";
+import { musicProfileOf } from "@ValenceContracts/functions/musicProfileOf";
+import { endWhatSignInsHeld } from "@ValenceServer/presence/endWhatSignInsHeld";
+import type { EndedSignIns } from "@ValenceServer/realtime/createSignedInSockets";
+import { readLibraryLocks } from "@ValenceServer/locks/readLibraryLocks";
+import { createPushDeliveries } from "@ValenceServer/notifications/createPushDeliveries";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { t } from "@ValenceI18n/t";
+import { notifyHousehold } from "@ValenceServer/notifications/notifyHousehold";
+import { nameTheClient } from "@ValenceCore/functions/nameTheClient";
+import { nameTheDevice } from "@ValenceCore/functions/nameTheDevice";
+import { askerFieldsOf } from "@ValenceServer/webhooks/askerFieldsOf";
+import { narrationOfSeries } from "@ValenceServer/requests/audible/narrationOfSeries";
+import { createInertBucketMounts } from "@ValenceServer/buckets/createInertBucketMounts";
+import { randomBytes } from "node:crypto";
+import { unlockedLibraries } from "@ValenceServer/locks/unlockedLibraries";
+import { cookieOf } from "@ValenceServer/locks/cookieOf";
+import { UNLOCKED_COOKIE } from "@ValenceServer/locks/UNLOCKED_COOKIE";
+import { createMemoryPictureStore } from "@ValenceServer/pictures/createMemoryPictureStore";
+import { brandLogoAddress } from "@ValenceServer/brand/brandLogoAddress";
+import { BRAND_LOGO_LIMITS } from "@ValenceServer/brand/BRAND_LOGO_LIMITS";
+import { heldMusicOf } from "@ValenceServer/requests/arrivals/heldMusicOf";
+import { createMemoryCalendarFeedService } from "@ValenceServer/calendarFeed/createMemoryCalendarFeedService";
+import type { Asker } from "@ValenceServer/api/Asker";
+import { createLinkService } from "@ValenceServer/linking/createLinkService";
+import { createMemoryLinkStore } from "@ValenceServer/linking/createMemoryLinkStore";
+import { createPeerClient } from "@ValenceServer/linking/createPeerClient";
+import { createLinkSharingService } from "@ValenceServer/linking/createLinkSharingService";
+import { createMemoryLinkSharingStore } from "@ValenceServer/linking/createMemoryLinkSharingStore";
+import { createPeerClaims } from "@ValenceServer/linking/createPeerClaims";
+import { createPersonScope } from "@ValenceServer/linking/content/createPersonScope";
+import { linkSettingsOf } from "@ValenceServer/linking/linkSettingsOf";
+import { bodyOf } from "@ValenceI18n/bodyOf";
+import { refuseWith } from "@ValenceI18n/refuseWith";
+import type { RefusalBody } from "@ValenceI18n/RefusalBody";
+import { commitThisIsRunning } from "@ValenceServer/about/commitThisIsRunning";
+import { z } from "@hono/zod-openapi";
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
+import { readViewer } from "@ValenceServer/visibility/readViewer";
+import { readActing as readActingFor } from "@ValenceServer/profiles/acting/readActing";
+import { narrowToProfile } from "@ValenceServer/profiles/acting/narrowToProfile";
+import { createMemoryChosenProfiles } from "@ValenceServer/profiles/createMemoryChosenProfiles";
+import { createMemoryProfileLimits } from "@ValenceServer/profiles/limits/createMemoryProfileLimits";
+import { createProfileManagement } from "@ValenceServer/profiles/management/createProfileManagement";
+import { createAccountFaces } from "@ValenceServer/household/createAccountFaces";
+import { subjectOfRequest } from "@ValenceServer/visibility/subjectOfRequest";
+import type { Subject } from "@ValenceServer/visibility/subjectOfRequest";
+import type { Context, MiddlewareHandler } from "hono";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import { createMemoryHiddenService } from "@ValenceServer/hiding/createMemoryHiddenService";
+import { createMemoryHomePreferences } from "@ValenceServer/home/createMemoryHomePreferences";
+import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
+import { createPresenceService } from "@ValenceServer/presence/PresenceService";
+import type { LibraryEntryChange } from "@ValenceServer/files/LibraryEntryChange";
+import { createUploadSessions } from "@ValenceServer/uploads/createUploadSessions";
+import { createUploadDisk } from "@ValenceServer/uploads/createUploadDisk";
+import type { UploadRefusal } from "@ValenceServer/uploads/UploadDisk";
+import { createFolderDisk } from "@ValenceServer/folders/createFolderDisk";
+import { tooBigToRead } from "@ValenceServer/api/tooBigToRead";
+import { createMemorySplashscreenStore } from "@ValenceServer/splashscreen/createMemorySplashscreenStore";
+import { JOB_DEFINITIONS } from "@ValenceServer/jobs/jobDefinitions";
+import type { RequestsAnswer, RequestsClient } from "@ValenceServer/requests/createRequestsClient";
+import { createMemoryMediaOriginStore } from "@ValenceServer/origins/createMemoryMediaOriginStore";
+import { readMediaOrigins } from "@ValenceServer/origins/readMediaOrigins";
+import { createMemoryStatisticsService } from "@ValenceServer/statistics/createMemoryStatisticsService";
+import { createMemoryAuditService } from "@ValenceServer/audit/createMemoryAuditService";
+import type { AuditRecording } from "@ValenceServer/audit/AuditService";
+import { readNoLibraryHealth } from "@ValenceServer/health/readNoLibraryHealth";
+import { createUpdateChecker } from "@ValenceServer/updates/createUpdateChecker";
+import type { AuditAction } from "@ValenceContracts/schemas/Audit";
+import { createMemoryMaintenanceService } from "@ValenceServer/maintenance/createMemoryMaintenanceService";
+import { createMemoryJobScheduleService } from "@ValenceServer/jobs/createMemoryJobScheduleService";
+import { createPhoneHandBacks } from "@ValenceServer/phone/createPhoneHandBacks";
+import { checkAccountAction } from "@ValenceServer/auth/checkAccountAction";
+import type { AccountActionRefusal } from "@ValenceServer/auth/checkAccountAction";
+import type { RoleChangeRefusal } from "@ValenceServer/auth/checkRoleChange";
+import { SEES_EVERY_REQUEST } from "@ValenceContracts/schemas/Permission";
+import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
+import { createBetterAuthApiKeyService } from "@ValenceServer/auth/createBetterAuthApiKeyService";
+import { createMemoryWebhookStore } from "@ValenceServer/webhooks/createMemoryWebhookStore";
+import { createMemoryNotificationStore } from "@ValenceServer/notifications/createMemoryNotificationStore";
+import { narrowToKey } from "@ValenceServer/auth/narrowToKey";
+import { isDemoAccount } from "@ValenceServer/demo/isDemoAccount";
+import { withholdFromTheDemo } from "@ValenceServer/demo/withholdFromTheDemo";
+import { readSessionOnce } from "@ValenceServer/auth/readSessionOnce";
+import type { WebhookOccurrence } from "@ValenceServer/events/EventBus";
+import { MediaRequestAskSchema } from "@ValenceContracts/schemas/MediaRequest";
 import type {
   MediaRequest,
   MediaRequestAsk,
@@ -94,43 +95,42 @@ import type {
   MediaRequestKind,
   Narration,
   ReleaseType,
-} from '@ValenceContracts/schemas/MediaRequest';
-import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
-import { booksToAsk } from '@ValenceServer/requests/catalogue/booksToAsk';
-import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
-import type { AudiobookFound } from '@ValenceServer/books/matching/AudiobookFound';
-import { standTitles } from '@ValenceServer/requests/catalogue/standTitles';
-import { titleOfMusicHit } from '@ValenceServer/requests/catalogue/titleOfMusicHit';
-import { missingAlbumsForPlugins } from '@ValenceServer/requests/missingAlbums/missingAlbumsForPlugins';
-import type { UnstoodTitle } from '@ValenceServer/requests/catalogue/UnstoodTitle';
-import type { PluginHost } from '@ValenceServer/plugins/broker/PluginHost';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { arrKindOf } from '@ValenceContracts/functions/arrKindOf';
-import { isForLibrary, profilesOnOffer } from '@ValenceContracts/functions/profilesOnOffer';
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
-import { libraryKindOf } from '@ValenceContracts/functions/libraryKindOf';
-import { libraryKindsFor } from '@ValenceContracts/functions/libraryKindsFor';
-import { bookFormatsFor } from '@ValenceContracts/functions/bookFormatsFor';
-import { libraryOrderFor } from '@ValenceContracts/functions/libraryOrderFor';
-import { catalogueForRequest } from '@ValenceServer/requests/catalogueForRequest';
-import { heldInLibraryOf } from '@ValenceServer/requests/arrivals/heldInLibraryOf';
-import { workOf } from '@ValenceServer/requests/workOf';
-import type { RequestsOverview } from '@ValenceContracts/schemas/Requests';
-import { NO_DISCOVERY } from '@ValenceServer/requests/catalogue/NO_DISCOVERY';
-import { createDiscoveredShelves } from '@ValenceServer/requests/catalogue/createDiscoveredShelves';
-import { NO_EMAIL } from '@ValenceServer/email/NO_EMAIL';
-import { NO_TELEMETRY } from '@ValenceServer/telemetry/NO_TELEMETRY';
-import { NO_SUBTITLE_FINDER } from '@ValenceServer/subtitles/finding/NO_SUBTITLE_FINDER';
-import type { Library, LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { CatalogueStanding } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { GrantedPermission, Permission } from '@ValenceContracts/schemas/Permission';
-import type { CreateAppOptions } from '@ValenceServer/api/CreateAppOptions';
-import { refuse } from '@ValenceI18n/refuse';
-import { whyRequestsCannotBeMadeNow } from '@ValenceServer/requests/whyRequestsCannotBeMadeNow';
-import { say } from '@ValenceI18n/say';
-import { createWebhookRequestReader } from '@ValenceServer/webhooks/createWebhookRequestReader';
+} from "@ValenceContracts/schemas/MediaRequest";
+import { isBookRequest } from "@ValenceContracts/functions/isBookRequest";
+import { booksToAsk } from "@ValenceServer/requests/catalogue/booksToAsk";
+import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
+import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
+import { standTitles } from "@ValenceServer/requests/catalogue/standTitles";
+import { titleOfMusicHit } from "@ValenceServer/requests/catalogue/titleOfMusicHit";
+import { missingAlbumsForPlugins } from "@ValenceServer/requests/missingAlbums/missingAlbumsForPlugins";
+import type { UnstoodTitle } from "@ValenceServer/requests/catalogue/UnstoodTitle";
+import type { PluginHost } from "@ValenceServer/plugins/broker/PluginHost";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { arrKindOf } from "@ValenceContracts/functions/arrKindOf";
+import { isForLibrary, profilesOnOffer } from "@ValenceContracts/functions/profilesOnOffer";
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
+import { libraryKindOf } from "@ValenceContracts/functions/libraryKindOf";
+import { libraryKindsFor } from "@ValenceContracts/functions/libraryKindsFor";
+import { bookFormatsFor } from "@ValenceContracts/functions/bookFormatsFor";
+import { libraryOrderFor } from "@ValenceContracts/functions/libraryOrderFor";
+import { catalogueForRequest } from "@ValenceServer/requests/catalogueForRequest";
+import { heldInLibraryOf } from "@ValenceServer/requests/arrivals/heldInLibraryOf";
+import { workOf } from "@ValenceServer/requests/workOf";
+import type { RequestsOverview } from "@ValenceContracts/schemas/Requests";
+import { NO_DISCOVERY } from "@ValenceServer/requests/catalogue/NO_DISCOVERY";
+import { createDiscoveredShelves } from "@ValenceServer/requests/catalogue/createDiscoveredShelves";
+import { NO_EMAIL } from "@ValenceServer/email/NO_EMAIL";
+import { NO_TELEMETRY } from "@ValenceServer/telemetry/NO_TELEMETRY";
+import { NO_SUBTITLE_FINDER } from "@ValenceServer/subtitles/finding/NO_SUBTITLE_FINDER";
+import type { Library, LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { CatalogueStanding } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { GrantedPermission, Permission } from "@ValenceContracts/schemas/Permission";
+import type { CreateAppOptions } from "@ValenceServer/api/CreateAppOptions";
+import { refuse } from "@ValenceI18n/refuse";
+import { whyRequestsCannotBeMadeNow } from "@ValenceServer/requests/whyRequestsCannotBeMadeNow";
+import { createWebhookRequestReader } from "@ValenceServer/webhooks/createWebhookRequestReader";
 
-const SHARE_JOINER = 'valence_share_joiner';
+const SHARE_JOINER = "valence_share_joiner";
 
 const GUEST_REMEMBERED_FOR_SECONDS = 30 * 86_400;
 
@@ -148,17 +148,17 @@ const forwardedFileHeaders = (
   extra: Record<string, string> = {},
 ): Record<string, string> => {
   const headers: Record<string, string> = {
-    'content-type': file.contentType,
-    'accept-ranges': 'bytes',
+    "content-type": file.contentType,
+    "accept-ranges": "bytes",
     ...extra,
   };
 
   if (file.contentRange !== null) {
-    headers['content-range'] = file.contentRange;
+    headers["content-range"] = file.contentRange;
   }
 
   if (file.contentLength !== null) {
-    headers['content-length'] = file.contentLength;
+    headers["content-length"] = file.contentLength;
   }
 
   return headers;
@@ -175,7 +175,7 @@ const forwardedFileHeaders = (
  *
  * @returns The header that stops it being stored at all.
  */
-const neverKeep = (): Record<string, string> => ({ 'cache-control': 'no-store' });
+const neverKeep = (): Record<string, string> => ({ "cache-control": "no-store" });
 
 const SignInBodySchema = z.object({ password: z.string().min(1) });
 
@@ -184,19 +184,19 @@ const OVERVIEW_PATIENCE_MILLISECONDS = 5_000;
 const REQUESTS_HELD_FOR_MS = 60_000;
 
 const NOT_STOOD: CatalogueStanding = {
-  status: 'askable',
+  status: "askable",
   mediaId: null,
   requestId: null,
   requestState: null,
 };
 
 const LIBRARY_KIND_WORDS: Record<LibraryKind, string> = {
-  movies: 'films',
-  shows: 'series',
-  anime: 'anime',
-  music: 'music',
-  books: 'books',
-  audiobooks: 'audiobooks',
+  movies: "films",
+  shows: "series",
+  anime: "anime",
+  music: "music",
+  books: "books",
+  audiobooks: "audiobooks",
 };
 
 const within = async <Answer>(work: Promise<Answer>, fallback: Answer): Promise<Answer> =>
@@ -213,17 +213,17 @@ const within = async <Answer>(work: Promise<Answer>, fallback: Answer): Promise<
  * What to tell somebody whose action on an account was refused.
  */
 const describeAccountRefusal = (refusal: AccountActionRefusal): RefusalBody =>
-  refusal === 'self'
-    ? refuse('server.appContext.youCannotDoThatToYour')
-    : refuse('server.appContext.thatAccountIsAtOrAbove');
+  refusal === "self"
+    ? refuse("server.appContext.youCannotDoThatToYour")
+    : refuse("server.appContext.thatAccountIsAtOrAbove");
 
 /**
  * What to tell somebody whose change to a role was refused.
  */
 const describeRefusal = (refusal: RoleChangeRefusal): RefusalBody =>
-  refusal === 'outranked'
-    ? refuse('server.appContext.thatRoleIsAtOrAbove')
-    : refuse('server.appContext.youCannotGrantAPermissionYou');
+  refusal === "outranked"
+    ? refuse("server.appContext.thatRoleIsAtOrAbove")
+    : refuse("server.appContext.youCannotGrantAPermissionYou");
 
 /**
  * Builds the Valence HTTP application.
@@ -241,7 +241,7 @@ const createAppContext = (options: CreateAppOptions) => {
   const {
     auth,
     settings,
-    version: SERVER_VERSION = '0.0.0',
+    version: SERVER_VERSION = "0.0.0",
     commit: givenCommit,
     stringsFolder = null,
     trustedOrigins,
@@ -276,18 +276,23 @@ const createAppContext = (options: CreateAppOptions) => {
     profiles,
     households,
     splashscreen = createMemorySplashscreenStore(),
-    unlockSecret = randomBytes(32).toString('hex'),
+    unlockSecret = randomBytes(32).toString("hex"),
     chosenProfiles = createMemoryChosenProfiles(),
     profileLimits = createMemoryProfileLimits(),
+    screenTime,
+    episodesHeard,
     buckets = createInertBucketMounts(),
     brandLogo = createMemoryPictureStore({
-      prefix: 'brand-logo',
+      prefix: "brand-logo",
       address: brandLogoAddress,
       limits: BRAND_LOGO_LIMITS,
     }),
     onBrandRenamed = () => undefined,
     books,
     audiobookCatalogue,
+    chapterTitles,
+    onChaptersWanted = () => undefined,
+    canListenForChapters = () => Promise.resolve(false),
     bookDetails = () => Promise.resolve(null),
     titleMetadata,
     titleList,
@@ -321,14 +326,14 @@ const createAppContext = (options: CreateAppOptions) => {
     stalledJobs,
     readImage,
     artworkNames,
-    artworkAddress = '',
+    artworkAddress = "",
     isTranscoderReachable = () => Promise.resolve(false),
     folderDisk = createFolderDisk(),
     serverFolders = [],
     uploadDisk = createUploadDisk(),
     uploadSessions = createUploadSessions(),
     mediaOrigins = createMemoryMediaOriginStore(),
-    transcoderAddress = '',
+    transcoderAddress = "",
     listRunningJobs = () => [],
     jobDefinitions = JOB_DEFINITIONS,
     requests = null,
@@ -352,6 +357,7 @@ const createAppContext = (options: CreateAppOptions) => {
     permissions = createMemoryPermissionService(),
     history,
     likeness,
+    onScreen,
     statistics: givenStatistics,
     audit = createMemoryAuditService(),
     backups,
@@ -361,7 +367,7 @@ const createAppContext = (options: CreateAppOptions) => {
     webhooks = createMemoryWebhookStore(),
     linking: linkingOptions,
     notifications = createMemoryNotificationStore(),
-    readPushPublicKey = () => Promise.resolve(''),
+    readPushPublicKey = () => Promise.resolve(""),
     pushDeliveries = createPushDeliveries(),
     readWakesPhones = () => Promise.resolve(false),
     queueWebhookDelivery = () => Promise.resolve(),
@@ -408,8 +414,8 @@ const createAppContext = (options: CreateAppOptions) => {
     createLinkService({
       store: linkStore,
       settings: linkSettingsOf(settings),
-      address: linkingOptions?.address ?? 'http://localhost:8420',
-      defaultName: linkingOptions?.defaultName ?? say('common.valence'),
+      address: linkingOptions?.address ?? "http://localhost:8420",
+      defaultName: linkingOptions?.defaultName ?? t("common.valence"),
       peers,
     });
   const linkSharing = createLinkSharingService({
@@ -423,7 +429,7 @@ const createAppContext = (options: CreateAppOptions) => {
     subjectOf:
       linkingOptions?.subjectOf ??
       (async (subject) => {
-        const item = subject.kind === 'item' ? await library.getMedia(subject.id) : null;
+        const item = subject.kind === "item" ? await library.getMedia(subject.id) : null;
 
         return item === null
           ? null
@@ -450,7 +456,7 @@ const createAppContext = (options: CreateAppOptions) => {
   const sayRoleChanged = async (
     userId: string,
     role: string,
-    change: 'given' | 'taken',
+    change: "given" | "taken",
   ): Promise<void> => {
     if (events === undefined) {
       return;
@@ -459,8 +465,8 @@ const createAppContext = (options: CreateAppOptions) => {
     const named = ((await listUsers?.()) ?? []).find((one) => one.id === userId);
 
     void events.publish({
-      event: 'account.roleChanged',
-      data: { accountId: userId, name: named?.name ?? say('common.somebody'), role, change },
+      event: "account.roleChanged",
+      data: { accountId: userId, name: named?.name ?? t("common.somebody"), role, change },
     });
   };
 
@@ -534,6 +540,18 @@ const createAppContext = (options: CreateAppOptions) => {
    * @param profileId - Which profile on it, where one is known.
    * @returns What it may do.
    */
+  /**
+   * Whether a profile is a child's, which keeps it from the calendar, collections of its own and
+   * plugins.
+   *
+   * @param profileId - The profile, or nothing where none is acting.
+   * @returns Whether it is a child's.
+   */
+  const isAChildsProfile = async (profileId: string | null): Promise<boolean> =>
+    profileId !== null && profiles !== undefined
+      ? (await profiles.standingOf(profileId))?.isKids === true
+      : false;
+
   const permissionsOfProfile = async (
     accountId: string,
     profileId: string | null,
@@ -606,7 +624,7 @@ const createAppContext = (options: CreateAppOptions) => {
     }
 
     const unlocked = unlockedLibraries(
-      cookieOf(headers, UNLOCKED_COOKIE) ?? '',
+      cookieOf(headers, UNLOCKED_COOKIE) ?? "",
       holder,
       locks,
       unlockSecret,
@@ -628,7 +646,7 @@ const createAppContext = (options: CreateAppOptions) => {
    * @returns The libraries and genres left off.
    */
   const homeLeavesOutOf = (viewer: Viewer): Promise<HomePreferences | undefined> => {
-    if (viewer.kind !== 'account' || viewer.profileId === null) {
+    if (viewer.kind !== "account" || viewer.profileId === null) {
       return Promise.resolve(undefined);
     }
 
@@ -667,16 +685,16 @@ const createAppContext = (options: CreateAppOptions) => {
    * @returns Whether to refuse it.
    */
   const isOutOfReach = async (viewer: Viewer | null, subject: Subject): Promise<boolean> => {
-    if (subject.kind === 'none' || viewer === null) {
+    if (subject.kind === "none" || viewer === null) {
       return false;
     }
 
     switch (subject.kind) {
-      case 'item':
+      case "item":
         return library.isOutOfReach(viewer, subject.mediaId);
-      case 'series':
+      case "series":
         return library.isSeriesOutOfReach(viewer, subject.seriesId);
-      case 'library':
+      case "library":
         return library.isLibraryOutOfView(viewer, subject.libraryId);
     }
   };
@@ -714,7 +732,7 @@ const createAppContext = (options: CreateAppOptions) => {
   const refuseWhatIsOutOfReach: MiddlewareHandler = async (context, next) => {
     const subject = subjectOfRequest(context.req.path);
 
-    if (subject.kind === 'none') {
+    if (subject.kind === "none") {
       return next();
     }
 
@@ -726,7 +744,7 @@ const createAppContext = (options: CreateAppOptions) => {
     }
 
     const asAnybody: Viewer = {
-      kind: 'account',
+      kind: "account",
       accountId: acting.account.id,
       profileId: acting.profile?.id ?? null,
       isAdministrator: false,
@@ -736,7 +754,7 @@ const createAppContext = (options: CreateAppOptions) => {
       (await isOutOfReach(asAnybody, subject)) &&
       (await isOutOfReach(await viewerOf(headers), subject))
     ) {
-      return context.json(refuse('error.common.noSuchItem'), 404);
+      return context.json(refuse("error.common.noSuchItem"), 404);
     }
 
     return next();
@@ -748,49 +766,49 @@ const createAppContext = (options: CreateAppOptions) => {
    * @param change - Why it did not.
    * @returns The words and the status.
    */
-  const sayWhyUnchanged = (change: Exclude<LibraryEntryChange, { kind: 'changed' }>) => {
+  const sayWhyUnchanged = (change: Exclude<LibraryEntryChange, { kind: "changed" }>) => {
     switch (change.kind) {
-      case 'outside':
-        return { ...refuse('error.common.thatIsNotInsideALibrary'), status: 403 } as const;
-      case 'root':
+      case "outside":
+        return { ...refuse("error.common.thatIsNotInsideALibrary"), status: 403 } as const;
+      case "root":
         return {
-          ...refuse('error.server.thatIsALibrarysOwnFolder'),
+          ...refuse("error.server.thatIsALibrarysOwnFolder"),
           status: 400,
         } as const;
-      case 'exists':
+      case "exists":
         return {
-          ...refuse('error.server.somethingOfThatNameIsAlready'),
+          ...refuse("error.server.somethingOfThatNameIsAlready"),
           status: 409,
         } as const;
-      case 'badName':
+      case "badName":
         return {
-          ...refuse('error.server.aNameIsOnePlainName'),
+          ...refuse("error.server.aNameIsOnePlainName"),
           status: 400,
         } as const;
-      case 'intoItself':
+      case "intoItself":
         return {
-          ...refuse('error.server.aFolderCannotBeMovedInto'),
+          ...refuse("error.server.aFolderCannotBeMovedInto"),
           status: 400,
         } as const;
-      case 'otherDisk':
+      case "otherDisk":
         return {
-          ...refuse('error.server.thatWouldMoveItOntoAnother'),
+          ...refuse("error.server.thatWouldMoveItOntoAnother"),
           status: 400,
         } as const;
-      case 'missing':
-        return { ...refuse('error.server.thereIsNothingThere'), status: 404 } as const;
-      case 'readOnly':
+      case "missing":
+        return { ...refuse("error.server.thereIsNothingThere"), status: 404 } as const;
+      case "readOnly":
         return {
-          ...refuse('error.server.thatDiskIsReadOnlyTo3'),
+          ...refuse("error.server.thatDiskIsReadOnlyTo3"),
           status: 403,
         } as const;
-      case 'denied':
+      case "denied":
         return {
-          ...refuse('error.server.valenceIsNotAllowedToChange'),
+          ...refuse("error.server.valenceIsNotAllowedToChange"),
           status: 403,
         } as const;
-      case 'failed':
-        return { ...refuse('error.common.thatCouldNotBeDone'), status: 500 } as const;
+      case "failed":
+        return { ...refuse("error.common.thatCouldNotBeDone"), status: 500 } as const;
     }
   };
 
@@ -804,7 +822,7 @@ const createAppContext = (options: CreateAppOptions) => {
   const settleChange = async (
     change: LibraryEntryChange,
   ): Promise<{ path: string } | (RefusalBody & { status: 400 | 403 | 404 | 409 | 500 })> => {
-    if (change.kind !== 'changed') {
+    if (change.kind !== "changed") {
       return sayWhyUnchanged(change);
     }
 
@@ -821,21 +839,21 @@ const createAppContext = (options: CreateAppOptions) => {
    * @returns The library, or why not.
    */
   const libraryToUploadInto = async (headers: Headers, libraryId: string) => {
-    if (!(await requires(headers, 'library.edit'))) {
-      return { kind: 'forbidden' } as const;
+    if (!(await requires(headers, "library.edit"))) {
+      return { kind: "forbidden" } as const;
     }
 
     const viewer = await viewerOf(headers);
 
     if (viewer === null) {
-      return { kind: 'signedOut' } as const;
+      return { kind: "signedOut" } as const;
     }
 
     const target = (await library.list(viewer)).find((entry) => entry.id === libraryId);
 
     return target === undefined
-      ? ({ kind: 'missing' } as const)
-      : ({ kind: 'found', target } as const);
+      ? ({ kind: "missing" } as const)
+      : ({ kind: "found", target } as const);
   };
 
   /**
@@ -845,17 +863,17 @@ const createAppContext = (options: CreateAppOptions) => {
    * @returns The words and the status.
    */
   const sayRefused = (refusal: UploadRefusal) =>
-    refusal.kind === 'readOnly'
+    refusal.kind === "readOnly"
       ? ({
-          ...refuse('error.server.thatDiskIsReadOnlyTo2'),
+          ...refuse("error.server.thatDiskIsReadOnlyTo2"),
           status: 403,
         } as const)
-      : refusal.kind === 'denied'
+      : refusal.kind === "denied"
         ? ({
-            ...refuse('error.server.valenceIsNotAllowedToWrite'),
+            ...refuse("error.server.valenceIsNotAllowedToWrite"),
             status: 403,
           } as const)
-        : ({ ...refuse('error.server.theFileCouldNotBeWritten'), status: 500 } as const);
+        : ({ ...refuse("error.server.theFileCouldNotBeWritten"), status: 500 } as const);
 
   /**
    * Throws away the staging files of uploads left untouched for long enough to count as abandoned,
@@ -873,25 +891,25 @@ const createAppContext = (options: CreateAppOptions) => {
    * @param refusal - Why it would not.
    * @returns The words and the status.
    */
-  const sayWhyNotDeleted = (refusal: { kind: 'outside' | 'readOnly' | 'denied' | 'failed' }) => {
+  const sayWhyNotDeleted = (refusal: { kind: "outside" | "readOnly" | "denied" | "failed" }) => {
     switch (refusal.kind) {
-      case 'outside':
+      case "outside":
         return {
-          ...refuse('error.server.thatFileIsNotInsideIts'),
+          ...refuse("error.server.thatFileIsNotInsideIts"),
           status: 403,
         } as const;
-      case 'readOnly':
+      case "readOnly":
         return {
-          ...refuse('error.server.thatDiskIsReadOnlyTo'),
+          ...refuse("error.server.thatDiskIsReadOnlyTo"),
           status: 403,
         } as const;
-      case 'denied':
+      case "denied":
         return {
-          ...refuse('error.server.valenceIsNotAllowedToDelete'),
+          ...refuse("error.server.valenceIsNotAllowedToDelete"),
           status: 403,
         } as const;
-      case 'failed':
-        return { ...refuse('error.common.theFileCouldNotBeDeleted'), status: 500 } as const;
+      case "failed":
+        return { ...refuse("error.common.theFileCouldNotBeDeleted"), status: 500 } as const;
     }
   };
 
@@ -924,11 +942,11 @@ const createAppContext = (options: CreateAppOptions) => {
   const announceProfiles = async (accountId: string): Promise<void> => {
     onNamesChanged?.();
     realtime?.publish(
-      'profile',
+      "profile",
       { changed: true },
       (await settings.read()).showsProfilesBeforeSignIn
-        ? { kind: 'everyone' }
-        : { kind: 'accounts', accountIds: [accountId] },
+        ? { kind: "everyone" }
+        : { kind: "accounts", accountIds: [accountId] },
     );
   };
 
@@ -938,6 +956,7 @@ const createAppContext = (options: CreateAppOptions) => {
       : createProfileManagement({
           profiles,
           limits: profileLimits,
+          ...(screenTime === undefined ? {} : { screenTime }),
           chosen: chosenProfiles,
           library,
           checkPassword: async (accountId, password) =>
@@ -948,6 +967,12 @@ const createAppContext = (options: CreateAppOptions) => {
             ).isRight,
           announce: announceProfiles,
           ...(faces === undefined ? {} : { onSecondProfile: faces.forgetOwn }),
+          serverNameOf: async (serverId) => {
+            const server = await linkStore.readServer(serverId);
+
+            return server?.state === "linked" ? server.name : null;
+          },
+          plugins: () => plugins,
           onRemoved: (profileId) => {
             plugins?.profilesRemoved([profileId]);
           },
@@ -960,7 +985,7 @@ const createAppContext = (options: CreateAppOptions) => {
                     null);
 
               await events?.publish({
-                event: 'profile.chosen',
+                event: "profile.chosen",
                 data: {
                   accountId: acting.account.id,
                   accountName: await householdNameFor(acting.account),
@@ -975,9 +1000,9 @@ const createAppContext = (options: CreateAppOptions) => {
           },
           onChoiceChanged: (accountId) => {
             realtime?.publish(
-              'profile',
+              "profile",
               { changed: true },
-              { kind: 'accounts', accountIds: [accountId] },
+              { kind: "accounts", accountIds: [accountId] },
             );
           },
           onPinLocked: (accountId, profileName) => {
@@ -986,9 +1011,9 @@ const createAppContext = (options: CreateAppOptions) => {
 
               await notifyHousehold({
                 store: notifications,
-                event: 'profiles.pinLocked',
-                title: saying('server.profiles.aPinWasGuessedWrong', { name: profileName }),
-                body: saying('server.profiles.somebodyGotNamesPinWrong', { name: profileName }),
+                event: "profiles.pinLocked",
+                title: toMessage("server.profiles.aPinWasGuessedWrong", { name: profileName }),
+                body: toMessage("server.profiles.somebodyGotNamesPinWrong", { name: profileName }),
                 link: null,
                 vapid: null,
                 only: [accountId],
@@ -1009,7 +1034,7 @@ const createAppContext = (options: CreateAppOptions) => {
   const theOwner = async (): Promise<string | null> => {
     const { ownerAccountId } = await settings.read();
 
-    return ownerAccountId === '' ? null : ownerAccountId;
+    return ownerAccountId === "" ? null : ownerAccountId;
   };
 
   /**
@@ -1071,9 +1096,9 @@ const createAppContext = (options: CreateAppOptions) => {
     const headers = asked.req.raw.headers;
     const session = await readSessionOnce(auth, headers);
     const account = session?.user ?? null;
-    const key = headers.get('x-api-key');
+    const key = headers.get("x-api-key");
     const keyName =
-      session === null || key === null || key === '' || session.session.token !== key
+      session === null || key === null || key === "" || session.session.token !== key
         ? null
         : ((await apiKeys.list(headers)).find((one) => one.id === session.session.id)?.name ??
           session.session.id);
@@ -1081,12 +1106,12 @@ const createAppContext = (options: CreateAppOptions) => {
     await audit.record(
       {
         actorId: account?.id ?? null,
-        actorName: account?.name ?? '',
+        actorName: account?.name ?? "",
         action,
         target,
         detail: keyName === null ? detail : { ...detail, apiKey: keyName },
         address: callerOf?.(asked) ?? null,
-        userAgent: headers.get('user-agent'),
+        userAgent: headers.get("user-agent"),
       },
       recording,
     );
@@ -1175,16 +1200,16 @@ const createAppContext = (options: CreateAppOptions) => {
     const account = await readAccount(headers);
 
     if (account === null) {
-      return { account: null, refusal: 'anonymous' } as const;
+      return { account: null, refusal: "anonymous" } as const;
     }
 
     if ((await readActing(headers))?.isViaKey === true) {
-      return { account: null, refusal: 'viaKey' } as const;
+      return { account: null, refusal: "viaKey" } as const;
     }
 
-    return (await requires(headers, 'account.keys'))
+    return (await requires(headers, "account.keys"))
       ? ({ account, refusal: null } as const)
-      : ({ account: null, refusal: 'forbidden' } as const);
+      : ({ account: null, refusal: "forbidden" } as const);
   };
 
   /**
@@ -1192,21 +1217,21 @@ const createAppContext = (options: CreateAppOptions) => {
    */
   const readWebhookKeeper = async (
     headers: Headers,
-  ): Promise<'anonymous' | 'forbidden' | 'allowed'> => {
+  ): Promise<"anonymous" | "forbidden" | "allowed"> => {
     const account = await readAccount(headers);
 
     if (account === null) {
-      return 'anonymous';
+      return "anonymous";
     }
 
-    return (await requires(headers, 'server.settings')) ? 'allowed' : 'forbidden';
+    return (await requires(headers, "server.settings")) ? "allowed" : "forbidden";
   };
 
-  const refuseWebhookKeeper = (keeper: 'anonymous' | 'forbidden') =>
-    keeper === 'anonymous'
-      ? ({ ...refuse('error.common.nobodyIsSignedIn'), status: 401 } as const)
+  const refuseWebhookKeeper = (keeper: "anonymous" | "forbidden") =>
+    keeper === "anonymous"
+      ? ({ ...refuse("error.common.nobodyIsSignedIn"), status: 401 } as const)
       : ({
-          ...refuse('error.server.thisAccountMayNotManageWebhooks'),
+          ...refuse("error.server.thisAccountMayNotManageWebhooks"),
           status: 403,
         } as const);
 
@@ -1258,7 +1283,7 @@ const createAppContext = (options: CreateAppOptions) => {
       targetId,
       targetHighestPosition:
         targetRoles.length === 0 ? null : Math.max(...targetRoles.map((role) => role.position)),
-    }) === 'outranked';
+    }) === "outranked";
 
   /**
    * Why somebody may not act on another account, by rank and by who owns the server, or nothing
@@ -1321,16 +1346,16 @@ const createAppContext = (options: CreateAppOptions) => {
   const mayDecideAccess = async (request: Request, userId: string): Promise<RefusalBody | null> => {
     const actor = await readActor(request.headers);
 
-    if (actor === null || !actor.permissions.has('account.manage')) {
-      return refuse('common.thatIsForAdministrators');
+    if (actor === null || !actor.permissions.has("account.manage")) {
+      return refuse("common.thatIsForAdministrators");
     }
 
-    if (request.method !== 'GET' && actor.id === userId && actor.id !== (await theOwner())) {
-      return describeAccountRefusal('self');
+    if (request.method !== "GET" && actor.id === userId && actor.id !== (await theOwner())) {
+      return describeAccountRefusal("self");
     }
 
     if (outranks(actor, userId, await permissions.rolesFor(userId), await theOwner())) {
-      return describeAccountRefusal('outranked');
+      return describeAccountRefusal("outranked");
     }
 
     return null;
@@ -1353,7 +1378,7 @@ const createAppContext = (options: CreateAppOptions) => {
 
         const answer = await requestsClient.filedOrigins(some);
 
-        return answer.kind === 'answered' ? answer.value : {};
+        return answer.kind === "answered" ? answer.value : {};
       },
     });
 
@@ -1382,14 +1407,14 @@ const createAppContext = (options: CreateAppOptions) => {
     return {
       ...latest,
       work: workOf(
-        listed.kind === 'answered' ? listed.value : [],
-        queued.kind === 'answered' ? queued.value : null,
+        listed.kind === "answered" ? listed.value : [],
+        queued.kind === "answered" ? queued.value : null,
         new Date().toISOString().slice(0, DATE_LENGTH),
       ),
     };
   };
 
-  const NOT_YOURS = refuse('error.common.thatIsForWhoeverSetsUp');
+  const NOT_YOURS = refuse("error.common.thatIsForWhoeverSetsUp");
 
   const DATE_LENGTH = 10;
 
@@ -1401,7 +1426,7 @@ const createAppContext = (options: CreateAppOptions) => {
     await requests?.check();
   };
 
-  const REQUESTING_OFF = refuse('error.common.requestingIsOff');
+  const REQUESTING_OFF = refuse("error.common.requestingIsOff");
 
   /**
    * Whether somebody may reach through to the requests service, and the client to do it with.
@@ -1411,17 +1436,17 @@ const createAppContext = (options: CreateAppOptions) => {
    */
   const reachRequests = async (
     who: Headers | Asker,
-    allowed: readonly Permission[] = ['requests.manage'],
-  ): Promise<RequestsClient | 'refused' | 'off'> => {
+    allowed: readonly Permission[] = ["requests.manage"],
+  ): Promise<RequestsClient | "refused" | "off"> => {
     const asker = asAsker(who);
 
     for (const permission of allowed) {
       if (await asker.holds(permission)) {
-        return requestsClient ?? 'off';
+        return requestsClient ?? "off";
       }
     }
 
-    return 'refused';
+    return "refused";
   };
 
   /**
@@ -1437,35 +1462,35 @@ const createAppContext = (options: CreateAppOptions) => {
   const throughRequests = async <Value>(
     who: Headers | Asker,
     ask: (client: RequestsClient) => Promise<RequestsAnswer<Value>>,
-    allowed: readonly Permission[] = ['requests.manage'],
+    allowed: readonly Permission[] = ["requests.manage"],
   ): Promise<
-    | { kind: 'answered'; value: Value }
-    | ({ kind: 'refused'; status: 400 | 403 | 404 | 502 } & RefusalBody)
+    | { kind: "answered"; value: Value }
+    | ({ kind: "refused"; status: 400 | 403 | 404 | 502 } & RefusalBody)
   > => {
     const client = await reachRequests(who, allowed);
 
-    if (client === 'refused') {
-      return { kind: 'refused', status: 403, ...NOT_YOURS };
+    if (client === "refused") {
+      return { kind: "refused", status: 403, ...NOT_YOURS };
     }
 
-    if (client === 'off') {
-      return { kind: 'refused', status: 404, ...REQUESTING_OFF };
+    if (client === "off") {
+      return { kind: "refused", status: 404, ...REQUESTING_OFF };
     }
 
     const answer = await ask(client);
 
-    if (answer.kind === 'silent') {
-      return { kind: 'refused', status: 502, ...refuseWith(answer.reason) };
+    if (answer.kind === "silent") {
+      return { kind: "refused", status: 502, ...refuseWith(answer.reason) };
     }
 
-    return answer.kind === 'refused'
-      ? { kind: 'refused', status: answer.status, ...answer.refusal }
+    return answer.kind === "refused"
+      ? { kind: "refused", status: answer.status, ...answer.refusal }
       : answer;
   };
 
-  const APPROVERS: readonly Permission[] = ['requests.approve', 'requests.manage'];
+  const APPROVERS: readonly Permission[] = ["requests.approve", "requests.manage"];
 
-  const ASKERS: readonly Permission[] = ['requests.ask', 'requests.askMusic'];
+  const ASKERS: readonly Permission[] = ["requests.ask", "requests.askMusic"];
 
   /**
    * The library a request of a kind would be filed into: the one asked for, or else the first that
@@ -1484,13 +1509,13 @@ const createAppContext = (options: CreateAppOptions) => {
     kind: MediaRequestKind,
     libraryId?: string,
     isAnime = false,
-    bookFormats: readonly BookFormat[] = ['ebook'],
+    bookFormats: readonly BookFormat[] = ["ebook"],
   ) => {
     const kinds = libraryKindsFor(kind, isAnime);
     const order = libraryOrderFor(kinds, bookFormats);
     const libraries = (await library.list(asTheServer))
       .filter((entry) =>
-        kind === 'song'
+        kind === "song"
           ? takesSongRequests(entry)
           : kinds.includes(entry.kind) && entry.takesRequests,
       )
@@ -1509,7 +1534,7 @@ const createAppContext = (options: CreateAppOptions) => {
    * @returns Whether it is anime.
    */
   const isAnimeTitle = async (kind: MediaRequestKind, tmdbId: number | undefined) =>
-    (kind === 'series' || kind === 'film') &&
+    (kind === "series" || kind === "film") &&
     tmdbId !== undefined &&
     (await catalogueFor({ kind, tmdbId }))?.isAnime === true;
 
@@ -1548,46 +1573,46 @@ const createAppContext = (options: CreateAppOptions) => {
     const account = await asker.account();
     const answer = await throughRequests(asker, (client) => client.listProfiles(), allowed);
 
-    if (answer.kind !== 'answered') {
+    if (answer.kind !== "answered") {
       return answer;
     }
 
     if (account === null) {
-      return { kind: 'refused' as const, status: 403 as const, ...NOT_YOURS };
+      return { kind: "refused" as const, status: 403 as const, ...NOT_YOURS };
     }
 
     const into = await libraryForRequest(kind, libraryId, isAnime);
 
-    if (isBookRequest(kind) || kind === 'bookSeries') {
+    if (isBookRequest(kind) || kind === "bookSeries") {
       return {
-        kind: 'answered' as const,
+        kind: "answered" as const,
         value: { choices: [], forcedId: null, fitting: [], into, isManaging: false },
       };
     }
 
-    const profileKind = isMusicRequest(kind) ? 'music' : 'video';
+    const profileKind = isMusicRequest(kind) ? "music" : "video";
     const fitting = answer.value.filter(
       (profile) => profile.kind === profileKind && isForLibrary(profile, into?.id ?? null),
     );
 
-    if (profileKind === 'music') {
+    if (profileKind === "music") {
       const music = musicProfileOf(answer.value);
 
       return {
-        kind: 'answered' as const,
+        kind: "answered" as const,
         value: {
           choices: music === null ? [] : [music],
           forcedId: music?.id ?? null,
           fitting: music === null ? [] : [music],
           into,
-          isManaging: await asker.holds('requests.manage'),
+          isManaging: await asker.holds("requests.manage"),
         },
       };
     }
 
-    if (await asker.holds('requests.manage')) {
+    if (await asker.holds("requests.manage")) {
       return {
-        kind: 'answered' as const,
+        kind: "answered" as const,
         value: { choices: fitting, forcedId: null, fitting, into, isManaging: true },
       };
     }
@@ -1601,7 +1626,7 @@ const createAppContext = (options: CreateAppOptions) => {
     );
 
     return {
-      kind: 'answered' as const,
+      kind: "answered" as const,
       value: { ...offered, fitting, into, isManaging: false },
     };
   };
@@ -1631,12 +1656,12 @@ const createAppContext = (options: CreateAppOptions) => {
       await isAnimeTitle(kind, tmdbId),
     );
 
-    if (offered.kind !== 'answered') {
+    if (offered.kind !== "answered") {
       return offered;
     }
 
     return {
-      kind: 'answered' as const,
+      kind: "answered" as const,
       value: {
         choices: offered.value.choices.map((profile: QualityProfile) => ({
           id: profile.id,
@@ -1660,7 +1685,7 @@ const createAppContext = (options: CreateAppOptions) => {
    */
   const sayRequestsChanged = (): void => {
     const tell = () => {
-      realtime?.publish('requests', { changed: true }, { kind: 'everyone' });
+      realtime?.publish("requests", { changed: true }, { kind: "everyone" });
     };
 
     if (heldRequests === null && readingRequests === null) {
@@ -1725,48 +1750,48 @@ const createAppContext = (options: CreateAppOptions) => {
     who: Headers | Asker,
     asked: MediaRequestAsk,
   ): Promise<
-    | { kind: 'chosen'; profileId: string | undefined }
-    | ({ kind: 'refused'; status: 400 | 403 | 404 | 502 } & RefusalBody)
+    | { kind: "chosen"; profileId: string | undefined }
+    | ({ kind: "refused"; status: 400 | 403 | 404 | 502 } & RefusalBody)
   > => {
     const isMusic = isMusicRequest(asked.kind);
     const offered = await offerFor(
       who,
       asked.kind,
       asked.libraryId,
-      [isMusic ? 'requests.askMusic' : 'requests.ask', ...APPROVERS],
+      [isMusic ? "requests.askMusic" : "requests.ask", ...APPROVERS],
       await isAnimeTitle(asked.kind, asked.tmdbId),
     );
 
-    if (offered.kind !== 'answered') {
-      return { ...offered, kind: 'refused' };
+    if (offered.kind !== "answered") {
+      return { ...offered, kind: "refused" };
     }
 
-    if (isBookRequest(asked.kind) || asked.kind === 'bookSeries') {
-      return { kind: 'chosen', profileId: undefined };
+    if (isBookRequest(asked.kind) || asked.kind === "bookSeries") {
+      return { kind: "chosen", profileId: undefined };
     }
 
     const { choices, forcedId, fitting, into, isManaging } = offered.value;
 
     if (forcedId !== null) {
       return asked.profileId === undefined || asked.profileId === forcedId
-        ? { kind: 'chosen', profileId: forcedId }
+        ? { kind: "chosen", profileId: forcedId }
         : {
-            kind: 'refused',
+            kind: "refused",
             status: 403,
-            ...refuse('error.server.thisServerUsesOneQualityFor'),
+            ...refuse("error.server.thisServerUsesOneQualityFor"),
           };
     }
 
     if (asked.profileId !== undefined && !choices.some(({ id }) => id === asked.profileId)) {
       return {
-        kind: 'refused',
+        kind: "refused",
         status: 403,
-        ...refuse('error.server.thatQualityIsNotAvailableTo'),
+        ...refuse("error.server.thatQualityIsNotAvailableTo"),
       };
     }
 
     if (asked.profileId !== undefined || isManaging || fitting.length === 0) {
-      return { kind: 'chosen', profileId: asked.profileId };
+      return { kind: "chosen", profileId: asked.profileId };
     }
 
     const chosenForThem =
@@ -1776,13 +1801,13 @@ const createAppContext = (options: CreateAppOptions) => {
       choices[0];
 
     return chosenForThem === undefined
-      ? { kind: 'refused', status: 403, ...refuse('error.server.noQualityHereIsAvailableTo') }
-      : { kind: 'chosen', profileId: chosenForThem.id };
+      ? { kind: "refused", status: 403, ...refuse("error.server.noQualityHereIsAvailableTo") }
+      : { kind: "chosen", profileId: chosenForThem.id };
   };
 
   type Drafted =
-    | { kind: 'drafted'; draft: MediaRequestDraft }
-    | ({ kind: 'refused'; status: 400 } & RefusalBody);
+    | { kind: "drafted"; draft: MediaRequestDraft }
+    | ({ kind: "refused"; status: 400 } & RefusalBody);
 
   const catalogueFor = (asked: Parameters<typeof catalogueForRequest>[1]) =>
     catalogueForRequest(
@@ -1824,7 +1849,7 @@ const createAppContext = (options: CreateAppOptions) => {
    * @returns What it holds.
    */
   const heldFor = async (
-    into: Pick<Library, 'id' | 'keepsShowsTogether'>,
+    into: Pick<Library, "id" | "keepsShowsTogether">,
     tmdbId: number,
   ): Promise<HeldInLibrary> =>
     heldInLibraryOf(
@@ -1843,7 +1868,7 @@ const createAppContext = (options: CreateAppOptions) => {
    * @returns What is held of it.
    */
   const heldFilmIn = async (
-    into: Pick<Library, 'id'>,
+    into: Pick<Library, "id">,
     tmdbId: number,
   ): Promise<HeldInLibrary | null> => {
     const mediaId = await discovery.lookup.filmIn(into.id, tmdbId.toString());
@@ -1873,8 +1898,8 @@ const createAppContext = (options: CreateAppOptions) => {
     asked: MediaRequestAsk,
     profileId: string | undefined,
   ): Promise<Drafted> => {
-    if (asked.kind === 'song' && requests?.overview().status?.fetchesSongs !== true) {
-      return { kind: 'refused', status: 400, ...refuse('error.server.noSourceFetchesSongs') };
+    if (asked.kind === "song" && requests?.overview().status?.fetchesSongs !== true) {
+      return { kind: "refused", status: 400, ...refuse("error.server.noSourceFetchesSongs") };
     }
 
     const asker = asAsker(who);
@@ -1883,7 +1908,7 @@ const createAppContext = (options: CreateAppOptions) => {
     const libraryKind = libraryKindOf(asked.kind);
     const formatsAsked: readonly BookFormat[] | undefined =
       asked.bookFormats ??
-      (asked.kind === 'book' && asked.asin !== undefined ? ['audiobook'] : undefined);
+      (asked.kind === "book" && asked.asin !== undefined ? ["audiobook"] : undefined);
     const chosen = await libraryForRequest(
       asked.kind,
       asked.libraryId,
@@ -1891,50 +1916,50 @@ const createAppContext = (options: CreateAppOptions) => {
       formatsAsked,
     );
     const catalogue =
-      chosen?.kind === 'anime' && asked.kind === 'series' && (described?.anime ?? null) === null
+      chosen?.kind === "anime" && asked.kind === "series" && (described?.anime ?? null) === null
         ? await catalogueFor({ ...asked, asAnime: true })
         : described;
 
     if (catalogue === null) {
       return {
-        kind: 'refused',
+        kind: "refused",
         status: 400,
         ...refuse(
-          asked.kind === 'song'
-            ? 'error.server.thatSongCannotBeFoundOnItsOwn'
-            : 'error.common.theCatalogueDoesNotKnowThat',
+          asked.kind === "song"
+            ? "error.server.thatSongCannotBeFoundOnItsOwn"
+            : "error.common.theCatalogueDoesNotKnowThat",
         ),
       };
     }
 
     if (chosen === undefined || account === null) {
       return {
-        kind: 'refused',
+        kind: "refused",
         status: 400,
-        ...refuse('error.server.noLibraryOfKind', {
+        ...refuse("error.server.noLibraryOfKind", {
           kind: LIBRARY_KIND_WORDS[libraryKind],
         }),
       };
     }
 
     return {
-      kind: 'drafted',
+      kind: "drafted",
       draft: {
         kind: asked.kind,
         tmdbId: asked.tmdbId ?? null,
         musicBrainzId:
-          asked.kind === 'song'
+          asked.kind === "song"
             ? (catalogue.song?.recordingId ?? null)
             : (asked.musicBrainzId ?? null),
         openLibraryId: asked.openLibraryId ?? null,
-        asin: asked.kind === 'book' ? (asked.asin ?? null) : null,
+        asin: asked.kind === "book" ? (asked.asin ?? null) : null,
         seasons: asked.seasons,
         followsNewSeasons: asked.followsNewSeasons,
         releaseTypes:
           asked.releaseTypes ?? (isMusicRequest(asked.kind) ? await defaultReleaseTypes() : null),
-        ...(asked.kind === 'book' || asked.kind === 'bookSeries'
+        ...(asked.kind === "book" || asked.kind === "bookSeries"
           ? {
-              bookFormats: bookFormatsFor(formatsAsked ?? ['ebook'], chosen.kind),
+              bookFormats: bookFormatsFor(formatsAsked ?? ["ebook"], chosen.kind),
             }
           : {}),
         profileId: profileId ?? chosen.requestProfileId,
@@ -1949,17 +1974,17 @@ const createAppContext = (options: CreateAppOptions) => {
         },
         higherProfileAsks: chosen.higherProfileAsks,
         isApproved:
-          (asked.origin === 'monitored' && (await asker.holds('requests.manage'))) ||
-          (await asker.holds('requests.autoApprove')),
+          (asked.origin === "monitored" && (await asker.holds("requests.manage"))) ||
+          (await asker.holds("requests.autoApprove")),
         catalogue,
         handOff:
-          asked.kind === 'song' || arrKindOf(chosen.kind) === null
+          asked.kind === "song" || arrKindOf(chosen.kind) === null
             ? null
             : (chosen.fulfilment ?? null),
-        ...(asked.kind === 'book' && (catalogue.narrations ?? []).length > 0
+        ...(asked.kind === "book" && (catalogue.narrations ?? []).length > 0
           ? { narrationsWanted: await narrationsWantedOf(catalogue.narrations ?? []) }
           : {}),
-        ...(asked.kind === 'bookSeries'
+        ...(asked.kind === "bookSeries"
           ? {
               seriesAsin: asked.seriesAsin ?? null,
               companionsWanted: asked.companionsWanted ?? [],
@@ -1969,9 +1994,9 @@ const createAppContext = (options: CreateAppOptions) => {
           : {}),
         origin: asked.origin,
         held:
-          asked.kind === 'series' && asked.tmdbId !== undefined
+          asked.kind === "series" && asked.tmdbId !== undefined
             ? await heldFor(chosen, asked.tmdbId)
-            : asked.kind === 'film' && asked.tmdbId !== undefined
+            : asked.kind === "film" && asked.tmdbId !== undefined
               ? await heldFilmIn(chosen, asked.tmdbId)
               : await heldMusicOf(discovery.lookup, asked.kind, catalogue),
       },
@@ -1986,8 +2011,8 @@ const createAppContext = (options: CreateAppOptions) => {
    */
   const whatMayBeAsked = async (headers: Headers) => {
     const [video, music] = await Promise.all([
-      requires(headers, 'requests.ask'),
-      requires(headers, 'requests.askMusic'),
+      requires(headers, "requests.ask"),
+      requires(headers, "requests.askMusic"),
     ]);
 
     return { video, music };
@@ -2003,7 +2028,7 @@ const createAppContext = (options: CreateAppOptions) => {
     readingRequests ??= (async () => {
       const answer = await requestsClient?.listRequests();
 
-      if (answer?.kind === 'answered') {
+      if (answer?.kind === "answered") {
         heldRequests = { at: Date.now(), requests: answer.value };
       }
 
@@ -2066,13 +2091,13 @@ const createAppContext = (options: CreateAppOptions) => {
   };
 
   const findInCatalogue = async (query: string, kind: MediaRequestKind): Promise<UnstoodTitle[]> =>
-    kind === 'song'
+    kind === "song"
       ? []
       : isBookRequest(kind)
         ? await findBooksToAsk(query)
         : isMusicRequest(kind)
           ? (await searchMusicCatalogue(query, kind)).map(titleOfMusicHit)
-          : (await searchCatalogue(query, kind === 'film' ? 'movie' : 'tv')).map((match) => ({
+          : (await searchCatalogue(query, kind === "film" ? "movie" : "tv")).map((match) => ({
               kind,
               id: match.externalId,
               title: match.title,
@@ -2092,7 +2117,7 @@ const createAppContext = (options: CreateAppOptions) => {
    * @param isApproved - Whether the asker's ask approves it.
    */
   const sayOfAsk = (request: MediaRequest, isNew: boolean, isApproved: boolean): void => {
-    if (request.origin === 'monitored') {
+    if (request.origin === "monitored") {
       return;
     }
 
@@ -2101,7 +2126,7 @@ const createAppContext = (options: CreateAppOptions) => {
 
       if (isNew) {
         sayOfRequest({
-          event: 'requests.made',
+          event: "requests.made",
           data: {
             title: request.title,
             kind: request.kind,
@@ -2112,18 +2137,18 @@ const createAppContext = (options: CreateAppOptions) => {
         });
       }
 
-      if (isApproved && (isNew || request.approval === 'approved')) {
+      if (isApproved && (isNew || request.approval === "approved")) {
         sayOfRequest({
-          event: 'requests.approved',
+          event: "requests.approved",
           data: { title: request.title, approvedBy: null, request: described },
         });
       }
     })();
   };
 
-  const requestsForPlugins: PluginHost['requests'] = {
+  const requestsForPlugins: PluginHost["requests"] = {
     searchCatalogue: async (query, kind) => {
-      if (kind === 'track') {
+      if (kind === "track") {
         return [];
       }
 
@@ -2138,68 +2163,68 @@ const createAppContext = (options: CreateAppOptions) => {
         kind,
         title: title.title,
         year: title.year,
-        artist: kind === 'album' ? title.subtitle : null,
-        isInLibrary: title.standing.status === 'library',
-        isRequested: title.standing.status === 'requested',
+        artist: kind === "album" ? title.subtitle : null,
+        isInLibrary: title.standing.status === "library",
+        isRequested: title.standing.status === "requested",
       }));
     },
     create: async (profileId, hit) => {
       const accountId = (await profiles?.accountOf(profileId)) ?? null;
       const named = ((await listUsers?.()) ?? []).find((one) => one.id === accountId);
       const read = MediaRequestAskSchema.safeParse(
-        hit.kind === 'album'
-          ? { kind: 'album', musicBrainzId: hit.catalogueId }
+        hit.kind === "album"
+          ? { kind: "album", musicBrainzId: hit.catalogueId }
           : { kind: hit.kind, tmdbId: Number(hit.catalogueId) },
       );
 
-      if (hit.kind === 'track' || named === undefined || !read.success) {
-        return { status: 'refused' };
+      if (hit.kind === "track" || named === undefined || !read.success) {
+        return { status: "refused" };
       }
 
       const asker = askerFor({ id: named.id, name: named.name }, profileId);
       const profile = await profileForAsk(asker, read.data);
 
-      if (profile.kind === 'refused') {
+      if (profile.kind === "refused") {
         const why = whyRequestsCannotBeMadeNow(profile);
 
         if (why !== null) {
           throw why;
         }
 
-        return { status: 'refused' };
+        return { status: "refused" };
       }
 
       const drafted = await draftFor(asker, read.data, profile.profileId);
       const answer = await throughRequests(
         asker,
         (client) =>
-          drafted.kind === 'refused'
+          drafted.kind === "refused"
             ? Promise.resolve({
-                kind: 'refused' as const,
+                kind: "refused" as const,
                 status: drafted.status,
                 refusal: bodyOf(drafted),
               })
             : client.addRequest(drafted.draft),
-        [isMusicRequest(read.data.kind) ? 'requests.askMusic' : 'requests.ask'],
+        [isMusicRequest(read.data.kind) ? "requests.askMusic" : "requests.ask"],
       );
 
-      if (answer.kind !== 'answered') {
+      if (answer.kind !== "answered") {
         const why = whyRequestsCannotBeMadeNow(answer);
 
         if (why !== null) {
           throw why;
         }
 
-        return { status: 'refused' };
+        return { status: "refused" };
       }
 
       sayOfAsk(
         answer.value.request,
         answer.value.isNew,
-        drafted.kind === 'drafted' && drafted.draft.isApproved,
+        drafted.kind === "drafted" && drafted.draft.isApproved,
       );
 
-      return { status: answer.value.isNew ? 'made' : 'already' };
+      return { status: answer.value.isNew ? "made" : "already" };
     },
     missingAlbums: missingAlbumsForPlugins({
       accountOf: async (profileId) => (await profiles?.accountOf(profileId)) ?? null,
@@ -2221,7 +2246,7 @@ const createAppContext = (options: CreateAppOptions) => {
     settings,
     SERVER_VERSION,
     SERVER_COMMIT:
-      givenCommit === undefined || givenCommit === ''
+      givenCommit === undefined || givenCommit === ""
         ? commitThisIsRunning()
         : givenCommit.slice(0, 7),
     trustedOrigins,
@@ -2263,6 +2288,9 @@ const createAppContext = (options: CreateAppOptions) => {
     buckets,
     books,
     audiobookCatalogue,
+    chapterTitles,
+    onChaptersWanted,
+    canListenForChapters,
     bookDetails,
     titleMetadata,
     titleList,
@@ -2324,6 +2352,7 @@ const createAppContext = (options: CreateAppOptions) => {
     permissions,
     history,
     likeness,
+    onScreen,
     statistics,
     audit,
     recordAudit,
@@ -2403,8 +2432,11 @@ const createAppContext = (options: CreateAppOptions) => {
     demoAccounts,
     viewerOf,
     readActing,
+    isAChildsProfile,
     chosenProfiles,
     profileLimits,
+    screenTimeClock: screenTime?.clock,
+    episodesHeard,
     profileManagement,
     bookInReach,
     isOutOfReach,

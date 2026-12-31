@@ -10,6 +10,6 @@ const isDemoAccount = (
   account: { username?: string | null | undefined },
   demoAccounts: readonly string[],
 ): boolean =>
-  typeof account.username === 'string' && demoAccounts.includes(account.username.toLowerCase());
+  typeof account.username === "string" && demoAccounts.includes(account.username.toLowerCase());
 
 export { isDemoAccount };

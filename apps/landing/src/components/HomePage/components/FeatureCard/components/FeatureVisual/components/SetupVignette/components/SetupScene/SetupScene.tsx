@@ -1,6 +1,6 @@
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { SetupPicture } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SetupVignette/components/SetupPicture/SetupPicture';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { SetupPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SetupVignette/components/SetupPicture/SetupPicture";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
 
 const ACTS_AT = 50;
 
@@ -16,7 +16,7 @@ const SetupScene = () => {
 
   return (
     <AbsoluteFill>
-      <div className="absolute left-6 top-6" {...(isActed ? { 'data-acted': '' } : {})}>
+      <div className="absolute left-6 top-6" {...(isActed ? { "data-acted": "" } : {})}>
         <SetupPicture isOnLibraries={isActed} />
       </div>
 
@@ -34,6 +34,6 @@ const SetupScene = () => {
   );
 };
 
-SetupScene.displayName = 'SetupScene';
+SetupScene.displayName = "SetupScene";
 
 export { SetupScene };

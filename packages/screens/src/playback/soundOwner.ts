@@ -22,7 +22,7 @@ const announce = (): void => {
  * @returns How to give up the claim.
  */
 const claimSound = (tell: SoundListener): (() => void) => {
-  const id = Symbol('preview');
+  const id = Symbol("preview");
 
   claimants.push({ id, tell });
   announce();

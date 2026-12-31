@@ -1,5 +1,5 @@
-import { THE_SERVER_ADDRESS } from '@ValenceMobile/platform/THE_SERVER_ADDRESS';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import { THE_SERVER_ADDRESS } from "@ValenceMobile/platform/THE_SERVER_ADDRESS";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 /**
  * Where this phone has been told its Valence is, or nothing before anybody has said.

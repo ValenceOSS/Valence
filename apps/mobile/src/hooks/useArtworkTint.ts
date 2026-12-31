@@ -1,6 +1,6 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { usePictureTint } from '@ValenceMobile/hooks/usePictureTint';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { usePictureTint } from "@ValenceMobile/hooks/usePictureTint";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 
 /**
  * The colour a card about something is tinted with on a dark page, taken from its backdrop.
@@ -10,7 +10,7 @@ import { onThisServer } from '@ValenceMobile/platform/onThisServer';
  */
 const useArtworkTint = (mediaId: string | null): string | null =>
   usePictureTint(
-    mediaId === null ? null : onThisServer(artworkUrl(mediaId, 'backdrop', { size: 'small' })),
+    mediaId === null ? null : onThisServer(artworkUrl(mediaId, "backdrop", { size: "small" })),
   );
 
 export { useArtworkTint };

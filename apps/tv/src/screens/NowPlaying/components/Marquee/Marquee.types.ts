@@ -1,4 +1,4 @@
-import type { StyleProp, TextStyle } from 'react-native';
+import type { StyleProp, TextStyle } from "react-native";
 
 type MarqueeProps = {
   text: string;

@@ -1,16 +1,16 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from "@ValenceI18n/translateMessage";
 import {
   scanLibrary,
   resetLibrary,
   regenerateLibraryPreviews,
-} from '@ValenceClient/library/fetchLibrary';
-import { cancelJob, fetchRunningScans, runJob } from '@ValenceClient/admin/fetchAdmin';
-import { waitForScanCompletion } from '@ValenceClient/library/waitForScanCompletion';
-import type { ScanJob } from '@ValenceClient/library/fetchLibrary';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import { LIBRARY_PARTS_BY_KIND } from '@ValenceContracts/schemas/LibraryPart';
-import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
-import { randomId } from '@ValenceClient/platform/randomId';
+} from "@ValenceClient/library/fetchLibrary";
+import { cancelJob, fetchRunningScans, runJob } from "@ValenceClient/admin/fetchAdmin";
+import { waitForScanCompletion } from "@ValenceClient/library/waitForScanCompletion";
+import type { ScanJob } from "@ValenceClient/library/fetchLibrary";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import { LIBRARY_PARTS_BY_KIND } from "@ValenceContracts/schemas/LibraryPart";
+import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
+import { randomId } from "@ValenceClient/platform/randomId";
 
 type ScanEntry = {
   libraryId: string;
@@ -91,7 +91,7 @@ const getSnapshot = (): ScanSnapshot => snapshot;
  * @param libraryId - The library being worked on.
  * @param entry - What its job is doing.
  */
-const track = (key: string, entry: Omit<ScanEntry, 'isStopping'>) => {
+const track = (key: string, entry: Omit<ScanEntry, "isStopping">) => {
   progress = new Map(progress).set(key, { ...entry, isStopping: stopping.has(key) });
   notify();
 };
@@ -165,7 +165,7 @@ const runAndTrack = async (
       track(key, {
         libraryId,
         kind,
-        phase: found.phase === null ? null : sayAgain(found.phase),
+        phase: found.phase === null ? null : translateMessage(found.phase),
         item: found.item,
         processed: found.processed,
         total: found.total,
@@ -193,7 +193,7 @@ const resumeRunning = async (): Promise<void> => {
     running
       .filter((scan) => scan.libraryId !== null)
       .map(async (scan) => {
-        const libraryId = scan.libraryId ?? '';
+        const libraryId = scan.libraryId ?? "";
         const key = keyOf(libraryId, scan.kind);
 
         if (snapshot.progress.has(key)) {
@@ -203,7 +203,7 @@ const resumeRunning = async (): Promise<void> => {
         track(key, {
           libraryId,
           kind: scan.kind,
-          phase: scan.phase === null ? null : sayAgain(scan.phase),
+          phase: scan.phase === null ? null : translateMessage(scan.phase),
           item: scan.item,
           processed: scan.processed,
           total: scan.total,
@@ -215,7 +215,7 @@ const resumeRunning = async (): Promise<void> => {
             track(key, {
               libraryId,
               kind: scan.kind,
-              phase: found.phase === null ? null : sayAgain(found.phase),
+              phase: found.phase === null ? null : translateMessage(found.phase),
               item: found.item,
               processed: found.processed,
               total: found.total,
@@ -238,7 +238,7 @@ const resumeRunning = async (): Promise<void> => {
  * @param jobId - The job to follow.
  */
 const watchJob = (libraryId: string, kind: string, jobId: string): Promise<void> =>
-  runAndTrack(libraryId, kind, () => Promise.resolve({ jobId, state: 'queued' })).then(
+  runAndTrack(libraryId, kind, () => Promise.resolve({ jobId, state: "queued" })).then(
     () => undefined,
   );
 
@@ -252,7 +252,7 @@ const watchJob = (libraryId: string, kind: string, jobId: string): Promise<void>
  * @returns Whether the server took the scan.
  */
 const startScan = (libraryId: string, force = false): Promise<boolean> =>
-  runAndTrack(libraryId, force ? 'rescan' : 'scan', () => scanLibrary(libraryId, force));
+  runAndTrack(libraryId, force ? "rescan" : "scan", () => scanLibrary(libraryId, force));
 
 /**
  * Scans every library at once, re-probing every file. Tracked as one thing as well as per library, so
@@ -270,7 +270,7 @@ const startScanAll = async (libraries: readonly Library[]): Promise<boolean> => 
   try {
     const taken = await Promise.all(
       libraries.map((library) =>
-        runAndTrack(library.id, 'scan', () => scanLibrary(library.id, true, run)),
+        runAndTrack(library.id, "scan", () => scanLibrary(library.id, true, run)),
       ),
     );
 
@@ -293,7 +293,7 @@ const startResetAll = async (libraries: readonly Library[]): Promise<boolean> =>
 
   try {
     const taken = await Promise.all(
-      libraries.map((library) => runAndTrack(library.id, 'scan', () => resetLibrary(library.id))),
+      libraries.map((library) => runAndTrack(library.id, "scan", () => resetLibrary(library.id))),
     );
 
     return taken.every(Boolean);
@@ -310,7 +310,7 @@ const startResetAll = async (libraries: readonly Library[]): Promise<boolean> =>
  * @param libraryId - The library to regenerate previews for.
  */
 const startRegeneratePreviews = (libraryId: string): Promise<boolean> =>
-  runAndTrack(libraryId, 'regeneratePreviews', () => regenerateLibraryPreviews(libraryId));
+  runAndTrack(libraryId, "regeneratePreviews", () => regenerateLibraryPreviews(libraryId));
 
 /**
  * Starts a job by kind, as picked from the Work tab's registry, against one library or against the
@@ -390,7 +390,7 @@ const stopJobs = async (kind: string): Promise<boolean> => {
   );
   notify();
 
-  const answers = await Promise.all(running.map(([, entry]) => cancelJob(entry.jobId ?? '')));
+  const answers = await Promise.all(running.map(([, entry]) => cancelJob(entry.jobId ?? "")));
 
   return answers.every(Boolean);
 };

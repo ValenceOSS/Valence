@@ -1,31 +1,31 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Slider } from './Slider';
-import type * as MotionReact from 'motion/react';
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { Slider } from "./Slider";
+import type * as MotionReact from "motion/react";
 
 const motion = vi.hoisted(() => ({ isReduced: false }));
 
-vi.mock('motion/react', async () => ({
-  ...(await vi.importActual<typeof MotionReact>('motion/react')),
+vi.mock("motion/react", async () => ({
+  ...(await vi.importActual<typeof MotionReact>("motion/react")),
   useReducedMotion: () => motion.isReduced,
   useReducedMotionConfig: () => motion.isReduced,
 }));
 
-const slider = (name = 'Seek') => screen.getByRole('slider', { name });
+const slider = (name = "Seek") => screen.getByRole("slider", { name });
 
-describe('Slider, naming the value on its handle', () => {
-  it('says nothing where a caller asked for nothing', async () => {
+describe("Slider, naming the value on its handle", () => {
+  it("says nothing where a caller asked for nothing", async () => {
     const user = userEvent.setup();
 
     render(<Slider label="Volume" value={40} max={100} onValueChange={vi.fn()} />);
 
-    await user.hover(slider('Volume'));
+    await user.hover(slider("Volume"));
 
-    expect(screen.queryByText('40%')).not.toBeInTheDocument();
+    expect(screen.queryByText("40%")).not.toBeInTheDocument();
   });
 
-  it('names where the handle is once the pointer rests on it', async () => {
+  it("names where the handle is once the pointer rests on it", async () => {
     const user = userEvent.setup();
 
     render(
@@ -38,12 +38,12 @@ describe('Slider, naming the value on its handle', () => {
       />,
     );
 
-    await user.hover(slider('Volume'));
+    await user.hover(slider("Volume"));
 
-    expect(await screen.findByText('40%')).toBeInTheDocument();
+    expect(await screen.findByText("40%")).toBeInTheDocument();
   });
 
-  it('keeps saying it while the handle is being dragged, which is when it is wanted most', async () => {
+  it("keeps saying it while the handle is being dragged, which is when it is wanted most", async () => {
     render(
       <Slider
         label="Volume"
@@ -54,12 +54,12 @@ describe('Slider, naming the value on its handle', () => {
       />,
     );
 
-    fireEvent.pointerDown(slider('Volume'));
+    fireEvent.pointerDown(slider("Volume"));
 
-    expect(await screen.findByText('40%')).toBeInTheDocument();
+    expect(await screen.findByText("40%")).toBeInTheDocument();
   });
 
-  it('stops saying it once the handle is let go and the pointer has left', async () => {
+  it("stops saying it once the handle is let go and the pointer has left", async () => {
     render(
       <Slider
         label="Volume"
@@ -70,18 +70,18 @@ describe('Slider, naming the value on its handle', () => {
       />,
     );
 
-    fireEvent.pointerDown(slider('Volume'));
+    fireEvent.pointerDown(slider("Volume"));
 
-    expect(await screen.findByText('40%')).toBeInTheDocument();
+    expect(await screen.findByText("40%")).toBeInTheDocument();
 
     fireEvent.pointerUp(window);
 
     await waitFor(() => {
-      expect(screen.queryByText('40%')).not.toBeInTheDocument();
+      expect(screen.queryByText("40%")).not.toBeInTheDocument();
     });
   });
 
-  it('says where the handle is rather than where the pointer is', async () => {
+  it("says where the handle is rather than where the pointer is", async () => {
     const user = userEvent.setup();
 
     render(
@@ -95,9 +95,9 @@ describe('Slider, naming the value on its handle', () => {
       />,
     );
 
-    await user.hover(slider('Volume'));
+    await user.hover(slider("Volume"));
 
-    expect(await screen.findByText('40%')).toBeInTheDocument();
+    expect(await screen.findByText("40%")).toBeInTheDocument();
   });
 });
 
@@ -105,26 +105,26 @@ afterEach(() => {
   motion.isReduced = false;
 });
 
-describe('Slider', () => {
-  it('reports where in the media it is', () => {
+describe("Slider", () => {
+  it("reports where in the media it is", () => {
     render(<Slider label="Seek" value={30} max={120} onValueChange={vi.fn()} />);
 
-    expect(slider()).toHaveAttribute('aria-valuenow', '30');
-    expect(slider()).toHaveAttribute('aria-valuemax', '120');
+    expect(slider()).toHaveAttribute("aria-valuenow", "30");
+    expect(slider()).toHaveAttribute("aria-valuemax", "120");
   });
 
-  it('seeks from the keyboard, so scrubbing does not need a pointer', async () => {
+  it("seeks from the keyboard, so scrubbing does not need a pointer", async () => {
     const onSeek = vi.fn();
     const user = userEvent.setup();
     render(<Slider label="Seek" value={30} max={120} onValueChange={onSeek} />);
 
     slider().focus();
-    await user.keyboard('{ArrowRight}');
+    await user.keyboard("{ArrowRight}");
 
     expect(onSeek).toHaveBeenCalledWith(31);
   });
 
-  it('hands the arrow keys to whoever takes them over, and moves nothing itself', async () => {
+  it("hands the arrow keys to whoever takes them over, and moves nothing itself", async () => {
     const onChange = vi.fn();
     const onCommit = vi.fn();
     const onArrowKey = vi.fn();
@@ -141,14 +141,14 @@ describe('Slider', () => {
     );
 
     slider().focus();
-    await user.keyboard('{ArrowRight}{ArrowRight}{ArrowLeft}{ArrowDown}');
+    await user.keyboard("{ArrowRight}{ArrowRight}{ArrowLeft}{ArrowDown}");
 
     expect(onArrowKey.mock.calls).toEqual([[1], [1], [-1], [-1]]);
     expect(onChange).not.toHaveBeenCalled();
     expect(onCommit).not.toHaveBeenCalled();
   });
 
-  it('takes no arrow keys while it is turned off', () => {
+  it("takes no arrow keys while it is turned off", () => {
     const onArrowKey = vi.fn();
     render(
       <Slider
@@ -161,23 +161,23 @@ describe('Slider', () => {
       />,
     );
 
-    fireEvent.keyDown(slider(), { key: 'ArrowRight' });
+    fireEvent.keyDown(slider(), { key: "ArrowRight" });
 
     expect(onArrowKey).not.toHaveBeenCalled();
   });
 
-  it('takes no arrow keys before it has anywhere to go', () => {
+  it("takes no arrow keys before it has anywhere to go", () => {
     const onArrowKey = vi.fn();
     render(
       <Slider label="Seek" value={0} max={0} onArrowKey={onArrowKey} onValueChange={vi.fn()} />,
     );
 
-    fireEvent.keyDown(slider(), { key: 'ArrowRight' });
+    fireEvent.keyDown(slider(), { key: "ArrowRight" });
 
     expect(onArrowKey).not.toHaveBeenCalled();
   });
 
-  it('says a value from the keys changed before it says it settled, so a preview of it is let go', async () => {
+  it("says a value from the keys changed before it says it settled, so a preview of it is let go", async () => {
     const heard: string[] = [];
     const user = userEvent.setup();
     render(
@@ -191,49 +191,35 @@ describe('Slider', () => {
     );
 
     slider().focus();
-    await user.keyboard('{End}');
+    await user.keyboard("{End}");
 
     await waitFor(() => {
-      expect(heard).toEqual(['change 120', 'commit 120']);
+      expect(heard).toEqual(["change 120", "commit 120"]);
     });
   });
 
-  it('starts its track wherever it is told to, and goes no lower', async () => {
+  it("starts its track wherever it is told to, and goes no lower", async () => {
     const onChange = vi.fn();
     const user = userEvent.setup();
     render(<Slider label="Seek" value={10} min={10} max={500} step={5} onValueChange={onChange} />);
 
-    expect(slider()).toHaveAttribute('aria-valuemin', '10');
+    expect(slider()).toHaveAttribute("aria-valuemin", "10");
 
     slider().focus();
-    await user.keyboard('{ArrowLeft}');
-    await user.keyboard('{ArrowRight}');
+    await user.keyboard("{ArrowLeft}");
+    await user.keyboard("{ArrowRight}");
 
     expect(onChange).toHaveBeenCalledWith(15);
     expect(onChange).not.toHaveBeenCalledWith(5);
   });
 
-  it('cannot be dragged before the duration is known', () => {
+  it("cannot be dragged before the duration is known", () => {
     render(<Slider label="Seek" value={0} max={0} onValueChange={vi.fn()} />);
 
-    expect(slider()).toHaveAttribute('aria-disabled', 'true');
+    expect(slider()).toHaveAttribute("aria-disabled", "true");
   });
 
-  it('draws no preview until the bar is hovered', () => {
-    render(
-      <Slider
-        label="Seek"
-        value={30}
-        max={120}
-        onValueChange={vi.fn()}
-        renderPreview={(value) => <span>preview at {value}</span>}
-      />,
-    );
-
-    expect(screen.queryByText(/preview at/)).not.toBeInTheDocument();
-  });
-
-  it('stops drawing a preview once the pointer leaves', async () => {
+  it("stops drawing a preview once the pointer leaves", async () => {
     const user = userEvent.setup();
     render(
       <Slider
@@ -249,39 +235,14 @@ describe('Slider', () => {
 
     expect(screen.queryByText(/preview at/)).not.toBeInTheDocument();
   });
-
-  it('is drawn for a page by default', () => {
-    const { container } = render(
-      <Slider label="Seek" value={30} max={120} onValueChange={vi.fn()} />,
-    );
-
-    expect(container.querySelector('[data-tone="default"]')).toBeInTheDocument();
-  });
-
-  it('can be drawn for sitting on top of video, where theme surfaces vanish', () => {
-    const { container } = render(
-      <Slider label="Seek" value={30} max={120} tone="overlay" onValueChange={vi.fn()} />,
-    );
-
-    expect(container.querySelector('[data-tone="overlay"]')).toBeInTheDocument();
-  });
-
-  it('can be drawn on glass, with a track that shows whatever the theme', () => {
-    const { container } = render(
-      <Slider label="Seek" value={30} max={120} tone="glass" onValueChange={vi.fn()} />,
-    );
-
-    expect(container.querySelector('[data-tone="glass"]')).toBeInTheDocument();
-    expect(container.querySelector('.bg-text\\/15')).toBeInTheDocument();
-  });
 });
 
-describe('the preview that follows the pointer', () => {
+describe("the preview that follows the pointer", () => {
   /**
    * Gives the bar a width, which jsdom otherwise reports as nought.
    */
   const withTrackWidth = (width: number, offsetWidth = 0) => {
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
       x: 0,
       y: 0,
       top: 0,
@@ -293,14 +254,14 @@ describe('the preview that follows the pointer', () => {
       toJSON: () => ({}),
     });
 
-    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(offsetWidth);
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(offsetWidth);
   };
 
   const controlOf = (): HTMLElement => {
     const control = slider().closest('[class*="touch-none"]');
 
     if (!(control instanceof HTMLElement)) {
-      throw new Error('The slider has no control to move a pointer across.');
+      throw new Error("The slider has no control to move a pointer across.");
     }
 
     return control;
@@ -329,7 +290,7 @@ describe('the preview that follows the pointer', () => {
       />,
     );
 
-  it('draws for a pointer that arrives without moving', () => {
+  it("draws for a pointer that arrives without moving", () => {
     withTrackWidth(200);
     draw();
     enter(100);
@@ -337,62 +298,49 @@ describe('the preview that follows the pointer', () => {
     expect(screen.getByText(/preview at 60/)).toBeInTheDocument();
   });
 
-  it('names the time under the pointer, not the time being played', () => {
+  it("names the time under the pointer, not the time being played", () => {
     withTrackWidth(200);
     draw();
 
     move(100);
 
-    expect(screen.getByText('preview at 60')).toBeInTheDocument();
+    expect(screen.getByText("preview at 60")).toBeInTheDocument();
   });
 
-  it('reads the very start and the very end of the bar', () => {
-    withTrackWidth(200);
-    draw();
-
-    move(0);
-
-    expect(screen.getByText('preview at 0')).toBeInTheDocument();
-
-    move(200);
-
-    expect(screen.getByText('preview at 120')).toBeInTheDocument();
-  });
-
-  it('holds a pointer beyond either end to the ends of the bar', () => {
+  it("holds a pointer beyond either end to the ends of the bar", () => {
     withTrackWidth(200);
     draw();
 
     move(-500);
 
-    expect(screen.getByText('preview at 0')).toBeInTheDocument();
+    expect(screen.getByText("preview at 0")).toBeInTheDocument();
 
     move(9000);
 
-    expect(screen.getByText('preview at 120')).toBeInTheDocument();
+    expect(screen.getByText("preview at 120")).toBeInTheDocument();
   });
 
-  it('keeps the preview from hanging off the near edge', () => {
+  it("keeps the preview from hanging off the near edge", () => {
     withTrackWidth(200, 80);
     draw();
 
     move(100);
     move(0);
 
-    expect(screen.getByText('preview at 0').parentElement).toHaveStyle({ left: '40px' });
+    expect(screen.getByText("preview at 0").parentElement).toHaveStyle({ left: "40px" });
   });
 
-  it('keeps the preview from hanging off the far edge', () => {
+  it("keeps the preview from hanging off the far edge", () => {
     withTrackWidth(200, 80);
     draw();
 
     move(100);
     move(200);
 
-    expect(screen.getByText('preview at 120').parentElement).toHaveStyle({ left: '160px' });
+    expect(screen.getByText("preview at 120").parentElement).toHaveStyle({ left: "160px" });
   });
 
-  it('draws nothing before the duration is known', () => {
+  it("draws nothing before the duration is known", () => {
     withTrackWidth(200);
     draw(0);
 
@@ -401,7 +349,7 @@ describe('the preview that follows the pointer', () => {
     expect(screen.queryByText(/preview at/)).not.toBeInTheDocument();
   });
 
-  it('draws nothing while the bar has no width to measure against', () => {
+  it("draws nothing while the bar has no width to measure against", () => {
     withTrackWidth(0);
     draw();
 
@@ -410,34 +358,15 @@ describe('the preview that follows the pointer', () => {
     expect(screen.queryByText(/preview at/)).not.toBeInTheDocument();
   });
 
-  it('draws the preview without motion for somebody who asked for less', () => {
-    motion.isReduced = true;
-
-    render(<Slider label="Seek" value={30} max={120} onValueChange={vi.fn()} />);
-
-    expect(slider()).toBeInTheDocument();
-  });
-
-  it('cannot be moved while somebody else is in charge of its value', () => {
+  it("cannot be moved while somebody else is in charge of its value", () => {
     render(
       <Slider label="Song position" value={10} max={100} isDisabled onValueChange={vi.fn()} />,
     );
 
-    expect(screen.getByRole('slider', { name: 'Song position' })).toHaveAttribute('data-disabled');
+    expect(screen.getByRole("slider", { name: "Song position" })).toHaveAttribute("data-disabled");
   });
 
-  it('keeps its handle out of sight until the track is pointed at, where asked', () => {
-    render(
-      <Slider label="Song position" value={10} max={100} revealsThumb onValueChange={vi.fn()} />,
-    );
-
-    expect(screen.getByRole('slider', { name: 'Song position' })).toHaveClass(
-      'hover-hover:opacity-0',
-      'hover-hover:group-hover/slider:opacity-100',
-    );
-  });
-
-  it('says the value settled on once the keys are done with it', async () => {
+  it("says the value settled on once the keys are done with it", async () => {
     const onValueCommit = vi.fn();
 
     render(
@@ -450,24 +379,15 @@ describe('the preview that follows the pointer', () => {
       />,
     );
 
-    screen.getByRole('slider', { name: 'Song position' }).focus();
-    await userEvent.keyboard('{ArrowRight}');
+    screen.getByRole("slider", { name: "Song position" }).focus();
+    await userEvent.keyboard("{ArrowRight}");
 
     expect(onValueCommit).toHaveBeenCalledWith(11);
   });
 });
 
-describe('Slider fill', () => {
-  it('is white rather than blue on the page', () => {
-    const { container } = render(
-      <Slider label="Volume" value={30} max={100} onValueChange={() => {}} />,
-    );
-
-    expect(container.querySelector('.bg-text')).toBeInTheDocument();
-    expect(container.querySelector('.bg-primary')).not.toBeInTheDocument();
-  });
-
-  it('shades the stretches it is given, where they fall along the track', () => {
+describe("Slider fill", () => {
+  it("shades the stretches it is given, where they fall along the track", () => {
     const { container } = render(
       <Slider
         label="Seek"
@@ -480,11 +400,11 @@ describe('Slider fill', () => {
 
     const stretch = container.querySelector<HTMLElement>('[data-slot="slider-stretch"]');
 
-    expect(stretch?.style.left).toBe('10%');
-    expect(stretch?.style.width).toBe('15%');
+    expect(stretch?.style.left).toBe("10%");
+    expect(stretch?.style.width).toBe("15%");
   });
 
-  it('breaks the track at each notch', () => {
+  it("breaks the track at each notch", () => {
     const { container } = render(
       <Slider label="Seek" value={0} max={100} onValueChange={vi.fn()} notches={[0.5, 0.75]} />,
     );

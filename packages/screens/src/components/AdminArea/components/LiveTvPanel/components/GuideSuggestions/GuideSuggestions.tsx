@@ -1,29 +1,28 @@
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { say } from '@ValenceI18n/say';
-import type { GuideSuggestionsProps } from './GuideSuggestions.types';
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { t } from "@ValenceI18n/t";
+import type { GuideSuggestionsProps } from "./GuideSuggestions.types";
 
 const SUGGESTED = [
   {
-    id: 'epgPw',
-    label: say('screens.adminArea.liveTvPanel.ukGuideEpgPw'),
-    address: 'https://epg.pw/xmltv/epg_GB.xml',
+    id: "epgPw",
+    label: t("screens.adminArea.liveTvPanel.ukGuideEpgPw"),
+    address: "https://epg.pw/xmltv/epg_GB.xml",
   },
   {
-    id: 'epgShare',
-    label: say('screens.adminArea.liveTvPanel.ukGuideEpgShare'),
-    address: 'https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz',
+    id: "epgShare",
+    label: t("screens.adminArea.liveTvPanel.ukGuideEpgShare"),
+    address: "https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz",
   },
   {
-    id: 'samsung',
-    label: say('screens.adminArea.liveTvPanel.samsungTvPlusGuide'),
-    address: 'https://i.mjh.nz/SamsungTVPlus/all.xml.gz',
+    id: "samsung",
+    label: t("screens.adminArea.liveTvPanel.samsungTvPlusGuide"),
+    address: "https://i.mjh.nz/SamsungTVPlus/all.xml.gz",
   },
   {
-    id: 'pluto',
-    label: say('screens.adminArea.liveTvPanel.plutoTvGuide'),
-    address: 'https://i.mjh.nz/PlutoTV/us.xml.gz',
+    id: "pluto",
+    label: t("screens.adminArea.liveTvPanel.plutoTvGuide"),
+    address: "https://i.mjh.nz/PlutoTV/us.xml.gz",
   },
 ] as const;
 
@@ -37,21 +36,20 @@ const SUGGESTED = [
  */
 const GuideSuggestions = ({ chosen, onAdd }: GuideSuggestionsProps) => (
   <div className="flex flex-col gap-2">
-    <span className="text-xs text-text-muted">
-      {say('screens.adminArea.liveTvPanel.freeGuidesThatCoverManyChannels')}
+    <span className="text-xs text-muted">
+      {t("screens.adminArea.liveTvPanel.freeGuidesThatCoverManyChannels")}
     </span>
     <span className="flex flex-wrap gap-1.5">
       {SUGGESTED.filter((guide) => !chosen.includes(guide.address)).map((guide) => (
         <Button
           key={guide.id}
-          variant="soft"
+          variant="secondary"
           size="xs"
-          isPill
+          icon={PlusIcon}
           onClick={() => {
             onAdd(guide.address);
           }}
         >
-          <Icon of={PlusIcon} size={12} />
           {guide.label}
         </Button>
       ))}
@@ -59,6 +57,6 @@ const GuideSuggestions = ({ chosen, onAdd }: GuideSuggestionsProps) => (
   </div>
 );
 
-GuideSuggestions.displayName = 'GuideSuggestions';
+GuideSuggestions.displayName = "GuideSuggestions";
 
 export { GuideSuggestions };

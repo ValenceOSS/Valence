@@ -1,11 +1,11 @@
-import { queryTitleOf } from '@ValenceRequests/mediaRequests/queryTitleOf';
-import type { AnimeFacts } from '@ValenceContracts/schemas/Anime';
-import type { ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { PlannedSearch } from '@ValenceRequests/mediaRequests/planSearches';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { queryTitleOf } from "@ValenceRequests/mediaRequests/queryTitleOf";
+import type { AnimeFacts } from "@ValenceContracts/schemas/Anime";
+import type { ReleaseSearch } from "@ValenceContracts/schemas/Indexer";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { PlannedSearch } from "@ValenceRequests/mediaRequests/planSearches";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
-type Plannable = Pick<RequestItemRecord, 'id' | 'season' | 'episode' | 'airDate' | 'title'>;
+type Plannable = Pick<RequestItemRecord, "id" | "season" | "episode" | "airDate" | "title">;
 
 const MOST_NAMES = 3;
 
@@ -15,7 +15,7 @@ const MOST_NAMES = 3;
  * @param number - The number.
  * @returns It, padded.
  */
-const padded = (number: number): string => number.toString().padStart(2, '0');
+const padded = (number: number): string => number.toString().padStart(2, "0");
 
 /**
  * Every name worth searching for, once each and safe to search with, the first that are given
@@ -30,7 +30,7 @@ const searchable = (names: readonly (string | null | undefined)[]): string[] => 
     names
       .filter((name): name is string => name !== null && name !== undefined)
       .map(queryTitleOf)
-      .filter((name) => name !== ''),
+      .filter((name) => name !== ""),
   ),
 ];
 
@@ -55,7 +55,7 @@ const searchable = (names: readonly (string | null | undefined)[]): string[] => 
  * @returns The searches, each with what it is for and the names to ask by.
  */
 const planAnimeSearches = (
-  request: Pick<MediaRequestRecord, 'title' | 'aliases' | 'tmdbId' | 'tvdbId' | 'imdbId'>,
+  request: Pick<MediaRequestRecord, "title" | "aliases" | "tmdbId" | "tvdbId" | "imdbId">,
   anime: AnimeFacts,
   items: readonly Plannable[],
   wanted: readonly Plannable[],
@@ -83,7 +83,7 @@ const planAnimeSearches = (
       ? []
       : [
           {
-            search: { query: main, mode: 'tv', season: item.season, episode: item.episode, ...ids },
+            search: { query: main, mode: "tv", season: item.season, episode: item.episode, ...ids },
             itemIds: [item.id],
             queries: shown,
           },
@@ -119,7 +119,7 @@ const planAnimeSearches = (
         ...(place !== -1 && place + 1 < 10 ? [`${courName} ${(place + 1).toString()}`] : []),
         ...(absolute !== null && absolute < 10 ? [`${main} ${absolute.toString()}`] : []),
       ];
-      const search: ReleaseSearch = { query: numbers[0] ?? main, mode: 'search' };
+      const search: ReleaseSearch = { query: numbers[0] ?? main, mode: "search" };
 
       return [
         ...(numbers.length === 0
@@ -137,7 +137,7 @@ const planAnimeSearches = (
     }
 
     const whole: PlannedSearch = {
-      search: { query: courName, mode: 'search' },
+      search: { query: courName, mode: "search" },
       itemIds: inCour.map((item) => item.id),
       queries: named,
     };
@@ -146,7 +146,7 @@ const planAnimeSearches = (
         ? []
         : [
             {
-              search: { query: main, mode: 'tv', season: cour.season, ...ids },
+              search: { query: main, mode: "tv", season: cour.season, ...ids },
               itemIds: whole.itemIds,
               queries: shown,
             },

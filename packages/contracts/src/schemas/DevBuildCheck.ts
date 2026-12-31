@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 
 const DevCommitSchema = z.object({
   sha: z.string(),
@@ -16,7 +16,7 @@ const DevBuildCheckSchema = z.object({
   isOffMain: z.boolean().default(false),
   behindBy: z.number().int().nonnegative(),
   commits: z.array(DevCommitSchema),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
 });
 
 type DevCommit = z.infer<typeof DevCommitSchema>;

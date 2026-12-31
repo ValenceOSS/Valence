@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
-import { StyleSheet } from 'react-native';
-import { useEventListener } from 'expo';
-import { useVideoPlayer, VideoView } from 'expo-video';
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
-import type { VideoSource } from 'expo-video';
-import type { AMovingFaceProps } from './AMovingFace.types';
+import { useEffect, useState } from "react";
+import { StyleSheet } from "react-native";
+import { useEventListener } from "expo";
+import { useVideoPlayer, VideoView } from "expo-video";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
+import type { VideoSource } from "expo-video";
+import type { AMovingFaceProps } from "./AMovingFace.types";
 
 const styles = StyleSheet.create({
-  fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
 });
 
 /**
@@ -40,11 +40,11 @@ const AMovingFace = ({ uri }: AMovingFaceProps) => {
     ready.loop = true;
   });
 
-  useEventListener(player, 'sourceLoad', () => {
+  useEventListener(player, "sourceLoad", () => {
     player.play();
   });
-  useEventListener(player, 'statusChange', ({ status }) => {
-    if (status === 'error') {
+  useEventListener(player, "statusChange", ({ status }) => {
+    if (status === "error") {
       setIsBroken(true);
     }
   });
@@ -64,6 +64,6 @@ const AMovingFace = ({ uri }: AMovingFaceProps) => {
   );
 };
 
-AMovingFace.displayName = 'AMovingFace';
+AMovingFace.displayName = "AMovingFace";
 
 export { AMovingFace };

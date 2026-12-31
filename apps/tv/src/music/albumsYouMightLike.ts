@@ -1,4 +1,4 @@
-import type { MusicAlbum, MusicArtist } from '@ValenceContracts/schemas/Music';
+import type { MusicAlbum, MusicArtist } from "@ValenceContracts/schemas/Music";
 
 const FOR_THE_ARTIST = 3;
 
