@@ -1,4 +1,5 @@
 import * as Haptics from "expo-haptics";
+import { scrollTo } from "react-native-reanimated";
 import { act, render, userEvent, waitFor } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
@@ -17,6 +18,12 @@ import { AWhoIsWatching } from "@ValenceMobile/components/AWhoIsWatching/AWhoIsW
 jest.mock("@ValenceClient/profiles/chooseProfile", () => ({ chooseProfile: jest.fn() }));
 
 jest.mock("@ValenceClient/profiles/checkThePassword", () => ({ checkThePassword: jest.fn() }));
+
+jest.mock("react-native-reanimated", () => ({
+  __esModule: true,
+  ...jest.requireActual<object>("react-native-reanimated"),
+  scrollTo: jest.fn(),
+}));
 
 const chosen = jest.mocked(chooseProfile);
 
@@ -118,6 +125,7 @@ describe("AWhoIsWatching", () => {
 
     await userEvent.press(drawn.getByRole("button", { name: "Sam" }));
 
+    expect(scrollTo).toHaveBeenCalledTimes(1);
     expect(chosen).not.toHaveBeenCalled();
     expect(drawn.getByText(TITLE)).toBeTruthy();
   });
