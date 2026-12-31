@@ -1,8 +1,10 @@
+import { format } from "node:util";
+
 type TestHook = (run: () => void) => void;
 
 type Hooks = { beforeEach: TestHook; afterEach: TestHook };
 
-type Said = { level: 'error' | 'warn'; words: string };
+type Written = { level: "error" | "warn"; words: string };
 
 /**
  * Fails any test that writes to `console.error` or `console.warn`, other than what `expected`
@@ -17,40 +19,40 @@ type Said = { level: 'error' | 'warn'; words: string };
  */
 const failOnConsole = (
   { beforeEach, afterEach }: Hooks,
-  console: Pick<Console, 'error' | 'warn'>,
+  console: Pick<Console, "error" | "warn">,
   expected: readonly RegExp[] = [],
 ): void => {
-  const said: Said[] = [];
+  const written: Written[] = [];
   const realError = console.error;
   const realWarn = console.warn;
 
   const listen =
-    (level: Said['level'], print: Console['error']) =>
-    (...words: Parameters<Console['error']>) => {
-      const line = words.map(String).join(' ');
+    (level: Written["level"], print: Console["error"]) =>
+    (...words: Parameters<Console["error"]>) => {
+      const line = format(...words);
 
       if (!expected.some((pattern) => pattern.test(line))) {
-        said.push({ level, words: line });
+        written.push({ level, words: line });
       }
 
       print(...words);
     };
 
   beforeEach(() => {
-    said.length = 0;
-    console.error = listen('error', realError);
-    console.warn = listen('warn', realWarn);
+    written.length = 0;
+    console.error = listen("error", realError);
+    console.warn = listen("warn", realWarn);
   });
 
   afterEach(() => {
     console.error = realError;
     console.warn = realWarn;
 
-    if (said.length > 0) {
-      const lines = said.map(({ level, words }) => `console.${level}: ${words.split('\n')[0]}`);
+    if (written.length > 0) {
+      const lines = written.map(({ level, words }) => `console.${level}: ${words.split("\n")[0]}`);
 
-      said.length = 0;
-      throw new Error(`This test wrote to the console:\n${lines.join('\n')}`);
+      written.length = 0;
+      throw new Error(`This test wrote to the console:\n${lines.join("\n")}`);
     }
   });
 };
