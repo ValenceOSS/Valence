@@ -49,6 +49,7 @@ import type { Subject } from "@ValenceServer/visibility/subjectOfRequest";
 import type { Context, MiddlewareHandler } from "hono";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 import { createMemoryHiddenService } from "@ValenceServer/hiding/createMemoryHiddenService";
+import { createMemoryRecentSearchStore } from "@ValenceServer/recentSearches/createMemoryRecentSearchStore";
 import { createMemoryHomePreferences } from "@ValenceServer/home/createMemoryHomePreferences";
 import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
 import { createPresenceService } from "@ValenceServer/presence/PresenceService";
@@ -267,6 +268,7 @@ const createAppContext = (options: CreateAppOptions) => {
     podcasts,
     audiobookDiscovery,
     hiding = createMemoryHiddenService(),
+    recentSearches = createMemoryRecentSearchStore(),
     homePreferences = createMemoryHomePreferences(),
     ratings,
     shares,
@@ -2271,6 +2273,7 @@ const createAppContext = (options: CreateAppOptions) => {
     podcasts,
     audiobookDiscovery,
     hiding,
+    recentSearches,
     homePreferences,
     homeLeavesOutOf,
     ratings,

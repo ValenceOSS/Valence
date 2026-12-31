@@ -35,6 +35,8 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { ACard } from "@ValenceMobile/components/ACard/ACard";
 import { AMoodBackground } from "@ValenceMobile/components/AMoodBackground/AMoodBackground";
 import { TheSearchBox } from "@ValenceMobile/components/TheSearch/components/TheSearchBox/TheSearchBox";
+import type { ChosenSearch } from "@ValenceMobile/components/TheSearch/components/TheSearchBox/TheSearchBox.types";
+import { useRecentSearches } from "@ValenceClient/recentSearches/useRecentSearches";
 import { TheLiveTv } from "@ValenceMobile/components/TheLiveTv/TheLiveTv";
 import { useHasLiveChannels } from "@ValenceClient/live/useHasLiveChannels";
 import { LOCKUP } from "@ValenceMobile/theme/LOCKUP";
@@ -70,7 +72,7 @@ import type { ALight } from "@ValenceMobile/components/AMoodBackground/AMoodBack
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
 import type { Library, MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { Arrangement } from "@ValenceClient/library/browseArrangementPreference";
-import type { TheLibraryProps } from "./TheLibrary.types";
+import type { TheLibraryProps } from "@ValenceMobile/components/TheLibrary/TheLibrary.types";
 import { t } from "@ValenceI18n/t";
 import { useStockedKinds } from "@ValenceClient/library/useStockedKinds";
 import { AChoiceMenu } from "@ValenceMobile/components/AChoiceMenu/AChoiceMenu";
@@ -238,6 +240,11 @@ const TheLibrary = ({
   const [isBarAway, setIsBarAway] = useState(false);
   const [partsTall, setPartsTall] = useState(0);
   const [searchingFor, setSearchingFor] = useState("");
+  const [chosenSearch, setChosenSearch] = useState<ChosenSearch | null>(null);
+  const { remember: rememberSearch } = useRecentSearches();
+  const chooseSearch = useCallback((words: string) => {
+    setChosenSearch({ words });
+  }, []);
 
   usePluginThemeInStep();
   const isSearching = side === "search";
@@ -557,6 +564,8 @@ const TheLibrary = ({
             <TheSearchBox
               placeholder={t("common.filmsProgrammesPeople")}
               onSettle={setSearchingFor}
+              chosen={chosenSearch}
+              onSubmit={rememberSearch}
               isCapsule
               isShown={isSearching}
             />
@@ -727,8 +736,8 @@ const TheLibrary = ({
     [barTall],
   );
   const searchShown = useMemo(
-    () => searchPage?.(underTheBar, searchingFor, searchScrolled),
-    [searchPage, underTheBar, searchingFor, searchScrolled],
+    () => searchPage?.(underTheBar, searchingFor, searchScrolled, chooseSearch),
+    [searchPage, underTheBar, searchingFor, searchScrolled, chooseSearch],
   );
   const calendarShown = useMemo(
     () => calendarPage?.(underTheBar, calendarScrolled),

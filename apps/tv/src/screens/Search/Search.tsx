@@ -16,13 +16,16 @@ import { artistItem } from "@ValenceTv/music/artistItem";
 import { playlistItem } from "@ValenceTv/music/playlistItem";
 import { songItem } from "@ValenceTv/music/songItem";
 import { SystemSearch } from "@ValenceTv/components/SystemSearch/SystemSearch";
+import type { ChosenSearch } from "@ValenceTv/components/SystemSearch/SystemSearch.types";
+import { RecentSearches } from "@ValenceTv/screens/Search/components/RecentSearches/RecentSearches";
+import { useRecentSearches } from "@ValenceClient/recentSearches/useRecentSearches";
 import { useMayRequest } from "@ValenceTv/requests/useMayRequest";
 import { DiscoverPointer } from "@ValenceTv/screens/Search/components/DiscoverPointer/DiscoverPointer";
 import { DiscoverResults } from "@ValenceTv/screens/Search/components/DiscoverResults/DiscoverResults";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 import type { MusicItem } from "@ValenceTv/music/MusicItem";
-import type { SearchProps } from "./Search.types";
+import type { SearchProps } from "@ValenceTv/screens/Search/Search.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
@@ -95,6 +98,9 @@ const Search = ({
   const mayRequest = useMayRequest();
   const [discoveringFor, setDiscoveringFor] = useState<string | null>(null);
   const [cameBackFrom, setCameBackFrom] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<ChosenSearch | null>(null);
+  const recent = useRecentSearches();
+  const { remember } = recent;
 
   const found = useQuery({
     ...libraryQueries.across(watchable, { search: asked, limit: AT_MOST }),
@@ -144,10 +150,11 @@ const Search = ({
 
       if (at !== -1) {
         theMusicPlayer().play(songs, at, { source: { kind: "search", id: null, name: asked } });
+        remember(asked);
         onPlayedMusic();
       }
     },
-    [songs, asked, onPlayedMusic],
+    [songs, asked, remember, onPlayedMusic],
   );
 
   const items = useMemo(() => collapseToShows(found.data ?? []), [found.data]);
@@ -196,10 +203,33 @@ const Search = ({
     asked !== "" && !isLooking && items.length === 0 && lacking === 0 && !hasMusicFound;
   const failed = [found, music, films, shows].find((query) => query.isError);
 
+  /**
+   * Remembers what was searched for, now that something it found is being opened.
+   *
+   * @param open - What opens it.
+   * @returns The same, remembering first.
+   */
+  const opening =
+    <Given,>(open: (given: Given) => void) =>
+    (given: Given) => {
+      remember(asked);
+      open(given);
+    };
+
+  const chooseSearch = (words: string) => {
+    setTyped(words);
+    setChosen((last) => ({ words, at: (last?.at ?? 0) + 1 }));
+    remember(words);
+  };
+
   return (
     <SystemSearch
       placeholder={hasMusic ? t("tv.search.filmsShowsAndMusic") : t("common.filmsAndShows")}
       onChangeText={setTyped}
+      chosen={chosen}
+      onSubmit={() => {
+        remember(typed);
+      }}
       onResultsLayout={setRoom}
       upTo={upTo}
     >
@@ -223,6 +253,15 @@ const Search = ({
               contentContainerStyle={styles.inside}
               showsVerticalScrollIndicator={false}
             >
+              {asked === "" && typed === "" ? (
+                <RecentSearches
+                  searches={recent.searches}
+                  onChoose={chooseSearch}
+                  onForget={recent.forget}
+                  onClear={recent.clear}
+                />
+              ) : null}
+
               {asked === ""
                 ? shelves.map((shelf) => (
                     <CatalogueShelf
@@ -239,7 +278,7 @@ const Search = ({
                   asked={asked}
                   films={lackingFilms}
                   shows={lackingShows}
-                  onAsk={onAsk}
+                  onAsk={opening(onAsk)}
                   onBack={() => {
                     setDiscoveringFor(null);
                     setCameBackFrom(asked);
@@ -257,7 +296,7 @@ const Search = ({
                           media={media}
                           shape="poster"
                           {...(cardWidth === undefined ? {} : { width: cardWidth })}
-                          onPress={onOpen}
+                          onPress={opening(onOpen)}
                         />
                       ))}
                     </View>
@@ -276,7 +315,7 @@ const Search = ({
                       key={shelf.title}
                       title={shelf.title}
                       items={shelf.items}
-                      onOpen={onOpenMusic}
+                      onOpen={opening(onOpenMusic)}
                     />
                   ))}
 

@@ -14,9 +14,12 @@ import { TheDiscoverPointer } from "@ValenceMobile/components/TheSearch/componen
 import { TheDiscoverResults } from "@ValenceMobile/components/TheSearch/components/TheDiscoverResults/TheDiscoverResults";
 import { TheResults } from "@ValenceMobile/components/TheSearch/components/TheResults/TheResults";
 import { TheSearchBox } from "@ValenceMobile/components/TheSearch/components/TheSearchBox/TheSearchBox";
+import { TheRecentSearches } from "@ValenceMobile/components/TheSearch/components/TheRecentSearches/TheRecentSearches";
+import type { ChosenSearch } from "@ValenceMobile/components/TheSearch/components/TheSearchBox/TheSearchBox.types";
+import { useRecentSearches } from "@ValenceClient/recentSearches/useRecentSearches";
 import { TheBookResults } from "@ValenceMobile/components/TheSearch/components/TheBookResults/TheBookResults";
 import { TheMusicResults } from "@ValenceMobile/components/TheSearch/components/TheMusicResults/TheMusicResults";
-import type { TheSearchProps } from "./TheSearch.types";
+import type { TheSearchProps } from "@ValenceMobile/components/TheSearch/TheSearch.types";
 import { t } from "@ValenceI18n/t";
 
 const KINDS = [
@@ -52,6 +55,8 @@ const SIDES = [
  * @param onBook - Told which book to open, from what books matched.
  * @param searchingFor - What to look for, where the field it is typed in lives in a bar above rather
  *   than here — which leaves out this page's own title and field, and draws it over the page behind.
+ * @param onChooseSearch - Told which recent search was chosen, to put in the field where that lives
+ *   above.
  * @param header - What goes above the results, such as room for that bar.
  * @param onScrolled - Told whether it has been scrolled from its top.
  * @param onSeeAll - Told somebody wants the whole of one of Discover's lists, or everything a search
@@ -70,6 +75,7 @@ const TheSearch = ({
   onBook,
   searchingFor: typedAbove,
   header,
+  onChooseSearch,
   onScrolled,
   onSeeAll,
   side,
@@ -82,6 +88,31 @@ const TheSearch = ({
   const searchingFor = typedAbove ?? typedHere;
   const [kind, setKind] = useState<string>("everything");
   const [discoveringFor, setDiscoveringFor] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<ChosenSearch | null>(null);
+  const recent = useRecentSearches();
+
+  /**
+   * Remembers what was searched for, now that something it found is being opened.
+   *
+   * @param open - What opens it.
+   * @returns The same, remembering first.
+   */
+  const opening =
+    <Given extends string[]>(open: (...given: Given) => void) =>
+    (...given: Given) => {
+      recent.remember(searchingFor);
+      open(...given);
+    };
+
+  const chooseSearch = (words: string) => {
+    recent.remember(words);
+
+    if (isTypedAbove) {
+      onChooseSearch?.(words);
+    } else {
+      setChosen({ words });
+    }
+  };
   const howFarThrough = useMemo(() => {
     const howFar = byMediaId(watched.data ?? []);
 
@@ -120,9 +151,20 @@ const TheSearch = ({
               ...(hasBooks ? ["books"] : []),
             ].join(", ")}
             onSettle={setSearchingFor}
+            chosen={chosen}
+            onSubmit={recent.remember}
           />
         </>
       )}
+
+      {searchingFor === "" ? (
+        <TheRecentSearches
+          searches={recent.searches}
+          onChoose={chooseSearch}
+          onForget={recent.forget}
+          onClear={recent.clear}
+        />
+      ) : null}
 
       {searchingFor === "" ? (
         onAsk === null ? (
@@ -146,7 +188,7 @@ const TheSearch = ({
       ) : onAsk !== null && discoveringFor === searchingFor ? (
         <TheDiscoverResults
           asked={searchingFor}
-          onAsk={onAsk}
+          onAsk={opening(onAsk)}
           onBack={() => {
             setDiscoveringFor(null);
           }}
@@ -168,8 +210,8 @@ const TheSearch = ({
               kind={kind === "films" || kind === "shows" ? kind : null}
               libraryIds={watchable}
               howFarThrough={howFarThrough}
-              onLookAt={onLookAt}
-              onLookAtShow={onLookAtShow}
+              onLookAt={opening(onLookAt)}
+              onLookAtShow={opening(onLookAtShow)}
             />
           )}
 
@@ -177,14 +219,18 @@ const TheSearch = ({
             <TheMusicResults
               asked={searchingFor}
               isOnItsOwn={kind === "music"}
-              onAlbum={onAlbum}
-              onArtist={onArtist}
-              onPlaylist={onPlaylist}
+              onAlbum={opening(onAlbum)}
+              onArtist={opening(onArtist)}
+              onPlaylist={opening(onPlaylist)}
             />
           ) : null}
 
           {hasBooks && (kind === "everything" || kind === "books") ? (
-            <TheBookResults asked={searchingFor} isOnItsOwn={kind === "books"} onBook={onBook} />
+            <TheBookResults
+              asked={searchingFor}
+              isOnItsOwn={kind === "books"}
+              onBook={opening(onBook)}
+            />
           ) : null}
 
           {onAsk === null || kind === "music" || kind === "books" ? null : (

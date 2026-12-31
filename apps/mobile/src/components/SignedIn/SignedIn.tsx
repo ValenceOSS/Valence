@@ -106,7 +106,7 @@ import { useCarPlay } from "@ValenceMobile/carPlay/useCarPlay";
 import type { ReactNode } from "react";
 import type { Heard } from "@ValenceClient/books/heardLast";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
-import type { APage, SignedInProps } from "./SignedIn.types";
+import type { APage, SignedInProps } from "@ValenceMobile/components/SignedIn/SignedIn.types";
 import type { AStackedPage } from "@ValenceMobile/components/APageStack/APageStack.types";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import { t } from "@ValenceI18n/t";
@@ -856,8 +856,14 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
   );
 
   const searchPage = useCallback(
-    (header: ReactNode, searchingFor: string, onScrolled: (isScrolled: boolean) => void) => (
+    (
+      header: ReactNode,
+      searchingFor: string,
+      onScrolled: (isScrolled: boolean) => void,
+      onChooseSearch: (words: string) => void,
+    ) => (
       <TheSearch
+        onChooseSearch={onChooseSearch}
         header={header}
         searchingFor={searchingFor}
         onScrolled={onScrolled}

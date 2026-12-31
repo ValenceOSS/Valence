@@ -479,6 +479,23 @@ const favourite = mysqlTable(
   ],
 );
 
+const recentSearch = mysqlTable(
+  "recent_search",
+  {
+    id: identifier("id").primaryKey(),
+    profileId: identifier("profileId")
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: "cascade" }),
+    words: varchar("words", { length: 255 }).notNull(),
+    wordsKey: varchar("wordsKey", { length: 255 }).notNull(),
+    searchedAt: moment("searchedAt").notNull(),
+  },
+  (table) => [
+    uniqueIndex("recent_search_profile_words_idx").on(table.profileId, table.wordsKey),
+    index("recent_search_profile_recent_idx").on(table.profileId, table.searchedAt),
+  ],
+);
+
 const rating = mysqlTable(
   "rating",
   {
@@ -2916,6 +2933,7 @@ export {
   watchProgress,
   continueWatchingDismissal,
   favourite,
+  recentSearch,
   liveChannel,
   liveFavourite,
   liveProgramme,

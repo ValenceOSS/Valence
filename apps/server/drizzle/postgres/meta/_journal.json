@@ -1443,6 +1443,13 @@
       "when": 1798637499207,
       "tag": "0205_who_is_on_screen",
       "breakpoints": true
+    },
+    {
+      "idx": 206,
+      "version": "7",
+      "when": 1798722862155,
+      "tag": "0206_profiles_remember_searches",
+      "breakpoints": true
     }
   ]
 }

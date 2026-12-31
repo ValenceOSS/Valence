@@ -187,7 +187,7 @@ import {
 } from "drizzle-orm";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
-import { createApp } from "./App";
+import { createApp } from "@ValenceServer/App";
 import { announceOnTheNetwork } from "@ValenceServer/discovery/announceOnTheNetwork";
 import { stopAnnouncingOnExit } from "@ValenceServer/discovery/stopAnnouncingOnExit";
 import { createRealtimeRegistry } from "@ValenceServer/realtime/createRealtimeRegistry";
@@ -511,6 +511,7 @@ import { measureBookPages } from "@ValenceServer/books/measureBookPages";
 import { detectLibrarySegments } from "@ValenceServer/segments/detectLibrarySegments";
 import { createDatabaseWatchProgressService } from "@ValenceServer/progress/createDatabaseWatchProgressService";
 import { createDatabaseFavouriteService } from "@ValenceServer/favourites/createDatabaseFavouriteService";
+import { createDatabaseRecentSearchStore } from "@ValenceServer/recentSearches/createDatabaseRecentSearchStore";
 import { createDatabaseRatingService } from "@ValenceServer/ratings/createDatabaseRatingService";
 import { createPluginMusic } from "@ValenceServer/plugins/host/createPluginMusic";
 import { createAppListening } from "@ValenceServer/music/apps/createAppListening";
@@ -7918,6 +7919,7 @@ const app = createApp({
   podcasts,
   audiobookDiscovery,
   hiding: createDatabaseHiddenService(db),
+  recentSearches: createDatabaseRecentSearchStore(db),
   homePreferences: createDatabaseHomePreferences(db),
   ratings: createDatabaseRatingService(db),
   shares: shareService,
