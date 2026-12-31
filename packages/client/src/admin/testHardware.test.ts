@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { testHardware } from "./testHardware";
+import { testHardware } from "@ValenceClient/admin/testHardware";
 
 const REPORT = {
   accel: "nvenc",

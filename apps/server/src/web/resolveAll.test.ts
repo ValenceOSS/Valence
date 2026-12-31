@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveAll } from "./resolveAll";
+import { resolveAll } from "@ValenceServer/web/resolveAll";
 
 describe("resolveAll", () => {
   it("answers a number as itself", async () => {

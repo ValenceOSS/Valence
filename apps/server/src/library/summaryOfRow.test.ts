@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { summaryOfRow } from "./summaryOfRow";
+import { summaryOfRow } from "@ValenceServer/library/summaryOfRow";
 
 const ROW = {
   id: "matrix",

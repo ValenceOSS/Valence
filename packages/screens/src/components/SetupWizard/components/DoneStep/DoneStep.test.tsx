@@ -1,8 +1,8 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { DoneStep } from "./DoneStep";
-import type { DoneStepProps } from "./DoneStep.types";
+import { DoneStep } from "@ValenceScreens/components/SetupWizard/components/DoneStep/DoneStep";
+import type { DoneStepProps } from "@ValenceScreens/components/SetupWizard/components/DoneStep/DoneStep.types";
 
 const renderDone = (props: Partial<DoneStepProps> = {}) =>
   render(
@@ -19,6 +19,13 @@ const renderDone = (props: Partial<DoneStepProps> = {}) =>
   );
 
 describe("DoneStep", () => {
+  it("says they are all set", () => {
+    renderDone();
+
+    expect(screen.getByText("Welcome to Valence")).toBeInTheDocument();
+    expect(screen.getByText(/You’re all set/)).toBeInTheDocument();
+  });
+
   it("lists everything this visit set up", () => {
     renderDone();
 

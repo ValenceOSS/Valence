@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { QualityProfileDraftSchema } from "@ValenceContracts/schemas/QualityProfile";
 import { aScratchDatabase } from "#dialect/aScratchDatabase";
-import { createDatabaseProfileStore } from "./createDatabaseProfileStore";
+import { createDatabaseProfileStore } from "@ValenceRequests/profiles/createDatabaseProfileStore";
 import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 
 const HD: QualityProfile = {

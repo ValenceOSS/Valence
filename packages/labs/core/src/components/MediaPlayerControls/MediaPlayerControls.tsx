@@ -14,9 +14,9 @@ import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { minutesLeft } from "@ValenceLabs/core/components/ProgrammeGuide/minutesLeft";
 import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { MEDIA_PLAYER_LABELS } from "./MEDIA_PLAYER_LABELS";
-import { JUMP_KEYS } from "./JUMP_KEYS";
-import type { MediaPlayerControlsProps } from "./MediaPlayerControls.types";
+import { MEDIA_PLAYER_LABELS } from "@ValenceLabs/core/components/MediaPlayerControls/MEDIA_PLAYER_LABELS";
+import { JUMP_KEYS } from "@ValenceLabs/core/components/MediaPlayerControls/JUMP_KEYS";
+import type { MediaPlayerControlsProps } from "@ValenceLabs/core/components/MediaPlayerControls/MediaPlayerControls.types";
 
 /** The bar along a player's foot: where it is and a way through it, marked at each chapter and shaded over stretches such as the intro, then play, a jump either way, the sound, the time, the chapter and full screen, with the caller's own controls before full screen. */
 const MediaPlayerControls = ({

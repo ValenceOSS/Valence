@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { narrationOfSeriesBook } from "./narrationOfSeriesBook";
+import { narrationOfSeriesBook } from "@ValenceRequests/mediaRequests/narrationOfSeriesBook";
 
 const narration = (asin: string, narrators: string[]) => ({
   asin,

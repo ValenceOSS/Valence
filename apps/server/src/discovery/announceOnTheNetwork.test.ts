@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { announceOnTheNetwork, nameOnTheNetwork } from "./announceOnTheNetwork";
-import type { Announcer } from "./announceOnTheNetwork";
+import {
+  announceOnTheNetwork,
+  nameOnTheNetwork,
+} from "@ValenceServer/discovery/announceOnTheNetwork";
+import type { Announcer } from "@ValenceServer/discovery/announceOnTheNetwork";
 
 type Heard = {
   announcer: Announcer;

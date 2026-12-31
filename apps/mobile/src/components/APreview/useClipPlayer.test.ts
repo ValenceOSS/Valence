@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react-native";
 import { theFakePlayer } from "@ValenceMobile/testing/theFakePlayer";
-import { useClipPlayer } from "./useClipPlayer";
+import { useClipPlayer } from "@ValenceMobile/components/APreview/useClipPlayer";
 
 describe("useClipPlayer", () => {
   it("makes one player, holding nothing until a clip is loaded into it", async () => {

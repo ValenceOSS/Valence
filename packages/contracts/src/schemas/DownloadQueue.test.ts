@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DownloadRemovalSchema, ReleaseSendSchema } from "./DownloadQueue";
+import { DownloadRemovalSchema, ReleaseSendSchema } from "@ValenceContracts/schemas/DownloadQueue";
 
 describe("ReleaseSendSchema", () => {
   it("takes a release without its size", () => {

@@ -314,7 +314,7 @@ const uiCatalogueContent = (): Plugin => ({
     }
 
     const tool = UiCatalogueToolSchema.parse(
-      await tsImport("./src/uiCatalogue/buildUiCatalogue.ts", import.meta.url),
+      await tsImport("@ValenceLanding/uiCatalogue/buildUiCatalogue.ts", import.meta.url),
     );
 
     return `export default ${JSON.stringify(UiCatalogueSchema.parse(tool.buildUiCatalogue(REPOSITORY_ROOT)))};`;
@@ -333,7 +333,7 @@ const landingSitemapFile = (): Plugin => ({
 
   generateBundle: async function generateBundle() {
     const tool = LandingSitemapToolSchema.parse(
-      await tsImport("./src/content/landingSitemap.ts", import.meta.url),
+      await tsImport("@ValenceLanding/content/landingSitemap.ts", import.meta.url),
     );
 
     this.emitFile({ type: "asset", fileName: "sitemap.xml", source: tool.landingSitemap() });

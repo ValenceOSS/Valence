@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inkFor } from "./inkFor";
+import { inkFor } from "@ValenceClient/library/inkFor";
 
 describe("inkFor", () => {
   it("writes dark on a light colour", () => {

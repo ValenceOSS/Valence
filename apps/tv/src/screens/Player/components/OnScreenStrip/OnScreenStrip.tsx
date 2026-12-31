@@ -4,7 +4,7 @@ import { CastPortrait } from "@ValenceTv/components/CastRow/components/CastPortr
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
-import type { OnScreenStripProps } from "./OnScreenStrip.types";
+import type { OnScreenStripProps } from "@ValenceTv/screens/Player/components/OnScreenStrip/OnScreenStrip.types";
 
 const AT_MOST = 5;
 

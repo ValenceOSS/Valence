@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blockHasLapsed } from "./blockHasLapsed";
+import { blockHasLapsed } from "@ValenceRequests/mediaRequests/blockHasLapsed";
 
 const NOW = new Date("2026-11-09T12:00:00.000Z");
 

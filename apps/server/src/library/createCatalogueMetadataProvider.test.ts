@@ -5,10 +5,10 @@ import {
   readYear,
   imageUrl,
   normalizeTitle,
-} from "./createCatalogueMetadataProvider";
-import type { Fetcher } from "./createCatalogueMetadataProvider";
+} from "@ValenceServer/library/createCatalogueMetadataProvider";
+import type { Fetcher } from "@ValenceServer/library/createCatalogueMetadataProvider";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
-import type { MediaFacts } from "./MetadataProvider";
+import type { MediaFacts } from "@ValenceServer/library/MetadataProvider";
 import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 

@@ -10,7 +10,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
-import type { CastRowProps } from "./CastRow.types";
+import type { CastRowProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePeople/components/CastRow/CastRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
-import { readDeezerPlaylist } from "./readDeezerPlaylist";
+import { readDeezerPlaylist } from "@ValenceServer/music/web/deezer/readDeezerPlaylist";
 
 const aWeb = (answer: JsonValue | null) => {
   const web = {

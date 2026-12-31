@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { PLAYBACK_MODES } from "@ValenceContracts/functions/describePlaybackMode";
-import { ReasonCodeSchema } from "./PlaybackPlan";
+import { ReasonCodeSchema } from "@ValenceContracts/schemas/PlaybackPlan";
 
 const STATISTICS_RANGES = ["week", "month", "quarter", "year"] as const;
 

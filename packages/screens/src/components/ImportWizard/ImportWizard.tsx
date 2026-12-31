@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { CouldNotRead } from "@ValenceUI/CouldNotRead";
-import { Spinner } from "@ValenceUI/Spinner";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { fetchImportLibraries } from "@ValenceClient/imports/fetchImportLibraries";
 import { fetchImportStatus } from "@ValenceClient/imports/fetchImportStatus";
 import type {
@@ -10,15 +10,18 @@ import type {
   PathMapping,
 } from "@ValenceContracts/schemas/MediaImport";
 import { t } from "@ValenceI18n/t";
-import { ImportStep } from "./components/ImportStep/ImportStep";
-import { LibrariesStep } from "./components/LibrariesStep/LibrariesStep";
-import { PeopleStep } from "./components/PeopleStep/PeopleStep";
-import type { PeopleChoice } from "./components/PeopleStep/PeopleStep.types";
-import { PlanStep } from "./components/PlanStep/PlanStep";
-import { ArrImportStep } from "./components/ArrImportStep/ArrImportStep";
-import { SetupLinksStep } from "./components/SetupLinksStep/SetupLinksStep";
-import { SourceStep } from "./components/SourceStep/SourceStep";
-import type { ImportStepId, ImportWizardProps } from "./ImportWizard.types";
+import { ImportStep } from "@ValenceScreens/components/ImportWizard/components/ImportStep/ImportStep";
+import { LibrariesStep } from "@ValenceScreens/components/ImportWizard/components/LibrariesStep/LibrariesStep";
+import { PeopleStep } from "@ValenceScreens/components/ImportWizard/components/PeopleStep/PeopleStep";
+import type { PeopleChoice } from "@ValenceScreens/components/ImportWizard/components/PeopleStep/PeopleStep.types";
+import { PlanStep } from "@ValenceScreens/components/ImportWizard/components/PlanStep/PlanStep";
+import { ArrImportStep } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep";
+import { SetupLinksStep } from "@ValenceScreens/components/ImportWizard/components/SetupLinksStep/SetupLinksStep";
+import { SourceStep } from "@ValenceScreens/components/ImportWizard/components/SourceStep/SourceStep";
+import type {
+  ImportStepId,
+  ImportWizardProps,
+} from "@ValenceScreens/components/ImportWizard/ImportWizard.types";
 
 const STEPS: readonly ImportStepId[] = [
   "source",
@@ -100,8 +103,10 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
 
   if (problem !== null) {
     return (
-      <CouldNotRead
-        said={problem}
+      <ErrorState
+        size="section"
+        title={t("error.common.thatCouldNotBeDone")}
+        detail={problem}
         onTryAgain={() => {
           void read();
         }}
@@ -110,9 +115,7 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
   }
 
   if (status === null) {
-    return (
-      <Spinner isCentered size="sm" label={t("screens.importWizard.readingWhatIsConnected")} />
-    );
+    return <Spinner center="area" label={t("screens.importWizard.readingWhatIsConnected")} />;
   }
 
   const chooseSource = (chosen: MediaImportSource) => {
@@ -136,7 +139,7 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
       aria-label={t("screens.adminArea.adminSections.import")}
     >
       <header className="flex flex-col gap-1">
-        <span className="text-xs font-medium text-text-muted">
+        <span className="text-xs font-medium text-muted">
           {t("common.stepNumberOfTotal", {
             number: (STEPS.indexOf(step) + 1).toString(),
             total: STEPS.length.toString(),

@@ -5,7 +5,7 @@ import { heldCookies } from "@ValenceMobile/platform/heldCookies";
 import { useLookedUpPicture } from "@ValenceClient/music/useLookedUpPicture";
 import { isPictureHeld } from "@ValenceMobile/platform/isPictureHeld";
 import { useSayingWhenDrawn } from "@ValenceMobile/carrying/useSayingWhenDrawn";
-import type { ARemotePictureProps } from "./ARemotePicture.types";
+import type { ARemotePictureProps } from "@ValenceMobile/components/ARemotePicture/ARemotePicture.types";
 
 const FADES_IN_OVER = 120;
 

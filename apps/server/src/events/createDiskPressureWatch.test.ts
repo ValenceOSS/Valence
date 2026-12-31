@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createDiskPressureWatch } from "./createDiskPressureWatch";
+import { createDiskPressureWatch } from "@ValenceServer/events/createDiskPressureWatch";
 import type { DiskUse } from "@ValenceServer/maintenance/DiskUse";
 import type { Mock } from "vitest";
 

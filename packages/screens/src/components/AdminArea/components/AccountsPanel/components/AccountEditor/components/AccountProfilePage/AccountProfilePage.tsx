@@ -19,7 +19,7 @@ import { ColourRail } from "@ValenceScreens/components/ColourRail/ColourRail";
 import { isColouredByItsPicture } from "@ValenceContracts/functions/isColouredByItsPicture";
 import { useSettlingColour } from "@ValenceScreens/profiles/useSettlingColour";
 import { t } from "@ValenceI18n/t";
-import type { AccountProfilePageProps } from "./AccountProfilePage.types";
+import type { AccountProfilePageProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountProfilePage/AccountProfilePage.types";
 
 /**
  * Whether a Discord ID typed is one, or left empty for none.

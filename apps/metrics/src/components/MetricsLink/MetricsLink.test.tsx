@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { MetricsLink } from "./MetricsLink";
+import { MetricsLink } from "@ValenceMetrics/components/MetricsLink/MetricsLink";
 
 describe("MetricsLink", () => {
   it("links to a page of this site, and says when it is used", () => {

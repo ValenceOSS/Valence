@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { SharePanel } from "./SharePanel";
+import { SharePanel } from "@ValenceScreens/components/AccountArea/components/SharePanel/SharePanel";
 import type { Share } from "@ValenceContracts/schemas/Share";
 
 const fetchShares = vi.fn<() => Promise<Share[]>>();

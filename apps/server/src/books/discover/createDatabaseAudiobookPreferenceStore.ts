@@ -5,7 +5,7 @@ import { incoming } from "@ValenceDatabase/incoming";
 import { upsert } from "@ValenceDatabase/upsert";
 import { audiobookFollow, audiobookHidden, audiobookSeriesSeen } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { AudiobookPreferenceStore } from "./AudiobookPreferenceStore";
+import type { AudiobookPreferenceStore } from "@ValenceServer/books/discover/AudiobookPreferenceStore";
 
 /**
  * The series and authors each profile follows, the books, authors, narrators and genres it does not

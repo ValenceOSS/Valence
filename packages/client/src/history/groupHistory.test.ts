@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aViewing } from "@ValenceClient/testing/aViewing";
-import { groupHistory } from "./groupHistory";
+import { groupHistory } from "@ValenceClient/history/groupHistory";
 
 const episode = (id: string, at: string, seriesId: string | null = "series-1") =>
   aViewing({

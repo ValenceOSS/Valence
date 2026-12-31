@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { rankSubtitles } from "./rankSubtitles";
+import { rankSubtitles } from "@ValenceServer/subtitles/finding/rankSubtitles";
 import type { FoundSubtitle } from "@ValenceContracts/schemas/SubtitleFinding";
-import type { SubtitleVideo } from "./SubtitleVideo";
+import type { SubtitleVideo } from "@ValenceServer/subtitles/finding/SubtitleVideo";
 
 const EPISODE: SubtitleVideo = {
   kind: "episode",

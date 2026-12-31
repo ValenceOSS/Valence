@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { unlockToken } from "./unlockToken";
-import { unlockedLibraries } from "./unlockedLibraries";
+import { unlockToken } from "@ValenceServer/locks/unlockToken";
+import { unlockedLibraries } from "@ValenceServer/locks/unlockedLibraries";
 
 const SECRET = "server-secret";
 const LOCKS = { kids: { hash: "h1", relockMinutes: 60 } };

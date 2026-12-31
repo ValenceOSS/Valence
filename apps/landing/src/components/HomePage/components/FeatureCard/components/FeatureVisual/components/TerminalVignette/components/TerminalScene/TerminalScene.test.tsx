@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { Thumbnail } from "@remotion/player";
 import { describe, expect, it } from "vitest";
-import { TerminalScene } from "./TerminalScene";
+import { TerminalScene } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/TerminalVignette/components/TerminalScene/TerminalScene";
 
 /**
  * Draws the scene at one frame of it.

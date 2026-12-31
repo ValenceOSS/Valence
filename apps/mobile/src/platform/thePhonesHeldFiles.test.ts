@@ -8,7 +8,7 @@ import {
 } from "expo-file-system/legacy";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { thePhonesHeldFiles } from "./thePhonesHeldFiles";
+import { thePhonesHeldFiles } from "@ValenceMobile/platform/thePhonesHeldFiles";
 import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 type Progress = { totalBytesWritten: number; totalBytesExpectedToWrite: number };

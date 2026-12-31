@@ -3,7 +3,7 @@ import { aPersonOnScreen } from "@ValenceClient/testing/aPersonOnScreen";
 import { describe, expect, it, vi } from "vitest";
 import { aSongOnScreen } from "@ValenceClient/testing/aSongOnScreen";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { OnScreenStrip } from "./OnScreenStrip";
+import { OnScreenStrip } from "@ValenceScreens/components/VideoPlayer/components/OnScreenStrip/OnScreenStrip";
 
 describe("OnScreenStrip", () => {
   it("shows the song and the first few people, and keeps a press from the film beneath", async () => {

@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { PageNotFound } from "./PageNotFound";
+import { PageNotFound } from "@ValenceScreens/components/PageNotFound/PageNotFound";
 
 const render = (ui: ReactNode) =>
   draw(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>);

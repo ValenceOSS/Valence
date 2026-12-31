@@ -1,7 +1,7 @@
 import { waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useStars } from "./useStars";
+import { useStars } from "@ValenceClient/library/useStars";
 import type { Rating } from "@ValenceContracts/schemas/Rating";
 
 const fetchRatings = vi.fn<() => Promise<Rating[]>>();

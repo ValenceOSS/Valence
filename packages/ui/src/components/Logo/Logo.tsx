@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { LogoProps } from "./Logo.types";
+import type { LogoProps } from "@ValenceUI/Logo.types";
 
 const MARK = "/valence-logo.svg";
 

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { mediaItem, musicArtist, musicTrack, musicTrackArtist } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
-import { createDatabaseMusicStore } from "./createDatabaseMusicStore";
+import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 

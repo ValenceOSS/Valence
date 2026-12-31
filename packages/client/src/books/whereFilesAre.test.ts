@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whereFilesAre } from "./whereFilesAre";
+import { whereFilesAre } from "@ValenceClient/books/whereFilesAre";
 
 describe("whereFilesAre", () => {
   it("says nothing where nothing is known", () => {

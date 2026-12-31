@@ -8,7 +8,7 @@ vi.mock("electron", () => ({
 
 vi.mock("@ValenceDesktop/main/theServerAddress", () => ({ theServerAddress: () => "" }));
 
-const { showTheApplication } = await import("./showTheApplication");
+const { showTheApplication } = await import("@ValenceDesktop/main/showTheApplication");
 
 const aWindow = () => ({
   loadURL: vi.fn<(address: string) => Promise<void>>(() => Promise.resolve()),

@@ -1,7 +1,7 @@
 import { render, waitFor } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
-import { ACatalogueList } from "./ACatalogueList";
+import { ACatalogueList } from "@ValenceMobile/components/ACatalogueList/ACatalogueList";
 import type { ReactNode } from "react";
 import type { CataloguePage } from "@ValenceContracts/schemas/CatalogueTitle";
 

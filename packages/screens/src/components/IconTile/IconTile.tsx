@@ -1,7 +1,7 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { BrandGlyph } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
-import type { IconTileProps } from "./IconTile.types";
+import type { IconTileProps } from "@ValenceScreens/components/IconTile/IconTile.types";
 
 /**
  * The square an icon sits in at the start of a row that stands for a kind of thing — a library, a

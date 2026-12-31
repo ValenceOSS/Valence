@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RemoteRefusalSchema } from "./RemoteRefusalSchema";
+import { RemoteRefusalSchema } from "@ValenceSDK/remoteFiles/RemoteRefusalSchema";
 
 describe("RemoteRefusalSchema", () => {
   it("reads a reason, with no message where none was given", () => {

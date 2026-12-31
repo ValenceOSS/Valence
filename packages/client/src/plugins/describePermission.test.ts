@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describePermission } from "./describePermission";
+import { describePermission } from "@ValenceClient/plugins/describePermission";
 
 describe("describePermission", () => {
   it("says whether a plugin answers only signed-in apps or anybody at all", () => {

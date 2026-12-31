@@ -1,6 +1,6 @@
-import { AuthorAbout } from "./components/AuthorAbout/AuthorAbout";
-import { CatalogueBookRow } from "./components/CatalogueBookRow/CatalogueBookRow";
-import type { BookAboutSectionsProps } from "./BookAboutSections.types";
+import { AuthorAbout } from "@ValenceScreens/components/BookAboutSections/components/AuthorAbout/AuthorAbout";
+import { CatalogueBookRow } from "@ValenceScreens/components/BookAboutSections/components/CatalogueBookRow/CatalogueBookRow";
+import type { BookAboutSectionsProps } from "@ValenceScreens/components/BookAboutSections/BookAboutSections.types";
 import { t } from "@ValenceI18n/t";
 
 /**

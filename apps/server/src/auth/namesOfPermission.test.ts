@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { namesOfPermission } from "./namesOfPermission";
+import { namesOfPermission } from "@ValenceServer/auth/namesOfPermission";
 
 describe("namesOfPermission", () => {
   it("names its own name first, then every retired one that became it", () => {

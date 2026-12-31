@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { LoadChart } from "./LoadChart";
-import type { LoadReading } from "./LoadChart.types";
+import { LoadChart } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadChart/LoadChart";
+import type { LoadReading } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadChart/LoadChart.types";
 
 const reading = (at: number, cpu: number): LoadReading => ({
   atMs: at,

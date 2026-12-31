@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readPictureArea } from "./readPictureArea";
+import { readPictureArea } from "@ValenceClient/playback/readPictureArea";
 
 afterEach(() => {
   vi.unstubAllGlobals();

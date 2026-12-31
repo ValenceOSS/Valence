@@ -8,8 +8,8 @@ import { sha256Of } from "@ValenceSDK/package/sha256Of";
 import { verifySignature } from "@ValenceSDK/package/verifySignature";
 import { aPluginFolder } from "@ValenceSDK/testing/aPluginFolder";
 import { aTheme } from "@ValenceSDK/testing/aTheme";
-import { catalogueCommand } from "./catalogueCommand";
-import { packCommand } from "./packCommand";
+import { catalogueCommand } from "@ValenceSDK/cli/catalogueCommand";
+import { packCommand } from "@ValenceSDK/cli/packCommand";
 
 const keys = () => {
   const { privateKey, publicKey } = generateKeyPairSync("ed25519");

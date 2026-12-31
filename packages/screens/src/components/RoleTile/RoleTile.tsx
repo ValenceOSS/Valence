@@ -3,7 +3,7 @@ import {
   Users as UsersFilledIcon,
 } from "@keyline-icons/react/fill";
 import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
-import type { RoleTileProps } from "./RoleTile.types";
+import type { RoleTileProps } from "@ValenceScreens/components/RoleTile/RoleTile.types";
 
 /**
  * A role's mark wherever it is listed: a tile in its colour, wearing a shield for a role that holds

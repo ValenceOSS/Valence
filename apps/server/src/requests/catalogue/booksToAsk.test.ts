@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { booksToAsk } from "./booksToAsk";
+import { booksToAsk } from "@ValenceServer/requests/catalogue/booksToAsk";
 import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
 import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
 

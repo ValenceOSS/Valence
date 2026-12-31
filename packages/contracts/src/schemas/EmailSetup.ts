@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
-import { EmailSecuritySchema } from "./EmailSettings";
-import { EmailSendSchema } from "./EmailSend";
+import { EmailSecuritySchema } from "@ValenceContracts/schemas/EmailSettings";
+import { EmailSendSchema } from "@ValenceContracts/schemas/EmailSend";
 
 const EmailSetupSchema = z.object({
   isEnabled: z.boolean(),

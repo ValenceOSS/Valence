@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isCurlPull } from "./isCurlPull";
+import { isCurlPull } from "@ValenceCore/functions/isCurlPull";
 
 describe("isCurlPull", () => {
   it("waits until the pointer has moved a little way", () => {

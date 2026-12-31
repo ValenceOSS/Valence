@@ -5,7 +5,7 @@ import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/Dropdo
 import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
 import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
-import type { PanelCardChoiceProps } from "./PanelCardChoice.types";
+import type { PanelCardChoiceProps } from "@ValenceScreens/components/PanelCardChoice/PanelCardChoice.types";
 
 /**
  * A choice in the corner of a card between ways of showing what it holds, such as how far back a

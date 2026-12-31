@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { FramePictureDialog } from "./FramePictureDialog";
+import { FramePictureDialog } from "@ValenceScreens/components/FramePictureDialog/FramePictureDialog";
 
 Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => 100 });
 Object.defineProperty(HTMLElement.prototype, "clientHeight", {

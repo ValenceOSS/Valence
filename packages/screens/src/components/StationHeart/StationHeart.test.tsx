@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aRadioStation } from "@ValenceScreens/testing/aRadioStation";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { StationHeart } from "./StationHeart";
+import { StationHeart } from "@ValenceScreens/components/StationHeart/StationHeart";
 
 const favourite = vi.hoisted(() => vi.fn());
 

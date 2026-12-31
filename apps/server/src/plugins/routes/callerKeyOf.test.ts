@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { callerKeyOf } from "./callerKeyOf";
+import { callerKeyOf } from "@ValenceServer/plugins/routes/callerKeyOf";
 
 describe("callerKeyOf", () => {
   it("counts an IPv4 caller by its address, mapped or not", () => {

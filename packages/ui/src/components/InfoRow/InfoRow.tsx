@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { InfoRowProps } from "./InfoRow.types";
+import type { InfoRowProps } from "@ValenceUI/InfoRow.types";
 
 /**
  * One fact in an information card: what it is, quietly at the start, and its value at the far end,

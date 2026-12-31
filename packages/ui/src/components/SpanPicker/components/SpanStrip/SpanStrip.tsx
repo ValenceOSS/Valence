@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { Area, AreaChart, ResponsiveContainer, YAxis } from "recharts";
-import type { SpanStripProps } from "./SpanStrip.types";
+import type { SpanStripProps } from "@ValenceUI/SpanStrip.types";
 
 /**
  * Every reading drawn small and filled, behind the window a span picker moves over. Drawn again

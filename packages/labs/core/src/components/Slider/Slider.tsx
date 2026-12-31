@@ -1,15 +1,15 @@
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { useLayoutEffect, useRef, useState, type PointerEvent } from "react";
-import { liquidOutline } from "./liquidOutline";
-import { useSwell } from "./useSwell";
-import type { SliderProps } from "./Slider.types";
+import { liquidOutline } from "@ValenceLabs/core/components/Slider/liquidOutline";
+import { useSwell } from "@ValenceLabs/core/components/Slider/useSwell";
+import type { SliderProps } from "@ValenceLabs/core/components/Slider/Slider.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import "./slider.css";
-import { sliderFillStyles } from "./sliderFillStyles";
-import { sliderKnobStyles } from "./sliderKnobStyles";
-import { sliderStretchStyles } from "./sliderStretchStyles";
-import { sliderStyles } from "./sliderStyles";
-import { sliderTrackStyles } from "./sliderTrackStyles";
+import "@ValenceLabs/core/components/Slider/slider.css";
+import { sliderFillStyles } from "@ValenceLabs/core/components/Slider/sliderFillStyles";
+import { sliderKnobStyles } from "@ValenceLabs/core/components/Slider/sliderKnobStyles";
+import { sliderStretchStyles } from "@ValenceLabs/core/components/Slider/sliderStretchStyles";
+import { sliderStyles } from "@ValenceLabs/core/components/Slider/sliderStyles";
+import { sliderTrackStyles } from "@ValenceLabs/core/components/Slider/sliderTrackStyles";
 import { reduced } from "@ValenceLabs/core/animations/reduced";
 
 const GAP = 2;

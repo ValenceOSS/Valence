@@ -4,8 +4,8 @@ import {
   createFingerprintSegmentProvider,
   referencesIn,
   windowFor,
-} from "./createFingerprintSegmentProvider";
-import type { SegmentCandidate } from "./SegmentProvider";
+} from "@ValenceServer/segments/createFingerprintSegmentProvider";
+import type { SegmentCandidate } from "@ValenceServer/segments/SegmentProvider";
 import type {
   Fingerprint,
   MediaProbe,

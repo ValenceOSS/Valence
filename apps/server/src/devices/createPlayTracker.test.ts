@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPlayTracker } from "./createPlayTracker";
+import { createPlayTracker } from "@ValenceServer/devices/createPlayTracker";
 import type { PresenceEntry } from "@ValenceServer/presence/PresenceService";
 
 type Said = {

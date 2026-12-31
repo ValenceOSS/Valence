@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { followUpReading } from "./followUpReading";
+import { followUpReading } from "@ValenceServer/library/followUpReading";
 
 const aLibrary = () => {
   const asked: string[] = [];

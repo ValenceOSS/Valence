@@ -2,7 +2,7 @@ import { chmod, mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createMediaFileSystem } from "./createMediaFileSystem";
+import { createMediaFileSystem } from "@ValenceServer/library/createMediaFileSystem";
 
 const REAL = "a real film";
 

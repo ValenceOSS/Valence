@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameOfViewer } from "./nameOfViewer";
+import { nameOfViewer } from "@ValenceServer/webhooks/nameOfViewer";
 
 describe("nameOfViewer", () => {
   it("names the profile and the household it belongs to", () => {

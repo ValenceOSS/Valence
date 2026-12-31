@@ -6,13 +6,13 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { useWidthMorph } from "@ValenceLabs/core/components/Button/useWidthMorph";
 import { useInputGroup } from "@ValenceLabs/core/components/InputGroup/useInputGroup";
 import { inputGroupStyles } from "@ValenceLabs/core/components/InputGroup/inputGroupStyles";
-import { accepts } from "./accepts";
+import { accepts } from "@ValenceLabs/core/components/FileInput/accepts";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
-import { filesOf } from "./filesOf";
-import type { FileInputProps } from "./FileInput.types";
+import { filesOf } from "@ValenceLabs/core/components/FileInput/filesOf";
+import type { FileInputProps } from "@ValenceLabs/core/components/FileInput/FileInput.types";
 import "@ValenceLabs/core/components/Button/button.css";
 import "@ValenceLabs/core/components/Input/input.css";
-import "./file-input.css";
+import "@ValenceLabs/core/components/FileInput/file-input.css";
 import { buttonStyles } from "@ValenceLabs/core/components/Button/buttonStyles";
 import { ButtonSpinner } from "@ValenceLabs/core/components/Button/components/ButtonSpinner/ButtonSpinner";
 import { choiceTileStyles } from "@ValenceLabs/core/components/ChoiceTile/choiceTileStyles";
@@ -179,7 +179,7 @@ const FileInput = ({
           return (
             <li
               key={`${f.name}-${f.size}-${i}`}
-              className="v-file-row relative isolate grid grid-cols-[16px_minmax(0,1fr)_auto_auto] items-center gap-2.5 py-1 pe-1 ps-3 rounded-[calc(36px*var(--round))] bg-wash text-[13.5px] animate-[rise_0.25s_ease-out_both] data-going:bg-wash [&>svg]:size-4 [&>svg]:text-muted"
+              className="v-file-row relative isolate grid grid-cols-[16px_minmax(0,1fr)_auto_auto] items-center gap-2.5 py-1 pe-1 ps-3 rounded-[calc(36px*var(--round))] bg-field text-[13.5px] animate-[rise_0.25s_ease-out_both] data-going:bg-wash [&>svg]:size-4 [&>svg]:text-muted"
               data-done={done || undefined}
               data-going={going || undefined}
             >

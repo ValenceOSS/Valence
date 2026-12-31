@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSetupCode } from "./createSetupCode";
+import { createSetupCode } from "@ValenceServer/setup/createSetupCode";
 
 describe("createSetupCode", () => {
   it("writes a code in groups nobody could misread", () => {

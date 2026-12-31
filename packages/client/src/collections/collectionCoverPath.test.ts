@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { collectionCoverPath } from "./collectionCoverPath";
+import { collectionCoverPath } from "@ValenceClient/collections/collectionCoverPath";
 
 const SAGA = {
   id: "saga",

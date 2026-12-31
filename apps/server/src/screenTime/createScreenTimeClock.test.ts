@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import type { ScreenTimeRules, ScreenTimeStanding } from "@ValenceContracts/schemas/ScreenTime";
 import type { PresenceEntry } from "@ValenceServer/presence/PresenceService";
-import type { Activity } from "./Activity";
-import { createMemoryScreenTimeStore } from "./createMemoryScreenTimeStore";
-import { createScreenTimeClock } from "./createScreenTimeClock";
+import type { Activity } from "@ValenceServer/screenTime/Activity";
+import { createMemoryScreenTimeStore } from "@ValenceServer/screenTime/createMemoryScreenTimeStore";
+import { createScreenTimeClock } from "@ValenceServer/screenTime/createScreenTimeClock";
 
 const RULES: ScreenTimeRules = {
   weekdayMinutes: 10,

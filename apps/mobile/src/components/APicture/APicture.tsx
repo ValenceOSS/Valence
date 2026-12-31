@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
 import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
 import { ADrawing } from "@ValenceMobile/components/APicture/components/ADrawing/ADrawing";
-import type { APictureProps } from "./APicture.types";
+import type { APictureProps } from "@ValenceMobile/components/APicture/APicture.types";
 
 const styles = StyleSheet.create({
   whole: { height: "100%", width: "100%" },

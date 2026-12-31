@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rehomedAddress } from "./rehomedAddress";
+import { rehomedAddress } from "@ValenceServer/linking/content/rehomedAddress";
 
 const FROM = "/api/playback/session/s1/";
 

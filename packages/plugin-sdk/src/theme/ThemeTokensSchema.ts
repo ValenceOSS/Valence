@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { HexColourSchema } from "./HexColourSchema";
+import { HexColourSchema } from "@ValenceSDK/theme/HexColourSchema";
 
 const ThemeTokensSchema = z.object({
   accent: HexColourSchema,

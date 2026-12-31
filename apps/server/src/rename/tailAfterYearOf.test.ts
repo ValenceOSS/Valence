@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tailAfterYearOf } from "./tailAfterYearOf";
+import { tailAfterYearOf } from "@ValenceServer/rename/tailAfterYearOf";
 
 describe("tailAfterYearOf", () => {
   it("reads what a film’s name says after its year, and whether a dash sets it off", () => {

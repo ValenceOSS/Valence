@@ -8,7 +8,7 @@ import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu"
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
-import type { RankedChoicesProps } from "./RankedChoices.types";
+import type { RankedChoicesProps } from "@ValenceScreens/components/AdminArea/components/RankedChoices/RankedChoices.types";
 import { t } from "@ValenceI18n/t";
 
 /**

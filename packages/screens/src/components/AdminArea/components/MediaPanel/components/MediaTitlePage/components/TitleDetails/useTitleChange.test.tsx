@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { worked } from "@ValenceLabs/core/components/Toast/worked";
-import { useTitleChange } from "./useTitleChange";
+import { useTitleChange } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/useTitleChange";
 import type { ReactNode } from "react";
 
 const { edit, undo } = vi.hoisted(() => ({ edit: vi.fn(), undo: vi.fn() }));

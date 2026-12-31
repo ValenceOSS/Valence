@@ -9,7 +9,7 @@ vi.mock("node:child_process", () => ({ execFileSync, default: { execFileSync } }
 
 vi.mock("node:os", () => ({ hostname, default: { hostname } }));
 
-const { theComputersName } = await import("./theComputersName");
+const { theComputersName } = await import("@ValenceDesktop/main/theComputersName");
 
 beforeEach(() => {
   execFileSync.mockReset();

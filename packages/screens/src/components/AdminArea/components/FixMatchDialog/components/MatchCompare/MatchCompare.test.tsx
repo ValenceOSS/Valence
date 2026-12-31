@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { MatchCompare } from "./MatchCompare";
+import { MatchCompare } from "@ValenceScreens/components/AdminArea/components/FixMatchDialog/components/MatchCompare/MatchCompare";
 import type { MatchPreview } from "@ValenceContracts/schemas/TitleEdit";
 
 const PREVIEW: MatchPreview = {

@@ -4,7 +4,7 @@ import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { liveClockTime } from "@ValenceClient/live/liveClockTime";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { View as ViewElement } from "react-native";
-import type { GuideCellProps } from "./GuideCell.types";
+import type { GuideCellProps } from "@ValenceTv/screens/LiveGuide/components/GuideCell/GuideCell.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { keepFace } from "./keepFace";
+import { keepFace } from "@ValenceServer/pictures/keepFace";
 
 const aFolder = () => mkdtemp(join(tmpdir(), "valence-faces-"));
 

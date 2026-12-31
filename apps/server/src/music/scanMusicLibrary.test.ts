@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { scanMusicLibrary } from "./scanMusicLibrary";
+import { scanMusicLibrary } from "@ValenceServer/music/scanMusicLibrary";
 import type {
   AlbumRow,
   MusicArtwork,
@@ -8,8 +8,8 @@ import type {
   ScannedFile,
   StoredTrack,
   TrackRow,
-} from "./scanMusicLibrary";
-import type { TrackTags } from "./TrackTags";
+} from "@ValenceServer/music/scanMusicLibrary";
+import type { TrackTags } from "@ValenceServer/music/TrackTags";
 
 const ALBUM = "/music/Sleep Token - Even In Arcadia";
 

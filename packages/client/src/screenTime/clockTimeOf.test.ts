@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clockTimeOf } from "./clockTimeOf";
+import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
 
 describe("clockTimeOf", () => {
   it("reads a minute of the day as the clock time it is", () => {

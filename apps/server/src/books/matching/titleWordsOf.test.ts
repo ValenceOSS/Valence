@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { titleWordsOf } from "./titleWordsOf";
+import { titleWordsOf } from "@ValenceServer/books/matching/titleWordsOf";
 
 describe("titleWordsOf", () => {
   it("reads a title off a shop and off a file the same", () => {

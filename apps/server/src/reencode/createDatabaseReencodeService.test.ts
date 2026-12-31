@@ -7,11 +7,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { nullsLast } from "@ValenceDatabase/nullsLast";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem, mediaRendition, reencodeRequest } from "#dialect/Schema";
-import { createDatabaseReencodeService } from "./createDatabaseReencodeService";
+import { createDatabaseReencodeService } from "@ValenceServer/reencode/createDatabaseReencodeService";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
 import type { MediaProbe, Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
-import type { ReencodeSubject } from "./createDatabaseReencodeService";
+import type { ReencodeSubject } from "@ValenceServer/reencode/createDatabaseReencodeService";
 
 const STARTING_POSTGRES_MS = 60_000;
 

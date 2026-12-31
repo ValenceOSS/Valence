@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { SettingGroupProps } from "./SettingGroup.types";
+import type { SettingGroupProps } from "@ValenceUI/SettingGroup.types";
 
 /**
  * A setting that is answered in several fields rather than one switch: what it is, and the fields

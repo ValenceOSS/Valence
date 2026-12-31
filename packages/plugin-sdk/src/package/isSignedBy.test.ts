@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aKeyPair } from "@ValenceSDK/testing/aKeyPair";
-import { isSignedBy } from "./isSignedBy";
-import { signBytes } from "./signBytes";
+import { isSignedBy } from "@ValenceSDK/package/isSignedBy";
+import { signBytes } from "@ValenceSDK/package/signBytes";
 
 const bytes = new TextEncoder().encode("a catalogue");
 

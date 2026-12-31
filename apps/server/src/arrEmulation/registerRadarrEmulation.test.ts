@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { z } from "zod";
-import { arrIdOf } from "./arrIdOf";
-import { registerRadarrEmulation } from "./registerRadarrEmulation";
-import { aSeerrRequest } from "./testing/aSeerrRequest";
-import { anArrEmulation, FILMS_LIBRARY, SEERR_KEY } from "./testing/anArrEmulation";
-import type { ArrEmulation } from "./ArrEmulation";
+import { arrIdOf } from "@ValenceServer/arrEmulation/arrIdOf";
+import { registerRadarrEmulation } from "@ValenceServer/arrEmulation/registerRadarrEmulation";
+import { aSeerrRequest } from "@ValenceServer/arrEmulation/testing/aSeerrRequest";
+import {
+  anArrEmulation,
+  FILMS_LIBRARY,
+  SEERR_KEY,
+} from "@ValenceServer/arrEmulation/testing/anArrEmulation";
+import type { ArrEmulation } from "@ValenceServer/arrEmulation/ArrEmulation";
 import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
 import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
 

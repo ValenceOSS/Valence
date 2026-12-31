@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
-import { awaitTool } from "./awaitTool";
+import { awaitTool } from "@ValenceServer/db/awaitTool";
 
 describe("awaitTool", () => {
   it("says it ran where the tool finished well", async () => {

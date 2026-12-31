@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { WordsManagerDialog } from "./WordsManagerDialog";
+import { WordsManagerDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/WordsManagerDialog/WordsManagerDialog";
 
 const { values, keys, editing, ruling } = vi.hoisted(() => ({
   values: vi.fn(),

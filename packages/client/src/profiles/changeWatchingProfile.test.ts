@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { changeWatchingProfile } from "./changeWatchingProfile";
+import { changeWatchingProfile } from "@ValenceClient/profiles/changeWatchingProfile";
 
 const PROFILE = { id: "pat", name: "Pat", colour: "#e8503a" as const };
 

@@ -3,11 +3,11 @@ import iconv from "iconv-lite";
 import { describe, expect, it, vi } from "vitest";
 import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
 import type { Solver } from "@ValenceRequests/solver/createSolver";
-import { createSiteClient } from "./createSiteClient";
-import { createSiteHostCheck } from "./createSiteHostCheck";
-import type { SiteFetch } from "./createSiteClient";
+import { createSiteClient } from "@ValenceRequests/cardigann/createSiteClient";
+import { createSiteHostCheck } from "@ValenceRequests/cardigann/createSiteHostCheck";
+import type { SiteFetch } from "@ValenceRequests/cardigann/createSiteClient";
 import type { GuardedFetch } from "@ValenceRequests/network/GuardedFetch";
-import type { SiteSession } from "./SiteSession";
+import type { SiteSession } from "@ValenceRequests/cardigann/SiteSession";
 
 type Reply = { status?: number; body?: string | Uint8Array; headers?: [string, string][] };
 

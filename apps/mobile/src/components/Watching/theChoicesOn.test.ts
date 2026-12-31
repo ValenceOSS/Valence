@@ -2,7 +2,7 @@ import { DEFAULT_CAPTION_STYLE } from "@ValenceClient/playback/captionStyle";
 import { MediaDetailSchema } from "@ValenceContracts/schemas/Library";
 import { AudioStreamSchema } from "@ValenceContracts/schemas/MediaItem";
 import { thePhonesProfile } from "@ValenceMobile/playback/thePhonesProfile";
-import { theChoicesOn } from "./theChoicesOn";
+import { theChoicesOn } from "@ValenceMobile/components/Watching/theChoicesOn";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
 

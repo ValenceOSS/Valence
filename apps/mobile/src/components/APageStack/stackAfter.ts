@@ -1,7 +1,10 @@
 import { makeMutable } from "react-native-reanimated";
 import type { SharedValue } from "react-native-reanimated";
 import { PLACE } from "@ValenceMobile/components/APageStack/PLACE";
-import type { AHeldStack, AStackedPage } from "./APageStack.types";
+import type {
+  AHeldStack,
+  AStackedPage,
+} from "@ValenceMobile/components/APageStack/APageStack.types";
 
 /**
  * The stack as it stands once its pages change: the slot each page is drawn in, which a page

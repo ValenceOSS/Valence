@@ -20,7 +20,7 @@ import { toneOfFilter } from "@ValenceContracts/functions/toneOfFilter";
 import { ATonedPicture } from "@ValenceMobile/components/ATonedPicture/ATonedPicture";
 import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";
 import { t } from "@ValenceI18n/t";
-import type { AFaceProps } from "./AFace.types";
+import type { AFaceProps } from "@ValenceMobile/components/AFace/AFace.types";
 import { wallFaceSide } from "@ValenceMobile/components/AFace/wallFaceSide";
 import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 import { backdropOfAFace } from "@ValenceMobile/components/AFace/backdropOfAFace";

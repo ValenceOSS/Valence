@@ -8,7 +8,7 @@ import { tokens } from "@ValenceTv/theme/tokens";
 import { describeFoundSubtitle } from "@ValenceClient/library/describeFoundSubtitle";
 import { useSubtitleSearch } from "@ValenceClient/library/useSubtitleSearch";
 import { languageName } from "@ValenceClient/playback/languageName";
-import type { SubtitleSearchProps } from "./SubtitleSearch.types";
+import type { SubtitleSearchProps } from "@ValenceTv/screens/Player/components/SubtitleSearch/SubtitleSearch.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

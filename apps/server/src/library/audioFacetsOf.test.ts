@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { audioFacetsOf } from "./audioFacetsOf";
+import { audioFacetsOf } from "@ValenceServer/library/audioFacetsOf";
 
 describe("audioFacetsOf", () => {
   it("gathers every language, codec and channel count held, Atmos first and most channels first", () => {

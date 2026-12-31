@@ -6,7 +6,10 @@ import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
 import { AGlass } from "@ValenceMobile/components/AGlass/AGlass";
 import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AirPlayButtonProps, NativeAirPlayProps } from "./AirPlayButton.types";
+import type {
+  AirPlayButtonProps,
+  NativeAirPlayProps,
+} from "@ValenceMobile/components/AirPlayButton/AirPlayButton.types";
 import { t } from "@ValenceI18n/t";
 
 const ThePicker = requireNativeView<NativeAirPlayProps>("ValenceAirPlay");

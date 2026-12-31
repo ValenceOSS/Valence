@@ -2,9 +2,9 @@ import { Bin as RemoveIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { choiceTileStyles } from "./choiceTileStyles";
-import { tileBadgeStyles } from "./tileBadgeStyles";
-import type { ChoiceTileProps } from "./ChoiceTile.types";
+import { choiceTileStyles } from "@ValenceLabs/core/components/ChoiceTile/choiceTileStyles";
+import { tileBadgeStyles } from "@ValenceLabs/core/components/ChoiceTile/tileBadgeStyles";
+import type { ChoiceTileProps } from "@ValenceLabs/core/components/ChoiceTile/ChoiceTile.types";
 
 /**
  * A large tile that opens a choice, such as a picture, a border or a theme, showing what is chosen

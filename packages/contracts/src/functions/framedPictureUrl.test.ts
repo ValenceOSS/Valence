@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { framedPictureUrl } from "./framedPictureUrl";
+import { framedPictureUrl } from "@ValenceContracts/functions/framedPictureUrl";
 
 describe("framedPictureUrl", () => {
   it("asks for the framed square of a picture, keeping the rest of its address", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { drawnCell } from "./drawnCell";
+import { drawnCell } from "@ValenceLabs/core/components/DataTable/drawnCell";
 
 describe("drawnCell", () => {
   it("calls a render function with what it is told", () => {

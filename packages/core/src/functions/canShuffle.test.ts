@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canShuffle } from "./canShuffle";
+import { canShuffle } from "@ValenceCore/functions/canShuffle";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const episodeOf = (id: string, season: number | null, episode: number | null): MediaSummary => ({

@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchApiKeys, createApiKey, setApiKeyEnabled, revokeApiKey } from "./fetchApiKeys";
+import {
+  fetchApiKeys,
+  createApiKey,
+  setApiKeyEnabled,
+  revokeApiKey,
+} from "@ValenceClient/account/fetchApiKeys";
 
 const KEY = {
   id: "key-1",

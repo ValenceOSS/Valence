@@ -1,8 +1,8 @@
 import { basename, dirname, join } from "node:path";
-import { LANGUAGES } from "./LANGUAGES";
-import { LOCALES } from "./LOCALES";
-import { readWords } from "./readWords";
-import type { Words } from "./Words";
+import { LANGUAGES } from "@ValenceI18n/LANGUAGES";
+import { LOCALES } from "@ValenceI18n/LOCALES";
+import { readWords } from "@ValenceI18n/readWords";
+import type { Words } from "@ValenceI18n/Words";
 
 const LOADERS_ID = "virtual:valence-words";
 

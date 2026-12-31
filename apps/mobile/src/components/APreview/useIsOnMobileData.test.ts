@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react-native";
 import { addNetworkStateListener, getNetworkStateAsync, NetworkStateType } from "expo-network";
-import { useIsOnMobileData } from "./useIsOnMobileData";
+import { useIsOnMobileData } from "@ValenceMobile/components/APreview/useIsOnMobileData";
 import type { NetworkState } from "expo-network";
 
 jest.mock("expo-network", () => ({

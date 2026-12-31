@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Switch } from "./Switch";
+import { Switch } from "@ValenceUI/Switch";
 
 describe("Switch", () => {
   it("says whether it is on, rather than only looking it", () => {

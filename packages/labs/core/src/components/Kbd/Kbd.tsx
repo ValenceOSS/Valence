@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-import type { KbdProps } from "./Kbd.types";
-import { isApple } from "./isApple";
-import { keysOf } from "./keysOf";
+import type { KbdProps } from "@ValenceLabs/core/components/Kbd/Kbd.types";
+import { isApple } from "@ValenceLabs/core/components/Kbd/isApple";
+import { keysOf } from "@ValenceLabs/core/components/Kbd/keysOf";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { kbdKeyStyles } from "./kbdKeyStyles";
+import { kbdKeyStyles } from "@ValenceLabs/core/components/Kbd/kbdKeyStyles";
 
 const NAMES: Readonly<Record<string, string>> = {
   "⌘": "Command",

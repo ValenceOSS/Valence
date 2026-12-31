@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookmarkPreviewOf } from "./bookmarkPreviewOf";
+import { bookmarkPreviewOf } from "@ValenceClient/books/bookmarkPreviewOf";
 import type { TypesetBlock } from "@ValenceContracts/schemas/BookText";
 
 const PICTURE = (href: string) =>

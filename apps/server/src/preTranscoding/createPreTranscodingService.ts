@@ -28,8 +28,8 @@ import {
   REENCODES_UNDER_WAY,
 } from "@ValenceContracts/schemas/Reencode";
 import { PRE_TRANSCODE_QUALITIES } from "@ValenceContracts/schemas/PreTranscoding";
-import { localHourOf } from "./localHourOf";
-import { preTranscodeTargetOf } from "./preTranscodeTargetOf";
+import { localHourOf } from "@ValenceServer/preTranscoding/localHourOf";
+import { preTranscodeTargetOf } from "@ValenceServer/preTranscoding/preTranscodeTargetOf";
 import type { SQL } from "drizzle-orm";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type {
@@ -40,7 +40,10 @@ import type {
 } from "@ValenceContracts/schemas/PreTranscoding";
 import type { ReencodeRefusal } from "@ValenceContracts/schemas/Reencode";
 import type { ReencodeService } from "@ValenceServer/reencode/ReencodeService";
-import type { PreTranscodeTick, PreTranscodingService } from "./PreTranscodingService";
+import type {
+  PreTranscodeTick,
+  PreTranscodingService,
+} from "@ValenceServer/preTranscoding/PreTranscodingService";
 
 const PAGE = 200;
 

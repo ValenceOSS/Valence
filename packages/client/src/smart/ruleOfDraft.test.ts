@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { blankRule } from "./blankRule";
-import { ruleOfDraft } from "./ruleOfDraft";
+import { blankRule } from "@ValenceClient/smart/blankRule";
+import { ruleOfDraft } from "@ValenceClient/smart/ruleOfDraft";
 
 describe("ruleOfDraft", () => {
   it("reads the numbers typed, an empty field as none", () => {

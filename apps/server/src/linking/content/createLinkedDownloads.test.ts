@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { aDeviceProfile } from "@ValenceServer/testing/aDeviceProfile";
-import { createLinkedDownloads } from "./createLinkedDownloads";
+import { createLinkedDownloads } from "@ValenceServer/linking/content/createLinkedDownloads";
 import type { DownloadOffer, DownloadService } from "@ValenceServer/downloads/DownloadService";
 
 const DEVICE = aDeviceProfile();

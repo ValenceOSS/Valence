@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { RequestableResults } from "./RequestableResults";
+import { RequestableResults } from "@ValenceScreens/components/SearchArea/components/RequestableResults/RequestableResults";
 import type { DiscoverFound } from "@ValenceClient/requests/useDiscoverSearch";
 
 const found = vi.hoisted((): { now: DiscoverFound | null } => ({ now: null }));

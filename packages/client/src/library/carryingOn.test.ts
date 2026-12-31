@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { carryingOn } from "./carryingOn";
+import { carryingOn } from "@ValenceClient/library/carryingOn";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 

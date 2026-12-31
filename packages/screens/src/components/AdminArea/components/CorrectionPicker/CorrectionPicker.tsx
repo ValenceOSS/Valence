@@ -16,7 +16,7 @@ import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 
 import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { worked } from "@ValenceLabs/core/components/Toast/worked";
-import type { CorrectionPickerProps } from "./CorrectionPicker.types";
+import type { CorrectionPickerProps } from "@ValenceScreens/components/AdminArea/components/CorrectionPicker/CorrectionPicker.types";
 import { t } from "@ValenceI18n/t";
 
 /**

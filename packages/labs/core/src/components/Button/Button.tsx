@@ -8,7 +8,7 @@ import { Children, isValidElement, type ReactElement, type ReactNode } from "rea
 import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";
 import { DropdownRoot } from "@ValenceLabs/core/components/DropdownRoot/DropdownRoot";
 import { DropdownTrigger } from "@ValenceLabs/core/components/DropdownTrigger/DropdownTrigger";
-import type { ButtonProps } from "./Button.types";
+import type { ButtonProps } from "@ValenceLabs/core/components/Button/Button.types";
 import { ButtonContainer } from "@ValenceLabs/core/components/ButtonContainer/ButtonContainer";
 import {
   ButtonMenu,
@@ -20,13 +20,13 @@ import {
 } from "@ValenceLabs/core/components/ButtonSplit/ButtonSplit";
 import { useInputGroup } from "@ValenceLabs/core/components/InputGroup/useInputGroup";
 import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
-import { useWidthMorph } from "./useWidthMorph";
-import { useHoldToConfirm } from "./useHoldToConfirm";
+import { useWidthMorph } from "@ValenceLabs/core/components/Button/useWidthMorph";
+import { useHoldToConfirm } from "@ValenceLabs/core/components/Button/useHoldToConfirm";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import "./button.css";
-import { buttonGroupStyles } from "./buttonGroupStyles";
-import { buttonStyles } from "./buttonStyles";
-import { ButtonSpinner } from "./components/ButtonSpinner/ButtonSpinner";
+import "@ValenceLabs/core/components/Button/button.css";
+import { buttonGroupStyles } from "@ValenceLabs/core/components/Button/buttonGroupStyles";
+import { buttonStyles } from "@ValenceLabs/core/components/Button/buttonStyles";
+import { ButtonSpinner } from "@ValenceLabs/core/components/Button/components/ButtonSpinner/ButtonSpinner";
 
 const partOf = <P,>(nodes: ReactNode, type: (p: P) => ReactNode): ReactElement<P> | undefined =>
   Children.toArray(nodes).find((c): c is ReactElement<P> => isValidElement(c) && c.type === type);

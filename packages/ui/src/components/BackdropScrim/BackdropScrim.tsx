@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { BackdropScrimProps } from "./BackdropScrim.types";
+import type { BackdropScrimProps } from "@ValenceUI/BackdropScrim.types";
 
 /**
  * The darkening laid over the foot of a backdrop so that a title and its controls stay readable

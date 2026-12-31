@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readServerAddress } from "./readServerAddress";
+import { readServerAddress } from "@ValenceClient/session/readServerAddress";
 
 describe("readServerAddress", () => {
   it("keeps an address given in full", () => {

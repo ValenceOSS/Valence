@@ -11,7 +11,7 @@ import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
 import { aBookmark } from "@ValenceMobile/testing/aBookmark";
 import { aReaderMarks } from "@ValenceMobile/testing/aReaderMarks";
 import type { AReaderMarks } from "@ValenceMobile/components/AReader/AReaderMarks";
-import { APageReader } from "./APageReader";
+import { APageReader } from "@ValenceMobile/components/AReader/components/APageReader/APageReader";
 import type { Book, BookChapter } from "@ValenceContracts/schemas/Book";
 
 jest.mock("@ValenceMobile/hooks/useTheSideStrip", () => ({

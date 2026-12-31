@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { keepFoundSubtitle } from "./keepFoundSubtitle";
+import { keepFoundSubtitle } from "@ValenceClient/library/keepFoundSubtitle";
 import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
 
 const { fetchFoundSubtitle, fetchSubtitleTracks } = vi.hoisted(() => ({

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { spacedName } from "./spacedName";
+import { spacedName } from "@ValenceCore/releases/spacedName";
 
 describe("spacedName", () => {
   it("spaces the words dots and underscores join", () => {

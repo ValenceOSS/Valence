@@ -19,7 +19,7 @@ import { serverPictureUrl } from "@ValenceClient/linking/serverPictureUrl";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { t } from "@ValenceI18n/t";
 import type { LinkIdentityChange } from "@ValenceContracts/schemas/LinkedServer";
-import type { ThisServerCardProps } from "./ThisServerCard.types";
+import type { ThisServerCardProps } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/ThisServerCard/ThisServerCard.types";
 import { PICTURE_LIMITS } from "@ValenceContracts/constants/PICTURE_LIMITS";
 import { FramePictureDialog } from "@ValenceScreens/components/FramePictureDialog/FramePictureDialog";
 import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";

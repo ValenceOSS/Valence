@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ProblemCodeFieldSchema } from "./ProblemCode";
+import { ProblemCodeFieldSchema } from "@ValenceContracts/schemas/ProblemCode";
 
 describe("ProblemCodeSchema", () => {
   it("reads a code it does not know, or none at all, as no code, so a newer service never breaks an older one", () => {

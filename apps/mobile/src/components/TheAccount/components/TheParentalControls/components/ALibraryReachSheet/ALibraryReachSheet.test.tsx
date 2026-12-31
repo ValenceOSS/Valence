@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, userEvent } from "@testing-library/react-native";
 import type { ProfileLibrary } from "@ValenceContracts/schemas/ProfileLibraries";
 import { t } from "@ValenceI18n/t";
-import { ALibraryReachSheet } from "./ALibraryReachSheet";
+import { ALibraryReachSheet } from "@ValenceMobile/components/TheAccount/components/TheParentalControls/components/ALibraryReachSheet/ALibraryReachSheet";
 
 const aShelf = (overrides: Partial<ProfileLibrary> = {}): ProfileLibrary => ({
   id: "films",

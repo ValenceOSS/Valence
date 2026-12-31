@@ -2,7 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { PluginSurfaceView } from "./PluginSurfaceView";
+import { PluginSurfaceView } from "@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView";
 
 const fetchPluginSurface = vi.hoisted(() => vi.fn());
 const actOnPluginSurface = vi.hoisted(() => vi.fn());

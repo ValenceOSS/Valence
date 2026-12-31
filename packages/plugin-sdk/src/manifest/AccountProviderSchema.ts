@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { HttpsUrlSchema } from "./HttpsUrlSchema";
+import { HttpsUrlSchema } from "@ValenceSDK/manifest/HttpsUrlSchema";
 
 const AccountProviderSchema = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]{1,31}$/),

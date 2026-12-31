@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
-import { checkFailed } from "./checkFailed";
+import { checkFailed } from "@ValenceRequests/solver/checkFailed";
 
 describe("checkFailed", () => {
   it("carries a pause, so its indexer rests from the first", () => {

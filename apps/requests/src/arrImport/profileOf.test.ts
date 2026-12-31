@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aSetup } from "@ValenceRequests/arrImport/testing/aSetup";
 import { firstOf } from "@ValenceRequests/arrImport/testing/firstOf";
-import { profileOf } from "./profileOf";
+import { profileOf } from "@ValenceRequests/arrImport/profileOf";
 
 describe("profileOf", () => {
   it("makes a Radarr 5 profile’s qualities, cutoff and custom formats Valence’s", async () => {

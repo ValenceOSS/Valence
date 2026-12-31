@@ -1,6 +1,6 @@
 import type { SegmentKind } from "@ValenceContracts/schemas/MediaSegment";
 import type { SegmentSpan } from "@ValenceContracts/schemas/SegmentMarker";
-import type { HeldSegment } from "./HeldSegment";
+import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
 
 type Override = SegmentSpan | "turnedOff" | "cleared";
 

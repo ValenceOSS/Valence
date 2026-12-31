@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem, series, user, viewerProfile } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createDatabaseProfileLimits } from "./createDatabaseProfileLimits";
+import { createDatabaseProfileLimits } from "@ValenceServer/profiles/limits/createDatabaseProfileLimits";
 
 const STARTING_POSTGRES_MS = 60_000;
 

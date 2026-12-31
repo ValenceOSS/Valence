@@ -1,6 +1,9 @@
 import { Component } from "react";
 import { PageProblem } from "@ValenceScreens/components/PageProblem/PageProblem";
-import type { CrashBoundaryProps, CrashBoundaryState } from "./CrashBoundary.types";
+import type {
+  CrashBoundaryProps,
+  CrashBoundaryState,
+} from "@ValenceScreens/components/CrashBoundary/CrashBoundary.types";
 
 class CrashBoundary extends Component<CrashBoundaryProps, CrashBoundaryState> {
   static displayName = "CrashBoundary";

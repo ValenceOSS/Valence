@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { bringBack } from "./bringBack";
+import { bringBack } from "@ValenceClient/library/bringBack";
 
 const LEFT = {
   id: "left-1",

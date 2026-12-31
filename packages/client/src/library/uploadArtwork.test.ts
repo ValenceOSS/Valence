@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { uploadArtwork } from "./uploadArtwork";
+import { uploadArtwork } from "@ValenceClient/library/uploadArtwork";
 
 const answering = (status: number, body: object) => {
   const fetching = vi.fn(() => Promise.resolve(new Response(JSON.stringify(body), { status })));

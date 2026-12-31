@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { BarButtonProps } from "./BarButton.types";
+import type { BarButtonProps } from "@ValenceScreens/components/BarButton/BarButton.types";
 
 /**
  * Draws one of the round controls along a listening bar, lit while the thing it stands for is on.

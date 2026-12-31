@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { HistoryCard } from "./HistoryCard";
+import { HistoryCard } from "@ValenceTv/components/HistoryCard/HistoryCard";
 import type { WatchedTitle } from "@ValenceClient/history/groupHistory";
 import type { Viewing } from "@ValenceContracts/schemas/Viewing";
 

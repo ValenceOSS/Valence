@@ -8,7 +8,7 @@ import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/Dat
 import { DOINGS } from "@ValenceLabs/screens/admin/DOINGS";
 import type { Happening } from "@ValenceLabs/screens/admin/Happening.types";
 import { STATES } from "@ValenceLabs/screens/admin/STATES";
-import "./admin.css";
+import "@ValenceLabs/screens/admin/admin.css";
 
 const ActivityCard = ({ activity }: { activity: readonly Happening[] }) => {
   const columns: DataTableColumn<Happening>[] = [

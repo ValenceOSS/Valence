@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { readXtreamJson } from "./readXtreamJson";
+import { readXtreamJson } from "@ValenceServer/live/readXtreamJson";
 
 const Schema = z.object({ ok: z.boolean() });
 

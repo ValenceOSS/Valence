@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NAV_GROUPS } from "./NAV_GROUPS";
+import { NAV_GROUPS } from "@ValenceUI/SiteNav/NAV_GROUPS";
 
 const WIDE_COLUMNS = 3;
 

@@ -6,7 +6,7 @@ import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
 import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
 import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
 import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
-import type { SeasonPickerProps } from "./SeasonPicker.types";
+import type { SeasonPickerProps } from "@ValenceScreens/components/ShowDialog/components/SeasonPicker/SeasonPicker.types";
 import { t } from "@ValenceI18n/t";
 
 const idOf = (seasonNumber: number | null): string => String(seasonNumber ?? "specials");

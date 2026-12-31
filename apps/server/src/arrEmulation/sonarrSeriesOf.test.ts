@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { sonarrSeriesOf } from "./sonarrSeriesOf";
-import { aSeerrRequest } from "./testing/aSeerrRequest";
+import { sonarrSeriesOf } from "@ValenceServer/arrEmulation/sonarrSeriesOf";
+import { aSeerrRequest } from "@ValenceServer/arrEmulation/testing/aSeerrRequest";
 
 const facts = {
   tmdbId: 66732,

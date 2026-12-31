@@ -1,6 +1,6 @@
-import { CHANGELOG } from "./changelog/CHANGELOG";
-import { LANDING_ORIGIN } from "./LANDING_ORIGIN";
-import { LANDING_PATHS } from "./LANDING_PATHS";
+import { CHANGELOG } from "@ValenceLanding/content/changelog/CHANGELOG";
+import { LANDING_ORIGIN } from "@ValenceLanding/content/LANDING_ORIGIN";
+import { LANDING_PATHS } from "@ValenceLanding/content/LANDING_PATHS";
 
 /**
  * Writes the sitemap search engines read: every page of the site and every release on the

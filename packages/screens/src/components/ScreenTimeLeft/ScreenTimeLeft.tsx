@@ -1,6 +1,6 @@
 import { useScreenTimeNote } from "@ValenceClient/screenTime/useScreenTimeNote";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { ScreenTimeLeftProps } from "./ScreenTimeLeft.types";
+import type { ScreenTimeLeftProps } from "@ValenceScreens/components/ScreenTimeLeft/ScreenTimeLeft.types";
 
 /**
  * A quiet note of how much screen time the profile watching has left today while it runs down, or

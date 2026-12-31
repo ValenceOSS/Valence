@@ -8,7 +8,7 @@ import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { TextArea } from "@ValenceLabs/core/components/TextArea/TextArea";
 import { BOOK_STANDING_NOTE_MOST } from "@ValenceContracts/schemas/BookStanding";
-import type { PutAsideDialogProps } from "./PutAsideDialog.types";
+import type { PutAsideDialogProps } from "@ValenceScreens/components/BookDialog/components/PutAsideDialog/PutAsideDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

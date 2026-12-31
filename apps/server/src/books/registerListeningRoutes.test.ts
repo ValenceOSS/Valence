@@ -1,7 +1,7 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { describe, expect, it, vi } from "vitest";
-import { createMemoryBookService } from "./createMemoryBookService";
-import { registerListeningRoutes } from "./registerListeningRoutes";
+import { createMemoryBookService } from "@ValenceServer/books/createMemoryBookService";
+import { registerListeningRoutes } from "@ValenceServer/books/registerListeningRoutes";
 import type { Book, BookChapter } from "@ValenceContracts/schemas/Book";
 import type { TranscoderStreamedFile } from "@ValenceServer/transcoder/TranscoderClient";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";

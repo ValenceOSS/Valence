@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { thisTabsId } from "./thisTabsId";
+import { thisTabsId } from "@ValenceWeb/platform/thisTabsId";
 
 beforeEach(() => {
   window.sessionStorage.clear();

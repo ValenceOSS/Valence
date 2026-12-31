@@ -3,7 +3,7 @@ import { AVolumeRow } from "@ValenceMobile/components/AVolumeRow/AVolumeRow";
 import { TheSystemVolume } from "@ValenceMobile/components/TheSystemVolume/TheSystemVolume";
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
 import { useVolumeButtons } from "@ValenceMobile/hooks/useVolumeButtons";
-import type { TheTelevisionsVolumeProps } from "./TheTelevisionsVolume.types";
+import type { TheTelevisionsVolumeProps } from "@ValenceMobile/components/TheVideoRemote/components/TheTelevisionsVolume/TheTelevisionsVolume.types";
 
 const HELD_FOR_MS = 2_000;
 

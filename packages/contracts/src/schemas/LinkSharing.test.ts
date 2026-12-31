@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { LinkSharingChangeSchema, SharedLibrariesSchema } from "./LinkSharing";
+import {
+  LinkSharingChangeSchema,
+  SharedLibrariesSchema,
+} from "@ValenceContracts/schemas/LinkSharing";
 
 describe("LinkSharing", () => {
   it("takes a change to only some of what a link shares", () => {

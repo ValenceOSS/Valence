@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { playlistTreeOf } from "./playlistTreeOf";
+import { playlistTreeOf } from "@ValenceClient/music/playlistTreeOf";
 import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
 
 const aPlaylist = (id: string, name: string): PlaylistSummary => ({

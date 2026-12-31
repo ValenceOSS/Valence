@@ -4,7 +4,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { CardStat } from "@ValenceLabs/graphs/components/CardStat/CardStat";
 import type { AdminScreenProps } from "@ValenceLabs/screens/admin/AdminScreen.types";
-import "./admin.css";
+import "@ValenceLabs/screens/admin/admin.css";
 
 const ReadingCards = ({ readings }: Pick<AdminScreenProps, "readings">) => {
   const { processor, memory, graphics, storage, network } = readings;

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { saveBrandLogo } from "./saveBrandLogo";
+import { saveBrandLogo } from "@ValenceClient/admin/saveBrandLogo";
 
 const BRAND = { name: null, accent: null, description: null, logo: "/api/brand/logo?v=a.png" };
 

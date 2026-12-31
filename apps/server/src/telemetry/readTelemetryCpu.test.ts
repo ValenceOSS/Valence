@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readTelemetryCpu } from "./readTelemetryCpu";
+import { readTelemetryCpu } from "@ValenceServer/telemetry/readTelemetryCpu";
 
 describe("readTelemetryCpu", () => {
   it("names the processor by its first core and counts the cores", () => {

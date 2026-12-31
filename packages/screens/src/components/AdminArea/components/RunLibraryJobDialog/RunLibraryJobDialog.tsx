@@ -8,7 +8,7 @@ import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { LibraryPicker } from "@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker";
-import type { RunLibraryJobDialogProps } from "./RunLibraryJobDialog.types";
+import type { RunLibraryJobDialogProps } from "@ValenceScreens/components/AdminArea/components/RunLibraryJobDialog/RunLibraryJobDialog.types";
 
 /**
  * Asks which libraries a library job should run against before it starts, every one of them ticked

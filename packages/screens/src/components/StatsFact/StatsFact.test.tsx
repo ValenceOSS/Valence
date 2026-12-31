@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { StatsFact } from "./StatsFact";
+import { StatsFact } from "@ValenceScreens/components/StatsFact/StatsFact";
 
 const draw = (fact: Parameters<typeof StatsFact>[0]) =>
   render(

@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readdir, readFile, stat, writeFile } from "node:fs/prom
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { fileDownload } from "./fileDownload";
+import { fileDownload } from "@ValenceRequests/mediaRequests/fileDownload";
 
 /**
  * A downloads folder and a library of their own for one test.

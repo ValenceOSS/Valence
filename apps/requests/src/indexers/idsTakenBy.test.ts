@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { idsTakenBy } from "./idsTakenBy";
+import { idsTakenBy } from "@ValenceRequests/indexers/idsTakenBy";
 import type { IndexerCapabilities } from "@ValenceContracts/schemas/Indexer";
 
 const CAPABLE: IndexerCapabilities = {

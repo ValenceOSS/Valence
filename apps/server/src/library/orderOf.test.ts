@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { orderOf } from "./orderOf";
+import { orderOf } from "@ValenceServer/library/orderOf";
 
 describe("orderOf", () => {
   it("describes a file by the order chosen for its programme, and by the catalogue’s otherwise", () => {

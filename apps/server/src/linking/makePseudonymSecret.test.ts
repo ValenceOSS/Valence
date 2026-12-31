@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { makePseudonymSecret } from "./makePseudonymSecret";
+import { makePseudonymSecret } from "@ValenceServer/linking/makePseudonymSecret";
 
 describe("makePseudonymSecret", () => {
   it("makes a long secret, different every time", () => {

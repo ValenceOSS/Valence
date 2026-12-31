@@ -1,7 +1,7 @@
 import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
 import { STILL_WATCHING_DEFAULT } from "@ValenceContracts/schemas/StillWatching";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
-import { fitProfileName } from "./fitProfileName";
+import { fitProfileName } from "@ValenceServer/household/fitProfileName";
 import type { Household } from "@ValenceContracts/schemas/Household";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAskedFor } from "./isAskedFor";
+import { isAskedFor } from "@ValenceContracts/functions/isAskedFor";
 
 describe("isAskedFor", () => {
   it("holds for a title somebody asked for, and not for one only followed", () => {

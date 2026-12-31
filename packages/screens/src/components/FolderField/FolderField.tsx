@@ -5,7 +5,7 @@ import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
 import { FolderBrowser } from "@ValenceScreens/components/AdminArea/components/FolderBrowser/FolderBrowser";
-import type { FolderFieldProps } from "./FolderField.types";
+import type { FolderFieldProps } from "@ValenceScreens/components/FolderField/FolderField.types";
 import { t } from "@ValenceI18n/t";
 
 /**

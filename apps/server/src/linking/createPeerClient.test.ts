@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createPeerClient } from "./createPeerClient";
+import { createPeerClient } from "@ValenceServer/linking/createPeerClient";
 
 const IDENTITY = {
   name: "Anime",

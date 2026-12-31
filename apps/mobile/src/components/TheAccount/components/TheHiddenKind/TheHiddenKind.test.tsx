@@ -3,7 +3,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchLibraries } from "@ValenceClient/library/fetchLibrary";
 import { fetchHidden, setHidden } from "@ValenceClient/library/fetchHidden";
 import { t } from "@ValenceI18n/t";
-import { TheHiddenKind } from "./TheHiddenKind";
+import { TheHiddenKind } from "@ValenceMobile/components/TheAccount/components/TheHiddenKind/TheHiddenKind";
 
 jest.mock("@ValenceClient/library/fetchLibrary", () => ({
   ...jest.requireActual<object>("@ValenceClient/library/fetchLibrary"),

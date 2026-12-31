@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shortcutKey } from "./shortcutKey";
+import { shortcutKey } from "@ValenceLabs/core/components/Dropdown/shortcutKey";
 
 describe("shortcutKey", () => {
   it("writes symbols as key names", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { valueOfTyped } from "./valueOfTyped";
+import { valueOfTyped } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/valueOfTyped";
 
 describe("valueOfTyped", () => {
   it("reads a score as a number, and nothing typed as no score", () => {

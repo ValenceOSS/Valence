@@ -1,5 +1,5 @@
 import { Animated, StyleSheet } from "react-native";
-import type { ASegmentProps } from "./ASegment.types";
+import type { ASegmentProps } from "@ValenceMobile/components/ASpinner/components/ASegment/ASegment.types";
 
 const CORNER_SHARE = 0.35;
 

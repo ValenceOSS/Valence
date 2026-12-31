@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describePersonFacts } from "./describePersonFacts";
+import { describePersonFacts } from "@ValenceClient/people/describePersonFacts";
 import type { Person } from "@ValenceContracts/schemas/Person";
 
 const TODAY = new Date(2026, 10, 11);

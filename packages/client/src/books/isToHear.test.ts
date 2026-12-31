@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isToHear } from "./isToHear";
+import { isToHear } from "@ValenceClient/books/isToHear";
 
 describe("isToHear", () => {
   it("is true of an audiobook, and of a book that has audio beside its text", () => {

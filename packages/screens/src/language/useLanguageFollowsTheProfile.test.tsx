@@ -8,7 +8,7 @@ import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
 import { LANGUAGES_IN_USE_KEY } from "@ValenceClient/language/LANGUAGES_IN_USE_KEY";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
 import type * as Auth from "@ValenceClient/session/auth";
-import { useLanguageFollowsTheProfile } from "./useLanguageFollowsTheProfile";
+import { useLanguageFollowsTheProfile } from "@ValenceScreens/language/useLanguageFollowsTheProfile";
 
 const asked = vi.hoisted(() => ({
   fetchSession: vi.fn<() => Promise<SessionUser | null>>(),

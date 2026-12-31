@@ -1,5 +1,5 @@
 import { BULK_TITLES_AT_ONCE } from "@ValenceContracts/schemas/BulkTitleEdit";
-import { editTitlesTogether } from "./editTitlesTogether";
+import { editTitlesTogether } from "@ValenceClient/admin/editTitlesTogether";
 import type {
   BulkTarget,
   BulkTitleChange,

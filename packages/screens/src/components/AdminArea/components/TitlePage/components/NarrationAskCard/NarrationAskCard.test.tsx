@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { NarrationAskCard } from "./NarrationAskCard";
+import { NarrationAskCard } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/NarrationAskCard/NarrationAskCard";
 
 const NARRATIONS = [
   { asin: "A", narrators: ["Ann Reader"], runtimeMinutes: 732, series: null },

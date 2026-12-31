@@ -1,7 +1,7 @@
 import { join, sep } from "node:path";
 import { describe, expect, it } from "vitest";
-import { isUnderAny } from "./isUnderAny";
-import { underAnyOf } from "./underAnyOf";
+import { isUnderAny } from "@ValenceServer/library/isUnderAny";
+import { underAnyOf } from "@ValenceServer/library/underAnyOf";
 
 describe("underAnyOf", () => {
   it("knows a root itself and what lies inside it, and nothing beside it", () => {

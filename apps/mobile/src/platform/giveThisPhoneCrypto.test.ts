@@ -1,5 +1,5 @@
 import { randomUUID } from "expo-crypto";
-import { giveThisPhoneCrypto } from "./giveThisPhoneCrypto";
+import { giveThisPhoneCrypto } from "@ValenceMobile/platform/giveThisPhoneCrypto";
 
 const withoutCrypto = () => {
   Reflect.deleteProperty(globalThis, "crypto");

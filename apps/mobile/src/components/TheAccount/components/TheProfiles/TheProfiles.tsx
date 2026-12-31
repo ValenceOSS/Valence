@@ -19,7 +19,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { AProfileRow } from "@ValenceMobile/components/TheAccount/components/TheProfiles/components/AProfileRow/AProfileRow";
 import { useOwnersPinFirst } from "@ValenceMobile/components/TheAccount/useOwnersPinFirst";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheProfilesProps } from "./TheProfiles.types";
+import type { TheProfilesProps } from "@ValenceMobile/components/TheAccount/components/TheProfiles/TheProfiles.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

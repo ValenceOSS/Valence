@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { rotateSeerrKey } from "./rotateSeerrKey";
+import { rotateSeerrKey } from "@ValenceClient/requests/rotateSeerrKey";
 
 const LINK = {
   isEnabled: true,

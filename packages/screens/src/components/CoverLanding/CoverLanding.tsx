@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { landCover, leaveCover, useCoverFlight } from "@ValenceScreens/music/coverFlight";
-import type { CoverLandingProps } from "./CoverLanding.types";
+import type { CoverLandingProps } from "@ValenceScreens/components/CoverLanding/CoverLanding.types";
 
 /**
  * Where a page draws a cover that may be flying to it: the flight is told where it is, frame by

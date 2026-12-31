@@ -4,7 +4,7 @@ import { aSitePage } from "@ValenceRequests/testing/aSitePage";
 import { anAnswer } from "@ValenceRequests/testing/anAnswer";
 import type { PageAnswer } from "@ValenceRequests/solver/PageAnswerSchema";
 import type { Cookie } from "@ValenceRequests/solver/createSiteAgent";
-import { createSolver } from "./createSolver";
+import { createSolver } from "@ValenceRequests/solver/createSolver";
 
 const A_COOKIE: Cookie = {
   name: "cf_clearance",

@@ -2,9 +2,9 @@ import { addToGroup } from "@ValenceCore/functions/addToGroup";
 import { EXTRA_FOLDERS } from "@ValenceServer/library/naming/EXTRA_FOLDERS";
 import { readEpisodes } from "@ValenceCore/releases/readEpisodes";
 import { spacedName } from "@ValenceCore/releases/spacedName";
-import { placeEpisodes } from "./placeEpisodes";
-import { placeFilms } from "./placeFilms";
-import type { Placement } from "./Placement.types";
+import { placeEpisodes } from "@ValenceServer/library/placement/placeEpisodes";
+import { placeFilms } from "@ValenceServer/library/placement/placeFilms";
+import type { Placement } from "@ValenceServer/library/placement/Placement.types";
 
 const MOST_VERSIONS = 3;
 

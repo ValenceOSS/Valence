@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
 import { sealSecret } from "@ValenceServer/plugins/sealSecret";
-import { openSettings } from "./openSettings";
+import { openSettings } from "@ValenceServer/plugins/service/openSettings";
 
 const KEY = Buffer.alloc(32, 4);
 

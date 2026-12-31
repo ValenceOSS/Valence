@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { shuffleModeOf } from "./shuffleModeOf";
-import type { PlayQueue } from "./playQueue";
+import { shuffleModeOf } from "@ValenceClient/music/shuffleModeOf";
+import type { PlayQueue } from "@ValenceClient/music/playQueue";
 
 const aQueue = (isShuffled: boolean, isSmart: boolean): PlayQueue => ({
   tracks: [],

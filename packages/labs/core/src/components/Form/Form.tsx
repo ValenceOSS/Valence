@@ -1,7 +1,10 @@
 import { Form as BaseForm } from "@base-ui/react/form";
 import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
-import { issueKey } from "./issueKey";
-import type { SchemaOutcome, StandardSchema } from "./StandardSchema";
+import { issueKey } from "@ValenceLabs/core/components/Form/issueKey";
+import type {
+  SchemaOutcome,
+  StandardSchema,
+} from "@ValenceLabs/core/components/Form/StandardSchema";
 import { cn } from "@ValenceLabs/core/functions/cn";
 
 type BaseFormProps = ComponentProps<typeof BaseForm>;

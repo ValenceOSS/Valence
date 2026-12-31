@@ -1,7 +1,7 @@
 import { View } from "react-native";
 import { Play as PlayOutline } from "@keyline-icons/react-native";
 import { Play } from "@keyline-icons/react-native/fill";
-import type { IconProps, KeylineIcon } from "./Icon.types";
+import type { IconProps, KeylineIcon } from "@ValenceTv/components/Icon/Icon.types";
 
 const POINTS_RIGHT = new Set<KeylineIcon>([Play, PlayOutline]);
 

@@ -1,6 +1,11 @@
-import { clipText } from "./clipText";
-import { fitEscaped } from "./fitEscaped";
-import type { NoticeDetail, NoticeSection, NoticeWords, WebhookNotice } from "./webhookNoticeFor";
+import { clipText } from "@ValenceServer/webhooks/clipText";
+import { fitEscaped } from "@ValenceServer/webhooks/fitEscaped";
+import type {
+  NoticeDetail,
+  NoticeSection,
+  NoticeWords,
+  WebhookNotice,
+} from "@ValenceServer/webhooks/webhookNoticeFor";
 
 const HEADER_LIMIT = 150;
 

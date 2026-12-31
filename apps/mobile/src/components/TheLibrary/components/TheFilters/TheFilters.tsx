@@ -7,7 +7,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
 import { Toggle } from "@ValenceMobile/components/Toggle/Toggle";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import type { TheFiltersProps } from "./TheFilters.types";
+import type { TheFiltersProps } from "@ValenceMobile/components/TheLibrary/components/TheFilters/TheFilters.types";
 import { t } from "@ValenceI18n/t";
 import { AChoiceMenu } from "@ValenceMobile/components/AChoiceMenu/AChoiceMenu";
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { startQueue } from "@ValenceClient/music/playQueue";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { isPlayingFrom } from "./isPlayingFrom";
+import { isPlayingFrom } from "@ValenceScreens/music/isPlayingFrom";
 
 const SONG = aTrack(1);
 

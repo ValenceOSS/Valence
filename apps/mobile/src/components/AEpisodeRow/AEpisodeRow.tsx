@@ -4,7 +4,7 @@ import { describeEpisode } from "@ValenceClient/podcasts/describeEpisode";
 import { AMusicArt } from "@ValenceMobile/components/AMusicArt/AMusicArt";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import type { AEpisodeRowProps } from "./AEpisodeRow.types";
+import type { AEpisodeRowProps } from "@ValenceMobile/components/AEpisodeRow/AEpisodeRow.types";
 import { t } from "@ValenceI18n/t";
 
 const ART = 48;

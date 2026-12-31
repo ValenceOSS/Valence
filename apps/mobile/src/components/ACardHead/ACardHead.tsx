@@ -17,7 +17,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { useIsShortScreen } from "@ValenceMobile/hooks/useIsShortScreen";
 import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
-import type { ACardHeadProps } from "./ACardHead.types";
+import type { ACardHeadProps } from "@ValenceMobile/components/ACardHead/ACardHead.types";
 
 const SIDE = 112;
 

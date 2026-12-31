@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookMetadataOf } from "./bookMetadataOf";
+import { bookMetadataOf } from "@ValenceRequests/mediaRequests/bookMetadataOf";
 
 describe("bookMetadataOf", () => {
   it("writes what is known of a book as an OPF document, escaped", () => {

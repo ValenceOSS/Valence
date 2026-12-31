@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { askableGroups } from "./askableGroups";
+import { askableGroups } from "@ValenceClient/party/askableGroups";
 
 const films = { id: "films", name: "Films" };
 

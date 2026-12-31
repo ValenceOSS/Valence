@@ -1,4 +1,4 @@
-import type { FixtureTier } from "./fixtureMatrix";
+import type { FixtureTier } from "@ValenceTranscoder/fixtures/fixtureMatrix";
 
 type FetchedFixture = {
   name: string;

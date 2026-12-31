@@ -2,7 +2,7 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { BookRail } from "./BookRail";
+import { BookRail } from "@ValenceScreens/components/BookRail/BookRail";
 import type { Book } from "@ValenceContracts/schemas/Book";
 
 const A_BOOK: Book = {

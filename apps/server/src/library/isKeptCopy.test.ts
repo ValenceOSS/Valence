@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isKeptCopy } from "./isKeptCopy";
+import { isKeptCopy } from "@ValenceServer/library/isKeptCopy";
 
 describe("isKeptCopy", () => {
   it("knows a copy kept beside its film by the mark before its extension", () => {

@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { isShareLive } from "@ValenceContracts/schemas/Share";
-import { hashShareToken, makeShareToken } from "./shareToken";
+import { hashShareToken, makeShareToken } from "@ValenceServer/sharing/shareToken";
 import type { ShareKind } from "@ValenceContracts/schemas/Share";
-import type { ResolvedShare, ShareService } from "./ShareService";
+import type { ResolvedShare, ShareService } from "@ValenceServer/sharing/ShareService";
 import { t } from "@ValenceI18n/t";
 
 type MemoryShare = {

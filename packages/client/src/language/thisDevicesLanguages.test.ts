@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { thisDevicesLanguages } from "./thisDevicesLanguages";
+import { thisDevicesLanguages } from "@ValenceClient/language/thisDevicesLanguages";
 
 afterEach(() => {
   vi.unstubAllGlobals();

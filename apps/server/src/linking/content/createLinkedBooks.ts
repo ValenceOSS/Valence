@@ -7,7 +7,7 @@ import { readLinkedAddress } from "@ValenceServer/linking/catalogue/readLinkedAd
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { BookPageBytes } from "@ValenceServer/books/BookFile";
 import type { BookContents } from "@ValenceContracts/schemas/Book";
-import type { LinkedAsker } from "./createLinkedAsker";
+import type { LinkedAsker } from "@ValenceServer/linking/content/createLinkedAsker";
 
 type ReadsBooks = {
   readPage: (chapterId: string, page: number, width?: number) => Promise<BookPageBytes | null>;

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 import { useDrawnElement } from "@ValenceTv/web/useDrawnElement";
-import type { LiftOnFocusProps } from "./LiftOnFocus.types";
+import type { LiftOnFocusProps } from "@ValenceTv/components/LiftOnFocus/LiftOnFocus.types";
 
 const RING_WIDTH = 3;
 

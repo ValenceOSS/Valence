@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { during } from "./during";
-import { toastManager } from "./toastManager";
+import { during } from "@ValenceLabs/core/components/Toast/during";
+import { toastManager } from "@ValenceLabs/core/components/Toast/toastManager";
 
 describe("during", () => {
   it("turns the working toast into how it went", async () => {

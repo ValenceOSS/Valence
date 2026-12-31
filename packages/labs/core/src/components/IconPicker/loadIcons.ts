@@ -1,5 +1,5 @@
-import { ICON_GROUPS } from "./ICON_GROUPS";
-import { iconByName } from "./iconByName";
+import { ICON_GROUPS } from "@ValenceLabs/core/components/IconPicker/ICON_GROUPS";
+import { iconByName } from "@ValenceLabs/core/components/IconPicker/iconByName";
 import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type IconGroup = { name: string; icons: readonly (readonly [string, Glyph])[] };

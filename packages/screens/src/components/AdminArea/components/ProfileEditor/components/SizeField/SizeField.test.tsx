@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SizeField } from "./SizeField";
+import { SizeField } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/components/SizeField/SizeField";
 
 describe("SizeField", () => {
   it("shows a size in gigabytes, to two places at most", () => {

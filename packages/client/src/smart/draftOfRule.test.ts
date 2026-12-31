@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { draftOfRule } from "./draftOfRule";
-import { ruleOfDraft } from "./ruleOfDraft";
+import { draftOfRule } from "@ValenceClient/smart/draftOfRule";
+import { ruleOfDraft } from "@ValenceClient/smart/ruleOfDraft";
 import type { SongRule, TitleRule } from "@ValenceContracts/schemas/SmartRules";
 
 const RULES: (SongRule | TitleRule)[] = [

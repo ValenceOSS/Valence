@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keepBarRoom } from "./keepBarRoom";
+import { keepBarRoom } from "@ValenceScreens/music/keepBarRoom";
 
 describe("keepBarRoom", () => {
   it("tells the page how tall the bar is, and takes it back when the bar goes", () => {

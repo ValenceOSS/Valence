@@ -1,12 +1,12 @@
-import { avatarStyles } from "./avatarStyles";
+import { avatarStyles } from "@ValenceLabs/core/components/Avatar/avatarStyles";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { countText } from "@ValenceLabs/core/components/Sidebar/countText";
 import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
-import type { AvatarProps, AvatarStatus } from "./Avatar.types";
-import { colourOf } from "./colourOf";
-import { initialsOf } from "./initialsOf";
+import type { AvatarProps, AvatarStatus } from "@ValenceLabs/core/components/Avatar/Avatar.types";
+import { colourOf } from "@ValenceLabs/core/components/Avatar/colourOf";
+import { initialsOf } from "@ValenceLabs/core/components/Avatar/initialsOf";
 
 const STATUS_WORDS: Record<AvatarStatus, string> = {
   online: "Online",

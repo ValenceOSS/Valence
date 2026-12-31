@@ -2,7 +2,7 @@ import { render } from "@testing-library/react-native";
 import { Text } from "react-native";
 import { IS_ON_TOP } from "@ValenceMobile/components/APageStack/IS_ON_TOP";
 import { useIsOnTop } from "@ValenceMobile/hooks/useIsOnTop";
-import { UnderThePlayer } from "./UnderThePlayer";
+import { UnderThePlayer } from "@ValenceMobile/components/SignedIn/components/UnderThePlayer/UnderThePlayer";
 
 const Page = () => <Text>{useIsOnTop() ? "on top" : "covered"}</Text>;
 

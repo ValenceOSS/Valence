@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { ComingUp } from "./ComingUp";
+import { ComingUp } from "@ValenceScreens/components/ComingUp/ComingUp";
 import type { ComingUp as ComingUpList } from "@ValenceContracts/schemas/Show";
 
 const fetchComingUp = vi.hoisted(() => vi.fn<() => Promise<ComingUpList["shows"]>>());

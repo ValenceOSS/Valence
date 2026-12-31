@@ -1,5 +1,5 @@
 import type { FormatterModule } from "i18next";
-import { fillValue } from "./fillValue";
+import { fillValue } from "@ValenceI18n/fillValue";
 
 const GAP_FILLER: FormatterModule = {
   type: "formatter",

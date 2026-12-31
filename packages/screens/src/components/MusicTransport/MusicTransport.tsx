@@ -29,7 +29,7 @@ import { useListeningParty } from "@ValenceClient/party/listeningParty";
 import { listenerControls } from "@ValenceClient/party/listenerControls";
 import { shuffleModeOf } from "@ValenceClient/music/shuffleModeOf";
 import type { Variants } from "motion/react";
-import type { MusicTransportProps } from "./MusicTransport.types";
+import type { MusicTransportProps } from "@ValenceScreens/components/MusicTransport/MusicTransport.types";
 import { t } from "@ValenceI18n/t";
 
 const POPPING: Variants = {

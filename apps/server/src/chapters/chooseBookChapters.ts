@@ -2,13 +2,13 @@ import { t } from "@ValenceI18n/t";
 import { overlayMatchedChapters } from "@ValenceServer/books/matching/overlayMatchedChapters";
 import type { MatchedChapter } from "@ValenceServer/books/matching/MatchedChapter";
 import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
-import { areChaptersNamed } from "./areChaptersNamed";
-import { chaptersAcross } from "./chaptersAcross";
-import type { HeardFile } from "./chaptersAcross";
-import type { ChapterEdits } from "./KeptEditsSchema";
-import type { FoundChapters } from "./KeptFoundSchema";
-import { secondsOfFiles } from "./secondsOfFiles";
-import { stillFits } from "./stillFits";
+import { areChaptersNamed } from "@ValenceServer/chapters/areChaptersNamed";
+import { chaptersAcross } from "@ValenceServer/chapters/chaptersAcross";
+import type { HeardFile } from "@ValenceServer/chapters/chaptersAcross";
+import type { ChapterEdits } from "@ValenceServer/chapters/KeptEditsSchema";
+import type { FoundChapters } from "@ValenceServer/chapters/KeptFoundSchema";
+import { secondsOfFiles } from "@ValenceServer/chapters/secondsOfFiles";
+import { stillFits } from "@ValenceServer/chapters/stillFits";
 
 const EDITED_LEEWAY_SECONDS = 0.1;
 

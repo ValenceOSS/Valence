@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createEveryTitleGate } from "./createEveryTitleGate";
+import { createEveryTitleGate } from "@ValenceServer/metadata/createEveryTitleGate";
 import type { AgeCeiling } from "@ValenceServer/library/LibraryService";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 

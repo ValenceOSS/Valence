@@ -11,7 +11,7 @@ import { chapterAt } from "@ValenceClient/playback/chapterAt";
 import { nameOfChapter } from "@ValenceClient/playback/nameOfChapter";
 import { describeLength } from "@ValenceClient/books/describeLength";
 import { PLAYER_MENU_OFFSET } from "@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET";
-import type { ChapterMenuProps } from "./ChapterMenu.types";
+import type { ChapterMenuProps } from "@ValenceScreens/components/VideoPlayer/components/ChapterMenu/ChapterMenu.types";
 import { t } from "@ValenceI18n/t";
 
 /**

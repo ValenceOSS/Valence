@@ -4,7 +4,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchCollections } from "@ValenceClient/collections/fetchCollections";
 import { CollectionSchema } from "@ValenceContracts/schemas/Collection";
-import { AnAddToCollectionSheet } from "./AnAddToCollectionSheet";
+import { AnAddToCollectionSheet } from "@ValenceMobile/components/AnAddToCollectionSheet/AnAddToCollectionSheet";
 
 jest.mock("@ValenceClient/collections/fetchCollections", () => ({
   ...jest.requireActual<object>("@ValenceClient/collections/fetchCollections"),

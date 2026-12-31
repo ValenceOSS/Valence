@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { StreamsAnswerSchema } from "./StreamsAnswerSchema";
+import { StreamsAnswerSchema } from "@ValenceSDK/sources/StreamsAnswerSchema";
 
 describe("StreamsAnswerSchema", () => {
   it("fills in what a source did not say about a stream", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { monotoneArea } from "./monotoneArea";
+import { monotoneArea } from "@ValenceLabs/graphs/components/Chart/monotoneArea";
 
 describe("monotoneArea", () => {
   it("closes each run down to the baseline", () => {

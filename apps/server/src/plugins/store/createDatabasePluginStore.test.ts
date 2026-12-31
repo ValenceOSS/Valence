@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
 import { pluginHook, pluginPrevious, pluginProfile, user, viewerProfile } from "#dialect/Schema";
-import { createDatabasePluginStore } from "./createDatabasePluginStore";
+import { createDatabasePluginStore } from "@ValenceServer/plugins/store/createDatabasePluginStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HOW_TO_MIGRATE_BY_HAND, planMigration } from "./planMigration";
+import { HOW_TO_MIGRATE_BY_HAND, planMigration } from "@ValenceServer/db/planMigration";
 
 describe("planMigration", () => {
   it("does nothing to a database that is already in step", () => {

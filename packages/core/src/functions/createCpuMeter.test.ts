@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createCpuMeter } from "./createCpuMeter";
+import { createCpuMeter } from "@ValenceCore/functions/createCpuMeter";
 
 /**
  * A meter over readings and clock times a test hands it in turn.

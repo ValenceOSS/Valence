@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aacKbpsFor } from "./aacKbpsFor";
+import { aacKbpsFor } from "@ValenceCore/functions/aacKbpsFor";
 
 describe("aacKbpsFor", () => {
   it("gives surround a bitrate that grows with its channels", () => {

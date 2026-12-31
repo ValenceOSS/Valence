@@ -2,7 +2,7 @@ import { MediaTile } from "@ValenceLabs/core/components/MediaTile/MediaTile";
 import { artworkUrl } from "@ValenceClient/library/artworkUrl";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
-import type { SeasonMateProps } from "./SeasonMate.types";
+import type { SeasonMateProps } from "@ValenceScreens/components/SeasonMate/SeasonMate.types";
 import { t } from "@ValenceI18n/t";
 
 /**

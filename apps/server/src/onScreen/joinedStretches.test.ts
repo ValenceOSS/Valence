@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { joinedStretches } from "./joinedStretches";
+import { joinedStretches } from "@ValenceServer/onScreen/joinedStretches";
 
 describe("joinedStretches", () => {
   it("joins stretches that are close together, whatever order they come in", () => {

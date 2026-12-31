@@ -1,8 +1,8 @@
 import { render } from "@testing-library/react-native";
 import { DEFAULT_CAPTION_STYLE } from "@ValenceClient/playback/captionStyle";
-import { TheSubtitles } from "./TheSubtitles";
+import { TheSubtitles } from "@ValenceMobile/components/Watching/components/TheSubtitles/TheSubtitles";
 import type { SubtitleCue, SubtitleSpan } from "@ValenceClient/playback/fetchSubtitleCues";
-import type { TheSubtitlesProps } from "./TheSubtitles.types";
+import type { TheSubtitlesProps } from "@ValenceMobile/components/Watching/components/TheSubtitles/TheSubtitles.types";
 
 const SCREEN = { width: 800, height: 400 };
 

@@ -1,7 +1,7 @@
 import { act, render, userEvent } from "@testing-library/react-native";
 import { theSheetsAsked } from "@ValenceMobile/platform/theSheetsAsked";
 import { theColours } from "@ValenceMobile/theme/theColours";
-import { TheAskingSheet } from "./TheAskingSheet";
+import { TheAskingSheet } from "@ValenceMobile/components/TheAskingSheet/TheAskingSheet";
 
 describe("TheAskingSheet", () => {
   it("lists the choices asked about, without the one that cancels, and answers with the one pressed", async () => {

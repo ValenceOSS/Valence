@@ -12,7 +12,7 @@ import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Screen } from "@ValenceMobile/components/Screen/Screen";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { APodcastProps } from "./APodcast.types";
+import type { APodcastProps } from "@ValenceMobile/components/APodcast/APodcast.types";
 import { t } from "@ValenceI18n/t";
 
 /**

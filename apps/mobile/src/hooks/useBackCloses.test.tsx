@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react-native";
 import { BackHandler } from "react-native";
-import { useBackCloses } from "./useBackCloses";
+import { useBackCloses } from "@ValenceMobile/hooks/useBackCloses";
 
 type Answer = Parameters<typeof BackHandler.addEventListener>[1];
 

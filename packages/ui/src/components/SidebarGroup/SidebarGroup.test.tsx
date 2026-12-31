@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Home as HomeIcon } from "@keyline-icons/react";
-import { SidebarGroup } from "./SidebarGroup";
+import { SidebarGroup } from "@ValenceUI/SidebarGroup";
 
 const ITEMS = [
   { id: "sessions", label: "Sessions", icon: HomeIcon },

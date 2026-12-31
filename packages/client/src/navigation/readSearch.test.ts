@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readSearch } from "./readSearch";
+import { readSearch } from "@ValenceClient/navigation/readSearch";
 
 describe("readSearch", () => {
   it("reads what an address carried over whatever section it was opened from", () => {

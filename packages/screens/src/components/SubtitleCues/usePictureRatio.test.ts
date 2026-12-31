@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderHook, waitFor } from "@testing-library/react";
-import { usePictureRatio } from "./usePictureRatio";
-import type { PictureSize } from "./SubtitleCues.types";
+import { usePictureRatio } from "@ValenceScreens/components/SubtitleCues/usePictureRatio";
+import type { PictureSize } from "@ValenceScreens/components/SubtitleCues/SubtitleCues.types";
 
 const reshape = (element: HTMLVideoElement, width: number, height: number) => {
   Object.defineProperty(element, "videoWidth", { configurable: true, value: width });

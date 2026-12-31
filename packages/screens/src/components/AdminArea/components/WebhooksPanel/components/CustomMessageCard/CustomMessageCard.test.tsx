@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_CUSTOM_WEBHOOK } from "@ValenceContracts/constants/DEFAULT_CUSTOM_WEBHOOK";
-import { CustomMessageCard } from "./CustomMessageCard";
+import { CustomMessageCard } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomMessageCard/CustomMessageCard";
 import type { CustomWebhook } from "@ValenceContracts/schemas/Webhook";
 
 const drawn = (setup: CustomWebhook = DEFAULT_CUSTOM_WEBHOOK) => {

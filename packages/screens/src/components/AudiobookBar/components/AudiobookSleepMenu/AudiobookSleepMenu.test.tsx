@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { tracksOf } from "@ValenceClient/books/tracksOf";
 import { aFakeAudiobookPlayer } from "@ValenceClient/testing/aFakeAudiobookPlayer";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
-import { AudiobookSleepMenu } from "./AudiobookSleepMenu";
+import { AudiobookSleepMenu } from "@ValenceScreens/components/AudiobookBar/components/AudiobookSleepMenu/AudiobookSleepMenu";
 
 /**
  * Draws the part over a player that has the book open, drawing again as the player changes.

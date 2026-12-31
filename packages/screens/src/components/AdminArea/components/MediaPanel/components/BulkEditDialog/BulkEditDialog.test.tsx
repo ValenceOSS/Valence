@@ -2,7 +2,7 @@ import { render as renderBare, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { BulkEditDialog } from "./BulkEditDialog";
+import { BulkEditDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/BulkEditDialog";
 import type { ReactElement } from "react";
 
 const { reading, editing } = vi.hoisted(() => ({ reading: vi.fn(), editing: vi.fn() }));

@@ -1,7 +1,7 @@
 import { Editor } from "@tiptap/core";
 import { afterEach, describe, expect, it } from "vitest";
-import { fromEditorDocument } from "./fromEditorDocument";
-import { messageExtensions } from "./messageExtensions";
+import { fromEditorDocument } from "@ValenceUI/fromEditorDocument";
+import { messageExtensions } from "@ValenceUI/messageExtensions";
 
 const editors: Editor[] = [];
 

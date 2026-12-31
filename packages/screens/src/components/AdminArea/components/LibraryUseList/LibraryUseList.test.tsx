@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
-import { LibraryUseList } from "./LibraryUseList";
+import { LibraryUseList } from "@ValenceScreens/components/AdminArea/components/LibraryUseList/LibraryUseList";
 
 const LIBRARIES = [
   aLibrary({ id: "films", name: "Films" }),

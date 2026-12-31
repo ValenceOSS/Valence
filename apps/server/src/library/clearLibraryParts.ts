@@ -1,9 +1,9 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import type { Message } from "@ValenceI18n/MessageSchema";
-import { previewRequestFor } from "./previewRequestFor";
+import { previewRequestFor } from "@ValenceServer/library/previewRequestFor";
 import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
 import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";
-import type { RebuildSubject } from "./rebuildItemArtefacts";
+import type { RebuildSubject } from "@ValenceServer/library/rebuildItemArtefacts";
 import type {
   PreviewSweepSubject,
   TrickplayRequest,

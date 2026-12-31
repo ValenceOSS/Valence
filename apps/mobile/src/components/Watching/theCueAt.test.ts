@@ -1,4 +1,4 @@
-import { theCueAt } from "./theCueAt";
+import { theCueAt } from "@ValenceMobile/components/Watching/theCueAt";
 import type { SubtitleCue, SubtitleSpan } from "@ValenceClient/playback/fetchSubtitleCues";
 
 const aSpan = (text: string, colour: string | null = null): SubtitleSpan => ({

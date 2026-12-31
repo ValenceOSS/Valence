@@ -6,7 +6,7 @@ import { aTrack } from "@ValenceClient/testing/aTrack";
 import { anAlbum } from "@ValenceMobile/testing/anAlbum";
 import { askWhichPlaylist } from "@ValenceMobile/music/askWhichPlaylist";
 import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
-import { useAskAboutAnAlbum } from "./useAskAboutAnAlbum";
+import { useAskAboutAnAlbum } from "@ValenceMobile/music/useAskAboutAnAlbum";
 
 jest.mock("@ValenceClient/music/fetchMusic", () => ({
   ...jest.requireActual<object>("@ValenceClient/music/fetchMusic"),

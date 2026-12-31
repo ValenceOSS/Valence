@@ -8,7 +8,7 @@ import { fetchProfileList } from "@ValenceClient/profiles/fetchProfileList";
 import type { StringKey } from "@ValenceI18n/StringKey";
 import { t } from "@ValenceI18n/t";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
-import { useAccountPanelHead } from "./useAccountPanelHead";
+import { useAccountPanelHead } from "@ValenceMobile/components/TheAccount/useAccountPanelHead";
 
 jest.mock("@ValenceClient/plugins/fetchPluginContributions", () => ({
   fetchPluginContributions: jest.fn(),

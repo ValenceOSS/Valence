@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keptTrickplayFrom } from "./keptTrickplayFrom";
+import { keptTrickplayFrom } from "@ValenceClient/downloads/keptTrickplayFrom";
 
 const VTT = [
   "WEBVTT",

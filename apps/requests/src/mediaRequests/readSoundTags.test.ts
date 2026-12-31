@@ -2,7 +2,7 @@ import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { readSoundTags } from "./readSoundTags";
+import { readSoundTags } from "@ValenceRequests/mediaRequests/readSoundTags";
 
 /**
  * An ID3 text frame holding a value.

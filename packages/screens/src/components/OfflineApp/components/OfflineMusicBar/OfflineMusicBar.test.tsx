@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { OfflineMusicBar } from "./OfflineMusicBar";
+import { OfflineMusicBar } from "@ValenceScreens/components/OfflineApp/components/OfflineMusicBar/OfflineMusicBar";
 
 vi.mock("@ValenceClient/music/theMusicPlayer", () => ({
   theMusicPlayer: () => fake.player,

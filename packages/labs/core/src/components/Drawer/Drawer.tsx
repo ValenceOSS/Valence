@@ -1,6 +1,6 @@
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
-import type { DrawerProps } from "./Drawer.types";
+import type { DrawerProps } from "@ValenceLabs/core/components/Drawer/Drawer.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { dialogFaceStyles } from "@ValenceLabs/core/components/Dialog/dialogFaceStyles";
 

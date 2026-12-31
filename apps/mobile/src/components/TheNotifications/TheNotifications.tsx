@@ -2,7 +2,7 @@ import { Screen } from "@ValenceMobile/components/Screen/Screen";
 import { ACardHead } from "@ValenceMobile/components/ACardHead/ACardHead";
 import { GROUPS_SEE_THROUGH } from "@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH";
 import { ANotificationsList } from "@ValenceMobile/components/TheNotifications/components/ANotificationsList/ANotificationsList";
-import type { TheNotificationsProps } from "./TheNotifications.types";
+import type { TheNotificationsProps } from "@ValenceMobile/components/TheNotifications/TheNotifications.types";
 import { t } from "@ValenceI18n/t";
 
 /**

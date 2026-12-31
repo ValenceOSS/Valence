@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LIBRARY_KINDS } from "@ValenceContracts/schemas/Library";
-import { isEpisodicKind } from "./isEpisodicKind";
+import { isEpisodicKind } from "@ValenceContracts/functions/isEpisodicKind";
 
 describe("isEpisodicKind", () => {
   it("counts shows and anime as series of episodes, and nothing else", () => {

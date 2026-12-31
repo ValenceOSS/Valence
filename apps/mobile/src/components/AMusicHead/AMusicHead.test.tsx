@@ -1,7 +1,7 @@
 import { ListPlus } from "@keyline-icons/react-native";
 import { render, userEvent } from "@testing-library/react-native";
 import { ARoundAction } from "@ValenceMobile/components/ARoundAction/ARoundAction";
-import { AMusicHead } from "./AMusicHead";
+import { AMusicHead } from "@ValenceMobile/components/AMusicHead/AMusicHead";
 
 /**
  * A head for a test, with something to play or nothing.

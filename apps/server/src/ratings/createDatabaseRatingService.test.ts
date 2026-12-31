@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { book, mediaItem, series, viewerProfile } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createDatabaseRatingService } from "./createDatabaseRatingService";
+import { createDatabaseRatingService } from "@ValenceServer/ratings/createDatabaseRatingService";
 
 const STARTING_POSTGRES_MS = 60_000;
 

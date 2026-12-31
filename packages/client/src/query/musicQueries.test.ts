@@ -2,7 +2,7 @@ import { QueryClient } from "@tanstack/react-query";
 import type { ArtistTopSongs } from "@ValenceContracts/schemas/ArtistTopSongs";
 import { describe, expect, it, vi } from "vitest";
 import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
-import { musicQueries } from "./musicQueries";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
 
 const music = vi.hoisted(() => ({
   fetchAlbum: vi.fn(),

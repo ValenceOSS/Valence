@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appleEditionRank } from "./appleEditionRank";
+import { appleEditionRank } from "@ValenceServer/music/web/appleEditionRank";
 
 describe("appleEditionRank", () => {
   it("fits an edition marked like the release first", () => {

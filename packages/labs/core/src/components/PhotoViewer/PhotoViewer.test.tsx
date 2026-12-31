@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { PhotoViewer } from "./PhotoViewer";
+import { PhotoViewer } from "@ValenceLabs/core/components/PhotoViewer/PhotoViewer";
 
 const PHOTOS = [
   { id: "a", src: "/a.webp", large: "/a-big.webp", width: 640, height: 427, alt: "Raspberries" },

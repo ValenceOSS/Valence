@@ -5,7 +5,7 @@ import { accountAvatarUrl } from "@ValenceContracts/schemas/Household";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
 import type { FaceChoice } from "@ValenceScreens/components/FaceEditor/FaceEditor.types";
-import type { KeptAccountFaceEditorProps } from "./KeptAccountFaceEditor.types";
+import type { KeptAccountFaceEditorProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/KeptAccountFaceEditor/KeptAccountFaceEditor.types";
 
 /**
  * The picture editor somebody uses for their own profile, opened by an administrator on another

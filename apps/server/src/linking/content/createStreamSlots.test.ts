@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createStreamSlots } from "./createStreamSlots";
+import { createStreamSlots } from "@ValenceServer/linking/content/createStreamSlots";
 
 describe("createStreamSlots", () => {
   it("counts a stream being started against the limit, before it has started", () => {

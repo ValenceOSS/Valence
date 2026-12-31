@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createElement } from "react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useStatistics } from "./useStatistics";
+import { useStatistics } from "@ValenceScreens/admin/useStatistics";
 
 afterEach(() => {
   vi.unstubAllGlobals();

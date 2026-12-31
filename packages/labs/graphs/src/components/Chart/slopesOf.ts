@@ -1,4 +1,4 @@
-import type { Point } from "./Chart.types";
+import type { Point } from "@ValenceLabs/graphs/components/Chart/Chart.types";
 
 /** The slopes a monotone cubic takes through each point, so the curve passes every reading without overshooting the ones on either side, worked out as d3's monotoneX curve does. */
 const slopesOf = (run: readonly Point[]): number[] => {

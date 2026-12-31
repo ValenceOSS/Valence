@@ -4,7 +4,7 @@ import { ACoverGrid } from "@ValenceMobile/components/ACoverGrid/ACoverGrid";
 import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AMusicArtProps } from "./AMusicArt.types";
+import type { AMusicArtProps } from "@ValenceMobile/components/AMusicArt/AMusicArt.types";
 
 const styles = StyleSheet.create({
   fills: { height: "100%", width: "100%" },

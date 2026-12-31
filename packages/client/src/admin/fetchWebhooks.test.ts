@@ -7,7 +7,7 @@ import {
   redeliverWebhook,
   setWebhookEnabled,
   testWebhook,
-} from "./fetchWebhooks";
+} from "@ValenceClient/admin/fetchWebhooks";
 import { DEFAULT_WEBHOOK_FILTERS } from "@ValenceContracts/schemas/Webhook";
 
 const aSubscription = {

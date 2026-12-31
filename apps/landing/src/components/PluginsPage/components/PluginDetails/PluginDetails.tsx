@@ -6,7 +6,7 @@ import { Link } from "@ValenceUI/Link";
 import { cn } from "@ValenceUI/cn";
 import { openSpring, stillTransition } from "@ValenceUI/animations/reveal";
 import { describePermission } from "@ValenceLanding/content/plugins/describePermission";
-import type { PluginDetailsProps } from "./PluginDetails.types";
+import type { PluginDetailsProps } from "@ValenceLanding/components/PluginsPage/components/PluginDetails/PluginDetails.types";
 
 const QUIET_LINK =
   "inline-flex items-center gap-1 text-sm font-semibold text-text-muted no-underline hover:text-text";

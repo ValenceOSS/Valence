@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { REENCODE_STATES } from "@ValenceContracts/schemas/Reencode";
-import { describeReencodeState } from "./describeReencodeState";
+import { describeReencodeState } from "@ValenceClient/admin/describeReencodeState";
 
 describe("describeReencodeState", () => {
   it("never answers with the state name it was given", () => {

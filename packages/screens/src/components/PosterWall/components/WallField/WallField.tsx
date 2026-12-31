@@ -19,7 +19,7 @@ import type {
   WallPoint,
   WallTitle,
 } from "@ValenceScreens/components/PosterWall/PosterWall.types";
-import type { WallFieldProps } from "./WallField.types";
+import type { WallFieldProps } from "@ValenceScreens/components/PosterWall/components/WallField/WallField.types";
 import { t } from "@ValenceI18n/t";
 
 const SETTLE = { type: "spring", bounce: 0, duration: 0.5 } as const;

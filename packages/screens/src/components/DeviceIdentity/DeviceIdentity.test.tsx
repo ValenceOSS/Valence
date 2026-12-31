@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ReadDeviceSchema } from "@ValenceContracts/schemas/SignedInDevice";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
-import { DeviceIdentity } from "./DeviceIdentity";
+import { DeviceIdentity } from "@ValenceScreens/components/DeviceIdentity/DeviceIdentity";
 
 const DEVICE = ReadDeviceSchema.parse({
   id: "session-1",

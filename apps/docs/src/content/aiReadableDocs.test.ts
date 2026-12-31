@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { dropMdxOnlySyntax, llmsFullTxtOf, llmsTxtOf, markdownOf } from "./aiReadableDocs";
-import type { AiReadablePage } from "./aiReadableDocs";
+import {
+  dropMdxOnlySyntax,
+  llmsFullTxtOf,
+  llmsTxtOf,
+  markdownOf,
+} from "@ValenceDocs/content/aiReadableDocs";
+import type { AiReadablePage } from "@ValenceDocs/content/aiReadableDocs";
 
 const page = (overrides: Partial<AiReadablePage> = {}): AiReadablePage => ({
   path: "/start/quick-start",

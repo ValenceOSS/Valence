@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { askForADifferentServer, isTheDesktopClient } from "./theDesktopShell";
+import {
+  askForADifferentServer,
+  isTheDesktopClient,
+} from "@ValenceScreens/desktop/theDesktopShell";
 import type * as Auth from "@ValenceClient/session/auth";
 
 const signOut = vi.hoisted(() => vi.fn());

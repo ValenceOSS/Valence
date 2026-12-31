@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { WEBHOOK_PAYLOAD_VERSION } from "@ValenceContracts/schemas/Webhook";
-import { formatWebhookBody } from "./formatWebhookBody";
+import { formatWebhookBody } from "@ValenceServer/webhooks/formatWebhookBody";
 import type { WebhookPayload } from "@ValenceContracts/schemas/Webhook";
 
 const DiscordMessageSchema = z.object({

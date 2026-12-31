@@ -1,5 +1,5 @@
-import { tellTheCarrying } from "./tellTheCarrying";
-import type * as TellTheCarrying from "./tellTheCarrying";
+import { tellTheCarrying } from "@ValenceMobile/carrying/tellTheCarrying";
+import type * as TellTheCarrying from "@ValenceMobile/carrying/tellTheCarrying";
 
 afterEach(() => {
   jest.restoreAllMocks();
@@ -22,7 +22,7 @@ describe("tellTheCarrying", () => {
 
     jest.isolateModules(() => {
       jest
-        .requireActual<typeof TellTheCarrying>("./tellTheCarrying")
+        .requireActual<typeof TellTheCarrying>("@ValenceMobile/carrying/tellTheCarrying")
         .tellTheCarrying("lifted", { tag: "mark", flight: 1 });
     });
 

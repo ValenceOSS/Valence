@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { timeLeftOf } from "./timeLeftOf";
+import { timeLeftOf } from "@ValenceServer/arrEmulation/timeLeftOf";
 
 describe("timeLeftOf", () => {
   it("writes hours, minutes and seconds two digits each", () => {

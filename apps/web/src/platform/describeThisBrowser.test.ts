@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { describeThisBrowser } from "./describeThisBrowser";
+import { describeThisBrowser } from "@ValenceWeb/platform/describeThisBrowser";
 
 const claimingToBe = (userAgent: string): void => {
   vi.stubGlobal("navigator", { userAgent });

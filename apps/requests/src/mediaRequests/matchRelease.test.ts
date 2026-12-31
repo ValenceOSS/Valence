@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
-import { matchRelease } from "./matchRelease";
+import { matchRelease } from "@ValenceRequests/mediaRequests/matchRelease";
 
 const DUNE = { kind: "film" as const, title: "Dune", aliases: [], year: 2021 };
 

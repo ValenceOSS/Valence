@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { drawStroke } from "./drawStroke";
+import { drawStroke } from "@ValenceUI/drawStroke";
 
 const SQUARE_ENDS: CanvasLineCap = "butt";
 

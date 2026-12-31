@@ -4,7 +4,7 @@ import { DEFAULT_DOWNLOAD_CATEGORIES } from "@ValenceContracts/schemas/DownloadC
 import { GIVE_UP_DEFAULTS } from "@ValenceContracts/schemas/GiveUpRules";
 import { describe, expect, it, vi } from "vitest";
 import { aSentDownload } from "@ValenceRequests/testing/aSentDownload";
-import { createDownloadRoutes } from "./createDownloadRoutes";
+import { createDownloadRoutes } from "@ValenceRequests/downloads/createDownloadRoutes";
 import type { NotSent } from "@ValenceRequests/downloads/NotSent";
 import type { DownloadClient, DownloadClientTest } from "@ValenceContracts/schemas/DownloadClient";
 import type { GiveUpRules } from "@ValenceContracts/schemas/GiveUpRules";

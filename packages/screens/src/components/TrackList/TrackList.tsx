@@ -31,9 +31,12 @@ import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
 import { KeepHeart } from "@ValenceScreens/components/KeepHeart/KeepHeart";
 import { MissingSongRow } from "@ValenceScreens/components/TrackList/components/MissingSongRow/MissingSongRow";
 import { trackRowColumns } from "@ValenceScreens/components/TrackList/trackRowColumns";
-import { trackListColumns } from "./trackListColumns";
-import { trackListFeatures } from "./trackListFeatures";
-import type { TrackListMissingSong, TrackListProps } from "./TrackList.types";
+import { trackListColumns } from "@ValenceScreens/components/TrackList/trackListColumns";
+import { trackListFeatures } from "@ValenceScreens/components/TrackList/trackListFeatures";
+import type {
+  TrackListMissingSong,
+  TrackListProps,
+} from "@ValenceScreens/components/TrackList/TrackList.types";
 import { t } from "@ValenceI18n/t";
 
 const LONG_LIST = 150;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeSize } from "./describeSize";
+import { describeSize } from "@ValenceScreens/playback/describeSize";
 
 describe("describeSize", () => {
   it("writes a size as width by height", () => {

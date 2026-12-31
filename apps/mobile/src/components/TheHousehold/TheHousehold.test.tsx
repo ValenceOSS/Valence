@@ -12,7 +12,7 @@ import { aFakeAudiobookPlayer } from "@ValenceMobile/testing/aFakeAudiobookPlaye
 import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
 import { anAlbum } from "@ValenceMobile/testing/anAlbum";
 import { keptAlready } from "@ValenceMobile/testing/keptAlready";
-import { TheHousehold } from "./TheHousehold";
+import { TheHousehold } from "@ValenceMobile/components/TheHousehold/TheHousehold";
 import type { ReactNode } from "react";
 
 jest.mock("@ValenceClient/session/auth");

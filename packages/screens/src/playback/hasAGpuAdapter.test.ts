@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { hasAGpuAdapter } from "./hasAGpuAdapter";
+import { hasAGpuAdapter } from "@ValenceScreens/playback/hasAGpuAdapter";
 
 afterEach(() => {
   vi.unstubAllGlobals();

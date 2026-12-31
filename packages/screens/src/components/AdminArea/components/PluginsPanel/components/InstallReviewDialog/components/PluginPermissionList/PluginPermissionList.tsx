@@ -3,7 +3,7 @@ import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 import { Section } from "@ValenceLabs/core/components/Section/Section";
 import { describePermission } from "@ValenceClient/plugins/describePermission";
 import { t } from "@ValenceI18n/t";
-import type { PluginPermissionListProps } from "./PluginPermissionList.types";
+import type { PluginPermissionListProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/PluginPermissionList/PluginPermissionList.types";
 
 /**
  * What a plugin will be allowed to do once it is installed, each permission in plain words.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { folderOf } from "./folderOf";
+import { folderOf } from "@ValenceCore/functions/folderOf";
 
 describe("folderOf", () => {
   it("finds the folder a file sits in", () => {

@@ -11,12 +11,12 @@ import { createMemorySegmentService } from "@ValenceServer/segments/createMemory
 import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
 import { createRequestsClient } from "@ValenceServer/requests/createRequestsClient";
 import { MediaRequestDraftSchema } from "@ValenceContracts/schemas/MediaRequest";
-import { aSeerrRequest } from "./testing/aSeerrRequest";
-import { FILMS_LIBRARY, SEERR_KEY } from "./testing/anArrEmulation";
+import { aSeerrRequest } from "@ValenceServer/arrEmulation/testing/aSeerrRequest";
+import { FILMS_LIBRARY, SEERR_KEY } from "@ValenceServer/arrEmulation/testing/anArrEmulation";
 import type { MediaRequestDraft, RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
-import { arrIdOf } from "./arrIdOf";
+import { arrIdOf } from "@ValenceServer/arrEmulation/arrIdOf";
 
 const FILMS: Library = {
   id: FILMS_LIBRARY.id,

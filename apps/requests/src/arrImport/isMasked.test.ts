@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ARR_MASK, isMasked } from "./isMasked";
+import { ARR_MASK, isMasked } from "@ValenceRequests/arrImport/isMasked";
 
 describe("isMasked", () => {
   it("knows the mask from a real secret", () => {

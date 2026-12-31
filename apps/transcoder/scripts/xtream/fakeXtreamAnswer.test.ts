@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { fakeXtreamAnswer } from "./fakeXtreamAnswer";
-import { fakeXtreamArguments } from "./fakeXtreamArguments";
-import { fakeXtreamLineup } from "./fakeXtreamLineup";
-import type { FakeXtream } from "./fakeXtreamArguments";
-import type { FakeXtreamAnswer, FakeXtreamAsking } from "./fakeXtreamAnswer";
+import { fakeXtreamAnswer } from "@ValenceTranscoder/xtream/fakeXtreamAnswer";
+import { fakeXtreamArguments } from "@ValenceTranscoder/xtream/fakeXtreamArguments";
+import { fakeXtreamLineup } from "@ValenceTranscoder/xtream/fakeXtreamLineup";
+import type { FakeXtream } from "@ValenceTranscoder/xtream/fakeXtreamArguments";
+import type {
+  FakeXtreamAnswer,
+  FakeXtreamAsking,
+} from "@ValenceTranscoder/xtream/fakeXtreamAnswer";
 
 const ORIGIN = "http://127.0.0.1:8440";
 

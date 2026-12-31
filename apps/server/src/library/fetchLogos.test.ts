@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { fetchLogos } from "./fetchLogos";
-import type { LogolessItem } from "./fetchLogos";
+import { fetchLogos } from "@ValenceServer/library/fetchLogos";
+import type { LogolessItem } from "@ValenceServer/library/fetchLogos";
 
 const item = (id: string, overrides: Partial<LogolessItem> = {}): LogolessItem => ({
   id,

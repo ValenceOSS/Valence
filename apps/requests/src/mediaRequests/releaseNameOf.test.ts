@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { releaseNameOf } from "./releaseNameOf";
+import { releaseNameOf } from "@ValenceRequests/mediaRequests/releaseNameOf";
 
 describe("releaseNameOf", () => {
   it("takes the video’s own name where it reads as a release", () => {

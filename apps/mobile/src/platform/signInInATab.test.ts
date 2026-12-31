@@ -1,5 +1,5 @@
 import { AppState, Linking } from "react-native";
-import { signInInATab } from "./signInInATab";
+import { signInInATab } from "@ValenceMobile/platform/signInInATab";
 import type { AppStateStatus } from "react-native";
 
 let linking = jest.spyOn(Linking, "addEventListener");

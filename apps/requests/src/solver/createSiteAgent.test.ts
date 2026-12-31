@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { aFakeTab } from "@ValenceRequests/testing/aFakeTab";
 import { createGate } from "@ValenceRequests/solver/createGate";
-import { createSiteAgent } from "./createSiteAgent";
-import type { Cookie } from "./createSiteAgent";
+import { createSiteAgent } from "@ValenceRequests/solver/createSiteAgent";
+import type { Cookie } from "@ValenceRequests/solver/createSiteAgent";
 
 const A_COOKIE: Cookie = {
   name: "cf_clearance",

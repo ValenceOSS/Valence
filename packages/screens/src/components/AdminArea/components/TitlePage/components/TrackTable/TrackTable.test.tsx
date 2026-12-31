@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { TrackTable } from "./TrackTable";
+import { TrackTable } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/TrackTable/TrackTable";
 import type { TitleFile } from "@ValenceContracts/schemas/AdminCatalogue";
 
 /**

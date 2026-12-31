@@ -5,9 +5,9 @@ import {
   installPlatform,
   platformInUse,
 } from "@ValenceClient/platform/installPlatform";
-import { chooseLanguageHere } from "./chooseLanguageHere";
-import { LANGUAGES_IN_USE_KEY } from "./LANGUAGES_IN_USE_KEY";
-import { languageToSpeak } from "./languageToSpeak";
+import { chooseLanguageHere } from "@ValenceClient/language/chooseLanguageHere";
+import { LANGUAGES_IN_USE_KEY } from "@ValenceClient/language/LANGUAGES_IN_USE_KEY";
+import { languageToSpeak } from "@ValenceClient/language/languageToSpeak";
 
 beforeEach(() => {
   installPlatform(aStillPlatform());

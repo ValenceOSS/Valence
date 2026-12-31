@@ -1,8 +1,11 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { StreamStats } from "./StreamStats";
-import type { PlaybackHealth, StreamStatsProps } from "./StreamStats.types";
+import { StreamStats } from "@ValenceScreens/components/VideoPlayer/components/StreamStats/StreamStats";
+import type {
+  PlaybackHealth,
+  StreamStatsProps,
+} from "@ValenceScreens/components/VideoPlayer/components/StreamStats/StreamStats.types";
 import type { PlaybackPlan, Reason } from "@ValenceContracts/schemas/PlaybackPlan";
 import type { MediaDetail } from "@ValenceContracts/schemas/Library";
 

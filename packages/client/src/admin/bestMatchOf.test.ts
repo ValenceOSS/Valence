@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestMatchOf } from "./bestMatchOf";
+import { bestMatchOf } from "@ValenceClient/admin/bestMatchOf";
 
 describe("bestMatchOf", () => {
   it("takes the entry that fits far ahead of the rest", () => {

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { ParsedChannel } from "./ParsedChannel";
+import type { ParsedChannel } from "@ValenceServer/live/ParsedChannel";
 
 const LineupSchema = z.array(
   z.object({

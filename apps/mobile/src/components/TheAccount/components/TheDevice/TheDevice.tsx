@@ -16,7 +16,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
-import type { TheDeviceProps } from "./TheDevice.types";
+import type { TheDeviceProps } from "@ValenceMobile/components/TheAccount/components/TheDevice/TheDevice.types";
 
 const styles = StyleSheet.create({
   section: { gap: 10, padding: 16 },

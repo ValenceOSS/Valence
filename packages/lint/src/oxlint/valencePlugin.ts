@@ -1,12 +1,13 @@
 import { definePlugin } from "@oxlint/plugins";
-import { bannedSyntax } from "./bannedSyntax";
-import { displayName } from "./displayName";
-import { logicalSides } from "./logicalSides";
-import { neutralQueries } from "./neutralQueries";
-import { noAnchoredNames } from "./noAnchoredNames";
-import { noComments } from "./noComments";
-import { noHardCodedStrings } from "./noHardCodedStrings";
-import { noRawColours } from "./noRawColours";
+import { bannedSyntax } from "@ValenceLint/oxlint/bannedSyntax";
+import { displayName } from "@ValenceLint/oxlint/displayName";
+import { logicalSides } from "@ValenceLint/oxlint/logicalSides";
+import { neutralQueries } from "@ValenceLint/oxlint/neutralQueries";
+import { noAnchoredNames } from "@ValenceLint/oxlint/noAnchoredNames";
+import { noComments } from "@ValenceLint/oxlint/noComments";
+import { noHardCodedStrings } from "@ValenceLint/oxlint/noHardCodedStrings";
+import { noRawColours } from "@ValenceLint/oxlint/noRawColours";
+import { noRelativeImports } from "@ValenceLint/oxlint/noRelativeImports";
 
 const valencePlugin = definePlugin({
   meta: { name: "valence" },
@@ -19,6 +20,7 @@ const valencePlugin = definePlugin({
     "no-comments": noComments,
     "no-hard-coded-strings": noHardCodedStrings,
     "no-raw-colours": noRawColours,
+    "no-relative-imports": noRelativeImports,
   },
 });
 

@@ -4,7 +4,7 @@ import { User } from "@keyline-icons/react-native";
 import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { CastPortraitProps } from "./CastPortrait.types";
+import type { CastPortraitProps } from "@ValenceTv/components/CastRow/components/CastPortrait/CastPortrait.types";
 
 const FIGURE = 72;
 

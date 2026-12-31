@@ -5,7 +5,7 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { WORDMARKS, marksOfDevice } from "@ValenceScreens/devices/marksOfDevice";
 import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { DeviceLabelProps } from "./DeviceLabel.types";
+import type { DeviceLabelProps } from "@ValenceScreens/components/DeviceLabel/DeviceLabel.types";
 
 /**
  * A device on one line, each half with its mark: the device by its system's mark or its shape, then

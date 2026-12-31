@@ -1,5 +1,5 @@
 import type { Page } from "mupdf";
-import type { PdfLine, PdfPageText } from "./PdfText";
+import type { PdfLine, PdfPageText } from "@ValenceServer/books/PdfText";
 
 /**
  * Reads the words on one page of a PDF as its blocks of lines, each line with how large and how

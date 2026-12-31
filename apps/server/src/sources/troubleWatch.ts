@@ -1,4 +1,4 @@
-import { createTroubleWatch } from "./createTroubleWatch";
+import { createTroubleWatch } from "@ValenceServer/sources/createTroubleWatch";
 
 const troubleWatch = createTroubleWatch();
 

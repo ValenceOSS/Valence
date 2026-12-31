@@ -2,7 +2,15 @@ import { fileURLToPath } from "node:url";
 import { defaultServerConditions, loadConfigFromFile } from "vite";
 import { configDefaults, defineConfig } from "vitest/config";
 import type { TestProjectInlineConfiguration } from "vitest/config";
-import { findEngineTests } from "./src/engineTests/findEngineTests";
+import { tsImport } from "tsx/esm/api";
+import { z } from "zod";
+import type { findEngineTests as FindEngineTests } from "@ValenceDatabase/engineTests/findEngineTests";
+
+const { findEngineTests } = z
+  .object({
+    findEngineTests: z.custom<typeof FindEngineTests>((value) => typeof value === "function"),
+  })
+  .parse(await tsImport("@ValenceDatabase/engineTests/findEngineTests", import.meta.url));
 
 const MYSQL_CONDITIONS = ["mysql", ...defaultServerConditions];
 
@@ -43,6 +51,7 @@ const engineProject = async (name: string): Promise<TestProjectInlineConfigurati
 };
 
 export default defineConfig({
+  resolve: { tsconfigPaths: true },
   test: {
     fileParallelism: false,
     globalSetup: [fileURLToPath(new URL("src/mysql/scratch/setup.ts", import.meta.url))],

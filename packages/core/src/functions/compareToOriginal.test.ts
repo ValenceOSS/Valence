@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareToOriginal } from "./compareToOriginal";
+import { compareToOriginal } from "@ValenceCore/functions/compareToOriginal";
 
 describe("compareToOriginal", () => {
   it("puts a rung against the file it came from", () => {

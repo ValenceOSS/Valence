@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { playbackEventOf } from "./playbackEventOf";
+import { playbackEventOf } from "@ValenceServer/plugins/service/playbackEventOf";
 
 describe("playbackEventOf", () => {
   it("tells of a pause as who, what, where it got to and on which device", () => {

@@ -5,7 +5,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
-import type { AQuickCardProps } from "./AQuickCard.types";
+import type { AQuickCardProps } from "@ValenceMobile/components/AQuickCard/AQuickCard.types";
 
 const HIGH = 56;
 

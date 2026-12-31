@@ -4,7 +4,7 @@ import { StreamLimitCard } from "@ValenceScreens/components/AdminArea/components
 import { readTypedStreamLimit } from "@ValenceScreens/admin/readTypedStreamLimit";
 import { typedStreamLimitOf } from "@ValenceScreens/admin/typedStreamLimitOf";
 import type { TypedStreamLimit } from "@ValenceScreens/components/AdminArea/components/StreamLimitCard/StreamLimitCard.types";
-import type { StreamLimitEditorProps } from "./StreamLimitEditor.types";
+import type { StreamLimitEditorProps } from "@ValenceScreens/components/AdminArea/components/StreamLimitEditor/StreamLimitEditor.types";
 import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
 import { t } from "@ValenceI18n/t";
 

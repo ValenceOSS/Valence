@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { folderOfUnreadable } from "./folderOfUnreadable";
+import { folderOfUnreadable } from "@ValenceScreens/components/AdminArea/components/MediaPanel/folderOfUnreadable";
 
 const FILE = {
   path: "/books/Locked/Chapter 1.mp3",

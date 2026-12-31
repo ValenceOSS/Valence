@@ -1,9 +1,9 @@
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { describe, expect, it, vi } from "vitest";
-import { clearLibraryParts } from "./clearLibraryParts";
-import type { ClearableLibrary } from "./clearLibraryParts";
+import { clearLibraryParts } from "@ValenceServer/library/clearLibraryParts";
+import type { ClearableLibrary } from "@ValenceServer/library/clearLibraryParts";
 import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
-import type { RebuildSubject } from "./rebuildItemArtefacts";
+import type { RebuildSubject } from "@ValenceServer/library/rebuildItemArtefacts";
 
 const LIBRARY = "00000000-0000-4000-8000-00000000f1f1";
 

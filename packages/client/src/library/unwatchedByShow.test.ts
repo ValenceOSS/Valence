@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { unwatchedByShow } from "./unwatchedByShow";
+import { unwatchedByShow } from "@ValenceClient/library/unwatchedByShow";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const episode = (id: string, seriesId: string | null, seriesTitle: string | null) =>

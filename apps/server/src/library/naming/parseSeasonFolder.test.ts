@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSeasonFolder } from "./parseSeasonFolder";
+import { parseSeasonFolder } from "@ValenceServer/library/naming/parseSeasonFolder";
 
 const IN_PROGRAMMES: [string, string | null, number | null, boolean][] = [
   ["/Drive/Season 1", "/Drive", 1, true],

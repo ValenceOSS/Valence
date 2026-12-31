@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
-import { AccountHead } from "./AccountHead";
+import { AccountHead } from "@ValenceScreens/components/AccountDialog/components/AccountHead/AccountHead";
 import type { ProfileDraft } from "@ValenceScreens/components/ProfileStudio/ProfileStudio.types";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 

@@ -1,5 +1,5 @@
 import { LogPageSchema, LogRecordSchema } from "@ValenceContracts/schemas/Log";
-import { postForLogs } from "./postForLogs";
+import { postForLogs } from "@ValenceClient/admin/postForLogs";
 import { getRealtimeClient } from "@ValenceClient/realtime/getRealtimeClient";
 import type { LogQuery, LogRecord } from "@ValenceContracts/schemas/Log";
 import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";

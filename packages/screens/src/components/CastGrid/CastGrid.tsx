@@ -3,7 +3,7 @@ import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
 import { useHrefOf } from "@ValenceScreens/navigation/useHrefOf";
 import { NOTHING_OPEN } from "@ValenceScreens/navigation/NOTHING_OPEN";
 import { canOpenPerson } from "@ValenceContracts/schemas/Person";
-import type { CastGridProps } from "./CastGrid.types";
+import type { CastGridProps } from "@ValenceScreens/components/CastGrid/CastGrid.types";
 import { t } from "@ValenceI18n/t";
 import { useContext } from "react";
 import { AreSectionsOpen } from "@ValenceScreens/components/DialogSections/AreSectionsOpen";

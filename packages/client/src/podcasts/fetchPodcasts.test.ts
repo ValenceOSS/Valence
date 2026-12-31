@@ -7,7 +7,7 @@ import {
   followPodcast,
   keepPodcastProgress,
   searchPodcasts,
-} from "./fetchPodcasts";
+} from "@ValenceClient/podcasts/fetchPodcasts";
 
 const SHOW = {
   key: "itunes:1",

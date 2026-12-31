@@ -9,7 +9,7 @@ import { AColourSwatches } from "@ValenceMobile/components/AColourSwatches/AColo
 import { AFaceChoice } from "@ValenceMobile/components/AFaceEditor/components/AFaceChoice/AFaceChoice";
 import { LETTER_FACES } from "@ValenceMobile/theme/LETTER_FACES";
 import { LETTER_INKS } from "@ValenceNative/library/LETTER_INKS";
-import type { ALetterStudioProps } from "./ALetterStudio.types";
+import type { ALetterStudioProps } from "@ValenceMobile/components/AFaceEditor/components/ALetterStudio/ALetterStudio.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ExtraKindSchema } from "./Library";
+import { ExtraKindSchema } from "@ValenceContracts/schemas/Library";
 
 const ExtraChoiceRequestSchema = z.object({
   extraKind: ExtraKindSchema.nullable(),

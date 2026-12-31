@@ -3,8 +3,8 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
-import { FileManager } from "./FileManager";
-import type { FileEntry } from "./FileManager.types";
+import { FileManager } from "@ValenceLabs/core/components/FileManager/FileManager";
+import type { FileEntry } from "@ValenceLabs/core/components/FileManager/FileManager.types";
 
 const fine = vi.hoisted(() => ({ is: true }));
 vi.mock("@ValenceLabs/core/functions/hasFinePointer", () => ({ hasFinePointer: () => fine.is }));

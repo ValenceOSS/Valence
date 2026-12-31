@@ -1,8 +1,8 @@
 import { stat } from "node:fs/promises";
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { Message } from "@ValenceI18n/MessageSchema";
-import { accessProblemOf } from "./accessProblemOf";
-import { folderProblemOf } from "./folderProblemOf";
+import { accessProblemOf } from "@ValenceServer/library/unreadable/accessProblemOf";
+import { folderProblemOf } from "@ValenceServer/library/unreadable/folderProblemOf";
 
 /**
  * Says why a scan's walk could not look into a place: a folder this server may not open, which

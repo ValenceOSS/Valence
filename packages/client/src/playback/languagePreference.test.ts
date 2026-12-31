@@ -6,7 +6,7 @@ import {
   readSubtitleLanguage,
   saveAudioLanguage,
   saveSubtitleLanguage,
-} from "./languagePreference";
+} from "@ValenceClient/playback/languagePreference";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

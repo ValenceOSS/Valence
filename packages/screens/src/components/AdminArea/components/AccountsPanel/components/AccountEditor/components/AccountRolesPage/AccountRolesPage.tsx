@@ -10,7 +10,7 @@ import { notify } from "@ValenceUI/notify";
 import { assignRole, removeRole } from "@ValenceClient/admin/fetchRoles";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { t } from "@ValenceI18n/t";
-import type { AccountRolesPageProps } from "./AccountRolesPage.types";
+import type { AccountRolesPageProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountRolesPage/AccountRolesPage.types";
 
 /**
  * Which roles somebody else's account holds, one switch each with the role's mark as the role editor

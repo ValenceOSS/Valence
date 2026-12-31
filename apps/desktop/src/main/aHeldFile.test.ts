@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { aHeldFile, whatWasAsked, whichPart } from "./aHeldFile";
+import { aHeldFile, whatWasAsked, whichPart } from "@ValenceDesktop/main/aHeldFile";
 
 const ID = "2b2b7f7e-2f0e-4a5e-9c2f-2b9b1e1f0a11";
 

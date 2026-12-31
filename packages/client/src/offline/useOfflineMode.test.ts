@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import type { Reachability } from "@ValenceClient/platform/Platform.types";
-import { useOfflineMode } from "./useOfflineMode";
+import { useOfflineMode } from "@ValenceClient/offline/useOfflineMode";
 
 const aReach = () => {
   const listeners = new Set<(isReachable: boolean) => void>();

@@ -1,5 +1,5 @@
 import type { TitleRow } from "@ValenceContracts/schemas/TitleList";
-import type { MediaTitle } from "./MediaTitle.types";
+import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
 
 /**
  * A row the server listed, as the list draws a title before its files are read: its lead file and

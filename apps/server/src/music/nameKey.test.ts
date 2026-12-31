@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameKey } from "./nameKey";
+import { nameKey } from "@ValenceServer/music/nameKey";
 
 describe("nameKey", () => {
   it("matches two taggings of the same name", () => {

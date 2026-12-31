@@ -4,8 +4,8 @@ import { addWords } from "@ValenceI18n/addWords";
 import { LOCALES } from "@ValenceI18n/LOCALES";
 import { readWords } from "@ValenceI18n/readWords";
 import { t } from "@ValenceI18n/t";
-import { NEW_WORDS } from "./NEW_WORDS";
-import { takeNewWords } from "./takeNewWords";
+import { NEW_WORDS } from "@ValenceClient/language/NEW_WORDS";
+import { takeNewWords } from "@ValenceClient/language/takeNewWords";
 
 afterEach(() => {
   addWords("en", readWords(join(LOCALES, "en.json")));

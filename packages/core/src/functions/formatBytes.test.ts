@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatBytes } from "./formatBytes";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
 
 describe("formatBytes", () => {
   it("climbs to the unit that reads as a small number", () => {

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { RemoveTitleDialog } from "./RemoveTitleDialog";
+import { RemoveTitleDialog } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RemoveTitleDialog/RemoveTitleDialog";
 
 describe("RemoveTitleDialog", () => {
   it("removes a request, keeping its files unless told otherwise", async () => {

@@ -1,4 +1,4 @@
-import { isSchedulableZone } from "./isSchedulableZone";
+import { isSchedulableZone } from "@ValenceServer/jobs/isSchedulableZone";
 
 const FALLBACK = "UTC";
 

@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { NeverSuggested } from "./NeverSuggested";
+import { NeverSuggested } from "@ValenceScreens/components/MusicPage/components/MusicHome/components/CustomiseMusicHome/components/NeverSuggested/NeverSuggested";
 
 const CHOSEN = {
   country: null,

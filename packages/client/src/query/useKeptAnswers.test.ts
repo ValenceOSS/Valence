@@ -6,7 +6,7 @@ import { forgetPlatform, installPlatform } from "@ValenceClient/platform/install
 import { aFakeKeptAnswers } from "@ValenceClient/testing/aFakeKeptAnswers";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
-import { useKeptAnswers } from "./useKeptAnswers";
+import { useKeptAnswers } from "@ValenceClient/query/useKeptAnswers";
 import type { SessionUser } from "@ValenceContracts/schemas/Session";
 import type { ReactNode } from "react";
 

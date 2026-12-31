@@ -3,7 +3,7 @@ import { signAsPerson } from "@ValenceServer/linking/signAsPerson";
 import type { LinkService } from "@ValenceServer/linking/LinkService";
 import type { LinkSharingStore } from "@ValenceServer/linking/LinkSharingStore";
 import type { PeerClient } from "@ValenceServer/linking/createPeerClient";
-import type { PersonScope } from "./createPersonScope";
+import type { PersonScope } from "@ValenceServer/linking/content/createPersonScope";
 
 type Asking = { method?: string; headers?: Headers; body?: ArrayBuffer };
 

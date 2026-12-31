@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { VALENCE_BRAND } from "./VALENCE_BRAND";
+import { VALENCE_BRAND } from "@ValenceServer/webhooks/VALENCE_BRAND";
 import { WEBHOOK_PAYLOAD_VERSION } from "@ValenceContracts/schemas/Webhook";
-import { createMemoryWebhookStore } from "./createMemoryWebhookStore";
-import { runWebhookDelivery } from "./runWebhookDelivery";
-import type { WebhookFetcher } from "./deliverWebhook";
-import type { WebhookStore } from "./WebhookStore";
+import { createMemoryWebhookStore } from "@ValenceServer/webhooks/createMemoryWebhookStore";
+import { runWebhookDelivery } from "@ValenceServer/webhooks/runWebhookDelivery";
+import type { WebhookFetcher } from "@ValenceServer/webhooks/deliverWebhook";
+import type { WebhookStore } from "@ValenceServer/webhooks/WebhookStore";
 import { z } from "zod";
 import type { Mock } from "vitest";
 

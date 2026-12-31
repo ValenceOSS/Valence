@@ -4,7 +4,7 @@ import type {
   ArrLibraryChoice,
   ArrPathMapping,
 } from "@ValenceContracts/schemas/ArrImport";
-import type { ArrSourceRow } from "./ArrImportStep.types";
+import type { ArrSourceRow } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -6,7 +6,7 @@ import { LAYOUT_EXAMPLES } from "@ValenceLanding/components/UiLibraryPage/exampl
 import { MEDIA_EXAMPLES } from "@ValenceLanding/components/UiLibraryPage/examples/MEDIA_EXAMPLES";
 import { MENU_EXAMPLES } from "@ValenceLanding/components/UiLibraryPage/examples/MENU_EXAMPLES";
 import { MOTION_EXAMPLES } from "@ValenceLanding/components/UiLibraryPage/examples/MOTION_EXAMPLES";
-import type { UiExampleGroup } from "./UiExample.types";
+import type { UiExampleGroup } from "@ValenceLanding/components/UiLibraryPage/examples/UiExample.types";
 
 const UI_EXAMPLE_GROUPS: readonly UiExampleGroup[] = [
   { name: "Buttons", examples: BUTTON_EXAMPLES },

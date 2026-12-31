@@ -6,7 +6,7 @@ import { fetchApiKeys } from "@ValenceClient/account/fetchApiKeys";
 import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 import { fetchSession, listPasskeys } from "@ValenceClient/session/auth";
 import { aSessionUser } from "@ValenceMobile/testing/aSessionUser";
-import { TheSecurity } from "./TheSecurity";
+import { TheSecurity } from "@ValenceMobile/components/TheAccount/components/TheSecurity/TheSecurity";
 
 jest.mock("@ValenceClient/session/auth", () => ({
   ...jest.requireActual<object>("@ValenceClient/session/auth"),

@@ -1,9 +1,12 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { drawLiquid } from "./drawLiquid";
-import { stepLiquid } from "./stepLiquid";
-import type { LiquidFillProps, LiquidState } from "./LiquidFill.types";
+import { drawLiquid } from "@ValenceScreens/components/LiquidFill/drawLiquid";
+import { stepLiquid } from "@ValenceScreens/components/LiquidFill/stepLiquid";
+import type {
+  LiquidFillProps,
+  LiquidState,
+} from "@ValenceScreens/components/LiquidFill/LiquidFill.types";
 
 const POINTS = 16;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normaliseSongName } from "./normaliseSongName";
+import { normaliseSongName } from "@ValenceServer/playlists/import/normaliseSongName";
 
 describe("normaliseSongName", () => {
   it("drops what one version of a song adds to its name", () => {

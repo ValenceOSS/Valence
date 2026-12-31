@@ -72,7 +72,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
 import type { ShareSubject } from "@ValenceClient/sharing/newShareFor.types";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import type { AShowProps } from "./AShow.types";
+import type { AShowProps } from "@ValenceMobile/components/AShow/AShow.types";
 import { t } from "@ValenceI18n/t";
 import { ALikeThisShelf } from "@ValenceMobile/components/ALikeThisShelf/ALikeThisShelf";
 import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";

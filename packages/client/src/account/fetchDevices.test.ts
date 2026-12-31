@@ -1,6 +1,11 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchDevices, endDevice, endOtherDevices, renameDevice } from "./fetchDevices";
+import {
+  fetchDevices,
+  endDevice,
+  endOtherDevices,
+  renameDevice,
+} from "@ValenceClient/account/fetchDevices";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type FetchLike = (

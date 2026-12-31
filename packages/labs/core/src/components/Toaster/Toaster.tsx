@@ -4,7 +4,7 @@ import type { ToastData, ToasterProps } from "@ValenceLabs/core/components/Toast
 import { ToastCard } from "@ValenceLabs/core/components/Toast/components/ToastCard/ToastCard";
 import { forgetToasts } from "@ValenceLabs/core/components/Toast/forgetToasts";
 import { toastManager } from "@ValenceLabs/core/components/Toast/toastManager";
-import "./toast.css";
+import "@ValenceLabs/core/components/Toaster/toast.css";
 
 const Toasts = ({
   position,

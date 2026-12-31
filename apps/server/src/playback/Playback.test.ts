@@ -12,14 +12,14 @@ import { createMemorySegmentService } from "@ValenceServer/segments/createMemory
 import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
 import { createPresenceService } from "@ValenceServer/presence/PresenceService";
 import type { MediaDetail } from "@ValenceContracts/schemas/Library";
-import { createMemoryPlaybackService } from "./createMemoryPlaybackService";
-import { createPlaybackSessions } from "./createPlaybackSessions";
+import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
+import { createPlaybackSessions } from "@ValenceServer/playback/createPlaybackSessions";
 import { createMemoryProfileService } from "@ValenceServer/profiles/createMemoryProfileService";
 import { z } from "zod";
 import { PlaybackPlanSchema } from "@ValenceContracts/schemas/PlaybackPlan";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type { Logger } from "@ValenceServer/logging/Logger";
-import type { PlaybackService } from "./PlaybackService";
+import type { PlaybackService } from "@ValenceServer/playback/PlaybackService";
 import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
 
 const ExplainSchema = z.object({ mode: z.string(), plan: PlaybackPlanSchema });

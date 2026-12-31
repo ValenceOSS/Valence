@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { CatalogueBrowser } from "./CatalogueBrowser";
+import { CatalogueBrowser } from "@ValenceScreens/components/RequestsPage/components/CatalogueBrowser/CatalogueBrowser";
 import type * as Askable from "@ValenceClient/requests/fetchAskable";
 
 const fetchCatalogueBrowse = vi.fn<typeof Askable.fetchCatalogueBrowse>();

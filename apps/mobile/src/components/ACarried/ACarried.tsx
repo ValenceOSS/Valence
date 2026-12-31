@@ -4,7 +4,7 @@ import Animated, { useAnimatedRef } from "react-native-reanimated";
 import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
 import { WAITS_FOR_DRAWING } from "@ValenceMobile/carrying/WAITS_FOR_DRAWING";
 import { useShowsHere } from "@ValenceMobile/carrying/useShowsHere";
-import type { ACarriedProps } from "./ACarried.types";
+import type { ACarriedProps } from "@ValenceMobile/components/ACarried/ACarried.types";
 
 const styles = StyleSheet.create({
   hidden: { opacity: 0 },

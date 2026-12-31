@@ -1,5 +1,5 @@
 import { LogHistogramSchema } from "@ValenceContracts/schemas/Log";
-import { postForLogs } from "./postForLogs";
+import { postForLogs } from "@ValenceClient/admin/postForLogs";
 import type { LogHistogram, LogHistogramQuery } from "@ValenceContracts/schemas/Log";
 
 const NOTHING: LogHistogram = { fromMs: 0, untilMs: 0, bucketMs: 60_000, buckets: [] };

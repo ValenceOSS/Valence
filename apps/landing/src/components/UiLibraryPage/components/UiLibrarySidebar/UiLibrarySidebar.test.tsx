@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { renderWithRoutes } from "@ValenceLanding/testing/renderWithRoutes";
-import { UiLibrarySidebar } from "./UiLibrarySidebar";
+import { UiLibrarySidebar } from "@ValenceLanding/components/UiLibraryPage/components/UiLibrarySidebar/UiLibrarySidebar";
 
 describe("UiLibrarySidebar", () => {
   it("says so when nothing matches", async () => {

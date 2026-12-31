@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sizeOfBytes } from "./sizeOfBytes";
+import { sizeOfBytes } from "@ValenceCore/functions/sizeOfBytes";
 
 describe("sizeOfBytes", () => {
   it("says bytes as bytes, with no decimals", () => {

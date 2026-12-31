@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { placeEpisodes } from "./placeEpisodes";
-import { placedThroughDiscs } from "./placedThroughDiscs";
+import { placeEpisodes } from "@ValenceServer/library/placement/placeEpisodes";
+import { placedThroughDiscs } from "@ValenceServer/library/placement/placedThroughDiscs";
 
 describe("placedThroughDiscs", () => {
   it("hands each placement back under the real path of the stream it stood in for", () => {

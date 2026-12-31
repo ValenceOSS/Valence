@@ -3,7 +3,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { IndexerDialog } from "./IndexerDialog";
+import { IndexerDialog } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/IndexerDialog";
 import type { Indexer, IndexerTest } from "@ValenceContracts/schemas/Indexer";
 import type * as Indexers from "@ValenceClient/requests/fetchIndexers";
 import type * as Definitions from "@ValenceClient/requests/fetchDefinitions";

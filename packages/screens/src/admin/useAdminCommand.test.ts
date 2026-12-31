@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { requestAdminCommand } from "./pendingAdminCommand";
-import { useAdminCommand } from "./useAdminCommand";
+import { requestAdminCommand } from "@ValenceScreens/admin/pendingAdminCommand";
+import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";
 
 describe("useAdminCommand", () => {
   it("carries out an action asked for before its page opened, as the page opens", () => {

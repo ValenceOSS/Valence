@@ -5,7 +5,7 @@ import { ACardArrival } from "@ValenceMobile/components/ACardArrival/ACardArriva
 import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
 import { CARD_GAP } from "@ValenceMobile/components/AShelf/CARD_GAP";
 import { cardsLaidOut } from "@ValenceMobile/components/AShelf/cardsLaidOut";
-import type { AShelfRowProps } from "./AShelfRow.types";
+import type { AShelfRowProps } from "@ValenceMobile/components/AShelf/components/AShelfRow/AShelfRow.types";
 
 const FIRST_CARDS = 4;
 

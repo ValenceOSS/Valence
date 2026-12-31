@@ -1,7 +1,7 @@
 import { createPinnedFetch } from "@ValenceServer/web/createPinnedFetch";
-import { isWebhookAddressAllowed } from "./isWebhookAddressAllowed";
-import { refusalOfWebhookAddress } from "./refusalOfWebhookAddress";
-import type { WebhookFetcher } from "./deliverWebhook";
+import { isWebhookAddressAllowed } from "@ValenceServer/webhooks/isWebhookAddressAllowed";
+import { refusalOfWebhookAddress } from "@ValenceServer/webhooks/refusalOfWebhookAddress";
+import type { WebhookFetcher } from "@ValenceServer/webhooks/deliverWebhook";
 import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
 import { t } from "@ValenceI18n/t";
 

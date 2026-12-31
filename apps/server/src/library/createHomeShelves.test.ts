@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createHomeShelves } from "./createHomeShelves";
+import { createHomeShelves } from "@ValenceServer/library/createHomeShelves";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { ListItemsOptions } from "@ValenceServer/library/LibraryService";
 

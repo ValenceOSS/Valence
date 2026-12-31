@@ -3,8 +3,8 @@ import { readDeviceHints } from "@ValenceContracts/functions/readDeviceHints";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { jellyfinLinks } from "@ValenceClient/jellyfin/jellyfinLinks";
-import { giveThisPhoneAnOrigin } from "./giveThisPhoneAnOrigin";
-import { THE_SERVER_ADDRESS } from "./THE_SERVER_ADDRESS";
+import { giveThisPhoneAnOrigin } from "@ValenceMobile/platform/giveThisPhoneAnOrigin";
+import { THE_SERVER_ADDRESS } from "@ValenceMobile/platform/THE_SERVER_ADDRESS";
 import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 type Asked = { url: string; init: RequestInit | undefined };

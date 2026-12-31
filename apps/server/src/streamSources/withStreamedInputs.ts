@@ -5,9 +5,9 @@ import type {
 } from "@ValenceServer/transcoder/TranscoderClient";
 import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
 import type { DevHost } from "@ValenceCore/network/readDevHosts";
-import type { StreamedLinks } from "./createStreamedLinks";
-import { readRemoteFile } from "./readRemoteFile";
-import { readStreamedPath } from "./readStreamedPath";
+import type { StreamedLinks } from "@ValenceServer/streamSources/createStreamedLinks";
+import { readRemoteFile } from "@ValenceServer/streamSources/readRemoteFile";
+import { readStreamedPath } from "@ValenceServer/streamSources/readStreamedPath";
 
 type Streamed = {
   itemOfPath: (path: string) => Promise<string | null>;

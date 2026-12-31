@@ -1,5 +1,5 @@
 import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
-import type { ServerFaceProps } from "./ServerFace.types";
+import type { ServerFaceProps } from "@ValenceScreens/components/ServerFace/ServerFace.types";
 import { serverAvatarOf } from "@ValenceClient/linking/serverAvatarOf";
 
 /**

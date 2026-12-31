@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";
 import { DropdownTrigger } from "@ValenceLabs/core/components/DropdownTrigger/DropdownTrigger";
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
-import { DropdownRoot } from "./DropdownRoot";
+import { DropdownRoot } from "@ValenceLabs/core/components/DropdownRoot/DropdownRoot";
 
 describe("DropdownRoot", () => {
   it("opens from its trigger and says so", async () => {

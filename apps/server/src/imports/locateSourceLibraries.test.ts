@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { locateSourceLibraries } from "./locateSourceLibraries";
+import { locateSourceLibraries } from "@ValenceServer/imports/locateSourceLibraries";
 
 describe("locateSourceLibraries", () => {
   it("places each folder in Valence and finds the library holding it", () => {

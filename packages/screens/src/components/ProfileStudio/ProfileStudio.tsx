@@ -27,7 +27,7 @@ import type {
   NameStyle,
   ProfileBorder,
 } from "@ValenceContracts/schemas/ProfileLook";
-import type { ProfileStudioProps } from "./ProfileStudio.types";
+import type { ProfileStudioProps } from "@ValenceScreens/components/ProfileStudio/ProfileStudio.types";
 
 const NO_BORDER = "none" as const;
 

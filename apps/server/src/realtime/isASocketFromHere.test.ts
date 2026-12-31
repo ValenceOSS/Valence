@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isASocketFromHere } from "./isASocketFromHere";
+import { isASocketFromHere } from "@ValenceServer/realtime/isASocketFromHere";
 
 const TRUSTED = ["valence://app", "https://valence.example"];
 

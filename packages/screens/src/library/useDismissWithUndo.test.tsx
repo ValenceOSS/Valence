@@ -3,7 +3,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import { useDismissWithUndo } from "./useDismissWithUndo";
+import { useDismissWithUndo } from "@ValenceScreens/library/useDismissWithUndo";
 
 const serverHas = vi.hoisted(() => vi.fn<() => boolean | null>());
 

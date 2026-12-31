@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { REMOTE_REFUSAL_REASONS } from "@ValenceSDK/remoteFiles/REMOTE_REFUSAL_REASONS";
-import { refusalOf } from "./refusalOf";
+import { refusalOf } from "@ValenceServer/streamSources/refusalOf";
 
 describe("refusalOf", () => {
   it("says every reason a source refuses, naming it, with the problem a player shows", () => {

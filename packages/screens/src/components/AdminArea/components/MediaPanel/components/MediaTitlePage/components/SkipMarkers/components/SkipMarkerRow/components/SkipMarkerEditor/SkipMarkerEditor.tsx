@@ -8,7 +8,7 @@ import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { secondsOfClock } from "@ValenceCore/functions/secondsOfClock";
 import { nameOfChapter } from "@ValenceClient/playback/nameOfChapter";
 import { clockToTheTenth } from "@ValenceScreens/admin/clockToTheTenth";
-import type { SkipMarkerEditorProps } from "./SkipMarkerEditor.types";
+import type { SkipMarkerEditorProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/SkipMarkers/components/SkipMarkerRow/components/SkipMarkerEditor/SkipMarkerEditor.types";
 import { t } from "@ValenceI18n/t";
 
 /**

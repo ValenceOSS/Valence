@@ -6,6 +6,7 @@ type WayInBackgroundProps = {
   splashscreen?: string | null;
   lights?: MoodLight[];
   look?: WayInLook;
+  isAlwaysDark?: boolean;
 };
 
 export type { WayInBackgroundProps, WayInLook };

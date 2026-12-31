@@ -2,7 +2,7 @@ import { render, userEvent } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { AComingTrack } from "./AComingTrack";
+import { AComingTrack } from "@ValenceMobile/components/TheMusicPlayer/components/TheUpNext/components/AComingTrack/AComingTrack";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

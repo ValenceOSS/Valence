@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { calendarEntriesOfLibrary } from "./calendarEntriesOfLibrary";
-import type { CalendarEpisode } from "./CalendarEpisode";
+import { calendarEntriesOfLibrary } from "@ValenceServer/calendar/calendarEntriesOfLibrary";
+import type { CalendarEpisode } from "@ValenceServer/calendar/CalendarEpisode";
 
 const SHOW = {
   id: "show-1",

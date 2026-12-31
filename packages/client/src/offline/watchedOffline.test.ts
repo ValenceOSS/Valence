@@ -11,7 +11,7 @@ import {
   rememberWatchedOffline,
   sendWatchedOffline,
   watchedOffline,
-} from "./watchedOffline";
+} from "@ValenceClient/offline/watchedOffline";
 
 const ARRIVAL = "00000000-0000-4000-8000-000000000001";
 

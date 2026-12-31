@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react-native";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
-import { useTheMusic } from "./useTheMusic";
+import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
 
 describe("useTheMusic", () => {
   it("hands over the phone’s one player, and what it is doing as it changes", async () => {

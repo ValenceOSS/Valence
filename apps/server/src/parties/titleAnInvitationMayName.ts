@@ -1,4 +1,4 @@
-import { mayInviteTo } from "./mayInviteTo";
+import { mayInviteTo } from "@ValenceServer/parties/mayInviteTo";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type Invitation = {

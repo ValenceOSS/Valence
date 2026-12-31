@@ -1,4 +1,4 @@
-import { faceTag } from "./faceTag";
+import { faceTag } from "@ValenceMobile/carrying/faceTag";
 
 describe("faceTag", () => {
   it("tells one profile’s face from another’s", () => {

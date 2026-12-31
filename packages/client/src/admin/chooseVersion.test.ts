@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { chooseVersion } from "./chooseVersion";
+import { chooseVersion } from "@ValenceClient/admin/chooseVersion";
 
 afterEach(() => {
   vi.unstubAllGlobals();

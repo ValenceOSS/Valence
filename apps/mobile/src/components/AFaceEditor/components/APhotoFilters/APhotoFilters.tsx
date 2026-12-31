@@ -7,7 +7,7 @@ import { toneOfFilter } from "@ValenceContracts/functions/toneOfFilter";
 import { PHOTO_FILTER_NAMES } from "@ValenceClient/profiles/PHOTO_FILTER_NAMES";
 import { ATonedPicture } from "@ValenceMobile/components/ATonedPicture/ATonedPicture";
 import { AFaceChoice } from "@ValenceMobile/components/AFaceEditor/components/AFaceChoice/AFaceChoice";
-import type { APhotoFiltersProps } from "./APhotoFilters.types";
+import type { APhotoFiltersProps } from "@ValenceMobile/components/AFaceEditor/components/APhotoFilters/APhotoFilters.types";
 import { t } from "@ValenceI18n/t";
 
 const CIRCLE = 64;

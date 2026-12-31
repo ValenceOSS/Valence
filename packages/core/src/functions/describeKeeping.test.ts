@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
-import { describeKeeping, keptFraction } from "./describeKeeping";
+import { describeKeeping, keptFraction } from "@ValenceCore/functions/describeKeeping";
 
 const aFile = (over: Partial<HeldFile> = {}): HeldFile => ({
   downloadId: "2b2b7f7e-2f0e-4a5e-9c2f-2b9b1e1f0a11",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hiddenByViewer } from "./hiddenByViewer";
+import { hiddenByViewer } from "@ValenceServer/visibility/hiddenByViewer";
 import { aVisibilityPlayground } from "@ValenceServer/visibility/aVisibilityPlayground";
 
 const STARTING_POSTGRES_MS = 60_000;

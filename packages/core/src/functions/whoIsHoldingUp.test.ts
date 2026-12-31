@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { whoIsHoldingUp } from "./whoIsHoldingUp";
-import type { Watcher } from "./whoIsHoldingUp";
+import { whoIsHoldingUp } from "@ValenceCore/functions/whoIsHoldingUp";
+import type { Watcher } from "@ValenceCore/functions/whoIsHoldingUp";
 
 const NOW_MS = 10_000;
 

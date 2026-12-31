@@ -3,7 +3,7 @@ import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
 import { RELEASE_TYPES } from "@ValenceContracts/schemas/MediaRequest";
 import { RELEASE_TYPE_NAMES } from "@ValenceClient/requests/RELEASE_TYPE_NAMES";
-import type { ReleaseTypeChooserProps } from "./ReleaseTypeChooser.types";
+import type { ReleaseTypeChooserProps } from "@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser.types";
 import { t } from "@ValenceI18n/t";
 
 /**

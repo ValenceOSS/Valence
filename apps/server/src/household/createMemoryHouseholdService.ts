@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { processFace } from "@ValenceServer/pictures/processFace";
 import { whatIsWrongWithThePicture } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
-import { HOUSEHOLD_LIMITS } from "./HouseholdPicture";
+import { HOUSEHOLD_LIMITS } from "@ValenceServer/household/HouseholdPicture";
 import type { Avatar, ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
-import type { HouseholdService } from "./HouseholdService";
+import type { HouseholdService } from "@ValenceServer/household/HouseholdService";
 
 type Held = {
   name: string | null;

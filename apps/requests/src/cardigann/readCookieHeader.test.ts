@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readCookieHeader } from "./readCookieHeader";
+import { readCookieHeader } from "@ValenceRequests/cardigann/readCookieHeader";
 
 describe("readCookieHeader", () => {
   it("reads each cookie by name", () => {

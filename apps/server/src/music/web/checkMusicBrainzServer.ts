@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { mirroredMusicBrainzAddress } from "./mirroredMusicBrainzAddress";
+import { mirroredMusicBrainzAddress } from "@ValenceServer/music/web/mirroredMusicBrainzAddress";
 
 type MusicBrainzServerCheck = "answers" | "unreachable" | "searchless";
 

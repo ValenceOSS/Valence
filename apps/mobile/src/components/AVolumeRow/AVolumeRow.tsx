@@ -2,7 +2,7 @@ import { Volume, VolumeLow } from "@keyline-icons/react-native";
 import { StyleSheet, View } from "react-native";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Slider } from "@ValenceMobile/components/Slider/Slider";
-import type { AVolumeRowProps } from "./AVolumeRow.types";
+import type { AVolumeRowProps } from "@ValenceMobile/components/AVolumeRow/AVolumeRow.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

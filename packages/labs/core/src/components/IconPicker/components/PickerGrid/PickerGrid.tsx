@@ -3,7 +3,7 @@ import { EmojiPicker } from "frimousse";
 import { useState } from "react";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
-import { iconData } from "./iconData";
+import { iconData } from "@ValenceLabs/core/components/IconPicker/components/PickerGrid/iconData";
 import { PickerCell } from "@ValenceLabs/core/components/IconPicker/components/PickerCell/PickerCell";
 import { PickerGroupName } from "@ValenceLabs/core/components/IconPicker/components/PickerGroupName/PickerGroupName";
 import { PickerLook } from "@ValenceLabs/core/components/IconPicker/PickerLook";

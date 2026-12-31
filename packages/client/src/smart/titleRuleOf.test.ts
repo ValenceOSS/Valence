@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { blankRule } from "./blankRule";
-import { titleRuleOf } from "./titleRuleOf";
+import { blankRule } from "@ValenceClient/smart/blankRule";
+import { titleRuleOf } from "@ValenceClient/smart/titleRuleOf";
 
 describe("titleRuleOf", () => {
   it("takes a finished rule about films and shows", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fillTemplate } from "./fillTemplate";
+import { fillTemplate } from "@ValenceKodi/fillTemplate";
 
 describe("fillTemplate", () => {
   it("fills every name, each time it appears", () => {

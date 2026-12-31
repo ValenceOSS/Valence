@@ -1,8 +1,8 @@
 import type { ComponentProps } from "react";
-import { InputGroupContext } from "./InputGroupContext";
-import type { InputGroupState } from "./InputGroupContext.types";
+import { InputGroupContext } from "@ValenceLabs/core/components/InputGroup/InputGroupContext";
+import type { InputGroupState } from "@ValenceLabs/core/components/InputGroup/InputGroupContext.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { inputGroupStyles } from "./inputGroupStyles";
+import { inputGroupStyles } from "@ValenceLabs/core/components/InputGroup/inputGroupStyles";
 
 type InputGroupProps = Partial<InputGroupState> & {
   shadow?: boolean | undefined;

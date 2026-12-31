@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Hono } from "hono";
-import { answerOnlyWhatChanged } from "./answerOnlyWhatChanged";
+import { answerOnlyWhatChanged } from "@ValenceServer/web/answerOnlyWhatChanged";
 
 const anApp = (said: { value: string }) => {
   const app = new Hono();

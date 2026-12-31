@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { DatabaseTls } from "./DatabaseTls";
+import type { DatabaseTls } from "@ValenceDatabase/DatabaseTls";
 
 /**
  * Turns the TLS setting into what both drivers take as their `ssl` option: nothing where TLS is

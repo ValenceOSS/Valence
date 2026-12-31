@@ -7,7 +7,7 @@ import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { LibraryReachList } from "@ValenceScreens/components/LibraryReachList/LibraryReachList";
 import { t } from "@ValenceI18n/t";
 import type { LibraryReach } from "@ValenceContracts/schemas/LibraryAccess";
-import type { AccountLibrariesPageProps } from "./AccountLibrariesPage.types";
+import type { AccountLibrariesPageProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountLibrariesPage/AccountLibrariesPage.types";
 
 const NO_SHELVES: readonly LibraryReach[] = [];
 

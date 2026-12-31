@@ -8,7 +8,7 @@ import { FolderLink } from "@ValenceScreens/components/FolderLink/FolderLink";
 import { folderOf } from "@ValenceCore/functions/folderOf";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { TitleEpisode } from "@ValenceClient/requests/seasonsOfTitle";
-import type { EpisodeTableProps } from "./EpisodeTable.types";
+import type { EpisodeTableProps } from "@ValenceScreens/components/AdminArea/components/EpisodeTable/EpisodeTable.types";
 import { t } from "@ValenceI18n/t";
 
 /**

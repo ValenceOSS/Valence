@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tagsFromMetadata, titleFromFileName } from "./tagsFromMetadata";
+import { tagsFromMetadata, titleFromFileName } from "@ValenceServer/music/tagsFromMetadata";
 import type { IAudioMetadata } from "music-metadata";
 
 const metadata = (

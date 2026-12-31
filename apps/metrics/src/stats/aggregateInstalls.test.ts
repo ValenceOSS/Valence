@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { installRowOf } from "@ValenceMetrics/reports/installRowOf";
 import { aReport } from "@ValenceMetrics/testing/aReport";
-import { aggregateInstalls } from "./aggregateInstalls";
+import { aggregateInstalls } from "@ValenceMetrics/stats/aggregateInstalls";
 import type { TelemetryReport } from "@ValenceContracts/schemas/TelemetryReport";
-import type { InstallSummary } from "./InstallSummary";
+import type { InstallSummary } from "@ValenceMetrics/stats/InstallSummary";
 
 const NOW = new Date("2026-10-29T12:00:00Z");
 

@@ -2,7 +2,7 @@ import { createPool } from "mysql2/promise";
 import { DEFAULT_CONNECTION } from "@ValenceDatabase/DEFAULT_CONNECTION";
 import { tlsOptions } from "@ValenceDatabase/tlsOptions";
 import type { DatabaseConnection } from "@ValenceDatabase/DatabaseConnection";
-import { readMysqlAddress } from "./readMysqlAddress";
+import { readMysqlAddress } from "@ValenceDatabase/mysql/connection/readMysqlAddress";
 
 const SESSION =
   "SET time_zone = '+00:00', sql_mode = 'STRICT_ALL_TABLES,NO_ZERO_DATE,NO_ZERO_IN_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,ONLY_FULL_GROUP_BY'";

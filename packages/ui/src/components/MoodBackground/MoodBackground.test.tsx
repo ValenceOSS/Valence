@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ShaderMountProps } from "@paper-design/shaders-react";
-import { MoodBackground } from "./MoodBackground";
+import { MoodBackground } from "@ValenceUI/MoodBackground";
 import type * as MotionReact from "motion/react";
 
 const graphics = vi.hoisted(() => ({ canDraw: true }));
@@ -18,7 +18,7 @@ vi.mock("motion/react", async () => ({
   useReducedMotionConfig: () => motion.isReduced,
 }));
 
-vi.mock("./tintOf", () => ({
+vi.mock("@ValenceUI/MoodBackground.tintOf", () => ({
   tintOf: (colour: string): [number, number, number] => {
     if (!tints.has(colour)) {
       tints.set(colour, tints.size + 1);

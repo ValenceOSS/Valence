@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { flavourOfVersion } from "./flavourOfVersion";
+import { flavourOfVersion } from "@ValenceDatabase/mysql/flavourOfVersion";
 
 describe("flavourOfVersion", () => {
   it("knows MariaDB by its name in the version", () => {

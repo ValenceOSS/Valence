@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { facePictureOf } from "./facePictureOf";
+import { facePictureOf } from "@ValenceClient/profiles/facePictureOf";
 
 const aProfile = (avatar: ViewerProfile["avatar"]): ViewerProfile => ({
   id: "176acd29-9b53-4193-831d-291bc7a9d4eb",

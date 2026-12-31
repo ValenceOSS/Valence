@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clampPan } from "./clampPan";
+import { clampPan } from "@ValenceLabs/core/components/PhotoViewer/clampPan";
 
 describe("clampPan", () => {
   it("stops at the edges of the enlarged photo", () => {

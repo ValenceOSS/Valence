@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { HardwareTestResult } from "./HardwareTestResult";
+import { HardwareTestResult } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/components/HardwareTestResult/HardwareTestResult";
 
 const REPORT = {
   accel: "nvenc",

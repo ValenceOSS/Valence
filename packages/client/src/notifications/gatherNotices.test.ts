@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gatherNotices } from "./gatherNotices";
+import { gatherNotices } from "@ValenceClient/notifications/gatherNotices";
 
 const notice = (title: string) => ({ title, body: `${title} body`, link: `/${title}` });
 

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { renderWithRoutes } from "@ValenceLanding/testing/renderWithRoutes";
 import { phonesAndAudiobooks } from "@ValenceLanding/content/changelog/phonesAndAudiobooks";
 import { theFirstRelease } from "@ValenceLanding/content/changelog/theFirstRelease";
-import { ChangelogSummary } from "./ChangelogSummary";
+import { ChangelogSummary } from "@ValenceLanding/components/ChangelogPage/components/ChangelogSummary/ChangelogSummary";
 
 describe("ChangelogSummary", () => {
   it("leads its title and its picture to the release’s own page", async () => {

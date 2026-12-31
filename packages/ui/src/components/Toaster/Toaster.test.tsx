@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Toaster } from "./Toaster";
+import { Toaster } from "@ValenceUI/Toaster";
 
 beforeEach(() => {
   vi.stubGlobal("matchMedia", (query: string) => ({

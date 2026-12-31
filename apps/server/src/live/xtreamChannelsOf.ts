@@ -1,7 +1,7 @@
-import { xtreamStreamAddressOf } from "./xtreamStreamAddressOf";
+import { xtreamStreamAddressOf } from "@ValenceServer/live/xtreamStreamAddressOf";
 import type { XtreamLogin, XtreamStreamFormat } from "@ValenceContracts/schemas/LiveTv";
-import type { ParsedChannel } from "./ParsedChannel";
-import type { XtreamLineup } from "./readXtreamLineup";
+import type { ParsedChannel } from "@ValenceServer/live/ParsedChannel";
+import type { XtreamLineup } from "@ValenceServer/live/readXtreamLineup";
 
 /**
  * An Xtream provider's live channels as Valence's: those in the chosen categories, or all of them

@@ -7,7 +7,7 @@ import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import { aFakeSocket } from "@ValenceClient/testing/aFakeSocket";
 import { useServerHas } from "@ValenceClient/about/useServerHas";
-import { useListeningRows } from "./useListeningRows";
+import { useListeningRows } from "@ValenceScreens/library/useListeningRows";
 
 vi.mock("@ValenceClient/library/useStockedKinds", () => ({ useStockedKinds: vi.fn() }));
 vi.mock("@ValenceClient/about/useServerHas", () => ({ useServerHas: vi.fn(() => false) }));

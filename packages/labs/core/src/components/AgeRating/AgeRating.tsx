@@ -1,7 +1,7 @@
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
-import type { AgeRatingProps } from "./AgeRating.types";
+import type { AgeRatingProps } from "@ValenceLabs/core/components/AgeRating/AgeRating.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { ageRatingStyles } from "./ageRatingStyles";
+import { ageRatingStyles } from "@ValenceLabs/core/components/AgeRating/ageRatingStyles";
 
 const PICTURES: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(

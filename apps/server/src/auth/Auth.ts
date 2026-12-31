@@ -1,4 +1,4 @@
-import type { PasswordHashing } from "./PasswordHashing";
+import type { PasswordHashing } from "@ValenceServer/auth/PasswordHashing";
 import { betterAuth } from "better-auth";
 import { createAuthMiddleware, APIError } from "better-auth/api";
 import { z } from "zod";

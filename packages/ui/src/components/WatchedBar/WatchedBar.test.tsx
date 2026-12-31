@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { WatchedBar } from "./WatchedBar";
+import { WatchedBar } from "@ValenceUI/WatchedBar";
 
 const fill = (): HTMLElement | null => screen.getByRole("img").querySelector("span");
 

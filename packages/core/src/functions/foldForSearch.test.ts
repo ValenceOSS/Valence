@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { foldForSearch } from "./foldForSearch";
+import { foldForSearch } from "@ValenceCore/functions/foldForSearch";
 
 describe("foldForSearch", () => {
   it("drops accents and case", () => {

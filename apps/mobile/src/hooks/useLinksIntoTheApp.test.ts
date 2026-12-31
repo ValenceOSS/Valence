@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react-native";
 import { Linking } from "react-native";
-import { useLinksIntoTheApp } from "./useLinksIntoTheApp";
+import { useLinksIntoTheApp } from "@ValenceMobile/hooks/useLinksIntoTheApp";
 
 const [[, arrived] = []] = jest.mocked(Linking).addEventListener.mock.calls;
 

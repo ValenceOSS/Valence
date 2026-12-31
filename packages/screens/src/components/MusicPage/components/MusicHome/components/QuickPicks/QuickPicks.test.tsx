@@ -2,7 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { QuickPicks } from "./QuickPicks";
+import { QuickPicks } from "@ValenceScreens/components/MusicPage/components/MusicHome/components/QuickPicks/QuickPicks";
 
 describe("QuickPicks", () => {
   it("offers each pick with its picture, and opens the one chosen", async () => {

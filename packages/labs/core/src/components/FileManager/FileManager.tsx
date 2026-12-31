@@ -29,20 +29,20 @@ import { FileList } from "@ValenceLabs/core/components/FileManager/components/Fi
 import { FilePlaces } from "@ValenceLabs/core/components/FileManager/components/FilePlaces/FilePlaces";
 import { hasFinePointer } from "@ValenceLabs/core/functions/hasFinePointer";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { FILE_MANAGER_LABELS } from "./FILE_MANAGER_LABELS";
-import { perRowOf } from "./perRowOf";
-import { rangeBetween } from "./rangeBetween";
-import { sortEntries } from "./sortEntries";
-import { stepIndex } from "./stepIndex";
-import { useMarquee } from "./useMarquee";
+import { FILE_MANAGER_LABELS } from "@ValenceLabs/core/components/FileManager/FILE_MANAGER_LABELS";
+import { perRowOf } from "@ValenceLabs/core/components/FileManager/perRowOf";
+import { rangeBetween } from "@ValenceLabs/core/components/FileManager/rangeBetween";
+import { sortEntries } from "@ValenceLabs/core/components/FileManager/sortEntries";
+import { stepIndex } from "@ValenceLabs/core/components/FileManager/stepIndex";
+import { useMarquee } from "@ValenceLabs/core/components/FileManager/useMarquee";
 import type {
   FileColumn,
   FileEntry,
   FileManagerProps,
   FileManagerView,
   FileSort,
-} from "./FileManager.types";
-import type { FileEntryProps } from "./FileView.types";
+} from "@ValenceLabs/core/components/FileManager/FileManager.types";
+import type { FileEntryProps } from "@ValenceLabs/core/components/FileManager/FileView.types";
 
 const NO_IDS: readonly string[] = [];
 const NO_COLUMNS: readonly FileColumn[] = [];

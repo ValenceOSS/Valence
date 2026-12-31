@@ -2,7 +2,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
-import { lightFlag } from "./lightFlag";
+import { lightFlag } from "@ValenceServer/music/editors/lightFlag";
 
 const EDGE = 600;
 

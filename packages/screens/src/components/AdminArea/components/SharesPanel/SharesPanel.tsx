@@ -26,9 +26,9 @@ import { AccountFace } from "@ValenceScreens/components/AdminArea/components/Acc
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
 import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
 import { failureOfAnswer } from "@ValenceScreens/admin/failureOf";
-import { describeShareOpens } from "./describeShareOpens";
-import { describeShareStatus } from "./describeShareStatus";
-import { shareStatusTone } from "./shareStatusTone";
+import { describeShareOpens } from "@ValenceScreens/components/AdminArea/components/SharesPanel/describeShareOpens";
+import { describeShareStatus } from "@ValenceScreens/components/AdminArea/components/SharesPanel/describeShareStatus";
+import { shareStatusTone } from "@ValenceScreens/components/AdminArea/components/SharesPanel/shareStatusTone";
 
 type ShareRow = AdminShare & { account: Account | undefined };
 

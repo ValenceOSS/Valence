@@ -1,6 +1,6 @@
 import { AccessibilityInfo, Animated } from "react-native";
 import { act, renderHook } from "@testing-library/react-native";
-import { useMarquee } from "./useMarquee";
+import { useMarquee } from "@ValenceNative/motion/useMarquee";
 
 const timesInJavaScript = Animated.timing;
 

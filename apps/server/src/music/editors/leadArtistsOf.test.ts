@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { leadArtistsOf } from "./leadArtistsOf";
+import { leadArtistsOf } from "@ValenceServer/music/editors/leadArtistsOf";
 
 const song = (artist: string) => ({ title: "t", artist, album: null });
 

@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { StreamSchema } from "./StreamSchema";
-import { MOST_CANDIDATES } from "./StreamsAskSchema";
+import { StreamSchema } from "@ValenceSDK/sources/StreamSchema";
+import { MOST_CANDIDATES } from "@ValenceSDK/sources/StreamsAskSchema";
 
 const StreamsAnswerSchema = z.object({
   streams: z

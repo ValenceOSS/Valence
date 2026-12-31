@@ -5,7 +5,7 @@ import { library, mediaItem } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { narrowedForTest } from "@ValenceServer/visibility/narrowedForTest";
 import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
-import { keptOnHome } from "./keptOnHome";
+import { keptOnHome } from "@ValenceServer/home/keptOnHome";
 
 const STARTING_POSTGRES_MS = 60_000;
 

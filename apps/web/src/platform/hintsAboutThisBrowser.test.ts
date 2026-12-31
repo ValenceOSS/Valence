@@ -12,7 +12,7 @@ const AN_ANDROID_PHONE =
  * for as long as the page is open.
  */
 const hints = async (): Promise<DeviceHints> => {
-  const { hintsAboutThisBrowser } = await import("./hintsAboutThisBrowser");
+  const { hintsAboutThisBrowser } = await import("@ValenceWeb/platform/hintsAboutThisBrowser");
 
   return hintsAboutThisBrowser();
 };

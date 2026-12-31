@@ -30,8 +30,9 @@ vi.mock("@ValenceDesktop/main/thePreferenceFile", () => ({
   }),
 }));
 
-const { answerAboutPreferences } = await import("./answerAboutPreferences");
-const { FORGET_ONE, READ_EVERYTHING, WRITE_ONE } = await import("./preferenceChannels");
+const { answerAboutPreferences } = await import("@ValenceDesktop/main/answerAboutPreferences");
+const { FORGET_ONE, READ_EVERYTHING, WRITE_ONE } =
+  await import("@ValenceDesktop/main/preferenceChannels");
 
 const asked = (channel: string, ...what: JsonValue[]): Record<string, string> | undefined => {
   const event: Asking = {};

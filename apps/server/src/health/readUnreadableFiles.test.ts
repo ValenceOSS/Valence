@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { book, bookChapter, jobRun, jobRunIssue, library, mediaItem } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { readUnreadableFiles } from "./readUnreadableFiles";
+import { readUnreadableFiles } from "@ValenceServer/health/readUnreadableFiles";
 
 const STARTING_DATABASE_MS = 60_000;
 

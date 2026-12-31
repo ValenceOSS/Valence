@@ -7,7 +7,7 @@ import { ABlock } from "@ValenceMobile/components/APluginSurface/components/ABlo
 import { ARowBlock } from "@ValenceMobile/components/APluginSurface/components/ARowBlock/ARowBlock";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import type { ABlockProps } from "@ValenceMobile/components/APluginSurface/components/ABlock/ABlock.types";
-import type { ACardedBlockProps } from "./ACardedBlock.types";
+import type { ACardedBlockProps } from "@ValenceMobile/components/APluginSurface/components/ACardedBlock/ACardedBlock.types";
 
 const styles = StyleSheet.create({
   padded: { gap: 4, paddingHorizontal: 16, paddingVertical: 12 },

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { askUntilReady } from "./askUntilReady";
+import { askUntilReady } from "@ValenceServer/library/askUntilReady";
 
 afterEach(() => {
   vi.useRealTimers();

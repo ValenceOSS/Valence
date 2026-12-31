@@ -5,7 +5,7 @@ import { DialogContent } from "@ValenceUI/DialogContent";
 import { DialogTitle } from "@ValenceUI/DialogTitle";
 import { t } from "@ValenceI18n/t";
 import type { KeyboardEvent } from "react";
-import type { LayoutTrial } from "./KeepTheLayout.types";
+import type { LayoutTrial } from "@ValenceScreens/components/KeepTheLayout/KeepTheLayout.types";
 
 const TICK_MS = 250;
 

@@ -1,4 +1,4 @@
-import { theAskingPlaces } from "./theAskingPlaces";
+import { theAskingPlaces } from "@ValenceMobile/platform/theAskingPlaces";
 
 describe("theAskingPlaces", () => {
   it("draws the sheet in the newest place standing, and back in the last when it goes", () => {

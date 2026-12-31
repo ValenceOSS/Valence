@@ -1,7 +1,7 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import { Animated, Text } from "react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { ASwipedTitle } from "./ASwipedTitle";
+import { ASwipedTitle } from "@ValenceMobile/components/TheNowPlayingBar/components/ASwipedTitle/ASwipedTitle";
 
 const aTitle = (onWidth = jest.fn()) => (
   <ASwipedTitle

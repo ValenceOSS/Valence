@@ -4,7 +4,7 @@ import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWit
 import { WAIT_FOR_THE_ROOM_MS } from "@ValenceClient/party/whereToBegin";
 import { Watching } from "@ValenceMobile/components/Watching/Watching";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { WatchingTogether } from "./WatchingTogether";
+import { WatchingTogether } from "@ValenceMobile/components/SignedIn/components/WatchingTogether/WatchingTogether";
 
 jest.mock("@ValenceMobile/components/Watching/Watching", () => ({
   Watching: jest.fn(() => null),

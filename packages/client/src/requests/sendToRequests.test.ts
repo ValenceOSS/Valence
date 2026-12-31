@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { sendToRequests } from "./sendToRequests";
+import { sendToRequests } from "@ValenceClient/requests/sendToRequests";
 
 afterEach(() => {
   vi.unstubAllGlobals();

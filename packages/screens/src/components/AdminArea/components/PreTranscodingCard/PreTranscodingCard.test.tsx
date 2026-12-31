@@ -6,7 +6,7 @@ import {
   DEFAULT_PRE_TRANSCODE_TARGET,
   PRE_TRANSCODING_DEFAULTS,
 } from "@ValenceContracts/schemas/PreTranscoding";
-import { PreTranscodingCard } from "./PreTranscodingCard";
+import { PreTranscodingCard } from "@ValenceScreens/components/AdminArea/components/PreTranscodingCard/PreTranscodingCard";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type {
   PreTranscodingSettings,

@@ -10,7 +10,7 @@ import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
-import { ProfileScreenTimeDialog } from "./ProfileScreenTimeDialog";
+import { ProfileScreenTimeDialog } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileScreenTimeDialog/ProfileScreenTimeDialog";
 
 vi.mock("@ValenceClient/profiles/changeProfiles", () => ({ changeProfiles: vi.fn() }));
 

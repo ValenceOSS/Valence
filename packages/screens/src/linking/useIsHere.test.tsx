@@ -2,7 +2,7 @@ import { waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useIsHere } from "./useIsHere";
+import { useIsHere } from "@ValenceScreens/linking/useIsHere";
 
 vi.mock("@ValenceClient/library/fetchLibrary", () => ({
   fetchLibraries: () =>

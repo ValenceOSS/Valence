@@ -1,5 +1,5 @@
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import type { TabsProps } from "./Tabs.types";
+import type { TabsProps } from "@ValenceLabs/core/components/Tabs/Tabs.types";
 
 /** Holds a row of tabs and the panels they switch between, with one panel shown at a time. */
 const Tabs = ({ value, defaultValue, onValueChange, children, className }: TabsProps) => (

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BanFormSchema } from "./BanFormSchema";
+import { BanFormSchema } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/BanDialog/BanFormSchema";
 
 describe("BanFormSchema", () => {
   it("takes a reason, trimmed", () => {

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native";
 import { Image } from "expo-image";
 import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
-import type { PictureWashProps } from "./PictureWash.types";
+import type { PictureWashProps } from "@ValenceTv/components/PictureWash/PictureWash.types";
 
 const CROSSFADES_MS = 900;
 

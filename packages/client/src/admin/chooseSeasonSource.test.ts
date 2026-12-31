@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { chooseSeasonSource } from "./chooseSeasonSource";
+import { chooseSeasonSource } from "@ValenceClient/admin/chooseSeasonSource";
 
 afterEach(() => {
   vi.unstubAllGlobals();

@@ -2,7 +2,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { readSessionFiles } from "./readSessionFiles";
+import { readSessionFiles } from "@ValenceServer/playback/readSessionFiles";
 import type * as FilePromises from "node:fs/promises";
 
 const handles = vi.hoisted(() => ({ opened: 0, closed: 0 }));

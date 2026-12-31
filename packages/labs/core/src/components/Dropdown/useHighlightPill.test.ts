@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, it } from "vitest";
-import { useHighlightPill } from "./useHighlightPill";
+import { useHighlightPill } from "@ValenceLabs/core/components/Dropdown/useHighlightPill";
 
 describe("useHighlightPill", () => {
   it("slides the pill under the highlighted item", async () => {

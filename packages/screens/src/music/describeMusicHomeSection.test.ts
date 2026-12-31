@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MUSIC_HOME_SECTIONS } from "@ValenceContracts/schemas/MusicPreferences";
-import { describeMusicHomeSection } from "./describeMusicHomeSection";
+import { describeMusicHomeSection } from "@ValenceScreens/music/describeMusicHomeSection";
 
 describe("describeMusicHomeSection", () => {
   it("names every section and gives each a line of its own", () => {

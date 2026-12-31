@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { followRunningJobs } from "./followRunningJobs";
+import { followRunningJobs } from "@ValenceScreens/components/AdminArea/followRunningJobs";
 import type { JobEvent } from "@ValenceContracts/schemas/JobRun";
 
 const resumeRunningMock = vi.hoisted(() => vi.fn(() => Promise.resolve()));

@@ -1,6 +1,6 @@
 import { cn } from "@ValenceUI/cn";
 import { ScrollFade } from "@ValenceUI/ScrollFade";
-import type { DialogContentProps } from "./DialogContent.types";
+import type { DialogContentProps } from "@ValenceUI/DialogContent.types";
 
 /**
  * The middle of a dialog, and the only part of it that scrolls — the title and the footer stay

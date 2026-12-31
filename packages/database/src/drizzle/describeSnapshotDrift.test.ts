@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeSnapshotDrift } from "./describeSnapshotDrift";
+import { describeSnapshotDrift } from "@ValenceDatabase/drizzle/describeSnapshotDrift";
 
 describe("describeSnapshotDrift", () => {
   it("says nothing when generating produced nothing", () => {

@@ -1,6 +1,6 @@
 import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
 import { FileGlyph } from "@ValenceLabs/core/components/FileManager/components/FileGlyph/FileGlyph";
-import type { FileInspectorProps } from "./FileInspector.types";
+import type { FileInspectorProps } from "@ValenceLabs/core/components/FileManager/components/FileInspector/FileInspector.types";
 
 /** The panel beside a folder telling about what is selected, or about the open folder when nothing is: a large picture, its name, and its details — the caller's where it gives them, otherwise its size, how much it holds and when it changed. */
 const FileInspector = ({ chosen, here, count, labels, children }: FileInspectorProps) => {

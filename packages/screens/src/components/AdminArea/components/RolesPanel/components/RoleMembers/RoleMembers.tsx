@@ -2,8 +2,8 @@ import { accountHandleOf } from "@ValenceClient/accounts/accountHandleOf";
 import { useMemo, useState } from "react";
 import { TextField } from "@ValenceUI/TextField";
 import type { Role } from "@ValenceContracts/schemas/Permission";
-import { MemberRow } from "./components/MemberRow/MemberRow";
-import type { RoleMembersProps } from "./RoleMembers.types";
+import { MemberRow } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleMembers/components/MemberRow/MemberRow";
+import type { RoleMembersProps } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleMembers/RoleMembers.types";
 import { t } from "@ValenceI18n/t";
 
 const NO_ROLES: readonly Role[] = [];

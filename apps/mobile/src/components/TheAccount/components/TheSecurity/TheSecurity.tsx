@@ -9,7 +9,7 @@ import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
 import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
 import { PASSKEYS } from "@ValenceMobile/components/TheAccount/PASSKEYS";
 import { t } from "@ValenceI18n/t";
-import type { TheSecurityProps } from "./TheSecurity.types";
+import type { TheSecurityProps } from "@ValenceMobile/components/TheAccount/components/TheSecurity/TheSecurity.types";
 
 const API_KEYS = ["account", "apiKeys"] as const;
 

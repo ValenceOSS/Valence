@@ -2,7 +2,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { aFakeSpeaker } from "@ValenceMobile/testing/aFakeSpeaker";
-import { thePhonesMusicPlayer } from "./thePhonesMusicPlayer";
+import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
 
 const mockSpeaker = aFakeSpeaker();
 

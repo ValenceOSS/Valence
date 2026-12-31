@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { colourfulAverageOf } from "./colourfulAverageOf";
+import { colourfulAverageOf } from "@ValenceCore/functions/colourfulAverageOf";
 
 describe("colourfulAverageOf", () => {
   it("averages a picture with no colour in it as it is", () => {

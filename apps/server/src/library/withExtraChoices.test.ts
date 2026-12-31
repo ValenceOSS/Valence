@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { NOT_AN_EPISODE } from "./placement/NOT_AN_EPISODE";
-import { withExtraChoices } from "./withExtraChoices";
-import type { Placement } from "./placement/Placement.types";
+import { NOT_AN_EPISODE } from "@ValenceServer/library/placement/NOT_AN_EPISODE";
+import { withExtraChoices } from "@ValenceServer/library/withExtraChoices";
+import type { Placement } from "@ValenceServer/library/placement/Placement.types";
 
 const aPlacement = (extra: Placement["extra"] = null): Placement => ({
   isIgnored: false,

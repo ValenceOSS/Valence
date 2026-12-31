@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { compileShader } from "./compileShader";
+import { compileShader } from "@ValenceLabs/core/components/MoodBackground/compileShader";
 
 const gl = (made: WebGLShader | null, ok: boolean) => ({
   COMPILE_STATUS: 0x8b81 as const,

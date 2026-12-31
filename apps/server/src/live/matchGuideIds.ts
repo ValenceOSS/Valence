@@ -1,4 +1,4 @@
-import type { ParsedChannel } from "./ParsedChannel";
+import type { ParsedChannel } from "@ValenceServer/live/ParsedChannel";
 
 /**
  * Brings a name down to what two spellings of it share, so `BBC One HD` and `bbc one` are the same.

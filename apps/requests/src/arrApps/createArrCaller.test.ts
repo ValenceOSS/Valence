@@ -3,8 +3,8 @@ import { z } from "zod";
 import { anArrApp } from "@ValenceRequests/arrApps/testing/anArrApp";
 import { aFakeArr } from "@ValenceRequests/arrApps/testing/aFakeArr";
 import { ArrStatusSchema } from "@ValenceRequests/arrApps/schemas/ArrStatusSchema";
-import { createArrCaller } from "./createArrCaller";
-import type { ArrFetch } from "./createArrCaller";
+import { createArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import type { ArrFetch } from "@ValenceRequests/arrApps/createArrCaller";
 
 const RADARR_STATUS = {
   appName: "Radarr",

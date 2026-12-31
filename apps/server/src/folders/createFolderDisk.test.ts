@@ -2,7 +2,7 @@ import { chmod, mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises"
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { createFolderDisk } from "./createFolderDisk";
+import { createFolderDisk } from "@ValenceServer/folders/createFolderDisk";
 
 let root = "";
 

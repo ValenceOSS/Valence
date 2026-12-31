@@ -9,7 +9,7 @@ import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { DOWNLOAD_STOP_NEXT } from "@ValenceContracts/schemas/MediaRequest";
 import type { DownloadStopNext } from "@ValenceContracts/schemas/MediaRequest";
-import type { StopDownloadDialogProps } from "./StopDownloadDialog.types";
+import type { StopDownloadDialogProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/StopDownloadDialog/StopDownloadDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const CHOICES: readonly { id: DownloadStopNext; title: string; detail: string }[] = [

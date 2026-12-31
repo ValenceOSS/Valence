@@ -1,6 +1,6 @@
 import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
 import type { CastClient } from "@ValenceMobile/music/castAudio.types";
-import type { CastableAudio } from "./castableAudio.types";
+import type { CastableAudio } from "@ValenceMobile/music/castableAudio.types";
 
 /**
  * The phone's speaker, which a song can be moved off onto a Chromecast and back again without the

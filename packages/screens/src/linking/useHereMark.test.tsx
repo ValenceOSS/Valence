@@ -1,7 +1,7 @@
 import { waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useHereMark } from "./useHereMark";
+import { useHereMark } from "@ValenceScreens/linking/useHereMark";
 import type { ThisServerFace } from "@ValenceContracts/schemas/LinkSharing";
 
 const VALENCE: ThisServerFace = { name: "valence", colour: "#f5e663", pictureAt: null };

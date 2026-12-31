@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { t } from "@ValenceI18n/t";
-import { TitlesRow } from "./TitlesRow";
+import { TitlesRow } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileControlsDialog/components/TitlesRow/TitlesRow";
 
 const BLOCKED = t("phone.theAccount.parentalControls.blockedTitles");
 

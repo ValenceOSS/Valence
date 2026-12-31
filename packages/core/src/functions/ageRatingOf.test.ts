@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageRatingOf } from "./ageRatingOf";
+import { ageRatingOf } from "@ValenceCore/functions/ageRatingOf";
 
 describe("ageRatingOf", () => {
   it("shows a British certificate with the BBFC's own mark", () => {

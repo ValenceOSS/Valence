@@ -11,7 +11,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { AWavingStar } from "@ValenceMobile/components/TheStars/components/AWavingStar/AWavingStar";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheStarsProps } from "./TheStars.types";
+import type { TheStarsProps } from "@ValenceMobile/components/TheStars/TheStars.types";
 import { t } from "@ValenceI18n/t";
 import { STAR_LIT } from "@ValenceMobile/theme/STAR_LIT";
 

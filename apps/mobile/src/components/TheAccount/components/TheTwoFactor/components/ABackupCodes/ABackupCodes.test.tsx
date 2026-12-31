@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { ABackupCodes } from "./ABackupCodes";
+import { ABackupCodes } from "@ValenceMobile/components/TheAccount/components/TheTwoFactor/components/ABackupCodes/ABackupCodes";
 
 describe("ABackupCodes", () => {
   it("lets each code be selected and copied", async () => {

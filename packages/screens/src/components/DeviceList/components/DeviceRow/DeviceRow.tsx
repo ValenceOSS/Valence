@@ -7,7 +7,7 @@ import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { saidWhen } from "@ValenceClient/format/saidWhen";
 import { namesOfSignedInDevice } from "@ValenceClient/account/namesOfSignedInDevice";
-import type { DeviceRowProps } from "./DeviceRow.types";
+import type { DeviceRowProps } from "@ValenceScreens/components/DeviceList/components/DeviceRow/DeviceRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

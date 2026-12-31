@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aLinkedServer } from "@ValenceClient/testing/aLinkedServer";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { TheirLibrariesCard } from "./TheirLibrariesCard";
+import { TheirLibrariesCard } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/TheirLibrariesCard/TheirLibrariesCard";
 import type { Sent } from "@ValenceClient/requests/sendToRequests";
 import type { TheirLibraries } from "@ValenceContracts/schemas/LinkSharing";
 

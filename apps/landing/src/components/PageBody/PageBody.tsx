@@ -1,4 +1,4 @@
-import type { PageBodyProps } from "./PageBody.types";
+import type { PageBodyProps } from "@ValenceLanding/components/PageBody/PageBody.types";
 
 /**
  * A run of a getvalence.app page beneath its opening card, set across the full width on the home

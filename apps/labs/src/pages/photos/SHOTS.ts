@@ -1,4 +1,4 @@
-import type { Shot } from "./Shot.types";
+import type { Shot } from "@ValenceLabsSite/pages/photos/Shot.types";
 
 const SHOTS: readonly Shot[] = [
   {

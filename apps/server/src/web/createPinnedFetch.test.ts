@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { gzipSync } from "node:zlib";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { aSecureServer } from "@ValenceServer/testing/aSecureServer";
-import { createPinnedFetch } from "./createPinnedFetch";
+import { createPinnedFetch } from "@ValenceServer/web/createPinnedFetch";
 
 const LONG_ANSWER_BYTES = 8 * 1024 * 1024;
 

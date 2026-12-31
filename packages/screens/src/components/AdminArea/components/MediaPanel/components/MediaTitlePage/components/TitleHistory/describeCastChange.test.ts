@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeCastChange } from "./describeCastChange";
+import { describeCastChange } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleHistory/describeCastChange";
 
 const member = (personId: number, name: string, role = "") => ({
   personId,

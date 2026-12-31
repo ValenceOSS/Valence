@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seasonsWithItemsOf } from "./seasonsWithItemsOf";
+import { seasonsWithItemsOf } from "@ValenceClient/requests/seasonsWithItemsOf";
 
 describe("seasonsWithItemsOf", () => {
   it("lists each season with something waited for once, in order", () => {

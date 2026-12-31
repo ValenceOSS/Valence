@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { Thumbnail } from "@remotion/player";
 import { describe, expect, it } from "vitest";
-import { HouseholdScene } from "./HouseholdScene";
+import { HouseholdScene } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/HouseholdVignette/components/HouseholdScene/HouseholdScene";
 
 /**
  * Draws the scene at one frame of it.

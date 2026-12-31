@@ -17,12 +17,12 @@ import { Button } from "@ValenceUI/Button";
 import { cn } from "@ValenceUI/cn";
 import { TABLE_LOOKS } from "@ValenceUI/tokens/tableLooks";
 import { OptionMenu } from "@ValenceUI/OptionMenu";
-import { RowHighlight } from "./components/RowHighlight/RowHighlight";
+import { RowHighlight } from "@ValenceUI/RowHighlight";
 import { ScrollTrack } from "@ValenceUI/ScrollTrack";
-import { dataTableFeatures } from "./dataTableFeatures";
-import { DrawnCell } from "./DrawnCell";
-import { ReorderRow } from "./components/ReorderRow/ReorderRow";
-import { ReorderGrip } from "./components/ReorderGrip/ReorderGrip";
+import { dataTableFeatures } from "@ValenceUI/dataTableFeatures";
+import { DrawnCell } from "@ValenceUI/DataTable.DrawnCell";
+import { ReorderRow } from "@ValenceUI/ReorderRow";
+import { ReorderGrip } from "@ValenceUI/ReorderGrip";
 import type {
   ColumnFiltersState,
   ExpandedState,
@@ -31,7 +31,7 @@ import type {
   SortingState,
 } from "@tanstack/react-table";
 import type { ReactNode } from "react";
-import type { DataTableColumn, DataTableProps } from "./DataTable.types";
+import type { DataTableColumn, DataTableProps } from "@ValenceUI/DataTable.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -4,7 +4,7 @@ import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { AGlow } from "@ValenceMobile/components/AGlow/AGlow";
 import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ACardGlowProps } from "./ACardGlow.types";
+import type { ACardGlowProps } from "@ValenceMobile/components/ACardGlow/ACardGlow.types";
 
 const GLOW_HIGH = 520;
 

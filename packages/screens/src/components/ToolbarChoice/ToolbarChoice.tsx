@@ -4,7 +4,10 @@ import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
 import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
-import type { ToolbarChoiceProps, ToolbarOption } from "./ToolbarChoice.types";
+import type {
+  ToolbarChoiceProps,
+  ToolbarOption,
+} from "@ValenceScreens/components/ToolbarChoice/ToolbarChoice.types";
 
 /**
  * Splits the options into runs by their group, keeping the order they came in.

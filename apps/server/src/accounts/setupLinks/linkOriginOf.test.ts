@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { linkOriginOf } from "./linkOriginOf";
+import { linkOriginOf } from "@ValenceServer/accounts/setupLinks/linkOriginOf";
 
 const TRUSTED = ["https://valence.example", "valence://app"];
 

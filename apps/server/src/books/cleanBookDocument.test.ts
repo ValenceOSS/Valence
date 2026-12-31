@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanBookDocument } from "./cleanBookDocument";
+import { cleanBookDocument } from "@ValenceServer/books/cleanBookDocument";
 
 const asIs = (href: string): string => `/api/books/1/resource/${href}`;
 

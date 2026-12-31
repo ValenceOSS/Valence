@@ -1,7 +1,7 @@
 import { fireEvent, render, waitFor } from "@testing-library/react-native";
 import { StyleSheet } from "react-native";
 import { z } from "zod";
-import { AFadingInPicture } from "./AFadingInPicture";
+import { AFadingInPicture } from "@ValenceMobile/components/TheVideoRemote/components/AFadingInPicture/AFadingInPicture";
 
 type Drawn = Awaited<ReturnType<typeof render>>;
 

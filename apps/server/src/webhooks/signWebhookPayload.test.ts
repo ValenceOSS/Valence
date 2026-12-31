@@ -1,6 +1,9 @@
 import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { signWebhookPayload, WEBHOOK_SIGNATURE_PREFIX } from "./signWebhookPayload";
+import {
+  signWebhookPayload,
+  WEBHOOK_SIGNATURE_PREFIX,
+} from "@ValenceServer/webhooks/signWebhookPayload";
 
 const aBody = JSON.stringify({ event: "job.failed" });
 

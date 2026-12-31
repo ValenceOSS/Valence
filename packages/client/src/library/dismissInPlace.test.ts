@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
-import { dismissInPlace } from "./dismissInPlace";
+import { dismissInPlace } from "@ValenceClient/library/dismissInPlace";
 
 const setDismissed = vi.hoisted(() =>
   vi.fn<(mediaId: string, isDismissed: boolean) => Promise<boolean>>(),

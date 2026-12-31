@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { startOfWeek } from "./startOfWeek";
+import { startOfWeek } from "@ValenceCore/functions/startOfWeek";
 
 describe("startOfWeek", () => {
   it("goes back to the Monday, and stays on one", () => {

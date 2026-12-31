@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { joinAdvancedSubStation } from "./joinAdvancedSubStation";
+import { joinAdvancedSubStation } from "@ValenceServer/subtitles/joinAdvancedSubStation";
 
 const script = (events: string[], after = "") =>
   [

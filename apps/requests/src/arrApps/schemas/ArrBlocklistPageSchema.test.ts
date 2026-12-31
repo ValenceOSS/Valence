@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ArrBlocklistPageSchema } from "./ArrBlocklistPageSchema";
+import { ArrBlocklistPageSchema } from "@ValenceRequests/arrApps/schemas/ArrBlocklistPageSchema";
 
 describe("ArrBlocklistPageSchema", () => {
   it("reads a page of an app’s blocklist, with nothing where it lists nothing", () => {

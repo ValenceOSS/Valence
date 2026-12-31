@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { XtreamUserAgentSchema } from "./LiveTv";
+import { XtreamUserAgentSchema } from "@ValenceContracts/schemas/LiveTv";
 
 describe("XtreamUserAgentSchema", () => {
   it("reads a user agent as somebody would paste it, trimmed", () => {

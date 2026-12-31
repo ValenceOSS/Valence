@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
-import { PACKAGE_LIMITS } from "./PACKAGE_LIMITS";
+import { PACKAGE_LIMITS } from "@ValenceSDK/package/PACKAGE_LIMITS";
 
 const PluginPackageSchema = z
   .object({

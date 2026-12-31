@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderWithRoutes } from "@ValenceLanding/testing/renderWithRoutes";
-import { LandingLink } from "./LandingLink";
+import { LandingLink } from "@ValenceLanding/components/LandingLink/LandingLink";
 
 describe("LandingLink", () => {
   it("takes a page on this site through the router, and says when it is used", async () => {

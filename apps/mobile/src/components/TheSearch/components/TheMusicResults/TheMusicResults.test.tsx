@@ -5,7 +5,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { searchMusic } from "@ValenceClient/music/fetchMusic";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { anAlbum } from "@ValenceMobile/testing/anAlbum";
-import { TheMusicResults } from "./TheMusicResults";
+import { TheMusicResults } from "@ValenceMobile/components/TheSearch/components/TheMusicResults/TheMusicResults";
 
 jest.mock("@ValenceClient/music/fetchMusic", () => ({
   ...jest.requireActual<object>("@ValenceClient/music/fetchMusic"),

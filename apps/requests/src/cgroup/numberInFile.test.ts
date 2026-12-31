@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { aFolderOf } from "@ValenceRequests/testing/aFolderOf";
-import { numberInFile } from "./numberInFile";
+import { numberInFile } from "@ValenceRequests/cgroup/numberInFile";
 
 describe("numberInFile", () => {
   it("reads the number a file holds", async () => {

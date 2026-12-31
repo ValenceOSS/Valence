@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { askedOriginOf } from "./askedOriginOf";
+import { askedOriginOf } from "@ValenceServer/web/askedOriginOf";
 
 describe("askedOriginOf", () => {
   it("takes the address the feed was asked for at", () => {

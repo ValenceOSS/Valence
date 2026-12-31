@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { sessionQueries } from "@ValenceClient/query/sessionQueries";
-import type { TheFirstScreenWatchProps } from "./TheFirstScreenWatch.types";
+import type { TheFirstScreenWatchProps } from "@ValenceMobile/components/ASplash/components/TheFirstScreenWatch/TheFirstScreenWatch.types";
 
 const LINGERS_FOR = 700;
 

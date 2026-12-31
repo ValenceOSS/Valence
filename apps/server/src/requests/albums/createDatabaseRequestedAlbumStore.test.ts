@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
-import { createDatabaseRequestedAlbumStore } from "./createDatabaseRequestedAlbumStore";
+import { createDatabaseRequestedAlbumStore } from "@ValenceServer/requests/albums/createDatabaseRequestedAlbumStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 

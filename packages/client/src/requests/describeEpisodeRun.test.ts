@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeEpisodeRun } from "./describeEpisodeRun";
+import { describeEpisodeRun } from "@ValenceClient/requests/describeEpisodeRun";
 
 describe("describeEpisodeRun", () => {
   it("says one episode, or the first and last of a run", () => {

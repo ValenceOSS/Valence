@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pageVariants } from "./pageVariants";
+import { pageVariants } from "@ValenceLanding/components/LandingShell/pageVariants";
 
 describe("pageVariants", () => {
   it("only fades for somebody who asked for less motion", () => {

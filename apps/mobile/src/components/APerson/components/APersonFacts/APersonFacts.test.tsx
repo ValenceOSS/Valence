@@ -1,6 +1,6 @@
 import { Linking } from "react-native";
 import { render, userEvent } from "@testing-library/react-native";
-import { APersonFacts } from "./APersonFacts";
+import { APersonFacts } from "@ValenceMobile/components/APerson/components/APersonFacts/APersonFacts";
 
 const FACTS = [
   { label: "Known for", value: "Acting" },

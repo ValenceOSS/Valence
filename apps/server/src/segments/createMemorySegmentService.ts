@@ -1,6 +1,6 @@
-import { effectiveSegmentsOf } from "./effectiveSegmentsOf";
-import type { SegmentService } from "./SegmentService";
-import type { HeldSegment } from "./HeldSegment";
+import { effectiveSegmentsOf } from "@ValenceServer/segments/effectiveSegmentsOf";
+import type { SegmentService } from "@ValenceServer/segments/SegmentService";
+import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
 import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
 
 type MemoryState = Record<string, HeldSegment[]>;

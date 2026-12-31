@@ -1,7 +1,7 @@
 import { translateMessage } from "@ValenceI18n/translateMessage";
 import { describe, expect, it, vi } from "vitest";
-import { regeneratePreviews } from "./regeneratePreviews";
-import type { PreviewStore } from "./regeneratePreviews";
+import { regeneratePreviews } from "@ValenceServer/library/regeneratePreviews";
+import type { PreviewStore } from "@ValenceServer/library/regeneratePreviews";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
 

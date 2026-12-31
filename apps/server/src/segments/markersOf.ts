@@ -1,7 +1,7 @@
 import { SEGMENT_KINDS } from "@ValenceContracts/schemas/MediaSegment";
 import { DETECTED_ORIGINS } from "@ValenceContracts/schemas/SegmentMarker";
 import type { SegmentMarker } from "@ValenceContracts/schemas/SegmentMarker";
-import type { HeldSegment } from "./HeldSegment";
+import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
 
 /**
  * Describes each kind of stretch of a file as an administrator edits it: what detection found and

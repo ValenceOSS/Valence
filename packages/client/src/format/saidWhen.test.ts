@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { saidWhen } from "./saidWhen";
+import { saidWhen } from "@ValenceClient/format/saidWhen";
 
 describe("saidWhen", () => {
   it("says a moment as a date and a time rather than as a timestamp", () => {

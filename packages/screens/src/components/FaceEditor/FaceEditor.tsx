@@ -48,7 +48,7 @@ import { toneOfFilter } from "@ValenceContracts/functions/toneOfFilter";
 import type { LetterFont } from "@ValenceContracts/schemas/LetterFont";
 import { LETTER_FONTS, PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 import type { DrawnStyle } from "@ValenceScreens/components/FaceEditor/components/DrawnStudio/DrawnStudio.types";
-import type { FaceEditorProps } from "./FaceEditor.types";
+import type { FaceEditorProps } from "@ValenceScreens/components/FaceEditor/FaceEditor.types";
 import { t } from "@ValenceI18n/t";
 
 type View = "source" | "gif" | "photo" | "drawn" | "letter";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chapterMarks } from "./chapterMarks";
+import { chapterMarks } from "@ValenceTranscoder/library/chapterMarks";
 
 describe("chapterMarks", () => {
   it("splits the length evenly, end to end", () => {

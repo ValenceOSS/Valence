@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asksForBooks } from "./asksForBooks";
+import { asksForBooks } from "@ValenceRequests/indexers/asksForBooks";
 
 describe("asksForBooks", () => {
   it("asks a book search, an audiobook search and a search typed with nothing to narrow it", () => {

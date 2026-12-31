@@ -3,7 +3,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { DownloadClientDialog } from "./DownloadClientDialog";
+import { DownloadClientDialog } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/DownloadClientDialog";
 import { GIVE_UP_DEFAULTS } from "@ValenceContracts/schemas/GiveUpRules";
 import type { DownloadClient } from "@ValenceContracts/schemas/DownloadClient";
 import type * as Clients from "@ValenceClient/requests/fetchDownloadClients";

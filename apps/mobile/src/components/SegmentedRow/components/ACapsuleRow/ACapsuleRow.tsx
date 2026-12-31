@@ -11,7 +11,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
-import type { ACapsuleRowProps } from "./ACapsuleRow.types";
+import type { ACapsuleRowProps } from "@ValenceMobile/components/SegmentedRow/components/ACapsuleRow/ACapsuleRow.types";
 
 const LIGHT_TRACK = 0.6;
 

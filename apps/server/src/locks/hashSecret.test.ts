@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hashSecret } from "./hashSecret";
+import { hashSecret } from "@ValenceServer/locks/hashSecret";
 
 describe("hashSecret", () => {
   it("never keeps the secret itself, and salts each hash differently", async () => {

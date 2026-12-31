@@ -8,7 +8,7 @@ import { ABottomSheet } from "@ValenceMobile/components/ABottomSheet/ABottomShee
 import { ASheetChoice } from "@ValenceMobile/components/ASheetChoice/ASheetChoice";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
-import type { AQualitySheetProps } from "./AQualitySheet.types";
+import type { AQualitySheetProps } from "@ValenceMobile/components/AQualitySheet/AQualitySheet.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

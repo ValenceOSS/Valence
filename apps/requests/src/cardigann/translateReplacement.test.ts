@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { translateReplacement } from "./translateReplacement";
+import { translateReplacement } from "@ValenceRequests/cardigann/translateReplacement";
 
 describe("translateReplacement", () => {
   it("turns the whole-match reference into the one JavaScript uses", () => {

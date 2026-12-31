@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { FilterSplit } from "./FilterSplit";
+import { FilterSplit } from "@ValenceLabs/core/components/FilterSplit/FilterSplit";
 
 const GROUPS = [
   {

@@ -2,7 +2,7 @@ import { describeStanding } from "@ValenceClient/requests/describeStanding";
 import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
 import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
 import { askingOf } from "@ValenceScreens/requests/askingOf";
-import type { AskableMusicTileProps } from "./AskableMusicTile.types";
+import type { AskableMusicTileProps } from "@ValenceScreens/components/RequestsPage/components/AskableMusicTile/AskableMusicTile.types";
 import { t } from "@ValenceI18n/t";
 
 /**

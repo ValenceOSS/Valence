@@ -1,4 +1,4 @@
-import { cleanString } from "./cleanString";
+import { cleanString } from "@ValenceServer/library/naming/cleanString";
 
 /**
  * Whether a file in a film's folder can be one version of that film, by Jellyfin's rule: its name

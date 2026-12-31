@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTheServer } from "./describeTheServer";
+import { describeTheServer } from "@ValenceClient/about/describeTheServer";
 
 describe("describeTheServer", () => {
   it("names the release and the commit", () => {

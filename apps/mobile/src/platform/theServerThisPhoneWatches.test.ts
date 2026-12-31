@@ -1,5 +1,5 @@
-import { theServerThisPhoneWatches } from "./theServerThisPhoneWatches";
-import { THE_SERVER_ADDRESS } from "./THE_SERVER_ADDRESS";
+import { theServerThisPhoneWatches } from "@ValenceMobile/platform/theServerThisPhoneWatches";
+import { THE_SERVER_ADDRESS } from "@ValenceMobile/platform/THE_SERVER_ADDRESS";
 import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 const aStore = (held: Map<string, string>): DeviceStore => ({

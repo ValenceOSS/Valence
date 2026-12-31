@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { likeLiterally } from "./likeLiterally";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
 
 describe("likeLiterally", () => {
   it("escapes what LIKE would read as a pattern", () => {

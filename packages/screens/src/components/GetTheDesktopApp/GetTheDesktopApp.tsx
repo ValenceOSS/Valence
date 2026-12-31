@@ -8,7 +8,7 @@ import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
 import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
 import { DESKTOP_APP_ADDRESS } from "@ValenceScreens/desktop/DESKTOP_APP_ADDRESS";
 import { desktopAppOffer } from "@ValenceScreens/desktop/desktopAppOffer";
-import type { GetTheDesktopAppProps } from "./GetTheDesktopApp.types";
+import type { GetTheDesktopAppProps } from "@ValenceScreens/components/GetTheDesktopApp/GetTheDesktopApp.types";
 import { t } from "@ValenceI18n/t";
 
 const PUT_AWAY = "valence.getTheDesktopApp.putAway";

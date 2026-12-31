@@ -1,6 +1,6 @@
 import { QueryClient, QueryObserver } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { requestsQueries } from "./requestsQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 
 const fetchRequestsAvailability = vi.hoisted(() => vi.fn());
 const fetchRequestsOverview = vi.hoisted(() => vi.fn());

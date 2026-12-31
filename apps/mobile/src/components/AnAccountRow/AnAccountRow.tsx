@@ -5,7 +5,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AnAccountRowProps } from "./AnAccountRow.types";
+import type { AnAccountRowProps } from "@ValenceMobile/components/AnAccountRow/AnAccountRow.types";
 
 const ICON = 20;
 

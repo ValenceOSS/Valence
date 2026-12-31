@@ -3,9 +3,9 @@ import type { BookService } from "@ValenceServer/books/createDatabaseBookService
 import type { MusicService } from "@ValenceServer/music/MusicService";
 import type { MusicPlays } from "@ValenceServer/music/mixes/MusicPlays";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import type { HistoryService } from "./HistoryService";
-import { summariseMusic } from "./summariseMusic";
-import { summariseBooks } from "./summariseBooks";
+import type { HistoryService } from "@ValenceServer/history/HistoryService";
+import { summariseMusic } from "@ValenceServer/history/summariseMusic";
+import { summariseBooks } from "@ValenceServer/history/summariseBooks";
 
 const EVERY_BOOK = 100_000;
 

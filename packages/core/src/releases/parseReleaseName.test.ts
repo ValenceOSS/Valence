@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseReleaseName } from "./parseReleaseName";
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
 import type { ParsedRelease } from "@ValenceContracts/schemas/ParsedRelease";
 
 const REAL_NAMES: [string, Partial<ParsedRelease>][] = [

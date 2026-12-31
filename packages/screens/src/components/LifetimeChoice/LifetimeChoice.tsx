@@ -2,7 +2,7 @@ import { SegmentedRow } from "@ValenceUI/SegmentedRow";
 import { FormField } from "@ValenceUI/FormField";
 import { SETUP_LINK_LIFETIMES } from "@ValenceContracts/schemas/SetupLink";
 import { t } from "@ValenceI18n/t";
-import type { LifetimeChoiceProps } from "./LifetimeChoice.types";
+import type { LifetimeChoiceProps } from "@ValenceScreens/components/LifetimeChoice/LifetimeChoice.types";
 
 /**
  * Lets an administrator choose how long a setup link works for: a day, a week or a month.

@@ -1,6 +1,6 @@
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { t } from "@ValenceI18n/t";
-import type { Logger } from "./Logger";
+import type { Logger } from "@ValenceServer/logging/Logger";
 
 type JobEventLog = {
   started: (entry: { kind: string; jobId: string; subject: string | null }) => void;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { reasonOfEntry } from "./reasonOfEntry";
+import { reasonOfEntry } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/reasonOfEntry";
 import type { LibraryEntry } from "@ValenceContracts/schemas/LibraryFiles";
 
 const A_FILE: LibraryEntry = {

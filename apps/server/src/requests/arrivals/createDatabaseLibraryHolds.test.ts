@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mediaItem, musicAlbum, musicArtist, series } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { createDatabaseLibraryHolds } from "./createDatabaseLibraryHolds";
+import { createDatabaseLibraryHolds } from "@ValenceServer/requests/arrivals/createDatabaseLibraryHolds";
 import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
 import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
 

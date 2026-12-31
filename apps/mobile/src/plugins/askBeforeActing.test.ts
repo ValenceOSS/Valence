@@ -1,5 +1,5 @@
 import { Alert } from "react-native";
-import { askBeforeActing } from "./askBeforeActing";
+import { askBeforeActing } from "@ValenceMobile/plugins/askBeforeActing";
 
 describe("askBeforeActing", () => {
   it("asks in the system alert, with the plugin’s words, and goes ahead when told to", async () => {

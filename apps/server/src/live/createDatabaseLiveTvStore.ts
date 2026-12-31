@@ -14,7 +14,11 @@ import {
 import { LiveGuideOffsetScopeSchema } from "@ValenceContracts/schemas/LiveGuideOffset";
 import { LiveHealthSchema, LiveSourceKindSchema } from "@ValenceContracts/schemas/LiveTv";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { LiveTvStore, StoredLiveChannel, StoredLiveSource } from "./LiveTvStore";
+import type {
+  LiveTvStore,
+  StoredLiveChannel,
+  StoredLiveSource,
+} from "@ValenceServer/live/LiveTvStore";
 
 const AT_ONCE = 500;
 

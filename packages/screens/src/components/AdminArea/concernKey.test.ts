@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { concernKey } from "./concernKey";
+import { concernKey } from "@ValenceScreens/components/AdminArea/concernKey";
 
 describe("concernKey", () => {
   it("tells concerns apart by what they say, not by their detail", () => {

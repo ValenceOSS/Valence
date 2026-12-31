@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { mixTopSongs } from "./mixTopSongs";
+import { mixTopSongs } from "@ValenceClient/music/mixTopSongs";
 import type { ArtistTopSong } from "@ValenceContracts/schemas/ArtistTopSongs";
 
 const aTopSong = (title: string, track: ArtistTopSong["track"]): ArtistTopSong => ({

@@ -18,7 +18,7 @@ import { useMayRequestSongs } from "@ValenceClient/requests/useMayRequestSongs";
 import { playStream } from "@ValenceClient/streams/playStream";
 import { fetchStreamOffers } from "@ValenceClient/streams/fetchStreamOffers";
 import { aStreamOffer } from "@ValenceClient/testing/aStreamOffer";
-import { AnAskable } from "./AnAskable";
+import { AnAskable } from "@ValenceMobile/components/AnAskable/AnAskable";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import type { ReactNode } from "react";

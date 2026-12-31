@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hidingSubjectOf } from "./hidingSubjectOf";
+import { hidingSubjectOf } from "@ValenceClient/library/hidingSubjectOf";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const summary = (overrides: Partial<MediaSummary> = {}): MediaSummary => ({

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import type { ChapterTitles } from "@ValenceContracts/schemas/ChapterTitles";
-import { ChapterTitlesDialog } from "./ChapterTitlesDialog";
+import { ChapterTitlesDialog } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/ChapterTitlesDialog";
 
 const fetchChapterTitles = vi.hoisted(() => vi.fn());
 const saveChapterTitles = vi.hoisted(() => vi.fn());

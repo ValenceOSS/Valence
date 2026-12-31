@@ -1,5 +1,5 @@
-import type { Language } from "./LANGUAGES";
-import { LANGUAGE_NAMES } from "./LANGUAGE_NAMES";
+import type { Language } from "@ValenceI18n/LANGUAGES";
+import { LANGUAGE_NAMES } from "@ValenceI18n/LANGUAGE_NAMES";
 
 /**
  * Names a language in itself — Deutsch, 日本語, العربية — so somebody can find their own among the

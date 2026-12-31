@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { jellyfinMediaSourceOf } from "./jellyfinMediaSourceOf";
-import { aJellyfinDetail } from "./testing/aJellyfinDetail";
-import { aJellyfinFilm } from "./testing/aJellyfinFilm";
+import { jellyfinMediaSourceOf } from "@ValenceServer/jellyfin/jellyfinMediaSourceOf";
+import { aJellyfinDetail } from "@ValenceServer/jellyfin/testing/aJellyfinDetail";
+import { aJellyfinFilm } from "@ValenceServer/jellyfin/testing/aJellyfinFilm";
 
 describe("jellyfinMediaSourceOf", () => {
   it("describes the file as one way of playing it", () => {

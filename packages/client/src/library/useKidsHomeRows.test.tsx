@@ -2,7 +2,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
-import { useKidsHomeRows } from "./useKidsHomeRows";
+import { useKidsHomeRows } from "@ValenceClient/library/useKidsHomeRows";
 import type { ReactNode } from "react";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";

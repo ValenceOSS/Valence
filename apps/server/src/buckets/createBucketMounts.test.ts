@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { createBucketMounts } from "./createBucketMounts";
-import type { MountMachinery } from "./MountMachinery";
+import { createBucketMounts } from "@ValenceServer/buckets/createBucketMounts";
+import type { MountMachinery } from "@ValenceServer/buckets/MountMachinery";
 import type { StoredBucket } from "@ValenceContracts/schemas/Bucket";
 
 const BUCKET: StoredBucket = {

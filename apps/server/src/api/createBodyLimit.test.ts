@@ -6,9 +6,9 @@ import { HOUSEHOLD_LIMITS } from "@ValenceServer/household/HouseholdPicture";
 import { BRAND_LOGO_LIMITS } from "@ValenceServer/brand/BRAND_LOGO_LIMITS";
 import { ARTWORK_LIMITS } from "@ValenceServer/playlists/ARTWORK_LIMITS";
 import { FACE_LIMITS } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
-import { createBodyLimit } from "./createBodyLimit";
-import { MOST_FILE_BYTES } from "./MOST_FILE_BYTES";
-import { SMALL_BODY_BYTES } from "./SMALL_BODY_BYTES";
+import { createBodyLimit } from "@ValenceServer/api/createBodyLimit";
+import { MOST_FILE_BYTES } from "@ValenceServer/api/MOST_FILE_BYTES";
+import { SMALL_BODY_BYTES } from "@ValenceServer/api/SMALL_BODY_BYTES";
 
 const anApp = () => {
   const app = new Hono();

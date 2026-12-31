@@ -5,8 +5,8 @@ import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { changeWatchingProfile } from "./changeWatchingProfile";
-import type { ProfileChange } from "./ProfileChange";
+import { changeWatchingProfile } from "@ValenceClient/profiles/changeWatchingProfile";
+import type { ProfileChange } from "@ValenceClient/profiles/ProfileChange";
 
 const SAVING = ["profiles", "watching", "saving"];
 

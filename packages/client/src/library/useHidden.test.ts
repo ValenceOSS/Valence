@@ -1,7 +1,7 @@
 import { act, waitFor } from "@testing-library/react";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useHidden } from "./useHidden";
+import { useHidden } from "@ValenceClient/library/useHidden";
 import type { Hidden } from "@ValenceContracts/schemas/Hidden";
 import type { HiddenSubject } from "@ValenceClient/library/fetchHidden";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";

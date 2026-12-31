@@ -90,7 +90,7 @@ ValenceUI is different. TypeScript path mapping substitutes a wildcard once, so 
 
 Non-component modules in `packages/ui` (functions, hooks, tokens) get their own explicit alias too, for example `@ValenceUI/tokens` and `@ValenceUI/usePagedScroller`. Adding a component means adding its lines here. It is a one-line diff in review and keeps resolution greppable. See [UI library](/develop/ui-library).
 
-Imports that climb with `../` are banned outright. Same-directory relative imports such as `./Button.types` are allowed, because a component importing its own co-located types is not crossing a boundary.
+Relative imports are banned outright, `../` and `./` alike, so a component imports its own co-located types as `@ValenceUI/Button.types`.
 
 ## Inside a package
 

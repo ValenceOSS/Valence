@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { GenreChipsProps } from "./GenreChips.types";
+import type { GenreChipsProps } from "@ValenceTv/components/GenreChips/GenreChips.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const AT_MOST = 3;

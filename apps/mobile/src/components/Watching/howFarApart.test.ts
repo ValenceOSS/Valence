@@ -1,4 +1,4 @@
-import { howFarApart } from "./howFarApart";
+import { howFarApart } from "@ValenceMobile/components/Watching/howFarApart";
 
 describe("howFarApart", () => {
   it("measures across the screen, not along one edge of it", () => {

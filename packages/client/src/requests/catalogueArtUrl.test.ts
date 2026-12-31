@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalogueArtUrl } from "./catalogueArtUrl";
+import { catalogueArtUrl } from "@ValenceClient/requests/catalogueArtUrl";
 
 describe("catalogueArtUrl", () => {
   it("takes the picture the library holds", () => {

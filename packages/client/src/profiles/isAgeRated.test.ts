@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAgeRated } from "./isAgeRated";
+import { isAgeRated } from "@ValenceClient/profiles/isAgeRated";
 
 describe("isAgeRated", () => {
   it.each(["movies", "shows", "anime"] as const)("says %s carry age ratings", (kind) => {

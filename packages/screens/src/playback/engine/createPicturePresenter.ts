@@ -1,6 +1,6 @@
-import { PICTURE_SHADER } from "./PICTURE_SHADER";
-import { fitWithin } from "./fitWithin";
-import type { HdrSignal } from "./HdrSignal";
+import { PICTURE_SHADER } from "@ValenceScreens/playback/engine/PICTURE_SHADER";
+import { fitWithin } from "@ValenceScreens/playback/engine/fitWithin";
+import type { HdrSignal } from "@ValenceScreens/playback/engine/HdrSignal";
 
 const SDR_WHITE_NITS = 203;
 

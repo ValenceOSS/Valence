@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { languageName } from "./languageName";
+import { languageName } from "@ValenceI18n/languageName";
 
 describe("languageName", () => {
   it("names a language in itself, starting with a capital where the script has them", () => {

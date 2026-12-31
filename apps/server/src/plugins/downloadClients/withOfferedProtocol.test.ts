@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withOfferedProtocol } from "./withOfferedProtocol";
+import { withOfferedProtocol } from "@ValenceServer/plugins/downloadClients/withOfferedProtocol";
 
 const OFFERED = [
   {

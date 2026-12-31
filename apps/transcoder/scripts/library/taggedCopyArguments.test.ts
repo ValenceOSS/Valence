@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { taggedCopyArguments } from "./taggedCopyArguments";
+import { taggedCopyArguments } from "@ValenceTranscoder/library/taggedCopyArguments";
 
 const COPY = {
   clip: "/scratch/clip.mp3",

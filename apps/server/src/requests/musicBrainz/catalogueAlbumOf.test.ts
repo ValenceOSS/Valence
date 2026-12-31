@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { MusicBrainzReleaseGroupSchema } from "./MusicBrainzReleaseGroupSchema";
-import { catalogueAlbumOf } from "./catalogueAlbumOf";
+import { MusicBrainzReleaseGroupSchema } from "@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema";
+import { catalogueAlbumOf } from "@ValenceServer/requests/musicBrainz/catalogueAlbumOf";
 
 describe("catalogueAlbumOf", () => {
   it("reads a release group as an album, its kind and when it came out", () => {

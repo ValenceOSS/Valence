@@ -7,7 +7,7 @@ import { OptionMenu } from "@ValenceUI/OptionMenu";
 import { cn } from "@ValenceUI/cn";
 import { JOINED_LOOKS } from "@ValenceUI/tokens/joinedLooks";
 import { filterMenuGroupOf } from "@ValenceUI/filterMenuGroupOf";
-import type { FilterBarMenu, FilterBarProps } from "./FilterBar.types";
+import type { FilterBarMenu, FilterBarProps } from "@ValenceUI/FilterBar.types";
 import { t } from "@ValenceI18n/t";
 
 const ROOM_TO_SPARE_PX = 48;

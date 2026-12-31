@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { playlist } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { dropPrivatePlaylistsOf } from "./dropPrivatePlaylistsOf";
+import { dropPrivatePlaylistsOf } from "@ValenceServer/playlists/dropPrivatePlaylistsOf";
 
 const STARTING_POSTGRES_MS = 60_000;
 

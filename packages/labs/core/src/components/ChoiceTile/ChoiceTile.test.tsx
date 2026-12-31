@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ChoiceTile } from "./ChoiceTile";
+import { ChoiceTile } from "@ValenceLabs/core/components/ChoiceTile/ChoiceTile";
 
 describe("ChoiceTile", () => {
   it("offers taking the choice away only when it can be", async () => {

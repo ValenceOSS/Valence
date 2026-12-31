@@ -7,7 +7,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Screen } from "@ValenceMobile/components/Screen/Screen";
 import { TextField } from "@ValenceMobile/components/TextField/TextField";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import type { AskForTheCodeProps } from "./AskForTheCode.types";
+import type { AskForTheCodeProps } from "@ValenceMobile/components/AskForTheCode/AskForTheCode.types";
 import { t } from "@ValenceI18n/t";
 
 const MARK_HIGH = 40;

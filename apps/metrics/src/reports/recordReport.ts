@@ -2,7 +2,7 @@ import { lte } from "drizzle-orm";
 import type { TelemetryReport } from "@ValenceContracts/schemas/TelemetryReport";
 import type { MetricsDatabase } from "@ValenceMetrics/db/MetricsDatabase";
 import { dailyInstalls, installs } from "@ValenceMetrics/db/Schema";
-import { installRowOf } from "./installRowOf";
+import { installRowOf } from "@ValenceMetrics/reports/installRowOf";
 
 const AN_HOUR = 60 * 60 * 1000;
 

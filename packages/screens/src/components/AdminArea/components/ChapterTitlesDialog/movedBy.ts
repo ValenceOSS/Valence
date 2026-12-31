@@ -1,5 +1,5 @@
 import { clockToTheTenth } from "@ValenceScreens/admin/clockToTheTenth";
-import type { ChapterDraft } from "./ChapterDraft.types";
+import type { ChapterDraft } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/ChapterDraft.types";
 
 /**
  * Moves every chapter but the first, which starts where the title does, later or earlier.

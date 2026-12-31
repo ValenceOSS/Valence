@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
-import type { ABookPictureProps } from "./ABookPicture.types";
+import type { ABookPictureProps } from "@ValenceMobile/components/AReader/components/ATextReader/components/TheBookText/components/ABookPicture/ABookPicture.types";
 
 const UNTIL_LOADED = 1.5;
 

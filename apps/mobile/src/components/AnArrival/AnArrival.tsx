@@ -2,7 +2,7 @@ import { useContext, useMemo } from "react";
 import { Animated, View } from "react-native";
 import { ARRIVING } from "@ValenceMobile/components/AnArrival/ARRIVING";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
-import type { AnArrivalProps } from "./AnArrival.types";
+import type { AnArrivalProps } from "@ValenceMobile/components/AnArrival/AnArrival.types";
 
 const COMES_FROM = 40;
 

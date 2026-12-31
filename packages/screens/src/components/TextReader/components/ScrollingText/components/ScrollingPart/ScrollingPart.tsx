@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { bookQueries } from "@ValenceClient/query/bookQueries";
 import { BookText } from "@ValenceScreens/components/BookText/BookText";
-import type { ScrollingPartProps } from "./ScrollingPart.types";
+import type { ScrollingPartProps } from "@ValenceScreens/components/TextReader/components/ScrollingText/components/ScrollingPart/ScrollingPart.types";
 import { t } from "@ValenceI18n/t";
 
 /**

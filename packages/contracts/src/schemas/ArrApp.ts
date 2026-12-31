@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
-import { ProblemCodeFieldSchema } from "./ProblemCode";
+import { ProblemCodeFieldSchema } from "@ValenceContracts/schemas/ProblemCode";
 
 const ARR_APP_KINDS = ["radarr", "sonarr", "lidarr", "prowlarr"] as const;
 

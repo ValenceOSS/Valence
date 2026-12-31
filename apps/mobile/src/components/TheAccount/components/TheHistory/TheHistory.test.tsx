@@ -6,7 +6,7 @@ import { Alert } from "react-native";
 import { fetchReading, forgetReading } from "@ValenceClient/books/fetchBooks";
 import { fetchHistory, forgetHistory } from "@ValenceClient/history/fetchHistory";
 import { aBook } from "@ValenceMobile/testing/aBook";
-import { TheHistory } from "./TheHistory";
+import { TheHistory } from "@ValenceMobile/components/TheAccount/components/TheHistory/TheHistory";
 
 jest.mock("@ValenceClient/history/fetchHistory", () => ({
   ...jest.requireActual<object>("@ValenceClient/history/fetchHistory"),

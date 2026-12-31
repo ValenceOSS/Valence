@@ -14,7 +14,7 @@ import { librariesChosen } from "@ValenceClient/library/librariesChosen";
 import { libraryOptionsFor } from "@ValenceClient/library/libraryOptionsFor";
 import { WHERE_CHOICE } from "@ValenceClient/library/WHERE_CHOICE";
 import { linkingQueries } from "@ValenceClient/query/linkingQueries";
-import { WherePanel } from "./components/WherePanel/WherePanel";
+import { WherePanel } from "@ValenceTv/screens/Catalogue/components/WherePanel/WherePanel";
 import { CollectionShelves } from "@ValenceTv/components/CollectionShelves/CollectionShelves";
 import type { Arrangement } from "@ValenceClient/library/browseArrangementPreference";
 import { watchedFraction } from "@ValenceContracts/schemas/WatchProgress";
@@ -27,7 +27,7 @@ import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
 import { useHandOff } from "@ValenceTv/navigation/useHandOff";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import type { CatalogueProps } from "./Catalogue.types";
+import type { CatalogueProps } from "@ValenceTv/screens/Catalogue/Catalogue.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

@@ -2,7 +2,7 @@ import { render } from "@testing-library/react-native";
 import { artworkUrl } from "@ValenceClient/library/artworkUrl";
 import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
-import { ATitlePoster } from "./ATitlePoster";
+import { ATitlePoster } from "@ValenceMobile/components/TheAccount/components/TheProfileTitles/components/ATitlePoster/ATitlePoster";
 
 jest.mock("@ValenceMobile/components/ARemotePicture/ARemotePicture", () => ({
   ARemotePicture: jest.fn(() => null),

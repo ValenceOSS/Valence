@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { aLinkedAskerAnswering } from "@ValenceServer/testing/aLinkedAskerAnswering";
-import { linkedRenditions } from "./linkedRenditions";
-import type { Renditions } from "./linkedRenditions";
+import { linkedRenditions } from "@ValenceServer/linking/content/linkedRenditions";
+import type { Renditions } from "@ValenceServer/linking/content/linkedRenditions";
 
 const FILMS = "00000000-0000-4000-8000-0000000000f1";
 

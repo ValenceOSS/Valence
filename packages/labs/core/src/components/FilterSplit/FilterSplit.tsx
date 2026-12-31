@@ -8,7 +8,7 @@ import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioIte
 import { chooseFilter } from "@ValenceLabs/core/components/FilterMenu/chooseFilter";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { SegmentTrack } from "@ValenceLabs/core/components/SegmentTrack/SegmentTrack";
-import type { FilterSplitProps } from "./FilterSplit.types";
+import type { FilterSplitProps } from "@ValenceLabs/core/components/FilterSplit/FilterSplit.types";
 
 /** Filters laid out side by side in one track, a menu for each group of them (one choice only where a group takes one), after an optional first menu choosing what is being looked through. */
 const FilterSplit = ({

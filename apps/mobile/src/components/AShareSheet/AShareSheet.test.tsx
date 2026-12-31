@@ -5,7 +5,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { createShare } from "@ValenceClient/sharing/fetchShares";
 import { aBook } from "@ValenceMobile/testing/aBook";
 import { chooseFromTheMenu } from "@ValenceMobile/testing/chooseFromTheMenu";
-import { AShareSheet } from "./AShareSheet";
+import { AShareSheet } from "@ValenceMobile/components/AShareSheet/AShareSheet";
 
 jest.mock("@ValenceClient/sharing/fetchShares", () => ({
   ...jest.requireActual<object>("@ValenceClient/sharing/fetchShares"),

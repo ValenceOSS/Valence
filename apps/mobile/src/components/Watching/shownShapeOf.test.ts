@@ -1,4 +1,4 @@
-import { shownShapeOf } from "./shownShapeOf";
+import { shownShapeOf } from "@ValenceMobile/components/Watching/shownShapeOf";
 
 const FILM = { width: 3840, height: 2160 };
 

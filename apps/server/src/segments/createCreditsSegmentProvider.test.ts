@@ -5,9 +5,9 @@ import {
   combineCredits,
   createCreditsSegmentProvider,
   endWindowFor,
-} from "./createCreditsSegmentProvider";
+} from "@ValenceServer/segments/createCreditsSegmentProvider";
 import { aTranscoder } from "@ValenceServer/testing/aTranscoder";
-import type { SegmentCandidate } from "./SegmentProvider";
+import type { SegmentCandidate } from "@ValenceServer/segments/SegmentProvider";
 import type {
   CreditFrame,
   CreditFramesRequest,

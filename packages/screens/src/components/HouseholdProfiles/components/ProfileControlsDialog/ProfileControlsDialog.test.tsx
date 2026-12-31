@@ -17,7 +17,7 @@ import { describeCeiling } from "@ValenceContracts/schemas/LibraryAccess";
 import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
 import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
 import { t } from "@ValenceI18n/t";
-import { ProfileControlsDialog } from "./ProfileControlsDialog";
+import { ProfileControlsDialog } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileControlsDialog/ProfileControlsDialog";
 
 vi.mock("@ValenceClient/profiles/changeProfiles", () => ({ changeProfiles: vi.fn() }));
 

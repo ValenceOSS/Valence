@@ -6,7 +6,7 @@ import { decodeSubtitle } from "@ValenceServer/subtitles/decodeSubtitle";
 import { describeSubtitleLabel } from "@ValenceServer/subtitles/describeSubtitleLabel";
 import { trackId } from "@ValenceServer/subtitles/SubtitleService";
 import type { SubtitleService } from "@ValenceServer/subtitles/SubtitleService";
-import type { FetchedSubtitleStore } from "./createFetchedSubtitleStore";
+import type { FetchedSubtitleStore } from "@ValenceServer/subtitles/finding/createFetchedSubtitleStore";
 
 /**
  * The subtitles Valence fetched, as tracks a player can choose: each read from Valence's own data,

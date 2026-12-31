@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planFfmpegNotice } from "./planFfmpegNotice";
+import { planFfmpegNotice } from "@ValenceTranscoder/dev/planFfmpegNotice";
 
 const FFMPEG = "/repo/.ffmpeg/ffmpeg";
 

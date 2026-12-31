@@ -7,7 +7,7 @@ import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
 import { spareBesideOf } from "@ValenceMobile/components/Button/spareBesideOf";
-import type { ButtonProps } from "./Button.types";
+import type { ButtonProps } from "@ValenceMobile/components/Button/Button.types";
 import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

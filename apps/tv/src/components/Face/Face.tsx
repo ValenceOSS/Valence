@@ -19,7 +19,7 @@ import { tokens } from "@ValenceTv/theme/tokens";
 import { FaceDrawing } from "@ValenceTv/components/Face/components/FaceDrawing/FaceDrawing";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { t } from "@ValenceI18n/t";
-import type { FaceProps } from "./Face.types";
+import type { FaceProps } from "@ValenceTv/components/Face/Face.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const BEHIND_A_PICTURE = 0.06;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { previewRequestFor } from "./previewRequestFor";
+import { previewRequestFor } from "@ValenceServer/library/previewRequestFor";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
 const stream = (index: number, language: string | null): AudioStream => ({

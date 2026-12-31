@@ -4,7 +4,7 @@ import { placeToCarryOnFrom } from "@ValenceClient/offline/placeToCarryOnFrom";
 import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import { VideoPlayer } from "@ValenceScreens/components/VideoPlayer/VideoPlayer";
-import type { PlayingAKeptFileProps } from "./PlayingAKeptFile.types";
+import type { PlayingAKeptFileProps } from "@ValenceScreens/components/PlayingAKeptFile/PlayingAKeptFile.types";
 
 /**
  * Plays a file kept on this device in the same player as anything else, and remembers where it gets

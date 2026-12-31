@@ -6,7 +6,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import type { ToastData } from "@ValenceLabs/core/components/Toast/Toast.types";
 import { ToastMark } from "@ValenceLabs/core/components/Toast/components/ToastMark/ToastMark";
-import { useCountdown } from "./useCountdown";
+import { useCountdown } from "@ValenceLabs/core/components/Toast/components/ToastCard/useCountdown";
 import { reduced } from "@ValenceLabs/core/animations/reduced";
 
 /** One toast, drawn as Valence's notice card: its mark, what happened and a line more, tags, a way to dismiss it, and a footer holding the action and the count down to closing. */

@@ -44,7 +44,7 @@ import { APlaylistDetails } from "@ValenceMobile/components/APlaylistDetails/APl
 import { ARequestMissingSongs } from "@ValenceMobile/components/ARequestMissingSongs/ARequestMissingSongs";
 import { coverAlbumsOf } from "@ValenceClient/music/coverAlbumsOf";
 import { sendAPhoto } from "@ValenceMobile/platform/sendAPhoto";
-import type { APlaylistProps } from "./APlaylist.types";
+import type { APlaylistProps } from "@ValenceMobile/components/APlaylist/APlaylist.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

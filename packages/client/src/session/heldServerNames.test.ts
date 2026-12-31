@@ -6,7 +6,7 @@ import {
   platformInUse,
 } from "@ValenceClient/platform/installPlatform";
 import { SERVER_NAMES_KEY } from "@ValenceClient/session/SERVER_NAMES_KEY";
-import { heldServerNames } from "./heldServerNames";
+import { heldServerNames } from "@ValenceClient/session/heldServerNames";
 
 describe("heldServerNames", () => {
   beforeEach(() => {

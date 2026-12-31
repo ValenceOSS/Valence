@@ -1,7 +1,7 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { ChevronDown } from "@keyline-icons/react";
-import type { CollapsibleProps } from "./Collapsible.types";
+import type { CollapsibleProps } from "@ValenceLabs/core/components/Collapsible/Collapsible.types";
 
 /** A titled part that opens and closes in place, for detail most people won't need, easing its height open and shut. */
 const Collapsible = ({

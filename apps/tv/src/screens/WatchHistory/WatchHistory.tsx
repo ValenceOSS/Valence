@@ -19,7 +19,7 @@ import { HistoryChoices } from "@ValenceTv/screens/WatchHistory/components/Histo
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { WatchedTitle } from "@ValenceClient/history/groupHistory";
-import type { WatchHistoryProps } from "./WatchHistory.types";
+import type { WatchHistoryProps } from "@ValenceTv/screens/WatchHistory/WatchHistory.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

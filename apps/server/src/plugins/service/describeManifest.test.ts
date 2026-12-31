@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
 import { EXAMPLE_FILES_MANIFEST } from "@ValenceSDK/testing/EXAMPLE_FILES_MANIFEST";
-import { describeManifest } from "./describeManifest";
+import { describeManifest } from "@ValenceServer/plugins/service/describeManifest";
 
 describe("describeManifest", () => {
   it("says what a plugin is and adds, with no picture where it has none", () => {

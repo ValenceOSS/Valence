@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { user } from "#dialect/Schema";
-import { createDatabaseSignInStore } from "./createDatabaseSignInStore";
+import { createDatabaseSignInStore } from "@ValenceServer/accounts/createDatabaseSignInStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 

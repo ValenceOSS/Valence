@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
-import { factsFromProbe } from "./factsFromProbe";
+import { factsFromProbe } from "@ValenceServer/reencode/factsFromProbe";
 
 const probe: MediaProbe = {
   container: "mkv",

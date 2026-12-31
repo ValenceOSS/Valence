@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { wait } from "./wait";
+import { wait } from "@ValenceCore/functions/wait";
 
 describe("wait", () => {
   it("carries on once the time has passed", async () => {

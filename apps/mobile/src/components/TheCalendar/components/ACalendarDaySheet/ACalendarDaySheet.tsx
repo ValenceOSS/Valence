@@ -9,7 +9,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { ACalendarMonth } from "@ValenceMobile/components/TheCalendar/components/ACalendarMonth/ACalendarMonth";
 import { t } from "@ValenceI18n/t";
-import type { ACalendarDaySheetProps } from "./ACalendarDaySheet.types";
+import type { ACalendarDaySheetProps } from "@ValenceMobile/components/TheCalendar/components/ACalendarDaySheet/ACalendarDaySheet.types";
 
 const NO_ENTRIES = [] as const;
 

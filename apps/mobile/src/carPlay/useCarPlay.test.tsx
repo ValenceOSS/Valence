@@ -14,7 +14,7 @@ import { aFakeCar } from "@ValenceMobile/testing/aFakeCar";
 import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
 import { anAlbum } from "@ValenceMobile/testing/anAlbum";
 import { keptAlready } from "@ValenceMobile/testing/keptAlready";
-import { useCarPlay } from "./useCarPlay";
+import { useCarPlay } from "@ValenceMobile/carPlay/useCarPlay";
 import type { ReactNode } from "react";
 
 const mockCar = aFakeCar();

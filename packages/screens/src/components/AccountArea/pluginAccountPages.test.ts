@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pluginAccountPages } from "./pluginAccountPages";
+import { pluginAccountPages } from "@ValenceScreens/components/AccountArea/pluginAccountPages";
 
 describe("pluginAccountPages", () => {
   it("lists only the account pages, addressed so they cannot be mistaken for Valence’s own", () => {

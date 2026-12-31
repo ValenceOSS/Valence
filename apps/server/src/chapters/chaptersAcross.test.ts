@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chaptersAcross } from "./chaptersAcross";
+import { chaptersAcross } from "@ValenceServer/chapters/chaptersAcross";
 
 describe("chaptersAcross", () => {
   it("times marks across the whole book, and takes a file with none as one chapter", () => {

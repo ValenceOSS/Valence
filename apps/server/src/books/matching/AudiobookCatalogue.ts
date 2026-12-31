@@ -1,6 +1,6 @@
 import type { AudiobookSource } from "@ValenceContracts/schemas/AudiobookMatch";
-import type { AudiobookFound } from "./AudiobookFound";
-import type { RecordingChapters } from "./RecordingChapters";
+import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
+import type { RecordingChapters } from "@ValenceServer/books/matching/RecordingChapters";
 
 type AudiobookAsk = {
   title?: string;

@@ -1,5 +1,5 @@
-import { TypedSearch } from "./components/TypedSearch/TypedSearch";
-import type { SystemSearchProps } from "./SystemSearch.types";
+import { TypedSearch } from "@ValenceTv/components/SystemSearch/components/TypedSearch/TypedSearch";
+import type { SystemSearchProps } from "@ValenceTv/components/SystemSearch/SystemSearch.types";
 
 /**
  * Search for a television's browser, which has no system search screen: a field typed into with

@@ -8,7 +8,7 @@ import { countOfWait } from "@ValenceScreens/admin/countOfWait";
 import { MINUTES_IN } from "@ValenceScreens/admin/MINUTES_IN";
 import { unitOfWait } from "@ValenceScreens/admin/unitOfWait";
 import type { WaitUnit } from "@ValenceScreens/admin/WaitUnit";
-import type { CustomWaitProps } from "./CustomWait.types";
+import type { CustomWaitProps } from "@ValenceScreens/components/AdminArea/components/WaitChoice/components/CustomWait/CustomWait.types";
 import { t } from "@ValenceI18n/t";
 
 const WHOLE = /^\d+$/u;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { markersOf } from "./markersOf";
+import { markersOf } from "@ValenceServer/segments/markersOf";
 
 describe("markersOf", () => {
   it("describes every kind, with what was found beneath what was set by hand", () => {

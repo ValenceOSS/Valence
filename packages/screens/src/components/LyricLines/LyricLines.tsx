@@ -6,7 +6,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { lyricStanding } from "@ValenceClient/music/lyricStanding";
 import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
 import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
-import type { LyricLinesProps } from "./LyricLines.types";
+import type { LyricLinesProps } from "@ValenceScreens/components/LyricLines/LyricLines.types";
 import { t } from "@ValenceI18n/t";
 
 const SCROLLING_KEYS: ReadonlySet<string> = new Set([

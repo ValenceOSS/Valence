@@ -4,7 +4,7 @@ import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
-import type { TheDotsProps } from "./TheDots.types";
+import type { TheDotsProps } from "@ValenceMobile/components/TheLibrary/components/TheFeatured/components/TheDots/TheDots.types";
 
 const DOT = 6;
 

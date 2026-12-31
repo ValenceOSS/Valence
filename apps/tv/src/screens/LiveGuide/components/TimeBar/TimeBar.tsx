@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { liveClockTime } from "@ValenceClient/live/liveClockTime";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { TimeBarProps } from "./TimeBar.types";
+import type { TimeBarProps } from "@ValenceTv/screens/LiveGuide/components/TimeBar/TimeBar.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const HALF_HOUR_MS = 30 * 60 * 1000;

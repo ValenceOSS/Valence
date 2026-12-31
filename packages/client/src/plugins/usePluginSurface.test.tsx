@@ -6,7 +6,7 @@ import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { fetchPluginSurface } from "@ValenceClient/plugins/fetchPluginSurface";
 import { actOnPluginSurface } from "@ValenceClient/plugins/actOnPluginSurface";
 import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
-import { usePluginSurface } from "./usePluginSurface";
+import { usePluginSurface } from "@ValenceClient/plugins/usePluginSurface";
 
 vi.mock("@ValenceClient/plugins/fetchPluginSurface", () => ({ fetchPluginSurface: vi.fn() }));
 vi.mock("@ValenceClient/plugins/actOnPluginSurface", () => ({ actOnPluginSurface: vi.fn() }));

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
-import { APageSettings } from "./APageSettings";
-import type { APageSettingsProps } from "./APageSettings.types";
+import { APageSettings } from "@ValenceMobile/components/AReader/components/APageReader/components/APageSettings/APageSettings";
+import type { APageSettingsProps } from "@ValenceMobile/components/AReader/components/APageReader/components/APageSettings/APageSettings.types";
 
 /**
  * The page reader's settings as anything but manga is read, with no choice of direction.

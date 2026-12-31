@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { notAllowedTo } from "./notAllowedTo";
+import { notAllowedTo } from "@ValenceServer/library/unreadable/notAllowedTo";
 
 describe("notAllowedTo", () => {
   it("names the user and group that need the permission, for a file and a folder", () => {

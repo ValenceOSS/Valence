@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mediaKindOf } from "./mediaKindOf";
+import { mediaKindOf } from "@ValenceServer/library/mediaKindOf";
 
 describe("mediaKindOf", () => {
   it("calls something with no series behind it a film", () => {

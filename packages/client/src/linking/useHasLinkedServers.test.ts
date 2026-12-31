@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { aServerAnswering } from "@ValenceClient/testing/aServerAnswering";
 import { aLinkedServerFace } from "@ValenceClient/testing/aLinkedServerFace";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useHasLinkedServers } from "./useHasLinkedServers";
+import { useHasLinkedServers } from "@ValenceClient/linking/useHasLinkedServers";
 
 afterEach(() => {
   vi.unstubAllGlobals();

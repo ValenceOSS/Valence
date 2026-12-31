@@ -1,4 +1,4 @@
-import type { ParsedChannel } from "./ParsedChannel";
+import type { ParsedChannel } from "@ValenceServer/live/ParsedChannel";
 
 const ATTRIBUTE = /([a-z][a-z0-9-]*)="([^"]*)"/giu;
 

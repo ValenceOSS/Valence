@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { languageName } from "./languageName";
+import { languageName } from "@ValenceClient/playback/languageName";
 
 describe("languageName", () => {
   afterEach(() => {

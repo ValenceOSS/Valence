@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react-native";
 import { Skia } from "@shopify/react-native-skia";
 import { READ_AT } from "@ValenceCore/pictures/lightsOfPixels";
-import { usePictureLights } from "./usePictureLights";
+import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
 
 const mockDrawn: {
   pixels: Uint8Array | null;

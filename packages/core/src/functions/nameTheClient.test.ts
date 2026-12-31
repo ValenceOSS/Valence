@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DeviceIdentity } from "@ValenceContracts/schemas/DeviceIdentity";
-import { nameTheClient } from "./nameTheClient";
+import { nameTheClient } from "@ValenceCore/functions/nameTheClient";
 
 const NOTHING: DeviceIdentity = {
   app: "browser",

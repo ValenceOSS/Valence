@@ -1,8 +1,8 @@
 import { renderHook, waitFor } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { useChromecast } from "./useChromecast";
-import type { AChromecastAsk } from "./useChromecast.types";
+import { useChromecast } from "@ValenceMobile/components/Watching/useChromecast";
+import type { AChromecastAsk } from "@ValenceMobile/components/Watching/useChromecast.types";
 
 const mockShowCastDialog = jest.fn(() => Promise.resolve(true));
 const mockLoadMedia = jest.fn<

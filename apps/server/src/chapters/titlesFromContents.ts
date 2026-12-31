@@ -1,8 +1,8 @@
 import { plainly } from "@ValenceServer/text/plainly";
-import { areChaptersNamed } from "./areChaptersNamed";
-import { CHAPTER_WORDS } from "./CHAPTER_WORDS";
-import { chapterNumberIn } from "./chapterNumberIn";
-import { isUnnamedChapter } from "./isUnnamedChapter";
+import { areChaptersNamed } from "@ValenceServer/chapters/areChaptersNamed";
+import { CHAPTER_WORDS } from "@ValenceServer/chapters/CHAPTER_WORDS";
+import { chapterNumberIn } from "@ValenceServer/chapters/chapterNumberIn";
+import { isUnnamedChapter } from "@ValenceServer/chapters/isUnnamedChapter";
 
 const NOT_READ_ALOUD =
   /^(?:cover|(?:half )?title(?: page)?|copyright.*|(?:table of )?contents|dedication|epigraph|also by.*|other books.*|books by.*|about the (?:author|publisher|translator).*|acknowledge?ments?|newsletter.*|praise(?: for.*)?|index|notes|endnotes|footnotes|bibliography|glossary|landmarks|back cover|front matter|back matter)$/u;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { audioStreamMatching } from "./audioStreamMatching";
+import { audioStreamMatching } from "@ValenceCore/functions/audioStreamMatching";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
 const track = (change: Partial<AudioStream> & { index: number }): AudioStream => ({

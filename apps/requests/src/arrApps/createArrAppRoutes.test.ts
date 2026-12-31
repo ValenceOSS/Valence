@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import type { ArrApp } from "@ValenceContracts/schemas/ArrApp";
-import type { ArrAppService } from "./createArrAppService";
-import { createArrAppRoutes } from "./createArrAppRoutes";
+import type { ArrAppService } from "@ValenceRequests/arrApps/createArrAppService";
+import { createArrAppRoutes } from "@ValenceRequests/arrApps/createArrAppRoutes";
 
 const APP: ArrApp = {
   id: "3f0e8a52-7b1c-4d2e-9f3a-5b6c7d8e9f01",

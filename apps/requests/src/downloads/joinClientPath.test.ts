@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { joinClientPath } from "./joinClientPath";
+import { joinClientPath } from "@ValenceRequests/downloads/joinClientPath";
 
 describe("joinClientPath", () => {
   it("joins a path on whether or not the address ends in a slash", () => {

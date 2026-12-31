@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { episodesByChoice } from "./episodesByChoice";
+import { episodesByChoice } from "@ValenceContracts/functions/episodesByChoice";
 import type { AnimeFacts } from "@ValenceContracts/schemas/Anime";
 
 const episodes = [

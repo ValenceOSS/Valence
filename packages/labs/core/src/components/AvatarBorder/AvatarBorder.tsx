@@ -1,6 +1,6 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { borderPaint } from "./borderPaint";
-import type { AvatarBorderProps } from "./AvatarBorder.types";
+import { borderPaint } from "@ValenceLabs/core/components/AvatarBorder/borderPaint";
+import type { AvatarBorderProps } from "@ValenceLabs/core/components/AvatarBorder/AvatarBorder.types";
 
 /**
  * A border around a round picture such as an Avatar, of the kind and colours somebody chose: a

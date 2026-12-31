@@ -3,7 +3,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { chooseLanguageHere } from "@ValenceClient/language/chooseLanguageHere";
 import { chosenLanguageHere } from "@ValenceClient/language/chosenLanguageHere";
-import { ALanguageChoice } from "./ALanguageChoice";
+import { ALanguageChoice } from "@ValenceMobile/components/ALanguageChoice/ALanguageChoice";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

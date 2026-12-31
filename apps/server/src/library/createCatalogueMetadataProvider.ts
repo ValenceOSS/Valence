@@ -1,5 +1,5 @@
-import { placeInEpisodeOrder } from "./placeInEpisodeOrder";
-import { namesOfJobs } from "./namesOfJobs";
+import { placeInEpisodeOrder } from "@ValenceServer/library/placeInEpisodeOrder";
+import { namesOfJobs } from "@ValenceServer/library/namesOfJobs";
 import { wait } from "@ValenceCore/functions/wait";
 import { readContentAdvice } from "@ValenceServer/library/readContentAdvice";
 import { CATALOGUE_IMAGES } from "@ValenceServer/images/CATALOGUE_IMAGES";
@@ -12,11 +12,11 @@ import { CAST_STORED } from "@ValenceContracts/schemas/Person";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import { episodeNumbersOf } from "@ValenceCore/functions/episodeNumbersOf";
-import { parseName } from "./naming/parseName";
-import { nameOfFile } from "./nameOfFile";
+import { parseName } from "@ValenceServer/library/naming/parseName";
+import { nameOfFile } from "@ValenceServer/library/nameOfFile";
 import { artworkOptionsOf } from "@ValenceServer/library/artworkOptionsOf";
-import { pickLogo } from "./pickLogo";
-import { createCatalogueGate } from "./createCatalogueGate";
+import { pickLogo } from "@ValenceServer/library/pickLogo";
+import { createCatalogueGate } from "@ValenceServer/library/createCatalogueGate";
 import type {
   CastMember,
   CatalogueList,
@@ -26,7 +26,7 @@ import type {
   Metadata,
   MetadataProvider,
   SeriesReach,
-} from "./MetadataProvider";
+} from "@ValenceServer/library/MetadataProvider";
 import { releaseFactsOf } from "@ValenceServer/library/releaseFactsOf";
 import { discoverParameters } from "@ValenceServer/library/discoverParameters";
 import { readCertifications } from "@ValenceServer/library/readCertifications";

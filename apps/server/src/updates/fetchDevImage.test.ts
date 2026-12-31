@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchDevImage } from "./fetchDevImage";
+import { fetchDevImage } from "@ValenceServer/updates/fetchDevImage";
 
 afterEach(() => {
   vi.unstubAllGlobals();

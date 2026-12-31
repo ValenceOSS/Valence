@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { liquidOutline } from "./liquidOutline";
+import { liquidOutline } from "@ValenceUI/liquidOutline";
 
 const heightAt = (outline: string, x: number): number => {
   const points = [...outline.matchAll(/L ([\d.]+) ([\d.]+)/gu)].map((found) => ({

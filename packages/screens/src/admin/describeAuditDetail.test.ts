@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AuditEntry } from "@ValenceContracts/schemas/Audit";
-import { describeAuditDetail } from "./describeAuditDetail";
+import { describeAuditDetail } from "@ValenceScreens/admin/describeAuditDetail";
 
 const anEntry = (entry: Partial<AuditEntry>): AuditEntry => ({
   id: "one",

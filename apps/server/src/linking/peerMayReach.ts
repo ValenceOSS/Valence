@@ -1,5 +1,5 @@
 import type { FederationOutcome, LinkSharing } from "@ValenceContracts/schemas/LinkSharing";
-import type { PeerItem } from "./PeerItem";
+import type { PeerItem } from "@ValenceServer/linking/PeerItem";
 
 /**
  * Whether a linked server may reach one of this server's titles: it has to be in a library shared

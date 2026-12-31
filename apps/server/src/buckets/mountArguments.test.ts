@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mountArguments } from "./mountArguments";
+import { mountArguments } from "@ValenceServer/buckets/mountArguments";
 
 describe("mountArguments", () => {
   it("mounts the bucket on its folder, caching whole files where it was told", () => {

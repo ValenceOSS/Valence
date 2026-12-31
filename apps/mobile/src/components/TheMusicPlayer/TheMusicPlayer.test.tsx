@@ -8,7 +8,7 @@ import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer"
 import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
 import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWith";
 import { setListeningParty } from "@ValenceClient/party/listeningParty";
-import { TheMusicPlayer } from "./TheMusicPlayer";
+import { TheMusicPlayer } from "@ValenceMobile/components/TheMusicPlayer/TheMusicPlayer";
 import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
 import { useIsShortScreen } from "@ValenceMobile/hooks/useIsShortScreen";
 

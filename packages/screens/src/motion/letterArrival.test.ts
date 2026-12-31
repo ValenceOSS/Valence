@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { letterArrival } from "./letterArrival";
+import { letterArrival } from "@ValenceScreens/motion/letterArrival";
 
 describe("letterArrival", () => {
   it("rises from just below after its delay", () => {

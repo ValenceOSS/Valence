@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { lockFor } from "./lockFor";
+import { lockFor } from "@ValenceServer/jobs/lockFor";
 import {
   DETECT_SEGMENTS_JOB,
   READ_AGAIN_JOB,
   REGENERATE_PREVIEWS_JOB,
   SCAN_LIBRARY_JOB,
   SCAN_REQUEST_FOLDER_JOB,
-} from "./JobQueue";
+} from "@ValenceServer/jobs/JobQueue";
 
 describe("the key a piece of library work is serialised under", () => {
   it("is one key for reading and re-reading, which both decide what a library holds", () => {

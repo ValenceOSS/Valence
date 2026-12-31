@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
-import { isColouredByItsPicture } from "./isColouredByItsPicture";
+import { isColouredByItsPicture } from "@ValenceContracts/functions/isColouredByItsPicture";
 
 describe("isColouredByItsPicture", () => {
   it("colours a profile by an uploaded picture", () => {

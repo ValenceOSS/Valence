@@ -3,10 +3,10 @@ import { act, render, userEvent } from "@testing-library/react-native";
 import { Animated } from "react-native";
 import { useVideoPlayer } from "expo-video";
 import { forgetTheFakePlayer, theFakePlayer } from "@ValenceMobile/testing/theFakePlayer";
-import { TheMovingParts } from "./TheMovingParts";
+import { TheMovingParts } from "@ValenceMobile/components/Watching/components/TheMovingParts/TheMovingParts";
 import type { MediaSegment } from "@ValenceClient/playback/fetchSegments";
 import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
-import type { TheMovingPartsProps } from "./TheMovingParts.types";
+import type { TheMovingPartsProps } from "@ValenceMobile/components/Watching/components/TheMovingParts/TheMovingParts.types";
 
 const AN_INTRO: MediaSegment = {
   kind: "intro",

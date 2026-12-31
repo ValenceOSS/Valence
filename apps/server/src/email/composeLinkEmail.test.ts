@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { composeLinkEmail } from "./composeLinkEmail";
+import { composeLinkEmail } from "@ValenceServer/email/composeLinkEmail";
 
 const LINK = {
   name: "Ada",

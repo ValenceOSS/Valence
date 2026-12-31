@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createGate } from "@ValenceRequests/solver/createGate";
-import { openInTurn } from "./openInTurn";
+import { openInTurn } from "@ValenceRequests/solver/openInTurn";
 
 afterEach(() => {
   vi.useRealTimers();

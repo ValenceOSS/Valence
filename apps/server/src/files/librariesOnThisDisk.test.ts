@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aLibraryAt } from "./aLibraryAt";
-import { librariesOnThisDisk } from "./librariesOnThisDisk";
+import { aLibraryAt } from "@ValenceServer/files/aLibraryAt";
+import { librariesOnThisDisk } from "@ValenceServer/files/librariesOnThisDisk";
 
 const FILMS = aLibraryAt("/media/films", "films");
 const SHOWS = { ...aLibraryAt("/media/shows", "shows"), linkedServerId: null };

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { findSharedAudio, agreeRange, bitsDiffering, overlaps } from "./findSharedAudio";
-import type { Range } from "./findSharedAudio";
+import {
+  findSharedAudio,
+  agreeRange,
+  bitsDiffering,
+  overlaps,
+} from "@ValenceCore/functions/findSharedAudio";
+import type { Range } from "@ValenceCore/functions/findSharedAudio";
 
 const FPS = 10;
 

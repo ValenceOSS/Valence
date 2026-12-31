@@ -6,9 +6,9 @@ import {
   watchedFraction,
   STARTED_AFTER_SECONDS,
   FINISHED_PAST_SHARE,
-} from "./WatchProgress";
-import type { MediaSegment } from "./MediaSegment";
-import type { WatchProgress } from "./WatchProgress";
+} from "@ValenceContracts/schemas/WatchProgress";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 const creditsFrom = (startSeconds: number, endSeconds = 7200): MediaSegment[] => [
   { kind: "credits", startSeconds, endSeconds, source: "imported" },

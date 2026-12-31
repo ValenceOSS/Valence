@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splashscreenAddress } from "./splashscreenAddress";
+import { splashscreenAddress } from "@ValenceServer/splashscreen/splashscreenAddress";
 
 describe("splashscreenAddress", () => {
   it("points at the route the picture is served from", () => {

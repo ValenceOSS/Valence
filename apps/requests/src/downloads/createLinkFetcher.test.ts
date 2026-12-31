@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { openPinnedRequest } from "@ValenceCore/network/openPinnedRequest";
-import { createLinkFetcher } from "./createLinkFetcher";
-import type { FetchState, LinkedFiles } from "./createLinkFetcher";
+import { createLinkFetcher } from "@ValenceRequests/downloads/createLinkFetcher";
+import type { FetchState, LinkedFiles } from "@ValenceRequests/downloads/createLinkFetcher";
 
 type Handler = (asked: IncomingMessage, answer: ServerResponse) => void;
 

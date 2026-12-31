@@ -2,7 +2,7 @@ import { Check as CheckIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { SlidingList } from "@ValenceScreens/components/SlidingList/SlidingList";
-import type { ChapterListProps } from "./ChapterList.types";
+import type { ChapterListProps } from "@ValenceScreens/components/BookDialog/components/ChapterList/ChapterList.types";
 import { t } from "@ValenceI18n/t";
 
 /**

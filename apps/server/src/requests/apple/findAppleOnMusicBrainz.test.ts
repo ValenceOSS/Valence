@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findAppleOnMusicBrainz } from "./findAppleOnMusicBrainz";
+import { findAppleOnMusicBrainz } from "@ValenceServer/requests/apple/findAppleOnMusicBrainz";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 

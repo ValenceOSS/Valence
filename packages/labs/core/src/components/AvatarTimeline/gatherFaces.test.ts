@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gatherFaces } from "./gatherFaces";
+import { gatherFaces } from "@ValenceLabs/core/components/AvatarTimeline/gatherFaces";
 
 describe("gatherFaces", () => {
   it("gives somebody alone a group of their own at the point they reached", () => {

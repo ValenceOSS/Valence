@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aPlugin } from "@ValenceClient/testing/aPlugin";
 import { anInstallPreview } from "@ValenceClient/testing/anInstallPreview";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { PluginsPanel } from "./PluginsPanel";
+import { PluginsPanel } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/PluginsPanel";
 
 const fetchInstalledPlugins = vi.hoisted(() => vi.fn());
 const fetchPluginCatalogue = vi.hoisted(() => vi.fn());

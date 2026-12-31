@@ -1,7 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { fetchMusicDevices, reportNowPlaying, sendMusicCommand } from "./musicDevices";
+import {
+  fetchMusicDevices,
+  reportNowPlaying,
+  sendMusicCommand,
+} from "@ValenceClient/music/musicDevices";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Answer = { ok: boolean; status: number; json: () => Promise<JsonValue> };

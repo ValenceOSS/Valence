@@ -1,7 +1,7 @@
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
-import { KEPT_WORDS_KEY } from "./KEPT_WORDS_KEY";
-import { KeptWordsSchema } from "./KeptWordsSchema";
-import type { KeptWords } from "./KeptWordsSchema";
+import { KEPT_WORDS_KEY } from "@ValenceClient/language/KEPT_WORDS_KEY";
+import { KeptWordsSchema } from "@ValenceClient/language/KeptWordsSchema";
+import type { KeptWords } from "@ValenceClient/language/KeptWordsSchema";
 
 /**
  * The words this device last fetched from its server, and which language they are, where it has

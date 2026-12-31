@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
-import { favouriteShowsOf } from "./favouriteShowsOf";
+import { favouriteShowsOf } from "@ValenceClient/library/favouriteShowsOf";
 
 const SHOWS = ["bluey", "peppa", "hey"];
 

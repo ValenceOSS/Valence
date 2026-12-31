@@ -3,7 +3,7 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
 import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
 import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
-import type { MemoryInfoProps } from "./MemoryInfo.types";
+import type { MemoryInfoProps } from "@ValenceScreens/components/AdminArea/components/MemoryInfo/MemoryInfo.types";
 import { t } from "@ValenceI18n/t";
 
 /**

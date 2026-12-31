@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { howItLinesUp } from "./howItLinesUp";
+import { howItLinesUp } from "@ValenceClient/playback/howItLinesUp";
 
 describe("howItLinesUp", () => {
   it("keeps a line in the left column to the left, words and all", () => {

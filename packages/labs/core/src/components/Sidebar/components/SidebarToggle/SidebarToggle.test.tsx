@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SidebarToggle } from "./SidebarToggle";
+import { SidebarToggle } from "@ValenceLabs/core/components/Sidebar/components/SidebarToggle/SidebarToggle";
 
 describe("SidebarToggle", () => {
   it("says which way it will go", async () => {

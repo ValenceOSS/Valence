@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PreTranscodingSettingsSchema } from "./PreTranscoding";
+import { PreTranscodingSettingsSchema } from "@ValenceContracts/schemas/PreTranscoding";
 
 describe("PreTranscodingSettingsSchema", () => {
   it("refuses an hour that is not on a clock", () => {

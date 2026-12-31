@@ -51,13 +51,16 @@ import { ChapterMenu } from "@ValenceScreens/components/VideoPlayer/components/C
 import { chapterAt } from "@ValenceClient/playback/chapterAt";
 import { nameOfChapter } from "@ValenceClient/playback/nameOfChapter";
 import { EpisodeMenu } from "@ValenceScreens/components/VideoPlayer/components/EpisodeMenu/EpisodeMenu";
-import { SKIP_SECONDS, BOOST_STEPS } from "./PlayerControls.types";
-import { resolutionIconOf } from "./resolutionIconOf";
+import {
+  SKIP_SECONDS,
+  BOOST_STEPS,
+} from "@ValenceScreens/components/VideoPlayer/components/PlayerControls/PlayerControls.types";
+import { resolutionIconOf } from "@ValenceScreens/components/VideoPlayer/components/PlayerControls/resolutionIconOf";
 import { PLAYBACK_RATES } from "@ValenceClient/playback/PLAYBACK_RATES";
 import { SUBTITLE_STEP_SECONDS } from "@ValenceClient/playback/SUBTITLE_STEP_SECONDS";
 import { describePlaybackRate } from "@ValenceClient/playback/describePlaybackRate";
 import { describeSubtitleOffset } from "@ValenceClient/playback/describeSubtitleOffset";
-import type { PlayerControlsProps } from "./PlayerControls.types";
+import type { PlayerControlsProps } from "@ValenceScreens/components/VideoPlayer/components/PlayerControls/PlayerControls.types";
 import { t } from "@ValenceI18n/t";
 
 const FETCH = "fetch:";

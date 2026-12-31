@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { albumKeysOf } from "./albumKeysOf";
+import { albumKeysOf } from "@ValenceClient/requests/albumKeysOf";
 import type { MissingSongToAsk } from "@ValenceClient/requests/MissingSongToAsk";
 
 /**

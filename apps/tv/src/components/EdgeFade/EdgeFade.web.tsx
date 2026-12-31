@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import type { EdgeFadeProps } from "./EdgeFade.types";
+import type { EdgeFadeProps } from "@ValenceTv/components/EdgeFade/EdgeFade.types";
 
 /**
  * Holds a picture that a television fades out towards one edge, unfaded in a television's browser.

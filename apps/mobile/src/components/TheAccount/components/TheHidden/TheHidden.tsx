@@ -12,7 +12,7 @@ import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRo
 import { libraryGlyphOf } from "@ValenceNative/library/libraryGlyphOf";
 import { useConfirmHiding } from "@ValenceNative/library/useConfirmHiding";
 import { t } from "@ValenceI18n/t";
-import type { TheHiddenProps } from "./TheHidden.types";
+import type { TheHiddenProps } from "@ValenceMobile/components/TheAccount/components/TheHidden/TheHidden.types";
 
 /**
  * What this viewer has taken out of their own browsing: a switch for each whole library under the

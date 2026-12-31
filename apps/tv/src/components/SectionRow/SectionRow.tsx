@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 import { Button } from "@ValenceTv/components/Button/Button";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { SectionRowProps } from "./SectionRow.types";
+import type { SectionRowProps } from "@ValenceTv/components/SectionRow/SectionRow.types";
 
 /**
  * A row of the parts of a page to move between, the part showing lit: the remote moves along it and

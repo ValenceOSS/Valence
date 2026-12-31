@@ -2,7 +2,7 @@ import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { createArtworkNames } from "./createArtworkNames";
+import { createArtworkNames } from "@ValenceServer/images/createArtworkNames";
 
 const URL = "https://image.tmdb.org/t/p/w780/a.jpg";
 

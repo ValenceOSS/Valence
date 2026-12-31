@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { songLinkKeyOf } from "./songLinkKeyOf";
+import { songLinkKeyOf } from "@ValenceServer/playlists/import/songLinkKeyOf";
 
 describe("songLinkKeyOf", () => {
   it("remembers a song by its lead artist and the heart of its title, whatever the case", () => {

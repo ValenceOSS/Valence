@@ -27,8 +27,8 @@ import { useTicking } from "@ValenceScreens/clock/useTicking";
 import { A_CAPTION_AGES_EVERY } from "@ValenceScreens/clock/A_CAPTION_AGES_EVERY";
 import { translateMessage } from "@ValenceI18n/translateMessage";
 import { t } from "@ValenceI18n/t";
-import { ReleaseEntry } from "./components/ReleaseEntry/ReleaseEntry";
-import { DevBuildCard } from "./components/DevBuildCard/DevBuildCard";
+import { ReleaseEntry } from "@ValenceScreens/components/AdminArea/components/UpdatesPanel/components/ReleaseEntry/ReleaseEntry";
+import { DevBuildCard } from "@ValenceScreens/components/AdminArea/components/UpdatesPanel/components/DevBuildCard/DevBuildCard";
 
 /**
  * Whether this server runs the newest release of Valence, or for a dev build the newest dev build:

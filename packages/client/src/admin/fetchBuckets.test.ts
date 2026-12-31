@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { addBucket, changeBucket, fetchBuckets, removeBucket, testBucket } from "./fetchBuckets";
+import {
+  addBucket,
+  changeBucket,
+  fetchBuckets,
+  removeBucket,
+  testBucket,
+} from "@ValenceClient/admin/fetchBuckets";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { BucketChange } from "@ValenceContracts/schemas/Bucket";
 

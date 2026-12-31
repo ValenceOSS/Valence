@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { AccountSchema } from "@ValenceContracts/schemas/Account";
 import type { Role } from "@ValenceContracts/schemas/Permission";
-import { MemberRow } from "./MemberRow";
+import { MemberRow } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleMembers/components/MemberRow/MemberRow";
 
 const ADA = AccountSchema.parse({
   id: "ada",

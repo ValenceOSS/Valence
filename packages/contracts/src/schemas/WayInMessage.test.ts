@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { WayInMessageSchema } from "./WayInMessage";
+import { WayInMessageSchema } from "@ValenceContracts/schemas/WayInMessage";
 
 describe("WayInMessageSchema", () => {
   it("takes the theme’s own colour where none is given", () => {

@@ -11,7 +11,7 @@ import { LARGEST_SCALE } from "@ValenceLanding/components/HomePage/components/De
 import { readRootScale } from "@ValenceUI/readRootScale";
 import { WIDEST_APP } from "@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/WIDEST_APP";
 import type { QueryClient } from "@tanstack/react-query";
-import type { AppWindowProps } from "./AppWindow.types";
+import type { AppWindowProps } from "@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/AppWindow.types";
 
 /**
  * Fills the cache with the one thing the app's frame asks the server, so the calendar shows.

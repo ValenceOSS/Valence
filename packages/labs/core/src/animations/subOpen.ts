@@ -1,7 +1,7 @@
-import { cornerOf } from "./cornerOf";
-import { reduced } from "./reduced";
-import { resetContent } from "./resetContent";
-import { recent } from "./recent";
+import { cornerOf } from "@ValenceLabs/core/animations/cornerOf";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
+import { resetContent } from "@ValenceLabs/core/animations/resetContent";
+import { recent } from "@ValenceLabs/core/animations/recent";
 
 /** Opens a submenu, taking over the place of a sibling that was just open so the change reads as one menu reshaping. */
 const subOpen = (el: HTMLElement, trigger: HTMLElement, parent: string) => {

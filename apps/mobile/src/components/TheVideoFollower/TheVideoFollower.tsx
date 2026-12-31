@@ -1,5 +1,5 @@
 import { useFollowTheTelevision } from "@ValenceClient/video/useFollowTheTelevision";
-import type { TheVideoFollowerProps } from "./TheVideoFollower.types";
+import type { TheVideoFollowerProps } from "@ValenceMobile/components/TheVideoFollower/TheVideoFollower.types";
 
 /**
  * Makes this phone the remote for a television of the same profile the moment it starts playing a

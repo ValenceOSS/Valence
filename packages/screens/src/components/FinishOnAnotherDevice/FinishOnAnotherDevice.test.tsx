@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { FinishOnAnotherDevice } from "./FinishOnAnotherDevice";
+import { FinishOnAnotherDevice } from "@ValenceScreens/components/FinishOnAnotherDevice/FinishOnAnotherDevice";
 
 describe("FinishOnAnotherDevice", () => {
   it("says which screen to go to, rather than only that this one is wrong", () => {

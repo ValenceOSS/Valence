@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { hidden, library, mediaItem, rating, series, watchProgress } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { titlesMatching } from "./titlesMatching";
+import { titlesMatching } from "@ValenceServer/smart/titlesMatching";
 import type { TitleRule, TitleRules } from "@ValenceContracts/schemas/SmartRules";
 
 const STARTING_POSTGRES_MS = 60_000;

@@ -9,7 +9,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AMissingSongProps } from "./AMissingSong.types";
+import type { AMissingSongProps } from "@ValenceMobile/components/ATrackList/components/AMissingSong/AMissingSong.types";
 import { t } from "@ValenceI18n/t";
 
 const COVER = 44;

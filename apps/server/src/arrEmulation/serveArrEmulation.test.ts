@@ -8,7 +8,7 @@ import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMe
 import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
 import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
 import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
-import { SEERR_KEY } from "./testing/anArrEmulation";
+import { SEERR_KEY } from "@ValenceServer/arrEmulation/testing/anArrEmulation";
 
 /**
  * The whole server, answering Overseerr and Jellyseerr with the key given, but with no requesting.

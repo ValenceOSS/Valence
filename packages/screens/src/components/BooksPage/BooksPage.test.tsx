@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
-import { BooksPage } from "./BooksPage";
+import { BooksPage } from "@ValenceScreens/components/BooksPage/BooksPage";
 import type { BookShelfProps } from "@ValenceScreens/components/BookShelf/BookShelf.types";
 
 const drawn = vi.hoisted((): { props: BookShelfProps | null } => ({ props: null }));

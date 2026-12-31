@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SongRulesSchema, TitleRulesSchema } from "./SmartRules";
+import { SongRulesSchema, TitleRulesSchema } from "@ValenceContracts/schemas/SmartRules";
 
 const SONGS = { rules: [], order: "random", limit: 50 };
 

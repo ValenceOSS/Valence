@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { measureWaitingLoudness } from "./measureWaitingLoudness";
-import type { LoudnessStore } from "./measureWaitingLoudness";
+import { measureWaitingLoudness } from "@ValenceServer/music/measureWaitingLoudness";
+import type { LoudnessStore } from "@ValenceServer/music/measureWaitingLoudness";
 
 const NOW = new Date("2026-10-27T12:00:00Z");
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dropScratchDatabases } from "./dropScratchDatabases";
+import { dropScratchDatabases } from "@ValenceDatabase/mysql/scratch/dropScratchDatabases";
 
 /**
  * A connection that answers the listing with the names given and records every statement.

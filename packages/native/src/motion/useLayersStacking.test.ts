@@ -1,6 +1,6 @@
 import { AccessibilityInfo, Animated } from "react-native";
 import { act, renderHook } from "@testing-library/react-native";
-import { useLayersStacking } from "./useLayersStacking";
+import { useLayersStacking } from "@ValenceNative/motion/useLayersStacking";
 
 const springsInJavaScript = Animated.spring;
 

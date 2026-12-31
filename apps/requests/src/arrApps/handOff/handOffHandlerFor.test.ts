@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { anArrApp } from "@ValenceRequests/arrApps/testing/anArrApp";
 import { aFakeArr } from "@ValenceRequests/arrApps/testing/aFakeArr";
 import { createArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
-import { handOffHandlerFor } from "./handOffHandlerFor";
+import { handOffHandlerFor } from "@ValenceRequests/arrApps/handOff/handOffHandlerFor";
 
 describe("handOffHandlerFor", () => {
   it("hands requests to Radarr, Sonarr and Lidarr, and none to Prowlarr", () => {

@@ -36,10 +36,10 @@ import {
 import { useChromeThatHides } from "@ValenceScreens/reading/useChromeThatHides";
 import { useTurnKeys } from "@ValenceScreens/reading/useTurnKeys";
 import type { TextPreferences } from "@ValenceClient/books/textPreferences";
-import type { TextReaderProps } from "./TextReader.types";
+import type { TextReaderProps } from "@ValenceScreens/components/TextReader/TextReader.types";
 import { t } from "@ValenceI18n/t";
-import { TEXT_FLOW } from "./TEXT_FLOW";
-import { ScrollingText } from "./components/ScrollingText/ScrollingText";
+import { TEXT_FLOW } from "@ValenceScreens/components/TextReader/TEXT_FLOW";
+import { ScrollingText } from "@ValenceScreens/components/TextReader/components/ScrollingText/ScrollingText";
 
 type Landing =
   | { kind: "within"; within: number }

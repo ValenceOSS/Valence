@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diskRefusalOf } from "./diskRefusalOf";
+import { diskRefusalOf } from "@ValenceServer/files/diskRefusalOf";
 
 /**
  * An error carrying a filesystem code, as Node throws one.

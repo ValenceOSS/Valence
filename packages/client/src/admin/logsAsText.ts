@@ -1,4 +1,4 @@
-import { logLineAsText } from "./logLineAsText";
+import { logLineAsText } from "@ValenceClient/admin/logLineAsText";
 import type { LogRecord } from "@ValenceContracts/schemas/Log";
 import { t } from "@ValenceI18n/t";
 

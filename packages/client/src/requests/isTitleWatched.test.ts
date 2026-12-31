@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isTitleWatched } from "./isTitleWatched";
+import { isTitleWatched } from "@ValenceClient/requests/isTitleWatched";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const title = (overrides: Partial<CatalogueTitle> = {}): CatalogueTitle => ({

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { pickAnything } from "./pickAnything";
+import { pickAnything } from "@ValenceClient/library/pickAnything";
 import type { MediaSummary, LibraryKind } from "@ValenceContracts/schemas/Library";
 import type { ShowSummary } from "@ValenceContracts/schemas/Show";
 

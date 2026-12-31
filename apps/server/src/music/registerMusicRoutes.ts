@@ -57,20 +57,20 @@ import {
   unfollowArtistRoute,
   updatePlaylistRoute,
 } from "@ValenceServer/routes/MusicRoute";
-import { renditionFor } from "./renditionFor";
+import { renditionFor } from "@ValenceServer/music/renditionFor";
 import { deviceOwnerOf } from "@ValenceServer/devices/deviceOwnerOf";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 import type { RefusalBody } from "@ValenceI18n/RefusalBody";
 import { namedPreviewUrl } from "@ValenceServer/music/web/namedPreviewUrl";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
-import type { MusicServices } from "./MusicServices";
+import type { MusicServices } from "@ValenceServer/music/MusicServices";
 import { refuse } from "@ValenceI18n/refuse";
 import { narrowAsAsked } from "@ValenceServer/images/narrowAsAsked";
 import { createRateLimiter } from "@ValenceServer/linking/createRateLimiter";
 import { createExpiringCache } from "@ValenceServer/library/createExpiringCache";
 import { readAheadAtOnce } from "@ValenceServer/music/web/readAheadAtOnce";
-import { isCatalogueId } from "./isCatalogueId";
-import { isShortLookup } from "./isShortLookup";
+import { isCatalogueId } from "@ValenceServer/music/isCatalogueId";
+import { isShortLookup } from "@ValenceServer/music/isShortLookup";
 import { createDirectTickets } from "@ValenceServer/linking/content/createDirectTickets";
 import type { AudioQuality } from "@ValenceContracts/schemas/Music";
 import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";

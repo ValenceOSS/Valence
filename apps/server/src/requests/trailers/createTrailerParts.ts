@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { TrailerParts } from "./TrailerParts";
+import type { TrailerParts } from "@ValenceServer/requests/trailers/TrailerParts";
 
 const KEPT_FOR = 6 * 60 * 60 * 1000;
 

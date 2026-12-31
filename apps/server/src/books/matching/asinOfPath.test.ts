@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asinOfPath } from "./asinOfPath";
+import { asinOfPath } from "@ValenceServer/books/matching/asinOfPath";
 
 describe("asinOfPath", () => {
   it("reads an Audible id from a folder, as audiobook managers name them", () => {

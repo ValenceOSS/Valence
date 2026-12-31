@@ -12,7 +12,7 @@ import {
 } from "@ValenceServer/routes/ReencodeRoute";
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
-import type { ReencodeService } from "./ReencodeService";
+import type { ReencodeService } from "@ValenceServer/reencode/ReencodeService";
 import { refuse } from "@ValenceI18n/refuse";
 
 const MAY_NOT = refuse("common.thatIsForAdministrators");

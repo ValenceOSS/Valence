@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { aKeptListening } from "@ValenceClient/testing/aKeptListening";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import type { KeptListeningFile } from "@ValenceContracts/schemas/KeptListening";
-import { standingOfKeptListening } from "./standingOfKeptListening";
+import { standingOfKeptListening } from "@ValenceClient/downloads/standingOfKeptListening";
 
 const ALBUM = aKeptListening();
 

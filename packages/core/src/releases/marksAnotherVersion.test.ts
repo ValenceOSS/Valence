@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { marksAnotherVersion } from "./marksAnotherVersion";
+import { marksAnotherVersion } from "@ValenceCore/releases/marksAnotherVersion";
 
 describe("marksAnotherVersion", () => {
   it("knows a remix, an edit, a live take and the like for another recording", () => {

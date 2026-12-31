@@ -1,5 +1,5 @@
 import { tidyTheCode } from "@ValenceCore/functions/tidyTheCode";
-import type { ALinkIntoTheApp } from "./readALinkIntoTheApp.types";
+import type { ALinkIntoTheApp } from "@ValenceCore/functions/readALinkIntoTheApp.types";
 
 const A_LINK = /^valence:\/\/(device|open)(?:\?(.*))?$/u;
 

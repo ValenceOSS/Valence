@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { FoldGradientProps } from "@ValenceUI/FoldGradient.types";
 import { TIDE } from "@ValenceUI/tokens/TIDE";
-import { TideGround } from "./TideGround";
+import { TideGround } from "@ValenceUI/TideGround";
 
 const look = vi.hoisted((): { theme: "light" | "dark"; isStill: boolean } => ({
   theme: "dark",

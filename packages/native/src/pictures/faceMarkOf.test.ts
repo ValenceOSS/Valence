@@ -1,4 +1,4 @@
-import { faceMarkOf } from "./faceMarkOf";
+import { faceMarkOf } from "@ValenceNative/pictures/faceMarkOf";
 
 describe("faceMarkOf", () => {
   it("never draws the chip too small to read on a small face", () => {

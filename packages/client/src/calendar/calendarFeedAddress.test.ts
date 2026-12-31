@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarFeedAddress } from "./calendarFeedAddress";
+import { calendarFeedAddress } from "@ValenceClient/calendar/calendarFeedAddress";
 
 describe("calendarFeedAddress", () => {
   it("writes the feed’s address on this server", () => {

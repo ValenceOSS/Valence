@@ -1,7 +1,7 @@
 import { createRef } from "react";
 import { describe, expect, it } from "vitest";
 import { placeAt } from "@ValenceLabs/core/testing/placeAt";
-import { steadyAnchor } from "./steadyAnchor";
+import { steadyAnchor } from "@ValenceLabs/core/components/Dropdown/steadyAnchor";
 
 describe("steadyAnchor", () => {
   it("measures the trigger as it rests, ignoring a press that scales it", () => {

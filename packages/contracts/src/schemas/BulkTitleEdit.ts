@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TitleFieldSchema, TitleValueSchema } from "./TitleEdit";
+import { TitleFieldSchema, TitleValueSchema } from "@ValenceContracts/schemas/TitleEdit";
 
 const BULK_TITLES_AT_ONCE = 500;
 

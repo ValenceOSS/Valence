@@ -190,6 +190,7 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
 
     const {
       kind: holds,
+      flavour,
       defaultAudioLanguage,
       filesAtOnce,
       takesRequests,
@@ -218,7 +219,8 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if (fulfilment !== undefined && fulfilment !== null) {
-      const kind = (await library.list(asTheServer)).find((entry) => entry.id === libraryId)?.kind;
+      const kind =
+        holds ?? (await library.list(asTheServer)).find((entry) => entry.id === libraryId)?.kind;
       const apps = await requestsClient?.listArrApps();
       const app =
         apps?.kind === "answered"
@@ -236,6 +238,7 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
         : (await library.list(asTheServer)).find((entry) => entry.id === libraryId);
     const updated = await library.update(libraryId, {
       ...(holds === undefined ? {} : { kind: holds }),
+      ...(flavour === undefined ? {} : { flavour }),
       defaultAudioLanguage,
       ...(filesAtOnce === undefined ? {} : { filesAtOnce }),
       ...(takesRequests === undefined ? {} : { takesRequests }),

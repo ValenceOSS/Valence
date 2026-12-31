@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isUnframed } from "./isUnframed";
+import { isUnframed } from "@ValenceCore/pictures/isUnframed";
 
 describe("isUnframed", () => {
   it("knows a picture where it starts from one moved or drawn nearer", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { moved } from "./moved";
+import { moved } from "@ValenceLabs/core/components/Combobox/moved";
 
 describe("moved", () => {
   it("moves an entry forwards and backwards", () => {

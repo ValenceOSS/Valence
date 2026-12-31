@@ -2,7 +2,7 @@ import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
 import { PictureFramer } from "@ValenceLabs/core/components/PictureFramer/PictureFramer";
 import { MOST_FRAME_ZOOM } from "@ValenceContracts/constants/MOST_FRAME_ZOOM";
 import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";
-import type { FaceStageProps } from "./FaceStage.types";
+import type { FaceStageProps } from "@ValenceScreens/components/FaceEditor/components/FaceStage/FaceStage.types";
 import { t } from "@ValenceI18n/t";
 
 const STAGE = "aspect-square w-full";

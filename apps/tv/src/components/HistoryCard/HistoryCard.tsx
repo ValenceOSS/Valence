@@ -7,7 +7,7 @@ import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
 import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { HistoryCardProps } from "./HistoryCard.types";
+import type { HistoryCardProps } from "@ValenceTv/components/HistoryCard/HistoryCard.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

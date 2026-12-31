@@ -3,7 +3,7 @@ import { requireNativeView } from "expo";
 import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AGlassProps, NativeGlassProps } from "./AGlass.types";
+import type { AGlassProps, NativeGlassProps } from "@ValenceMobile/components/AGlass/AGlass.types";
 
 const TheGlass = requireNativeView<NativeGlassProps>("ValenceGlass");
 

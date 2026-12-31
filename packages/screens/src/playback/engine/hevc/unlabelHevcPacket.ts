@@ -1,5 +1,5 @@
-import { HEVC_SPS } from "./HEVC_SPS";
-import { unlabelHevcSps } from "./unlabelHevcSps";
+import { HEVC_SPS } from "@ValenceScreens/playback/engine/hevc/HEVC_SPS";
+import { unlabelHevcSps } from "@ValenceScreens/playback/engine/hevc/unlabelHevcSps";
 
 /**
  * An H.265 packet with any sequence parameter set it repeats in-band unlabelled as the configuration

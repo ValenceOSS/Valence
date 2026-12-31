@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { readPlacement } from "./readPlacement";
+import { readPlacement } from "@ValenceServer/transcoder/readPlacement";
 
 const found = {
   id: "a",

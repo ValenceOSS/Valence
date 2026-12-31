@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { albumHitOf } from "./albumHitOf";
+import { albumHitOf } from "@ValenceServer/requests/musicBrainz/albumHitOf";
 
 describe("albumHitOf", () => {
   it("describes a release group as an album to ask for", () => {

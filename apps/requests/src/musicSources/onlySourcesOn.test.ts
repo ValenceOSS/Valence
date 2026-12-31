@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { onlySourcesOn } from "./onlySourcesOn";
+import { onlySourcesOn } from "@ValenceRequests/musicSources/onlySourcesOn";
 
 describe("onlySourcesOn", () => {
   it("leaves out each kind of source no indexer is turned on for, keeping the order", () => {

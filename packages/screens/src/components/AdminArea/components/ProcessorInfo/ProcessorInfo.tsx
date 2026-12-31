@@ -2,7 +2,7 @@ import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
 import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
 import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
 import { CoreMap } from "@ValenceScreens/components/AdminArea/components/CoreMap/CoreMap";
-import type { ProcessorInfoProps } from "./ProcessorInfo.types";
+import type { ProcessorInfoProps } from "@ValenceScreens/components/AdminArea/components/ProcessorInfo/ProcessorInfo.types";
 import { t } from "@ValenceI18n/t";
 
 /**

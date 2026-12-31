@@ -4,7 +4,7 @@ import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { linkingQueries } from "@ValenceClient/query/linkingQueries";
 import { CARD_ORIGINS } from "@ValenceMobile/components/ACardOrigins/CARD_ORIGINS";
-import type { ACardOriginsProps } from "./ACardOrigins.types";
+import type { ACardOriginsProps } from "@ValenceMobile/components/ACardOrigins/ACardOrigins.types";
 
 /**
  * Works out where the cards of a whole shelf or grid come from once, for every card inside it, and

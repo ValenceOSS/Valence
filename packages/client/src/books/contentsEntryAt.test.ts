@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contentsEntryAt } from "./contentsEntryAt";
+import { contentsEntryAt } from "@ValenceClient/books/contentsEntryAt";
 
 const CONTENTS = [
   { title: "Chapter I.", part: 0, anchor: null, depth: 0 },

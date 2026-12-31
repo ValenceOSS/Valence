@@ -30,7 +30,7 @@ vi.mock("electron", () => ({
   },
 }));
 
-const { theTray } = await import("./theTray");
+const { theTray } = await import("@ValenceDesktop/main/theTray");
 
 const items = (): Item[] => buildFromTemplate.mock.calls[0]?.[0] ?? [];
 

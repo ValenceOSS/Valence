@@ -3,9 +3,9 @@ import { useReducedMotionConfig } from "motion/react";
 import { ShaderMount } from "@paper-design/shaders-react";
 import { canDrawShaders } from "@ValenceUI/canDrawShaders";
 import { HOUSE_LIGHTS } from "@ValenceCore/tokens/houseLights";
-import { moodOrbShader } from "./moodOrbShader";
-import { tintOf } from "./tintOf";
-import type { MoodBackgroundProps, MoodLight } from "./MoodBackground.types";
+import { moodOrbShader } from "@ValenceUI/moodOrbShader";
+import { tintOf } from "@ValenceUI/MoodBackground.tintOf";
+import type { MoodBackgroundProps, MoodLight } from "@ValenceUI/MoodBackground.types";
 import { thePageScroller } from "@ValenceUI/thePageScroller";
 import { pageScrollerContext } from "@ValenceUI/pageScrollerContext";
 

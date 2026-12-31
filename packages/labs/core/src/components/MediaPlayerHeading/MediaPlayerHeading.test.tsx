@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { MediaPlayerHeading } from "./MediaPlayerHeading";
+import { MediaPlayerHeading } from "@ValenceLabs/core/components/MediaPlayerHeading/MediaPlayerHeading";
 
 describe("MediaPlayerHeading", () => {
   it("offers a way back only when it has somewhere to go", () => {

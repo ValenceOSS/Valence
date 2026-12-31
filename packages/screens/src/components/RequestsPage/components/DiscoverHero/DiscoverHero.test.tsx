@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
 import { aCatalogueTitleDetail } from "@ValenceClient/testing/aCatalogueTitleDetail";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { DiscoverHero } from "./DiscoverHero";
+import { DiscoverHero } from "@ValenceScreens/components/RequestsPage/components/DiscoverHero/DiscoverHero";
 import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 vi.mock("@ValenceClient/requests/fetchAskable", () => ({

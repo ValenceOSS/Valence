@@ -1,5 +1,5 @@
-import { roomPlayerOfExpo } from "./roomPlayerOfExpo";
-import type { ExpoPlayer } from "./roomPlayerOfExpo";
+import { roomPlayerOfExpo } from "@ValenceNative/party/roomPlayerOfExpo";
+import type { ExpoPlayer } from "@ValenceNative/party/roomPlayerOfExpo";
 
 /**
  * An Expo player standing at a moment.

@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { AServerFace } from "@ValenceMobile/components/AServerFace/AServerFace";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AServerHeadingProps } from "./AServerHeading.types";
+import type { AServerHeadingProps } from "@ValenceMobile/components/AServerHeading/AServerHeading.types";
 
 const FACE = 18;
 

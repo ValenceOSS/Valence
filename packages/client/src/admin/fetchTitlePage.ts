@@ -1,9 +1,9 @@
 import { artworkRevisions } from "@ValenceClient/library/artworkRevisions";
 import { readFromServer } from "@ValenceClient/query/readFromServer";
 import { TitlePageSchema } from "@ValenceContracts/schemas/TitleList";
-import { searchOfTitleList } from "./searchOfTitleList";
+import { searchOfTitleList } from "@ValenceClient/admin/searchOfTitleList";
 import type { TitlePage } from "@ValenceContracts/schemas/TitleList";
-import type { TitleListAsk } from "./TitleListAsk.types";
+import type { TitleListAsk } from "@ValenceClient/admin/TitleListAsk.types";
 
 /**
  * Reads a page of a library's titles, searched, filtered and put in order on the server.

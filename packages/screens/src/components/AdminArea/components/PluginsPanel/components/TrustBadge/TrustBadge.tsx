@@ -1,5 +1,5 @@
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
-import type { TrustBadgeProps } from "./TrustBadge.types";
+import type { TrustBadgeProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/TrustBadge/TrustBadge.types";
 import { t } from "@ValenceI18n/t";
 
 /**

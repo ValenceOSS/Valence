@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TYPES, isWellNamedBranch } from "./isWellNamedBranch";
+import { TYPES, isWellNamedBranch } from "@ValenceLint/branches/isWellNamedBranch";
 
 describe("isWellNamedBranch", () => {
   it("takes a branch named for the work on it", () => {

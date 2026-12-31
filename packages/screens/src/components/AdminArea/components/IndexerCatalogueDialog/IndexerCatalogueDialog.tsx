@@ -23,14 +23,14 @@ import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
 import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { refreshCatalogue } from "@ValenceClient/requests/fetchDefinitions";
-import { filterCatalogue } from "./filterCatalogue";
+import { filterCatalogue } from "@ValenceScreens/components/AdminArea/components/IndexerCatalogueDialog/filterCatalogue";
 import { INDEXER_PRIVACY_LOOKS } from "@ValenceScreens/admin/INDEXER_PRIVACY_LOOKS";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type {
   IndexerDefinitionSummary,
   IndexerPrivacy,
 } from "@ValenceContracts/schemas/IndexerDefinition";
-import type { IndexerCatalogueDialogProps } from "./IndexerCatalogueDialog.types";
+import type { IndexerCatalogueDialogProps } from "@ValenceScreens/components/AdminArea/components/IndexerCatalogueDialog/IndexerCatalogueDialog.types";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 
 const PRIVACIES = [

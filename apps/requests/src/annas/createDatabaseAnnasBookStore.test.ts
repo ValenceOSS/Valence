@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aScratchDatabase } from "#dialect/aScratchDatabase";
-import { createDatabaseAnnasBookStore } from "./createDatabaseAnnasBookStore";
-import type { AnnasBookRecord } from "./AnnasBookRecord";
+import { createDatabaseAnnasBookStore } from "@ValenceRequests/annas/createDatabaseAnnasBookStore";
+import type { AnnasBookRecord } from "@ValenceRequests/annas/AnnasBookRecord";
 
 const aBook = (md5: string, title: string, author: string): AnnasBookRecord => ({
   md5,

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { Thumbnail } from "@remotion/player";
 import { describe, expect, it } from "vitest";
-import { ReaderScene } from "./ReaderScene";
+import { ReaderScene } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ReaderVignette/components/ReaderScene/ReaderScene";
 
 const atFrame = (frame: number) =>
   render(

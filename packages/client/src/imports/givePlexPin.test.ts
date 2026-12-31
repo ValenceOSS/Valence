@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { givePlexPin } from "./givePlexPin";
+import { givePlexPin } from "@ValenceClient/imports/givePlexPin";
 
 afterEach(() => {
   vi.unstubAllGlobals();

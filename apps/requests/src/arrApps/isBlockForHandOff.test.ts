@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ArrBlocklistPageSchema } from "@ValenceRequests/arrApps/schemas/ArrBlocklistPageSchema";
-import { isBlockForHandOff } from "./isBlockForHandOff";
+import { isBlockForHandOff } from "@ValenceRequests/arrApps/isBlockForHandOff";
 
 const BLOCKS = ArrBlocklistPageSchema.parse({
   records: [{ id: 1, movieId: 12, seriesId: 7, artistId: 3 }],

@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { FileGlyph } from "./FileGlyph";
+import { FileGlyph } from "@ValenceLabs/core/components/FileManager/components/FileGlyph/FileGlyph";
 
 describe("FileGlyph", () => {
   it("shows a thumbnail when large and the kind when small", () => {

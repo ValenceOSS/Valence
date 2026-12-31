@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isDarkGround } from "./isDarkGround";
+import { isDarkGround } from "@ValenceCore/functions/isDarkGround";
 
 describe("isDarkGround", () => {
   it("counts near black as dark", () => {

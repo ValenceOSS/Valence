@@ -3,9 +3,9 @@ import { z } from "zod";
 import { plainTextOf } from "@ValenceCore/functions/plainTextOf";
 import { askHardcover } from "@ValenceServer/books/discover/askHardcover";
 import { titleWordsOf } from "@ValenceServer/books/matching/titleWordsOf";
-import { includesTitle } from "./includesTitle";
+import { includesTitle } from "@ValenceServer/books/about/includesTitle";
 import type { UnstoodTitle } from "@ValenceServer/requests/catalogue/UnstoodTitle";
-import type { BookAboutFound } from "./BookAboutFound";
+import type { BookAboutFound } from "@ValenceServer/books/about/BookAboutFound";
 
 const MOST_SEARCHED = 8;
 

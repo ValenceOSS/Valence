@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { shellContext } from "@ValenceClient/shell/shellContext";
 import { aShell } from "@ValenceClient/testing/aShell";
-import { DiscoverShelves } from "./DiscoverShelves";
+import { DiscoverShelves } from "@ValenceScreens/components/RequestsPage/components/DiscoverShelves/DiscoverShelves";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 import type * as Askable from "@ValenceClient/requests/fetchAskable";
 

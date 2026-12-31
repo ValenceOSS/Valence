@@ -6,7 +6,7 @@ import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { APick } from "@ValenceMobile/components/AShow/components/AChoiceOfEpisodes/components/APick/APick";
-import type { AChoiceOfEpisodesProps } from "./AChoiceOfEpisodes.types";
+import type { AChoiceOfEpisodesProps } from "@ValenceMobile/components/AShow/components/AChoiceOfEpisodes/AChoiceOfEpisodes.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

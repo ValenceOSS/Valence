@@ -5,7 +5,7 @@ import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";
 import { toneOfFilter } from "@ValenceContracts/functions/toneOfFilter";
 import { PHOTO_FILTERS } from "@ValenceContracts/schemas/ViewerProfile";
 import { PHOTO_FILTER_NAMES } from "@ValenceClient/profiles/PHOTO_FILTER_NAMES";
-import type { PhotoFiltersProps } from "./PhotoFilters.types";
+import type { PhotoFiltersProps } from "@ValenceScreens/components/FaceEditor/components/PhotoFilters/PhotoFilters.types";
 import { t } from "@ValenceI18n/t";
 
 /**

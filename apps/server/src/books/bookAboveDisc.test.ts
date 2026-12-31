@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookAboveDisc } from "./bookAboveDisc";
+import { bookAboveDisc } from "@ValenceServer/books/bookAboveDisc";
 
 describe("bookAboveDisc", () => {
   it("gives the folder above a disc folder", () => {

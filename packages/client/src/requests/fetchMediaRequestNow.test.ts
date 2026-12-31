@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchMediaRequestNow } from "./fetchMediaRequestNow";
+import { fetchMediaRequestNow } from "@ValenceClient/requests/fetchMediaRequestNow";
 
 const fetchMock = vi.fn<(input: string) => Promise<Response>>();
 

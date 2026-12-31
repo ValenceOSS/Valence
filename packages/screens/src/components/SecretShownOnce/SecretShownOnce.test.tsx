@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SecretShownOnce } from "./SecretShownOnce";
+import { SecretShownOnce } from "@ValenceScreens/components/SecretShownOnce/SecretShownOnce";
 
 describe("SecretShownOnce", () => {
   it("shows each part with a way to copy it, and which part was copied", async () => {

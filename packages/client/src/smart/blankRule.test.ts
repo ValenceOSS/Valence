@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { blankRule } from "./blankRule";
-import { songRuleOf } from "./songRuleOf";
-import { titleRuleOf } from "./titleRuleOf";
+import { blankRule } from "@ValenceClient/smart/blankRule";
+import { songRuleOf } from "@ValenceClient/smart/songRuleOf";
+import { titleRuleOf } from "@ValenceClient/smart/titleRuleOf";
 
 describe("blankRule", () => {
   it("starts every song rule as one that could be saved straight away", () => {

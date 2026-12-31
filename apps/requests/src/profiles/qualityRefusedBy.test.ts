@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aProfile } from "@ValenceRequests/testing/aProfile";
-import { qualityRefusedBy } from "./qualityRefusedBy";
+import { qualityRefusedBy } from "@ValenceRequests/profiles/qualityRefusedBy";
 
 const FOUR_K = aProfile({ qualities: ["webdl-2160p", "bluray-2160p"] });
 

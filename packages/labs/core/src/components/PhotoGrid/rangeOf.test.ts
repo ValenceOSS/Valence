@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rangeOf } from "./rangeOf";
+import { rangeOf } from "@ValenceLabs/core/components/PhotoGrid/rangeOf";
 
 describe("rangeOf", () => {
   it("takes everything between two ids in either direction", () => {

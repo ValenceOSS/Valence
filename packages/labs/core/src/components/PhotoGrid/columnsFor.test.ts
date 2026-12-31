@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { columnsFor } from "./columnsFor";
+import { columnsFor } from "@ValenceLabs/core/components/PhotoGrid/columnsFor";
 
 describe("columnsFor", () => {
   it("fits as many tiles across as the width allows", () => {

@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- stands in for a plugin host in tests */
 import { vi } from "vitest";
-import { A_PLUGIN_MEDIA_FOR_TEST } from "./A_PLUGIN_MEDIA_FOR_TEST";
-import type { PluginHost } from "./PluginHost";
+import { A_PLUGIN_MEDIA_FOR_TEST } from "@ValenceServer/plugins/broker/A_PLUGIN_MEDIA_FOR_TEST";
+import type { PluginHost } from "@ValenceServer/plugins/broker/PluginHost";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**

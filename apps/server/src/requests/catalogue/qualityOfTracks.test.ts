@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { qualityOfTracks } from "./qualityOfTracks";
+import { qualityOfTracks } from "@ValenceServer/requests/catalogue/qualityOfTracks";
 
 const track = (codec: string, isLossless: boolean, bitDepth: number | null = null) => ({
   codec,

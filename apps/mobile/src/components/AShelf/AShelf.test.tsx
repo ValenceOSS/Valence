@@ -1,6 +1,6 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { Text } from "react-native";
-import { AShelf } from "./AShelf";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
 
 /**
  * Draws a film's name, as a card would.

@@ -21,7 +21,7 @@ import { chapterPlaying } from "@ValenceClient/books/chapterPlaying";
 import { goToChapterBeside } from "@ValenceClient/books/goToChapterBeside";
 import { LISTENING_CHOICES } from "@ValenceClient/books/LISTENING_CHOICES";
 import type { Variants } from "motion/react";
-import type { AudiobookTransportProps } from "./AudiobookTransport.types";
+import type { AudiobookTransportProps } from "@ValenceScreens/components/AudiobookBar/components/AudiobookTransport/AudiobookTransport.types";
 import { t } from "@ValenceI18n/t";
 
 const POPPING: Variants = {

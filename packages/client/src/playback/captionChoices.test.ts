@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_CAPTION_STYLE } from "@ValenceClient/playback/captionStyle";
-import { captionChoices } from "./captionChoices";
+import { captionChoices } from "@ValenceClient/playback/captionChoices";
 
 /**
  * The set of choices for one part of the style.

@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { HoverHighlight } from "./HoverHighlight";
+import { HoverHighlight } from "@ValenceLabs/core/components/HoverHighlight/HoverHighlight";
 
 const SOMEWHERE = { left: 8, top: 4, width: 120, height: 36 };
 

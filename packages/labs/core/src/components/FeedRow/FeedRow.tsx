@@ -1,6 +1,6 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { FeedRowProps } from "./FeedRow.types";
+import type { FeedRowProps } from "@ValenceLabs/core/components/FeedRow/FeedRow.types";
 
 /** One thing in a feed, such as a notification, pressed as a whole: a picture, its title with when it came, a line or two more, and a dot while it is unread. */
 const FeedRow = ({

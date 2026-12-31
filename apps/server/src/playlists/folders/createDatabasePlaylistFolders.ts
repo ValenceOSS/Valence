@@ -4,7 +4,7 @@ import { upsert } from "@ValenceDatabase/upsert";
 import { playlistFiling, playlistFolder } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { PlaylistFolder } from "@ValenceContracts/schemas/PlaylistFolder";
-import type { PlaylistFolderStore } from "./PlaylistFolderStore";
+import type { PlaylistFolderStore } from "@ValenceServer/playlists/folders/PlaylistFolderStore";
 
 const DEEPEST = 8;
 

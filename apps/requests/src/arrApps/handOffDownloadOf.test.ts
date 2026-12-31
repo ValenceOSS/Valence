@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ArrQueuePageSchema } from "@ValenceRequests/arrApps/schemas/ArrQueuePageSchema";
-import { handOffDownloadOf } from "./handOffDownloadOf";
+import { handOffDownloadOf } from "@ValenceRequests/arrApps/handOffDownloadOf";
 
 const recordOf = (fields: Record<string, number | string | null>) => {
   const [record] = ArrQueuePageSchema.parse({ records: [{ id: 41, ...fields }] }).records;

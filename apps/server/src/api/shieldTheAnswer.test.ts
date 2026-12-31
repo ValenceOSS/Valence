@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shieldTheAnswer } from "./shieldTheAnswer";
+import { shieldTheAnswer } from "@ValenceServer/api/shieldTheAnswer";
 
 const shielded = (init: Record<string, string> = {}) => {
   const headers = new Headers(init);

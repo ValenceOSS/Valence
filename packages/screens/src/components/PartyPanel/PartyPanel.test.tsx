@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { PartyPanel } from "./PartyPanel";
+import { PartyPanel } from "@ValenceScreens/components/PartyPanel/PartyPanel";
 import type { PartyMember, WatchParty } from "@ValenceContracts/schemas/WatchParty";
 
 const member = (over?: Partial<PartyMember>): PartyMember => ({

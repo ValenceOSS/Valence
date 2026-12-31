@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { queryOfPart } from "./queryOfPart";
+import { queryOfPart } from "@ValenceClient/library/queryOfPart";
 
 describe("queryOfPart", () => {
   it("asks for a season’s picture, an episode’s, or the title’s", () => {

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { FaceStage } from "./FaceStage";
+import { FaceStage } from "@ValenceScreens/components/FaceEditor/components/FaceStage/FaceStage";
 
 Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => 400 });
 Object.defineProperty(HTMLElement.prototype, "clientHeight", {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readPartyInvitation } from "./readPartyInvitation";
+import { readPartyInvitation } from "@ValenceClient/party/readPartyInvitation";
 
 describe("readPartyInvitation", () => {
   it("reads an invitation to watch something together", () => {

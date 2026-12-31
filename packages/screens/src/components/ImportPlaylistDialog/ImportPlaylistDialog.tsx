@@ -21,7 +21,7 @@ import { worked } from "@ValenceLabs/core/components/Toast/worked";
 import { importPlaylist, listListenBrainzPlaylists } from "@ValenceClient/music/importPlaylist";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
 import type { PlaylistImportSource } from "@ValenceContracts/schemas/PlaylistImportSource";
-import type { ImportPlaylistDialogProps } from "./ImportPlaylistDialog.types";
+import type { ImportPlaylistDialogProps } from "@ValenceScreens/components/ImportPlaylistDialog/ImportPlaylistDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const MOST_FILE_BYTES = 4 * 1024 * 1024;

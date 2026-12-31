@@ -1,4 +1,4 @@
-import type { DiskShare } from "./diskShares";
+import type { DiskShare } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/DiskUsageCard/diskShares";
 import type { AdminOverview, Monitor } from "@ValenceClient/admin/fetchAdmin";
 import type { Library } from "@ValenceContracts/schemas/Library";
 

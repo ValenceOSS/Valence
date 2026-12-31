@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { TruncatedText } from "./TruncatedText";
+import { TruncatedText } from "@ValenceUI/TruncatedText";
 
 const NAME = "A rather long name for a device";
 

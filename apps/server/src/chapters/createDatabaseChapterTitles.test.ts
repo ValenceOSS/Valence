@@ -5,7 +5,7 @@ import { book, bookChapter, library, mediaItem } from "#dialect/Schema";
 import { CHAPTER_SETTINGS_DEFAULTS } from "@ValenceContracts/schemas/ChapterSettings";
 import { createDatabaseBookService } from "@ValenceServer/books/createDatabaseBookService";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createDatabaseChapterTitles } from "./createDatabaseChapterTitles";
+import { createDatabaseChapterTitles } from "@ValenceServer/chapters/createDatabaseChapterTitles";
 
 const STARTING_DATABASE_MS = 60_000;
 

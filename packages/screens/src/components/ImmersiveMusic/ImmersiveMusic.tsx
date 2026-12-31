@@ -15,7 +15,7 @@ import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwo
 import { setMusicImmersive, useMusicImmersive } from "@ValenceScreens/music/musicImmersive";
 import { useSongLyrics } from "@ValenceScreens/music/useSongLyrics";
 import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
-import type { ImmersiveMusicProps } from "./ImmersiveMusic.types";
+import type { ImmersiveMusicProps } from "@ValenceScreens/components/ImmersiveMusic/ImmersiveMusic.types";
 import { t } from "@ValenceI18n/t";
 
 const OPENING = { duration: 0.28, ease: [0.23, 1, 0.32, 1] } as const;

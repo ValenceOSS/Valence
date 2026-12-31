@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findSiblings } from "./findSiblings";
+import { findSiblings } from "@ValenceCore/functions/findSiblings";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 let counter = 0;

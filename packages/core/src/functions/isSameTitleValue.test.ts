@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSameTitleValue } from "./isSameTitleValue";
+import { isSameTitleValue } from "@ValenceCore/functions/isSameTitleValue";
 
 describe("isSameTitleValue", () => {
   it("compares words, numbers and nothing as they are", () => {

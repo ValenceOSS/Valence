@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { aTranscoder } from "@ValenceServer/testing/aTranscoder";
-import { withJoinedInputs } from "./withJoinedInputs";
+import { withJoinedInputs } from "@ValenceServer/transcoder/withJoinedInputs";
 import type { MediaInput, SessionSpec } from "@ValenceServer/transcoder/TranscoderClient";
 
 const FIRST = "/films/Film - cd1.mkv";

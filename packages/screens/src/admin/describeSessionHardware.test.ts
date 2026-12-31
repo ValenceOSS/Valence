@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeSessionHardware } from "./describeSessionHardware";
+import { describeSessionHardware } from "@ValenceScreens/admin/describeSessionHardware";
 
 describe("describeSessionHardware", () => {
   it("names the card and the backend it is encoded with", () => {

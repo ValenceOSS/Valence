@@ -1,5 +1,5 @@
 import type { SongRule, TitleRule } from "@ValenceContracts/schemas/SmartRules";
-import type { RuleDraft } from "./SmartDraft";
+import type { RuleDraft } from "@ValenceClient/smart/SmartDraft";
 
 /**
  * A number as a rule's field shows it, empty where there is none.

@@ -18,7 +18,7 @@ import { PanelCard } from "@ValenceUI/PanelCard";
 import { LIBRARY_KIND_NAMES } from "@ValenceClient/library/LIBRARY_KIND_NAMES";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import type { TheirLibrary } from "@ValenceContracts/schemas/LinkSharing";
-import type { TheirLibrariesCardProps } from "./TheirLibrariesCard.types";
+import type { TheirLibrariesCardProps } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/TheirLibrariesCard/TheirLibrariesCard.types";
 import { t } from "@ValenceI18n/t";
 
 /**

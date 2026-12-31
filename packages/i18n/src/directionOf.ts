@@ -1,5 +1,5 @@
-import type { Language } from "./LANGUAGES";
-import { RIGHT_TO_LEFT } from "./RIGHT_TO_LEFT";
+import type { Language } from "@ValenceI18n/LANGUAGES";
+import { RIGHT_TO_LEFT } from "@ValenceI18n/RIGHT_TO_LEFT";
 
 /**
  * Which way a language's text runs, for a page or an app to lay itself out by.

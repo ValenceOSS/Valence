@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LibraryLockRequestSchema } from "./LibraryLock";
+import { LibraryLockRequestSchema } from "@ValenceContracts/schemas/LibraryLock";
 
 describe("LibraryLockRequestSchema", () => {
   it("reads a lock, relocking after an hour unless told otherwise", () => {

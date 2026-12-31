@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readAssTimestamp } from "./readAssTimestamp";
+import { readAssTimestamp } from "@ValenceCore/functions/readAssTimestamp";
 
 describe("readAssTimestamp", () => {
   it("reads centiseconds, which is all the format carries", () => {

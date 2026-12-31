@@ -8,7 +8,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { aKeptListening } from "@ValenceClient/testing/aKeptListening";
-import { useKeptListening } from "./useKeptListening";
+import { useKeptListening } from "@ValenceClient/downloads/useKeptListening";
 
 const SERVER = "https://valence.example";
 

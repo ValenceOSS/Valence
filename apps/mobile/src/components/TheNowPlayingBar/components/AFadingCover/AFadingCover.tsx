@@ -5,7 +5,7 @@ import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AFadingCoverProps } from "./AFadingCover.types";
+import type { AFadingCoverProps } from "@ValenceMobile/components/TheNowPlayingBar/components/AFadingCover/AFadingCover.types";
 
 const FADES_MS = 260;
 

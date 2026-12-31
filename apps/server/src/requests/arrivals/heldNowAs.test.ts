@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aShownRequest } from "@ValenceServer/testing/aShownRequest";
 import { aShownRequestItem } from "@ValenceServer/testing/aShownRequestItem";
-import { heldNowAs } from "./heldNowAs";
+import { heldNowAs } from "@ValenceServer/requests/arrivals/heldNowAs";
 
 const ALBUM = "b1392450-e666-3926-a536-22c65f834433";
 

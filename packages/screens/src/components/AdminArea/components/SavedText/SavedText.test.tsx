@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SavedText } from "./SavedText";
+import { SavedText } from "@ValenceScreens/components/AdminArea/components/SavedText/SavedText";
 
 describe("SavedText", () => {
   it("offers to save only once the value changes, and saves it trimmed", async () => {

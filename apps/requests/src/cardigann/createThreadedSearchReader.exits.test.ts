@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { pageForTest } from "./pageForTest";
+import { pageForTest } from "@ValenceRequests/cardigann/pageForTest";
 
 vi.mock("node:worker_threads", async () => {
   const { EventEmitter } = await import("node:events");
@@ -22,7 +22,8 @@ vi.mock("node:worker_threads", async () => {
   return { Worker };
 });
 
-const { createThreadedSearchReader } = await import("./createThreadedSearchReader");
+const { createThreadedSearchReader } =
+  await import("@ValenceRequests/cardigann/createThreadedSearchReader");
 
 describe("createThreadedSearchReader when a thread stops by itself", () => {
   it("answers the page it was reading with no results, and the others to be read here", async () => {

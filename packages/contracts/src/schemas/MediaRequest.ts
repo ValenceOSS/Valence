@@ -1,21 +1,21 @@
 import { z } from "zod";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
 import { t } from "@ValenceI18n/t";
-import { ProblemCodeFieldSchema } from "./ProblemCode";
+import { ProblemCodeFieldSchema } from "@ValenceContracts/schemas/ProblemCode";
 import { isBookRequest } from "@ValenceContracts/functions/isBookRequest";
 import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
-import { ReleaseSchema } from "./Indexer";
-import { FulfilmentSchema } from "./ArrApp";
-import { HigherProfileAsksSchema } from "./HigherProfileAsks";
-import { MusicQualitySchema } from "./ParsedRelease";
-import { AnimeAudioPolicySchema } from "./AnimeAudioPolicy";
+import { ReleaseSchema } from "@ValenceContracts/schemas/Indexer";
+import { FulfilmentSchema } from "@ValenceContracts/schemas/ArrApp";
+import { HigherProfileAsksSchema } from "@ValenceContracts/schemas/HigherProfileAsks";
+import { MusicQualitySchema } from "@ValenceContracts/schemas/ParsedRelease";
+import { AnimeAudioPolicySchema } from "@ValenceContracts/schemas/AnimeAudioPolicy";
 import {
   AnimeFactsSchema,
   AnimeNumberingSchema,
   AnimeQuestionSchema,
   CourOrderSchema,
-} from "./Anime";
-import { PlaylistMissingSongSchema } from "./Playlist";
+} from "@ValenceContracts/schemas/Anime";
+import { PlaylistMissingSongSchema } from "@ValenceContracts/schemas/Playlist";
 
 const MEDIA_REQUEST_KINDS = [
   "film",

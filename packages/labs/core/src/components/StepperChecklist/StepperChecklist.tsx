@@ -3,7 +3,7 @@ import { useId, useRef, useState } from "react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { CheckboxMark } from "@ValenceLabs/core/components/CheckboxMark/CheckboxMark";
 import type { StepperChecklistProps } from "@ValenceLabs/core/components/Stepper/Stepper.types";
-import "./stepper-checklist.css";
+import "@ValenceLabs/core/components/StepperChecklist/stepper-checklist.css";
 
 /** A getting-started checklist: a ring and count of how many steps are done over the steps themselves, and beside them a preview of the step pointed at or focused, saying what it does before it's pressed. */
 const StepperChecklist = ({

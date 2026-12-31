@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ShelfTable } from "./ShelfTable";
+import { ShelfTable } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/ShelfTable/ShelfTable";
 import type { ShelfItem } from "@ValenceScreens/components/AdminArea/components/MediaPanel/ShelfItem.types";
 
 const album = (overrides: Partial<ShelfItem> = {}): ShelfItem => ({

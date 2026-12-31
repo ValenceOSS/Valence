@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react-native";
 import { Text } from "react-native";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
-import { AFaceRow } from "./AFaceRow";
+import { AFaceRow } from "@ValenceMobile/components/AWhoIsWatching/components/AFaceRow/AFaceRow";
 
 const DAN = aProfile();
 

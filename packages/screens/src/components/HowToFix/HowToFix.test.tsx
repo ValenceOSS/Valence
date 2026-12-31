@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { HowToFix } from "./HowToFix";
+import { HowToFix } from "@ValenceScreens/components/HowToFix/HowToFix";
 
 describe("HowToFix", () => {
   it("links to the section of the docs about the problem, opening apart from Valence", () => {

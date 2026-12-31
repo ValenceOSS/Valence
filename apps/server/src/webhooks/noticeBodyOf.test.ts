@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { htmlMarkup } from "./htmlMarkup";
-import { noticeBodyOf } from "./noticeBodyOf";
-import type { WebhookNotice } from "./webhookNoticeFor";
+import { htmlMarkup } from "@ValenceServer/webhooks/htmlMarkup";
+import { noticeBodyOf } from "@ValenceServer/webhooks/noticeBodyOf";
+import type { WebhookNotice } from "@ValenceServer/webhooks/webhookNoticeFor";
 
 const aNotice: WebhookNotice = {
   title: "The Long Night (2021)",

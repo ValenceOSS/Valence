@@ -1,7 +1,7 @@
 import { StatusRing } from "@ValenceUI/StatusRing";
 import type { StatusRingStatus } from "@ValenceUI/StatusRing.types";
 import type { StepTrailMarkKind } from "@ValenceUI/StepTrail.types";
-import type { StepTrailMarkProps } from "./StepTrailMark.types";
+import type { StepTrailMarkProps } from "@ValenceUI/StepTrailMark.types";
 
 const STATUSES: Readonly<Record<StepTrailMarkKind, StatusRingStatus>> = {
   done: "done",

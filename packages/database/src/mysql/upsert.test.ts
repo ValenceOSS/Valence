@@ -1,11 +1,11 @@
 import { eq, sql } from "drizzle-orm";
 import { binary, int, mysqlTable, unique, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 import { beforeAll, describe, expect, it } from "vitest";
-import { PLAYGROUND } from "./PLAYGROUND";
-import { aPlayground } from "./aPlayground";
-import { incoming } from "./incoming";
-import { upsert } from "./upsert";
-import type { AnyDatabase } from "./AnyDatabase";
+import { PLAYGROUND } from "@ValenceDatabase/mysql/PLAYGROUND";
+import { aPlayground } from "@ValenceDatabase/mysql/aPlayground";
+import { incoming } from "@ValenceDatabase/mysql/incoming";
+import { upsert } from "@ValenceDatabase/mysql/upsert";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
 
 const KEYED = mysqlTable(
   "keyed",

@@ -11,7 +11,7 @@ import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
 import { useCardOrigin } from "@ValenceScreens/linking/useCardOrigin";
 import { isPlayingFrom } from "@ValenceScreens/music/isPlayingFrom";
 import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
-import type { AlbumShelfProps } from "./AlbumShelf.types";
+import type { AlbumShelfProps } from "@ValenceScreens/components/AlbumShelf/AlbumShelf.types";
 
 /**
  * The line under an album's name where nobody says otherwise: who it is by and when.

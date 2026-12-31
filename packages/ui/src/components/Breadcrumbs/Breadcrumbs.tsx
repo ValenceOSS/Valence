@@ -2,7 +2,7 @@ import { ChevronRight as ChevronRightIcon } from "@keyline-icons/react/fill";
 import { Button } from "@ValenceUI/Button";
 import { Icon } from "@ValenceUI/Icon";
 import { cn } from "@ValenceUI/cn";
-import type { BreadcrumbsProps } from "./Breadcrumbs.types";
+import type { BreadcrumbsProps } from "@ValenceUI/Breadcrumbs.types";
 
 /**
  * The trail from the top of a tree down to where somebody is, each step one press back up to it,

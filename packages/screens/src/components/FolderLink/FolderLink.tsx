@@ -1,6 +1,6 @@
 import { FolderOpen as FolderOpenIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
-import type { FolderLinkProps } from "./FolderLink.types";
+import type { FolderLinkProps } from "@ValenceScreens/components/FolderLink/FolderLink.types";
 import { t } from "@ValenceI18n/t";
 
 /**

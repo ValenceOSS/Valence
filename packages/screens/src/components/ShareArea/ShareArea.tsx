@@ -17,7 +17,7 @@ import { nameSeason } from "@ValenceClient/library/nameSeason";
 import { describeShareEnding } from "@ValenceScreens/sharing/describeShareEnding";
 import type { OpenedShare } from "@ValenceClient/sharing/fetchShares";
 import type { ShareEnding } from "@ValenceContracts/schemas/Share";
-import type { ShareAreaProps } from "./ShareArea.types";
+import type { ShareAreaProps } from "@ValenceScreens/components/ShareArea/ShareArea.types";
 import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
 import { t } from "@ValenceI18n/t";
 

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { aDefinitionYaml } from "./aDefinitionYaml";
-import { createDefinitionCatalogue } from "./createDefinitionCatalogue";
-import { createMemoryDefinitionStore } from "./createMemoryDefinitionStore";
+import { aDefinitionYaml } from "@ValenceRequests/definitions/aDefinitionYaml";
+import { createDefinitionCatalogue } from "@ValenceRequests/definitions/createDefinitionCatalogue";
+import { createMemoryDefinitionStore } from "@ValenceRequests/definitions/createMemoryDefinitionStore";
 
 const SOURCE = { repository: "Prowlarr/Indexers", branch: "master", path: "definitions/v11" };
 

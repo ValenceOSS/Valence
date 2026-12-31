@@ -1,10 +1,10 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { describe, expect, it } from "vitest";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { aLibraryToImportInto } from "./aLibraryToImportInto";
-import { createImportService } from "./createImportService";
-import { serveImports } from "./serveImports";
-import { someImportServices } from "./someImportServices";
+import { aLibraryToImportInto } from "@ValenceServer/imports/aLibraryToImportInto";
+import { createImportService } from "@ValenceServer/imports/createImportService";
+import { serveImports } from "@ValenceServer/imports/serveImports";
+import { someImportServices } from "@ValenceServer/imports/someImportServices";
 
 const CONTEXT = {
   requires: () => Promise.resolve(true),

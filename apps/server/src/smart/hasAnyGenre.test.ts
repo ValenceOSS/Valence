@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mediaItem } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { hasAnyGenre } from "./hasAnyGenre";
+import { hasAnyGenre } from "@ValenceServer/smart/hasAnyGenre";
 
 const STARTING_POSTGRES_MS = 60_000;
 

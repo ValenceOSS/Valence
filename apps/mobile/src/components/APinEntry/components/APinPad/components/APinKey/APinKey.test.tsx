@@ -1,7 +1,7 @@
 import { render, userEvent } from "@testing-library/react-native";
 import * as Haptics from "expo-haptics";
 import { Text } from "react-native";
-import { APinKey } from "./APinKey";
+import { APinKey } from "@ValenceMobile/components/APinEntry/components/APinPad/components/APinKey/APinKey";
 
 describe("APinKey", () => {
   it("gives the lightest tap as it is pressed", async () => {

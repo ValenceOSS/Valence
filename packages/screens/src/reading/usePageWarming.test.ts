@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { usePageWarming } from "./usePageWarming";
+import { usePageWarming } from "@ValenceScreens/reading/usePageWarming";
 
 const asked: string[] = [];
 

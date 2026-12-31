@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countsByPanel } from "./countsByPanel";
+import { countsByPanel } from "@ValenceScreens/admin/countsByPanel";
 
 describe("countsByPanel", () => {
   it("puts each count on the page it is dealt with in, failures marked urgent", () => {

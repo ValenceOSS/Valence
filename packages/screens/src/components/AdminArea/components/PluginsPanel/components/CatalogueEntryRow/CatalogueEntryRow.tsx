@@ -1,10 +1,10 @@
-import { compareVersions } from "@ValenceSDK/package/compareVersions";
+import { gte } from "semver";
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Link } from "@ValenceLabs/core/components/Link/Link";
 import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 import { PluginLogo } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginLogo/PluginLogo";
-import type { CatalogueEntryRowProps } from "./CatalogueEntryRow.types";
+import type { CatalogueEntryRowProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/CatalogueEntryRow/CatalogueEntryRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**
@@ -16,8 +16,7 @@ import { t } from "@ValenceI18n/t";
  * @param onInstall - Told somebody wants to look at installing it.
  */
 const CatalogueEntryRow = ({ entry, isBusy, onInstall }: CatalogueEntryRowProps) => {
-  const isCurrent =
-    entry.installedVersion !== null && compareVersions(entry.installedVersion, entry.version) >= 0;
+  const isCurrent = entry.installedVersion !== null && gte(entry.installedVersion, entry.version);
 
   return (
     <ListRow

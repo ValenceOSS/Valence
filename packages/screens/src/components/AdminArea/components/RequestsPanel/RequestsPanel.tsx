@@ -17,8 +17,8 @@ import { checkRequestsNow } from "@ValenceClient/requests/fetchRequests";
 import { saidWhen } from "@ValenceClient/format/saidWhen";
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
-import { describeRequestsSolver } from "./describeRequestsSolver";
-import { describeRequestsVpn } from "./describeRequestsVpn";
+import { describeRequestsSolver } from "@ValenceScreens/components/AdminArea/components/RequestsPanel/describeRequestsSolver";
+import { describeRequestsVpn } from "@ValenceScreens/components/AdminArea/components/RequestsPanel/describeRequestsVpn";
 import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";
 
 const SOLVER_DOES = t("screens.adminArea.requestsPanel.opensSitesProtectedByCloudflareIn");

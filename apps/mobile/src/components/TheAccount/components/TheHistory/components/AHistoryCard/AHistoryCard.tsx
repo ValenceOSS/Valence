@@ -9,7 +9,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AHistoryCardProps } from "./AHistoryCard.types";
+import type { AHistoryCardProps } from "@ValenceMobile/components/TheAccount/components/TheHistory/components/AHistoryCard/AHistoryCard.types";
 import { t } from "@ValenceI18n/t";
 
 const POSTER_WIDE = 88;

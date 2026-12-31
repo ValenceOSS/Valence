@@ -4,13 +4,13 @@ import { once } from "node:events";
 import { createServer } from "node:http";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { setTimeout as wait } from "node:timers/promises";
-import { channelLogoArguments } from "./channelLogoArguments";
-import { channelPictureArguments } from "./channelPictureArguments";
-import { fakeXtreamAnswer } from "./fakeXtreamAnswer";
-import { fakeXtreamArguments } from "./fakeXtreamArguments";
-import { fakeXtreamGuide } from "./fakeXtreamGuide";
-import { fakeXtreamLineup } from "./fakeXtreamLineup";
-import type { FakeXtreamStream } from "./fakeXtreamLineup";
+import { channelLogoArguments } from "@ValenceTranscoder/xtream/channelLogoArguments";
+import { channelPictureArguments } from "@ValenceTranscoder/xtream/channelPictureArguments";
+import { fakeXtreamAnswer } from "@ValenceTranscoder/xtream/fakeXtreamAnswer";
+import { fakeXtreamArguments } from "@ValenceTranscoder/xtream/fakeXtreamArguments";
+import { fakeXtreamGuide } from "@ValenceTranscoder/xtream/fakeXtreamGuide";
+import { fakeXtreamLineup } from "@ValenceTranscoder/xtream/fakeXtreamLineup";
+import type { FakeXtreamStream } from "@ValenceTranscoder/xtream/fakeXtreamLineup";
 
 const print = (line: string): void => {
   process.stdout.write(`${line}\n`);

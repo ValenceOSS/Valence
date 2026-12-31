@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
-import { chooseBookChapters } from "./chooseBookChapters";
-import type { HeardFile } from "./chaptersAcross";
-import type { BookChapterSources } from "./chooseBookChapters";
+import { chooseBookChapters } from "@ValenceServer/chapters/chooseBookChapters";
+import type { HeardFile } from "@ValenceServer/chapters/chaptersAcross";
+import type { BookChapterSources } from "@ValenceServer/chapters/chooseBookChapters";
 
 const files = (...titles: string[]) =>
   titles.map((title) => ({ title, durationSeconds: 100, marks: [] }));

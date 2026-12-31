@@ -4,7 +4,7 @@ import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
 import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { createDatabaseCatalogueLookup } from "./createDatabaseCatalogueLookup";
+import { createDatabaseCatalogueLookup } from "@ValenceServer/requests/catalogue/createDatabaseCatalogueLookup";
 
 const STARTING_POSTGRES_MS = 60_000;
 

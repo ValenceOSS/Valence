@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scrollerAbove } from "./scrollerAbove";
+import { scrollerAbove } from "@ValenceLabs/core/functions/scrollerAbove";
 
 describe("scrollerAbove", () => {
   it("finds the nearest ancestor that scrolls", () => {

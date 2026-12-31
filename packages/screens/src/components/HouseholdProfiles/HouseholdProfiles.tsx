@@ -25,13 +25,13 @@ import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
 import { addProfile } from "@ValenceClient/profiles/addProfile";
 import type { ProfileColour, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { ProfileControlsDialog } from "./components/ProfileControlsDialog/ProfileControlsDialog";
-import { ProfileTitlesDialog } from "./components/ProfileTitlesDialog/ProfileTitlesDialog";
-import { ProfileScreenTimeDialog } from "./components/ProfileScreenTimeDialog/ProfileScreenTimeDialog";
+import { ProfileControlsDialog } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileControlsDialog/ProfileControlsDialog";
+import { ProfileTitlesDialog } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileTitlesDialog/ProfileTitlesDialog";
+import { ProfileScreenTimeDialog } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileScreenTimeDialog/ProfileScreenTimeDialog";
 import { NameDialog } from "@ValenceScreens/components/NameDialog/NameDialog";
 import { ProfilePinDialog } from "@ValenceScreens/components/ProfilePinDialog/ProfilePinDialog";
 import { ProfileRoster } from "@ValenceScreens/components/ProfileRoster/ProfileRoster";
-import type { HouseholdProfilesProps } from "./HouseholdProfiles.types";
+import type { HouseholdProfilesProps } from "@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles.types";
 import { t } from "@ValenceI18n/t";
 
 /**

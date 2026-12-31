@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { takeTurns } from "./takeTurns";
+import { takeTurns } from "@ValenceServer/monitor/takeTurns";
 
 describe("takeTurns", () => {
   it("carries straight on until the slice has run", async () => {

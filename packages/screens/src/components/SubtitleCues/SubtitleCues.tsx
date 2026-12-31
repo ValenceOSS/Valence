@@ -3,13 +3,13 @@ import { useSubtitleCues } from "@ValenceClient/playback/useSubtitleCues";
 import { arrangeSubtitleLines } from "@ValenceClient/playback/arrangeSubtitleLines";
 import { linesAt } from "@ValenceScreens/playback/linesAt";
 import { toCuePlacement } from "@ValenceScreens/playback/toCuePlacement";
-import { SubtitleLine } from "./components/SubtitleLine/SubtitleLine";
-import { pictureBox } from "./pictureBox";
-import { usePictureRatio } from "./usePictureRatio";
+import { SubtitleLine } from "@ValenceScreens/components/SubtitleCues/components/SubtitleLine/SubtitleLine";
+import { pictureBox } from "@ValenceScreens/components/SubtitleCues/pictureBox";
+import { usePictureRatio } from "@ValenceScreens/components/SubtitleCues/usePictureRatio";
 import type { CSSProperties } from "react";
 import type { SubtitleRow } from "@ValenceClient/playback/arrangeSubtitleLines";
 import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
-import type { SubtitleCuesProps } from "./SubtitleCues.types";
+import type { SubtitleCuesProps } from "@ValenceScreens/components/SubtitleCues/SubtitleCues.types";
 
 const CLEAR_OF_THE_CONTROLS = "18%";
 

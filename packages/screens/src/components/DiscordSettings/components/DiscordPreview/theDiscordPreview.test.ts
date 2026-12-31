@@ -3,7 +3,7 @@ import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPrese
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
-import { theDiscordPreview } from "./theDiscordPreview";
+import { theDiscordPreview } from "@ValenceScreens/components/DiscordSettings/components/DiscordPreview/theDiscordPreview";
 
 const NOW = 1_755_000_000_000;
 

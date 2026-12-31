@@ -18,7 +18,7 @@ import { ATrackList } from "@ValenceMobile/components/ATrackList/ATrackList";
 import { Screen } from "@ValenceMobile/components/Screen/Screen";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import type { ScreenRows } from "@ValenceMobile/components/Screen/Screen.types";
-import type { AMixProps } from "./AMix.types";
+import type { AMixProps } from "@ValenceMobile/components/AMix/AMix.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

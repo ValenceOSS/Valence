@@ -1,5 +1,5 @@
 import { Sparkline } from "@ValenceLabs/graphs/components/Sparkline/Sparkline";
-import type { CardSparklineProps } from "./CardSparkline.types";
+import type { CardSparklineProps } from "@ValenceLabs/graphs/components/CardSparkline/CardSparkline.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 
 /** A small line of how a reading has moved lately, filled softly beneath, for a stat on a card; a Sparkline sized for one. */

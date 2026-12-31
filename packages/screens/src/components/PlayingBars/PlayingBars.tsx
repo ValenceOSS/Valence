@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useMotion } from "@ValenceClient/shell/useMotion";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { PlayingBarsProps } from "./PlayingBars.types";
+import type { PlayingBarsProps } from "@ValenceScreens/components/PlayingBars/PlayingBars.types";
 
 const BARS = [{ beatMs: 520 }, { beatMs: 380 }, { beatMs: 610 }, { beatMs: 450 }] as const;
 

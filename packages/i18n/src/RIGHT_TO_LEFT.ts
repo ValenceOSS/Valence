@@ -1,4 +1,4 @@
-import type { Language } from "./LANGUAGES";
+import type { Language } from "@ValenceI18n/LANGUAGES";
 
 const RIGHT_TO_LEFT: readonly Language[] = ["ar", "he"];
 

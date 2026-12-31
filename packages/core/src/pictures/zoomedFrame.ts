@@ -1,5 +1,5 @@
-import { frameWindow } from "./frameWindow";
-import type { PictureFrame } from "./PictureFrame";
+import { frameWindow } from "@ValenceCore/pictures/frameWindow";
+import type { PictureFrame } from "@ValenceCore/pictures/PictureFrame";
 
 /**
  * Where a picture sits once it is drawn nearer or further, keeping the same point in the middle of

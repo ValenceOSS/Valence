@@ -2,7 +2,7 @@ import { profileAvatarUrl } from "@ValenceContracts/schemas/ViewerProfile";
 import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
 import { HouseholdFace } from "@ValenceScreens/components/HouseholdFace/HouseholdFace";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { AccountFaceProps } from "./AccountFace.types";
+import type { AccountFaceProps } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace.types";
 
 /**
  * Draws who an account is in the accounts list: the face its household was given, or where the

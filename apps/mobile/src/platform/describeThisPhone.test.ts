@@ -1,5 +1,5 @@
 import { Platform } from "react-native";
-import { describeThisPhone } from "./describeThisPhone";
+import { describeThisPhone } from "@ValenceMobile/platform/describeThisPhone";
 
 const device = jest.requireMock<{ deviceName: string | null; isDevice: boolean }>("expo-device");
 

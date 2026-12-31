@@ -5,7 +5,7 @@ import { forgetPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakeHeldFiles } from "@ValenceClient/testing/aFakeHeldFiles";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { KeptPlayerPage } from "./KeptPlayerPage";
+import { KeptPlayerPage } from "@ValenceScreens/components/KeptPlayerPage/KeptPlayerPage";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
 import type * as Router from "@tanstack/react-router";
 import type { VideoPlayerProps } from "@ValenceScreens/components/VideoPlayer/VideoPlayer.types";

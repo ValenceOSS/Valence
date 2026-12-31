@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readGrantedPermission } from "./readGrantedPermission";
+import { readGrantedPermission } from "@ValenceServer/auth/readGrantedPermission";
 
 describe("readGrantedPermission", () => {
   it("reads Valence’s own permissions and plugin nodes", () => {

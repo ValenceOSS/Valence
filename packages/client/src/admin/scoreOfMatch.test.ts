@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scoreOfMatch } from "./scoreOfMatch";
+import { scoreOfMatch } from "@ValenceClient/admin/scoreOfMatch";
 
 describe("scoreOfMatch", () => {
   it("scores the same name and year as a perfect fit, however it is written", () => {

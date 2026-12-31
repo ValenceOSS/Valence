@@ -1,8 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { giveUpUpload } from "./giveUpUpload";
-import { readUnfinishedUploads, rememberUnfinishedUpload } from "./unfinishedUploads";
+import { giveUpUpload } from "@ValenceClient/library/giveUpUpload";
+import {
+  readUnfinishedUploads,
+  rememberUnfinishedUpload,
+} from "@ValenceClient/library/unfinishedUploads";
 
 const UPLOAD = {
   key: "a",

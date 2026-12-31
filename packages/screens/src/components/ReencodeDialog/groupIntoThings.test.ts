@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import { groupIntoThings } from "./groupIntoThings";
+import { groupIntoThings } from "@ValenceScreens/components/ReencodeDialog/groupIntoThings";
 
 const GIGABYTE = 1024 ** 3;
 

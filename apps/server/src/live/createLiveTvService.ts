@@ -1,5 +1,5 @@
-import { guideOffsetOf } from "./guideOffsetOf";
-import { guideOffsetKeyOf } from "./guideOffsetKeyOf";
+import { guideOffsetOf } from "@ValenceServer/live/guideOffsetOf";
+import { guideOffsetKeyOf } from "@ValenceServer/live/guideOffsetKeyOf";
 import { addToGroup } from "@ValenceCore/functions/addToGroup";
 import { randomUUID } from "node:crypto";
 import {
@@ -7,31 +7,31 @@ import {
   MOST_PLAYLIST_BYTES,
   PageAddressSchema,
 } from "@ValenceContracts/schemas/LiveTv";
-import { checkChannel } from "./checkChannel";
-import { isLocalWebAddress } from "./isLocalWebAddress";
-import type { Resolve } from "./isPublicWebAddress";
-import { checkEmbed } from "./checkEmbed";
+import { checkChannel } from "@ValenceServer/live/checkChannel";
+import { isLocalWebAddress } from "@ValenceServer/live/isLocalWebAddress";
+import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
+import { checkEmbed } from "@ValenceServer/live/checkEmbed";
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { Message } from "@ValenceI18n/MessageSchema";
-import { isHlsPlaylist } from "./isHlsPlaylist";
-import { liveChannelIdOf } from "./liveChannelIdOf";
-import { likelyRegionOf } from "./likelyRegionOf";
-import { matchGuideIds } from "./matchGuideIds";
-import { parseM3u } from "./parseM3u";
-import { parseXmltv } from "./parseXmltv";
-import { readRemoteText } from "./readRemoteText";
-import { readTunerLineup } from "./readTunerLineup";
-import { readXtreamAccount } from "./readXtreamAccount";
-import { readXtreamLineup } from "./readXtreamLineup";
-import { readXtreamRecordings } from "./readXtreamRecordings";
-import { xtreamClockOf } from "./xtreamClockOf";
-import { xtreamApiAddressOf } from "./xtreamApiAddressOf";
-import { xtreamCategoriesOf } from "./xtreamCategoriesOf";
-import { xtreamChannelKeyOf } from "./xtreamChannelKeyOf";
-import { xtreamChannelsOf } from "./xtreamChannelsOf";
-import { xtreamServerOf } from "./xtreamServerOf";
-import { xtreamRecordingAddressOf } from "./xtreamRecordingAddressOf";
-import { UPLOADED_LOGO } from "./UPLOADED_LOGO";
+import { isHlsPlaylist } from "@ValenceServer/live/isHlsPlaylist";
+import { liveChannelIdOf } from "@ValenceServer/live/liveChannelIdOf";
+import { likelyRegionOf } from "@ValenceServer/live/likelyRegionOf";
+import { matchGuideIds } from "@ValenceServer/live/matchGuideIds";
+import { parseM3u } from "@ValenceServer/live/parseM3u";
+import { parseXmltv } from "@ValenceServer/live/parseXmltv";
+import { readRemoteText } from "@ValenceServer/live/readRemoteText";
+import { readTunerLineup } from "@ValenceServer/live/readTunerLineup";
+import { readXtreamAccount } from "@ValenceServer/live/readXtreamAccount";
+import { readXtreamLineup } from "@ValenceServer/live/readXtreamLineup";
+import { readXtreamRecordings } from "@ValenceServer/live/readXtreamRecordings";
+import { xtreamClockOf } from "@ValenceServer/live/xtreamClockOf";
+import { xtreamApiAddressOf } from "@ValenceServer/live/xtreamApiAddressOf";
+import { xtreamCategoriesOf } from "@ValenceServer/live/xtreamCategoriesOf";
+import { xtreamChannelKeyOf } from "@ValenceServer/live/xtreamChannelKeyOf";
+import { xtreamChannelsOf } from "@ValenceServer/live/xtreamChannelsOf";
+import { xtreamServerOf } from "@ValenceServer/live/xtreamServerOf";
+import { xtreamRecordingAddressOf } from "@ValenceServer/live/xtreamRecordingAddressOf";
+import { UPLOADED_LOGO } from "@ValenceServer/live/UPLOADED_LOGO";
 import type {
   LiveHealth,
   LiveSource,
@@ -39,11 +39,15 @@ import type {
   XtreamCategories,
   XtreamLogin,
 } from "@ValenceContracts/schemas/LiveTv";
-import type { LiveRoutes } from "./createLiveRoutes";
-import type { LiveTvService } from "./LiveTvService";
-import type { LiveTvStore, StoredLiveChannel, StoredLiveSource } from "./LiveTvStore";
-import type { ParsedChannel } from "./ParsedChannel";
-import type { XtreamSettings } from "./XtreamSettings";
+import type { LiveRoutes } from "@ValenceServer/live/createLiveRoutes";
+import type { LiveTvService } from "@ValenceServer/live/LiveTvService";
+import type {
+  LiveTvStore,
+  StoredLiveChannel,
+  StoredLiveSource,
+} from "@ValenceServer/live/LiveTvStore";
+import type { ParsedChannel } from "@ValenceServer/live/ParsedChannel";
+import type { XtreamSettings } from "@ValenceServer/live/XtreamSettings";
 
 const MOST_GUIDE_BYTES = 300 * 1024 * 1024;
 

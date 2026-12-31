@@ -1,4 +1,4 @@
-import type { TasteVector } from "./TasteVector";
+import type { TasteVector } from "@ValenceServer/taste/TasteVector";
 
 /**
  * Scales a sparse vector to unit length, leaving an empty or all-zero one empty.

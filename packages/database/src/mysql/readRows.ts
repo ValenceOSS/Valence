@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { SQL } from "drizzle-orm";
-import type { AnyDatabase } from "./AnyDatabase";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
 
 /**
  * Runs a query written by hand and reads its rows through a schema, since each driver hands them

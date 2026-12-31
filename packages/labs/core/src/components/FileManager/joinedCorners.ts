@@ -1,5 +1,5 @@
-import type { FileEntry } from "./FileManager.types";
-import type { FileEntryProps } from "./FileView.types";
+import type { FileEntry } from "@ValenceLabs/core/components/FileManager/FileManager.types";
+import type { FileEntryProps } from "@ValenceLabs/core/components/FileManager/FileView.types";
 
 /**
  * The corners a selected line squares off so that a run of selected lines reads as one block:

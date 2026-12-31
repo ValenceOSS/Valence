@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { resolveHex } from "./resolveHex";
+import { resolveHex } from "@ValenceLabsSite/lab/resolveHex";
 
 const computed = (color: string) => {
   const style = document.createElement("span").style;

@@ -1,6 +1,6 @@
 import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 import { t } from "@ValenceI18n/t";
-import type { SignInRowsProps } from "./SignInRows.types";
+import type { SignInRowsProps } from "@ValenceScreens/components/AccountArea/components/SignInRows/SignInRows.types";
 
 /**
  * The username and email an account signs in with, to read but not to change, since only an

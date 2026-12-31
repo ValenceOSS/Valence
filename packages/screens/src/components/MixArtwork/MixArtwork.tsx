@@ -7,7 +7,7 @@ import { useMixFaces } from "@ValenceScreens/music/useMixFaces";
 import { useCardInks } from "@ValenceScreens/music/useCardInks";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { artworkColourOf } from "@ValenceScreens/library/artworkColourOf";
-import type { MixArtworkProps } from "./MixArtwork.types";
+import type { MixArtworkProps } from "@ValenceScreens/components/MixArtwork/MixArtwork.types";
 import { t } from "@ValenceI18n/t";
 
 const FRAME =

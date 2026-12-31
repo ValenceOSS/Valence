@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { readArtistAliases } from "./readArtistAliases";
+import { readArtistAliases } from "@ValenceClient/admin/readArtistAliases";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { RailCardPress } from "./RailCardPress";
+import { RailCardPress } from "@ValenceScreens/components/RailCard/components/RailCardPress/RailCardPress";
 
 describe("RailCardPress", () => {
   it("is a link where the card has an address, and still tells its caller", async () => {

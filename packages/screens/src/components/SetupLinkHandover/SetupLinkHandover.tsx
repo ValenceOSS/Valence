@@ -4,7 +4,7 @@ import { QrCode } from "@ValenceLabs/core/components/QrCode/QrCode";
 import { CopyableAddress } from "@ValenceScreens/components/CopyableAddress/CopyableAddress";
 import { saidWhen } from "@ValenceClient/format/saidWhen";
 import { t } from "@ValenceI18n/t";
-import type { SetupLinkHandoverProps } from "./SetupLinkHandover.types";
+import type { SetupLinkHandoverProps } from "@ValenceScreens/components/SetupLinkHandover/SetupLinkHandover.types";
 
 /**
  * Hands a setup link over: as a code to scan, as an address to copy, and, where the server sends

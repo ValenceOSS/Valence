@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { RailCardArt } from "./RailCardArt";
+import { RailCardArt } from "@ValenceScreens/components/RailCard/components/RailCardArt/RailCardArt";
 
 describe("RailCardArt", () => {
   it("rests as its picture, named with what is new about it", async () => {

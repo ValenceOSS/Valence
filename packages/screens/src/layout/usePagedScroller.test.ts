@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { usePagedScroller } from "./usePagedScroller";
+import { usePagedScroller } from "@ValenceScreens/layout/usePagedScroller";
 
 /**
  * jsdom lays nothing out and scrolls nothing, so a row has to be described: how wide it looks, how

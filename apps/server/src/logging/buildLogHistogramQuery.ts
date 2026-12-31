@@ -2,9 +2,9 @@ import { sql } from "drizzle-orm";
 import { epochMilliseconds } from "@ValenceDatabase/epochMilliseconds";
 import { floorDivided } from "@ValenceDatabase/floorDivided";
 import { logRecord } from "#dialect/Schema";
-import { logFilterFor } from "./logFilterFor";
+import { logFilterFor } from "@ValenceServer/logging/logFilterFor";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { LogFilters } from "./logFilterFor";
+import type { LogFilters } from "@ValenceServer/logging/logFilterFor";
 
 /**
  * Builds the query that counts how many events there were at each level in each stretch of time,

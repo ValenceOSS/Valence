@@ -1,6 +1,6 @@
 import type { TabNavChoices } from "@ValenceLabs/core/components/Tabs/Tabs.types";
 import type { ReactNode } from "react";
-import type { ShellHistoryProps } from "./components/ShellHistory/ShellHistory.types";
+import type { ShellHistoryProps } from "@ValenceScreens/components/AppShell/components/ShellHistory/ShellHistory.types";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 const BROWSE_SECTIONS = [

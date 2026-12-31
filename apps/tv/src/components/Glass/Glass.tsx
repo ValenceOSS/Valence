@@ -1,7 +1,7 @@
 import { Platform } from "react-native";
 import { requireNativeView } from "expo";
 import { FlatGlass } from "@ValenceTv/components/Glass/components/FlatGlass/FlatGlass";
-import type { GlassProps } from "./Glass.types";
+import type { GlassProps } from "@ValenceTv/components/Glass/Glass.types";
 
 const NativeGlass = requireNativeView<GlassProps>("ValenceGlass");
 

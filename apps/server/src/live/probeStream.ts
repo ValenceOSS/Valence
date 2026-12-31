@@ -1,4 +1,4 @@
-import { headersFor } from "./headersFor";
+import { headersFor } from "@ValenceServer/live/headersFor";
 
 const PROBES_FOR_MS = 10_000;
 

@@ -1,6 +1,6 @@
 import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
-import type { OnScreenPersonProps } from "./OnScreenPerson.types";
+import type { OnScreenPersonProps } from "@ValenceScreens/components/VideoPlayer/components/OnScreenPerson/OnScreenPerson.types";
 
 /**
  * Somebody in the scene, over the film: their face, their name and who they play, opening their

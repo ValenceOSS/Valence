@@ -21,17 +21,20 @@ import { GridSizeChooser } from "@ValenceScreens/components/GridSizeChooser/Grid
 import { readGridSize, saveGridSize } from "@ValenceScreens/library/gridSizePreference";
 import { useLibraryFilters } from "@ValenceClient/library/useLibraryFilters";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import type { SearchAreaProps, SearchKind } from "./SearchArea.types";
+import type {
+  SearchAreaProps,
+  SearchKind,
+} from "@ValenceScreens/components/SearchArea/SearchArea.types";
 import { bookQueries } from "@ValenceClient/query/bookQueries";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { AlbumShelf } from "@ValenceScreens/components/AlbumShelf/AlbumShelf";
 import { ArtistShelf } from "@ValenceScreens/components/ArtistShelf/ArtistShelf";
 import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
-import { RequestableResults } from "./components/RequestableResults/RequestableResults";
+import { RequestableResults } from "@ValenceScreens/components/SearchArea/components/RequestableResults/RequestableResults";
 import { useDiscoverSearch } from "@ValenceClient/requests/useDiscoverSearch";
 import type { DiscoverKind } from "@ValenceScreens/components/RequestsPage/components/DiscoverResults/DiscoverResults.types";
-import { ResultsSection } from "./components/ResultsSection/ResultsSection";
-import { SearchSkeletons } from "./components/SearchSkeletons/SearchSkeletons";
+import { ResultsSection } from "@ValenceScreens/components/SearchArea/components/ResultsSection/ResultsSection";
+import { SearchSkeletons } from "@ValenceScreens/components/SearchArea/components/SearchSkeletons/SearchSkeletons";
 import { AppliedFilters } from "@ValenceLabs/core/components/AppliedFilters/AppliedFilters";
 import { FilterSplit } from "@ValenceLabs/core/components/FilterSplit/FilterSplit";
 import { t } from "@ValenceI18n/t";

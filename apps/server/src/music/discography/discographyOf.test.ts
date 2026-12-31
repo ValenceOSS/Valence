@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { releaseGroupCoverUrl } from "@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl";
-import { discographyOf } from "./discographyOf";
+import { discographyOf } from "@ValenceServer/music/discography/discographyOf";
 import type { CatalogueAlbum } from "@ValenceContracts/schemas/MediaRequest";
 
 const GROUP_A = "0b9a8a1c-1b2c-4d3e-8f4a-5b6c7d8e9f01";

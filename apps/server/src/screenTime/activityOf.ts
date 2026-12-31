@@ -1,7 +1,7 @@
 import type { MusicNowPlaying } from "@ValenceContracts/schemas/MusicRemote";
 import type { NowListening, NowReading } from "@ValenceContracts/schemas/BookRemote";
 import type { PresenceEntry } from "@ValenceServer/presence/PresenceService";
-import type { Activity } from "./Activity";
+import type { Activity } from "@ValenceServer/screenTime/Activity";
 
 type DeviceReaders = {
   musicOn: (clientId: string) => MusicNowPlaying | null;

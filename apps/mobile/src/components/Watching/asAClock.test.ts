@@ -1,4 +1,4 @@
-import { asAClock } from "./asAClock";
+import { asAClock } from "@ValenceMobile/components/Watching/asAClock";
 
 describe("asAClock", () => {
   it("says minutes and seconds for anything under an hour", () => {

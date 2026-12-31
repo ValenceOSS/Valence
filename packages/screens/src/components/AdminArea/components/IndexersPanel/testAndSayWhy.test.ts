@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { testAndSayWhy } from "./testAndSayWhy";
+import { testAndSayWhy } from "@ValenceScreens/components/AdminArea/components/IndexersPanel/testAndSayWhy";
 import type * as Indexers from "@ValenceClient/requests/fetchIndexers";
 
 const testIndexer = vi.fn<typeof Indexers.testIndexer>();

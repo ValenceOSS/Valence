@@ -2,7 +2,7 @@ import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { DitherSparkline } from "@ValenceLabs/graphs/components/DitherSparkline/DitherSparkline";
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
-import type { StatStripProps } from "./StatStrip.types";
+import type { StatStripProps } from "@ValenceScreens/components/AdminArea/components/StatStrip/StatStrip.types";
 import { t } from "@ValenceI18n/t";
 
 const COLUMN_CLASSES: Record<number, string> = {

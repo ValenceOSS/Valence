@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameBookStatus } from "./nameBookStatus";
+import { nameBookStatus } from "@ValenceScreens/books/nameBookStatus";
 
 describe("nameBookStatus", () => {
   it("calls a book read to the end read, and one heard to the end finished", () => {

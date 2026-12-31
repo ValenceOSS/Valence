@@ -8,7 +8,7 @@ import { TextField } from "@ValenceMobile/components/TextField/TextField";
 import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
-import type { TheSearchBoxProps } from "./TheSearchBox.types";
+import type { TheSearchBoxProps } from "@ValenceMobile/components/TheSearch/components/TheSearchBox/TheSearchBox.types";
 import { t } from "@ValenceI18n/t";
 
 const HOLD_STILL_FOR = 250;

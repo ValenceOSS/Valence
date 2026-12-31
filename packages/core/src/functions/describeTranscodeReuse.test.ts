@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTranscodeReuse } from "./describeTranscodeReuse";
+import { describeTranscodeReuse } from "@ValenceCore/functions/describeTranscodeReuse";
 
 describe("describeTranscodeReuse", () => {
   it("says a part-finished directory was resumed rather than started again", () => {

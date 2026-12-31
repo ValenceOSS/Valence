@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asALinkedServerReadsIt } from "./asALinkedServerReadsIt";
+import { asALinkedServerReadsIt } from "@ValenceServer/linking/asALinkedServerReadsIt";
 import type { FederationActivity } from "@ValenceContracts/schemas/LinkSharing";
 
 const ENTRY: FederationActivity = {

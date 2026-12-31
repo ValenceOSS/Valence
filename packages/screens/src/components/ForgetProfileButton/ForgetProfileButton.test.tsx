@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
-import { ForgetProfileButton } from "./ForgetProfileButton";
+import { ForgetProfileButton } from "@ValenceScreens/components/ForgetProfileButton/ForgetProfileButton";
 
 const removeProfile = vi.hoisted(() => vi.fn<(profileId: string) => Promise<boolean>>());
 

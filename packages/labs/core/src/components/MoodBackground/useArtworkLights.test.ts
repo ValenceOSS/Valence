@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useArtworkLights } from "./useArtworkLights";
+import { useArtworkLights } from "@ValenceLabs/core/components/MoodBackground/useArtworkLights";
 
 const decodeWith = (outcome: Promise<void>) => {
   const decode = vi.fn(() => outcome);

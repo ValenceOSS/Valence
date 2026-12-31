@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { MediaKindSchema } from "./MediaKind";
-import { MusicTrackSchema } from "./Music";
-import { SongRulesSchema } from "./SmartRules";
+import { MediaKindSchema } from "@ValenceContracts/schemas/MediaKind";
+import { MusicTrackSchema } from "@ValenceContracts/schemas/Music";
+import { SongRulesSchema } from "@ValenceContracts/schemas/SmartRules";
 
 const PlaylistOwnerSchema = z.object({
   profileId: z.string().uuid(),

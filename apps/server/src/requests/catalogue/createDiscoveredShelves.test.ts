@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { NO_DISCOVERY } from "@ValenceServer/requests/catalogue/NO_DISCOVERY";
 import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
-import { createDiscoveredShelves } from "./createDiscoveredShelves";
+import { createDiscoveredShelves } from "@ValenceServer/requests/catalogue/createDiscoveredShelves";
 
 const aMatch = (title: string) => ({
   externalId: title,

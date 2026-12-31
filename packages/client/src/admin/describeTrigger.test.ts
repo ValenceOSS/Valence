@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTrigger } from "./describeTrigger";
+import { describeTrigger } from "@ValenceClient/admin/describeTrigger";
 describe("describeTrigger", () => {
   it("says when a job runs at startup", () => {
     expect(describeTrigger({ kind: "startup" })).toBe("On application startup");

@@ -8,7 +8,7 @@ import {
   heartbeatPlaybackSession,
   sendPresenceHeartbeat,
   describeWhy,
-} from "./startPlaybackSession";
+} from "@ValenceClient/playback/startPlaybackSession";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { PlaybackPlan, Reason } from "@ValenceContracts/schemas/PlaybackPlan";
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";

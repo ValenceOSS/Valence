@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { formatCalendarDate } from "@ValenceCore/functions/formatCalendarDate";
 import { localDayOf } from "@ValenceCore/functions/localDayOf";
-import { DateField } from "./DateField";
+import { DateField } from "@ValenceScreens/components/DateField/DateField";
 
 describe("DateField", () => {
   it("shows the date it holds, or what to show while it holds none", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { databaseConnectionOf } from "./databaseConnectionOf";
+import { databaseConnectionOf } from "@ValenceDatabase/databaseConnectionOf";
 
 describe("databaseConnectionOf", () => {
   it("reads the size of the pool and how its connections are encrypted", () => {

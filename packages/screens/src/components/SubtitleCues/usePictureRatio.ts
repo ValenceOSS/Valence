@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { RefObject } from "react";
-import type { PictureSize } from "./SubtitleCues.types";
+import type { PictureSize } from "@ValenceScreens/components/SubtitleCues/SubtitleCues.types";
 
 /**
  * The shape of the picture a video is showing, as its width over its height.

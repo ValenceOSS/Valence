@@ -12,7 +12,7 @@ import { RailCardRest } from "@ValenceScreens/components/RailCard/components/Rai
 import { audibleBookIdOf } from "@ValenceContracts/functions/audibleBookIdOf";
 import { useAudiobookWishes } from "@ValenceScreens/books/useAudiobookWishes";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
-import type { DiscoveredAudiobookTileProps } from "./DiscoveredAudiobookTile.types";
+import type { DiscoveredAudiobookTileProps } from "@ValenceScreens/components/DiscoveredAudiobookTile/DiscoveredAudiobookTile.types";
 import { t } from "@ValenceI18n/t";
 
 /**

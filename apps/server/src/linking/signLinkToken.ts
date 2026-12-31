@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { importJWK, SignJWT } from "jose";
-import { LINK_TOKEN_SECONDS } from "./LINK_TOKEN_SECONDS";
-import { boundRouteOf } from "./boundRouteOf";
-import type { LinkTokenPerson } from "./LinkTokenPerson";
+import { LINK_TOKEN_SECONDS } from "@ValenceServer/linking/LINK_TOKEN_SECONDS";
+import { boundRouteOf } from "@ValenceServer/linking/boundRouteOf";
+import type { LinkTokenPerson } from "@ValenceServer/linking/LinkTokenPerson";
 
 type LinkTokenClaims = {
   from: string;

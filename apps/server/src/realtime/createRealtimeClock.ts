@@ -1,4 +1,4 @@
-import type { Cancel, Schedule } from "./createCoalescer";
+import type { Cancel, Schedule } from "@ValenceServer/realtime/createCoalescer";
 
 /**
  * The waiting the realtime pieces do, expressed as the one thing they need from a clock. Everything

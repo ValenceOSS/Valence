@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextEpisodeOfferAt } from "./nextEpisodeOfferAt";
+import { nextEpisodeOfferAt } from "@ValenceClient/playback/nextEpisodeOfferAt";
 import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 
 const credits = (startSeconds: number, endSeconds: number): MediaSegment => ({

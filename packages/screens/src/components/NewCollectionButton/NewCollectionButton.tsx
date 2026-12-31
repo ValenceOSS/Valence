@@ -6,7 +6,7 @@ import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
 import { CollectionEditDialog } from "@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog";
 import type { TitleRules } from "@ValenceContracts/schemas/SmartRules";
-import type { NewCollectionButtonProps } from "./NewCollectionButton.types";
+import type { NewCollectionButtonProps } from "@ValenceScreens/components/NewCollectionButton/NewCollectionButton.types";
 import { t } from "@ValenceI18n/t";
 
 const FILMS: TitleRules = { holds: "films", rules: [], order: "added", limit: null };

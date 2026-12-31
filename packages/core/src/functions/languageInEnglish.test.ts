@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { languageInEnglish } from "./languageInEnglish";
+import { languageInEnglish } from "@ValenceCore/functions/languageInEnglish";
 
 describe("languageInEnglish", () => {
   it("names a language in English", () => {

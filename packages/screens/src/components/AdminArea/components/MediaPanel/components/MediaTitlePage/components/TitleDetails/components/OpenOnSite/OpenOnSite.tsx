@@ -1,7 +1,7 @@
 import { ArrowUpRight as ArrowUpRightIcon } from "@keyline-icons/react/fill";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { Link } from "@ValenceLabs/core/components/Link/Link";
-import type { OpenOnSiteProps } from "./OpenOnSite.types";
+import type { OpenOnSiteProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/OpenOnSite/OpenOnSite.types";
 
 /**
  * A small arrow that opens the page of one of a title's ids on the site it belongs to, small enough

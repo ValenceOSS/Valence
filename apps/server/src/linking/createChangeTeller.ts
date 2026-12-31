@@ -1,7 +1,7 @@
-import type { LinkService } from "./LinkService";
-import type { LinkSharingStore } from "./LinkSharingStore";
-import type { LinkStore } from "./LinkStore";
-import type { PeerClient } from "./createPeerClient";
+import type { LinkService } from "@ValenceServer/linking/LinkService";
+import type { LinkSharingStore } from "@ValenceServer/linking/LinkSharingStore";
+import type { LinkStore } from "@ValenceServer/linking/LinkStore";
+import type { PeerClient } from "@ValenceServer/linking/createPeerClient";
 
 type LinkedChange = { libraryId?: string; serverId?: string };
 

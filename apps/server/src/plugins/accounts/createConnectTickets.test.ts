@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createConnectTickets } from "./createConnectTickets";
+import { createConnectTickets } from "@ValenceServer/plugins/accounts/createConnectTickets";
 
 const TICKET = {
   accountId: "account-1",

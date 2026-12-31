@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { DroppedEntry } from "./FileInput.types";
-import { filesOf } from "./filesOf";
+import type { DroppedEntry } from "@ValenceLabs/core/components/FileInput/FileInput.types";
+import { filesOf } from "@ValenceLabs/core/components/FileInput/filesOf";
 
 const file = (name: string) => new File(["x"], name);
 

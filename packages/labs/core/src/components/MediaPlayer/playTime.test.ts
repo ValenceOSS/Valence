@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { playTime } from "./playTime";
+import { playTime } from "@ValenceLabs/core/components/MediaPlayer/playTime";
 
 describe("playTime", () => {
   it("writes minutes and seconds, and hours past the hour", () => {

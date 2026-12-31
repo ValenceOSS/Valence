@@ -5,7 +5,7 @@ import { forgetPlatform } from "@ValenceClient/platform/installPlatform";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
-import { KeptTile } from "./KeptTile";
+import { KeptTile } from "@ValenceScreens/components/OfflineShelf/components/KeptTile/KeptTile";
 
 const aFile = (over: Partial<HeldFile> = {}): HeldFile => ({
   downloadId: "00000000-0000-4000-8000-000000000001",

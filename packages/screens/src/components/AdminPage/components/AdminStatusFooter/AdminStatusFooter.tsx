@@ -7,7 +7,7 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { t } from "@ValenceI18n/t";
 import { AccelerationNote } from "@ValenceScreens/components/AdminPage/components/AccelerationNote/AccelerationNote";
-import type { AdminStatusFooterProps } from "./AdminStatusFooter.types";
+import type { AdminStatusFooterProps } from "@ValenceScreens/components/AdminPage/components/AdminStatusFooter/AdminStatusFooter.types";
 
 const PILL_LOOKS = {
   quiet: "border-success/25 bg-success/10 text-success",

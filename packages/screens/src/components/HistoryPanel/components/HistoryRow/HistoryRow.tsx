@@ -8,7 +8,7 @@ import { Play as PlayIcon } from "@keyline-icons/react/fill";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/FramedPicture";
 import { t } from "@ValenceI18n/t";
-import type { HistoryRowProps } from "./HistoryRow.types";
+import type { HistoryRowProps } from "@ValenceScreens/components/HistoryPanel/components/HistoryRow/HistoryRow.types";
 
 const POSTER_ASPECT = 2 / 3;
 

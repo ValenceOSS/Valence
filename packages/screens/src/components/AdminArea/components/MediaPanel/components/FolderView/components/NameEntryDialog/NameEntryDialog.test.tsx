@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { NameEntryDialog } from "./NameEntryDialog";
+import { NameEntryDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/NameEntryDialog/NameEntryDialog";
 
 /**
  * Draws the dialog open, asking to rename a file.

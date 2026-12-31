@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { createInertJobQueue } from "@ValenceServer/jobs/createInertJobQueue";
-import { createDatabaseMaintenanceService } from "./createDatabaseMaintenanceService";
+import { createDatabaseMaintenanceService } from "@ValenceServer/maintenance/createDatabaseMaintenanceService";
 
 describe("createDatabaseMaintenanceService", () => {
   it("queues the job under its own kind as a singleton key", async () => {

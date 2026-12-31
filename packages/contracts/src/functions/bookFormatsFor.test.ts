@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookFormatsFor } from "./bookFormatsFor";
+import { bookFormatsFor } from "@ValenceContracts/functions/bookFormatsFor";
 
 describe("bookFormatsFor", () => {
   it("keeps the formats asked for that the library holds", () => {

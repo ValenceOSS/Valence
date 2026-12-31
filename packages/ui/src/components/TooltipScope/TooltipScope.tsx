@@ -1,6 +1,6 @@
 import * as RadixTooltip from "@radix-ui/react-tooltip";
 import { tooltipScopeContext } from "@ValenceUI/tooltipScopeContext";
-import type { TooltipScopeProps } from "./TooltipScope.types";
+import type { TooltipScopeProps } from "@ValenceUI/TooltipScope.types";
 
 const SKIP_DELAY_MILLISECONDS = 300;
 

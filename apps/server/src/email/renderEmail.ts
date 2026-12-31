@@ -1,6 +1,6 @@
 import { t } from "@ValenceI18n/t";
 import { escapeHtml } from "@ValenceServer/text/escapeHtml";
-import type { EmailContent, RenderedEmail } from "./EmailContent";
+import type { EmailContent, RenderedEmail } from "@ValenceServer/email/EmailContent";
 
 const PARAGRAPH_STYLE = "margin: 0 0 16px; line-height: 1.5";
 

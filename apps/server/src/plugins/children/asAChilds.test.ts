@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PluginEvent } from "@ValenceSDK/host/PluginDefinition";
-import { asAChilds } from "./asAChilds";
+import { asAChilds } from "@ValenceServer/plugins/children/asAChilds";
 
 const PAUSED: PluginEvent = {
   topic: "playback.paused",

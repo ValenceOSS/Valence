@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { thePageScroller } from "./thePageScroller";
+import { thePageScroller } from "@ValenceLabs/core/functions/thePageScroller";
 
 afterEach(() => {
   delete document.documentElement.dataset["valenceScroller"];

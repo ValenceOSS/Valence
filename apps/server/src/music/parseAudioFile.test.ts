@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseFile } from "music-metadata";
 import { describe, expect, it } from "vitest";
-import { parseAudioFile } from "./parseAudioFile";
+import { parseAudioFile } from "@ValenceServer/music/parseAudioFile";
 import { aFlacFile } from "@ValenceCore/testing/aFlacFile";
 
 /**

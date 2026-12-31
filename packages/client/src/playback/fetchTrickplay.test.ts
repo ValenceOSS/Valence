@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchTrickplay, parseTrickplayIndex, thumbnailAt, readTimestamp } from "./fetchTrickplay";
+import {
+  fetchTrickplay,
+  parseTrickplayIndex,
+  thumbnailAt,
+  readTimestamp,
+} from "@ValenceClient/playback/fetchTrickplay";
 
 const INDEX_URL = "/api/playback/trickplay/thumbs/thumbnails.vtt";
 

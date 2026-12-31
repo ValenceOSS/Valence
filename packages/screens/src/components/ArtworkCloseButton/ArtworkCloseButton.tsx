@@ -1,7 +1,7 @@
 import { X as XIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { t } from "@ValenceI18n/t";
-import type { ArtworkCloseButtonProps } from "./ArtworkCloseButton.types";
+import type { ArtworkCloseButtonProps } from "@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton.types";
 
 /**
  * Closes a title's dialog from the top of its artwork, as a glass button over the picture.

@@ -1,6 +1,6 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { AccountFace } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace";
-import type { AskerFaceProps } from "./AskerFace.types";
+import type { AskerFaceProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/AskerStrip/components/AskerFace/AskerFace.types";
 
 /**
  * The face of somebody who asked for a title: their account's, or their initial where they have no

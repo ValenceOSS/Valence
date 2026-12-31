@@ -8,7 +8,7 @@ import { nameTheMonth } from "@ValenceClient/calendar/nameTheMonth";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { CalendarDayGrid } from "@ValenceScreens/components/DayPickerPanel/components/CalendarDayGrid/CalendarDayGrid";
 import { t } from "@ValenceI18n/t";
-import type { DayPickerPanelProps } from "./DayPickerPanel.types";
+import type { DayPickerPanelProps } from "@ValenceScreens/components/DayPickerPanel/DayPickerPanel.types";
 
 /**
  * A month to pick a day from, named across its top and turned a month at a time, opening on the

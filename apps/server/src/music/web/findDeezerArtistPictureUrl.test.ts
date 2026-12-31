@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { findDeezerArtistPictureUrl } from "./findDeezerArtistPictureUrl";
+import { findDeezerArtistPictureUrl } from "@ValenceServer/music/web/findDeezerArtistPictureUrl";
 
 describe("findDeezerArtistPictureUrl", () => {
   it("takes the photograph of the artist whose name is the one asked for", async () => {

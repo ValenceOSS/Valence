@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Heart } from "@keyline-icons/react";
 import { describe, expect, it, vi } from "vitest";
-import { Toggle } from "./Toggle";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
 
 describe("Toggle", () => {
   it("presses on and off", async () => {

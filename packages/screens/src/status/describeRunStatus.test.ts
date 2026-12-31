@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeRunStatus } from "./describeRunStatus";
+import { describeRunStatus } from "@ValenceScreens/status/describeRunStatus";
 
 describe("describeRunStatus", () => {
   it("says done for a run that finished without issues", () => {

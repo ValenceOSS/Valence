@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameOfChapter } from "./nameOfChapter";
+import { nameOfChapter } from "@ValenceClient/playback/nameOfChapter";
 
 describe("nameOfChapter", () => {
   it("uses the name the file gives", () => {

@@ -1,7 +1,7 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { nameTheDay } from "@ValenceClient/calendar/nameTheDay";
 import { nameTheMonth } from "@ValenceClient/calendar/nameTheMonth";
-import { ACalendarDaySheet } from "./ACalendarDaySheet";
+import { ACalendarDaySheet } from "@ValenceMobile/components/TheCalendar/components/ACalendarDaySheet/ACalendarDaySheet";
 
 const TODAY = "2026-10-02";
 

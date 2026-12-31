@@ -11,7 +11,7 @@ import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 import { describeTimeLeft } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { ArrQueueItem } from "@ValenceContracts/schemas/ArrApp";
-import type { ArrQueueTableProps } from "./ArrQueueTable.types";
+import type { ArrQueueTableProps } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/ArrQueueTable/ArrQueueTable.types";
 
 /**
  * What each connected Radarr, Sonarr and Lidarr has downloading, read-only beside Valence's own

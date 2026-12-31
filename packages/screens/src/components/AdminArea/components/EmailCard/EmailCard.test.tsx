@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { EmailCard } from "./EmailCard";
+import { EmailCard } from "@ValenceScreens/components/AdminArea/components/EmailCard/EmailCard";
 import type {
   EmailSetup,
   EmailSetupChange,

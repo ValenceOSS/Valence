@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { notificationQueries } from "./notificationQueries";
+import { notificationQueries } from "@ValenceClient/query/notificationQueries";
 
 const fetchNotifications = vi.hoisted(() => vi.fn());
 const fetchNotificationSettings = vi.hoisted(() => vi.fn());

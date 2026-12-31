@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isEligibleForMultiVersion } from "./isEligibleForMultiVersion";
+import { isEligibleForMultiVersion } from "@ValenceServer/library/naming/isEligibleForMultiVersion";
 
 const CASES: [string, string, boolean][] = [
   ["Heat (1995)", "Heat (1995)", true],

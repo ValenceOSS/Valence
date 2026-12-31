@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeRoles } from "./placeRoles";
+import { placeRoles } from "@ValenceServer/auth/placeRoles";
 
 const ROLES = [
   { id: "administrator", position: 300 },

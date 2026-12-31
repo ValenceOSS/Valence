@@ -1,6 +1,6 @@
-import { gapsIn } from "./gapsIn";
-import { PLURAL_FORM } from "./PLURAL_FORM";
-import type { Words } from "./Words";
+import { gapsIn } from "@ValenceI18n/gapsIn";
+import { PLURAL_FORM } from "@ValenceI18n/PLURAL_FORM";
+import type { Words } from "@ValenceI18n/Words";
 
 /**
  * Finds where a translation is out of step with the English: a key missing or not in the English,

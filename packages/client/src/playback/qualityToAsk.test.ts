@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { qualityToAsk } from "./qualityToAsk";
+import { qualityToAsk } from "@ValenceClient/playback/qualityToAsk";
 
 describe("qualityToAsk", () => {
   it("follows automatic quality where somebody chose automatic", () => {

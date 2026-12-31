@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AUDIT_ACTIONS, AUDIT_CATEGORIES } from "@ValenceContracts/schemas/Audit";
-import { auditCategoryOf } from "./auditCategoryOf";
+import { auditCategoryOf } from "@ValenceContracts/functions/auditCategoryOf";
 
 describe("auditCategoryOf", () => {
   it("reads the kind of change from the start of the action", () => {

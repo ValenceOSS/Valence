@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { JobTriggerStore, StoredTrigger } from "./JobTriggerStore";
+import type { JobTriggerStore, StoredTrigger } from "@ValenceServer/jobs/JobTriggerStore";
 
 /**
  * Job triggers held in memory, for testing the schedule service and the admin routes without

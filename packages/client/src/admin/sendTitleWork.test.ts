@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { sendTitleWork } from "./sendTitleWork";
+import { sendTitleWork } from "@ValenceClient/admin/sendTitleWork";
 
 afterEach(() => {
   vi.unstubAllGlobals();

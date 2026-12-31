@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { SIDE_PANEL } from "@ValenceMobile/components/ASidePanel/SIDE_PANEL";
 import { FONTS } from "@ValenceNative/theme/FONTS";
-import type { APanelButtonProps } from "./APanelButton.types";
+import type { APanelButtonProps } from "@ValenceMobile/components/APanelButton/APanelButton.types";
 
 const styles = StyleSheet.create({
   disabled: { opacity: 0.4 },

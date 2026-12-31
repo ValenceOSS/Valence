@@ -13,7 +13,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
 import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
-import type { EpisodeRowProps } from "./EpisodeRow.types";
+import type { EpisodeRowProps } from "@ValenceScreens/components/ShowDialog/components/EpisodeRow/EpisodeRow.types";
 import { t } from "@ValenceI18n/t";
 import { numberedEpisodeTitle } from "@ValenceCore/functions/numberedEpisodeTitle";
 

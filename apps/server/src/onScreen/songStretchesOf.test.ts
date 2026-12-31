@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { songStretchesOf } from "./songStretchesOf";
+import { songStretchesOf } from "@ValenceServer/onScreen/songStretchesOf";
 
 const heard = (songId: string, startSeconds: number, endSeconds: number, landmarks: number) => ({
   songId,

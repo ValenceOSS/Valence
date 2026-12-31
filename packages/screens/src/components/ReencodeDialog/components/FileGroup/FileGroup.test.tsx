@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { FileGroup } from "./FileGroup";
+import { FileGroup } from "@ValenceScreens/components/ReencodeDialog/components/FileGroup/FileGroup";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const GIGABYTE = 1024 ** 3;

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
-import { chooseSource } from "./chooseSource";
-import type { PlayableSource } from "./chooseSource";
+import { chooseSource } from "@ValenceCore/functions/chooseSource";
+import type { PlayableSource } from "@ValenceCore/functions/chooseSource";
 
 const remux: MediaItem = {
   id: "3f2504e0-4f89-41d3-9a0c-0305e82c3301",

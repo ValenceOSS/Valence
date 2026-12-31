@@ -5,7 +5,7 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { setMusicVideo, useMusicVideo } from "@ValenceScreens/music/musicVideo";
-import { TrackMenu } from "./TrackMenu";
+import { TrackMenu } from "@ValenceScreens/components/TrackMenu/TrackMenu";
 
 /**
  * The music video asked for, as the section's one player would read it.

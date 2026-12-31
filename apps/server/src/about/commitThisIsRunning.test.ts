@@ -6,7 +6,7 @@ const { execFileSync } = vi.hoisted(() => ({
 
 vi.mock("node:child_process", () => ({ execFileSync }));
 
-const { commitThisIsRunning } = await import("./commitThisIsRunning");
+const { commitThisIsRunning } = await import("@ValenceServer/about/commitThisIsRunning");
 
 describe("commitThisIsRunning", () => {
   it("reads the commit off the checkout the server started in", () => {

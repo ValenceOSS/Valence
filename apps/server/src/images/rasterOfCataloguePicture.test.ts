@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rasterOfCataloguePicture } from "./rasterOfCataloguePicture";
+import { rasterOfCataloguePicture } from "@ValenceServer/images/rasterOfCataloguePicture";
 
 describe("rasterOfCataloguePicture", () => {
   it("fetches a catalogue drawing as the PNG the catalogue serves beside it", () => {

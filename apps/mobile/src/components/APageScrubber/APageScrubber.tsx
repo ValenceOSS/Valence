@@ -3,8 +3,11 @@ import { Host } from "@expo/ui/swift-ui";
 import { requireNativeView } from "expo";
 import { View } from "react-native";
 import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
-import { APageColumn } from "./components/APageColumn/APageColumn";
-import type { APageScrubberProps, NativePageScrubberProps } from "./APageScrubber.types";
+import { APageColumn } from "@ValenceMobile/components/APageScrubber/components/APageColumn/APageColumn";
+import type {
+  APageScrubberProps,
+  NativePageScrubberProps,
+} from "@ValenceMobile/components/APageScrubber/APageScrubber.types";
 
 const TheColumn = requireNativeView<NativePageScrubberProps>("ValencePageScrubber", "PageScrubber");
 

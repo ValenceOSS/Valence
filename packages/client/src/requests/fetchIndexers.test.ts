@@ -9,7 +9,7 @@ import {
   searchReleases,
   testIndexer,
   tryIndexer,
-} from "./fetchIndexers";
+} from "@ValenceClient/requests/fetchIndexers";
 
 const AN_INDEXER = {
   id: "0f8fad5b-d9cb-469f-a165-70867728950e",

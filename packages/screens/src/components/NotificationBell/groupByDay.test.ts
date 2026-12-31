@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupByDay } from "./groupByDay";
+import { groupByDay } from "@ValenceScreens/components/NotificationBell/groupByDay";
 import type { Notification } from "@ValenceContracts/schemas/Notification";
 
 const NOW = new Date(2026, 9, 10, 15, 0).getTime();

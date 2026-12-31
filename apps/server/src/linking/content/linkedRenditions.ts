@@ -1,7 +1,7 @@
 import { readLinkedAddress } from "@ValenceServer/linking/catalogue/readLinkedAddress";
-import { LINKED_SESSION } from "./LINKED_SESSION";
+import { LINKED_SESSION } from "@ValenceServer/linking/content/LINKED_SESSION";
 import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
-import type { LinkedAsker } from "./createLinkedAsker";
+import type { LinkedAsker } from "@ValenceServer/linking/content/createLinkedAsker";
 
 type Renditions = Pick<
   Transcoder,

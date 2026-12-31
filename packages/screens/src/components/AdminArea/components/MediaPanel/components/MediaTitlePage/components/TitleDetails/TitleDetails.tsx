@@ -3,7 +3,7 @@ import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { TitleForm } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/TitleForm/TitleForm";
-import type { TitleDetailsProps } from "./TitleDetails.types";
+import type { TitleDetailsProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/TitleDetails.types";
 import { t } from "@ValenceI18n/t";
 
 /**

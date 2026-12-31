@@ -1,13 +1,13 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchAppPasswords } from "./fetchAppPasswords";
-import { fetchInstalledPlugins } from "./fetchInstalledPlugins";
-import { fetchPluginCatalogue } from "./fetchPluginCatalogue";
-import { fetchPluginContributions } from "./fetchPluginContributions";
-import { fetchPluginHomeRowChoices } from "./fetchPluginHomeRowChoices";
-import { fetchPluginHomeRows } from "./fetchPluginHomeRows";
-import { fetchPluginRemoval } from "./fetchPluginRemoval";
-import { fetchPluginSurface } from "./fetchPluginSurface";
+import { fetchAppPasswords } from "@ValenceClient/plugins/fetchAppPasswords";
+import { fetchInstalledPlugins } from "@ValenceClient/plugins/fetchInstalledPlugins";
+import { fetchPluginCatalogue } from "@ValenceClient/plugins/fetchPluginCatalogue";
+import { fetchPluginContributions } from "@ValenceClient/plugins/fetchPluginContributions";
+import { fetchPluginHomeRowChoices } from "@ValenceClient/plugins/fetchPluginHomeRowChoices";
+import { fetchPluginHomeRows } from "@ValenceClient/plugins/fetchPluginHomeRows";
+import { fetchPluginRemoval } from "@ValenceClient/plugins/fetchPluginRemoval";
+import { fetchPluginSurface } from "@ValenceClient/plugins/fetchPluginSurface";
 import { aPlugin } from "@ValenceClient/testing/aPlugin";
 
 const fetchMock = vi.fn<(input: string) => Promise<Response>>();

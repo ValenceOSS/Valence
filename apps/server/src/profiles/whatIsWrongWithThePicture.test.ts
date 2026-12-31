@@ -6,7 +6,7 @@ import {
   contentTypeFor,
   extensionFor,
   whatIsWrongWithThePicture,
-} from "./whatIsWrongWithThePicture";
+} from "@ValenceServer/profiles/whatIsWrongWithThePicture";
 
 const aPicture = async (width = 8, height = 8): Promise<Uint8Array> =>
   new Uint8Array(

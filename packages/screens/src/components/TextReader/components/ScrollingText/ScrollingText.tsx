@@ -3,8 +3,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { bookQueries } from "@ValenceClient/query/bookQueries";
 import { TEXT_FLOW } from "@ValenceScreens/components/TextReader/TEXT_FLOW";
-import { ScrollingPart } from "./components/ScrollingPart/ScrollingPart";
-import type { ScrollingTextProps } from "./ScrollingText.types";
+import { ScrollingPart } from "@ValenceScreens/components/TextReader/components/ScrollingText/components/ScrollingPart/ScrollingPart";
+import type { ScrollingTextProps } from "@ValenceScreens/components/TextReader/components/ScrollingText/ScrollingText.types";
 
 const MOST_WIDTH = 760;
 

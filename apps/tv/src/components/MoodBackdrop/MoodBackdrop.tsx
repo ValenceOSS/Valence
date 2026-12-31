@@ -4,7 +4,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { PictureWash } from "@ValenceTv/components/PictureWash/PictureWash";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { MoodBackdropProps } from "./MoodBackdrop.types";
+import type { MoodBackdropProps } from "@ValenceTv/components/MoodBackdrop/MoodBackdrop.types";
 
 const BLUR = 90;
 

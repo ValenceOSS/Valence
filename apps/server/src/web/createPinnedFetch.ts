@@ -1,7 +1,7 @@
 import { isIP } from "node:net";
 import { Agent, fetch } from "undici";
-import { createPinnedLookup } from "./createPinnedLookup";
-import { isDecodedByFetch } from "./isDecodedByFetch";
+import { createPinnedLookup } from "@ValenceServer/web/createPinnedLookup";
+import { isDecodedByFetch } from "@ValenceServer/web/isDecodedByFetch";
 import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
 
 type PinnedInit = {

@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useHoldToConfirm } from "./useHoldToConfirm";
+import { useHoldToConfirm } from "@ValenceLabs/core/components/Button/useHoldToConfirm";
 
 const Holder = ({ onConfirm, duration }: { onConfirm?: () => void; duration?: number }) => {
   const { holding, confirmed, handlers } = useHoldToConfirm(

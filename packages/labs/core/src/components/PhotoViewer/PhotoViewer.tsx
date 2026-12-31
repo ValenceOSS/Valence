@@ -3,12 +3,15 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from "rea
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
 import { MoodBackground } from "@ValenceLabs/core/components/MoodBackground/MoodBackground";
-import type { PhotoViewerProps, Zoom } from "./PhotoViewer.types";
-import { clampPan } from "./clampPan";
-import { fitInside } from "./fitInside";
-import { photoViewerThumbStyles } from "./photoViewerThumbStyles";
-import { zoomTowards } from "./zoomTowards";
-import "./photo-viewer.css";
+import type {
+  PhotoViewerProps,
+  Zoom,
+} from "@ValenceLabs/core/components/PhotoViewer/PhotoViewer.types";
+import { clampPan } from "@ValenceLabs/core/components/PhotoViewer/clampPan";
+import { fitInside } from "@ValenceLabs/core/components/PhotoViewer/fitInside";
+import { photoViewerThumbStyles } from "@ValenceLabs/core/components/PhotoViewer/photoViewerThumbStyles";
+import { zoomTowards } from "@ValenceLabs/core/components/PhotoViewer/zoomTowards";
+import "@ValenceLabs/core/components/PhotoViewer/photo-viewer.css";
 
 const AT_REST: Zoom = { scale: 1, x: 0, y: 0 };
 const MOST = 4;

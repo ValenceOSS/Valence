@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
-import { useSeasonMates } from "./useSeasonMates";
+import { useSeasonMates } from "@ValenceScreens/library/useSeasonMates";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { ReactNode } from "react";
 import type * as LibraryQueriesModule from "@ValenceClient/query/libraryQueries";

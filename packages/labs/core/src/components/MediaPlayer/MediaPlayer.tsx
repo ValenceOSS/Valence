@@ -8,9 +8,9 @@ import { assignRef } from "@ValenceLabs/core/functions/assignRef";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { MediaPlayerControls } from "@ValenceLabs/core/components/MediaPlayerControls/MediaPlayerControls";
 import { MediaPlayerHeading } from "@ValenceLabs/core/components/MediaPlayerHeading/MediaPlayerHeading";
-import { MEDIA_PLAYER_TIMES } from "./MEDIA_PLAYER_TIMES";
-import { playTime } from "./playTime";
-import type { MediaPlayerProps } from "./MediaPlayer.types";
+import { MEDIA_PLAYER_TIMES } from "@ValenceLabs/core/components/MediaPlayer/MEDIA_PLAYER_TIMES";
+import { playTime } from "@ValenceLabs/core/components/MediaPlayer/playTime";
+import type { MediaPlayerProps } from "@ValenceLabs/core/components/MediaPlayer/MediaPlayer.types";
 
 /**
  * A player for anything that plays, films and episodes as well as live television: the picture,

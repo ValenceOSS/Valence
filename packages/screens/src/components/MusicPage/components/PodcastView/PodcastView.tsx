@@ -14,8 +14,8 @@ import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
 import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
 import { MusicHeader } from "@ValenceScreens/components/MusicHeader/MusicHeader";
 import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
-import { PodcastEpisodeRow } from "./components/PodcastEpisodeRow/PodcastEpisodeRow";
-import type { PodcastViewProps } from "./PodcastView.types";
+import { PodcastEpisodeRow } from "@ValenceScreens/components/MusicPage/components/PodcastView/components/PodcastEpisodeRow/PodcastEpisodeRow";
+import type { PodcastViewProps } from "@ValenceScreens/components/MusicPage/components/PodcastView/PodcastView.types";
 import { t } from "@ValenceI18n/t";
 
 /**

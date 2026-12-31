@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { PluginBlock } from "./PluginBlock";
+import { PluginBlock } from "@ValenceScreens/components/PluginSurface/components/PluginBlock/PluginBlock";
 
 const common = {
   pluginId: "p",

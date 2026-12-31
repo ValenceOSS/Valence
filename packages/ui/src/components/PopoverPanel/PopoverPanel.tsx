@@ -7,7 +7,7 @@ import { FIELD_TRIGGER } from "@ValenceUI/tokens/fieldTrigger";
 import { POPUP_MOTION } from "@ValenceUI/animations/motion";
 import { Tooltip } from "@ValenceUI/Tooltip";
 import { usePortalContainer } from "@ValenceUI/usePortalContainer";
-import type { PopoverPanelProps } from "./PopoverPanel.types";
+import type { PopoverPanelProps } from "@ValenceUI/PopoverPanel.types";
 
 /**
  * A panel hung off the control that opened it, positioned to stay on screen wherever that

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { NotificationsPicture } from "./NotificationsPicture";
+import { NotificationsPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/NotificationsVignette/components/NotificationsPicture/NotificationsPicture";
 
 describe("NotificationsPicture", () => {
   it("lists what has happened, newest first, on the app’s own list", () => {

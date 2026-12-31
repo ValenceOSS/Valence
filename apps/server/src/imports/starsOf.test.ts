@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { starsOf } from "./starsOf";
+import { starsOf } from "@ValenceServer/imports/starsOf";
 
 describe("starsOf", () => {
   it("halves a rating out of ten into one to five stars", () => {

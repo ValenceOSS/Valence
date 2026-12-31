@@ -20,7 +20,7 @@ import { useNearbyValences } from "@ValenceMobile/hooks/useNearbyValences";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { theAddressesToTry } from "@ValenceClient/session/theAddressesToTry";
 import { whicheverAnswers } from "@ValenceMobile/platform/whicheverAnswers";
-import type { WhereIsYourValenceProps } from "./WhereIsYourValence.types";
+import type { WhereIsYourValenceProps } from "@ValenceMobile/components/WhereIsYourValence/WhereIsYourValence.types";
 import { t } from "@ValenceI18n/t";
 
 const SETTLES = LinearTransition.springify();

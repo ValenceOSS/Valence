@@ -2,7 +2,7 @@ import { memo } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { MusicTile } from "@ValenceTv/components/MusicTile/MusicTile";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { MusicShelfProps } from "./MusicShelf.types";
+import type { MusicShelfProps } from "@ValenceTv/components/MusicShelf/MusicShelf.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { readFromServer } from "./readFromServer";
-import { RequestFailed } from "./RequestFailed";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 import { artworkAddresses } from "@ValenceClient/library/artworkAddresses";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();

@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ArtworkPicker } from "./ArtworkPicker";
+import { ArtworkPicker } from "@ValenceScreens/components/AdminArea/components/ArtworkPicker/ArtworkPicker";
 
 vi.mock("@ValenceClient/library/fetchArtworkChoices", () => ({
   fetchArtworkChoices: () => Promise.resolve({ problem: "Nothing to offer." }),

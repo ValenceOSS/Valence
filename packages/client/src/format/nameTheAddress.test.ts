@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameTheAddress } from "./nameTheAddress";
+import { nameTheAddress } from "@ValenceClient/format/nameTheAddress";
 
 describe("nameTheAddress", () => {
   it.each(["::1", "127.0.0.1", "127.1.2.3", "::ffff:127.0.0.1", "::FFFF:127.0.0.1"])(

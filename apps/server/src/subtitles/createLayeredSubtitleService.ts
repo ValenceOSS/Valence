@@ -1,4 +1,4 @@
-import type { SubtitleService, SubtitleTrack } from "./SubtitleService";
+import type { SubtitleService, SubtitleTrack } from "@ValenceServer/subtitles/SubtitleService";
 
 /**
  * Presents several sources of subtitles as one list — the container's own tracks and the files

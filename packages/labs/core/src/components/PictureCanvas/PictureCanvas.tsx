@@ -1,5 +1,5 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { PictureCanvasProps } from "./PictureCanvas.types";
+import type { PictureCanvasProps } from "@ValenceLabs/core/components/PictureCanvas/PictureCanvas.types";
 
 /** Where a player draws a picture it decodes itself rather than handing to a video element, hidden until there is one; given an aspect ratio, it keeps to it within its container. */
 const PictureCanvas = ({ canvasRef, isShown, className, aspectRatio }: PictureCanvasProps) => (

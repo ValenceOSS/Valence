@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { DrawnCell } from "./DrawnCell";
+import { DrawnCell } from "@ValenceUI/DataTable.DrawnCell";
 
 describe("DrawnCell", () => {
   it("keeps what it drew as the drawing changes", () => {

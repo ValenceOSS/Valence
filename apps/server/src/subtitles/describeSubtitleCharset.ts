@@ -1,4 +1,4 @@
-import type { DecodedSubtitle } from "./decodeSubtitle";
+import type { DecodedSubtitle } from "@ValenceServer/subtitles/decodeSubtitle";
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { toMessage } from "@ValenceI18n/toMessage";
 

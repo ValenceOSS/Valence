@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { VideoRemoteBar } from "./VideoRemoteBar";
+import { VideoRemoteBar } from "@ValenceScreens/components/VideoRemoteBar/VideoRemoteBar";
 import type { VideoRemote as Remote } from "@ValenceClient/video/useVideoRemote";
 import type { VideoNowWatching } from "@ValenceContracts/schemas/VideoRemote";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { listenForValences, whereItAnswers } from "./listenForValences";
-import type { Announced, Browsing } from "./listenForValences";
+import { listenForValences, whereItAnswers } from "@ValenceDesktop/main/listenForValences";
+import type { Announced, Browsing } from "@ValenceDesktop/main/listenForValences";
 import type { NearbyValence } from "@ValenceContracts/schemas/NearbyValence";
 
 const THIS_MACHINE = "192.168.1.10";

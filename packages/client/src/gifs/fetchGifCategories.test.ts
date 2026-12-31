@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { fetchGifCategories } from "./fetchGifCategories";
+import { fetchGifCategories } from "@ValenceClient/gifs/fetchGifCategories";
 
 const fetchMock = vi.fn((_url: string, _init?: RequestInit) =>
   Promise.resolve(

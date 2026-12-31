@@ -8,7 +8,7 @@ import { useProfileChange } from "@ValenceClient/profiles/useProfileChange";
 import { useServerHas } from "@ValenceClient/about/useServerHas";
 import type { ProfileChange } from "@ValenceClient/profiles/ProfileChange";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { HomeSettings } from "./HomeSettings";
+import { HomeSettings } from "@ValenceScreens/components/AccountArea/components/HomeSettings/HomeSettings";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 

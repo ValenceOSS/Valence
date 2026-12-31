@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readMysqlAddress } from "./readMysqlAddress";
+import { readMysqlAddress } from "@ValenceDatabase/mysql/connection/readMysqlAddress";
 
 describe("readMysqlAddress", () => {
   it("reads the parts of a mysql:// URL", () => {

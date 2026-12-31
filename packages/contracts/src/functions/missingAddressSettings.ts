@@ -1,4 +1,4 @@
-import { settingsInAddress } from "./settingsInAddress";
+import { settingsInAddress } from "@ValenceContracts/functions/settingsInAddress";
 import { WEBHOOK_ADDRESS_SETTINGS } from "@ValenceContracts/schemas/Webhook";
 import type { WebhookPreset } from "@ValenceContracts/schemas/Webhook";
 

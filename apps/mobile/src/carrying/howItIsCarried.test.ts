@@ -1,6 +1,6 @@
 import { faceTag } from "@ValenceMobile/carrying/faceTag";
 import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
-import { howItIsCarried } from "./howItIsCarried";
+import { howItIsCarried } from "@ValenceMobile/carrying/howItIsCarried";
 
 describe("howItIsCarried", () => {
   it("glides Valence’s mark, waits three seconds for a screen to take it, and fades it quickly", () => {

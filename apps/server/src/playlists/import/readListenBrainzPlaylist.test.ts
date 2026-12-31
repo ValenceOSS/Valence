@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { readListenBrainzPlaylist } from "./readListenBrainzPlaylist";
+import { readListenBrainzPlaylist } from "@ValenceServer/playlists/import/readListenBrainzPlaylist";
 
 describe("readListenBrainzPlaylist", () => {
   it("reads a playlist’s name and songs with their lengths, counting what it could not read", async () => {

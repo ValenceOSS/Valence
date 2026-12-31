@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ladderBitrateFor } from "./ladderBitrateFor";
+import { ladderBitrateFor } from "@ValenceCore/functions/ladderBitrateFor";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 
 const EPISODE: MediaItem = {

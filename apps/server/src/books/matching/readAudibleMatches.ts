@@ -3,7 +3,7 @@ import { z } from "zod";
 import { plainTextOf } from "@ValenceCore/functions/plainTextOf";
 import type { AudibleMarket } from "@ValenceServer/books/discover/audibleMarketOf";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
-import type { AudiobookFound } from "./AudiobookFound";
+import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
 
 const COVER_SIZE = "500";
 

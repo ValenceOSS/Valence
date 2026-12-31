@@ -4,8 +4,8 @@ import {
   describeTags,
   isBitmapSubtitle,
   splitName,
-} from "./findSidecarSubtitles";
-import type { SidecarFile } from "./findSidecarSubtitles";
+} from "@ValenceServer/subtitles/findSidecarSubtitles";
+import type { SidecarFile } from "@ValenceServer/subtitles/findSidecarSubtitles";
 
 const file = (name: string): SidecarFile => ({ path: `/media/films/${name}`, name });
 

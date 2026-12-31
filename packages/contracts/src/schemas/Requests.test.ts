@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { RequestsAvailabilitySchema, RequestsMemorySchema, RequestsStatusSchema } from "./Requests";
+import {
+  RequestsAvailabilitySchema,
+  RequestsMemorySchema,
+  RequestsStatusSchema,
+} from "@ValenceContracts/schemas/Requests";
 
 describe("Requests", () => {
   it("reads a service with no VPN set up, and one too old to say about its indexers, solver or songs", () => {

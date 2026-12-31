@@ -1,6 +1,13 @@
 import { z } from "zod";
-import { MusicAlbumSchema, MusicArtistSchema, MusicTrackSchema } from "./Music";
-import { PlaylistSummaryReadSchema, PlaylistSummarySchema } from "./Playlist";
+import {
+  MusicAlbumSchema,
+  MusicArtistSchema,
+  MusicTrackSchema,
+} from "@ValenceContracts/schemas/Music";
+import {
+  PlaylistSummaryReadSchema,
+  PlaylistSummarySchema,
+} from "@ValenceContracts/schemas/Playlist";
 
 const MusicSearchSchema = z.object({
   tracks: z.array(MusicTrackSchema),

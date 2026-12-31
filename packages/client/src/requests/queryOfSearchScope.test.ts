@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { queryOfSearchScope } from "./queryOfSearchScope";
+import { queryOfSearchScope } from "@ValenceClient/requests/queryOfSearchScope";
 
 describe("queryOfSearchScope", () => {
   it("narrows to a season, or an episode of it, and to nothing for the whole request", () => {

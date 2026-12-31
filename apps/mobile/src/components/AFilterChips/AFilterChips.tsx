@@ -4,7 +4,7 @@ import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AFilterChipsProps } from "./AFilterChips.types";
+import type { AFilterChipsProps } from "@ValenceMobile/components/AFilterChips/AFilterChips.types";
 
 const styles = StyleSheet.create({
   chip: { borderRadius: 18, height: 36, justifyContent: "center", paddingHorizontal: 16 },

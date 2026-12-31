@@ -1,5 +1,5 @@
 import { t } from "@ValenceI18n/t";
-import type { EmailContent } from "./EmailContent";
+import type { EmailContent } from "@ValenceServer/email/EmailContent";
 
 /**
  * Words the email an administrator sends from Settings to check email works.

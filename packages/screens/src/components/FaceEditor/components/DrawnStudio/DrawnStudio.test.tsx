@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { DrawnStudio } from "./DrawnStudio";
+import { DrawnStudio } from "@ValenceScreens/components/FaceEditor/components/DrawnStudio/DrawnStudio";
 
 describe("DrawnStudio", () => {
   it("shows every style as the face itself, the one in use marked", () => {

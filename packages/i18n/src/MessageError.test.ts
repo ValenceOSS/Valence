@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { MessageError } from "./MessageError";
-import { verbatimMessage } from "./verbatimMessage";
+import { MessageError } from "@ValenceI18n/MessageError";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 
 describe("MessageError", () => {
   it("carries its message for a client to translate, and its English as the error", () => {

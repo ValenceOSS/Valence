@@ -2,7 +2,7 @@ import { appleArtworkAt } from "@ValenceServer/music/web/appleArtworkAt";
 import { z } from "zod";
 import type { ImportedList } from "@ValenceServer/playlists/import/ImportedSong";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
-import { appleShelvesIn } from "./appleShelvesIn";
+import { appleShelvesIn } from "@ValenceServer/music/web/apple/appleShelvesIn";
 import { secondsOf } from "@ValenceServer/playlists/import/secondsOf";
 import { seconds } from "@ValenceServer/playlists/import/seconds";
 

@@ -9,8 +9,8 @@ import {
 import { Icon } from "@ValenceUI/Icon";
 import type { IconGlyph } from "@ValenceUI/Icon.types";
 import { Spinner } from "@ValenceUI/Spinner";
-import { tintOf } from "./tintOf";
-import type { BadgeProps, BadgeSize, BadgeTone } from "./Badge.types";
+import { tintOf } from "@ValenceUI/tintOf";
+import type { BadgeProps, BadgeSize, BadgeTone } from "@ValenceUI/Badge.types";
 import { t } from "@ValenceI18n/t";
 
 const BADGE_TINT = 0.18;

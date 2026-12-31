@@ -1,17 +1,17 @@
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
-import { describeArrival } from "./describeArrival";
-import { describeSpan } from "./describeSpan";
-import { appriseMessageFor } from "./appriseMessageFor";
-import { discordEmbedFor } from "./discordEmbedFor";
-import { discordMentionsOf } from "./discordMentionsOf";
-import { gotifyMessageFor } from "./gotifyMessageFor";
-import { pushoverMessageFor } from "./pushoverMessageFor";
-import { slackMessageFor } from "./slackMessageFor";
-import { telegramMessageFor } from "./telegramMessageFor";
-import { webhookNoticeFor } from "./webhookNoticeFor";
-import { VALENCE_BRAND } from "./VALENCE_BRAND";
-import type { WebhookBrand } from "./WebhookBrand";
-import type { PosterAttachment } from "./fetchPosterAttachment";
+import { describeArrival } from "@ValenceServer/webhooks/describeArrival";
+import { describeSpan } from "@ValenceServer/webhooks/describeSpan";
+import { appriseMessageFor } from "@ValenceServer/webhooks/appriseMessageFor";
+import { discordEmbedFor } from "@ValenceServer/webhooks/discordEmbedFor";
+import { discordMentionsOf } from "@ValenceServer/webhooks/discordMentionsOf";
+import { gotifyMessageFor } from "@ValenceServer/webhooks/gotifyMessageFor";
+import { pushoverMessageFor } from "@ValenceServer/webhooks/pushoverMessageFor";
+import { slackMessageFor } from "@ValenceServer/webhooks/slackMessageFor";
+import { telegramMessageFor } from "@ValenceServer/webhooks/telegramMessageFor";
+import { webhookNoticeFor } from "@ValenceServer/webhooks/webhookNoticeFor";
+import { VALENCE_BRAND } from "@ValenceServer/webhooks/VALENCE_BRAND";
+import type { WebhookBrand } from "@ValenceServer/webhooks/WebhookBrand";
+import type { PosterAttachment } from "@ValenceServer/webhooks/fetchPosterAttachment";
 import { settingsInAddress } from "@ValenceContracts/functions/settingsInAddress";
 import {
   CUSTOM_WEBHOOK_CONTENT_TYPES,
@@ -19,12 +19,12 @@ import {
 } from "@ValenceContracts/schemas/Webhook";
 import { DEFAULT_CUSTOM_WEBHOOK } from "@ValenceContracts/constants/DEFAULT_CUSTOM_WEBHOOK";
 import { renderWebhookTemplate } from "@ValenceContracts/functions/renderWebhookTemplate";
-import { customValuesFor } from "./customValuesFor";
-import { templateProblemKey } from "./templateProblemKey";
-import { isListenedTo } from "./isListenedTo";
-import { nameOfItem } from "./nameOfItem";
-import { nameOfViewer } from "./nameOfViewer";
-import { deviceInASentence } from "./deviceInASentence";
+import { customValuesFor } from "@ValenceServer/webhooks/customValuesFor";
+import { templateProblemKey } from "@ValenceServer/webhooks/templateProblemKey";
+import { isListenedTo } from "@ValenceServer/webhooks/isListenedTo";
+import { nameOfItem } from "@ValenceServer/webhooks/nameOfItem";
+import { nameOfViewer } from "@ValenceServer/webhooks/nameOfViewer";
+import { deviceInASentence } from "@ValenceServer/webhooks/deviceInASentence";
 import type { PlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
 import type {
   CustomWebhook,

@@ -1,6 +1,6 @@
 import type { SeriesShape } from "@ValenceServer/library/MetadataProvider";
 import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
-import type { StoredTitleEdit } from "./createTitleEditStore";
+import type { StoredTitleEdit } from "@ValenceServer/metadata/createTitleEditStore";
 
 /**
  * Finds the text an edit kept for one field of one title, where there is an edit for it.

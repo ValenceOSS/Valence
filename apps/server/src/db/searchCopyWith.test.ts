@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 import { describe, expect, it } from "vitest";
-import { searchCopyWith } from "./searchCopyWith";
+import { searchCopyWith } from "@ValenceServer/db/searchCopyWith";
 
 /**
  * Writes the copy of some text with stand-ins for what each database writes its own way.

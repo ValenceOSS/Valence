@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useChromeThatHides } from "./useChromeThatHides";
+import { useChromeThatHides } from "@ValenceScreens/reading/useChromeThatHides";
 
 beforeEach(() => {
   vi.useFakeTimers();

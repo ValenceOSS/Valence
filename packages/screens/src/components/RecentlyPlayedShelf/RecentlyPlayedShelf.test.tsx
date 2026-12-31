@@ -6,7 +6,7 @@ import { aTrack } from "@ValenceClient/testing/aTrack";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { someRecentlyPlayed } from "@ValenceScreens/testing/someRecentlyPlayed";
-import { RecentlyPlayedShelf } from "./RecentlyPlayedShelf";
+import { RecentlyPlayedShelf } from "@ValenceScreens/components/RecentlyPlayedShelf/RecentlyPlayedShelf";
 
 vi.mock("@ValenceClient/music/theMusicPlayer", () => ({
   theMusicPlayer: () => fake.player,

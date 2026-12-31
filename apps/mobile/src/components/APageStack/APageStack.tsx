@@ -26,7 +26,12 @@ import { TheAskingSheet } from "@ValenceMobile/components/TheAskingSheet/TheAski
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
 import type { ACardMotion } from "@ValenceMobile/components/APageStack/components/ACardLayer/ACardLayer.types";
-import type { ACardSwap, AKeeping, APageStackProps, AStackedPage } from "./APageStack.types";
+import type {
+  ACardSwap,
+  AKeeping,
+  APageStackProps,
+  AStackedPage,
+} from "@ValenceMobile/components/APageStack/APageStack.types";
 
 const GOES_DOWN_PAST = 0.35;
 

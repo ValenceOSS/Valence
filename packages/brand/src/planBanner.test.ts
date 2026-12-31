@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planBanner } from "./planBanner";
+import { planBanner } from "@ValenceBrand/planBanner";
 
 const LOGO = { left: 400, top: 560, width: 1248, height: 916 };
 

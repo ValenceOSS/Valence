@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { someRecentlyPlayed } from "@ValenceScreens/testing/someRecentlyPlayed";
-import { RecentlyPlayedArtwork } from "./RecentlyPlayedArtwork";
+import { RecentlyPlayedArtwork } from "@ValenceScreens/components/RecentlyPlayedArtwork/RecentlyPlayedArtwork";
 
 describe("RecentlyPlayedArtwork", () => {
   it("pictures liked songs by a heart, named for them", () => {

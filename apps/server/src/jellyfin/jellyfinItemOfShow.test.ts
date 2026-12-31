@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { jellyfinItemOfShow } from "./jellyfinItemOfShow";
-import { showJellyfinId } from "./showJellyfinId";
-import { aJellyfinShow } from "./testing/aJellyfinShow";
+import { jellyfinItemOfShow } from "@ValenceServer/jellyfin/jellyfinItemOfShow";
+import { showJellyfinId } from "@ValenceServer/jellyfin/showJellyfinId";
+import { aJellyfinShow } from "@ValenceServer/jellyfin/testing/aJellyfinShow";
 
 const viewing = { serverId: "server", progress: new Map(), favourites: new Set<string>() };
 

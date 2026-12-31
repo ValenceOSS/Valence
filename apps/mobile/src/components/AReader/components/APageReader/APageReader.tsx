@@ -24,7 +24,7 @@ import { turnThisPhoneSideways } from "@ValenceMobile/platform/turnThisPhoneSide
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import type { ReaderPreferences, ReaderSurround } from "@ValenceClient/books/readerPreferences";
 import type { ARailTuning } from "@ValenceMobile/components/AReader/components/AReaderRail/ARailTuning";
-import type { APageReaderProps } from "./APageReader.types";
+import type { APageReaderProps } from "@ValenceMobile/components/AReader/components/APageReader/APageReader.types";
 import { t } from "@ValenceI18n/t";
 
 const PAPER = "#000000";

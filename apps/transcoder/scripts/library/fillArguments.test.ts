@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fillArguments } from "./fillArguments";
+import { fillArguments } from "@ValenceTranscoder/library/fillArguments";
 
 const CWD = "/home/someone";
 
