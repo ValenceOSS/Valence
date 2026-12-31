@@ -1,8 +1,8 @@
-import { cuesOfScript } from "./cuesOfScript";
+import { cuesOfScript } from "@ValenceServer/subtitles/cuesOfScript";
 import { toWebVtt } from "@ValenceCore/functions/toWebVtt";
 import { isStyledSubtitle } from "@ValenceContracts/functions/isStyledSubtitle";
-import { trackId } from "./SubtitleService";
-import type { SubtitleService, SubtitleTrack } from "./SubtitleService";
+import { trackId } from "@ValenceServer/subtitles/SubtitleService";
+import type { SubtitleService, SubtitleTrack } from "@ValenceServer/subtitles/SubtitleService";
 
 type MemorySubtitle = {
   path: string;
@@ -50,7 +50,7 @@ const createMemorySubtitleService = (state: MemoryState = {}): SubtitleService =
     read: (mediaId, id) => {
       const track = state[mediaId]?.find((candidate) => trackId(candidate.path) === id);
 
-      return Promise.resolve(track === undefined ? null : toWebVtt(track.contents, track.format));
+      return track === undefined ? Promise.resolve(null) : toWebVtt(track.contents, track.format);
     },
 
     readScript: (mediaId, id) => {

@@ -63,7 +63,7 @@ const serveSubtitle = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse("error.common.noSuchTrack"), 404);
     }
 
-    return context.body(shiftWebVtt(track, from), 200, {
+    return context.body(await shiftWebVtt(track, from), 200, {
       "content-type": "text/vtt; charset=utf-8",
     });
   });
